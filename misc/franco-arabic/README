@@ -12,4 +12,4 @@ works offline.
 --options shows the other spellings of each word and marks the ones that
 are guesses. The terminal needs a font with Arabic letters.
 
-It runs on the nodejs package that is part of Slackware.
+nodejs-bin can be used in place of nodejs.
