@@ -1,6 +1,6 @@
 from django.contrib.auth import get_user_model
 from django.db import connection
-from django.test import TestCase
+from django.test import TestCase, TransactionTestCase
 
 from .arabic import normalize
 from .models import Customer
@@ -27,14 +27,23 @@ class ArabicSearch(TestCase):
         page = self.client.get("/admin/people/customer/", {"q": "مومن"})
         self.assertEqual(page.context["cl"].result_count, 1)
 
+
+class Speed(TransactionTestCase):
     def test_the_index_is_used(self):
-        Customer.objects.bulk_create(Customer(name=f"محمد حسن {i}") for i in range(20_000))
+        first = ["محمد", "سارة", "منى", "يوسف", "خالد", "هبة", "كريم", "نورا"]
+        last = ["حسن", "سالم", "رضا", "جمال", "عثمان", "فؤاد", "شريف"]
+        Customer.objects.bulk_create(
+            (Customer(name=f"{first[i % 8]} {last[i % 7]} {i}") for i in range(200_000)), batch_size=5000)
         Customer.objects.create(name="أسامة إبراهيم")
         with connection.cursor() as cursor:
-            cursor.execute("ANALYZE people_customer")
+            cursor.execute("VACUUM ANALYZE people_customer")
         found = Customer.objects.filter(name__arabic__contains="اسامه")
-        plan = found.explain(analyze=True)
-        plain = Customer.objects.filter(name__icontains="أسامة").explain(analyze=True)
-        print(plan, plain, sep="\n---\n")
-        self.assertIn("customer_name_arabic", plan)
+        plain = Customer.objects.filter(name__icontains="أسامة")
+        for q in (found, plain):
+            print([l for l in (q.explain(analyze=True), q.explain(analyze=True))[1].split("\n") if "Scan" in l or "Time" in l])
+        with connection.cursor() as cursor:
+            cursor.execute("SET enable_bitmapscan = off")
+            print("no index", [l for l in found.explain(analyze=True).split("\n") if "Scan" in l or "Time" in l])
+            cursor.execute("SET enable_bitmapscan = on")
+        self.assertIn("customer_name_arabic", found.explain())
         self.assertEqual(found.count(), 1)
