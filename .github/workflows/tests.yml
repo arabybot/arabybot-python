@@ -7,6 +7,10 @@ permissions:
 jobs:
   look:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        v: ['wagtail', 'wagtail~=7.4.0 django~=5.2.0']
     services:
       postgres:
         image: postgres:18
@@ -22,15 +26,25 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with: { python-version: '3.13' }
-      - run: pip install -q wagtail psycopg[binary] pymysql https://github.com/arabybot/django-arabic-search/releases/download/1.0.0/django_arabic_search-1.0.0-py3-none-any.whl && pip list 2>/dev/null | grep -iE "^(wagtail|django|modelsearch|django-arabic)" | tee /tmp/v.txt
+      - run: pip install -q ${{ matrix.v }} psycopg[binary] pymysql https://github.com/arabybot/django-arabic-search/releases/download/1.0.0/django_arabic_search-1.0.0-py3-none-any.whl && pip list 2>/dev/null | grep -iE "^(wagtail|django|modelsearch|django-arabic)" | tee /tmp/v.txt
       - name: look
         working-directory: site
         run: |
           mkdir -p /tmp/r; cp /tmp/v.txt /tmp/r/; set +e
+          (cd /tmp && wagtail start mysite > /dev/null && cat mysite/search/views.py > /tmp/r/start-views.txt; ls mysite mysite/search >> /tmp/r/start-views.txt; grep -n -A12 WAGTAILSEARCH mysite/mysite/settings/base.py >> /tmp/r/start-views.txt)
+          cp /tmp/mysite/search/views.py search/views.py
+          python - <<'P'
+          t = open("search/views.py").read()
+          assert t.count(".search(search_query)") == 1, t
+          t = t.replace(".search(search_query)", ".search(arabic_words(search_query))").replace("from wagtail.models import Page\n", "from wagtail.models import Page\n\nfrom magazine.arabic import arabic_words\n")
+          open("search/views.py", "w").write(t)
+          P
+          cat search/views.py >> /tmp/r/start-views.txt
           for c in "sqlite -" "postgres simple" "postgres arabic" "mariadb -"; do set -- $c; for a in plain fixed; do
             rm -f db.sqlite3; export DB=$1 CONFIG=$2 WAY=$a
-            python look.py > "/tmp/r/$1-$2-$a.txt" 2>&1; echo "$c $a exit $?"; tail -4 "/tmp/r/$1-$2-$a.txt"; done; done
+            python look.py > "/tmp/r/$1-$2-$a.txt" 2>&1; echo "$c $a exit $?"; tail -4 "/tmp/r/$1-$2-$a.txt"; done
+            WAY=fixed python manage.py makemigrations magazine > /dev/null; WAY=fixed python manage.py test > "/tmp/r/$1-$2-tests.txt" 2>&1; echo "tests $c exit $?"; done
       - if: always()
         run: |
           cd /tmp/r && git init -q -b p && git add -A && git -c user.name=t -c user.email=t@example.com commit -q -m report
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" p:wagtail-report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" p:wagtail-report-${{ strategy.job-index }}

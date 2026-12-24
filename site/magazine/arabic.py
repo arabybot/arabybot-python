@@ -6,5 +6,5 @@ ARTICLE = re.compile(r"\b(?:[وفبك]?ال|لل)(?=\w{3})")
 
 
 def arabic_words(text):
-    """أحمد becomes احمد, and المدرسة becomes مدرسه, the same as مدرسة."""
+    """One spelling for each word: أحمد becomes احمد, المدرسة and مدرسة become مدرسه."""
     return ARTICLE.sub("", normalize(text))

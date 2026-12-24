@@ -9,7 +9,7 @@ elif settings.DB == "mariadb":
     with connection.cursor() as c: c.execute("DROP DATABASE trial"); c.execute("CREATE DATABASE trial CHARACTER SET utf8mb4"); 
     connection.close()
 call_command("makemigrations", "magazine", verbosity=0); call_command("migrate", verbosity=0)
-from magazine.words import arabic_words
+from magazine.arabic import arabic_words
 from magazine.models import ArticlePage
 from wagtail.models import Page
 root = Page.objects.get(depth=1)
