@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "airflow-provider-arabybot"
+version = "1.0.0"
+description = "Apache Airflow provider for ArabyBot: send WhatsApp messages from a DAG, or when one fails, over the official WhatsApp Business API."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "ArabyBot", email = "support@arabybot.com" }]
+requires-python = ">=3.9"
+dependencies = ["apache-airflow>=2.10", "arabybot>=1.0.0"]
+keywords = ["airflow", "airflow-provider", "whatsapp", "whatsapp-business", "notifications", "alerts", "arabic", "arabybot"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Web Environment",
+    "Framework :: Apache Airflow",
+    "Framework :: Apache Airflow :: Provider",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Communications :: Chat",
+    "Topic :: System :: Monitoring",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://arabybot.com/integrations/airflow"
+Documentation = "https://arabybot.com/integrations/airflow"
+Source = "https://github.com/arabybot/airflow-provider-arabybot"
+Issues = "https://github.com/arabybot/airflow-provider-arabybot/issues"
+
+[project.entry-points.apache_airflow_provider]
+provider_info = "airflow_provider_arabybot:get_provider_info"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+airflow_provider_arabybot = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
