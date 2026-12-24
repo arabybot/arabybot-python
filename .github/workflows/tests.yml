@@ -1,0 +1,73 @@
+name: Tests
+
+on:
+  push:
+    branches: [django-arabic-search]
+  pull_request:
+  schedule:
+    - cron: "30 5 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  sqlite:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { django: "5.2", python: "3.10" }
+          - { django: "6.0", python: "3.12" }
+          - { django: "6.1", python: "3.14" }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e . "django~=${{ matrix.django }}.0"
+      - run: python -m tests.make_migration
+      - run: python -W error::DeprecationWarning -m django test --settings tests.settings
+
+  postgresql:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { django: "5.2", postgresql: "14" }
+          - { django: "6.0", postgresql: "17" }
+          - { django: "6.1", postgresql: "19" }
+    services:
+      postgresql:
+        image: postgres:${{ matrix.postgresql }}
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: tests
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE: postgresql
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install -e . "django~=${{ matrix.django }}.0" "psycopg[binary]"
+      - run: python -m tests.make_migration
+      - run: python -m django test --settings tests.settings
+
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install build twine ruff
+      - run: ruff check . && ruff format --check .
+      - run: python -m build && twine check --strict dist/*
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
