@@ -12,20 +12,13 @@
 	<namespace path="src">ArabyBot\Plugin\System\ArabybotChat</namespace>
 	<files>
 		<folder plugin="arabybotchat">services</folder>
+		<folder>language</folder>
 		<folder>src</folder>
 		<filename>LICENSE</filename>
 	</files>
 	<media destination="plg_system_arabybotchat" folder="media">
 		<folder>css</folder>
 	</media>
-	<languages folder="language">
-		<language tag="en-GB">en-GB/plg_system_arabybotchat.ini</language>
-		<language tag="en-GB">en-GB/plg_system_arabybotchat.sys.ini</language>
-		<language tag="ar-AA">ar-AA/plg_system_arabybotchat.ini</language>
-		<language tag="ar-AA">ar-AA/plg_system_arabybotchat.sys.ini</language>
-		<language tag="fr-FR">fr-FR/plg_system_arabybotchat.ini</language>
-		<language tag="fr-FR">fr-FR/plg_system_arabybotchat.sys.ini</language>
-	</languages>
 	<updateservers>
 		<server type="extension" name="ArabyBot Chat for WhatsApp">https://raw.githubusercontent.com/arabybot/joomla-whatsapp-chat/main/updates.xml</server>
 	</updateservers>
