@@ -1,0 +1,52 @@
+name: Tests
+on:
+  push:
+    branches: [dj-page-trial]
+jobs:
+  postgresql:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { django: "5.2", postgresql: "14" }
+          - { django: "6.1", postgresql: "19" }
+    services:
+      postgresql:
+        image: postgres:${{ matrix.postgresql }}
+        env: { POSTGRES_PASSWORD: postgres, POSTGRES_DB: tests }
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.13" }
+      - run: pip install "django~=${{ matrix.django }}.0" "psycopg[binary]"
+      - run: |
+          rm -f shopsite/.keep; rmdir shopsite; django-admin startproject shopsite .
+          cat >> shopsite/settings.py <<'P'
+          INSTALLED_APPS += ["django.contrib.postgres", "people"]
+          DATABASES = {"default": {"ENGINE": "django.db.backends.postgresql", "HOST": "127.0.0.1", "NAME": "tests", "USER": "postgres", "PASSWORD": "postgres"}}
+          P
+      - run: python finish.py
+      - run: python manage.py test
+      - run: python manage.py migrate && python manage.py makemigrations --check
+  sqlite:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.13" }
+      - run: pip install django
+      - run: |
+          rm -f shopsite/.keep; rmdir shopsite; django-admin startproject shopsite .
+          echo 'INSTALLED_APPS += ["people"]' >> shopsite/settings.py
+          python - <<'P'
+          import re, pathlib
+          f = pathlib.Path("people/models.py"); t = f.read_text()
+          t = t.replace("from django.contrib.postgres.indexes import GinIndex, OpClass\n", "").replace("from .arabic import Arabic\n", "")
+          f.write_text(re.sub(r"    class Meta:.*?\]\n\n", "", t, flags=re.S))
+          f = pathlib.Path("people/tests.py"); t = f.read_text(); f.write_text(t[: t.index("    def test_the_index")])
+          P
+          cat people/models.py
+      - run: python manage.py makemigrations people && python manage.py test
