@@ -17,3 +17,4 @@ python3 "$here/tests/fake.py" > /tmp/api.log 2>&1 &
 ARABYBOT_CHAT_API=http://127.0.0.1:8099 PHP_CLI_SERVER_WORKERS=4 php -d display_errors=1 -S 127.0.0.1:8080 -t /tmp/site > /tmp/web.log 2>&1 &
 sleep 2
 curl -sSf -o /dev/null http://127.0.0.1:8080/
+curl -sS http://127.0.0.1:8080/administrator/ > /tmp/shots/login.txt

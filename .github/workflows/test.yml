@@ -46,5 +46,6 @@ jobs:
       - name: Keep the pictures
         if: always() && (matrix.shots || failure())
         run: |
+          cp /tmp/web.log /tmp/shots/web.txt
           cd /tmp/shots && git init -q -b pictures && git add -A && git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m "Pictures of the last run"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" "pictures:${{ github.ref_name }}-pictures${{ !matrix.shots && format('-{0}', strategy.job-index) || '' }}"
