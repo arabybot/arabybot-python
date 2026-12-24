@@ -101,8 +101,9 @@ class Index(TransactionTestCase):
         from django.contrib.postgres.search import SearchQuery, SearchVector
 
         Customer.objects.create(name="خبر", notes="افتتاح المدرسة الجديدة في القاهرة")
-        words = Customer.objects.annotate(words=SearchVector("notes", config="arabic"))
-        found = [w for w in ("مدرسة", "المدرسة", "مدرسه", "المدرسه") if words.filter(words=SearchQuery(w, config="arabic"))]
+        rows = Customer.objects.annotate(words=SearchVector("notes", config="arabic"))
+        typed = ["مدرسة", "المدرسة", "مدرسه", "المدرسه"]
+        found = [word for word in typed if rows.filter(words=SearchQuery(word, config="arabic")).exists()]
         self.assertEqual(found, ["مدرسة", "المدرسة", "مدرسه"])  # the stemmer keeps the last letter of المدرسه
         self.assertEqual(Customer.objects.filter(notes__arabic__contains="المدرسه").count(), 1)
 
