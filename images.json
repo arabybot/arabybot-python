@@ -1,0 +1,95 @@
+[
+  {
+    "name": "alertmanager-whatsapp",
+    "short": "Prometheus Alertmanager and Grafana alerts on WhatsApp, through the official Business API",
+    "platforms": "linux/amd64,linux/arm64,linux/arm/v7",
+    "builds": [
+      {
+        "tags": [
+          "1.1.0",
+          "1.1",
+          "1",
+          "latest"
+        ]
+      }
+    ],
+    "test": "docker run -d -p 9094:9094 -e ARABYBOT_SEND_KEY=abk_trial trial -receiver oncall=201001234567; sleep 2; curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:9094/healthz | grep 204"
+  },
+  {
+    "name": "arabybot",
+    "short": "Send WhatsApp messages from a script, cron or a pipeline, through the official Business API",
+    "platforms": "linux/amd64,linux/arm64,linux/arm/v7",
+    "builds": [
+      {
+        "tags": [
+          "1.1.0",
+          "1.1",
+          "1",
+          "latest"
+        ]
+      }
+    ],
+    "test": "docker run --rm trial version; docker run --rm trial help | grep -i whatsapp"
+  },
+  {
+    "name": "ci-whatsapp",
+    "short": "Tells your team on WhatsApp how a CI pipeline ended: Woodpecker, Drone, GitLab CI, GitHub",
+    "context": "https://github.com/arabybot/ci-whatsapp.git#v1.0.1",
+    "platforms": "linux/amd64,linux/arm64",
+    "github": false,
+    "builds": [
+      {
+        "tags": [
+          "1.0.1",
+          "1.0",
+          "1",
+          "latest"
+        ]
+      }
+    ],
+    "test": "if docker run --rm trial > out.txt 2>&1; then exit 1; fi; grep 'send key' out.txt"
+  },
+  {
+    "name": "franco-arabic",
+    "short": "Franco Arabic (Arabizi) such as \"ezayak 3amel eh\", written in Arabic letters, offline",
+    "platforms": "linux/amd64,linux/arm64",
+    "builds": [
+      {
+        "tags": [
+          "1.1.0",
+          "1.1",
+          "1",
+          "latest"
+        ]
+      }
+    ],
+    "test": "docker run --rm --network none trial ezayak 3amel eh | grep -x 'إزيك عامل إيه'; echo 'ana 3ayez a3raf el se3r' | docker run -i --rm trial | grep 'السعر'"
+  },
+  {
+    "name": "postgres-arabic",
+    "short": "PostgreSQL with functions for Arabic: one spelling per name, one form per phone number",
+    "platforms": "linux/amd64,linux/arm64",
+    "builds": [
+      {
+        "tags": [
+          "18",
+          "18-1.0.0",
+          "latest"
+        ],
+        "args": {
+          "PG": "18"
+        }
+      },
+      {
+        "tags": [
+          "17",
+          "17-1.0.0"
+        ],
+        "args": {
+          "PG": "17"
+        }
+      }
+    ],
+    "test": "export PGPASSWORD=x; docker run -d --name db -e POSTGRES_PASSWORD=x -p 5432:5432 trial; for i in $(seq 40); do sleep 1; psql -h 127.0.0.1 -U postgres -c \"SELECT 1\" > /dev/null 2>&1 && break; done; psql -h 127.0.0.1 -U postgres -tAc \"SELECT arabic_normalize('أحْمَد  علىّ') = arabic_normalize('احمد علي'), arabic_phone('٠١٠٠ ١٢٣ ٤٥٦٧', 'EG')\" | grep -xF 't|+201001234567'"
+  }
+]
