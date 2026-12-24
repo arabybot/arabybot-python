@@ -10,7 +10,7 @@ php installation/joomla.php install -n --site-name="Nile Oud" --admin-user="Nour
   --admin-email=nour@example.com --db-type=mysqli --db-host=127.0.0.1 --db-user=root --db-pass=root --db-name=joomla --db-prefix=j_ --db-encryption=0 --public-folder=
 php cli/joomla.php config:set mailonline=false error_reporting=maximum offset=Africa/Cairo
 php cli/joomla.php extension:install --path="$(ls "$here"/plg_system_arabybotchat-*.zip)"
-details=$(curl -sSf "https://update.joomla.org/language/details${1%%.*}/ar-AA_details.xml" | grep -oE 'https://[^<]+\.zip' | tail -1)
+details=$(curl -sSf "https://update.joomla.org/language/details${1%%.*}/ar-AA_details.xml" | grep -oE 'https://downloads[^<]+zip' | head -1)
 curl -sSfL "$details" -o /tmp/arabic.zip
 php cli/joomla.php extension:install --path=/tmp/arabic.zip
 python3 "$here/tests/fake.py" > /tmp/api.log 2>&1 &
