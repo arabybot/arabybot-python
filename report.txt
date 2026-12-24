@@ -1,0 +1,51 @@
+run 14
+ok      no button before a number is written
+ok      the settings are saved
+ok      no button with a number that is not full
+ok      every text of the settings is translated
+ok      one button
+ok      it opens a chat with the number
+ok      the message names the page
+ok      our words on it
+ok      in the right corner
+ok      it is above the page
+ok      the text is inside </body>
+ok      a round mark on a phone
+ok      its words stay for screen readers
+ok      not in a pop-up window
+ok      not in the admin area
+ok      nothing is loaded from elsewhere
+ok      the page's name and address
+ok      words are shown as written
+ok      in the left corner
+ok      black words on a light colour
+ok      closed today: a note with the next opening
+ok      a later save keeps the days
+ok      closed today: no button when the owner chose so
+ok      not on a page the owner took out
+ok      nothing is sent before the owner asks for it
+ok      one message for each number
+ok      through ArabyBot, with the key
+ok      the visitor's name, and what they wrote on one line
+ok      the template and its language
+ok      a refusal is written in the log
+ok      without the key, the number or the message
+ok      straight to Meta
+ok      in Meta's form
+ok      no more than the owner allows in an hour
+ok      Arabic words on an Arabic page
+ok      and in the left corner
+ok      an Arabic message
+ok      the settings in Arabic
+ok      no error in the browser
+ok      no warning from PHP
+all passed
+Symfony\Component\ErrorHandler\Error\ClassNotFoundError {#221
+  #message: """
+    Attempted to load class "JNamespacePsr4Map" from the global namespace.\n
+    Did you forget a "use" statement?
+    """
+  #code: 0
+  #file: "./tests/directory.php"
+  #line: 22
+}
