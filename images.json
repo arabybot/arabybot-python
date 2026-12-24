@@ -34,13 +34,13 @@
   {
     "name": "ci-whatsapp",
     "short": "Tells your team on WhatsApp how a CI pipeline ended: Woodpecker, Drone, GitLab CI, GitHub",
-    "context": "https://github.com/arabybot/ci-whatsapp.git#v1.0.1",
+    "context": "https://github.com/arabybot/ci-whatsapp.git#v1.0.0",
     "platforms": "linux/amd64,linux/arm64",
     "github": false,
     "builds": [
       {
         "tags": [
-          "1.0.1",
+          "1.0.0",
           "1.0",
           "1",
           "latest"
