@@ -1,5 +1,5 @@
 import os, sys, django
-os.environ["DJANGO_SETTINGS_MODULE"] = "project.settings"; django.setup()
+import logging; logging.disable(logging.CRITICAL); os.environ["DJANGO_SETTINGS_MODULE"] = "project.settings"; django.setup()
 from django.core.management import call_command
 from django.conf import settings
 from django.db import connection
