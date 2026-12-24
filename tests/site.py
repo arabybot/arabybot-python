@@ -31,6 +31,24 @@ def make_arabic(page, client):
     page.wait_for_selector("joomla-alert")
 
 
+def quoted(text):
+    return "'" + text.replace("\\", "\\\\").replace("'", "''") + "'"
+
+
+def dress(name, line, menu, articles):
+    """Gives the empty site the pages of a small shop, for the pictures in the readme."""
+    sql("DELETE FROM j_content; DELETE FROM j_content_frontpage; DELETE FROM j_workflow_associations; DELETE FROM j_menu WHERE type = 'url' AND client_id = 0")
+    sql("UPDATE j_modules SET published = 0 WHERE module IN ('mod_login', 'mod_breadcrumbs') AND client_id = 0; UPDATE j_modules SET position = 'menu', showtitle = 0 WHERE module = 'mod_menu' AND client_id = 0")
+    sql(f"UPDATE j_template_styles SET params = JSON_SET(COALESCE(NULLIF(params, ''), '{{}}'), '$.brand', '1', '$.siteTitle', {quoted(name)}, '$.siteDescription', {quoted(line)}) WHERE template = 'cassiopeia'")
+    sql(f"UPDATE j_menu SET title = {quoted(menu[0])}, params = JSON_SET(params, '$.show_page_heading', '0') WHERE home = 1 AND client_id = 0")
+    for i, title in enumerate(menu[1:]):
+        sql(f"INSERT INTO j_menu (menutype, title, alias, note, path, link, type, published, parent_id, level, component_id, browserNav, access, img, template_style_id, params, lft, rgt, home, language, client_id) VALUES ('mainmenu', {quoted(title)}, 'm{i}', '', 'm{i}', '#', 'url', 1, 1, 1, 0, 0, 1, '', 0, '{{}}', {900 + 2 * i}, {901 + 2 * i}, 0, '*', 0)")
+    for i, (title, text) in enumerate(articles, 1):
+        sql(f"""INSERT INTO j_content (id, title, alias, introtext, `fulltext`, state, catid, created, created_by, modified, publish_up, images, urls, attribs, metakey, metadesc, access, metadata, featured, language)
+            VALUES ({i}, {quoted(title)}, 'a{i}', {quoted('<p>' + text + '</p>')}, '', 1, 2, NOW(), 0, NOW(), '2026-01-01', '{{}}', '{{}}', '{{"show_author":"0","show_category":"0","show_publish_date":"0","show_hits":"0","link_titles":"0"}}', '', '', 1, '{{}}', 1, '*')""")
+        sql(f"INSERT INTO j_content_frontpage (content_id, ordering) VALUES ({i}, {i}); INSERT INTO j_workflow_associations (item_id, stage_id, extension) VALUES ({i}, 1, 'com_content.article')")
+
+
 def sent():
     kept = pathlib.Path("/tmp/sent.json")
     return json.loads(kept.read_text()) if kept.exists() else []
@@ -225,6 +243,21 @@ with sync_playwright() as p:
     check("and in the left corner", visitor.evaluate("document.documentElement.dir") == "rtl" and button.bounding_box()["x"] <= 20, button.bounding_box())
     check("an Arabic message", message(button.get_attribute("href")).startswith("مرحبًا، أكتب إليكم بخصوص "), button.get_attribute("href"))
     visitor.screenshot(path=SHOTS / "7-arabic.png")
+    shop = browser.new_context(viewport={"width": 960, "height": 600}, device_scale_factor=2).new_page()
+    dress("Nile Oud", "Ouds made by hand in Cairo", ["Home", "Ouds", "Repairs", "Visit us"], [
+        ("Three new ouds in walnut", "Finished this week: a walnut bowl of 21 ribs, a spruce face and ebony pegs. Each comes with a case and a spare set of strings. Come and play them in the workshop, or ask us for a recording."),
+        ("Repairs take a week", "Loose ribs, a cracked face or worn pegs. Send us a photo first and we tell you what it costs."),
+        ("Lessons for beginners", "Saturdays from five to seven, with an oud for you to use here.")])
+    sql("UPDATE j_extensions SET params = JSON_SET(params, '$.site', 'en-GB') WHERE element = 'com_languages'")
+    shop.goto(SITE)
+    shop.screenshot(path=SHOTS / "9-shop.png")
+    dress("عود النيل", "أعواد مصنوعة باليد في القاهرة", ["الرئيسية", "الأعواد", "الإصلاح", "زرنا"], [
+        ("ثلاثة أعواد جديدة من خشب الجوز", "أنهيناها هذا الأسبوع: ظهر من 21 ضلعًا من الجوز، ووجه من خشب التنوب، ومفاتيح من الأبنوس. مع كل عود حقيبة وطقم أوتار إضافي. زرنا في الورشة وجرّبها، أو اطلب منا تسجيلًا لصوتها."),
+        ("الإصلاح في أسبوع", "أضلاع مفكوكة أو وجه مشروخ أو مفاتيح مهترئة. أرسل لنا صورة أولًا ونخبرك بالتكلفة."),
+        ("دروس للمبتدئين", "كل سبت من الخامسة إلى السابعة، ونعطيك عودًا تتدرب عليه هنا.")])
+    make_arabic(admin, 0)
+    shop.goto(SITE)
+    shop.screenshot(path=SHOTS / "10-shop-ar.png")
     make_arabic(admin, 1)
     admin.goto(settings)
     admin.wait_for_load_state("networkidle")
