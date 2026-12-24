@@ -11,9 +11,9 @@ Joomla 5.4 and 6, PHP 8.1 or newer. English, Arabic and French.
 
 ## Install
 
-1. Download `plg_system_arabybotchat-1.0.0.zip` from the [latest release](https://github.com/arabybot/joomla-whatsapp-chat/releases/latest).
+1. Download `plg_system_arabybotchat-1.0.1.zip` from the [latest release](https://github.com/arabybot/joomla-whatsapp-chat/releases/latest).
 2. In Joomla, open **System, Install, Extensions** and upload it.
-3. Open **System, Manage, Plugins**, find *ArabyBot Chat for WhatsApp*, write your WhatsApp number with its country code, and enable the plugin.
+3. Open **System, Manage, Plugins**, find *System - ArabyBot Chat for WhatsApp*, write your WhatsApp number with its country code, and enable the plugin.
 
 Joomla tells you about new versions by itself.
 
