@@ -1,3 +1,5 @@
+import importlib.util
+import pathlib
 from datetime import datetime
 from types import SimpleNamespace
 
@@ -15,6 +17,7 @@ except ImportError:
     from airflow import DAG
 
 START = datetime(2026, 1, 1)
+HERE = pathlib.Path(__file__).parent
 
 
 def context(**more):
@@ -101,26 +104,16 @@ def test_one_line():
     assert len(one_line("x" * 900)) == 300
 
 
+def load_dag(path):
+    spec = importlib.util.spec_from_file_location(path.stem, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def test_a_whole_run(arabybot):
     """Airflow itself runs the DAG: templates are rendered, and the callback of a failure sends its message."""
-
-    def broken():
-        raise ValueError("no rows")
-
-    try:
-        from airflow.providers.standard.operators.python import PythonOperator
-    except ImportError:
-        from airflow.operators.python import PythonOperator
-
-    alert = WhatsAppNotifier(
-        to="201001234567", template="pipeline_failed", variables=["{{ dag.dag_id }}", "{{ ti.task_id }}"]
-    )
-    with DAG("whole_run", start_date=START, schedule=None, catchup=False) as dag:
-        ready = WhatsAppTemplateOperator(
-            task_id="ready", to="966501234567", template="report_ready", variables=["{{ dag.dag_id }}"]
-        )
-        ready >> PythonOperator(task_id="load", python_callable=broken, on_failure_callback=alert)
-    run = dag.test()
+    run = load_dag(HERE / "dags" / "whole_run.py").dag.test()
     assert str(getattr(run.state, "value", run.state)) == "failed"
     assert [(m["to"], m["variables"]) for m in arabybot.sent] == [
         ("966501234567", ["whole_run"]),
@@ -140,9 +133,4 @@ def test_airflow_finds_the_provider():
 
 
 def test_example_dag_loads():
-    import importlib.util
-    import pathlib
-
-    path = pathlib.Path(__file__).parent.parent / "example_dags" / "example_arabybot.py"
-    spec = importlib.util.spec_from_file_location("example_arabybot", path)
-    spec.loader.exec_module(importlib.util.module_from_spec(spec))
+    load_dag(HERE.parent / "example_dags" / "example_arabybot.py")

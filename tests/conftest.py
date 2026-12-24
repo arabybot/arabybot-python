@@ -1,10 +1,15 @@
 """A stand-in for ArabyBot's API on this machine, and an Airflow connection that points to it."""
 
 import json
+import os
+import pathlib
 import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 import pytest
+
+DAGS = pathlib.Path(__file__).parent / "dags"
+os.environ["AIRFLOW__CORE__DAGS_FOLDER"] = str(DAGS)
 
 
 class FakeArabyBot(HTTPServer):

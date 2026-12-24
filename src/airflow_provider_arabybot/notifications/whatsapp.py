@@ -5,6 +5,8 @@ from __future__ import annotations
 from collections.abc import Sequence
 from typing import Any
 
+from arabybot import ArabyBotError
+
 from airflow_provider_arabybot._compat import BaseNotifier
 from airflow_provider_arabybot.hooks.arabybot import ArabyBotHook
 
@@ -73,7 +75,7 @@ class WhatsAppNotifier(BaseNotifier):
                     variables=variables or None,
                     reference=hook.reference(*event, number),
                 )
-            except Exception as error:  # one wrong number must not keep the alert from the others
+            except ArabyBotError as error:  # one wrong number must not keep the alert from the others
                 failed.append(f"{str(number)[-4:]}: {error}")
         if failed:
             raise RuntimeError("ArabyBot did not take the alert for the numbers ending in " + "; ".join(failed))

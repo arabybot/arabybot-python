@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
-from typing import Any
+from typing import Any, ClassVar
 
 from airflow_provider_arabybot._compat import BaseOperator
 from airflow_provider_arabybot.hooks.arabybot import ArabyBotHook
@@ -61,7 +61,7 @@ class WhatsAppTemplateOperator(_WhatsAppOperator):
     """
 
     template_fields: Sequence[str] = ("to", "template", "language", "variables", "header", "buttons", "reference")
-    template_fields_renderers = {"variables": "json", "buttons": "json"}
+    template_fields_renderers: ClassVar[dict[str, str]] = {"variables": "json", "buttons": "json"}
 
     def __init__(
         self,
