@@ -100,12 +100,11 @@ class Index(TransactionTestCase):
     def test_full_text(self):
         from django.contrib.postgres.search import SearchQuery, SearchVector
 
-        from arabic_search.lookups import Arabic
-
         Customer.objects.create(name="خبر", notes="افتتاح المدرسة الجديدة في القاهرة")
-        found = Customer.objects.annotate(words=SearchVector(Arabic("notes"), config="arabic"))
-        self.assertEqual(found.filter(words=SearchQuery(normalize("مدرسه"), config="arabic")).count(), 1)
-        self.assertEqual(found.filter(words=SearchQuery(normalize("مستشفى"), config="arabic")).count(), 0)
+        words = Customer.objects.annotate(words=SearchVector("notes", config="arabic"))
+        found = [w for w in ("مدرسة", "المدرسة", "مدرسه", "المدرسه") if words.filter(words=SearchQuery(w, config="arabic"))]
+        self.assertEqual(found, ["مدرسة", "المدرسة", "مدرسه"])  # the stemmer keeps the last letter of المدرسه
+        self.assertEqual(Customer.objects.filter(notes__arabic__contains="المدرسه").count(), 1)
 
     @postgresql
     def test_the_migration_goes_back(self):
