@@ -1,0 +1,36 @@
+name: Wagtail
+on:
+  push:
+    branches: [wagtail]
+permissions:
+  contents: write
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env: { POSTGRES_PASSWORD: trial, POSTGRES_DB: trial }
+        ports: ['5432:5432']
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 20
+      mariadb:
+        image: mariadb:11.8
+        env: { MARIADB_ROOT_PASSWORD: trial, MARIADB_DATABASE: trial }
+        ports: ['3306:3306']
+        options: --health-cmd "healthcheck.sh --connect --innodb_initialized" --health-interval 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.13' }
+      - run: pip install -q wagtail psycopg[binary] pymysql https://github.com/arabybot/django-arabic-search/releases/download/1.0.0/django_arabic_search-1.0.0-py3-none-any.whl && pip list 2>/dev/null | grep -iE "^(wagtail|django|modelsearch|django-arabic)" | tee /tmp/v.txt
+      - name: look
+        working-directory: site
+        run: |
+          mkdir -p /tmp/r; cp /tmp/v.txt /tmp/r/; set +e
+          for c in "sqlite -" "postgres simple" "postgres arabic" "mariadb -"; do set -- $c; for a in plain fixed; do
+            rm -f db.sqlite3; export DB=$1 CONFIG=$2 WAY=$a
+            python look.py > "/tmp/r/$1-$2-$a.txt" 2>&1; echo "$c $a exit $?"; tail -4 "/tmp/r/$1-$2-$a.txt"; done; done
+      - if: always()
+        run: |
+          cd /tmp/r && git init -q -b p && git add -A && git -c user.name=t -c user.email=t@example.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" p:wagtail-report
