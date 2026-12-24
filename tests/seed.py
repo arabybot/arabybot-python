@@ -48,7 +48,7 @@ def local(link):
 
 
 def menu(line):
-    return json.dumps([{'label': a.strip(), 'url': local(b.strip())} for a, b in (x.rsplit('=', 1) for x in line.split('|'))])
+    return json.dumps([{'label': a.strip(), 'url': local(b.strip())} for a, b in (x.split('=', 1) for x in line.split('|'))])
 
 
 # what a new Ghost brings with it goes away

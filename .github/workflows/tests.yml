@@ -32,7 +32,7 @@ jobs:
           npx --yes gscan --verbose -z dist/barqiya.zip 2>&1 | tee /tmp/shots/gscan.txt
       - name: Start two sites, Arabic and English
         env: { GHOST: '${{ matrix.ghost }}' }
-        run: bash tests/start.sh
+        run: set -o pipefail; bash tests/start.sh 2>&1 | tee /tmp/shots/start.txt
       - name: Read them in a browser
         run: |
           pip install --quiet playwright

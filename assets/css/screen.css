@@ -211,6 +211,7 @@ figcaption { margin-top: .65rem; color: var(--soft); font-size: 1rem; line-heigh
 
 /* 7. The cards of the editor */
 .text .kg-card { margin-block: 2rem; }
+.text figure { margin-inline: 0; }
 .text .kg-image-card img, .text .kg-embed-card iframe, .text .kg-video-card video { display: block; margin-inline: auto; }
 .text .kg-width-wide, .text .kg-width-full { margin-inline: calc((min(100vw - 2.5rem, 54rem) - 2 * var(--pad) - min(var(--measure), 100vw - 2.5rem - 2 * var(--pad))) / -2); }
 .text .kg-width-full { margin-inline: calc((min(100vw - 2.5rem, 54rem) - min(var(--measure), 100vw - 2.5rem - 2 * var(--pad))) / -2); }
@@ -293,6 +294,7 @@ figcaption { margin-top: .65rem; color: var(--soft); font-size: 1rem; line-heigh
     .register, .leaves { padding-inline: 1.15rem; }
     .subscribe { width: 100%; }
     .tools .button { padding: .5rem .9rem; }
+    .text :is(th, td) { padding: .45rem .7rem; }
     .between { grid-template-columns: 1fr; }
     .between .after { grid-column: 1; }
     .text .kg-width-wide, .text .kg-width-full { margin-inline: calc(var(--pad) * -1); }
