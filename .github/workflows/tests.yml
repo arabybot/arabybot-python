@@ -46,7 +46,7 @@ jobs:
           f = pathlib.Path("people/models.py"); t = f.read_text()
           t = t.replace("from django.contrib.postgres.indexes import GinIndex, OpClass\n", "").replace("from .arabic import Arabic\n", "")
           f.write_text(re.sub(r"    class Meta:.*?\]\n\n", "", t, flags=re.S))
-          f = pathlib.Path("people/tests.py"); t = f.read_text(); f.write_text(t[: t.index("    class Speed")])
+          f = pathlib.Path("people/tests.py"); t = f.read_text(); f.write_text(t[: t.index("class Speed")])
           P
           cat people/models.py
       - run: python manage.py makemigrations people && python manage.py test
