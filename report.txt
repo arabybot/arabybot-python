@@ -1,0 +1,113 @@
+misc/franco-arabic
+== sbolint
+Unable to find image 'aclemons/sbo-maintainer-tools:0.9.11' locally
+0.9.11: Pulling from aclemons/sbo-maintainer-tools
+7f151dc3b24e: Pulling fs layer
+d027b23aebda: Pulling fs layer
+3e7c6ab67366: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Already exists
+44136fa355b3: Already exists
+d027b23aebda: Download complete
+5631ef881a94: Download complete
+3e7c6ab67366: Download complete
+3e7c6ab67366: Pull complete
+4f4fb700ef54: Pull complete
+d027b23aebda: Pull complete
+7f151dc3b24e: Download complete
+7f151dc3b24e: Pull complete
+Digest: sha256:ffe91b452c35307c67f42d14541002d274af8586cc5143855fd3d697ec0a4a1b
+Status: Downloaded newer image for aclemons/sbo-maintainer-tools:0.9.11
+sbolint: franco-arabic checks out OK
+sbolint exit 0
+Unable to find image 'aclemons/slackware:15.0-full' locally
+15.0-full: Pulling from aclemons/slackware
+4eb63730e94e: Pulling fs layer
+129eba5e7f8d: Pulling fs layer
+da1a37aa65a3: Pulling fs layer
+44136fa355b3: Already exists
+da1a37aa65a3: Download complete
+33bfd2419ce9: Download complete
+129eba5e7f8d: Download complete
+da1a37aa65a3: Pull complete
+129eba5e7f8d: Pull complete
+4eb63730e94e: Download complete
+4eb63730e94e: Pull complete
+Digest: sha256:be6e72762a62c113e20ba227c7b2644bf29a4ad87d2a1791acaec720ab10058a
+Status: Downloaded newer image for aclemons/slackware:15.0-full
+Slackware 15.0
+Python 3.9.25
+/in.sh: line 1: node: command not found
+franco-arabic-1.1.0.tar.gz: OK
+build exit 0
+-rw-r--r-- 1 root root 139596 Dec 24 23:51 /out/franco-arabic-1.1.0-noarch-1_SBo.tgz
+drwxr-xr-x root/root         0 2026-12-24 23:51 ./
+drwxr-xr-x root/root         0 2026-12-24 23:51 install/
+-rw-r--r-- root/root       106 2026-12-24 23:51 install/doinst.sh
+-rw-r--r-- root/root      1042 2026-12-24 23:51 install/slack-desc
+drwxr-xr-x root/root         0 2026-12-24 23:51 usr/
+drwxr-xr-x root/root         0 2026-12-24 23:51 usr/bin/
+drwxr-xr-x root/root         0 2026-12-24 23:51 usr/doc/
+drwxr-xr-x root/root         0 2026-12-24 23:51 usr/doc/franco-arabic-1.1.0/
+-rw-r--r-- root/root      1065 2026-12-24 15:31 usr/doc/franco-arabic-1.1.0/LICENSE
+-rw-r--r-- root/root       901 2026-12-24 15:31 usr/doc/franco-arabic-1.1.0/NOTICE
+-rw-r--r-- root/root      4177 2026-12-24 15:31 usr/doc/franco-arabic-1.1.0/README.md
+-rw-r--r-- root/root      2347 2026-12-24 23:51 usr/doc/franco-arabic-1.1.0/franco-arabic.SlackBuild
+drwxr-xr-x root/root         0 2026-12-24 23:51 usr/share/
+drwxr-xr-x root/root         0 2026-12-24 23:51 usr/share/franco-arabic/
+-rwxr-xr-x root/root       951 2026-12-24 15:31 usr/share/franco-arabic/cli.js
+-rw-r--r-- root/root     24630 2026-12-24 15:31 usr/share/franco-arabic/franco.js
+-rw-r--r-- root/root       315 2026-12-24 15:31 usr/share/franco-arabic/index.js
+-rw-r--r-- root/root    456445 2026-12-24 15:31 usr/share/franco-arabic/words.txt
+Verifying package franco-arabic-1.1.0-noarch-1_SBo.tgz.
+Installing package franco-arabic-1.1.0-noarch-1_SBo.tgz:
+PACKAGE DESCRIPTION:
+# franco-arabic (Arabic in Latin letters to Arabic script)
+#
+# Turns Arabic that was typed in Latin letters and digits (Franco
+# Arabic, Arabizi, the Arabic chat alphabet) into Arabic script.
+# Egyptian Arabic first, with Gulf, Levantine and formal words. Knows
+# 36,000 words, shows the other spellings of a word and works offline.
+#
+# Homepage: https://arabybot.com/tools/franco-to-arabic?lang=en
+#
+Executing install script for franco-arabic-1.1.0-noarch-1_SBo.tgz.
+Package franco-arabic-1.1.0-noarch-1_SBo.tgz installed.
+v20.19.5
+أنا عايز أعرف السعر
+وحشتني أوي يا حبيبي
+fel matar	في المطار | في المطر | في المتر | في المتأر | في الماطر | في المتار
+franco-arabic [--options] "text in Franco Arabic"
+cat file.txt | franco-arabic [--options]
+try exit 0
+ls: cannot access '/usr/bin/franco-arabic': No such file or directory
+ls: cannot access '/usr/share/franco-arabic': No such file or directory
+== sbopkglint
+Using tests from /usr/share/sbo-maintainer-tools/sbopkglint.d
+Exploding /out/franco-arabic-1.1.0-noarch-1_SBo.tgz to /tmp/SBo/sbopkglint.tYTTXt ...OK
+Running pre-doinst test...OK
+Installing /out/franco-arabic-1.1.0-noarch-1_SBo.tgz to /tmp/SBo/sbopkglint.tYTTXt ...OK
+Running test: 05-basic-sanity...OK
+Running test: 10-docs...OK
+Running test: 15-noarch...OK
+Running test: 20-arch...OK
+Running test: 25-lafiles...OK
+Running test: 30-manpages...OK
+Running test: 35-desktop...OK
+Running test: 40-newconfig...OK
+Running test: 45-doinst...OK
+Running test: 50-icons...OK
+Running test: 60-usr_info...OK
+Running test: 65-python...OK
+Running test: 70-tmp_path...OK
+Running test: 75-static_libs...OK
+Running test: 85-perl...OK
+Running test: 90-terminfo...OK
+Running test: 95-pkgconfig...OK
+=== franco-arabic-1.1.0-noarch-1_SBo.tgz: All tests passed
+sbopkglint exit 0
+usr/share/franco-arabic/index.js
+usr/share/franco-arabic/words.txt
+
+Slackware package /out/franco-arabic-1.1.0-noarch-1_SBo.tgz created.
+
