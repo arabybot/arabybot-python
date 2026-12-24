@@ -190,7 +190,7 @@ with sync_playwright() as p:
     check("through ArabyBot, with the key", got and got[0]["path"] == "/messages/template" and got[0]["key"] == "Bearer abk_test", got)
     check("the visitor's name, and what they wrote on one line", got and got[0]["body"]["variables"] == ["Sara Hassan", "sara@example.com · Delivery · Do you deliver on Friday?"], got)
     check("the template and its language", got and (got[0]["body"]["template"], got[0]["body"]["language"]) == ("website_message", "ar"), got)
-    log = pathlib.Path("/tmp/site/administrator/logs/plg_system_arabybotchat.php")
+    log = pathlib.Path("/srv/site/administrator/logs/plg_system_arabybotchat.php")
     written = log.read_text() if log.exists() else ""
     check("a refusal is written in the log", "The message to 9665…000 was not sent. ArabyBot answered HTTP 400." in written, written)
     check("without the key, the number or the message", not any(secret in written for secret in ("abk_test", "966501234000", "Friday", "sara@")), written)
@@ -222,7 +222,7 @@ with sync_playwright() as p:
     check("no error in the browser", errors == [], errors)
     browser.close()
 
-noise = [line for line in pathlib.Path("/tmp/web.log").read_text().splitlines() if "arabybot" in line.lower() and ("Warning" in line or "Notice" in line or "Deprecated" in line or "Fatal" in line)]
+noise = [line for line in pathlib.Path("/var/log/apache2/site.log").read_text().splitlines() if "arabybot" in line.lower() and ("Warning" in line or "Notice" in line or "Deprecated" in line or "Fatal" in line)]
 check("no warning from PHP", noise == [], noise[:5])
 
 print(f"{len(failed)} failed" if failed else "all passed")
