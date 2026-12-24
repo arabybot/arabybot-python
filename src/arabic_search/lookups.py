@@ -12,7 +12,7 @@ class Arabic(Transform):
     output_field = TextField()
     bilateral = True  # what is searched for gets the same spelling as the column
 
-    def as_mysql(self, compiler, connection, **extra_context):  # noqa: ARG002
+    def as_mysql(self, compiler, connection, **extra_context):
         msg = "django-arabic-search works on PostgreSQL and SQLite."
         raise NotSupportedError(msg)
 

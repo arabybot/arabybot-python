@@ -3,12 +3,12 @@ from django.db import migrations
 from arabic_search.sql import CREATE, DROP
 
 
-def create(apps, schema_editor):  # noqa: ARG001
+def create(apps, schema_editor):
     if schema_editor.connection.vendor == "postgresql":
         schema_editor.execute(CREATE)
 
 
-def drop(apps, schema_editor):  # noqa: ARG001
+def drop(apps, schema_editor):
     if schema_editor.connection.vendor == "postgresql":
         schema_editor.execute(DROP)
 

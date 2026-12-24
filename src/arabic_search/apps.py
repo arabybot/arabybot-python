@@ -6,8 +6,8 @@ from django.db.models import CharField, TextField
 def teach_sqlite(connection, **_):
     """SQLite has no stored functions, so each connection learns this one."""
     if connection.vendor == "sqlite":
-        from arabic_search.sql import NAME  # noqa: PLC0415
-        from arabic_search.text import normalize  # noqa: PLC0415
+        from arabic_search.sql import NAME
+        from arabic_search.text import normalize
 
         connection.connection.create_function(NAME, 1, normalize, deterministic=True)
 
@@ -17,7 +17,7 @@ class ArabicSearchConfig(AppConfig):
     verbose_name = "Arabic search"
 
     def ready(self):
-        from arabic_search.lookups import Arabic  # noqa: PLC0415
+        from arabic_search.lookups import Arabic
 
         CharField.register_lookup(Arabic)
         TextField.register_lookup(Arabic)

@@ -26,7 +26,7 @@ LETTERS = {
 _PAIRS = [(old, new) for new, olds in LETTERS.items() for old in olds]
 _PAIRS += [(chr(zero + digit), str(digit)) for zero in (0x660, 0x6F0, 0xFF10) for digit in range(10)]
 # Capitals, so that Ahmed is ahmed too
-_PAIRS += [(chr(code), chr(code + 32)) for code in (*range(0x41, 0x5B), *range(0xC0, 0xDF)) if code != 0xD7]  # noqa: PLR2004
+_PAIRS += [(chr(code), chr(code + 32)) for code in (*range(0x41, 0x5B), *range(0xC0, 0xDF)) if code != 0xD7]
 FROM, TO = ("".join(side) for side in zip(*_PAIRS, strict=True))
 
 _shape = re.compile(f"[{SHAPES}]")

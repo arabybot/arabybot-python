@@ -16,4 +16,4 @@ if os.environ.get("DATABASE") == "postgresql":
     text = text.replace("operations = [", "operations = [django.contrib.postgres.operations.TrigramExtension(),", 1)
     text = "import django.contrib.postgres.operations\n" + text
 file.write_text(text, encoding="utf-8")
-print(text)  # noqa: T201
+print(text)

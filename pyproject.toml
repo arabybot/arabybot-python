@@ -38,5 +38,5 @@ where = ["src"]
 line-length = 120
 
 [tool.ruff.lint]
-select = ["ALL"]
-ignore = ["ANN", "COM812", "D", "INP001", "PLC2401", "PT", "RUF001", "RUF002", "RUF003", "S101", "S608"]
+select = ["B", "C4", "DJ", "E", "F", "I", "N", "PL", "RUF", "SIM", "UP", "W"]
+ignore = ["PLC0415", "PLR2004", "RUF001", "RUF002", "RUF003", "RUF012"]

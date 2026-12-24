@@ -2,17 +2,19 @@ from django.db import connection, models
 
 from arabic_search.lookups import Arabic
 
+INDEXES = [models.Index(Arabic("name"), name="customer_name_arabic")]
+if connection.vendor == "postgresql":
+    from django.contrib.postgres.indexes import GinIndex, OpClass
+
+    INDEXES.append(GinIndex(OpClass(Arabic("name"), name="gin_trgm_ops"), name="customer_name_contains"))
+
 
 class Customer(models.Model):
     name = models.CharField(max_length=100)
     notes = models.TextField(blank=True)
 
     class Meta:
-        indexes = [models.Index(Arabic("name"), name="customer_name_arabic")]
-        if connection.vendor == "postgresql":
-            from django.contrib.postgres.indexes import GinIndex, OpClass
-
-            indexes.append(GinIndex(OpClass(Arabic("name"), name="gin_trgm_ops"), name="customer_name_contains"))
+        indexes = INDEXES
 
     def __str__(self):
         return self.name

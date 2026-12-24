@@ -98,9 +98,9 @@ class Index(TransactionTestCase):
 
     @postgresql
     def test_full_text(self):
-        from django.contrib.postgres.search import SearchQuery, SearchVector  # noqa: PLC0415
+        from django.contrib.postgres.search import SearchQuery, SearchVector
 
-        from arabic_search.lookups import Arabic  # noqa: PLC0415
+        from arabic_search.lookups import Arabic
 
         Customer.objects.create(name="خبر", notes="افتتاح المدرسة الجديدة في القاهرة")
         found = Customer.objects.annotate(words=SearchVector(Arabic("notes"), config="arabic"))

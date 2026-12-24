@@ -65,7 +65,7 @@ jobs:
         with:
           python-version: "3.13"
       - run: pip install build twine ruff
-      - run: ruff check . && ruff format --check .
+      - run: ruff check . && ruff format --diff .
       - run: python -m build && twine check --strict dist/*
       - uses: actions/upload-artifact@v7
         with:
