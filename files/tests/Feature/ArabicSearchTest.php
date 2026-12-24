@@ -11,8 +11,15 @@ class ArabicSearchTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_old_rows_are_filled(): void
+    {
+        $this->assertSame('احمد القديم', Customer::sole()->name_plain);
+    }
+
     public function test_every_spelling_finds_the_same_people(): void
     {
+        Customer::query()->delete();
+
         foreach (['أحمد علي', 'احمد على', 'أحْمَد عليّ', 'فاطمة سعيد', 'خصم 100%'] as $name) {
             Customer::create(['name' => $name]);
         }
@@ -25,6 +32,8 @@ class ArabicSearchTest extends TestCase
         $this->assertSame(1, Customer::named('١٠٠%')->count());
         $this->assertSame(0, Customer::named('_')->count());
 
+        $plan = DB::select("explain select * from customers where name_plain like 'احمد%'")[0];
+        fwrite(STDERR, "\nprefix plan: ".json_encode($plan)."\n");
         fwrite(STDERR, "\n".DB::selectOne('select version() v')->v.' plain like: '
             .Customer::whereLike('name', '%احمد%')->pluck('name')->implode(' | ').' ; equal: '
             .Customer::where('name', 'احمد علي')->pluck('name')->implode(' | ')."\n");
@@ -32,6 +41,7 @@ class ArabicSearchTest extends TestCase
 
     public function test_a_changed_name_is_found(): void
     {
+        Customer::query()->delete();
         $customer = Customer::create(['name' => 'منى']);
         $customer->update(['name' => 'هُدى']);
 

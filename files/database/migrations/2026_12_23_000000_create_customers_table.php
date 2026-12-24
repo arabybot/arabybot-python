@@ -11,8 +11,8 @@ return new class extends Migration
         Schema::create('customers', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('name_plain')->index();
             $table->timestamps();
         });
+        Illuminate\Support\Facades\DB::table('customers')->insert(['name' => 'أحمد القديم']);
     }
 };
