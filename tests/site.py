@@ -22,8 +22,13 @@ def sql(query):
     return done.stdout.strip()
 
 
-def clean_cache():
-    subprocess.run(["sudo", "-u", "www-data", "php", "cli/joomla.php", "cache:clean"], cwd="/srv/site", check=True, capture_output=True)
+def make_arabic(page, client):
+    """The default language of the site (0) or of the administrator (1), chosen where an owner chooses it."""
+    page.goto(f"{SITE}/administrator/index.php?option=com_languages&view=installed&client={client}")
+    page.wait_for_load_state("networkidle")
+    page.locator("input[type=radio][name=cid][value='ar-AA']").check()
+    page.evaluate("Joomla.submitbutton('installed.setDefault')")
+    page.wait_for_selector("joomla-alert")
 
 
 def sent():
@@ -212,8 +217,7 @@ with sync_playwright() as p:
     check("no more than the owner allows in an hour", len(sent()) == 4 and "The limit of 4 messages an hour is reached." in log.read_text(), (len(sent()), log.read_text()))
 
     # ---- in Arabic
-    sql("""UPDATE j_extensions SET params = JSON_SET(params, '$.site', 'ar-AA') WHERE element = 'com_languages'""")
-    clean_cache()
+    make_arabic(admin, 0)
     save(alerts="0")
     visitor.goto(SITE)
     button = visitor.locator(".arabybot-chat")
@@ -221,8 +225,7 @@ with sync_playwright() as p:
     check("and in the left corner", visitor.evaluate("document.documentElement.dir") == "rtl" and button.bounding_box()["x"] <= 20, button.bounding_box())
     check("an Arabic message", message(button.get_attribute("href")).startswith("مرحبًا، أكتب إليكم بخصوص "), button.get_attribute("href"))
     visitor.screenshot(path=SHOTS / "7-arabic.png")
-    sql("""UPDATE j_extensions SET params = JSON_SET(params, '$.administrator', 'ar-AA') WHERE element = 'com_languages'""")
-    clean_cache()
+    make_arabic(admin, 1)
     admin.goto(settings)
     admin.wait_for_load_state("networkidle")
     admin.screenshot(path=SHOTS / "8-settings-ar.png", full_page=True)
