@@ -38,9 +38,9 @@ def quoted(text):
 def dress(name, line, menu, articles):
     """Gives the empty site the pages of a small shop, for the pictures in the readme."""
     sql("DELETE FROM j_content; DELETE FROM j_content_frontpage; DELETE FROM j_workflow_associations; DELETE FROM j_menu WHERE type = 'url' AND client_id = 0")
-    sql("UPDATE j_modules SET published = 0 WHERE module IN ('mod_login', 'mod_breadcrumbs') AND client_id = 0; UPDATE j_modules SET position = 'menu', showtitle = 0 WHERE module = 'mod_menu' AND client_id = 0")
+    sql("UPDATE j_modules SET published = 0 WHERE module IN ('mod_login', 'mod_breadcrumbs') AND client_id = 0; UPDATE j_modules SET position = 'menu', showtitle = 0, params = JSON_SET(params, '$.layout', 'cassiopeia:dropdown-metismenu') WHERE module = 'mod_menu' AND client_id = 0")
     sql(f"UPDATE j_template_styles SET params = JSON_SET(COALESCE(NULLIF(params, ''), '{{}}'), '$.brand', '1', '$.siteTitle', {quoted(name)}, '$.siteDescription', {quoted(line)}) WHERE template = 'cassiopeia'")
-    sql(f"UPDATE j_menu SET title = {quoted(menu[0])}, params = JSON_SET(params, '$.show_page_heading', '0') WHERE home = 1 AND client_id = 0")
+    sql(f"UPDATE j_menu SET title = {quoted(menu[0])}, params = JSON_SET(params, '$.show_page_heading', '0', '$.show_category', '0', '$.show_publish_date', '0', '$.show_hits', '0', '$.show_author', '0', '$.info_block_show_title', '0', '$.link_titles', '0') WHERE home = 1 AND client_id = 0")
     for i, title in enumerate(menu[1:]):
         sql(f"INSERT INTO j_menu (menutype, title, alias, note, path, link, type, published, parent_id, level, component_id, browserNav, access, img, template_style_id, params, lft, rgt, home, language, client_id) VALUES ('mainmenu', {quoted(title)}, 'm{i}', '', 'm{i}', '#', 'url', 1, 1, 1, 0, 0, 1, '', 0, '{{}}', {900 + 2 * i}, {901 + 2 * i}, 0, '*', 0)")
     for i, (title, text) in enumerate(articles, 1):
@@ -243,7 +243,7 @@ with sync_playwright() as p:
     check("and in the left corner", visitor.evaluate("document.documentElement.dir") == "rtl" and button.bounding_box()["x"] <= 20, button.bounding_box())
     check("an Arabic message", message(button.get_attribute("href")).startswith("مرحبًا، أكتب إليكم بخصوص "), button.get_attribute("href"))
     visitor.screenshot(path=SHOTS / "7-arabic.png")
-    shop = browser.new_context(viewport={"width": 960, "height": 600}, device_scale_factor=2).new_page()
+    shop = browser.new_context(viewport={"width": 1040, "height": 650}, device_scale_factor=2).new_page()
     dress("Nile Oud", "Ouds made by hand in Cairo", ["Home", "Ouds", "Repairs", "Visit us"], [
         ("Three new ouds in walnut", "Finished this week: a walnut bowl of 21 ribs, a spruce face and ebony pegs. Each comes with a case and a spare set of strings. Come and play them in the workshop, or ask us for a recording."),
         ("Repairs take a week", "Loose ribs, a cracked face or worn pegs. Send us a photo first and we tell you what it costs."),
