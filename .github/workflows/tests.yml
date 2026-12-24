@@ -42,8 +42,9 @@ jobs:
           cat search/views.py >> /tmp/r/start-views.txt
           for c in "sqlite -" "postgres simple" "postgres arabic" "mariadb -"; do set -- $c; for a in plain fixed; do
             rm -f db.sqlite3; export DB=$1 CONFIG=$2 WAY=$a
-            python look.py > "/tmp/r/$1-$2-$a.txt" 2>&1; echo "$c $a exit $?"; tail -4 "/tmp/r/$1-$2-$a.txt"; done
-            WAY=fixed python manage.py makemigrations magazine > /dev/null; WAY=fixed python manage.py test > "/tmp/r/$1-$2-tests.txt" 2>&1; echo "tests $c exit $?"; done
+            cp magazine/models.py /tmp/m.py; [ $a = plain ] && sed -i '/Field("arabic_text")/d' magazine/models.py
+            python look.py > "/tmp/r/$1-$2-$a.txt" 2>&1; echo "$c $a exit $?"; tail -4 "/tmp/r/$1-$2-$a.txt"; cp /tmp/m.py magazine/models.py; done
+            WAY=fixed python manage.py makemigrations magazine > /dev/null; [ $1 = mariadb ] && sed -i 's/TestCase/TransactionTestCase/; /TransactionTestCase$/!s/(TestCase)/(TransactionTestCase)/' magazine/tests.py; WAY=fixed python manage.py test > "/tmp/r/$1-$2-tests.txt" 2>&1; echo "tests $c exit $?"; done
       - if: always()
         run: |
           cd /tmp/r && git init -q -b p && git add -A && git -c user.name=t -c user.email=t@example.com commit -q -m report

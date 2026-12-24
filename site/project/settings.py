@@ -7,7 +7,7 @@ INSTALLED_APPS = ["magazine", "search", "wagtail.contrib.forms", "wagtail.contri
 MIDDLEWARE = ["django.contrib.sessions.middleware.SessionMiddleware", "django.middleware.common.CommonMiddleware", "django.contrib.auth.middleware.AuthenticationMiddleware", "django.contrib.messages.middleware.MessageMiddleware"]
 TEMPLATES = [{"BACKEND": "django.template.backends.django.DjangoTemplates", "APP_DIRS": True, "OPTIONS": {"context_processors": ["django.template.context_processors.request", "django.contrib.auth.context_processors.auth", "django.contrib.messages.context_processors.messages"]}}]
 DB = os.environ.get("DB", "sqlite")
-if DB == "postgres": DATABASES = {"default": {"ENGINE": "django.db.backends.postgresql", "NAME": "trial", "USER": "postgres", "PASSWORD": "trial", "HOST": "127.0.0.1"}}
+if DB == "postgres": INSTALLED_APPS.append("django.contrib.postgres"); DATABASES = {"default": {"ENGINE": "django.db.backends.postgresql", "NAME": "trial", "USER": "postgres", "PASSWORD": "trial", "HOST": "127.0.0.1"}}
 elif DB == "mariadb":
     import pymysql; pymysql.version_info = (2, 2, 7, "final", 0); pymysql.install_as_MySQLdb()
     DATABASES = {"default": {"ENGINE": "django.db.backends.mysql", "NAME": "trial", "USER": "root", "PASSWORD": "trial", "HOST": "127.0.0.1", "OPTIONS": {"charset": "utf8mb4"}}}

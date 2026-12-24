@@ -1,5 +1,3 @@
-import os
-
 from wagtail.blocks import CharBlock, RichTextBlock
 from wagtail.fields import RichTextField, StreamField
 from wagtail.models import Page
@@ -17,12 +15,9 @@ class ArticlePage(Page):
 
     search_fields = Page.search_fields + [
         index.SearchField("body"),
+        index.SearchField("arabic_text"),
+        index.AutocompleteField("arabic_text"),
     ]
-    if os.environ.get("WAY") == "fixed":
-        search_fields += [
-            index.SearchField("arabic_text"),
-            index.AutocompleteField("arabic_text"),
-        ]
 
 
 class StoryPage(Page):
