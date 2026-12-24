@@ -90,7 +90,6 @@
 					type="checkboxes"
 					label="PLG_SYSTEM_ARABYBOTCHAT_DAYS"
 					default="1,2,3,4,5,6,7"
-					filter="intarray"
 				>
 					<option value="1">MONDAY</option>
 					<option value="2">TUESDAY</option>

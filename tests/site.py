@@ -22,6 +22,10 @@ def sql(query):
     return done.stdout.strip()
 
 
+def clean_cache():
+    subprocess.run(["sudo", "-u", "www-data", "php", "cli/joomla.php", "cache:clean"], cwd="/srv/site", check=True, capture_output=True)
+
+
 def sent():
     kept = pathlib.Path("/tmp/sent.json")
     return json.loads(kept.read_text()) if kept.exists() else []
@@ -79,6 +83,7 @@ with sync_playwright() as p:
     check("no button with a number that is not full", visitor.locator(".arabybot-chat").count() == 0)
 
     save(number="+20 100 123 4567")
+    admin.wait_for_timeout(1000)
     admin.screenshot(path=SHOTS / "1-settings.png", full_page=True)
     names = admin.locator("joomla-tab-element, [role=tab]").all_inner_texts()
     body = admin.content()
@@ -115,12 +120,12 @@ with sync_playwright() as p:
     check("nothing is loaded from elsewhere", outside == [], outside)
 
     # ---- the owner's own words, and hours
-    save(message="Order from {title} ({url}) & \"more\"", label="Ask <Nour>", side="left", color="#25d366")
+    save(message="Order from {title} ({url}) & \"more\"", label="Ask Nour & Sons", side="left", color="#25d366")
     visitor.goto(SITE + "/index.php?option=com_users&view=login")
     button = visitor.locator(".arabybot-chat")
     link = button.get_attribute("href")
     check("the page's name and address", message(link).startswith(f"Order from {visitor.title()} ({SITE}/") and message(link).endswith(') & "more"'), message(link))
-    check("words are shown as written", button.inner_text().strip() == "Ask <Nour>", button.inner_text())
+    check("words are shown as written", button.inner_text().strip() == "Ask Nour & Sons", button.inner_text())
     check("in the left corner", button.bounding_box()["x"] <= 20, button.bounding_box())
     check("black words on a light colour", button.evaluate("b => getComputedStyle(b).color") == "rgb(0, 0, 0)")
 
@@ -141,6 +146,8 @@ with sync_playwright() as p:
     check("closed today: a note with the next opening", f"We answer from {name} 09:00" in visitor.locator(".arabybot-chat").inner_text(), visitor.locator(".arabybot-chat").inner_text())
     visitor.screenshot(path=SHOTS / "6-closed.png")
     save(outside="hide")
+    kept = admin.evaluate("[...document.querySelectorAll(`[name='jform[params][days][]']:checked`)].map(d => Number(d.value))")
+    check("a later save keeps the days", kept == [other], kept)
     visitor.goto(SITE)
     check("closed today: no button when the owner chose so", visitor.locator(".arabybot-chat").count() == 0)
     save(outside="note")
@@ -149,14 +156,14 @@ with sync_playwright() as p:
     home = sql("SELECT id FROM j_menu WHERE home = 1 AND client_id = 0 LIMIT 1")
     admin.goto(settings)
     admin.wait_for_load_state("networkidle")
-    admin.evaluate("id => { const f = document.querySelector(`[name='jform[params][without][]']`); [...f.options].forEach(o => o.selected = o.value === id) }", home)
+    admin.evaluate("id => { const f = document.querySelector(`[name='jform[params][without][]']`); f.closest('joomla-field-fancy-select').choicesInstance.setChoiceByValue(id) }", home)
     admin.evaluate("Joomla.submitbutton('plugin.apply')")
     admin.wait_for_selector("joomla-alert")
     visitor.goto(SITE)
     check("not on a page the owner took out", visitor.locator(".arabybot-chat").count() == 0, sql("SELECT params FROM j_extensions WHERE element = 'arabybotchat'"))
     admin.goto(settings)
     admin.wait_for_load_state("networkidle")
-    admin.evaluate("() => { const f = document.querySelector(`[name='jform[params][without][]']`); [...f.options].forEach(o => o.selected = false) }")
+    admin.evaluate("() => { const f = document.querySelector(`[name='jform[params][without][]']`); f.closest('joomla-field-fancy-select').choicesInstance.removeActiveItems() }")
     admin.evaluate("Joomla.submitbutton('plugin.apply')")
     admin.wait_for_selector("joomla-alert")
 
@@ -206,6 +213,7 @@ with sync_playwright() as p:
 
     # ---- in Arabic
     sql("""UPDATE j_extensions SET params = JSON_SET(params, '$.site', 'ar-AA') WHERE element = 'com_languages'""")
+    clean_cache()
     save(alerts="0")
     visitor.goto(SITE)
     button = visitor.locator(".arabybot-chat")
@@ -214,6 +222,7 @@ with sync_playwright() as p:
     check("an Arabic message", message(button.get_attribute("href")).startswith("مرحبًا، أكتب إليكم بخصوص "), button.get_attribute("href"))
     visitor.screenshot(path=SHOTS / "7-arabic.png")
     sql("""UPDATE j_extensions SET params = JSON_SET(params, '$.administrator', 'ar-AA') WHERE element = 'com_languages'""")
+    clean_cache()
     admin.goto(settings)
     admin.wait_for_load_state("networkidle")
     admin.screenshot(path=SHOTS / "8-settings-ar.png", full_page=True)
