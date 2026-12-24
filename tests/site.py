@@ -52,12 +52,13 @@ with sync_playwright() as p:
         check(f'{lang}: the open one is not repeated', q.locator('.latest h1 a').get_attribute('href') not in [a.get_attribute('href') for a in q.locator('.entry h2 a').all()])
         check(f'{lang}: one first heading', q.locator('h1').count() == 1, q.locator('h1').count())
         check(f'{lang}: the featured post is stamped', q.locator('.urgent').count() == 1)
-        check(f'{lang}: the title stands on strips of tape', q.evaluate("document.querySelector('.tape').getClientRects().length") >= 1)
+        edge = q.evaluate("""() => { const t = document.querySelector('.tape'), h = t.closest('h1'), b = h.getBoundingClientRect(), s = getComputedStyle(h), rtl = s.direction == 'rtl', at = rtl ? b.right - parseFloat(s.paddingRight) : b.left + parseFloat(s.paddingLeft); return [...t.getClientRects()].map(r => Math.round((rtl ? r.right : r.left) - at)); }""")
+        check(f'{lang}: every strip of the title starts at the edge', edge and not any(edge), edge)
         check(f'{lang}: the current menu entry is marked', q.locator('.menu .nav-current, .menu [aria-current]').count() == 1)
         picture(q, f'{lang}-home')
 
         for path, name in (('/price/', 'price'), ('/morse/', 'morse'), ('/cards/', 'cards'), ('/codes/', 'members'), ('/habits/', 'habits'), ('/last/', 'plain'),
-                           ('/about/', 'about'), ('/tag/wire/', 'tag'), ('/author/barqiya/', 'author'), ('/page/2/', 'second'), ('/nothing-here/', 'missing')):
+                           ('/about/', 'about'), ('/tag/wire/', 'tag'), ('/author/office/', 'author'), ('/page/2/', 'second'), ('/nothing-here/', 'missing')):
             for width in (1366, 390):
                 q = page(width, lang, path)
                 want = 404 if name == 'missing' else 200
@@ -69,7 +70,7 @@ with sync_playwright() as p:
                     check(f'{lang}: the last box counts the words', bool(re.fullmatch('[0-9٠-٩]{2,3}', boxes[3])) and q.locator('.head .length dt').inner_text() in ('الكلمات', 'Words'), boxes)
                     check(f'{lang}: one kind of digits', not (re.search('[0-9]', ''.join(boxes)) and re.search('[٠-٩]', ''.join(boxes))), boxes)
                     reply = q.locator('a[data-number]').get_attribute('href')
-                    check(f'{lang}: the reply goes to the number, in digits', reply.startswith('https://wa.me/201039125228?text=%'), reply)
+                    check(f'{lang}: the reply goes to the number, in digits', reply.startswith('https://wa.me/201039125228?text=') and len(reply) > 45, reply)
                     forward = q.locator('.sheet .actions a.line').get_attribute('href')
                     check(f'{lang}: the forwarded text ends with the address of the post', forward.endswith('/price/'), forward)
                     stop = q.evaluate("getComputedStyle(document.querySelector('.text hr'), '::after').content")

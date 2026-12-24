@@ -103,12 +103,14 @@ main { max-width: calc(var(--wide) + 2.5rem); margin-inline: auto; padding-inlin
 .fields a:hover { text-decoration: underline; }
 .message { position: relative; padding: clamp(1.8rem, 4.5vw, 3.4rem) var(--pad) clamp(2rem, 4.5vw, 3.2rem); }
 .tape {
-    display: inline; padding: .14em .5em .2em; background: var(--tape); color: var(--on-tape); text-decoration: none;
+    /* the sides are shadows and not padding: with padding, a line that breaks in a right-to-left title moves away from the edge in Chrome */
+    --strip: var(--tape); display: inline; padding: .14em 0 .2em; background: var(--strip); color: var(--on-tape); text-decoration: none;
+    box-shadow: .5em 0 0 var(--strip), -.5em 0 0 var(--strip);
     -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
 [dir="rtl"] .tape { padding-block: .02em .1em; }
-a.tape:hover { background: var(--stamp); color: var(--on-stamp); }
-.message h1 { max-width: 24em; font-size: clamp(1.45rem, 1rem + 2vw, 2.4rem); line-height: 1.72; }
+a.tape:hover { --strip: var(--stamp); color: var(--on-stamp); }
+.message h1 { max-width: 24em; padding-inline: .5em; text-wrap: balance; font-size: clamp(1.45rem, 1rem + 2vw, 2.4rem); line-height: 1.72; }
 [dir="rtl"] .message h1 { font-size: clamp(1.6rem, 1.05rem + 2.4vw, 2.7rem); line-height: 1.95; }
 .lead { max-width: 34em; margin-top: 1.2rem; font-size: 1.1875rem; line-height: 1.75; }
 [dir="rtl"] .lead { line-height: 1.95; }
@@ -179,7 +181,7 @@ figcaption { margin-top: .65rem; color: var(--soft); font-size: 1rem; line-heigh
 .text blockquote.kg-blockquote-alt { padding: .6rem 0; border: 0; color: var(--stamp); font: 700 1.3em/1.7 var(--title); text-align: center; }
 /* Telegrams had no full stop: the word itself was sent */
 .text hr { height: auto; margin-block: 2.4em; border: 0; text-align: center; }
-.text hr::after { content: "STOP"; display: inline-block; padding: .1em .9em; background: var(--form); font: 700 1em/1.8 var(--mono); }
+.text hr::after { content: "STOP"; display: inline-block; padding: .1em .9em; background: var(--form); color: var(--ink); font: 700 1em/1.8 var(--mono); }
 :lang(ar) .text hr::after { content: "قف"; }
 .text :is(code, kbd) { padding: .1em .35em; background: var(--desk); font: .88em/1.6 "Tape Latin", ui-monospace, monospace; direction: ltr; unicode-bidi: isolate; }
 .text pre { overflow-x: auto; padding: 1.1rem 1.3rem; background: var(--desk); direction: ltr; text-align: left; line-height: 1.6; }
@@ -278,6 +280,7 @@ figcaption { margin-top: .65rem; color: var(--soft); font-size: 1rem; line-heigh
 }
 @media (max-width: 48rem) {
     .fields { grid-template-columns: 1fr 1fr; }
+    .fields dd { font-size: .9375rem; }
     .fields > div:nth-child(odd) { border-inline-start: 0; padding-inline-start: var(--pad); }
     .fields > div:nth-child(n + 3) { border-top: 1.5px solid var(--stamp); }
     .latest .message { grid-template-columns: 1fr; min-height: 0; }
