@@ -9,7 +9,7 @@ elif settings.DB == "mariadb":
     with connection.cursor() as c: c.execute("DROP DATABASE trial"); c.execute("CREATE DATABASE trial CHARACTER SET utf8mb4"); 
     connection.close()
 call_command("makemigrations", "magazine", verbosity=0); call_command("migrate", verbosity=0)
-from arabic_search import normalize
+from magazine.words import arabic_words
 from magazine.models import ArticlePage
 from wagtail.models import Page
 root = Page.objects.get(depth=1)
@@ -19,13 +19,19 @@ for k, title, body in T: root.add_child(instance=ArticlePage(title=title, slug=k
 call_command("update_index", verbosity=0)
 fixed = os.environ["WAY"] == "fixed"
 Q = [("احمد", "a"), ("أحمد", "a"), ("ولد", "a"), ("مدرسة", "bc"), ("مدرسه", "bc"), ("المدرسة", "bc"), ("القاهره", "b"), ("2026", "b"), ("مصطفي", "d"), ("الايمان", "d"), ("ادارة", "e"), ("اداره الاعمال", "e"), ("رساله", "f"), ("المؤلف", "f"), ("شركة", "e")]
-right = 0
-for q, want in Q:
-    s = normalize(q) if fixed else q
-    got = "".join(sorted(p.slug for p in Page.objects.search(s)))
-    right += got == "".join(sorted(want)); print("ok  " if got == want else "MISS", q, "| wanted", want, "| got", got or "-")
-print("RIGHT", right, "of", len(Q))
-for q in ("احم", "مدر", "المدر", "ادار"):
-    s = normalize(q) if fixed else q
-    try: print("autocomplete", q, "".join(sorted(p.slug for p in Page.objects.autocomplete(s))) or "-")
-    except Exception as e: print("autocomplete", q, type(e).__name__, e)
+for name, change in (("typed", lambda q: q), ("changed", arabic_words)):
+    if name == "changed" and not fixed: continue
+    right = 0
+    for q, want in Q:
+        got = "".join(sorted(p.slug for p in Page.objects.search(change(q)))); right += got == want
+        if got != want: print(name, "MISS", q, "| wanted", want, "| got", got or "-")
+    print(name, "RIGHT", right, "of", len(Q))
+    print(name, "autocomplete", [(q, "".join(sorted(p.slug for p in Page.objects.autocomplete(change(q)))) or "-") for q in ("احم", "أحم", "مدر", "المدر", "ادار", "القاهره")])
+print("wrong ones", [(q, "".join(sorted(p.slug for p in Page.objects.search(arabic_words(q) if fixed else q))) or "-") for q in ("محمد", "درس", "كتب", "بيت", "قهر")])
+from django.contrib.auth import get_user_model
+from django.test import Client
+u = get_user_model().objects.create_superuser("a", "a@example.com", "a"); c = Client(HTTP_HOST="localhost"); c.force_login(u)
+import re
+for q in ("احمد", "أحمد", "مدرسه", "رساله"):
+    r = c.get("/admin/pages/search/", {"q": q}); h = r.content.decode()
+    print("admin box", q, r.status_code, "".join(k for k, title, b in T if title in h) or "-")
