@@ -18,7 +18,7 @@
     "build": "wrangler pages functions build --plugin --outdir=dist",
     "prepare": "npm run build",
     "types": "tsc --noEmit",
-    "test": "node --test test/"
+    "test": "node --test \"test/*.test.mjs\""
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^4.0.0",
