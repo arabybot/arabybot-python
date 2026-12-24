@@ -1,0 +1,11 @@
+typed MISS القاهره | wanted b | got -
+typed MISS الايمان | wanted d | got -
+typed RIGHT 13 of 15
+typed autocomplete [('احم', 'a'), ('أحم', 'a'), ('مدر', 'bc'), ('المدر', 'c'), ('ادار', 'e'), ('القاهره', '-')]
+changed RIGHT 15 of 15
+changed autocomplete [('احم', 'a'), ('أحم', 'a'), ('مدر', 'bc'), ('المدر', 'bc'), ('ادار', 'e'), ('القاهره', 'b')]
+wrong ones [('محمد', '-'), ('درس', '-'), ('كتب', 'f'), ('بيت', '-'), ('قهر', '-')]
+admin box احمد 200 a
+admin box أحمد 200 a
+admin box مدرسه 200 bc
+admin box رساله 200 f
