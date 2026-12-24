@@ -1,0 +1,80 @@
+
+[1m[37mError ID:[39m[22m
+    [90m6d5bb61f-c441-4252-bcfa-78f984a2cf0b[39m
+
+[1m[37mError Code: [39m[22m
+    [90mIMAGE_SIZE_URL[39m
+
+[90m----------------------------------------[39m
+
+[90mHTTPError: Request failed with status code 404 (Not Found): GET https://arabybot.com/demo/barqiya/favicon.ico
+    at /var/lib/ghost/versions/6.85.0/core/server/lib/image/image-size.js:250:13
+    at Request._onResponseBase (file:///var/lib/ghost/versions/6.85.0/node_modules/.pnpm/got@16.3.2/node_modules/got/dist/source/core/index.js:1372:31)
+    at Request._onResponse (file:///var/lib/ghost/versions/6.85.0/node_modules/.pnpm/got@16.3.2/node_modules/got/dist/source/core/index.js:1491:24)
+    at ClientRequest.<anonymous> (file:///var/lib/ghost/versions/6.85.0/node_modules/.pnpm/got@16.3.2/node_modules/got/dist/source/core/index.js:1516:23)
+    at Object.onceWrapper (node:events:634:26)
+    at ClientRequest.emit (node:events:531:35)
+    at HTTPParser.parserOnIncomingClient (node:_http_client:780:27)
+    at HTTPParser.parserOnHeadersComplete (node:_http_common:125:17)
+    at TLSSocket.socketOnData (node:_http_client:615:22)
+    at TLSSocket.emit (node:events:519:28)
+    at addChunk (node:internal/streams/readable:561:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+    at Readable.push (node:internal/streams/readable:392:5)
+    at TLSWrap.onStreamRead (node:internal/stream_base_commons:189:23)[39m
+[39m
+[2026-12-24 22:37:25] [36mINFO[39m "GET /demo/barqiya/author/office/page/2/" [32m200[39m 43ms
+[2026-12-24 22:37:25] [36mINFO[39m "GET /demo/barqiya/en" [36m301[39m 1ms
+[2026-12-24 22:37:28] [36mINFO[39m "GET /demo/barqiya/public/member-attribution.min.js?v=AKG4hWena9j3yX3I" [32m200[39m 0ms
+[2026-12-24 22:37:28] [36mINFO[39m "GET /demo/barqiya/members/api/comments/counts/" [32m200[39m 1ms
+[2026-12-24 22:37:28] [36mINFO[39m "GET /demo/barqiya/public/comment-counts.min.js?v=oFYkaGLdiMqB8VN9" [32m200[39m 1ms
+[2026-12-24 22:37:28] [36mINFO[39m "GET /demo/barqiya/public/cards.min.css?v=cxfuODurji2bBYMs" [32m200[39m 1ms
+[2026-12-24 22:37:28] [36mINFO[39m "GET /demo/barqiya/public/cards.min.js?v=mLGdiz8Ij-Hk3ydN" [32m200[39m 0ms
+[2026-12-24 22:37:28] [36mINFO[39m "GET /demo/barqiya/assets/css/screen.css?v=Ouo9HMtX90xKN7Ti" [32m200[39m 1ms
+[2026-12-24 22:37:28] [36mINFO[39m "GET /demo/barqiya/assets/fonts/ibm-plex-sans-latin-ext.woff2?v=0WDiCSCuTWVWUY01" [32m200[39m 1ms
+[2026-12-24 22:37:28] [36mINFO[39m "GET /demo/barqiya/assets/fonts/ibm-plex-sans-latin.woff2?v=4ikehCz1rxZxIqIo" [32m200[39m 0ms
+[2026-12-24 22:37:28] [36mINFO[39m "GET /demo/barqiya/assets/fonts/ibm-plex-sans-arabic-600.woff2?v=FnNKWtsnsPNj5WbL" [32m200[39m 1ms
+[2026-12-24 22:37:28] [36mINFO[39m "GET /demo/barqiya/assets/fonts/ibm-plex-sans-arabic-400.woff2?v=YBDn_Q3OXVJ1g5UX" [32m200[39m 1ms
+[2026-12-24 22:37:28] [36mINFO[39m "GET /demo/barqiya/assets/fonts/ibm-plex-mono-latin-400.woff2?v=fO1TQgeEyTzszLfC" [32m200[39m 1ms
+[2026-12-24 22:37:28] [36mINFO[39m "GET /demo/barqiya/assets/fonts/ibm-plex-mono-latin-ext-600.woff2?v=kgOTj9Iwz0bZnmP5" [32m200[39m 1ms
+[2026-12-24 22:37:28] [36mINFO[39m "GET /demo/barqiya/assets/fonts/ibm-plex-mono-latin-600.woff2?v=zsuPC8WLmWqCi8Ci" [32m200[39m 0ms
+[2026-12-24 22:37:28] [36mINFO[39m "GET /demo/barqiya/assets/fonts/kawkab-mono-arabic-400.woff2?v=2FMkDcp3K2Lozui9" [32m200[39m 1ms
+[2026-12-24 22:37:28] [36mINFO[39m "GET /demo/barqiya/assets/fonts/kawkab-mono-arabic-700.woff2?v=I1zvhKm2VJiLPOP6" [32m200[39m 0ms
+[2026-12-24 22:37:28] [36mINFO[39m "GET /demo/barqiya/content/images/size/w960/2026/12/key.jpg" [32m200[39m 83ms
+[2026-12-24 22:37:28] [36mINFO[39m "GET /demo/barqiya/content/images/size/w1200/2026/12/key.jpg" [32m200[39m 108ms
+[2026-12-24 22:37:29] [36mINFO[39m "GET /demo/barqiya/price.md" [32m200[39m 16ms
+[2026-12-24 22:37:29] [36mINFO[39m "GET /demo/barqiya/content/images/size/w960/2026/12/form.jpg" [32m200[39m 140ms
+[2026-12-24 22:37:29] [36mINFO[39m "GET /demo/barqiya/content/images/size/w1200/2026/12/form.jpg" [32m200[39m 185ms
+[2026-12-24 22:37:29] [36mINFO[39m "GET /demo/barqiya/habits.md" [32m200[39m 10ms
+[2026-12-24 22:37:29] [36mINFO[39m "GET /demo/barqiya/content/images/size/w960/2026/12/telegram.jpg" [32m200[39m 121ms
+[2026-12-24 22:37:29] [36mINFO[39m "GET /demo/barqiya/stop.md" [32m200[39m 8ms
+[2026-12-24 22:37:29] [36mINFO[39m "GET /demo/barqiya/content/images/size/w960/2026/12/knob.jpg" [32m200[39m 35ms
+[2026-12-24 22:37:29] [36mINFO[39m "GET /demo/barqiya/morse.md" [32m200[39m 11ms
+[2026-12-24 22:37:29] [36mINFO[39m "GET /demo/barqiya/content/images/size/w960/2026/12/cable.jpg" [32m200[39m 77ms
+[2026-12-24 22:37:29] [36mINFO[39m "GET /demo/barqiya/content/images/2026/12/cable.jpg" [32m200[39m 2ms
+[2026-12-24 22:37:29] [36mINFO[39m "GET /demo/barqiya/cable.md" [32m200[39m 10ms
+[2026-12-24 22:37:29] [36mINFO[39m "GET /demo/barqiya/last.md" [32m200[39m 27ms
+[2026-12-24 22:37:29] [36mINFO[39m "GET /demo/barqiya/content/images/size/w960/2026/12/tape.jpg" [32m200[39m 57ms
+[2026-12-24 22:37:29] [36mINFO[39m "GET /demo/barqiya/content/images/2026/12/tape.jpg" [32m200[39m 1ms
+[2026-12-24 22:37:29] [36mINFO[39m "GET /demo/barqiya/first.md" [32m200[39m 11ms
+[2026-12-24 22:37:29] [36mINFO[39m "GET /demo/barqiya/content/images/size/w960/2026/12/slugs.jpg" [32m200[39m 99ms
+[2026-12-24 22:37:29] [36mINFO[39m "GET /demo/barqiya/cards.md" [32m200[39m 24ms
+[2026-12-24 22:37:29] [36mINFO[39m "GET /demo/barqiya/members/api/comments/post/6b2d9dda0a075f0001149137/?limit=20&page=1" [32m200[39m 4ms
+[2026-12-24 22:37:29] [36mINFO[39m "GET /demo/barqiya/members/api/comments/post/6b2d9dda0a075f000114911a/?limit=20&page=1" [32m200[39m 4ms
+[2026-12-24 22:37:29] [36mINFO[39m "GET /demo/barqiya/members/api/comments/post/6b2d9ddb0a075f0001149142/?limit=20&page=1" [32m200[39m 4ms
+[2026-12-24 22:37:29] [36mINFO[39m "GET /demo/barqiya/members/api/comments/post/6b2d9dda0a075f0001149114/?limit=20&page=1" [32m200[39m 3ms
+[2026-12-24 22:37:29] [36mINFO[39m "GET /demo/barqiya/members/api/comments/post/6b2d9dda0a075f000114912b/?limit=20&page=1" [32m200[39m 3ms
+[2026-12-24 22:37:29] [36mINFO[39m "GET /demo/barqiya/members/api/comments/post/6b2d9dda0a075f0001149131/?limit=20&page=1" [32m200[39m 4ms
+[2026-12-24 22:37:29] [36mINFO[39m "GET /demo/barqiya/members/api/comments/post/6b2d9ddb0a075f0001149149/?limit=20&page=1" [32m200[39m 4ms
+[2026-12-24 22:37:30] [36mINFO[39m "GET /demo/barqiya/ghost/api/content/posts/?key=a2101c52ab57cc48737fc70ad2&limit=100&fields=id,slug,title,excerpt,url,updated_at,visibility" [32m200[39m 9ms
+[2026-12-24 22:37:30] [36mINFO[39m "GET /demo/barqiya/ghost/api/content/tags/?key=a2101c52ab57cc48737fc70ad2&limit=100" [32m200[39m 5ms
+[2026-12-24 22:37:30] [36mINFO[39m "GET /demo/barqiya/ghost/api/content/authors/?key=a2101c52ab57cc48737fc70ad2&limit=100" [32m200[39m 5ms
+[2026-12-24 22:37:30] [36mINFO[39m "GET /demo/barqiya/ghost/api/content/settings/?key=a2101c52ab57cc48737fc70ad2&" [32m200[39m 3ms
+[2026-12-24 22:37:30] [36mINFO[39m "GET /demo/barqiya/ghost/api/content/tiers/?key=a2101c52ab57cc48737fc70ad2&include=monthly_price,yearly_price,benefits&limit=100" [32m200[39m 3ms
+[2026-12-24 22:37:30] [36mINFO[39m "GET /demo/barqiya/ghost/api/content/newsletters/?key=a2101c52ab57cc48737fc70ad2&limit=100" [32m200[39m 4ms
+[2026-12-24 22:37:30] [36mINFO[39m "GET /demo/barqiya/ghost/api/content/offers/?key=a2101c52ab57cc48737fc70ad2&" [33m404[39m 1ms
+[2026-12-24 22:37:30] [36mINFO[39m "GET /demo/barqiya/ghost/api/content/search-index/posts/?key=a2101c52ab57cc48737fc70ad2&limit=100" [32m200[39m 7ms
+[2026-12-24 22:37:30] [36mINFO[39m "GET /demo/barqiya/ghost/api/content/search-index/tags/?key=a2101c52ab57cc48737fc70ad2&limit=100" [32m200[39m 8ms
+[2026-12-24 22:37:30] [36mINFO[39m "GET /demo/barqiya/ghost/api/content/search-index/authors/?key=a2101c52ab57cc48737fc70ad2&limit=100" [32m200[39m 5ms
+[2026-12-24 22:37:30] [36mINFO[39m "GET /demo/barqiya/members/api/comments/post/6b2d9dda0a075f0001149120/?limit=20&page=1" [32m200[39m 3ms
+[2026-12-24 22:37:30] [36mINFO[39m "GET /demo/barqiya/members/api/comments/post/6b2d9dda0a075f000114913c/?limit=20&page=1" [32m200[39m 3ms

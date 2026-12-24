@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scheme-light paper-green ink-violet">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dot and dash: the Arabic letters in Morse code</title>
+
+    <link rel="preload" href="/demo/barqiya/en/assets/fonts/ibm-plex-mono-latin-600.woff2?v=zsuPC8WLmWqCi8Ci" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/demo/barqiya/en/assets/fonts/ibm-plex-sans-latin.woff2?v=4ikehCz1rxZxIqIo" as="font" type="font/woff2" crossorigin>
+    <style>
+        @font-face { font-family: "Tape Arabic"; font-weight: 700; font-display: swap; src: url("/demo/barqiya/en/assets/fonts/kawkab-mono-arabic-700.woff2?v=I1zvhKm2VJiLPOP6") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC; }
+        @font-face { font-family: "Tape Arabic"; font-weight: 400; font-display: swap; src: url("/demo/barqiya/en/assets/fonts/kawkab-mono-arabic-400.woff2?v=2FMkDcp3K2Lozui9") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC; }
+        @font-face { font-family: "Tape Latin"; font-weight: 700; font-display: swap; src: url("/demo/barqiya/en/assets/fonts/ibm-plex-mono-latin-600.woff2?v=zsuPC8WLmWqCi8Ci") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-200B, U+2010-206F, U+20AC, U+2122, U+2212; }
+        @font-face { font-family: "Tape Latin"; font-weight: 700; font-display: swap; src: url("/demo/barqiya/en/assets/fonts/ibm-plex-mono-latin-ext-600.woff2?v=kgOTj9Iwz0bZnmP5") format("woff2"); unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1EFF; }
+        @font-face { font-family: "Tape Latin"; font-weight: 400; font-display: swap; src: url("/demo/barqiya/en/assets/fonts/ibm-plex-mono-latin-400.woff2?v=fO1TQgeEyTzszLfC") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-200B, U+2010-206F, U+20AC, U+2122, U+2212; }
+        @font-face { font-family: "Text Arabic"; font-weight: 400; font-display: swap; src: url("/demo/barqiya/en/assets/fonts/ibm-plex-sans-arabic-400.woff2?v=YBDn_Q3OXVJ1g5UX") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC; }
+        @font-face { font-family: "Text Arabic"; font-weight: 600 700; font-display: swap; src: url("/demo/barqiya/en/assets/fonts/ibm-plex-sans-arabic-600.woff2?v=FnNKWtsnsPNj5WbL") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+200C-200F, U+FB50-FDFF, U+FE70-FEFC; }
+        @font-face { font-family: "Text Latin"; font-weight: 100 700; font-display: swap; src: url("/demo/barqiya/en/assets/fonts/ibm-plex-sans-latin.woff2?v=4ikehCz1rxZxIqIo") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-200B, U+2010-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215; }
+        @font-face { font-family: "Text Latin"; font-weight: 100 700; font-display: swap; src: url("/demo/barqiya/en/assets/fonts/ibm-plex-sans-latin-ext.woff2?v=0WDiCSCuTWVWUY01") format("woff2"); unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0, U+2113; }
+    </style>
+    <link rel="stylesheet" href="/demo/barqiya/en/assets/css/screen.css?v=Ouo9HMtX90xKN7Ti">
+
+    <script>document.documentElement.classList.add('js');</script>
+
+    <meta name="description" content="Twenty-eight letters from two signals: a short press and a long one.">
+    <link rel="canonical" href="https://arabybot.com/demo/barqiya/en/morse/">
+    <link rel="alternate" type="text/markdown" href="https://arabybot.com/demo/barqiya/en/morse.md">
+    <meta name="robots" content="max-image-preview:large">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    
+    <meta property="og:site_name" content="Barqiya">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Dot and dash: the Arabic letters in Morse code">
+    <meta property="og:description" content="Twenty-eight letters from two signals: a short press and a long one.">
+    <meta property="og:url" content="https://arabybot.com/demo/barqiya/en/morse/">
+    <meta property="og:image" content="https://arabybot.com/demo/barqiya/en/content/images/2026/12/knob.jpg">
+    <meta property="article:published_time" content="2026-12-15T09:00:00.000Z">
+    <meta property="article:modified_time" content="2026-12-24T22:34:05.000Z">
+    <meta property="article:tag" content="The wire">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Dot and dash: the Arabic letters in Morse code">
+    <meta name="twitter:description" content="Twenty-eight letters from two signals: a short press and a long one.">
+    <meta name="twitter:url" content="https://arabybot.com/demo/barqiya/en/morse/">
+    <meta name="twitter:image" content="https://arabybot.com/demo/barqiya/en/content/images/2026/12/knob.jpg">
+    <meta name="twitter:label1" content="Written by">
+    <meta name="twitter:data1" content="The Barqiya office">
+    <meta name="twitter:label2" content="Filed under">
+    <meta name="twitter:data2" content="The wire">
+    <meta property="og:image:width" content="788">
+    <meta property="og:image:height" content="346">
+    
+    <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "publisher": {
+        "@type": "Organization",
+        "name": "Barqiya",
+        "url": "https://arabybot.com/demo/barqiya/en/",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://arabybot.com/demo/barqiya/en/favicon.ico"
+        }
+    },
+    "author": {
+        "@type": "Person",
+        "name": "The Barqiya office",
+        "url": "https://arabybot.com/demo/barqiya/en/author/office/",
+        "sameAs": []
+    },
+    "headline": "Dot and dash: the Arabic letters in Morse code",
+    "url": "https://arabybot.com/demo/barqiya/en/morse/",
+    "datePublished": "2026-12-15T09:00:00.000Z",
+    "dateModified": "2026-12-24T22:34:05.000Z",
+    "image": {
+        "@type": "ImageObject",
+        "url": "https://arabybot.com/demo/barqiya/en/content/images/2026/12/knob.jpg",
+        "width": 788,
+        "height": 346
+    },
+    "keywords": "The wire",
+    "description": "Twenty-eight letters from two signals: a short press and a long one.",
+    "mainEntityOfPage": "https://arabybot.com/demo/barqiya/en/morse/"
+}
+    </script>
+
+    <meta name="generator" content="Ghost 6.85">
+    <link rel="alternate" type="application/rss+xml" title="Barqiya" href="https://arabybot.com/demo/barqiya/en/rss/">
+    <script defer src="https://cdn.jsdelivr.net/ghost/portal@~2.72/umd/portal.min.js" data-i18n="true" data-ghost="https://arabybot.com/demo/barqiya/en/" data-key="2db198be13b45e9f6de122ba69" data-api="https://arabybot.com/demo/barqiya/en/ghost/api/content/" data-locale="en" crossorigin="anonymous"></script><style id="gh-members-styles">.gh-post-upgrade-cta-content,
+.gh-post-upgrade-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: center;
+    width: 100%;
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.gh-post-upgrade-cta-content {
+    border-radius: 8px;
+    padding: 40px 4vw;
+}
+
+.gh-post-upgrade-cta h2 {
+    color: #ffffff;
+    font-size: 28px;
+    letter-spacing: -0.2px;
+    margin: 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta p {
+    margin: 20px 0 0;
+    padding: 0;
+}
+
+.gh-post-upgrade-cta small {
+    font-size: 16px;
+    letter-spacing: -0.2px;
+}
+
+.gh-post-upgrade-cta a {
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a:hover {
+    color: #ffffff;
+    opacity: 0.8;
+    box-shadow: none;
+    text-decoration: underline;
+}
+
+.gh-post-upgrade-cta a.gh-btn {
+    display: block;
+    background: #ffffff;
+    text-decoration: none;
+    margin: 28px 0 0;
+    padding: 8px 18px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.gh-post-upgrade-cta a.gh-btn:hover {
+    opacity: 0.92;
+}</style>
+    <script defer src="https://cdn.jsdelivr.net/ghost/sodo-search@~1.9/umd/sodo-search.min.js" data-key="2db198be13b45e9f6de122ba69" data-styles="https://cdn.jsdelivr.net/ghost/sodo-search@~1.9/umd/main.css" data-sodo-search="https://arabybot.com/demo/barqiya/en/" data-locale="en" crossorigin="anonymous"></script>
+    
+    <link href="https://arabybot.com/demo/barqiya/en/webmentions/receive/" rel="webmention">
+    <script defer src="/demo/barqiya/en/public/cards.min.js?v=mLGdiz8Ij-Hk3ydN"></script>
+    <link rel="stylesheet" type="text/css" href="/demo/barqiya/en/public/cards.min.css?v=cxfuODurji2bBYMs">
+    <script defer src="/demo/barqiya/en/public/comment-counts.min.js?v=oFYkaGLdiMqB8VN9" data-ghost-comments-counts-api="https://arabybot.com/demo/barqiya/en/members/api/comments/counts/"></script>
+    <script defer src="/demo/barqiya/en/public/member-attribution.min.js?v=AKG4hWena9j3yX3I"></script><style>:root {--ghost-accent-color:#5b3cc4;}</style>
+</head>
+<body class="post-template tag-wire">
+    <a class="skip" href="#text">Skip to the text</a>
+
+    <header class="top">
+    <a class="name" href="https://arabybot.com/demo/barqiya/en">Barqiya</a>
+    <div class="tools">
+        <button class="tool" type="button" data-ghost-search aria-label="Search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+</button>
+                <a class="quiet" href="#/portal/signin" data-portal="signin">Sign in</a>
+                <a class="button" href="#/portal/signup" data-portal="signup">Subscribe</a>
+        <button class="tool fold" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+</button>
+    </div>
+    <nav class="menu" id="menu" aria-label="Main menu">
+        <ul>
+        <li class="nav-all-telegrams"><a href="https://arabybot.com/demo/barqiya/en/">All telegrams</a></li>
+        <li class="nav-the-wire"><a href="https://arabybot.com/demo/barqiya/en/tag/wire/">The wire</a></li>
+        <li class="nav-writing"><a href="https://arabybot.com/demo/barqiya/en/tag/words/">Writing</a></li>
+        <li class="nav-about"><a href="https://arabybot.com/demo/barqiya/en/about/">About</a></li>
+        <li class="nav-l-rby"><a href="https://arabybot.com/demo/barqiya/">العربية</a></li>
+</ul>
+
+        <a class="menu-signin" href="#/portal/signin" data-portal="signin">Sign in</a>
+    </nav>
+</header>
+
+    <main id="text">
+        <article class="post tag-wire">
+    <header class="form head">
+        <dl class="fields">
+    <div><dt>From</dt><dd><a href="/demo/barqiya/en/author/office/">The Barqiya office</a></dd></div>
+    <div><dt>To</dt><dd>All readers</dd></div>
+    <div><dt>Sent</dt><dd><time class="digits" datetime="2026-12-15">15 December 2026</time></dd></div>
+    <div class="length"><dt data-words="Words">Reading</dt><dd class="digits">1 min</dd></div>
+</dl>
+        <div class="message">
+            <h1><span class="tape">Dot and dash: the Arabic letters in Morse code</span></h1>
+            <p class="lead">Twenty-eight letters from two signals: a short press and a long one.</p>
+            <p class="stamp" aria-hidden="true"><span>December</span><b>15</b><span>2026</span></p>
+        </div>
+    </header>
+
+    <div class="sheet">
+            <figure class="feature">
+                <img src="/demo/barqiya/en/content/images/size/w960/2026/12/knob.jpg" srcset="/demo/barqiya/en/content/images/size/w640/format/webp/2026/12/knob.jpg 640w, /demo/barqiya/en/content/images/size/w960/format/webp/2026/12/knob.jpg 960w, /demo/barqiya/en/content/images/size/w1280/format/webp/2026/12/knob.jpg 1280w" sizes="(max-width: 48rem) 100vw, 46rem" alt="Dot and dash: the Arabic letters in Morse code" fetchpriority="high">
+                <figcaption>Telegraph key, 1845. Smithsonian Institution, public domain</figcaption>
+            </figure>
+
+        <div class="text">
+            <p>A short press is a dot, a long one a dash. Many Arabic letters took the code of the Latin letter that sounds like them, so ba is B and dal is D. Letters without a counterpart were given other codes.</p>
+<!--kg-card-begin: html-->
+<table><thead><tr><th>Letter</th><th>Code</th><th>Letter</th><th>Code</th><th>Letter</th><th>Code</th><th>Letter</th><th>Code</th></tr></thead><tbody><tr><td lang="ar">ا</td><td><code>•−</code></td><td lang="ar">د</td><td><code>−••</code></td><td lang="ar">ض</td><td><code>•••−</code></td><td lang="ar">ك</td><td><code>−•−</code></td></tr><tr><td lang="ar">ب</td><td><code>−•••</code></td><td lang="ar">ذ</td><td><code>−−••</code></td><td lang="ar">ط</td><td><code>••−</code></td><td lang="ar">ل</td><td><code>•−••</code></td></tr><tr><td lang="ar">ت</td><td><code>−</code></td><td lang="ar">ر</td><td><code>•−•</code></td><td lang="ar">ظ</td><td><code>−•−−</code></td><td lang="ar">م</td><td><code>−−</code></td></tr><tr><td lang="ar">ث</td><td><code>−•−•</code></td><td lang="ar">ز</td><td><code>−−−•</code></td><td lang="ar">ع</td><td><code>•−•−</code></td><td lang="ar">ن</td><td><code>−•</code></td></tr><tr><td lang="ar">ج</td><td><code>•−−−</code></td><td lang="ar">س</td><td><code>•••</code></td><td lang="ar">غ</td><td><code>−−•</code></td><td lang="ar">ه</td><td><code>••−••</code></td></tr><tr><td lang="ar">ح</td><td><code>••••</code></td><td lang="ar">ش</td><td><code>−−−−</code></td><td lang="ar">ف</td><td><code>••−•</code></td><td lang="ar">و</td><td><code>•−−</code></td></tr><tr><td lang="ar">خ</td><td><code>−−−</code></td><td lang="ar">ص</td><td><code>−••−</code></td><td lang="ar">ق</td><td><code>−−•−</code></td><td lang="ar">ي</td><td><code>••</code></td></tr></tbody></table>
+<!--kg-card-end: html-->
+<p>The hamza alone has the shortest signal of all: one dot.</p><h2 id="try-it">Try it</h2><p>Read this word letter by letter from the table:</p><pre><code>−•••  •−•  −−•−  ••</code></pre><div class="kg-card kg-callout-card kg-callout-card-blue"><div class="kg-callout-emoji">📎</div><div class="kg-callout-text">Morse runs from left to right even on an Arabic page, and the theme keeps its order.</div></div>
+        </div>
+
+        <p class="end-mark"><span>END</span></p>
+
+        <p class="actions">
+            <a class="button" data-number href="https://wa.me/+20 103 912 5228?text=Dot%20and%20dash%3A%20the%20Arabic%20letters%20in%20Morse%20code" rel="noopener">Reply on WhatsApp</a>
+            <a class="button line" href="https://wa.me/?text=Dot%20and%20dash%3A%20the%20Arabic%20letters%20in%20Morse%20code%20https://arabybot.com/demo/barqiya/en/morse/" rel="noopener">Forward on WhatsApp</a>
+            <button class="button line" type="button" data-copy="https://arabybot.com/demo/barqiya/en/morse/" data-done="Copied" hidden>Copy the link</button>
+        </p>
+
+        <p class="topics">Filed under: <a href="/demo/barqiya/en/tag/wire/">The wire</a></p>
+
+            
+                <aside class="writer">
+                    
+                    <p><a href="/demo/barqiya/en/author/office/">The Barqiya office</a> We write here about short messages, and try everything this theme can do.</p>
+                </aside>
+            
+    </div>
+</article>
+
+<nav class="between" aria-label="Other telegrams">
+    <a class="before" href="/demo/barqiya/en/codes/"><span>The one before</span> Code books: a sentence in one word</a>
+    <a class="after" href="/demo/barqiya/en/stop/"><span>The one after</span> STOP: the word that replaced a full stop</a>
+</nav>
+
+<section class="sheet comments" aria-label="Comments">
+        <script defer src="https://cdn.jsdelivr.net/ghost/comments-ui@~1.6/umd/comments-ui.min.js" data-locale="en" data-ghost-comments="https://arabybot.com/demo/barqiya/en/" data-api="https://arabybot.com/demo/barqiya/en/ghost/api/content/" data-admin="https://arabybot.com/demo/barqiya/en/ghost/" data-key="2db198be13b45e9f6de122ba69" data-title="null" data-count="true" data-post-id="6b2d9dddba152100017c8c1f" data-color-scheme="auto" data-avatar-saturation="60" data-accent-color="#5b3cc4" data-comments-enabled="all" data-publication="Barqiya" crossorigin="anonymous"></script>
+    </section>
+
+
+            <section class="register related">
+                <h2 class="section">More on The wire</h2>
+                <article class="entry post tag-wire">
+    <time class="digits" datetime="2026-12-07">7 Dec 2026</time>
+    <div class="entry-text">
+        <h2><a href="/demo/barqiya/en/cable/">98 words in 16 hours</a></h2>
+        <p>The first greeting to cross the ocean on a wire was slower than anyone had hoped.</p>
+        <p class="about">
+            
+            <a href="https://arabybot.com/demo/barqiya/en/tag/wire/">The wire</a>
+            
+        </p>
+    </div>
+    
+</article>
+<article class="entry post tag-wire no-image">
+    <time class="digits" datetime="2026-11-28">28 Nov 2026</time>
+    <div class="entry-text">
+        <h2><a href="/demo/barqiya/en/last/">The last telegram in India</a></h2>
+        <p>A service that began in 1850 closed in July 2013.</p>
+        <p class="about">
+            
+            <a href="https://arabybot.com/demo/barqiya/en/tag/wire/">The wire</a>
+            
+        </p>
+    </div>
+    
+</article>
+<article class="entry post tag-wire">
+    <time class="digits" datetime="2026-11-24">24 Nov 2026</time>
+    <div class="entry-text">
+        <h2><a href="/demo/barqiya/en/first/">The first message on the line</a></h2>
+        <p>Four words on a strip of paper, in May 1844.</p>
+        <p class="about">
+            
+            <a href="https://arabybot.com/demo/barqiya/en/tag/wire/">The wire</a>
+            
+        </p>
+    </div>
+    
+</article>
+
+            </section>
+
+
+    </main>
+
+    
+<section class="form subscribe">
+    <div class="message">
+        <h2>The next telegram, to your inbox</h2>
+        <p>One message a week, with its word count at the top.</p>
+        <form class="subscribe-form" data-members-form="subscribe">
+    <label class="heard" for="foot-email">Your email</label>
+    <input id="foot-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required data-members-email>
+    <button class="button" type="submit">Subscribe</button>
+    <p class="form-note form-sent" role="status">Check your inbox: we sent you a link to confirm.</p>
+    <p class="form-note form-failed" data-members-error role="alert"></p>
+</form>
+        
+    </div>
+</section>
+
+    <footer class="end">
+    <a class="name" href="https://arabybot.com/demo/barqiya/en">Barqiya</a>
+    <nav class="end-menu" aria-label="Second menu"><ul>
+        <li class="nav-about-this-theme"><a href="https://arabybot.com/demo/barqiya/en/about/">About this theme</a></li>
+        <li class="nav-arabybot"><a href="https://arabybot.com/?lang=en">ArabyBot</a></li>
+</ul>
+</nav>
+    <p class="end-line">
+        <span class="digits">© 2026</span> Barqiya
+        <span aria-hidden="true">·</span>
+        <a href="https://ghost.org/" rel="noopener">Published with Ghost</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://arabybot.com/demo/barqiya/en/rss/">Feed</a>
+    </p>
+</footer>
+
+    <script src="/demo/barqiya/en/assets/js/barqiya.js?v=vbzNQhfAwjEA4oIr" defer></script>
+    
+</body>
+</html>
