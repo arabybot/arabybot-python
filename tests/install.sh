@@ -11,7 +11,8 @@ php installation/joomla.php install -n --site-name="Nile Oud" --admin-user="Nour
 php cli/joomla.php config:set mailonline=false error_reporting=maximum offset=Africa/Cairo
 php cli/joomla.php extension:install --path="$(ls "$here"/plg_system_arabybotchat-*.zip)"
 details=$(curl -sSf "https://update.joomla.org/language/details${1%%.*}/ar-AA_details.xml" | grep -oE 'https://[^<]+\.zip' | tail -1)
-php cli/joomla.php extension:install --url="$details"
+curl -sSfL "$details" -o /tmp/arabic.zip
+php cli/joomla.php extension:install --path=/tmp/arabic.zip
 python3 "$here/tests/fake.py" > /tmp/api.log 2>&1 &
 ARABYBOT_CHAT_API=http://127.0.0.1:8099 PHP_CLI_SERVER_WORKERS=4 php -d display_errors=1 -S 127.0.0.1:8080 -t /tmp/site > /tmp/web.log 2>&1 &
 sleep 2
