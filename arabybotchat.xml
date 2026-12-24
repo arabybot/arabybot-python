@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extension type="plugin" group="system" method="upgrade">
+	<name>ArabyBot Chat for WhatsApp</name>
+	<author>ArabyBot</author>
+	<creationDate>2026-12-24</creationDate>
+	<copyright>(C) 2026 ArabyBot</copyright>
+	<license>GNU General Public License version 2 or later; see LICENSE</license>
+	<authorEmail>support@arabybot.com</authorEmail>
+	<authorUrl>https://arabybot.com</authorUrl>
+	<version>1.0.0</version>
+	<description>PLG_SYSTEM_ARABYBOTCHAT_DESCRIPTION</description>
+	<namespace path="src">ArabyBot\Plugin\System\ArabybotChat</namespace>
+	<files>
+		<folder plugin="arabybotchat">services</folder>
+		<folder>src</folder>
+		<filename>LICENSE</filename>
+	</files>
+	<media destination="plg_system_arabybotchat" folder="media">
+		<folder>css</folder>
+	</media>
+	<languages folder="language">
+		<language tag="en-GB">en-GB/plg_system_arabybotchat.ini</language>
+		<language tag="en-GB">en-GB/plg_system_arabybotchat.sys.ini</language>
+		<language tag="ar-AA">ar-AA/plg_system_arabybotchat.ini</language>
+		<language tag="ar-AA">ar-AA/plg_system_arabybotchat.sys.ini</language>
+		<language tag="fr-FR">fr-FR/plg_system_arabybotchat.ini</language>
+		<language tag="fr-FR">fr-FR/plg_system_arabybotchat.sys.ini</language>
+	</languages>
+	<updateservers>
+		<server type="extension" name="ArabyBot Chat for WhatsApp">https://raw.githubusercontent.com/arabybot/joomla-whatsapp-chat/main/updates.xml</server>
+	</updateservers>
+	<config>
+		<fields name="params">
+			<fieldset name="basic">
+				<field
+					name="number"
+					type="tel"
+					label="PLG_SYSTEM_ARABYBOTCHAT_NUMBER"
+					description="PLG_SYSTEM_ARABYBOTCHAT_NUMBER_DESC"
+					hint="+20 100 123 4567"
+					filter="string"
+				/>
+				<field
+					name="message"
+					type="textarea"
+					label="PLG_SYSTEM_ARABYBOTCHAT_MESSAGE"
+					description="PLG_SYSTEM_ARABYBOTCHAT_MESSAGE_DESC"
+					rows="2"
+					filter="string"
+				/>
+				<field
+					name="label"
+					type="text"
+					label="PLG_SYSTEM_ARABYBOTCHAT_LABEL"
+					description="PLG_SYSTEM_ARABYBOTCHAT_LABEL_DESC"
+					filter="string"
+				/>
+				<field
+					name="side"
+					type="list"
+					label="PLG_SYSTEM_ARABYBOTCHAT_SIDE"
+					default="auto"
+					validate="options"
+				>
+					<option value="auto">PLG_SYSTEM_ARABYBOTCHAT_SIDE_AUTO</option>
+					<option value="right">PLG_SYSTEM_ARABYBOTCHAT_SIDE_RIGHT</option>
+					<option value="left">PLG_SYSTEM_ARABYBOTCHAT_SIDE_LEFT</option>
+				</field>
+				<field
+					name="color"
+					type="color"
+					label="PLG_SYSTEM_ARABYBOTCHAT_COLOR"
+					description="PLG_SYSTEM_ARABYBOTCHAT_COLOR_DESC"
+					default="#0b7a4b"
+					validate="color"
+				/>
+				<field
+					name="without"
+					type="menuitem"
+					label="PLG_SYSTEM_ARABYBOTCHAT_WITHOUT"
+					description="PLG_SYSTEM_ARABYBOTCHAT_WITHOUT_DESC"
+					multiple="true"
+					layout="joomla.form.field.groupedlist-fancy-select"
+					filter="intarray"
+				/>
+			</fieldset>
+			<fieldset name="hours" label="PLG_SYSTEM_ARABYBOTCHAT_HOURS" description="PLG_SYSTEM_ARABYBOTCHAT_HOURS_DESC">
+				<field
+					name="days"
+					type="checkboxes"
+					label="PLG_SYSTEM_ARABYBOTCHAT_DAYS"
+					default="1,2,3,4,5,6,7"
+					filter="intarray"
+				>
+					<option value="1">MONDAY</option>
+					<option value="2">TUESDAY</option>
+					<option value="3">WEDNESDAY</option>
+					<option value="4">THURSDAY</option>
+					<option value="5">FRIDAY</option>
+					<option value="6">SATURDAY</option>
+					<option value="7">SUNDAY</option>
+				</field>
+				<field
+					name="opens"
+					type="time"
+					label="PLG_SYSTEM_ARABYBOTCHAT_OPENS"
+				/>
+				<field
+					name="closes"
+					type="time"
+					label="PLG_SYSTEM_ARABYBOTCHAT_CLOSES"
+					description="PLG_SYSTEM_ARABYBOTCHAT_CLOSES_DESC"
+				/>
+				<field
+					name="outside"
+					type="list"
+					label="PLG_SYSTEM_ARABYBOTCHAT_OUTSIDE"
+					default="note"
+					validate="options"
+				>
+					<option value="note">PLG_SYSTEM_ARABYBOTCHAT_OUTSIDE_NOTE</option>
+					<option value="show">PLG_SYSTEM_ARABYBOTCHAT_OUTSIDE_SHOW</option>
+					<option value="hide">PLG_SYSTEM_ARABYBOTCHAT_OUTSIDE_HIDE</option>
+				</field>
+				<field
+					name="note"
+					type="text"
+					label="PLG_SYSTEM_ARABYBOTCHAT_NOTE"
+					description="PLG_SYSTEM_ARABYBOTCHAT_NOTE_DESC"
+					filter="string"
+					showon="outside:note"
+				/>
+			</fieldset>
+			<fieldset name="alerts" label="PLG_SYSTEM_ARABYBOTCHAT_ALERTS" description="PLG_SYSTEM_ARABYBOTCHAT_ALERTS_DESC">
+				<field
+					name="alerts"
+					type="radio"
+					label="PLG_SYSTEM_ARABYBOTCHAT_ALERTS_ON"
+					layout="joomla.form.field.radio.switcher"
+					default="0"
+					filter="integer"
+				>
+					<option value="0">JNO</option>
+					<option value="1">JYES</option>
+				</field>
+				<field
+					name="provider"
+					type="list"
+					label="PLG_SYSTEM_ARABYBOTCHAT_PROVIDER"
+					default="arabybot"
+					validate="options"
+					showon="alerts:1"
+				>
+					<option value="arabybot">PLG_SYSTEM_ARABYBOTCHAT_PROVIDER_ARABYBOT</option>
+					<option value="meta">PLG_SYSTEM_ARABYBOTCHAT_PROVIDER_META</option>
+				</field>
+				<field
+					name="send_key"
+					type="password"
+					label="PLG_SYSTEM_ARABYBOTCHAT_SEND_KEY"
+					description="PLG_SYSTEM_ARABYBOTCHAT_SEND_KEY_DESC"
+					autocomplete="off"
+					filter="raw"
+					showon="alerts:1[AND]provider:arabybot"
+				/>
+				<field
+					name="meta_token"
+					type="password"
+					label="PLG_SYSTEM_ARABYBOTCHAT_META_TOKEN"
+					description="PLG_SYSTEM_ARABYBOTCHAT_META_TOKEN_DESC"
+					autocomplete="off"
+					filter="raw"
+					maxlength="600"
+					showon="alerts:1[AND]provider:meta"
+				/>
+				<field
+					name="phone_number_id"
+					type="text"
+					label="PLG_SYSTEM_ARABYBOTCHAT_PHONE_NUMBER_ID"
+					description="PLG_SYSTEM_ARABYBOTCHAT_PHONE_NUMBER_ID_DESC"
+					filter="string"
+					showon="alerts:1[AND]provider:meta"
+				/>
+				<field
+					name="to"
+					type="text"
+					label="PLG_SYSTEM_ARABYBOTCHAT_TO"
+					description="PLG_SYSTEM_ARABYBOTCHAT_TO_DESC"
+					filter="string"
+					showon="alerts:1"
+				/>
+				<field
+					name="template"
+					type="text"
+					label="PLG_SYSTEM_ARABYBOTCHAT_TEMPLATE"
+					description="PLG_SYSTEM_ARABYBOTCHAT_TEMPLATE_DESC"
+					filter="string"
+					showon="alerts:1"
+				/>
+				<field
+					name="template_language"
+					type="text"
+					label="PLG_SYSTEM_ARABYBOTCHAT_TEMPLATE_LANGUAGE"
+					description="PLG_SYSTEM_ARABYBOTCHAT_TEMPLATE_LANGUAGE_DESC"
+					default="en"
+					filter="string"
+					showon="alerts:1"
+				/>
+				<field
+					name="per_hour"
+					type="number"
+					label="PLG_SYSTEM_ARABYBOTCHAT_PER_HOUR"
+					description="PLG_SYSTEM_ARABYBOTCHAT_PER_HOUR_DESC"
+					default="60"
+					min="1"
+					max="1000"
+					filter="integer"
+					showon="alerts:1"
+				/>
+			</fieldset>
+		</fields>
+	</config>
+</extension>
