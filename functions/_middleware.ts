@@ -35,7 +35,7 @@ async function reference(...parts: string[]): Promise<string> {
   return `form-${[...new Uint8Array(hash)].map((byte) => byte.toString(16).padStart(2, "0")).join("").slice(0, 40)}`;
 }
 
-async function passed(secret: string, token: FormDataEntryValue | null, request: Request): Promise<boolean> {
+async function passed(secret: string, token: File | string | null, request: Request): Promise<boolean> {
   if (typeof token !== "string" || !token) return false;
   const remoteip = request.headers.get("CF-Connecting-IP") ?? undefined;
   const response = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
