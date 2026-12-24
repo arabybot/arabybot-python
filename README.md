@@ -7,7 +7,7 @@ A Joomla plugin with two parts. You can use either one alone.
 
 Joomla 5.4 and 6, PHP 8.1 or newer. English, Arabic and French.
 
-![The button on a site, and its settings](docs/button.png)
+![A Joomla site of an oud workshop, with the green WhatsApp button in its corner that says when they answer next](docs/button.png)
 
 ## Install
 
