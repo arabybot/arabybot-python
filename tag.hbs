@@ -1,0 +1,14 @@
+{{!< default}}
+{{#tag}}
+<header class="form head plain">
+    <div class="message">
+        <h1><span class="tape">{{name}}</span></h1>
+        {{#if description}}<p class="lead">{{description}}</p>{{/if}}
+        <p class="count digits">{{t "Telegrams"}}: {{plural ../pagination.total empty="0" singular="%" plural="%"}}</p>
+    </div>
+</header>
+{{/tag}}
+<section class="register">
+    {{#foreach posts}}{{> "entry"}}{{/foreach}}
+</section>
+{{pagination}}

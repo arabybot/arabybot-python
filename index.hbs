@@ -1,0 +1,7 @@
+{{!< default}}
+{{!-- The list of posts: the home page after the first, and collections of your own routes --}}
+<section class="register">
+    <h1 class="section">{{#if @custom.list_heading}}{{@custom.list_heading}}{{else}}{{t "Received"}}{{/if}}</h1>
+    {{#foreach posts}}{{> "entry"}}{{/foreach}}
+</section>
+{{pagination}}

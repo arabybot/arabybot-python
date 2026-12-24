@@ -1,0 +1,7 @@
+{{!-- The boxes at the head of a telegram: from, to, sent, and how long it is --}}
+<dl class="fields">
+    <div><dt>{{t "From"}}</dt><dd>{{#if @custom.from_line}}{{@custom.from_line}}{{else}}{{#if @custom.show_author}}{{authors separator=(t ", ")}}{{else}}{{@site.title}}{{/if}}{{/if}}</dd></div>
+    <div><dt>{{t "To"}}</dt><dd>{{#match visibility "public"}}{{t "All readers"}}{{else match visibility "members"}}{{t "Members"}}{{else match visibility "paid"}}{{t "Paid members"}}{{else}}{{t "Some members"}}{{/match}}</dd></div>
+    <div><dt>{{t "Sent"}}</dt><dd><time class="digits" datetime="{{date published_at format="YYYY-MM-DD" locale="en"}}">{{date published_at format="D MMMM YYYY"}}</time></dd></div>
+    <div class="length"><dt data-words="{{t "Words"}}">{{t "Reading"}}</dt><dd class="digits">{{#if reading_time}}{{reading_time minute=(t "1 min") minutes=(t "% min")}}{{else}}{{t "1 min"}}{{/if}}</dd></div>
+</dl>

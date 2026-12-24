@@ -1,0 +1,25 @@
+{{!< default}}
+{{#post}}
+<article class="{{post_class}}">
+    {{#if @page.show_title_and_feature_image}}
+        <header class="form head plain">
+            <div class="message">
+                <h1><span class="tape">{{title}}</span></h1>
+                {{#if custom_excerpt}}<p class="lead">{{custom_excerpt}}</p>{{/if}}
+            </div>
+        </header>
+    {{/if}}
+    <div class="sheet">
+        {{#if @page.show_title_and_feature_image}}{{#if feature_image}}
+            <figure class="feature">
+                <img src="{{img_url feature_image size="l"}}" srcset="{{img_url feature_image size="m" format="webp"}} 640w, {{img_url feature_image size="l" format="webp"}} 960w, {{img_url feature_image size="xl" format="webp"}} 1280w" sizes="(max-width: 48rem) 100vw, 46rem" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}">
+                {{#if feature_image_caption}}<figcaption>{{feature_image_caption}}</figcaption>{{/if}}
+            </figure>
+        {{/if}}{{/if}}
+        <div class="text">
+            {{content}}
+        </div>
+    </div>
+</article>
+{{#if comments}}<section class="sheet comments" aria-label="{{t "Comments"}}">{{comments}}</section>{{/if}}
+{{/post}}

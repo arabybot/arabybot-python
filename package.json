@@ -1,0 +1,35 @@
+{
+    "name": "barqiya",
+    "description": "A newsletter theme for Ghost in the shape of a telegram: Arabic and English, a date stamp, a word count, and replies on WhatsApp.",
+    "version": "1.0.0",
+    "license": "MIT",
+    "author": { "name": "ArabyBot", "email": "support@arabybot.com", "url": "https://arabybot.com" },
+    "demo": "https://arabybot.com/demo/barqiya/",
+    "homepage": "https://github.com/arabybot/ghost-barqiya",
+    "repository": { "type": "git", "url": "https://github.com/arabybot/ghost-barqiya.git" },
+    "bugs": "https://github.com/arabybot/ghost-barqiya/issues",
+    "keywords": ["ghost", "theme", "ghost-theme", "newsletter", "rtl", "arabic", "whatsapp", "telegram"],
+    "engines": { "ghost": ">=5.0.0" },
+    "config": {
+        "posts_per_page": 8,
+        "image_sizes": { "xs": { "width": 160 }, "s": { "width": 320 }, "m": { "width": 640 }, "l": { "width": 960 }, "xl": { "width": 1280 } },
+        "card_assets": true,
+        "custom": {
+            "colour_scheme": { "type": "select", "options": ["Light", "Dark", "As the reader's device"], "default": "Light" },
+            "form_paper": { "type": "select", "options": ["Green", "Rose", "Sky", "White"], "default": "Green" },
+            "stamp_ink": { "type": "select", "options": ["Violet", "Blue", "Red", "Accent colour"], "default": "Violet" },
+            "whatsapp_number": { "type": "text", "group": "post", "description": "With the country code, digits only: 201001234567. Adds a reply button under each post." },
+            "whatsapp_channel": { "type": "text", "description": "The link of your WhatsApp channel. Adds a button beside the subscription form." },
+            "forward_button": { "type": "boolean", "default": true, "group": "post", "description": "Readers can forward a post on WhatsApp." },
+            "from_line": { "type": "text", "description": "Who the telegrams are from. Empty: the author of each post." },
+            "date_stamp": { "type": "boolean", "default": true },
+            "end_mark": { "type": "text", "group": "post", "description": "The word that closes a post. Empty: END, in the language of the site." },
+            "list_heading": { "type": "text", "group": "homepage", "description": "Above the list of posts. Empty: Received." },
+            "list_pictures": { "type": "boolean", "default": false, "description": "Small pictures in the lists." },
+            "subscribe_heading": { "type": "text" },
+            "subscribe_text": { "type": "text" },
+            "show_author": { "type": "boolean", "default": true, "group": "post" },
+            "more_from_topic": { "type": "boolean", "default": true, "group": "post" }
+        }
+    }
+}

@@ -1,0 +1,63 @@
+{{!< default}}
+{{#post}}
+<article class="{{post_class}}">
+    <header class="form head">
+        {{> "fields"}}
+        <div class="message">
+            <h1><span class="tape">{{title}}</span></h1>
+            {{#if custom_excerpt}}<p class="lead">{{custom_excerpt}}</p>{{/if}}
+            {{> "stamp"}}
+        </div>
+    </header>
+
+    <div class="sheet">
+        {{#if feature_image}}
+            <figure class="feature">
+                <img src="{{img_url feature_image size="l"}}" srcset="{{img_url feature_image size="m" format="webp"}} 640w, {{img_url feature_image size="l" format="webp"}} 960w, {{img_url feature_image size="xl" format="webp"}} 1280w" sizes="(max-width: 48rem) 100vw, 46rem" alt="{{#if feature_image_alt}}{{feature_image_alt}}{{else}}{{title}}{{/if}}" fetchpriority="high">
+                {{#if feature_image_caption}}<figcaption>{{feature_image_caption}}</figcaption>{{/if}}
+            </figure>
+        {{/if}}
+
+        <div class="text">
+            {{content}}
+        </div>
+
+        {{#if access}}<p class="end-mark"><span>{{#if @custom.end_mark}}{{@custom.end_mark}}{{else}}{{t "END"}}{{/if}}</span></p>{{/if}}
+
+        <p class="actions">
+            {{#if @custom.whatsapp_number}}<a class="button" data-number href="https://wa.me/{{@custom.whatsapp_number}}?text={{encode title}}" rel="noopener">{{t "Reply on WhatsApp"}}</a>{{/if}}
+            {{#if @custom.forward_button}}<a class="button line" href="https://wa.me/?text={{encode title}}%20{{url absolute="true"}}" rel="noopener">{{t "Forward on WhatsApp"}}</a>{{/if}}
+            <button class="button line" type="button" data-copy="{{url absolute="true"}}" data-done="{{t "Copied"}}" hidden>{{t "Copy the link"}}</button>
+        </p>
+
+        {{#if tags}}<p class="topics">{{t "Filed under"}}: {{tags separator=(t ", ")}}</p>{{/if}}
+
+        {{#if @custom.show_author}}
+            {{#foreach authors visibility="all"}}{{#if bio}}
+                <aside class="writer">
+                    {{#if profile_image}}<img src="{{img_url profile_image size="xs"}}" width="64" height="64" alt="" loading="lazy">{{/if}}
+                    <p><a href="{{url}}">{{name}}</a> {{bio}}</p>
+                </aside>
+            {{/if}}{{/foreach}}
+        {{/if}}
+    </div>
+</article>
+
+<nav class="between" aria-label="{{t "Other telegrams"}}">
+    {{#prev_post}}<a class="before" href="{{url}}"><span>{{t "The one before"}}</span> {{title}}</a>{{/prev_post}}
+    {{#next_post}}<a class="after" href="{{url}}"><span>{{t "The one after"}}</span> {{title}}</a>{{/next_post}}
+</nav>
+
+{{#if comments}}<section class="sheet comments" aria-label="{{t "Comments"}}">{{comments}}</section>{{/if}}
+
+{{#if @custom.more_from_topic}}{{#if primary_tag}}
+    {{#get "posts" filter="primary_tag:{{primary_tag.slug}}+id:-{{id}}" include="tags,authors" limit="3" as |more|}}
+        {{#if more}}
+            <section class="register related">
+                <h2 class="section">{{t "More on {topic}" topic=../primary_tag.name}}</h2>
+                {{#foreach more}}{{> "entry"}}{{/foreach}}
+            </section>
+        {{/if}}
+    {{/get}}
+{{/if}}{{/if}}
+{{/post}}

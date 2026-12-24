@@ -1,0 +1,8 @@
+{{!< default}}
+<section class="form head plain missing">
+    <div class="message">
+        <p class="count digits">{{statusCode}}</p>
+        <h1><span class="tape">{{#match statusCode 404}}{{t "Address unknown. Returned to sender."}}{{else}}{{message}}{{/match}}</span></h1>
+        <p class="actions"><a class="button" href="{{@site.url}}">{{t "Back to the first page"}}</a></p>
+    </div>
+</section>

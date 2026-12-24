@@ -1,0 +1,14 @@
+{{!< default}}
+{{#foreach posts limit="1"}}{{> "latest"}}{{/foreach}}
+<section class="register">
+    <h2 class="section">{{#if @custom.list_heading}}{{@custom.list_heading}}{{else}}{{t "Received"}}{{/if}}</h2>
+    {{#foreach posts from="2"}}{{> "entry"}}{{/foreach}}
+</section>
+{{pagination}}
+
+{{#if @site.recommendations_enabled}}
+    <section class="register suggested">
+        <h2 class="section">{{t "What we read"}}</h2>
+        {{recommendations}}
+    </section>
+{{/if}}

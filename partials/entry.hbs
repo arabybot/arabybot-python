@@ -1,0 +1,15 @@
+<article class="entry {{post_class}}">
+    <time class="digits" datetime="{{date published_at format="YYYY-MM-DD" locale="en"}}">{{date published_at format="D MMM YYYY"}}</time>
+    <div class="entry-text">
+        <h2><a href="{{url}}">{{title}}</a></h2>
+        {{#if excerpt}}<p>{{excerpt words="24"}}</p>{{/if}}
+        <p class="about">
+            {{#if featured}}<span class="urgent">{{t "Urgent"}}</span>{{/if}}
+            {{#if primary_tag}}<a href="{{primary_tag.url}}">{{primary_tag.name}}</a>{{/if}}
+            {{#unless access}}<span>{{#match visibility "paid"}}{{t "For paid members"}}{{else}}{{t "For members"}}{{/match}}</span>{{else}}{{#if reading_time}}<span class="digits">{{reading_time minute=(t "1 min") minutes=(t "% min")}}</span>{{/if}}{{/unless}}
+        </p>
+    </div>
+    {{#if @custom.list_pictures}}{{#if feature_image}}
+        <a class="entry-image" href="{{url}}" tabindex="-1" aria-hidden="true"><img src="{{img_url feature_image size="s"}}" srcset="{{img_url feature_image size="s" format="webp"}} 320w, {{img_url feature_image size="m" format="webp"}} 640w" sizes="9rem" alt="" loading="lazy"></a>
+    {{/if}}{{/if}}
+</article>

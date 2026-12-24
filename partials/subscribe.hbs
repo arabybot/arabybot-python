@@ -1,0 +1,10 @@
+{{#if @site.members_enabled}}{{#unless @member}}{{#unless @site.members_invite_only}}
+<section class="form subscribe">
+    <div class="message">
+        <h2>{{#if @custom.subscribe_heading}}{{@custom.subscribe_heading}}{{else}}{{t "The next telegram, to your inbox"}}{{/if}}</h2>
+        {{#if @custom.subscribe_text}}<p>{{@custom.subscribe_text}}</p>{{/if}}
+        {{> "subscribe-form" field="foot-email"}}
+        {{#if @custom.whatsapp_channel}}<p class="channel"><a href="{{@custom.whatsapp_channel}}" rel="noopener">{{t "Or follow the channel on WhatsApp"}}</a></p>{{/if}}
+    </div>
+</section>
+{{/unless}}{{/unless}}{{/if}}
