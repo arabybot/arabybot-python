@@ -1,0 +1,20 @@
+[2736] [Fri Dec 25 07:20:37 2026] 127.0.0.1:59500 [200]: GET /wp-content/themes/barqiya/assets/fonts/kawkab-mono-arabic-400.woff2
+[2736] [Fri Dec 25 07:20:37 2026] 127.0.0.1:59500 Closing
+[2737] [Fri Dec 25 07:20:37 2026] 127.0.0.1:59514 [200]: GET /wp-content/themes/barqiya/assets/fonts/ibm-plex-mono-latin-400.woff2
+[2735] [Fri Dec 25 07:20:37 2026] 127.0.0.1:59540 Accepted
+[2737] [Fri Dec 25 07:20:37 2026] 127.0.0.1:59526 [200]: GET /wp-content/themes/barqiya/assets/fonts/ibm-plex-sans-latin.woff2
+[2737] [Fri Dec 25 07:20:37 2026] 127.0.0.1:59514 Closing
+[2737] [Fri Dec 25 07:20:37 2026] 127.0.0.1:59526 Closing
+[2735] [Fri Dec 25 07:20:37 2026] 127.0.0.1:59540 [200]: GET /wp-content/themes/barqiya/assets/fonts/ibm-plex-mono-latin-600.woff2
+[2735] [Fri Dec 25 07:20:37 2026] 127.0.0.1:59540 Closing
+[2733] [Fri Dec 25 07:20:37 2026] 127.0.0.1:59546 Accepted
+[2735] [Fri Dec 25 07:20:37 2026] 127.0.0.1:59556 Accepted
+[2733] [Fri Dec 25 07:20:37 2026] 127.0.0.1:59546 [200]: GET /wp-content/uploads/2026/12/knob-300x132.jpg
+[2733] [Fri Dec 25 07:20:37 2026] 127.0.0.1:59546 Closing
+[2735] [Fri Dec 25 07:20:37 2026] 127.0.0.1:59556 [200]: GET /wp-content/uploads/2026/12/cable-300x160.jpg
+[2735] [Fri Dec 25 07:20:37 2026] 127.0.0.1:59556 Closing
+[2735] [Fri Dec 25 07:20:52 2026] 127.0.0.1:41992 Accepted
+[2735] [Fri Dec 25 07:20:52 2026] 127.0.0.1:41992 [200]: GET /
+[2735] [Fri Dec 25 07:20:52 2026] 127.0.0.1:41992 Closing
+[2735] [Fri Dec 25 07:20:52 2026] 127.0.0.1:41996 Accepted
+[2735] [Fri Dec 25 07:20:52 2026] 127.0.0.1:41996 Closing
