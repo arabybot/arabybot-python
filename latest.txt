@@ -1,0 +1,95 @@
+Unable to find image 'swipl:latest' locally
+latest: Pulling from library/swipl
+95e67d9a68c4: Pulling fs layer
+92e9c92df849: Pulling fs layer
+7652150b0ec9: Pulling fs layer
+4d9198b36de4: Download complete
+2a040d0f4cb2: Download complete
+95e67d9a68c4: Download complete
+7652150b0ec9: Download complete
+92e9c92df849: Download complete
+95e67d9a68c4: Pull complete
+92e9c92df849: Pull complete
+7652150b0ec9: Pull complete
+Digest: sha256:ab8811ca691f769affadaa046d6fe256f9f77dc7823a9ae65999d899196e11ae
+Status: Downloaded newer image for swipl:latest
+% Start unit: numbers
+% [1/43] numbers:home ............................... passed (0.005 sec)
+% [2/43] numbers:more_than_one ...................... passed (0.000 sec)
+% [3/43] numbers:asked_for .......................... passed (0.000 sec)
+% [4/43] numbers:arabic_digits ...................... passed (0.000 sec)
+% [5/43] numbers:persian_digits ..................... passed (0.000 sec)
+% [6/43] numbers:plus ............................... passed (0.000 sec)
+% [7/43] numbers:two_zeros .......................... passed (0.000 sec)
+% [8/43] numbers:zero_after_code .................... passed (0.000 sec)
+% [9/43] numbers:land_line .......................... passed (0.000 sec)
+% [10/43] numbers:other_country ..................... passed (0.000 sec)
+% [11/43] numbers:other_country_unknown ............. passed (0.000 sec)
+% [12/43] numbers:wrong_country ..................... passed (0.000 sec)
+% [13/43] numbers:too_short ......................... passed (0.000 sec)
+% [14/43] numbers:short_at_home ..................... passed (0.000 sec)
+% [15/43] numbers:no_digits ......................... passed (0.000 sec)
+% [16/43] numbers:empty ............................. passed (0.000 sec)
+% [17/43] numbers:countries ......................... passed (0.000 sec)
+% End unit numbers: passed (0.013 sec CPU)
+% Start unit: links
+% [18/43] links:write ............................... passed (0.000 sec)
+% [19/43] links:write_message ....................... passed (0.000 sec)
+% [20/43] links:write_arabic ........................ passed (0.000 sec)
+% [21/43] links:write_home_number ................... passed (0.000 sec)
+% [22/43] links:read ................................ passed (0.000 sec)
+% [23/43] links:read_api ............................ passed (0.000 sec)
+% [24/43] links:read_html ........................... passed (0.000 sec)
+% [25/43] links:read_app ............................ passed (0.000 sec)
+% [26/43] links:read_group .......................... passed (0.000 sec)
+% [27/43] links:read_other .......................... passed (0.000 sec)
+% [28/43] links:emoji ............................... passed (0.000 sec)
+% [29/43] links:newline ............................. passed (0.000 sec)
+% [30/43] links:telegram ............................ passed (0.000 sec)
+% [31/43] links:telegram_read ....................... passed (0.000 sec)
+% [32/43] links:signal .............................. passed (0.000 sec)
+% [33/43] links:call ................................ passed (0.000 sec)
+% [34/43] links:call_read ........................... passed (0.000 sec)
+% [35/43] links:whatsapp_read ....................... passed (0.000 sec)
+% [36/43] links:bad_name ............................ passed (0.000 sec)
+% End unit links: passed (0.005 sec CPU)
+% Start unit: faults
+% [37-1/43] faults:good ............................. passed (0.000 sec)
+% [37-2/43] faults:good ............................. passed (0.000 sec)
+% [37-3/43] faults:good ............................. passed (0.000 sec)
+% [37-4/43] faults:good ............................. passed (0.000 sec)
+% [37-5/43] faults:good ............................. passed (0.000 sec)
+% [37-6/43] faults:good ............................. passed (0.000 sec)
+% [37-7/43] faults:good ............................. passed (0.000 sec)
+% [37-8/43] faults:good ............................. passed (0.000 sec)
+% [37-9/43] faults:good ............................. passed (0.000 sec)
+% [37-10/43] faults:good ............................ passed (0.000 sec)
+% [38-1/43] faults:bad .............................. passed (0.000 sec)
+% [38-2/43] faults:bad .............................. passed (0.000 sec)
+% [38-3/43] faults:bad .............................. passed (0.000 sec)
+% [38-4/43] faults:bad .............................. passed (0.000 sec)
+% [38-5/43] faults:bad .............................. passed (0.000 sec)
+% [38-6/43] faults:bad .............................. passed (0.000 sec)
+% [38-7/43] faults:bad .............................. passed (0.000 sec)
+% [38-8/43] faults:bad .............................. passed (0.000 sec)
+% [38-9/43] faults:bad .............................. passed (0.000 sec)
+% [38-10/43] faults:bad ............................. passed (0.000 sec)
+% [38-11/43] faults:bad ............................. passed (0.000 sec)
+% [38-12/43] faults:bad ............................. passed (0.000 sec)
+% [38-13/43] faults:bad ............................. passed (0.000 sec)
+% [38-14/43] faults:bad ............................. passed (0.000 sec)
+% [38-15/43] faults:bad ............................. passed (0.000 sec)
+% [38-16/43] faults:bad ............................. passed (0.000 sec)
+% [39-1/43] faults:not_a_number_link ................ passed (0.000 sec)
+% [39-2/43] faults:not_a_number_link ................ passed (0.000 sec)
+% [39-3/43] faults:not_a_number_link ................ passed (0.000 sec)
+% [39-4/43] faults:not_a_number_link ................ passed (0.000 sec)
+% [39-5/43] faults:not_a_number_link ................ passed (0.000 sec)
+% [39-6/43] faults:not_a_number_link ................ passed (0.000 sec)
+% [40/43] faults:repair ............................. passed (0.000 sec)
+% [41/43] faults:repair_two ......................... passed (0.000 sec)
+% [42/43] faults:repair_zero ........................ passed (0.000 sec)
+% [43/43] faults:repair_good ........................ passed (0.000 sec)
+% End unit faults: passed (0.009 sec CPU)
+% All 43 (+29 sub-tests) tests passed in 0.035 seconds (0.034 cpu)
+exit 0
