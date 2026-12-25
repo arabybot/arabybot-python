@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Release</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <OutputType>Library</OutputType>
+    <RootNamespace>KeeArabicSearch</RootNamespace>
+    <AssemblyName>KeeArabicSearch</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <OutputPath>bin\</OutputPath>
+    <Optimize>true</Optimize>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="KeePass"><HintPath>keepass\KeePass.exe</HintPath><Private>False</Private></Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="src\ArabicText.cs" />
+    <Compile Include="src\EntrySearch.cs" />
+    <Compile Include="src\Franco.cs" />
+    <Compile Include="src\FrancoTable.cs" />
+    <Compile Include="src\KeeArabicSearchExt.cs" />
+    <Compile Include="src\Keyboard.cs" />
+    <Compile Include="src\Matcher.cs" />
+    <Compile Include="src\SearchForm.cs"><SubType>Form</SubType></Compile>
+    <Compile Include="src\Words.cs" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
