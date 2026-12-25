@@ -12,15 +12,12 @@ const show = (q, r, t) => {
   for (const s of r.steps) { for (const c of s.toolCalls) console.log('   call', c.toolName, JSON.stringify(c.input)); for (const o of s.toolResults) console.log('   got', JSON.stringify(o.output).slice(0, 300)); }
   console.log('   says:', r.text.slice(0, 400).replace(/\n/g, ' '));
 };
-for (const prompt of ['Tell Sara (+966 50 123 4567) with a template that order 1042 is on its way.', 'Write to 966501234567 on WhatsApp, in Arabic: the shop is open until 11 tonight.', 'Write "hello" on WhatsApp to +20 100 123 4567']) {
-  const t = Date.now(); show(prompt, await generateText({ model, temperature: 0, prompt, tools, stopWhen: isStepCount(5) }), t);
-}
-const prompt = 'Write 0100 123 4567 from Egypt in its international form.';
-const t = Date.now(); show(prompt, await generateText({ model, temperature: 0, prompt, tools: { readPhoneNumber: phoneTool() }, stopWhen: isStepCount(3) }), t);
-console.log('SENT', JSON.stringify(sent));
+const { streamText, ToolLoopAgent } = await import('ai');
+{ const s = streamText({ model, temperature: 0, prompt: 'Write "The shop is open until 11 tonight." to 966501234567 on WhatsApp.', tools, stopWhen: isStepCount(5) }); let n = 0; for await (const c of s.textStream) n += c.length; console.log('STREAM', (await s.steps).flatMap(x => x.toolResults).map(r => JSON.stringify(r.output)).join(' '), 'letters', n); }
+{ const agent = new ToolLoopAgent({ model, tools: { readPhoneNumber: phoneTool() } }); console.log('AGENT', (await agent.generate({ prompt: 'Write 0100 123 4567 from Egypt in its international form.' })).text.slice(0, 160)); }
 // A person says yes first.
 const before = sent.length; const toolApproval = { sendWhatsappTemplate: 'user-approval', sendWhatsappText: 'user-approval' };
-const messages = [{ role: 'user', content: 'Write to 966501234567 on WhatsApp: your order is ready.' }];
+const messages = [{ role: 'user', content: 'Write "Your order is ready." to 966501234567 on WhatsApp.' }];
 const paused = await generateText({ model, temperature: 0, messages, tools, toolApproval, stopWhen: isStepCount(5) });
 const asks = paused.content.filter(p => p.type === 'tool-approval-request');
 console.log('PAUSED', JSON.stringify(asks.map(a => [a.toolCall.toolName, a.toolCall.input])), 'sent since:', sent.length - before);
