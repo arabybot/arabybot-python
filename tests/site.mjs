@@ -74,9 +74,9 @@ for (const lang of ['ar', 'en']) {
 // Every template, part and pattern has to be valid for the editor
 for (const lang of ['ar', 'en']) {
   const page = await open(lang, '/wp-login.php');
-  await page.fill('#user_login', 'demo'); await page.fill('#user_pass', process.env.DEMO_PASSWORD); await page.click('#wp-submit'); await page.waitForLoadState('networkidle');
-  await page.goto(SITES[lang] + '/wp-admin/post-new.php?post_type=page'); await page.waitForLoadState('networkidle');
-  await page.waitForFunction(() => window.wp && wp.blocks && wp.blocks.getBlockTypes().length > 60);
+  await page.fill('#user_login', 'demo'); await page.fill('#user_pass', process.env.DEMO_PASSWORD); await Promise.all([page.waitForURL('**/wp-admin/**', { timeout: 90000 }), page.click('#wp-submit')]);
+  await page.goto(SITES[lang] + '/wp-admin/post-new.php?post_type=page', { timeout: 90000 });
+  await page.waitForFunction(() => window.wp && wp.blocks && wp.blocks.getBlockTypes().length > 60, null, { timeout: 90000 });
   const result = await page.evaluate(async () => {
     const get = (path) => wp.apiFetch({ path });
     const all = [];
@@ -98,6 +98,15 @@ for (const lang of ['ar', 'en']) {
 // The picture of the theme
 const cover = await browser.newPage({ viewport: { width: 1200, height: 900 }, reducedMotion: 'reduce' });
 await cover.goto(SITES.ar); await cover.waitForLoadState('networkidle'); await cover.evaluate(() => document.fonts.ready); await cover.screenshot({ path: `${shots}/screenshot.png` });
+// Every colour set, as the editor would put it on the page
+for (const lang of ['ar', 'en']) {
+  await cover.goto(SITES[lang]); await cover.waitForLoadState('networkidle'); await cover.evaluate(() => document.fonts.ready);
+  await cover.screenshot({ path: `${shots}/${lang}-set-green.png` });
+  for (const file of readdirSync('styles')) {
+    const colours = JSON.parse(readFileSync(`styles/${file}`, 'utf8')).settings.color.palette.map((c) => `--wp--preset--color--${c.slug}:${c.color}`).join(';');
+    await cover.addStyleTag({ content: `:root:root{${colours}}` }); await cover.screenshot({ path: `${shots}/${lang}-set-${file.replace('.json', '')}.png` });
+  }
+}
 await browser.close();
 console.log(failed ? `${failed} FAILED` : 'All good');
 process.exit(failed ? 1 : 0);

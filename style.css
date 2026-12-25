@@ -33,7 +33,7 @@ a:hover { text-decoration-thickness: 2px; }
 .wp-site-blocks > * { margin-block: 0; }
 
 /* 2. Head of the site */
-.barqiya-top { padding-block: 1.2rem; column-gap: 2.4rem; }
+.barqiya-top { position: relative; padding-block: 1.2rem; column-gap: 2.4rem; }
 .barqiya-top .wp-block-site-title a { color: var(--wp--preset--color--stamp); text-decoration: none; }
 .barqiya-top .wp-block-navigation { flex-grow: 1; }
 .barqiya-top .wp-block-navigation .current-menu-item > a { color: var(--wp--preset--color--stamp); font-weight: 600; }
@@ -43,7 +43,7 @@ a:hover { text-decoration-thickness: 2px; }
 .barqiya-motto { margin-block: .4rem 1.1rem; }
 
 /* 3. The form */
-.barqiya-form, .is-style-telegram-form { position: relative; background: var(--wp--preset--color--form); }
+.barqiya-form, .is-style-telegram-form { display: flow-root; position: relative; background: var(--wp--preset--color--form); }
 .wp-block-group:is(.barqiya-form, .barqiya-fields, .barqiya-stamp) > *, .wp-block-group.barqiya-fields > * > * { margin-block: 0; }
 .is-style-telegram-form { padding: clamp(1.6rem, 4.5vw, 3rem) var(--barqiya-pad); }
 :is(.is-style-telegram-form, .is-style-sheet) > :not(.alignwide, .alignfull) { max-width: 42rem; }
@@ -96,7 +96,7 @@ a:hover { text-decoration-thickness: 2px; }
 .barqiya-about { gap: 0 1.2rem; color: var(--wp--preset--color--soft); font-size: 1rem; }
 .barqiya-about a { color: inherit; }
 .sticky .barqiya-about::before { content: var(--barqiya-urgent); align-self: center; padding-inline: .6rem; border: 1.5px solid; color: var(--wp--preset--color--stamp); font: 700 .875rem/1.7 var(--wp--preset--font-family--tape); }
-.barqiya-entry .barqiya-side .wp-block-post-featured-image { width: 9rem; margin: 0; padding: .35rem; background: var(--wp--preset--color--sheet); }
+.barqiya-entry .barqiya-side .wp-block-post-featured-image { box-sizing: border-box; width: 9rem; margin: 0; padding: .35rem; background: var(--wp--preset--color--sheet); }
 .barqiya-entry :is(.barqiya-fields, .barqiya-stamp, .wp-block-read-more) { display: none; }
 
 /* The newest post is the open telegram. Later pages of the register have none */
@@ -168,6 +168,8 @@ pre { direction: ltr; text-align: left; }
 	.barqiya-top .wp-block-navigation { flex-grow: 0; margin-inline-start: auto; }
 }
 @media (max-width: 48rem) {
+	/* the open search takes the row of the head */
+	.barqiya-top .wp-block-search:not(.wp-block-search__searchfield-hidden) { position: absolute; inset-inline: 0; z-index: 2; background: var(--wp--preset--color--base); }
 	.barqiya-fields { grid-template-columns: 1fr 1fr; }
 	.barqiya-fields > * > :last-child { font-size: .9375rem; }
 	.barqiya-fields > :nth-child(odd) { border-inline-start: 0; padding-inline-start: var(--barqiya-pad); }
