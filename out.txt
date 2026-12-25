@@ -1,0 +1,28 @@
+
+added 28 packages in 4s
+a@1.0.0 /tmp/a
+├── @arabybot/langchain@1.0.0
+├── @langchain/core@1.5.7
+├── @langchain/ollama@1.3.2
+└── langchain@1.6.14
+
+Q: Tell Sara (+966 50 123 4567) with a template that order 1042 is on its way. (107 s)
+   calls [["send_whatsapp_template",{"template":"order_status","to":"+966501234567","variables":["1042"],"language":"ar"}]]
+   tool: {"error":"There is no template \"order_status\" in \"ar\" for this agent. The templates are: [{\"name\":\"order_shipped\",\"language\":\"ar\",\"category\":\"UTILITY\",\"body\":\"أهلًا {{1}}، طلبك {{2}} في الطريق إليك.\"}]","code":"no_such_template"}
+   calls [["send_whatsapp_template",{"language":"ar","template":"order_shipped","to":"+966501234567","variables":["Sara","1042"]}]]
+   tool: {"id":9183,"to":"966501234567","status":"accepted"}
+   ai: The message has been accepted and is being processed. The customer will receive the following message on their WhatsApp:  "اهلاً سارة، طلبك 1042 في الطريق إليك."  You should receive a confirmation once the message is delivered.
+Q: Write to 966501234567 on WhatsApp, in Arabic: the shop is open until 11 tonight. (24 s)
+   calls [["send_whatsapp_text",{"text":"المحال مفتوحة حتى العاشرة مساء اليوم","to":"966501234567"}]]
+   tool: {"id":9183,"to":"966501234567","status":"accepted"}
+   ai: Your message has been accepted and is queued to be sent to 966501234567. You will receive updates on its delivery status.
+Q: Write "hello" on WhatsApp to +20 100 123 4567 (20 s)
+   calls [["send_whatsapp_text",{"text":"hello","to":"+201001234567"}]]
+   tool: {"error":"This agent may not write to that number.","code":"recipient_not_allowed"}
+   ai: It seems like the agent is not allowed to send a direct message to this number. Would you like to send an approved WhatsApp template instead, or do you need assistance with something else?
+Q: Is 01001234567 (Egypt) a mobile number? Give me its international form. (23 s)
+   calls [["read_phone_number",{"number":"01001234567","country":"EG"}]]
+   tool: {"valid":true,"type":"mobile","country":"Egypt","e164":"+201001234567","international":"+20 10 01234567"}
+   ai: The number 01001234567 in Egypt is a mobile number. Its international form is +20 10 01234567.
+SENT [{"to":"966501234567","template":"order_shipped","language":"ar","variables":["Sara","1042"],"reference":"lc-a2bbd326f5aac7d304130041daa28530c7e4eacc"},{"to":"966501234567","text":"المحال مفتوحة حتى العاشرة مساء اليوم","reference":"lc-c6fab6981e7970155de516c4ad1e1453ed4c006a"}]
+exit 0
