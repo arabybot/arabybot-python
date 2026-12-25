@@ -1,0 +1,36 @@
+882eeb65b3d2538ab24164ba24e4e36ff180270f538cc2c9f5b5362005fa2feb
+versionstring: 34.0.7
+ok   the app turns on 
+ok   the administrator's page checks the key, the template, the groups and the number 
+ok   the key is never shown again 
+ok   the key is encrypted 
+ok   a wrong number sends nothing 
+ok   the link goes to the number 
+ok   nothing goes to a number before it is confirmed 
+ok   a wrong link confirms nothing 
+ok   opening the link is not enough 
+ok   the link works once 
+ok   the number is confirmed 
+ok   the apps that send notifications are listed 
+ok   a mention is passed on, once 
+ok   with the text and the link, in one line 
+ok   nothing is sent twice 
+ok   an app that was turned off stays silent 
+ok   the choice is kept 
+ok   do not disturb is respected 
+ok   two lines become one 
+ok   a busy moment is kept for later 
+ok   and tried again with the same reference 
+ok   the most messages a day is kept 
+ok   only the chosen groups 
+ok   others do not see the form 
+ok   the command sets a number 
+ok   and it gets messages 
+ok   the command refuses a wrong number 
+ok   Arabic 
+ok   a deleted number gets nothing 
+ok   nothing is left of it 
+ok   no errors in the browser 
+ok   nothing in the log names the key or a whole number 
+ok   no exceptions of ours in the log 
+exit 0
