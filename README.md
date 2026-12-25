@@ -14,7 +14,7 @@ A "Check the text" button appears under the text box. Words that need a look get
 <script src="https://cdn.jsdelivr.net/gh/arabybot/textarea-proofreader@1/dist/textarea-proofreader.js" defer></script>
 ```
 
-No dependencies, 9 KB compressed. Every `textarea[data-proofreader]` on the page gets the button.
+No dependencies, 10 KB compressed. Every `textarea[data-proofreader]` on the page gets the button.
 
 | Attribute | |
 | --- | --- |

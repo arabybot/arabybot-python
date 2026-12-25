@@ -17,6 +17,7 @@ const found = (...list) => (text) => ({
 test("nothing is sent before the button is pressed", async ({page}) => {
   const sent = await service(page, found());
   await page.goto("/test/page.html");
+  await page.locator("#reply").evaluate((a) => a.setSelectionRange(a.value.length, a.value.length));
   await page.locator("#reply").pressSequentially(" وشكرا");
   await page.waitForTimeout(400);
   expect(sent).toHaveLength(0);
@@ -68,8 +69,9 @@ test("typing keeps the rest of the list, and an ignored word stays ignored", asy
   await page.getByRole("button", {name: "دقّق النص"}).click();
   await page.locator(".tp-item", {hasText: "لاكن"}).getByRole("button", {name: "تجاهل"}).click();
   await expect(page.locator(".tp-item")).toHaveCount(3);
-  await page.locator("#reply").evaluate((a) => a.setSelectionRange(0, 0));
-  await page.locator("#reply").pressSequentially("أهلًا ");
+  await page.locator("#reply").evaluate((a) => a.setSelectionRange(11, 11));
+  await page.locator("#reply").pressSequentially("سوف ");
+  await expect(page.locator("#reply")).toHaveValue(/^انشاء الله سوف نرسل/);
   await expect(page.locator(".tp-mark")).toHaveText(["انشاء", ",", "الان"]);
   await page.getByRole("button", {name: "دقّق النص"}).click();
   await expect(page.locator(".tp-item")).toHaveCount(3);

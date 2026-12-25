@@ -56,7 +56,7 @@ export function attach(area, options = {}) {
   let running = null;
   let mine = false;
   const ignored = new Set();
-  const clear = (i) => i.own && i.suggestions.length === 1;
+  const clear = (i) => (i.own || i.kind === "punctuation") && i.suggestions.length === 1;
   const word = (i) => area.value.slice(i.start, i.end);
 
   function write(value) {

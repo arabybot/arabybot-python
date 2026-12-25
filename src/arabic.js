@@ -64,7 +64,7 @@ export function isDialect(word) {
 /** Puts the suggestions that keep the writer's own letters first, and leaves out those that only move the space. */
 export function order(word, suggestions) {
   const same = word.replace(/\s+/g, "");
-  const fit = suggestions.filter((s) => !/\s/.test(word) || s.replace(/\s+/g, "") !== same);
+  const fit = suggestions.filter((s) => !/\S\s+\S/.test(word) || s.replace(/\s+/g, "") !== same);
   const k = key(word);
   return [...fit.filter((s) => key(s) === k), ...fit.filter((s) => key(s) !== k)];
 }

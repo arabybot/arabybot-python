@@ -41,6 +41,11 @@ test("the spelling nearest to the writer's comes first", () => {
   assert.deepEqual(words(text, read({matches: [match(0, 7, ["المدرس", "المدرسة"])]}, text)), [["المدرسه", "المدرسة", "المدرس"]]);
 });
 
+test("a space before a comma has a correction", () => {
+  const text = "الآن ، وغدًا";
+  assert.deepEqual(words(text, read({matches: [match(4, 2, ["،"], "TYPOGRAPHY")]}, text)), [[" ،", "،"]]);
+});
+
 test("other languages get LanguageTool's answer only", async () => {
   const text = "This is an test, ok?";
   const {language, issues} = await check(text, {fetch: json([match(8, 2, ["a"], "GRAMMAR")], "en-US")});

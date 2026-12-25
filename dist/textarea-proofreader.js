@@ -68,7 +68,7 @@ function isDialect(word) {
 /** Puts the suggestions that keep the writer's own letters first, and leaves out those that only move the space. */
 function order(word, suggestions) {
   const same = word.replace(/\s+/g, "");
-  const fit = suggestions.filter((s) => !/\s/.test(word) || s.replace(/\s+/g, "") !== same);
+  const fit = suggestions.filter((s) => !/\S\s+\S/.test(word) || s.replace(/\s+/g, "") !== same);
   const k = key(word);
   return [...fit.filter((s) => key(s) === k), ...fit.filter((s) => key(s) !== k)];
 }
@@ -365,7 +365,7 @@ function attach(area, options = {}) {
   let running = null;
   let mine = false;
   const ignored = new Set();
-  const clear = (i) => i.own && i.suggestions.length === 1;
+  const clear = (i) => (i.own || i.kind === "punctuation") && i.suggestions.length === 1;
   const word = (i) => area.value.slice(i.start, i.end);
 
   function write(value) {
