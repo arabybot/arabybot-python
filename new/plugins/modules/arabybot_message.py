@@ -195,8 +195,9 @@ def send(module: AnsibleModule) -> dict[str, t.Any]:
         },
         timeout=module.params["timeout"],
     )
-    # fetch_url() puts the content of an answer with an error status in info["body"]
-    answer = parse_answer(response.read() if response else info.get("body"))
+    # with an error status, fetch_url() has read the content already and left it in info["body"]
+    content = info["body"] if "body" in info else response and response.read()
+    answer = parse_answer(content)
 
     if not 200 <= info["status"] < 300 or not answer.get("success"):
         reason = answer.get("message_en") or answer.get("message") or info["msg"]

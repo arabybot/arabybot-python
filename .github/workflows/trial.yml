@@ -37,9 +37,9 @@ jobs:
           git -c user.name=t -c user.email=t@example.com commit -qam formatted
           nox -l > /tmp/r/sessions.txt 2>&1
           for s in codeqa typing yamllint docs-check license-check extra-checks botmeta; do nox -Re $s > /tmp/r/$s.txt 2>&1; echo "$s exit $?" | tee -a /tmp/r/sum.txt; done
-          nox -Re ansible-test-sanity-devel -- plugins/modules/arabybot_message.py tests/unit/plugins/modules/test_arabybot_message.py .github/BOTMETA.yml > /tmp/r/sanity.txt 2>&1; echo "sanity exit $?" | tee -a /tmp/r/sum.txt
-          nox -Re ansible-test-units-devel -- tests/unit/plugins/modules/test_arabybot_message.py > /tmp/r/units.txt 2>&1; echo "units exit $?" | tee -a /tmp/r/sum.txt
-          nox -Re ansible-test-units-2.19 -- tests/unit/plugins/modules/test_arabybot_message.py > /tmp/r/units219.txt 2>&1; echo "units 2.19 exit $?" | tee -a /tmp/r/sum.txt
+          nox -Re ansible-test-sanity-devel -- default plugins/modules/arabybot_message.py tests/unit/plugins/modules/test_arabybot_message.py .github/BOTMETA.yml > /tmp/r/sanity.txt 2>&1; echo "sanity exit $?" | tee -a /tmp/r/sum.txt
+          nox -Re ansible-test-units-devel -- default tests/unit/plugins/modules/test_arabybot_message.py > /tmp/r/units.txt 2>&1; echo "units exit $?" | tee -a /tmp/r/sum.txt
+          nox -Re ansible-test-units-2.19 -- default tests/unit/plugins/modules/test_arabybot_message.py > /tmp/r/units219.txt 2>&1; echo "units 2.19 exit $?" | tee -a /tmp/r/sum.txt
           cd $GITHUB_WORKSPACE
           ANSIBLE_COLLECTIONS_PATH=$PWD ansible-playbook mine/play.yml > /tmp/r/play.txt 2>&1; echo "play exit $?" | tee -a /tmp/r/sum.txt
           ANSIBLE_COLLECTIONS_PATH=$PWD ansible-doc community.general.arabybot_message > /tmp/r/doc.txt 2>&1

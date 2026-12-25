@@ -48,7 +48,8 @@ def accept(fetch, status=202, **answer):
 
 
 def refuse(fetch, status, body, msg="HTTP Error"):
-    fetch.return_value = (None, {"status": status, "msg": msg, "body": body})
+    # as fetch_url() does it: the response has been read and closed, its content is in "body"
+    fetch.return_value = (Mock(read=Mock(return_value=b"")), {"status": status, "msg": msg, "body": body})
 
 
 def run(args):
@@ -129,7 +130,7 @@ def test_refusal_of_the_api(fetch_url):
     assert result["msg"] == "The message was not sent (HTTP status 404): No such template."
 
 
-@pytest.mark.parametrize("body", [None, "", b"<html>Bad gateway</html>", b"[]"])
+@pytest.mark.parametrize("body", ["", b"<html>Bad gateway</html>", b"[]"])
 def test_failure_without_a_json_object(fetch_url, body):
     refuse(fetch_url, 502, body, msg="HTTP Error 502: Bad Gateway")
     with pytest.raises(AnsibleFailJson) as exc:
@@ -138,6 +139,14 @@ def test_failure_without_a_json_object(fetch_url, body):
     result = exc.value.args[0]
     assert "error_code" not in result
     assert result["msg"] == "The message was not sent (HTTP status 502): HTTP Error 502: Bad Gateway"
+
+
+def test_no_connection(fetch_url):
+    fetch_url.return_value = (None, {"status": -1, "msg": "Request failed: timed out"})
+    with pytest.raises(AnsibleFailJson) as exc:
+        run(TEXT)
+
+    assert exc.value.args[0]["msg"] == "The message was not sent (HTTP status -1): Request failed: timed out"
 
 
 def test_success_status_without_success_in_the_answer(fetch_url):
