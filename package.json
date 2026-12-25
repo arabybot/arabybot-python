@@ -1,0 +1,19 @@
+{
+  "name": "textarea-proofreader",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Spelling and grammar check for any <textarea>, with LanguageTool and a layer for everyday Arabic.",
+  "keywords": ["languagetool", "proofreading", "spellcheck", "arabic", "rtl", "textarea", "web form"],
+  "homepage": "https://arabybot.com/tools/arabic-proofreader?lang=en",
+  "repository": {"type": "git", "url": "git+https://github.com/arabybot/textarea-proofreader.git"},
+  "bugs": "https://github.com/arabybot/textarea-proofreader/issues",
+  "license": "MIT",
+  "author": "ArabyBot <support@arabybot.com> (https://arabybot.com)",
+  "type": "module",
+  "exports": {".": "./src/index.js", "./textarea-proofreader.css": "./src/textarea-proofreader.css"},
+  "scripts": {
+    "build": "node build/build.mjs",
+    "test": "node build/build.mjs --check && node --test test/*.test.mjs && playwright test"
+  },
+  "devDependencies": {"@playwright/test": "^1.50.0"}
+}

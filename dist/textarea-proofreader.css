@@ -1,0 +1,27 @@
+.tp-marks { position: absolute; box-sizing: border-box; overflow: hidden; margin: 0; white-space: pre-wrap; color: transparent; pointer-events: none; z-index: 1; }
+.tp-mark { text-decoration: underline wavy var(--tp-spelling, #d92d20) 1.5px; text-underline-offset: 0.25em; text-decoration-skip-ink: none; }
+.tp-mark.tp-grammar { text-decoration-color: var(--tp-grammar, #1d6fd8); }
+.tp-mark.tp-punctuation, .tp-mark.tp-style { text-decoration-color: var(--tp-other, #a15c00); }
+.tp { font-size: 0.9375rem; line-height: 1.6; margin-top: 0.75rem; }
+.tp-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; }
+.tp button { font: inherit; cursor: pointer; }
+.tp-check, .tp-all { min-height: 2.75rem; padding: 0.5rem 1rem; border: 1px solid var(--tp-accent, #3b3f8f); border-radius: 0.5rem; font-weight: 600 !important; }
+.tp-check { background: var(--tp-accent, #3b3f8f); color: var(--tp-on-accent, #fff); }
+.tp-all { background: transparent; color: inherit; }
+.tp-busy .tp-check { opacity: 0.6; }
+.tp-by { margin-inline-start: auto; font-size: 0.875em; }
+.tp-link { color: inherit; }
+.tp-list { list-style: none; margin: 0.75rem 0 0; padding: 0; }
+.tp-item { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 0.25rem 0.75rem; margin: 0; padding: 0.75rem 0; border-top: 1px solid var(--tp-line, rgb(128 128 128 / 0.35)); }
+.tp-word { justify-self: start; padding: 0.25rem 0; border: 0; border-bottom: 2px solid var(--tp-spelling, #d92d20); background: none; color: inherit; font-weight: 700 !important; }
+.tp-item.tp-grammar .tp-word { border-color: var(--tp-grammar, #1d6fd8); }
+.tp-item.tp-punctuation .tp-word, .tp-item.tp-style .tp-word { border-color: var(--tp-other, #a15c00); }
+.tp-kind { font-size: 0.875em; opacity: 0.8; }
+.tp-why { font-size: 0.875em; opacity: 0.8; }
+.tp-fixes { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tp-fix, .tp-skip { min-height: 2.5rem; min-width: 2.75rem; padding: 0.25rem 0.875rem; border-radius: 0.5rem; color: inherit; background: transparent; }
+.tp-fix { border: 1px solid var(--tp-accent, #3b3f8f); font-weight: 600 !important; }
+.tp-skip { border: 1px solid transparent; text-decoration: underline; text-underline-offset: 0.2em; }
+.tp [hidden] { display: none; }
+@media (max-width: 30rem) { .tp-why { grid-column: 1 / -1; } .tp-by { margin-inline-start: 0; } }
+@media (forced-colors: active) { .tp-mark { text-decoration-color: Mark; } }
