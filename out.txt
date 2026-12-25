@@ -1,0 +1,37 @@
+
+added 16 packages in 4s
+
+up to date in 190ms
+@arabybot/langchain@1.0.0 /home/runner/work/arabybot-python/arabybot-python
+└── @langchain/core@1.5.7
+
+
+> @arabybot/langchain@1.0.0 test
+> node --test test/toolkit.test.js
+
+✔ says who the agent may write to, or does not start (0.958451ms)
+✔ every tool has a name, a description and a schema a model can read (1.415176ms)
+✔ lists approved templates only, and only the ones allowed (24.381793ms)
+✔ sends a template with its variables (2.001177ms)
+✔ the same tool call never sends twice (1.739212ms)
+✔ refuses numbers and templates outside the lists before calling ArabyBot (1.023867ms)
+✔ an invented template or a missing variable is answered with the real ones, and nothing is sent (1.273722ms)
+✔ a function can decide, and texts can be turned off (0.890524ms)
+✔ a refusal from ArabyBot reaches the model as an answer (0.769651ms)
+✔ reads a message's status (0.616816ms)
+✔ a missing argument is refused by the schema (0.321387ms)
+✔ reads a phone number as people type it (live) (433.003789ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 708.646035
+tests exit 0
+
+> @arabybot/langchain@1.0.0 types
+> tsc -p test
+
+types exit 0
