@@ -1,0 +1,13 @@
+
+added 34 packages in 2s
+a@1.0.0 /tmp/a
+├── @ai-sdk/openai-compatible@3.0.112
+├── @arabybot/ai-sdk@1.0.0
+├── ai@7.1.20
+└── zod@4.6.7
+
+STREAM  letters 296
+AGENT The phone number 0100 123 4567 from Egypt, when written in its international form, is +20 10 01234567. This is a mobile number in Egypt.
+PAUSED [["sendWhatsappText",{"to":"966501234567","text":"Your order is ready."}]] sent since: 0
+AFTER YES sent since: 1 | The message "Your order is ready." has been sent successfully to 966501234567 on WhatsApp.
+exit 0
