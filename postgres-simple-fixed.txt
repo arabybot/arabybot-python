@@ -1,0 +1,18 @@
+typed MISS مدرسة | wanted bc | got b
+typed MISS المدرسة | wanted bc | got c
+typed MISS القاهره | wanted b | got -
+typed MISS الايمان | wanted d | got -
+typed MISS ادارة | wanted e | got -
+typed MISS اداره الاعمال | wanted e | got -
+typed MISS المؤلف | wanted f | got -
+typed MISS شركة | wanted e | got -
+typed RIGHT 7 of 15
+typed autocomplete [('احم', 'a'), ('أحم', 'a'), ('مدر', 'bc'), ('المدر', 'c'), ('ادار', 'e'), ('القاهره', '-')]
+changed MISS شركة | wanted e | got -
+changed RIGHT 14 of 15
+changed autocomplete [('احم', 'a'), ('أحم', 'a'), ('مدر', 'bc'), ('المدر', 'bc'), ('ادار', 'e'), ('القاهره', 'b')]
+wrong ones [('محمد', '-'), ('درس', '-'), ('كتب', '-'), ('بيت', '-'), ('قهر', '-')]
+admin box احمد 200 a
+admin box أحمد 200 a
+admin box مدرسه 200 bc
+admin box رساله 200 f
