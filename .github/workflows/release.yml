@@ -1,0 +1,23 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: The version of the theme is the name of the release
+        run: |
+          version="$(sed -n 's/^Version: //p' style.css)"
+          test "v$version" = "$GITHUB_REF_NAME"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - run: sudo apt-get install -y gettext > /dev/null
+      - run: bash build.sh
+      - env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh release create "v$VERSION" dist/barqiya.zip --title "Barqiya $VERSION" --notes "$(awk '/^## /{n++} n==1' CHANGELOG.md | tail -n +3)"

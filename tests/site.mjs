@@ -60,9 +60,11 @@ for (const lang of ['ar', 'en']) {
   // The search opens from its icon
   for (const width of [390, 1366]) {
     page = await open(lang, '/', width);
+    const top = await page.locator('main').evaluate((e) => e.getBoundingClientRect().top);
     await page.locator('.barqiya-top .wp-block-search__button').click(); await page.waitForTimeout(500);
     check(`${lang}: the search opens at ${width}`, await page.locator('.barqiya-top .wp-block-search__input').evaluate((e) => e.getBoundingClientRect().width > 100 && document.activeElement === e));
     check(`${lang}: the open search fits ${width}`, await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    check(`${lang}: the open search keeps the page in place at ${width}`, Math.abs(await page.locator('main').evaluate((e) => e.getBoundingClientRect().top) - top) < 2);
     await picture(page, `${lang}-search-open-${width}`, false);
   }
   // The first key press shows the way past the head

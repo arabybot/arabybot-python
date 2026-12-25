@@ -33,7 +33,7 @@ a:hover { text-decoration-thickness: 2px; }
 .wp-site-blocks > * { margin-block: 0; }
 
 /* 2. Head of the site */
-.barqiya-top { position: relative; padding-block: 1.2rem; column-gap: 2.4rem; }
+.barqiya-top { position: relative; box-sizing: content-box; min-height: 3.4rem; padding-block: 1.2rem; column-gap: 2.4rem; }
 .barqiya-top .wp-block-site-title a { color: var(--wp--preset--color--stamp); text-decoration: none; }
 .barqiya-top .wp-block-navigation { flex-grow: 1; }
 .barqiya-top .wp-block-navigation .current-menu-item > a { color: var(--wp--preset--color--stamp); font-weight: 600; }
@@ -169,7 +169,7 @@ pre { direction: ltr; text-align: left; }
 }
 @media (max-width: 48rem) {
 	/* the open search takes the row of the head */
-	.barqiya-top .wp-block-search:not(.wp-block-search__searchfield-hidden) { position: absolute; inset-inline: 0; z-index: 2; background: var(--wp--preset--color--base); }
+	.barqiya-top .wp-block-search:not(.wp-block-search__searchfield-hidden) { display: flex; position: absolute; inset: 0; z-index: 2; align-items: center; background: var(--wp--preset--color--base); }
 	.barqiya-fields { grid-template-columns: 1fr 1fr; }
 	.barqiya-fields > * > :last-child { font-size: .9375rem; }
 	.barqiya-fields > :nth-child(odd) { border-inline-start: 0; padding-inline-start: var(--barqiya-pad); }
