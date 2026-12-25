@@ -10,7 +10,7 @@ port=8081
 for lang in ar en; do
   mkdir -p $lang; run() { php "$AT/wp" --path="$AT/$lang" --allow-root "$@"; }
   mysql -h127.0.0.1 -uroot -proot -e "DROP DATABASE IF EXISTS wp_$lang; CREATE DATABASE wp_$lang" 2> /dev/null
-  run core download --version="$VERSION" --force --quiet $([ $lang = ar ] && echo --locale=ar)
+  run core download --version="$VERSION" --force --quiet
   run config create --dbname=wp_$lang --dbuser=root --dbpass=root --dbhost=127.0.0.1 --force --quiet --extra-php <<'PHP'
 define( 'WP_DEBUG', true );
 define( 'WP_DEBUG_LOG', true );
@@ -19,6 +19,7 @@ define( 'WP_DEVELOPMENT_MODE', 'theme' );
 define( 'DISABLE_WP_CRON', true );
 PHP
   run core install --url=http://127.0.0.1:$port --title=Demo --admin_user=demo --admin_password="$DEMO_PASSWORD" --admin_email=demo@example.com --skip-email --quiet
+  if [ $lang = ar ]; then run language core install ar --activate; fi
   run theme install "$HERE/dist/barqiya.zip" --force --activate --quiet
   run eval-file "$HERE/tests/seed.php" $lang
   (cd $lang && PHP_CLI_SERVER_WORKERS=4 nohup php "$AT/wp" --allow-root server --host=127.0.0.1 --port=$port > "$AT/$lang.log" 2>&1 &)

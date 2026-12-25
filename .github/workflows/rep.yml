@@ -25,7 +25,7 @@ jobs:
           npm install --no-save --silent playwright > /tmp/r/npm.txt 2>&1 && npx playwright install --with-deps chromium >> /tmp/r/npm.txt 2>&1; tail -3 /tmp/r/npm.txt > /tmp/r/n; mv /tmp/r/n /tmp/r/npm.txt
           timeout 900 node tests/site.mjs /tmp/r/pic > /tmp/r/site.txt 2>&1; echo "site exit $?" >> /tmp/r/site.txt
           cat /tmp/sites/*/wp-content/debug.log 2>/dev/null | sort | uniq -c | sort -rn | cut -c1-400 | head -40 > /tmp/r/debug.txt
-          for v in 7.4 8.5; do docker run --rm -v "$PWD":/t php:$v-cli sh -c 'for f in /t/functions.php /t/patterns/*.php; do php -l $f; done' 2>&1 | grep -v "^No syntax" ; echo "php $v linted"; done > /tmp/r/lint.txt 2>&1
+          for v in 7.4 8.5; do docker run --rm -v "$PWD":/t php:$v-cli sh -c 'for f in /t/functions.php /t/patterns/*.php; do php -l $f; done' 2>&1 | grep -vE "^No syntax|: (Pulling|Pull|Download|Digest|Status)|^Unable|^Status|^Digest" ; echo "php $v linted"; done > /tmp/r/lint.txt 2>&1
           curl -s http://127.0.0.1:8081/ > /tmp/r/ar-home.html; curl -s http://127.0.0.1:8081/price/ > /tmp/r/ar-price.html; cp dist/barqiya.zip /tmp/r/
           tail -20 /tmp/sites/ar.log > /tmp/r/server.txt
           echo "${{ github.sha }}" > /tmp/r/sha; cd /tmp/r && git init -q -b r && git add -A && git -c user.name=t -c user.email=t@example.com commit -q -m r
