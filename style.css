@@ -1,0 +1,194 @@
+/*
+Theme Name: Barqiya
+Theme URI: https://arabybot.com/themes/barqiya
+Author: ArabyBot
+Author URI: https://arabybot.com/
+Description: A block theme for short writing and small businesses, in the shape of a telegram. Barqiya (برقية) is Arabic for telegram. The newest post opens the front page as a telegram form: from, to, date and number of words in boxes at the head, the title on strips of paper tape, and a date stamp in ink. Older posts follow as a register. Made in Arabic first, right to left, and the same files serve English and every other left-to-right language. It comes with an Arabic translation, Arabic and Latin typefaces served from your own site, five colour sets including a dark one, and patterns for a WhatsApp contact card, opening hours, a price list, an announcement and questions with answers.
+Requires at least: 6.9
+Tested up to: 7.2
+Requires PHP: 7.4
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: barqiya
+Domain Path: /languages
+Tags: blog, news, rtl-language-support, full-site-editing, block-patterns, block-styles, style-variations, custom-colors, custom-logo, custom-menu, editor-style, featured-images, one-column, sticky-post, threaded-comments, translation-ready, wide-blocks
+*/
+
+/* Colours, typefaces and sizes are in theme.json. Only logical sides are named here, so one file serves both directions.
+   1 Ground   2 Head of the site   3 The form   4 The tape   5 The stamp   6 The register   7 A telegram   8 Blocks   9 Foot   10 Small screens and print */
+
+/* 1. Ground */
+:root {
+	--barqiya-line: 1.5px solid var(--wp--preset--color--stamp);
+	--barqiya-pad: clamp(1.15rem, 5vw, 4rem);
+}
+body { overflow-wrap: break-word; }
+[dir="rtl"] body { line-height: 1.95; }
+[dir="ltr"] :is(h1, h2, h3, h4, h5, h6) { letter-spacing: -.025em; }
+[dir="rtl"] :is(h1, h2, h3, h4, h5, h6) { line-height: 1.75; letter-spacing: 0; }
+a { text-underline-offset: .28em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--wp--preset--color--stamp); outline-offset: 3px; }
+.wp-site-blocks > * { margin-block: 0; }
+
+/* 2. Head of the site */
+.barqiya-top { padding-block: 1.2rem; column-gap: 2.4rem; }
+.barqiya-top .wp-block-site-title a { color: var(--wp--preset--color--stamp); text-decoration: none; }
+.barqiya-top .wp-block-navigation { flex-grow: 1; }
+.barqiya-top .wp-block-navigation .current-menu-item > a { color: var(--wp--preset--color--stamp); font-weight: 600; }
+.barqiya-top .wp-block-search__inside-wrapper { align-items: center; }
+.barqiya-top .wp-block-search__button { margin: 0; padding: .6rem; background: none; color: var(--wp--preset--color--contrast); }
+.barqiya-top .wp-block-search__button:hover { color: var(--wp--preset--color--stamp); }
+.barqiya-motto { margin-block: .4rem 1.1rem; }
+
+/* 3. The form */
+.barqiya-form, .is-style-telegram-form { position: relative; background: var(--wp--preset--color--form); }
+.barqiya-form > *, .barqiya-fields > *, .barqiya-fields > * > *, .barqiya-stamp > * { margin-block: 0; }
+.is-style-telegram-form { padding: clamp(1.6rem, 4.5vw, 3rem) var(--barqiya-pad); }
+.barqiya-fields { display: grid; grid-template-columns: 1.3fr 1.1fr 1.1fr .8fr; border-block-end: var(--barqiya-line); }
+.barqiya-fields > * { min-width: 0; padding: .7rem 1.15rem .85rem; border-inline-start: var(--barqiya-line); }
+.barqiya-fields > :first-child { border-inline-start: 0; padding-inline-start: var(--barqiya-pad); }
+.barqiya-fields > * > :first-child { color: var(--wp--preset--color--stamp); font-size: .875rem; font-weight: 600; line-height: 1.5; }
+.barqiya-fields > * > :last-child { font-family: var(--wp--preset--font-family--tape); font-size: 1.0625rem; line-height: 1.65; }
+.barqiya-fields a { color: inherit; }
+.barqiya-message { position: relative; padding: clamp(1.8rem, 4.5vw, 3.4rem) var(--barqiya-pad) clamp(2rem, 4.5vw, 3.2rem); }
+.barqiya-message > * { margin-block: 0; }
+.barqiya-message > * + * { margin-block-start: 1.2rem; }
+.barqiya-head .barqiya-message { padding-inline-end: calc(var(--barqiya-pad) + 9.5rem); }
+.barqiya-head.is-plain .barqiya-message { padding-inline-end: var(--barqiya-pad); }
+
+/* 4. The tape: every line of a title is a strip stuck on the form */
+.barqiya-tape, .barqiya-register.is-open .wp-block-post-template > :first-child .wp-block-post-title a {
+	/* The sides are shadows and not padding: with padding, a right-to-left line that breaks moves away from the edge in Chrome */
+	--strip: var(--wp--preset--color--tape); display: inline; padding-block: .14em .2em; background: var(--strip); color: var(--wp--preset--color--on-tape); text-decoration: none;
+	box-shadow: .5em 0 0 var(--strip), -.5em 0 0 var(--strip); -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+[dir="rtl"] :is(.barqiya-tape, .barqiya-register.is-open .wp-block-post-template > :first-child .wp-block-post-title a) { padding-block: .02em .1em; }
+.is-style-tape { padding-inline: .5em; line-height: 1.72; text-wrap: balance; }
+[dir="rtl"] .is-style-tape { line-height: 1.95; }
+.editor-styles-wrapper .is-style-tape { width: fit-content; background: var(--wp--preset--color--tape); color: var(--wp--preset--color--on-tape); }
+
+/* 5. The stamp */
+.barqiya-stamp {
+	display: grid; place-content: center; flex: none; width: 8.2rem; height: 8.2rem; border: 3px solid; border-radius: 50%; outline: 1.5px solid; outline-offset: -9px;
+	color: var(--wp--preset--color--stamp); font: 700 .8125rem/1.5 var(--wp--preset--font-family--tape); text-align: center; transform: rotate(-11deg);
+}
+.barqiya-stamp > :nth-child(2) { margin-block: .1rem; padding-inline: .7rem; border-block: 1.5px solid; font-size: 1.9rem; line-height: 1.25; }
+.barqiya-head .barqiya-stamp { position: absolute; inset-inline-end: var(--barqiya-pad); inset-block-end: clamp(1.4rem, 3vw, 2.4rem); }
+
+/* 6. The register */
+.barqiya-register .wp-block-post-template { margin: 0; padding: 0; list-style: none; }
+.barqiya-register .wp-block-post-template > * { margin-block: 0; }
+.barqiya-entry { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) auto; gap: .2rem 1.6rem; align-items: start; padding-block: 1.5rem; border-block-start: 1px solid var(--wp--preset--color--thin); }
+.barqiya-entry > * { margin-block: 0; }
+.wp-block-post-template > :first-child > .barqiya-entry { border-block-start: 0; }
+.barqiya-entry .barqiya-when { padding-block-start: .35rem; color: var(--wp--preset--color--soft); font-family: var(--wp--preset--font-family--tape); font-size: 1rem; }
+.barqiya-entry .barqiya-message { padding: 0; }
+.barqiya-entry .barqiya-message > * + * { margin-block-start: .2rem; }
+.barqiya-entry .wp-block-post-title { line-height: 1.5; }
+[dir="rtl"] .barqiya-entry .wp-block-post-title { font-size: 1.5rem; line-height: 1.7; }
+.barqiya-entry .wp-block-post-title a { color: inherit; text-decoration: none; }
+.barqiya-entry .wp-block-post-title a:hover { color: var(--wp--preset--color--stamp); }
+.barqiya-entry .wp-block-post-excerpt { max-width: 38em; font-size: 1.0625rem; }
+.barqiya-entry .wp-block-post-excerpt__excerpt { margin: 0; }
+.barqiya-about { gap: 0 1.2rem; color: var(--wp--preset--color--soft); font-size: 1rem; }
+.barqiya-about a { color: inherit; }
+.sticky .barqiya-about::before { content: var(--barqiya-urgent); align-self: center; padding-inline: .6rem; border: 1.5px solid; color: var(--wp--preset--color--stamp); font: 700 .875rem/1.7 var(--wp--preset--font-family--tape); }
+.barqiya-entry .barqiya-side .wp-block-post-featured-image { width: 9rem; margin: 0; padding: .35rem; background: var(--wp--preset--color--sheet); }
+.barqiya-entry :is(.barqiya-fields, .barqiya-stamp, .wp-block-read-more) { display: none; }
+
+/* The newest post is the open telegram. Later pages of the register have none */
+.is-open .wp-block-post-template > :first-child > .barqiya-entry { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 0; margin-block-end: 1.6rem; padding-block: 0; background: var(--wp--preset--color--form); }
+.is-open .wp-block-post-template > :nth-child(2) > .barqiya-entry { border-block-start: 0; }
+.is-open .wp-block-post-template > :first-child {
+	& .barqiya-fields { display: grid; grid-column: 1 / -1; }
+	& .barqiya-when { display: none; }
+	& .barqiya-message { align-self: center; padding: clamp(1.8rem, 4.5vw, 3.4rem) var(--barqiya-pad); }
+	& .barqiya-message > * + * { margin-block-start: 1.2rem; }
+	& .wp-block-post-title { padding-inline: .5em; font-size: clamp(1.45rem, 1rem + 2vw, 2.4rem); line-height: 1.72; text-wrap: balance; }
+	& .wp-block-post-title a:hover { --strip: var(--wp--preset--color--stamp); color: var(--wp--preset--color--on-stamp); }
+	& .wp-block-post-excerpt { max-width: 34em; font-size: 1.1875rem; }
+	& .wp-block-read-more { display: inline-block; }
+	& .barqiya-side { position: relative; align-self: center; min-height: 20rem; padding: clamp(1.8rem, 4.5vw, 3.4rem) var(--barqiya-pad); padding-inline-start: 0; }
+	& .barqiya-side .wp-block-post-featured-image { width: 100%; padding: .6rem; background: var(--wp--preset--color--tape); }
+	& .barqiya-stamp { display: grid; position: absolute; inset-inline-start: -4.4rem; inset-block-end: 1.6rem; background: var(--wp--preset--color--form); }
+	& .barqiya-side:not(:has(img)) .barqiya-stamp { inset-inline: auto var(--barqiya-pad); inset-block-end: calc(50% - 4.1rem); }
+}
+[dir="rtl"] .is-open .wp-block-post-template > :first-child .wp-block-post-title { font-size: clamp(1.6rem, 1.05rem + 2.4vw, 2.7rem); line-height: 1.95; }
+
+.barqiya-leaves { justify-content: center; gap: .3rem 2rem; margin-block-start: 2.2rem; font-family: var(--wp--preset--font-family--tape); }
+
+/* 7. A telegram */
+.barqiya-sheet, .is-style-sheet { padding: clamp(1.6rem, 4.5vw, 3.2rem) var(--barqiya-pad); background: var(--wp--preset--color--sheet); }
+.barqiya-sheet > .wp-block-post-featured-image { margin-block: 0 2.2rem; }
+.barqiya-end { text-align: center; }
+.is-style-end-mark { width: fit-content; margin-block-start: 2.4rem; margin-inline: auto; padding-inline: 1.4rem; border-block: var(--barqiya-line); color: var(--wp--preset--color--stamp); font: 700 1.125rem/2.2 var(--wp--preset--font-family--tape); }
+.barqiya-writer { padding-block-start: 1.4rem; border-block-start: 1px solid var(--wp--preset--color--thin); }
+.barqiya-between { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5px; }
+.barqiya-between > * { margin: 0; }
+.barqiya-between a { display: block; height: 100%; padding: 1.1rem 1.4rem 1.3rem; background: var(--wp--preset--color--form); color: inherit; font: 700 1.125rem/1.7 var(--wp--preset--font-family--tape); text-decoration: none; }
+.barqiya-between a:hover { background: var(--wp--preset--color--stamp); color: var(--wp--preset--color--on-stamp); }
+.barqiya-between .post-navigation-link__label { display: block; color: var(--wp--preset--color--stamp); font: 600 .875rem/1.6 var(--wp--preset--font-family--text); }
+.barqiya-between a:hover .post-navigation-link__label { color: inherit; }
+.barqiya-between .post-navigation-link-next { grid-column: 2; text-align: end; }
+
+/* 8. Blocks */
+/* Telegrams had no full stop: the word itself was sent */
+.wp-block-separator:not(.is-style-wide, .is-style-dots) { width: auto; height: auto; margin-block: 2.4em; border: 0; background: none; color: inherit; text-align: center; opacity: 1; }
+.wp-block-separator:not(.is-style-wide, .is-style-dots)::after { content: var(--barqiya-stop); display: inline-block; padding: .1em .9em; background: var(--wp--preset--color--form); color: var(--wp--preset--color--contrast); font: 700 1em/1.8 var(--wp--preset--font-family--tape); }
+:is(.barqiya-sheet, .is-style-sheet) li::marker { color: var(--wp--preset--color--stamp); font-family: var(--wp--preset--font-family--tape); }
+:lang(ar) .wp-block-post-content ol { list-style-type: arabic-indic; }
+.wp-block-quote { border-inline: 0; border-inline-start: 4px solid var(--wp--preset--color--stamp); }
+:is(code, kbd):not(pre code) { padding: .1em .35em; background: var(--wp--preset--color--base); direction: ltr; unicode-bidi: isolate; }
+pre { direction: ltr; text-align: left; }
+.wp-block-table :is(td, th) { padding: .5rem 1rem; border: 1px solid var(--wp--preset--color--thin); text-align: start; }
+.wp-block-table thead { border-block-end: 0; }
+.wp-block-table th { color: var(--wp--preset--color--stamp); font-weight: 600; }
+.wp-block-details { padding-block: .8rem; border-block-end: 1px solid var(--wp--preset--color--thin); }
+.wp-block-details summary { font-family: var(--wp--preset--font-family--tape); font-weight: 700; }
+.wp-block-details summary::marker { color: var(--wp--preset--color--stamp); }
+.wp-block-search__input, :is(.wp-block-post-comments-form, .wp-block-post-comments-form *) :is(textarea, input:not([type="submit"], [type="checkbox"])) {
+	padding: .6rem 1rem; border: var(--barqiya-line); border-radius: 0; background: var(--wp--preset--color--sheet); color: inherit; font-family: var(--wp--preset--font-family--tape); font-size: 1.0625rem;
+}
+[dir="rtl"] input:is([type="email"], [type="url"]):not(:placeholder-shown) { direction: ltr; text-align: right; }
+.wp-block-comment-template ol { padding-inline-start: 1.6rem; }
+
+/* 9. Foot */
+.barqiya-foot { padding-block: 2.6rem 3rem; }
+.barqiya-foot > * + * { margin-block-start: .4rem; }
+.barqiya-foot .wp-block-site-title a { color: var(--wp--preset--color--stamp); text-decoration: none; }
+
+/* 10. Small screens and print */
+@media (max-width: 60rem) {
+	.barqiya-top { column-gap: 1rem; }
+	.barqiya-top .wp-block-navigation { flex-grow: 0; margin-inline-start: auto; }
+}
+@media (max-width: 48rem) {
+	.barqiya-fields { grid-template-columns: 1fr 1fr; }
+	.barqiya-fields > * > :last-child { font-size: .9375rem; }
+	.barqiya-fields > :nth-child(odd) { border-inline-start: 0; padding-inline-start: var(--barqiya-pad); }
+	.barqiya-fields > :nth-child(n + 3) { border-block-start: var(--barqiya-line); }
+	.barqiya-head .barqiya-message { padding-inline-end: var(--barqiya-pad); }
+	.barqiya-head .barqiya-stamp { position: relative; inset: auto; margin: 0 var(--barqiya-pad) 1.8rem; }
+	.barqiya-entry { grid-template-columns: minmax(0, 1fr) auto; }
+	.barqiya-entry .barqiya-when { grid-column: 1 / -1; padding: 0; }
+	.barqiya-entry .barqiya-side .wp-block-post-featured-image { width: 6rem; }
+	.is-open .wp-block-post-template > :first-child {
+		& > .barqiya-entry { grid-template-columns: minmax(0, 1fr); }
+		& .barqiya-side { order: 1; min-height: 0; padding: 1.8rem var(--barqiya-pad) 0; }
+		& .barqiya-side:not(:has(img)) { display: none; }
+		& .barqiya-message { order: 2; }
+		& .barqiya-stamp { display: none; }
+	}
+	.barqiya-between { grid-template-columns: 1fr; }
+	.barqiya-between .post-navigation-link-next { grid-column: 1; }
+}
+@media (max-width: 40rem) {
+	/* the paper runs to both edges of a phone, and the register keeps its margin */
+	:is(.barqiya-form, .barqiya-sheet, .barqiya-between, .is-open .wp-block-post-template > :first-child > .barqiya-entry) { margin-inline: calc(var(--wp--style--root--padding-left, 0px) * -1); }
+	.wp-block-table :is(td, th) { padding: .45rem .7rem; }
+}
+@media print {
+	.barqiya-top .wp-block-navigation, .wp-block-search, .barqiya-between, .wp-block-comments, .wp-block-buttons { display: none; }
+}

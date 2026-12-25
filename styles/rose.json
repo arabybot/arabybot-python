@@ -1,0 +1,61 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Rose form, red ink",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"name": "Desk",
+					"color": "#eef0f3"
+				},
+				{
+					"slug": "contrast",
+					"name": "Ink",
+					"color": "#16181d"
+				},
+				{
+					"slug": "sheet",
+					"name": "Paper",
+					"color": "#ffffff"
+				},
+				{
+					"slug": "form",
+					"name": "Form",
+					"color": "#f1dce1"
+				},
+				{
+					"slug": "stamp",
+					"name": "Stamp",
+					"color": "#a8213a"
+				},
+				{
+					"slug": "on-stamp",
+					"name": "On the stamp",
+					"color": "#ffffff"
+				},
+				{
+					"slug": "tape",
+					"name": "Tape",
+					"color": "#ffffff"
+				},
+				{
+					"slug": "on-tape",
+					"name": "On the tape",
+					"color": "#16181d"
+				},
+				{
+					"slug": "soft",
+					"name": "Soft ink",
+					"color": "#4d5662"
+				},
+				{
+					"slug": "thin",
+					"name": "Thin line",
+					"color": "#c6ccd6"
+				}
+			]
+		}
+	}
+}

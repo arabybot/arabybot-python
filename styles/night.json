@@ -1,0 +1,61 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Night shift",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "base",
+					"name": "Desk",
+					"color": "#0f1116"
+				},
+				{
+					"slug": "contrast",
+					"name": "Ink",
+					"color": "#e9ebf0"
+				},
+				{
+					"slug": "sheet",
+					"name": "Paper",
+					"color": "#171a21"
+				},
+				{
+					"slug": "form",
+					"name": "Form",
+					"color": "#1d2c26"
+				},
+				{
+					"slug": "stamp",
+					"name": "Stamp",
+					"color": "#bcaaff"
+				},
+				{
+					"slug": "on-stamp",
+					"name": "On the stamp",
+					"color": "#15121f"
+				},
+				{
+					"slug": "tape",
+					"name": "Tape",
+					"color": "#e8e3fa"
+				},
+				{
+					"slug": "on-tape",
+					"name": "On the tape",
+					"color": "#15121f"
+				},
+				{
+					"slug": "soft",
+					"name": "Soft ink",
+					"color": "#a7afbb"
+				},
+				{
+					"slug": "thin",
+					"name": "Thin line",
+					"color": "#303642"
+				}
+			]
+		}
+	}
+}

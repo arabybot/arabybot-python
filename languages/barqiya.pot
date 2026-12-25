@@ -1,0 +1,466 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Barqiya 1.0.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: barqiya\n"
+
+#. translators: Description of the theme
+#: style.css
+msgid "A block theme for short writing and small businesses, in the shape of a telegram. Barqiya (برقية) is Arabic for telegram. The newest post opens the front page as a telegram form: from, to, date and number of words in boxes at the head, the title on strips of paper tape, and a date stamp in ink. Older posts follow as a register. Made in Arabic first, right to left, and the same files serve English and every other left-to-right language. It comes with an Arabic translation, Arabic and Latin typefaces served from your own site, five colour sets including a dark one, and patterns for a WhatsApp contact card, opening hours, a price list, an announcement and questions with answers."
+msgstr ""
+
+#: functions.php
+msgid "Telegram form"
+msgstr ""
+
+#: functions.php
+msgid "Sheet of paper"
+msgstr ""
+
+#: functions.php
+msgid "Paper tape"
+msgstr ""
+
+#: functions.php
+msgid "End mark"
+msgstr ""
+
+#: functions.php
+msgid "Barqiya"
+msgstr ""
+
+#. translators: Telegrams had no full stop. The word itself was sent, and here it divides two parts of a text.
+#: functions.php
+msgctxt "divider"
+msgid "STOP"
+msgstr ""
+
+#. translators: The mark of a sticky post in the list.
+#: functions.php
+msgctxt "sticky post"
+msgid "URGENT"
+msgstr ""
+
+#: patterns/announcement.php
+msgid "To our customers"
+msgstr ""
+
+#: patterns/announcement.php
+msgid "We have moved to a larger shop"
+msgstr ""
+
+#: patterns/announcement.php
+msgid "From the first of the month you will find us two doors down, with the same telephone number and the same people."
+msgstr ""
+
+#: patterns/announcement.php
+msgid "See the new address"
+msgstr ""
+
+#: patterns/announcement.php
+msgctxt "Pattern title"
+msgid "Announcement"
+msgstr ""
+
+#: patterns/announcement.php
+msgctxt "Pattern description"
+msgid "News in the shape of a telegram: who it is for, a title on tape, and one button."
+msgstr ""
+
+#: patterns/footer.php
+msgid "https://wordpress.org/"
+msgstr ""
+
+#: patterns/footer.php
+msgid "Powered by WordPress"
+msgstr ""
+
+#: patterns/footer.php
+msgid "Feed"
+msgstr ""
+
+#: patterns/footer.php
+msgctxt "Pattern title"
+msgid "Footer"
+msgstr ""
+
+#: patterns/header.php patterns/hidden-404.php patterns/hidden-search.php
+msgid "Search"
+msgstr ""
+
+#: patterns/header.php
+msgctxt "Pattern title"
+msgid "Header"
+msgstr ""
+
+#: patterns/hidden-404.php
+msgid "Address unknown. Returned to sender."
+msgstr ""
+
+#: patterns/hidden-404.php
+msgid "The page has moved, or its address was written wrong. Search for it, or start from the first page."
+msgstr ""
+
+#: patterns/hidden-404.php patterns/hidden-search.php
+msgid "Two or three words"
+msgstr ""
+
+#: patterns/hidden-404.php
+msgid "Back to the first page"
+msgstr ""
+
+#: patterns/hidden-between.php
+msgid "Other telegrams"
+msgstr ""
+
+#: patterns/hidden-between.php
+msgid "The one before"
+msgstr ""
+
+#: patterns/hidden-between.php
+msgid "The one after"
+msgstr ""
+
+#: patterns/hidden-end.php
+msgid "END"
+msgstr ""
+
+#: patterns/hidden-end.php
+msgid "Filed under:"
+msgstr ""
+
+#: patterns/hidden-fields.php
+msgid "From"
+msgstr ""
+
+#: patterns/hidden-fields.php
+msgid "To"
+msgstr ""
+
+#: patterns/hidden-fields.php
+msgid "All readers"
+msgstr ""
+
+#: patterns/hidden-fields.php
+msgid "Sent"
+msgstr ""
+
+#: patterns/hidden-fields.php
+msgid "Words"
+msgstr ""
+
+#: patterns/hidden-register-open.php
+msgid "Open the telegram"
+msgstr ""
+
+#: patterns/hidden-register-open.php patterns/hidden-register.php
+msgid "Newer"
+msgstr ""
+
+#: patterns/hidden-register-open.php patterns/hidden-register.php
+msgid "Older"
+msgstr ""
+
+#: patterns/hidden-register-open.php patterns/hidden-register.php
+msgid "No telegrams here yet."
+msgstr ""
+
+#: patterns/opening-hours.php
+msgid "Opening hours"
+msgstr ""
+
+#: patterns/opening-hours.php
+msgid "Saturday to Wednesday"
+msgstr ""
+
+#: patterns/opening-hours.php
+msgid "10 am to 10 pm"
+msgstr ""
+
+#: patterns/opening-hours.php
+msgid "Thursday"
+msgstr ""
+
+#: patterns/opening-hours.php
+msgid "10 am to midnight"
+msgstr ""
+
+#: patterns/opening-hours.php
+msgid "Friday"
+msgstr ""
+
+#: patterns/opening-hours.php
+msgid "2 pm to 10 pm"
+msgstr ""
+
+#: patterns/opening-hours.php
+msgid "12 Example Street, second floor, beside the post office"
+msgstr ""
+
+#: patterns/opening-hours.php
+msgctxt "Pattern title"
+msgid "Opening hours and address"
+msgstr ""
+
+#: patterns/opening-hours.php
+msgctxt "Pattern description"
+msgid "The days, the hours and the address of a shop or an office."
+msgstr ""
+
+#: patterns/page-shop.php
+msgctxt "Pattern title"
+msgid "A page for a small shop"
+msgstr ""
+
+#: patterns/page-shop.php
+msgctxt "Pattern description"
+msgid "An announcement, prices, opening hours, questions and a WhatsApp card, one under the other. Use it with the template \"Wide page without a title\"."
+msgstr ""
+
+#: patterns/price-list.php
+msgid "Prices"
+msgstr ""
+
+#: patterns/price-list.php
+msgid "Small box"
+msgstr ""
+
+#: patterns/price-list.php
+msgid "12 pieces"
+msgstr ""
+
+#: patterns/price-list.php
+msgid "Medium box"
+msgstr ""
+
+#: patterns/price-list.php
+msgid "24 pieces"
+msgstr ""
+
+#: patterns/price-list.php
+msgid "Large box"
+msgstr ""
+
+#: patterns/price-list.php
+msgid "48 pieces"
+msgstr ""
+
+#: patterns/price-list.php
+msgid "Prices include tax. Delivery in the city is free for orders of two boxes or more."
+msgstr ""
+
+#: patterns/price-list.php
+msgctxt "Pattern title"
+msgid "Price list"
+msgstr ""
+
+#: patterns/price-list.php
+msgctxt "Pattern description"
+msgid "A table of products or services with their prices."
+msgstr ""
+
+#: patterns/questions.php
+msgid "Questions people ask"
+msgstr ""
+
+#: patterns/questions.php
+msgid "How long does delivery take?"
+msgstr ""
+
+#: patterns/questions.php
+msgid "One or two days inside the city, and three to five days elsewhere."
+msgstr ""
+
+#: patterns/questions.php
+msgid "Can I pay on delivery?"
+msgstr ""
+
+#: patterns/questions.php
+msgid "Yes, in cash or by card. The courier carries a card reader."
+msgstr ""
+
+#: patterns/questions.php
+msgid "What if I want to return something?"
+msgstr ""
+
+#: patterns/questions.php
+msgid "Send us a photograph within fourteen days, and we collect it from you."
+msgstr ""
+
+#: patterns/questions.php
+msgctxt "Pattern title"
+msgid "Questions and answers"
+msgstr ""
+
+#: patterns/questions.php
+msgctxt "Pattern description"
+msgid "Questions that open to show their answers."
+msgstr ""
+
+#: patterns/whatsapp.php
+msgid "Write to us on WhatsApp"
+msgstr ""
+
+#: patterns/whatsapp.php
+msgid "Send your question in one message: what you need, how many, and which city. We answer from ten in the morning to eight in the evening."
+msgstr ""
+
+#: patterns/whatsapp.php
+msgid "Write on WhatsApp"
+msgstr ""
+
+#: patterns/whatsapp.php
+msgid "Call us"
+msgstr ""
+
+#: patterns/whatsapp.php
+msgctxt "Pattern title"
+msgid "Contact on WhatsApp"
+msgstr ""
+
+#: patterns/whatsapp.php
+msgctxt "Pattern description"
+msgid "A card with a WhatsApp button and a phone button. Put your own number, with the country code, in place of the zeros in both links."
+msgstr ""
+
+#: theme.json
+msgctxt "Style variation name"
+msgid "Green form, violet ink"
+msgstr ""
+
+#: styles/night.json
+msgctxt "Style variation name"
+msgid "Night shift"
+msgstr ""
+
+#: styles/rose.json
+msgctxt "Style variation name"
+msgid "Rose form, red ink"
+msgstr ""
+
+#: styles/sky.json
+msgctxt "Style variation name"
+msgid "Blue form, blue ink"
+msgstr ""
+
+#: styles/white.json
+msgctxt "Style variation name"
+msgid "White form, violet ink"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Desk"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Ink"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Paper"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Form"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Stamp"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "On the stamp"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Tape"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "On the tape"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Soft ink"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Thin line"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Small"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Medium"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Large"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Extra large"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Headline"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Tiny"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Small"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Regular"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Large"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Huge"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Header"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Footer"
+msgstr ""
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Wide page without a title"
+msgstr ""

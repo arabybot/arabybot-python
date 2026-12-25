@@ -1,0 +1,468 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Barqiya 1.0.0\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: barqiya\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#. translators: Description of the theme
+#: style.css
+msgid "A block theme for short writing and small businesses, in the shape of a telegram. Barqiya (برقية) is Arabic for telegram. The newest post opens the front page as a telegram form: from, to, date and number of words in boxes at the head, the title on strips of paper tape, and a date stamp in ink. Older posts follow as a register. Made in Arabic first, right to left, and the same files serve English and every other left-to-right language. It comes with an Arabic translation, Arabic and Latin typefaces served from your own site, five colour sets including a dark one, and patterns for a WhatsApp contact card, opening hours, a price list, an announcement and questions with answers."
+msgstr "قالب مكوّنات للكتابة القصيرة والأعمال الصغيرة، شكله من نموذج البرقية. أحدث مقال يفتح الصفحة الأولى برقيةً: من وإلى والتاريخ وعدد الكلمات في خانات أعلاها، والعنوان على قصاصات من الورق، وختم بالتاريخ. وتحتها بقية المقالات في دفتر الوارد. صُنع بالعربية أولًا ومن اليمين إلى اليسار، والملفات نفسها تعمل بالإنجليزية وغيرها. معه ترجمة عربية، وخطوط عربية ولاتينية تُحمّل من موقعك، وخمس مجموعات ألوان منها مجموعة داكنة، ومقاطع جاهزة: بطاقة تواصل على واتساب، ومواعيد العمل، وقائمة أسعار، وإعلان، وأسئلة وأجوبة."
+
+#: functions.php
+msgid "Telegram form"
+msgstr "نموذج برقية"
+
+#: functions.php
+msgid "Sheet of paper"
+msgstr "ورقة"
+
+#: functions.php
+msgid "Paper tape"
+msgstr "قصاصة ورق"
+
+#: functions.php
+msgid "End mark"
+msgstr "علامة الختام"
+
+#: functions.php
+msgid "Barqiya"
+msgstr "برقية"
+
+#. translators: Telegrams had no full stop. The word itself was sent, and here it divides two parts of a text.
+#: functions.php
+msgctxt "divider"
+msgid "STOP"
+msgstr "قف"
+
+#. translators: The mark of a sticky post in the list.
+#: functions.php
+msgctxt "sticky post"
+msgid "URGENT"
+msgstr "عاجل"
+
+#: patterns/announcement.php
+msgid "To our customers"
+msgstr "إلى عملائنا"
+
+#: patterns/announcement.php
+msgid "We have moved to a larger shop"
+msgstr "انتقلنا إلى محل أكبر"
+
+#: patterns/announcement.php
+msgid "From the first of the month you will find us two doors down, with the same telephone number and the same people."
+msgstr "من أول الشهر ستجدنا على بُعد بابين، بالرقم نفسه والوجوه نفسها."
+
+#: patterns/announcement.php
+msgid "See the new address"
+msgstr "العنوان الجديد"
+
+#: patterns/announcement.php
+msgctxt "Pattern title"
+msgid "Announcement"
+msgstr "إعلان"
+
+#: patterns/announcement.php
+msgctxt "Pattern description"
+msgid "News in the shape of a telegram: who it is for, a title on tape, and one button."
+msgstr "خبر في شكل برقية: لمن هو، وعنوان على قصاصة، وزر واحد."
+
+#: patterns/footer.php
+msgid "https://wordpress.org/"
+msgstr "https://ar.wordpress.org/"
+
+#: patterns/footer.php
+msgid "Powered by WordPress"
+msgstr "يعمل بنظام ووردبريس"
+
+#: patterns/footer.php
+msgid "Feed"
+msgstr "الخلاصات"
+
+#: patterns/footer.php
+msgctxt "Pattern title"
+msgid "Footer"
+msgstr "أسفل الموقع"
+
+#: patterns/header.php patterns/hidden-404.php patterns/hidden-search.php
+msgid "Search"
+msgstr "بحث"
+
+#: patterns/header.php
+msgctxt "Pattern title"
+msgid "Header"
+msgstr "أعلى الموقع"
+
+#: patterns/hidden-404.php
+msgid "Address unknown. Returned to sender."
+msgstr "العنوان غير معروف. أُعيدت إلى المرسل."
+
+#: patterns/hidden-404.php
+msgid "The page has moved, or its address was written wrong. Search for it, or start from the first page."
+msgstr "انتقلت الصفحة، أو كُتب عنوانها خطأ. ابحث عنها، أو ابدأ من الصفحة الأولى."
+
+#: patterns/hidden-404.php patterns/hidden-search.php
+msgid "Two or three words"
+msgstr "كلمتان أو ثلاث"
+
+#: patterns/hidden-404.php
+msgid "Back to the first page"
+msgstr "عد إلى الصفحة الأولى"
+
+#: patterns/hidden-between.php
+msgid "Other telegrams"
+msgstr "برقيات أخرى"
+
+#: patterns/hidden-between.php
+msgid "The one before"
+msgstr "السابقة"
+
+#: patterns/hidden-between.php
+msgid "The one after"
+msgstr "التالية"
+
+#: patterns/hidden-end.php
+msgid "END"
+msgstr "انتهى"
+
+#: patterns/hidden-end.php
+msgid "Filed under:"
+msgstr "في باب:"
+
+#: patterns/hidden-fields.php
+msgid "From"
+msgstr "من"
+
+#: patterns/hidden-fields.php
+msgid "To"
+msgstr "إلى"
+
+#: patterns/hidden-fields.php
+msgid "All readers"
+msgstr "كل القرّاء"
+
+#: patterns/hidden-fields.php
+msgid "Sent"
+msgstr "أُرسلت"
+
+#: patterns/hidden-fields.php
+msgid "Words"
+msgstr "الكلمات"
+
+#: patterns/hidden-register-open.php
+msgid "Open the telegram"
+msgstr "افتح البرقية"
+
+#: patterns/hidden-register-open.php patterns/hidden-register.php
+msgid "Newer"
+msgstr "الأحدث"
+
+#: patterns/hidden-register-open.php patterns/hidden-register.php
+msgid "Older"
+msgstr "الأقدم"
+
+#: patterns/hidden-register-open.php patterns/hidden-register.php
+msgid "No telegrams here yet."
+msgstr "لا برقيات هنا بعد."
+
+#: patterns/opening-hours.php
+msgid "Opening hours"
+msgstr "مواعيد العمل"
+
+#: patterns/opening-hours.php
+msgid "Saturday to Wednesday"
+msgstr "من السبت إلى الأربعاء"
+
+#: patterns/opening-hours.php
+msgid "10 am to 10 pm"
+msgstr "من ١٠ صباحًا إلى ١٠ مساءً"
+
+#: patterns/opening-hours.php
+msgid "Thursday"
+msgstr "الخميس"
+
+#: patterns/opening-hours.php
+msgid "10 am to midnight"
+msgstr "من ١٠ صباحًا إلى منتصف الليل"
+
+#: patterns/opening-hours.php
+msgid "Friday"
+msgstr "الجمعة"
+
+#: patterns/opening-hours.php
+msgid "2 pm to 10 pm"
+msgstr "من ٢ ظهرًا إلى ١٠ مساءً"
+
+#: patterns/opening-hours.php
+msgid "12 Example Street, second floor, beside the post office"
+msgstr "١٢ شارع المثال، الدور الثاني، بجوار مكتب البريد"
+
+#: patterns/opening-hours.php
+msgctxt "Pattern title"
+msgid "Opening hours and address"
+msgstr "مواعيد العمل والعنوان"
+
+#: patterns/opening-hours.php
+msgctxt "Pattern description"
+msgid "The days, the hours and the address of a shop or an office."
+msgstr "أيام العمل وساعاته وعنوان المحل أو المكتب."
+
+#: patterns/page-shop.php
+msgctxt "Pattern title"
+msgid "A page for a small shop"
+msgstr "صفحة لمحل صغير"
+
+#: patterns/page-shop.php
+msgctxt "Pattern description"
+msgid "An announcement, prices, opening hours, questions and a WhatsApp card, one under the other. Use it with the template \"Wide page without a title\"."
+msgstr "إعلان وأسعار ومواعيد وأسئلة وبطاقة واتساب، واحدة تحت الأخرى. استعملها مع قالب «صفحة عريضة بلا عنوان»."
+
+#: patterns/price-list.php
+msgid "Prices"
+msgstr "الأسعار"
+
+#: patterns/price-list.php
+msgid "Small box"
+msgstr "علبة صغيرة"
+
+#: patterns/price-list.php
+msgid "12 pieces"
+msgstr "١٢ قطعة"
+
+#: patterns/price-list.php
+msgid "Medium box"
+msgstr "علبة متوسطة"
+
+#: patterns/price-list.php
+msgid "24 pieces"
+msgstr "٢٤ قطعة"
+
+#: patterns/price-list.php
+msgid "Large box"
+msgstr "علبة كبيرة"
+
+#: patterns/price-list.php
+msgid "48 pieces"
+msgstr "٤٨ قطعة"
+
+#: patterns/price-list.php
+msgid "Prices include tax. Delivery in the city is free for orders of two boxes or more."
+msgstr "الأسعار شاملة الضريبة. والتوصيل داخل المدينة مجاني لطلب من علبتين أو أكثر."
+
+#: patterns/price-list.php
+msgctxt "Pattern title"
+msgid "Price list"
+msgstr "قائمة أسعار"
+
+#: patterns/price-list.php
+msgctxt "Pattern description"
+msgid "A table of products or services with their prices."
+msgstr "جدول بالمنتجات أو الخدمات وأسعارها."
+
+#: patterns/questions.php
+msgid "Questions people ask"
+msgstr "أسئلة يسألها الناس"
+
+#: patterns/questions.php
+msgid "How long does delivery take?"
+msgstr "كم يستغرق التوصيل؟"
+
+#: patterns/questions.php
+msgid "One or two days inside the city, and three to five days elsewhere."
+msgstr "يوم أو يومان داخل المدينة، ومن ثلاثة إلى خمسة أيام خارجها."
+
+#: patterns/questions.php
+msgid "Can I pay on delivery?"
+msgstr "هل أدفع عند الاستلام؟"
+
+#: patterns/questions.php
+msgid "Yes, in cash or by card. The courier carries a card reader."
+msgstr "نعم، نقدًا أو بالبطاقة. مع المندوب جهاز دفع."
+
+#: patterns/questions.php
+msgid "What if I want to return something?"
+msgstr "ماذا لو أردت إرجاع شيء؟"
+
+#: patterns/questions.php
+msgid "Send us a photograph within fourteen days, and we collect it from you."
+msgstr "أرسل لنا صورته خلال أربعة عشر يومًا، ونستلمه من عندك."
+
+#: patterns/questions.php
+msgctxt "Pattern title"
+msgid "Questions and answers"
+msgstr "أسئلة وأجوبة"
+
+#: patterns/questions.php
+msgctxt "Pattern description"
+msgid "Questions that open to show their answers."
+msgstr "أسئلة تُفتح فتظهر إجاباتها."
+
+#: patterns/whatsapp.php
+msgid "Write to us on WhatsApp"
+msgstr "راسلنا على واتساب"
+
+#: patterns/whatsapp.php
+msgid "Send your question in one message: what you need, how many, and which city. We answer from ten in the morning to eight in the evening."
+msgstr "اكتب سؤالك في رسالة واحدة: ماذا تريد، وكم قطعة، وفي أي مدينة. نرد من العاشرة صباحًا إلى الثامنة مساءً."
+
+#: patterns/whatsapp.php
+msgid "Write on WhatsApp"
+msgstr "اكتب على واتساب"
+
+#: patterns/whatsapp.php
+msgid "Call us"
+msgstr "اتصل بنا"
+
+#: patterns/whatsapp.php
+msgctxt "Pattern title"
+msgid "Contact on WhatsApp"
+msgstr "التواصل على واتساب"
+
+#: patterns/whatsapp.php
+msgctxt "Pattern description"
+msgid "A card with a WhatsApp button and a phone button. Put your own number, with the country code, in place of the zeros in both links."
+msgstr "بطاقة فيها زر واتساب وزر اتصال. ضع رقمك بكود الدولة مكان الأصفار في الرابطين."
+
+#: theme.json
+msgctxt "Style variation name"
+msgid "Green form, violet ink"
+msgstr "نموذج أخضر وحبر بنفسجي"
+
+#: styles/night.json
+msgctxt "Style variation name"
+msgid "Night shift"
+msgstr "وردية الليل"
+
+#: styles/rose.json
+msgctxt "Style variation name"
+msgid "Rose form, red ink"
+msgstr "نموذج وردي وحبر أحمر"
+
+#: styles/sky.json
+msgctxt "Style variation name"
+msgid "Blue form, blue ink"
+msgstr "نموذج أزرق وحبر أزرق"
+
+#: styles/white.json
+msgctxt "Style variation name"
+msgid "White form, violet ink"
+msgstr "نموذج أبيض وحبر بنفسجي"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Desk"
+msgstr "المكتب"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Ink"
+msgstr "الحبر"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Paper"
+msgstr "الورق"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Form"
+msgstr "النموذج"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Stamp"
+msgstr "الختم"
+
+#: theme.json
+msgctxt "Color name"
+msgid "On the stamp"
+msgstr "فوق الختم"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Tape"
+msgstr "القصاصة"
+
+#: theme.json
+msgctxt "Color name"
+msgid "On the tape"
+msgstr "فوق القصاصة"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Soft ink"
+msgstr "حبر خفيف"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Thin line"
+msgstr "خط رفيع"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Small"
+msgstr "صغير"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Medium"
+msgstr "متوسط"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Large"
+msgstr "كبير"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Extra large"
+msgstr "أكبر"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Headline"
+msgstr "عنوان"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Tiny"
+msgstr "دقيق"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Small"
+msgstr "صغير"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Regular"
+msgstr "عادي"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Large"
+msgstr "كبير"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Huge"
+msgstr "واسع"
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Header"
+msgstr "أعلى الموقع"
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Footer"
+msgstr "أسفل الموقع"
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Wide page without a title"
+msgstr "صفحة عريضة بلا عنوان"

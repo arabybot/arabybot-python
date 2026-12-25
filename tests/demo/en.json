@@ -1,0 +1,99 @@
+{
+ "title": "Barqiya",
+ "description": "A short newsletter about short messages, from the telegraph key to the phone in your hand",
+ "author": "The Barqiya office",
+ "bio": "We write here about short messages.",
+ "shop": "The shop",
+ "about": "About",
+ "about_text": "<!-- wp:paragraph -->\n<p>A letter about short messages: the people who wrote them on a form and paid for every word, and the people who write them on a telephone today.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>One telegram goes out every week.</p>\n<!-- /wp:paragraph -->",
+ "posts": [
+  {
+   "slug": "price",
+   "title": "When every word had a price",
+   "tag": "Writing",
+   "date": "2026-12-22",
+   "image": "key.jpg",
+   "sticky": false,
+   "excerpt": "Telegraph companies charged by the word, so people learned a language that said a great deal in one line.",
+   "caption": "Telegraph key, 1844, believed to be from the first line between Washington and Baltimore. Smithsonian Institution, public domain",
+   "content": "<!-- wp:paragraph -->\n<p>Nobody counts the words of a message today. Whoever stood at a telegraph counter counted them twice: once while writing and once while paying.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>The price was per word, and a word had a limit too: fifteen characters at most in plain language, ten in code. That is where telegram style came from. No articles, no greetings, nothing the reader could work out alone.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">What is left of it</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Look at the top of this page. The last box holds the number of words in the post, as it stood on a telegraph form. Nobody will charge you for it, but it tells the reader what the post will cost them before they begin.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:separator -->\n<hr class=\"wp-block-separator has-alpha-channel-opacity\"/>\n<!-- /wp:separator -->\n\n<!-- wp:paragraph -->\n<p>And that small strip is the divider between two paragraphs in this theme.</p>\n<!-- /wp:paragraph -->"
+  },
+  {
+   "slug": "stop",
+   "title": "STOP: the word that replaced a full stop",
+   "tag": "Writing",
+   "date": "2026-12-18",
+   "image": "telegram.jpg",
+   "sticky": false,
+   "excerpt": "People wrote the word STOP between two sentences, so that the end of the first would not be lost on the way.",
+   "caption": "Western Union telegram, 8 December 1917. Smithsonian Institution, public domain",
+   "content": "<!-- wp:paragraph -->\n<p>Look at the telegram in the picture: line after line without a single full stop. In a message of ten words that does no harm. In a message of two sentences the whole meaning can change if the reader cannot tell where the first one ends.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>So people wrote the word STOP. An American booklet of 1928 on writing telegrams says it had come into very wide use, and adds one piece of advice: it is never needed at the end of a message.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:separator -->\n<hr class=\"wp-block-separator has-alpha-channel-opacity\"/>\n<!-- /wp:separator -->\n\n<!-- wp:paragraph -->\n<p>In this theme the word appears by itself when you put a divider between two paragraphs. A site in Arabic gets the Arabic word for it.</p>\n<!-- /wp:paragraph -->"
+  },
+  {
+   "slug": "morse",
+   "title": "Dot and dash: the Arabic letters in Morse code",
+   "tag": "The wire",
+   "date": "2026-12-15",
+   "image": "knob.jpg",
+   "sticky": false,
+   "excerpt": "Twenty-eight letters from two signals: a short press and a long one.",
+   "caption": "Telegraph key, 1845. Smithsonian Institution, public domain",
+   "content": "<!-- wp:paragraph -->\n<p>A short press is a dot, a long one a dash. Many Arabic letters took the code of the Latin letter that sounds like them, so ba is B and dal is D. Letters without a counterpart were given other codes.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:table -->\n<figure class=\"wp-block-table\"><table class=\"has-fixed-layout\"><thead><tr><th>Letter</th><th>Code</th><th>Letter</th><th>Code</th><th>Letter</th><th>Code</th><th>Letter</th><th>Code</th></tr></thead><tbody><tr><td>ا</td><td><code>•−</code></td><td>د</td><td><code>−••</code></td><td>ض</td><td><code>•••−</code></td><td>ك</td><td><code>−•−</code></td></tr><tr><td>ب</td><td><code>−•••</code></td><td>ذ</td><td><code>−−••</code></td><td>ط</td><td><code>••−</code></td><td>ل</td><td><code>•−••</code></td></tr><tr><td>ت</td><td><code>−</code></td><td>ر</td><td><code>•−•</code></td><td>ظ</td><td><code>−•−−</code></td><td>م</td><td><code>−−</code></td></tr><tr><td>ث</td><td><code>−•−•</code></td><td>ز</td><td><code>−−−•</code></td><td>ع</td><td><code>•−•−</code></td><td>ن</td><td><code>−•</code></td></tr><tr><td>ج</td><td><code>•−−−</code></td><td>س</td><td><code>•••</code></td><td>غ</td><td><code>−−•</code></td><td>ه</td><td><code>••−••</code></td></tr><tr><td>ح</td><td><code>••••</code></td><td>ش</td><td><code>−−−−</code></td><td>ف</td><td><code>••−•</code></td><td>و</td><td><code>•−−</code></td></tr><tr><td>خ</td><td><code>−−−</code></td><td>ص</td><td><code>−••−</code></td><td>ق</td><td><code>−−•−</code></td><td>ي</td><td><code>••</code></td></tr></tbody></table></figure>\n<!-- /wp:table -->\n\n<!-- wp:paragraph -->\n<p>The hamza alone has the shortest signal of all: one dot.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Try it</h2>\n<!-- /wp:heading -->\n\n<!-- wp:paragraph -->\n<p>Read this word letter by letter from the table:</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:code -->\n<pre class=\"wp-block-code\"><code>−•••  •−•  −−•−  ••</code></pre>\n<!-- /wp:code -->\n\n<!-- wp:paragraph -->\n<p>Morse runs from left to right even on an Arabic page, and the theme keeps its order.</p>\n<!-- /wp:paragraph -->"
+  },
+  {
+   "slug": "codes",
+   "title": "Code books: a sentence in one word",
+   "tag": "Writing",
+   "date": "2026-12-11",
+   "image": "",
+   "sticky": false,
+   "excerpt": "When you pay by the word, it helps if one word can mean a sentence.",
+   "caption": "",
+   "content": "<!-- wp:paragraph -->\n<p>Most commercial code books were not made to keep secrets, since anyone could buy one. They were made to save money: thousands of common sentences, each with a single word to stand for it.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>Among them is <code>LIOUY</code>, which meant \"Why do you not answer my question?\", and <code>AYYLU</code>, which meant \"Not clearly coded, repeat more clearly\".</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>Most code words had five letters, and some meant nothing in any language.</p>\n<!-- /wp:paragraph -->"
+  },
+  {
+   "slug": "cable",
+   "title": "98 words in 16 hours",
+   "tag": "The wire",
+   "date": "2026-12-07",
+   "image": "cable.jpg",
+   "sticky": false,
+   "excerpt": "The first greeting to cross the ocean on a wire was slower than anyone had hoped.",
+   "caption": "The messages that greeted the first Atlantic cable, 1858. Smithsonian American Art Museum, public domain",
+   "content": "<!-- wp:paragraph -->\n<p>In August 1858 Queen Victoria sent her congratulations to President Buchanan on the first telegraph cable across the Atlantic. The message had 98 words and took about 16 hours to arrive.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>The signal was weak and hard to read, and the cable itself did not live long. It failed altogether in September of the same year.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:quote -->\n<blockquote class=\"wp-block-quote\"><!-- wp:paragraph -->\n<p>About ten minutes for each word. It was still faster than any ship.</p>\n<!-- /wp:paragraph --></blockquote>\n<!-- /wp:quote -->"
+  },
+  {
+   "slug": "habits",
+   "title": "Four telegram habits that work on WhatsApp",
+   "tag": "Writing",
+   "date": "2026-12-03",
+   "image": "form.jpg",
+   "sticky": true,
+   "excerpt": "A short business message has a shape, and people who sent telegrams knew it before we did.",
+   "caption": "A telegram form filled in by hand, 1876. Smithsonian Institution, public domain",
+   "content": "<!-- wp:list {\"ordered\":true} -->\n<ol class=\"wp-block-list\"><!-- wp:list-item -->\n<li><strong>Say who you are first.</strong> The form has a box for the sender. On WhatsApp the reader sees an unknown number, so begin with your name and your business.</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li><strong>One request per message.</strong> A message with three questions comes back with one answer.</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li><strong>Write the day and the hour in full.</strong> \"Thursday 10 December, 4 pm\" is clearer than \"the day after tomorrow\".</li>\n<!-- /wp:list-item -->\n\n<!-- wp:list-item -->\n<li><strong>End with what you are waiting for.</strong> \"Reply YES to confirm\" is easier on the reader than \"looking forward to hearing from you\".</li>\n<!-- /wp:list-item --></ol>\n<!-- /wp:list -->\n\n<!-- wp:paragraph -->\n<p>This telegram is stamped URGENT in the list because it is a featured post. Choose Feature this post in the settings of a post and the stamp appears.</p>\n<!-- /wp:paragraph -->"
+  },
+  {
+   "slug": "last",
+   "title": "The last telegram in India",
+   "tag": "The wire",
+   "date": "2026-11-28",
+   "image": "",
+   "sticky": false,
+   "excerpt": "A service that began in 1850 closed in July 2013.",
+   "caption": "",
+   "content": "<!-- wp:paragraph -->\n<p>Telegrams in India began in 1850 with a message from Calcutta to a harbour nearby. More than a century and a half later the state company announced that the service would end in the middle of July 2013, since text messages and phones had taken its place.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>On the last day people stood in line to send one, and more than twenty thousand telegrams are thought to have been booked.</p>\n<!-- /wp:paragraph -->"
+  },
+  {
+   "slug": "first",
+   "title": "The first message on the line",
+   "tag": "The wire",
+   "date": "2026-11-24",
+   "image": "tape.jpg",
+   "sticky": false,
+   "excerpt": "Four words on a strip of paper, in May 1844.",
+   "caption": "Paper tape with the message in Morse code, signed by Samuel Morse, 1844. Smithsonian Institution, public domain",
+   "content": "<!-- wp:paragraph -->\n<p>On 24 May 1844 Samuel Morse sent four words from Washington to Baltimore, a line from the Bible that Annie Ellsworth had suggested: What hath God wrought.</p>\n<!-- /wp:paragraph -->\n\n<!-- wp:paragraph -->\n<p>The machine printed dots and dashes on a strip of paper. That strip is where the titles of this theme come from: each line of a title is a cutting pasted on the form.</p>\n<!-- /wp:paragraph -->"
+  }
+ ]
+}
