@@ -211,6 +211,10 @@ with sync_playwright() as play:
     file = ocs("sara", "POST", "apps/files_sharing/api/v1/shares", path="/Readme.md", shareType="0", shareWith="omar")["file_source"]
     sent()
     comment("sara", file, "@omar can you look at the\nsecond page?")
+    print("BELL", [n["subject"] for n in ocs("omar", "GET", "apps/notifications/api/v2/notifications")])
+    print("JOBS", occ("background-job:list", "--limit=80", "--output=json")[-1500:])
+    print("LOG", docker("exec", "nc", "sh", "-c", "grep -a -i whatsapp data/nextcloud.log | cut -c1-1800 | tail -n 4"))
+    print("CRON", docker("exec", "-u", "www-data", "nc", "php", "-f", "cron.php", "--", "--verbose")[-1500:])
     new = sent()
     check("a mention is passed on, once", len(new) == 1 and "Sara Adel" in new[0]["variables"][0] and "Readme.md" in new[0]["variables"][0], new)
     check("with the text and the link, in one line", "second page?" in new[0]["variables"][1] and "http" in new[0]["variables"][1] and "\n" not in "".join(new[0]["variables"]), new)
