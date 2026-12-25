@@ -1,2 +1,6 @@
 /dist/
 /rabbitmq-whatsapp
+/examples/vendor/
+/examples/node_modules/
+/examples/composer.*
+/examples/package*.json

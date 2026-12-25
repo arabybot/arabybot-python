@@ -32,10 +32,7 @@ jobs:
           go-version: stable
       - run: test -z "$(gofmt -l .)"
       - run: go vet ./...
-      - run: |
-          go test -race -v ./... > out.txt 2>&1 && ok=1 || ok=
-          cat out.txt
-          [ -n "$ok" ] || { echo "::error::$(grep -vE '^=== RUN|^--- PASS|^ok' out.txt | tail -60 | cut -c1-200 | sed 's/%/%25/g' | awk 1 ORS='%0A')"; exit 1; }
+      - run: go test -race -v ./...
         env:
           RABBITMQ_TEST_URL: amqp://guest:guest@localhost:5672/
           RABBITMQ_TEST_MANAGEMENT: http://guest:guest@localhost:15672
@@ -56,13 +53,13 @@ jobs:
       - uses: actions/setup-go@v6
         with:
           go-version: stable
-      - run: pip install --quiet pika && python3 examples/publish.py
-      - run: composer require --quiet php-amqplib/php-amqplib && php examples/publish.php
-      - run: npm install --silent --no-save amqplib && node examples/publish.mjs
       - run: |
-          go test -v -run TestThePublishersOfTheExamples . > out.txt 2>&1 && ok=1 || ok=
-          cat out.txt
-          [ -n "$ok" ] || { echo "::error::$(tail -20 out.txt | sed 's/%/%25/g' | awk 1 ORS='%0A')"; exit 1; }
+          pip install --quiet pika
+          composer require --quiet php-amqplib/php-amqplib
+          npm install --silent --no-save amqplib
+          python3 publish.py && php publish.php && node publish.mjs
+        working-directory: examples
+      - run: go test -v -run TestThePublishersOfTheExamples .
         env:
           EXAMPLES_RAN: 1
           RABBITMQ_TEST_URL: amqp://guest:guest@localhost:5672/
