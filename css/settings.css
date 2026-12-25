@@ -1,0 +1,24 @@
+/*
+ * SPDX-FileCopyrightText: 2026 ArabyBot
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+.nw { max-width: 700px; }
+.nw .settings-hint { margin-block: 0 16px; }
+.nw-field { margin-block-end: 16px; }
+.nw-field > label { display: block; font-weight: 600; }
+.nw-field input { box-sizing: border-box; inline-size: 100%; max-inline-size: 420px; margin-inline: 0; }
+.nw-field input.nw-short { max-inline-size: 120px; }
+.nw-field em { display: block; color: var(--color-text-maxcontrast); font-style: normal; }
+.nw-row, .nw-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.nw-row input { flex: 1 1 220px; }
+.nw-row button, .nw-buttons button { margin: 0; }
+.nw-answer { min-block-size: 24px; margin-block-start: 8px; }
+.nw .nw-good { color: var(--color-element-success, var(--color-success-text)); }
+.nw .nw-bad { color: var(--color-element-error, var(--color-error-text)); }
+.nw legend { font-weight: 600; }
+.nw-sources { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 0 16px; }
+.nw-sources label { display: flex; align-items: center; gap: 8px; min-block-size: var(--default-clickable-area, 34px); }
+.nw-sources input { flex: none; margin: 0; }
+.nw-confirm { text-align: center; }
+.nw-confirm p { margin-block: 12px; }
+.nw-confirm button { inline-size: 100%; }
