@@ -37,7 +37,8 @@ Country = eg, Number = '201001234567'.
 
 ?- phone_number("0501234567", Country, Number).
 Country = sa, Number = '966501234567' ;
-Country = ae, Number = '971501234567'.
+Country = ae, Number = '971501234567' ;
+Country = sy, Number = '963501234567'.
 ```
 */
 
@@ -133,7 +134,8 @@ phone_number(Written, Country, Number) :-
     Country = Country0,
     Number = Number0.
 phone_number(Written, Country, Number) :-
-    digits(Written, _, Digits),
+    digits(Written, none, Digits),
+    \+ append(`00`, _, Digits),
     home(Digits, Country, Number).
 
 % The digits as they are, when they can be a number with its country code

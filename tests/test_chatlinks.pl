@@ -7,7 +7,7 @@
 :- begin_tests(numbers).
 
 test(home, all(C-N == [eg-'201001234567'])) :- phone_number("0100 123 4567", C, N).
-test(more_than_one, all(C == [sa, ae])) :- phone_number('050 123 4567', C, _).
+test(more_than_one, all(C == [sa, ae, sy])) :- phone_number('050 123 4567', C, _).
 test(asked_for, all(N == ['971501234567'])) :- phone_number('0501234567', ae, N).
 test(arabic_digits, all(C-N == [eg-'201001234567'])) :- phone_number('٠١٠٠١٢٣٤٥٦٧', C, N).
 test(persian_digits, all(C-N == [eg-'201001234567'])) :- phone_number('۰۱۰۰۱۲۳۴۵۶۷', C, N).
@@ -19,6 +19,7 @@ test(other_country, all(N == ['12025550123'])) :- phone_number('+1 (202) 555-012
 test(other_country_unknown, [true(var(C)), nondet]) :- phone_number('+44 20 7946 0958', C, _).
 test(wrong_country, fail) :- phone_number('+20 100 123 4567', sa, _).
 test(too_short, fail) :- phone_number('+20 100 123', _, _).
+test(short_at_home, all(C == [tn, mr])) :- phone_number('20 100 123', C, _).
 test(no_digits, fail) :- phone_number('call me', _, _).
 test(empty, fail) :- phone_number('', _, _).
 test(countries, true(N == 22)) :- findall(C, chatlinks_numbers:arab_country(C, _, _, _, _), Cs), length(Cs, N).
@@ -66,8 +67,9 @@ bad('https://wa.me/', no_number).
 bad('https://wa.me/{phone}', no_number).
 bad('https://api.whatsapp.com/send?phone=', no_number).
 bad('https://wa.me/01001234567', no_country_code([eg])).
-bad('https://wa.me/0501234567', no_country_code([sa, ae])).
-bad('https://wa.me/20100123', no_such_number).
+bad('https://wa.me/0501234567', no_country_code([sa, ae, sy])).
+bad('https://wa.me/2010012', no_such_number).
+bad('https://wa.me/20100123', no_country_code([tn, mr])).
 bad('https://api.whatsapp.com/send?phone=20-100-123-4567', marks).
 bad('https://api.whatsapp.com/send?phone=20%20100%20123%204567', marks).
 bad('https://api.whatsapp.com/send?phone=+201001234567', plus).
@@ -83,7 +85,7 @@ test(bad, [forall(bad(L, F)), all(G == [F])]) :- link_fault(L, G).
 test(not_a_number_link, [forall(member(L, ['https://wa.me/message/ABCDEF1', 'https://wa.me/qr/ABC123', 'https://wa.me/c/201001234567', 'https://chat.whatsapp.com/AbC', 'https://example.com/', ''])), fail]) :- link_fault(L, _).
 
 test(repair, all(L == ['https://wa.me/201001234567?text=hi'])) :- repaired_link('https://api.whatsapp.com/send?phone=0100-123-4567&text=hi', _, L).
-test(repair_two, all(C-L == [sa-'https://wa.me/966501234567', ae-'https://wa.me/971501234567'])) :- repaired_link('https://wa.me/0501234567', C, L).
+test(repair_two, all(C-L == [sa-'https://wa.me/966501234567', ae-'https://wa.me/971501234567', sy-'https://wa.me/963501234567'])) :- repaired_link('https://wa.me/0501234567', C, L).
 test(repair_zero, all(L == ['https://wa.me/966501234567'])) :- repaired_link('https://wa.me/9660501234567', _, L).
 test(repair_good, all(L == ['https://wa.me/201001234567'])) :- repaired_link('https://api.whatsapp.com/send?phone=201001234567', _, L).
 
