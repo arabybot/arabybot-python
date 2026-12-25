@@ -15,7 +15,7 @@
   "files": ["index.js", "index.d.ts"],
   "sideEffects": false,
   "scripts": {
-    "test": "node --test \"test/*.test.js\"",
+    "test": "node --test test/otp.test.js",
     "types": "tsc -p test"
   },
   "peerDependencies": { "hono": ">=4.6.0 <6" },
