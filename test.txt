@@ -1,0 +1,52 @@
+    Updating crates.io index
+     Locking 11 packages to highest compatible versions
+ Downloading crates ...
+  Downloaded itoa v1.0.19
+  Downloaded zmij v1.0.23
+  Downloaded serde_core v1.0.230
+  Downloaded serde_json v1.0.157
+  Downloaded memchr v2.8.4
+   Compiling serde_core v1.0.230
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.157
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.4
+   Compiling franco-arabic v1.0.0 (/home/runner/work/arabybot-python/arabybot-python/rust)
+    Finished `release` profile [optimized] target(s) in 10.65s
+     Running unittests src/lib.rs (target/release/build/franco-arabic/83fa9728aa87594f/out/franco_arabic-83fa9728aa87594f)
+
+running 1 test
+test token::cuts_a_text ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/release/build/franco-arabic/626ad81ef2989aa2/out/franco_arabic-626ad81ef2989aa2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/same_as_javascript.rs (target/release/build/franco-arabic/a660ffedb79343c2/out/same_as_javascript-a660ffedb79343c2)
+
+running 6 tests
+test limits ... ok
+test own_word_list ... ok
+test many_threads ... ok
+test any_input ... ok
+test nothing_is_lost ... ok
+test same_as_javascript ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+   Doc-tests franco_arabic
+
+running 5 tests
+test src/lib.rs - FrancoArabic::with_word_list (line 99) ... ok
+test src/lib.rs - (line 24) ... ok
+test src/lib.rs - convert (line 51) ... ok
+test src/lib.rs - FrancoArabic::spellings (line 120) ... ok
+test src/lib.rs - parse (line 61) ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.91s
+
+test exit 0

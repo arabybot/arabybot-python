@@ -1,0 +1,8 @@
+   Packaging franco-arabic v1.0.0 (/home/runner/work/arabybot-python/arabybot-python/rust)
+    Updating crates.io index
+    Packaged 17 files, 546.8KiB (155.7KiB compressed)
+   Verifying franco-arabic v1.0.0 (/home/runner/work/arabybot-python/arabybot-python/rust)
+   Compiling franco-arabic v1.0.0 (/home/runner/work/arabybot-python/arabybot-python/rust/target/package/franco-arabic-1.0.0)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.61s
+package exit 0
+    Finished `release` profile [optimized] target(s) in 0.00s

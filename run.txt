@@ -1,0 +1,13 @@
+ممكن أعرف الأوردر هيوصل امتى؟ وبكام السعر لو سمحت
+
+real	0m0.077s
+user	0m0.076s
+sys	0m0.003s
+Ø§Ù„Ø³Ù„Ø§Ù…،بلين،250
+
+real	0m0.254s
+user	0m0.247s
+sys	0m0.010s
+00000000: d8a8 d8a3 d985 0a                        .......
+-rw-r--r-- 1 runner runner 159438 Dec 25 06:35 target/package/franco-arabic-1.0.0.crate
+-rwxr-xr-x 2 runner runner 900800 Dec 25 06:34 target/release/franco-arabic
