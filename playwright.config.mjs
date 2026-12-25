@@ -13,7 +13,8 @@ export default defineConfig({
 	projects: [
 		// MapLibre needs WebGL, and the machines that run these tests have no graphics card.
 		{name: 'chromium', use: {...devices['Desktop Chrome'], viewport, launchOptions: {args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']}}},
-		{name: 'firefox', use: {...devices['Desktop Firefox'], viewport, launchOptions: {firefoxUserPrefs: {'webgl.force-enabled': true}}}},
+		// Firefox gives WebGL without a card only in a real window, so the workflow opens it on a virtual screen.
+		{name: 'firefox', use: {...devices['Desktop Firefox'], viewport, headless: !process.env.CI, launchOptions: {firefoxUserPrefs: {'webgl.force-enabled': true}}}},
 		{name: 'webkit', use: {...devices['Desktop Safari'], viewport}}
 	]
 });

@@ -21,4 +21,4 @@ jobs:
           node-version: 24
       - run: npm install --no-audit --no-fund
       - run: npx playwright install --with-deps chromium firefox webkit
-      - run: npm test
+      - run: xvfb-run --auto-servernum npm test
