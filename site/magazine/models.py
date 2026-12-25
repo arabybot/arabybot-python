@@ -21,7 +21,10 @@ class ArticlePage(Page):
 
 
 class StoryPage(Page):
-    body = StreamField([("heading", CharBlock()), ("paragraph", RichTextBlock())], blank=True)
+    body = StreamField(
+        [("heading", CharBlock()), ("paragraph", RichTextBlock())],
+        blank=True,
+    )
 
     def arabic_text(self):
         words = self.body.stream_block.get_searchable_content(self.body)
