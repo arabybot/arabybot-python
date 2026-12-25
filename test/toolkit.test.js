@@ -61,7 +61,7 @@ test('sends a template with its variables', async () => {
   const { calls, run } = kit();
   const answer = await run('send_whatsapp_template', { to: '00966 50 123 4567', template: 'order_shipped', language: 'ar', variables: ['سارة', '1042'] });
   assert.equal(answer.status, 'accepted');
-  const { reference, ...rest } = calls[0].sent;
+  const { reference, ...rest } = calls.at(-1).sent;
   assert.deepEqual(rest, { to: '966501234567', template: 'order_shipped', language: 'ar', variables: ['سارة', '1042'] });
   assert.match(reference, /^lc-[0-9a-f]{40}$/);
 });
@@ -83,15 +83,30 @@ test('refuses numbers and templates outside the lists before calling ArabyBot', 
   const { calls, run } = kit({ templates: ['order_shipped'] });
   assert.equal((await run('send_whatsapp_text', { to: '201001234567', text: 'Hi' })).code, 'recipient_not_allowed');
   assert.equal((await run('send_whatsapp_text', { to: 'Sara', text: 'Hi' })).code, 'invalid_number');
-  assert.equal((await run('send_whatsapp_template', { to: '966501234567', template: 'eid_offer' })).code, 'template_not_allowed');
   assert.equal(calls.length, 0);
+  assert.equal((await run('send_whatsapp_template', { to: '966501234567', template: 'eid_offer' })).code, 'no_such_template');
+  assert.deepEqual(calls.map(c => c.path), ['/templates']);
+});
+
+test('an invented template or a missing variable is answered with the real ones, and nothing is sent', async () => {
+  const { calls, run } = kit();
+  const invented = await run('send_whatsapp_template', { to: '966501234567', template: 'order_status', variables: ['1042'] });
+  assert.equal(invented.code, 'no_such_template');
+  assert.match(invented.error, /order_shipped.*طلبك/s);
+  assert.doesNotMatch(invented.error, /draft/);
+  const short = await run('send_whatsapp_template', { to: '966501234567', template: 'order_shipped', variables: ['1042'] });
+  assert.equal(short.code, 'variables_do_not_fit');
+  assert.match(short.error, /needs 2 variables and got 1/);
+  assert.equal((await run('send_whatsapp_template', { to: '966501234567', template: 'order_shipped', language: 'fr' })).code, 'no_such_template');
+  assert.equal(calls.filter(c => c.sent).length, 0);
+  assert.equal(calls.length, 1); // the list was read once for three tries
 });
 
 test('a function can decide, and texts can be turned off', async () => {
   const asked = [];
   const { run, tools } = kit({ texts: false, recipients: async number => { asked.push(number); return number.startsWith('20'); } });
   assert.equal(tools.send_whatsapp_text, undefined);
-  assert.equal((await run('send_whatsapp_template', { to: '+20 100 123 4567', template: 'order_shipped' })).status, 'accepted');
+  assert.equal((await run('send_whatsapp_template', { to: '+20 100 123 4567', template: 'order_shipped', variables: ['سارة', '1042'] })).status, 'accepted');
   assert.equal((await run('send_whatsapp_template', { to: '966501234567', template: 'order_shipped' })).code, 'recipient_not_allowed');
   assert.deepEqual(asked, ['201001234567', '966501234567']);
 });
