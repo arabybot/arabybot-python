@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { asSchema, generateText } from 'ai';
+import { asSchema, generateText, streamText } from 'ai';
 import * as mocks from 'ai/test';
 import { ArabyBot } from '@arabybot/sdk';
 import { arabyBotTools, phoneTool } from '../index.js';
@@ -135,6 +135,23 @@ test('generateText runs a tool, and a call without its text never reaches it', a
   assert.equal(good.result.toolResults[0].output.status, 'accepted');
   assert.equal(good.calls.length, 1);
   assert.equal((await ask({ to: '966501234567' })).calls.length, 0);
+});
+
+test('streamText runs a tool too', async () => {
+  const Model = mocks.MockLanguageModelV4 ?? mocks.MockLanguageModelV3 ?? mocks.MockLanguageModelV2;
+  const old = Model === mocks.MockLanguageModelV2;
+  const parts = [
+    { type: 'stream-start', warnings: [] },
+    { type: 'tool-call', toolCallId: 'call_7', toolName: 'sendWhatsappText', input: JSON.stringify({ to: '966501234567', text: 'أهلًا سارة' }) },
+    old
+      ? { type: 'finish', finishReason: 'tool-calls', usage: { inputTokens: 1, outputTokens: 1, totalTokens: 2 } }
+      : { type: 'finish', finishReason: { unified: 'tool-calls', raw: 'tool_calls' }, usage: { inputTokens: { total: 1, noCache: 1, cacheRead: 0, cacheWrite: 0 }, outputTokens: { total: 1, text: 1, reasoning: 0 } } },
+  ];
+  const model = new Model({ doStream: async () => ({ stream: new ReadableStream({ start(c) { parts.forEach(p => c.enqueue(p)); c.close(); } }) }) });
+  const result = streamText({ model, tools: kit().tools, prompt: 'Go' });
+  await result.consumeStream();
+  const [answer] = await result.toolResults;
+  assert.equal(answer.output.status, 'accepted');
 });
 
 test('reads a phone number as people type it (live)', { skip: !process.env.LIVE }, async () => {
