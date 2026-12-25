@@ -11,7 +11,7 @@
  */
 
 ?>
-<!-- wp:group {"className":"is-style-telegram-form","layout":{"type":"constrained","justifyContent":"left"}} -->
+<!-- wp:group {"className":"is-style-telegram-form","layout":{"type":"default"}} -->
 <div class="wp-block-group is-style-telegram-form"><!-- wp:paragraph {"textColor":"stamp","fontSize":"small"} -->
 <p class="has-stamp-color has-text-color has-small-font-size"><?php echo esc_html__( 'To our customers', 'barqiya' ); ?></p>
 <!-- /wp:paragraph -->

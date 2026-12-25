@@ -11,8 +11,8 @@
  */
 
 ?>
-<!-- wp:group {"layout":{"type":"constrained","justifyContent":"left"}} -->
-<div class="wp-block-group"><!-- wp:heading -->
+<!-- wp:group {"className":"is-style-sheet","layout":{"type":"default"}} -->
+<div class="wp-block-group is-style-sheet"><!-- wp:heading -->
 <h2 class="wp-block-heading"><?php echo esc_html__( 'Questions people ask', 'barqiya' ); ?></h2>
 <!-- /wp:heading -->
 

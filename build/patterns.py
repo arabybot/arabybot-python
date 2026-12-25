@@ -48,7 +48,7 @@ HOME = "<?php echo esc_url( home_url( '/' ) ); ?>"
 HIDDEN = ' * Inserter: no\n'
 FIELDS = '<!-- wp:pattern {"slug":"barqiya/hidden-fields"} /-->\n\n'
 STAMP = '<!-- wp:pattern {"slug":"barqiya/hidden-stamp"} /-->\n'
-FORM = '"className":"is-style-telegram-form","layout":{"type":"constrained","justifyContent":"left"}'
+FORM = '"className":"is-style-telegram-form","layout":{"type":"default"}'
 form = lambda inside: group('is-style-telegram-form', inside, FORM)
 QUERY = '"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","author":"","search":"","exclude":[],"sticky":"","inherit":true}'
 
@@ -121,9 +121,9 @@ add('opening-hours', 'Opening hours and address', form(heading('{{Opening hours}
 add('announcement', 'Announcement', form(words('{{To our customers}}', '{"textColor":"stamp","fontSize":"small"}', 'has-stamp-color has-text-color has-small-font-size') + heading('{{We have moved to a larger shop}}', True, 2, 'xx-large') +
     words('{{From the first of the month you will find us two doors down, with the same telephone number and the same people.}}') + buttons(button('{{See the new address}}', '#'))), MINE.format(', banner, call-to-action', 'News in the shape of a telegram: who it is for, a title on tape, and one button.', 'news, notice, banner'))
 add('price-list', 'Price list', group('is-style-sheet', heading('{{Prices}}', False) + table([('{{Small box}}', '{{12 pieces}}', '180'), ('{{Medium box}}', '{{24 pieces}}', '340'), ('{{Large box}}', '{{48 pieces}}', '640')]) + words('{{Prices include tax. Delivery in the city is free for orders of two boxes or more.}}', '{"textColor":"soft","fontSize":"small"}', 'has-soft-color has-text-color has-small-font-size'),
-    '"className":"is-style-sheet","layout":{"type":"constrained","justifyContent":"left"}'), MINE.format(', services', 'A table of products or services with their prices.', 'price, table, menu, products'))
+    '"className":"is-style-sheet","layout":{"type":"default"}'), MINE.format(', services', 'A table of products or services with their prices.', 'price, table, menu, products'))
 add('questions', 'Questions and answers', group('', heading('{{Questions people ask}}', False) + details('{{How long does delivery take?}}', '{{One or two days inside the city, and three to five days elsewhere.}}') + details('{{Can I pay on delivery?}}', '{{Yes, in cash or by card. The courier carries a card reader.}}') +
-    details('{{What if I want to return something?}}', '{{Send us a photograph within fourteen days, and we collect it from you.}}'), '"layout":{"type":"constrained","justifyContent":"left"}'), MINE.format(', text', 'Questions that open to show their answers.', 'faq, questions, answers, accordion'))
+    details('{{What if I want to return something?}}', '{{Send us a photograph within fourteen days, and we collect it from you.}}'), '"className":"is-style-sheet","layout":{"type":"default"}').replace('class="wp-block-group"', 'class="wp-block-group is-style-sheet"'), MINE.format(', text', 'Questions that open to show their answers.', 'faq, questions, answers, accordion'))
 order = ['announcement', 'price-list', 'opening-hours', 'questions', 'whatsapp']
 add('page-shop', 'A page for a small shop', '\n'.join(f'<!-- wp:pattern {{"slug":"barqiya/{s}"}} /-->\n' for s in order), ' * Categories: barqiya, page\n * Block Types: core/post-content\n * Post Types: page\n * Description: An announcement, prices, opening hours, questions and a WhatsApp card, one under the other. Use it with the template "Wide page without a title".\n * Viewport Width: 1200\n')
 

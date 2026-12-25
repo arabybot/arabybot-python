@@ -11,7 +11,7 @@
  */
 
 ?>
-<!-- wp:group {"className":"is-style-sheet","layout":{"type":"constrained","justifyContent":"left"}} -->
+<!-- wp:group {"className":"is-style-sheet","layout":{"type":"default"}} -->
 <div class="wp-block-group is-style-sheet"><!-- wp:heading -->
 <h2 class="wp-block-heading"><?php echo esc_html__( 'Prices', 'barqiya' ); ?></h2>
 <!-- /wp:heading -->

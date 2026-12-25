@@ -44,17 +44,18 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* 3. The form */
 .barqiya-form, .is-style-telegram-form { position: relative; background: var(--wp--preset--color--form); }
-.barqiya-form > *, .barqiya-fields > *, .barqiya-fields > * > *, .barqiya-stamp > * { margin-block: 0; }
+.wp-block-group:is(.barqiya-form, .barqiya-fields, .barqiya-stamp) > *, .wp-block-group.barqiya-fields > * > * { margin-block: 0; }
 .is-style-telegram-form { padding: clamp(1.6rem, 4.5vw, 3rem) var(--barqiya-pad); }
-.barqiya-fields { display: grid; grid-template-columns: 1.3fr 1.1fr 1.1fr .8fr; border-block-end: var(--barqiya-line); }
-.barqiya-fields > * { min-width: 0; padding: .7rem 1.15rem .85rem; border-inline-start: var(--barqiya-line); }
+:is(.is-style-telegram-form, .is-style-sheet) > :not(.alignwide, .alignfull) { max-width: 42rem; }
+.barqiya-fields { display: grid; grid-template-columns: 1.2fr 1fr 1.1fr 1.05fr; border-block-end: var(--barqiya-line); }
+.barqiya-fields > * { box-sizing: border-box; min-width: 0; padding: .7rem 1.15rem .85rem; border-inline-start: var(--barqiya-line); }
 .barqiya-fields > :first-child { border-inline-start: 0; padding-inline-start: var(--barqiya-pad); }
 .barqiya-fields > * > :first-child { color: var(--wp--preset--color--stamp); font-size: .875rem; font-weight: 600; line-height: 1.5; }
 .barqiya-fields > * > :last-child { font-family: var(--wp--preset--font-family--tape); font-size: 1.0625rem; line-height: 1.65; }
 .barqiya-fields a { color: inherit; }
 .barqiya-message { position: relative; padding: clamp(1.8rem, 4.5vw, 3.4rem) var(--barqiya-pad) clamp(2rem, 4.5vw, 3.2rem); }
-.barqiya-message > * { margin-block: 0; }
-.barqiya-message > * + * { margin-block-start: 1.2rem; }
+.wp-block-group.barqiya-message > * { margin-block: 0; }
+.wp-block-group.barqiya-message > * + * { margin-block-start: 1.2rem; }
 .barqiya-head .barqiya-message { padding-inline-end: calc(var(--barqiya-pad) + 9.5rem); }
 .barqiya-head.is-plain .barqiya-message { padding-inline-end: var(--barqiya-pad); }
 
@@ -79,13 +80,13 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* 6. The register */
 .barqiya-register .wp-block-post-template { margin: 0; padding: 0; list-style: none; }
-.barqiya-register .wp-block-post-template > * { margin-block: 0; }
+.wp-block-query.barqiya-register .wp-block-post-template > * { margin-block: 0; }
 .barqiya-entry { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) auto; gap: .2rem 1.6rem; align-items: start; padding-block: 1.5rem; border-block-start: 1px solid var(--wp--preset--color--thin); }
-.barqiya-entry > * { margin-block: 0; }
+.wp-block-group.barqiya-entry > * { margin-block: 0; }
 .wp-block-post-template > :first-child > .barqiya-entry { border-block-start: 0; }
 .barqiya-entry .barqiya-when { padding-block-start: .35rem; color: var(--wp--preset--color--soft); font-family: var(--wp--preset--font-family--tape); font-size: 1rem; }
 .barqiya-entry .barqiya-message { padding: 0; }
-.barqiya-entry .barqiya-message > * + * { margin-block-start: .2rem; }
+.barqiya-entry .wp-block-group.barqiya-message > * + * { margin-block-start: .2rem; }
 .barqiya-entry .wp-block-post-title { line-height: 1.5; }
 [dir="rtl"] .barqiya-entry .wp-block-post-title { font-size: 1.5rem; line-height: 1.7; }
 .barqiya-entry .wp-block-post-title a { color: inherit; text-decoration: none; }
@@ -105,10 +106,11 @@ a:hover { text-decoration-thickness: 2px; }
 	& .barqiya-fields { display: grid; grid-column: 1 / -1; }
 	& .barqiya-when { display: none; }
 	& .barqiya-message { align-self: center; padding: clamp(1.8rem, 4.5vw, 3.4rem) var(--barqiya-pad); }
-	& .barqiya-message > * + * { margin-block-start: 1.2rem; }
+	& .barqiya-entry .barqiya-message > * + * { margin-block-start: 1.2rem; }
 	& .wp-block-post-title { padding-inline: .5em; font-size: clamp(1.45rem, 1rem + 2vw, 2.4rem); line-height: 1.72; text-wrap: balance; }
 	& .wp-block-post-title a:hover { --strip: var(--wp--preset--color--stamp); color: var(--wp--preset--color--on-stamp); }
 	& .wp-block-post-excerpt { max-width: 34em; font-size: 1.1875rem; }
+	& .barqiya-about .wp-block-post-time-to-read { display: none; }
 	& .wp-block-read-more { display: inline-block; }
 	& .barqiya-side { position: relative; align-self: center; min-height: 20rem; padding: clamp(1.8rem, 4.5vw, 3.4rem) var(--barqiya-pad); padding-inline-start: 0; }
 	& .barqiya-side .wp-block-post-featured-image { width: 100%; padding: .6rem; background: var(--wp--preset--color--tape); }
@@ -127,7 +129,7 @@ a:hover { text-decoration-thickness: 2px; }
 .barqiya-writer { padding-block-start: 1.4rem; border-block-start: 1px solid var(--wp--preset--color--thin); }
 .barqiya-between { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5px; }
 .barqiya-between > * { margin: 0; }
-.barqiya-between a { display: block; height: 100%; padding: 1.1rem 1.4rem 1.3rem; background: var(--wp--preset--color--form); color: inherit; font: 700 1.125rem/1.7 var(--wp--preset--font-family--tape); text-decoration: none; }
+.barqiya-between a { display: block; box-sizing: border-box; height: 100%; padding: 1.1rem 1.4rem 1.3rem; background: var(--wp--preset--color--form); color: inherit; font: 700 1.125rem/1.7 var(--wp--preset--font-family--tape); text-decoration: none; }
 .barqiya-between a:hover { background: var(--wp--preset--color--stamp); color: var(--wp--preset--color--on-stamp); }
 .barqiya-between .post-navigation-link__label { display: block; color: var(--wp--preset--color--stamp); font: 600 .875rem/1.6 var(--wp--preset--font-family--text); }
 .barqiya-between a:hover .post-navigation-link__label { color: inherit; }
@@ -142,7 +144,8 @@ a:hover { text-decoration-thickness: 2px; }
 .wp-block-quote { border-inline: 0; border-inline-start: 4px solid var(--wp--preset--color--stamp); }
 :is(code, kbd):not(pre code) { padding: .1em .35em; background: var(--wp--preset--color--base); direction: ltr; unicode-bidi: isolate; }
 pre { direction: ltr; text-align: left; }
-.wp-block-table :is(td, th) { padding: .5rem 1rem; border: 1px solid var(--wp--preset--color--thin); text-align: start; }
+.wp-block-table :is(td, th) { padding: .5rem 1rem; border: 1px solid var(--wp--preset--color--thin); overflow-wrap: normal; text-align: start; }
+.wp-block-table code { white-space: nowrap; }
 .wp-block-table thead { border-block-end: 0; }
 .wp-block-table th { color: var(--wp--preset--color--stamp); font-weight: 600; }
 .wp-block-details { padding-block: .8rem; border-block-end: 1px solid var(--wp--preset--color--thin); }
@@ -170,7 +173,7 @@ pre { direction: ltr; text-align: left; }
 	.barqiya-fields > :nth-child(odd) { border-inline-start: 0; padding-inline-start: var(--barqiya-pad); }
 	.barqiya-fields > :nth-child(n + 3) { border-block-start: var(--barqiya-line); }
 	.barqiya-head .barqiya-message { padding-inline-end: var(--barqiya-pad); }
-	.barqiya-head .barqiya-stamp { position: relative; inset: auto; margin: 0 var(--barqiya-pad) 1.8rem; }
+	.wp-block-group.barqiya-head > .barqiya-stamp { position: relative; inset: auto; margin: 0 var(--barqiya-pad) 1.8rem; }
 	.barqiya-entry { grid-template-columns: minmax(0, 1fr) auto; }
 	.barqiya-entry .barqiya-when { grid-column: 1 / -1; padding: 0; }
 	.barqiya-entry .barqiya-side .wp-block-post-featured-image { width: 6rem; }
@@ -186,7 +189,9 @@ pre { direction: ltr; text-align: left; }
 }
 @media (max-width: 40rem) {
 	/* the paper runs to both edges of a phone, and the register keeps its margin */
-	:is(.barqiya-form, .barqiya-sheet, .barqiya-between, .is-open .wp-block-post-template > :first-child > .barqiya-entry) { margin-inline: calc(var(--wp--style--root--padding-left, 0px) * -1); }
+	:is(.barqiya-form, .barqiya-sheet, .barqiya-between, .is-style-telegram-form, .is-style-sheet, .is-open .wp-block-post-template > :first-child > .barqiya-entry):not(.barqiya-sheet *) { max-width: none; margin-inline: calc(var(--wp--style--root--padding-left, 0px) * -1) !important; }
+	/* a table with many columns scrolls and keeps its words whole */
+	.wp-block-table .has-fixed-layout { table-layout: auto; }
 	.wp-block-table :is(td, th) { padding: .45rem .7rem; }
 }
 @media print {

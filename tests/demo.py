@@ -3,8 +3,8 @@ import json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__)) + '/'
 SWAP = {
-    'ar': [('اختر Feature this post في إعدادات المقال فيظهر الختم.', 'اختر «تثبيت المقال» في إعدادات المقال فيظهر الختم.')],
-    'en': [('Choose “Feature this post” in the settings of a post and the mark appears.', 'Stick a post to the top of the blog and the mark appears.')],
+    'ar': [('لأنها مقال مميّز. اختر Feature this post في إعدادات المقال فيظهر الختم.', 'لأن المقال مثبّت في أعلى المدونة. ثبّت أي مقال من إعداداته فيظهر الختم.')],
+    'en': [('because it is a featured post. Choose Feature this post in the settings of a post and the stamp appears.', 'because it is a sticky post. Stick a post to the top of the blog from its settings and the stamp appears.')],
 }
 MENU = {'ar': ['المحل', 'عن هذه النشرة'], 'en': ['The shop', 'About']}
 ABOUT = {'ar': '<p>نشرة عن الرسائل القصيرة: من كتبها على نموذج ودفع ثمن كل كلمة، ومن يكتبها اليوم على هاتف.</p><p>تصدر برقية كل أسبوع.</p>',
@@ -25,7 +25,7 @@ def blocks(html):
             items = '\n\n'.join(f'<!-- wp:list-item -->\n<li>{x}</li>\n<!-- /wp:list-item -->' for x in re.findall(r'<li>(.*?)</li>', inside, re.S))
             out.append(f'<!-- wp:list{" {" + chr(34) + "ordered" + chr(34) + ":true}" if tag == "ol" else ""} -->\n<{tag} class="wp-block-list">{items}</{tag}>\n<!-- /wp:list -->')
         elif tag == 'pre': out.append(f'<!-- wp:code -->\n<pre class="wp-block-code">{inside}</pre>\n<!-- /wp:code -->')
-        elif tag == 'table': out.append('<!-- wp:table -->\n<figure class="wp-block-table"><table class="has-fixed-layout">' + re.sub(r' lang="ar"', '', inside) + '</table></figure>\n<!-- /wp:table -->')
+        elif tag == 'table': out.append('<!-- wp:table {"hasFixedLayout":false} -->\n<figure class="wp-block-table"><table>' + re.sub(r' lang="ar"', '', inside) + '</table></figure>\n<!-- /wp:table -->')
     return '\n\n'.join(out)
 
 
@@ -42,7 +42,7 @@ for lang in ('ar', 'en'):
         more = dict(l.split(': ', 1) for l in rest)
         if kind == 'page' or slug == 'cards': continue
         for a, b in SWAP[lang]: html = html.replace(a, b)
-        assert 'Ghost' not in html, slug
+        assert 'Ghost' not in html and 'eature this' not in html, slug
         posts.append(dict(slug=slug, title=title, tag=tags[tag], date=day, image=image, sticky=mark == 'featured', excerpt=more.get('excerpt', ''), caption=more.get('caption', ''), content=blocks(html)))
     out = dict(title=site['title'], description=site['description'], author=site['author'], bio=site['bio'].split('،')[0].split(', and')[0].rstrip('.') + '.', shop=MENU[lang][0], about=MENU[lang][1], about_text=blocks(ABOUT[lang]), posts=posts)
     os.makedirs(HERE + 'demo', exist_ok=True)

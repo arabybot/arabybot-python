@@ -41,6 +41,7 @@ MORE = 'U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1EFF, U+20A0-20AB, U+20AD-
 
 
 def face(fam, file, weight, marks):
+    # WordPress gives every file the name of the first family in the list, so the weights of both scripts have to match
     return {'fontFamily': f'"{fam}"', 'fontStyle': 'normal', 'fontWeight': weight, 'fontDisplay': 'swap', 'unicodeRange': marks, 'src': [f'file:./assets/fonts/{file}.woff2']}
 
 
@@ -57,12 +58,13 @@ theme = {
             'fontSizes': [{'slug': s, 'name': n, 'size': v, 'fluid': f} for s, n, v, f in (('small', 'Small', '1rem', False), ('medium', 'Medium', '1.125rem', False), ('large', 'Large', '1.3125rem', {'min': '1.2rem', 'max': '1.3125rem'}),
                           ('x-large', 'Extra large', '1.65rem', {'min': '1.4rem', 'max': '1.65rem'}), ('xx-large', 'Headline', '2.4rem', {'min': '1.5rem', 'max': '2.4rem'}))],
             'fontFamilies': [
-                {'slug': 'text', 'name': 'IBM Plex Sans', 'fontFamily': '"IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, sans-serif', 'fontFace': [
+                {'slug': 'text', 'name': 'IBM Plex Sans, Arabic and Latin', 'fontFamily': '"IBM Plex Sans Arabic", system-ui, sans-serif', 'fontFace': [
                     face('IBM Plex Sans Arabic', 'ibm-plex-sans-arabic-400', '400', ARABIC), face('IBM Plex Sans Arabic', 'ibm-plex-sans-arabic-600', '600 700', ARABIC),
-                    face('IBM Plex Sans', 'ibm-plex-sans-latin', '100 700', LATIN), face('IBM Plex Sans', 'ibm-plex-sans-latin-ext', '100 700', MORE)]},
-                {'slug': 'tape', 'name': 'Kawkab Mono, IBM Plex Mono', 'fontFamily': '"Kawkab Mono", "IBM Plex Mono", ui-monospace, "Courier New", monospace', 'fontFace': [
+                    face('IBM Plex Sans Arabic', 'ibm-plex-sans-latin', '400', LATIN), face('IBM Plex Sans Arabic', 'ibm-plex-sans-latin-ext', '400', MORE),
+                    face('IBM Plex Sans Arabic', 'ibm-plex-sans-latin', '600 700', LATIN), face('IBM Plex Sans Arabic', 'ibm-plex-sans-latin-ext', '600 700', MORE)]},
+                {'slug': 'tape', 'name': 'Kawkab Mono, IBM Plex Mono', 'fontFamily': '"Kawkab Mono", ui-monospace, "Courier New", monospace', 'fontFace': [
                     face('Kawkab Mono', 'kawkab-mono-arabic-400', '400', ARABIC), face('Kawkab Mono', 'kawkab-mono-arabic-700', '700', ARABIC),
-                    face('IBM Plex Mono', 'ibm-plex-mono-latin-400', '400', LATIN), face('IBM Plex Mono', 'ibm-plex-mono-latin-600', '700', LATIN), face('IBM Plex Mono', 'ibm-plex-mono-latin-ext-600', '700', MORE)]}]},
+                    face('Kawkab Mono', 'ibm-plex-mono-latin-400', '400', LATIN), face('Kawkab Mono', 'ibm-plex-mono-latin-600', '700', LATIN), face('Kawkab Mono', 'ibm-plex-mono-latin-ext-600', '700', MORE)]}]},
     },
     'styles': {
         'color': {'background': colour('base'), 'text': colour('contrast')},

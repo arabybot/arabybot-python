@@ -11,7 +11,7 @@
  */
 
 ?>
-<!-- wp:group {"className":"is-style-telegram-form","layout":{"type":"constrained","justifyContent":"left"}} -->
+<!-- wp:group {"className":"is-style-telegram-form","layout":{"type":"default"}} -->
 <div class="wp-block-group is-style-telegram-form"><!-- wp:heading {"className":"is-style-tape"} -->
 <h2 class="wp-block-heading is-style-tape"><?php echo esc_html__( 'Opening hours', 'barqiya' ); ?></h2>
 <!-- /wp:heading -->
