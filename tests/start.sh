@@ -19,6 +19,7 @@ define( 'WP_DEVELOPMENT_MODE', 'theme' );
 define( 'DISABLE_WP_CRON', true );
 PHP
   run core install --url=http://127.0.0.1:$port --title=Demo --admin_user=demo --admin_password="$DEMO_PASSWORD" --admin_email=demo@example.com --skip-email --quiet
+  for o in home siteurl; do run option update $o http://127.0.0.1:$port --quiet; done
   if [ $lang = ar ]; then run language core install ar --activate; fi
   run theme install "$HERE/dist/barqiya.zip" --force --activate --quiet
   run eval-file "$HERE/tests/seed.php" $lang

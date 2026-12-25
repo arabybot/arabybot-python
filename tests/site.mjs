@@ -12,7 +12,7 @@ async function open(lang, path, width = 1366, scheme = 'light') {
   const context = await browser.newContext({ viewport: { width, height: 860 }, reducedMotion: 'reduce', colorScheme: scheme });
   const page = await context.newPage(); page.errors = []; page.outside = [];
   page.on('pageerror', (e) => page.errors.push(String(e)));
-  page.on('request', (r) => { if (!r.url().startsWith(SITES[lang]) && !r.url().startsWith('data:') && !r.url().includes('gravatar.com')) page.outside.push(r.url()); });
+  page.on('request', (r) => { if (!r.url().startsWith(SITES[lang]) && !r.url().startsWith('data:') && !r.url().startsWith('blob:') && !r.url().includes('gravatar.com')) page.outside.push(r.url()); });
   const answer = await page.goto(SITES[lang] + path); page.status = answer.status();
   await page.waitForLoadState('networkidle'); await page.evaluate(() => document.fonts.ready);
   return page;
@@ -33,7 +33,7 @@ for (const lang of ['ar', 'en']) {
   check(`${lang}: every strip of the title starts at the edge`, edges.length && !edges.some(Boolean), edges);
   const fonts = await page.evaluate(() => [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/"/g, '')));
   check(`${lang}: the typefaces load`, fonts.includes(lang === 'ar' ? 'Kawkab Mono' : 'IBM Plex Mono'), fonts);
-  console.log('     fields', await page.locator('.barqiya-fields:visible').innerText());
+  console.log('     fields', await page.locator('.barqiya-fields:visible').first().innerText());
   await picture(page, `${lang}-home`);
   for (const [path, name] of [['/price/', 'post'], ['/morse/', 'table'], ['/habits/', 'list'], ['/last/', 'plain'], ['/first/', 'comment'], ['/shop/', 'shop'], ['/about/', 'about'], ['/category/topic-0/', 'archive'], ['/page/2/', 'second'], ['/?s=1844', 'search'], ['/?s=zzzz', 'nothing'], ['/no-such-page/', 'missing']]) {
     page = await open(lang, path);

@@ -148,7 +148,7 @@ msgid "Sent"
 msgstr ""
 
 #: patterns/hidden-fields.php
-msgid "Words"
+msgid "Length"
 msgstr ""
 
 #: patterns/hidden-register-open.php

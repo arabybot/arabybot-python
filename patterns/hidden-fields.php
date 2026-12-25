@@ -37,7 +37,7 @@
 
 <!-- wp:group {"layout":{"type":"default"}} -->
 <div class="wp-block-group"><!-- wp:paragraph -->
-<p><?php echo esc_html__( 'Words', 'barqiya' ); ?></p>
+<p><?php echo esc_html__( 'Length', 'barqiya' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:post-time-to-read {"displayAsRange":false,"displayMode":"words"} /--></div>

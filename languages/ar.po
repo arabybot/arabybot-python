@@ -150,8 +150,8 @@ msgid "Sent"
 msgstr "أُرسلت"
 
 #: patterns/hidden-fields.php
-msgid "Words"
-msgstr "الكلمات"
+msgid "Length"
+msgstr "الطول"
 
 #: patterns/hidden-register-open.php
 msgid "Open the telegram"

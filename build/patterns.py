@@ -66,7 +66,7 @@ add('footer', 'Footer', group('barqiya-foot',
 field = lambda name, value: group('', words(f'{{{{{name}}}}}') + value)
 add('hidden-fields', 'Boxes at the head of a telegram', group('barqiya-fields',
     field('From', '<!-- wp:post-author-name {"isLink":true} /-->') + '\n' + field('To', words('{{All readers}}')) + '\n' + field('Sent', '<!-- wp:post-date {"format":"j F Y"} /-->') + '\n' +
-    field('Words', '<!-- wp:post-time-to-read {"displayAsRange":false,"displayMode":"words"} /-->')), HIDDEN)
+    field('Length', '<!-- wp:post-time-to-read {"displayAsRange":false,"displayMode":"words"} /-->')), HIDDEN)
 add('hidden-stamp', 'Date stamp', group('barqiya-stamp', '<!-- wp:post-date {"format":"F"} /-->\n\n<!-- wp:post-date {"format":"j"} /-->\n\n<!-- wp:post-date {"format":"Y"} /-->'), HIDDEN)
 
 ABOUT = group('barqiya-about', '<!-- wp:post-terms {"term":"category"} /-->\n\n<!-- wp:post-time-to-read {"displayAsRange":false,"displayMode":"words"} /-->', '"className":"barqiya-about","layout":{"type":"flex","flexWrap":"wrap"}')
