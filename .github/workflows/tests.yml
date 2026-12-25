@@ -32,7 +32,10 @@ jobs:
           go-version: stable
       - run: test -z "$(gofmt -l .)"
       - run: go vet ./...
-      - run: go test -race -v ./...
+      - run: |
+          go test -race -v ./... > out.txt 2>&1 && ok=1 || ok=
+          cat out.txt
+          [ -n "$ok" ] || { echo "::error::$(grep -vE '^=== RUN|^--- PASS|^ok' out.txt | tail -60 | cut -c1-200 | sed 's/%/%25/g' | awk 1 ORS='%0A')"; exit 1; }
         env:
           RABBITMQ_TEST_URL: amqp://guest:guest@localhost:5672/
           RABBITMQ_TEST_MANAGEMENT: http://guest:guest@localhost:15672
