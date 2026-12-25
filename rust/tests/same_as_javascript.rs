@@ -17,23 +17,38 @@ fn same_as_javascript() {
         if mine != right {
             wrong.push(format!("{from}\n  mine {mine}\n  JS   {right}"));
         }
-        let Some(words) = case["options"].as_array() else { continue };
+        let Some(words) = case["options"].as_array() else {
+            continue;
+        };
         let pieces = parse(from);
-        let mine: Vec<_> = pieces.iter().filter(|piece| !piece.options.is_empty()).collect();
+        let mine: Vec<_> = pieces
+            .iter()
+            .filter(|piece| !piece.options.is_empty())
+            .collect();
         assert_eq!(mine.len(), words.len(), "{from}");
         for (piece, right) in mine.iter().zip(words) {
             let right = right.as_array().unwrap();
             let same = piece.options.len() == right.len()
                 && piece.options.iter().zip(right).all(|(a, b)| {
-                    a.text == b[0].as_str().unwrap() && a.known == (b[1] == 1) && (a.score - b[2].as_f64().unwrap()).abs() < 0.00001
+                    a.text == b[0].as_str().unwrap()
+                        && a.known == (b[1] == 1)
+                        && (a.score - b[2].as_f64().unwrap()).abs() < 0.00001
                 });
             if !same {
-                wrong.push(format!("{from}: {}\n  mine {:?}\n  JS   {right:?}", piece.source, piece.options));
+                wrong.push(format!(
+                    "{from}: {}\n  mine {:?}\n  JS   {right:?}",
+                    piece.source, piece.options
+                ));
             }
             compared += right.len();
         }
     }
-    assert!(wrong.is_empty(), "{} differ:\n{}", wrong.len(), wrong[..wrong.len().min(20)].join("\n"));
+    assert!(
+        wrong.is_empty(),
+        "{} differ:\n{}",
+        wrong.len(),
+        wrong[..wrong.len().min(20)].join("\n")
+    );
     assert!(compared > 500);
 }
 
@@ -41,13 +56,22 @@ fn same_as_javascript() {
 fn nothing_is_lost() {
     for case in cases() {
         let from = case["in"].as_str().unwrap();
-        assert_eq!(parse(from).iter().map(|piece| piece.source.as_str()).collect::<String>(), from);
+        assert_eq!(
+            parse(from)
+                .iter()
+                .map(|piece| piece.source.as_str())
+                .collect::<String>(),
+            from
+        );
     }
 }
 
 #[test]
 fn own_word_list() {
-    assert_eq!(FrancoArabic::with_word_list("قمرz\nكمرa").convert("2amar"), "قمر");
+    assert_eq!(
+        FrancoArabic::with_word_list("قمرz\nكمرa").convert("2amar"),
+        "قمر"
+    );
     assert!(!FrancoArabic::with_word_list("").spellings("ba7r", 5)[0].known);
 }
 
@@ -74,12 +98,38 @@ fn any_input() {
     for case in cases().iter().step_by(23) {
         let signs: Vec<char> = case["in"].as_str().unwrap().chars().collect();
         for cut in (0..signs.len()).step_by(3) {
-            let text: String = signs[cut..].iter().chain(&['-', '\'', '@', '7', '\'']).chain(&signs[..cut]).collect();
+            let text: String = signs[cut..]
+                .iter()
+                .chain(&['-', '\'', '@', '7', '\''])
+                .chain(&signs[..cut])
+                .collect();
             convert(&text);
         }
     }
     let odd = [
-        "-", "'", "''", "$", "$$$$", "\0", "😀", "el -", "el '", "w el", "w el ", "w el -", "l '", "b el $", "el İ", "\u{212A}", "ḍḍḍḍ ẓ", "www.", "http://", "a@b.", "-@a.b", "@", "٣ayez",
+        "-",
+        "'",
+        "''",
+        "$",
+        "$$$$",
+        "\0",
+        "😀",
+        "el -",
+        "el '",
+        "w el",
+        "w el ",
+        "w el -",
+        "l '",
+        "b el $",
+        "el İ",
+        "\u{212A}",
+        "ḍḍḍḍ ẓ",
+        "www.",
+        "http://",
+        "a@b.",
+        "-@a.b",
+        "@",
+        "٣ayez",
     ];
     for text in odd {
         convert(text);

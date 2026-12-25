@@ -40,14 +40,23 @@ const AL: [char; 2] = ['ا', 'ل'];
 
 impl Reader {
     pub fn new(words: &str) -> Self {
-        let mut this = Self { rules: Rules::new(), letters: Vec::new(), starts: vec![0], weights: Vec::new(), follows: Follows::default() };
+        let mut this = Self {
+            rules: Rules::new(),
+            letters: Vec::new(),
+            starts: vec![0],
+            weights: Vec::new(),
+            follows: Follows::default(),
+        };
         for line in words.lines() {
             let mut word: Vec<char> = line.chars().collect();
-            let Some(weight) = word.pop().filter(|_| !word.is_empty()) else { continue };
+            let Some(weight) = word.pop().filter(|_| !word.is_empty()) else {
+                continue;
+            };
             this.follows.learn(&word);
             this.letters.append(&mut word);
             this.starts.push(this.letters.len());
-            this.weights.push((f64::from(u32::from(weight)) - 97.0) * 0.22 + 1.2);
+            this.weights
+                .push((f64::from(u32::from(weight)) - 97.0) * 0.22 + 1.2);
         }
         this
     }
@@ -56,10 +65,17 @@ impl Reader {
     pub fn read(&self, raw: &[char], limit: usize, construct: bool) -> Vec<Found> {
         let whole = squeeze(&clean(raw));
         let start = whole.iter().take_while(|&&c| c == '\'').count();
-        let end = whole.iter().rposition(|&c| c != '\'').map_or(start, |last| last + 1);
+        let end = whole
+            .iter()
+            .rposition(|&c| c != '\'')
+            .map_or(start, |last| last + 1);
         let word = &whole[start..end];
         if word.is_empty() {
-            return vec![Found { text: raw.to_vec(), score: 0.0, known: true }];
+            return vec![Found {
+                text: raw.to_vec(),
+                score: 0.0,
+                known: true,
+            }];
         }
         let mut best = Ordered::default();
         if let Some(fixed) = self.rules.fix.get(word) {
@@ -67,16 +83,43 @@ impl Reader {
         }
         self.read_form(word, 0.0, construct, &mut best);
         if let Some(sound) = assimilated(word).filter(|_| word.len() > 5) {
-            self.read_form(&[&['e', 'l'][..], &word[1 + sound..]].concat(), 0.1, construct, &mut best);
+            self.read_form(
+                &[&['e', 'l'][..], &word[1 + sound..]].concat(),
+                0.1,
+                construct,
+                &mut best,
+            );
         }
 
         let plain = self.spell(word);
         let is_new = best.get(&plain).map_or(true, |&score| score == 0.0);
-        let mut list: Vec<Found> = best.sorted(|a, b| b.total_cmp(a)).into_iter().map(|(text, score)| Found { text, score, known: true }).collect();
+        let mut list: Vec<Found> = best
+            .sorted(|a, b| b.total_cmp(a))
+            .into_iter()
+            .map(|(text, score)| Found {
+                text,
+                score,
+                known: true,
+            })
+            .collect();
         if list.first().map_or(true, |first| first.score < -1.6) {
-            list.insert(0, Found { text: plain, score: 0.0, known: false });
+            list.insert(
+                0,
+                Found {
+                    text: plain,
+                    score: 0.0,
+                    known: false,
+                },
+            );
         } else if is_new {
-            list.insert(list.len().min(limit - 1), Found { text: plain, score: -9.0, known: false });
+            list.insert(
+                list.len().min(limit - 1),
+                Found {
+                    text: plain,
+                    score: -9.0,
+                    known: false,
+                },
+            );
         }
         list.truncate(limit);
         list
@@ -86,21 +129,29 @@ impl Reader {
     fn read_form(&self, form: &[char], extra: f64, construct: bool, best: &mut Ordered<f64>) {
         for prefix in &self.rules.prefixes {
             let (glued, article) = (!prefix.arabic.is_empty(), prefix.arabic == AL);
-            if !prefix.latin.is_empty() && (!form.starts_with(&prefix.latin) || form.len() < prefix.latin.len() + 2) {
+            if !prefix.latin.is_empty()
+                && (!form.starts_with(&prefix.latin) || form.len() < prefix.latin.len() + 2)
+            {
                 continue;
             }
             if extra > 0.0 && !article {
                 continue;
             }
             for found in self.lookup(form, prefix.latin.len(), construct) {
-                if glued && found.text.len() < 2 || found.text.starts_with(&AL) && prefix.arabic.ends_with(&AL) {
+                if glued && found.text.len() < 2
+                    || found.text.starts_with(&AL) && prefix.arabic.ends_with(&AL)
+                {
                     continue;
                 }
                 let mut score = found.weight * 0.62 - (found.cost + prefix.cost + extra) * 1.75;
                 if glued && !article {
                     score -= 0.35;
                 }
-                best.put([prefix.arabic.as_slice(), &found.text].concat(), score, |old, new| new > old);
+                best.put(
+                    [prefix.arabic.as_slice(), &found.text].concat(),
+                    score,
+                    |old, new| new > old,
+                );
             }
         }
     }
@@ -110,7 +161,15 @@ impl Reader {
         let part = &word[from..];
         let mut at: Vec<Ordered<Rows>> = Vec::new();
         at.resize_with(part.len() + 1, Ordered::default);
-        at[0].put(Vec::new(), Rows { cost: 0.0, low: 0, high: self.weights.len() }, |_, _| true);
+        at[0].put(
+            Vec::new(),
+            Rows {
+                cost: 0.0,
+                low: 0,
+                high: self.weights.len(),
+            },
+            |_, _| true,
+        );
         for i in 0..part.len() {
             if at[i].is_empty() {
                 continue;
@@ -124,7 +183,10 @@ impl Reader {
                         if next.is_empty() && i + length == part.len() {
                             continue;
                         }
-                        let mut reached = Rows { cost: rows.cost + reading.cost, ..rows };
+                        let mut reached = Rows {
+                            cost: rows.cost + reading.cost,
+                            ..rows
+                        };
                         if !reading.arabic.is_empty() {
                             reached.low = self.first(&next, rows.low, rows.high);
                             let mut after = next.clone();
@@ -143,10 +205,22 @@ impl Reader {
         }
 
         let mut found = Vec::new();
-        let nothing = [Affix { latin: Vec::new(), arabic: Vec::new(), cost: 0.0 }];
+        let nothing = [Affix {
+            latin: Vec::new(),
+            arabic: Vec::new(),
+            cost: 0.0,
+        }];
         for (i, words) in at.iter().enumerate().skip(1) {
             let whole = i == part.len();
-            let endings: Vec<&Affix> = if whole { nothing.iter().collect() } else { self.rules.suffixes.iter().filter(|suffix| suffix.latin == part[i..]).collect() };
+            let endings: Vec<&Affix> = if whole {
+                nothing.iter().collect()
+            } else {
+                self.rules
+                    .suffixes
+                    .iter()
+                    .filter(|suffix| suffix.latin == part[i..])
+                    .collect()
+            };
             if endings.is_empty() {
                 continue;
             }
@@ -160,7 +234,11 @@ impl Reader {
                 }
                 for ending in &endings {
                     let cost = rows.cost + ending.cost + if whole { 0.0 } else { 0.35 };
-                    found.push(Match { text: [word.as_slice(), &ending.arabic].concat(), cost, weight });
+                    found.push(Match {
+                        text: [word.as_slice(), &ending.arabic].concat(),
+                        cost,
+                        weight,
+                    });
                 }
             }
         }
@@ -196,7 +274,11 @@ impl Reader {
                 }
             }
         }
-        at[word.len()].sorted(f64::total_cmp).into_iter().next().map_or_else(|| word.to_vec(), |(text, _)| text)
+        at[word.len()]
+            .sorted(f64::total_cmp)
+            .into_iter()
+            .next()
+            .map_or_else(|| word.to_vec(), |(text, _)| text)
     }
 
     fn word(&self, row: usize) -> &[char] {
@@ -251,7 +333,8 @@ impl Follows {
             [] => ('^', '^'),
         };
         let count = |found: Option<&f64>| found.copied().unwrap_or(0.0);
-        ((count(self.triples.get(&[a, b, letter])) + 0.4) / (count(self.pairs.get(&[a, b])) + 16.0)).ln()
+        ((count(self.triples.get(&[a, b, letter])) + 0.4) / (count(self.pairs.get(&[a, b])) + 16.0))
+            .ln()
     }
 }
 
@@ -263,7 +346,10 @@ struct Ordered<Value> {
 
 impl<Value> Default for Ordered<Value> {
     fn default() -> Self {
-        Self { index: HashMap::new(), all: Vec::new() }
+        Self {
+            index: HashMap::new(),
+            all: Vec::new(),
+        }
     }
 }
 
@@ -299,7 +385,11 @@ impl<Value: Copy> Ordered<Value> {
     }
 
     /// Everything in its own order, or only the best when there is too much.
-    fn best(&self, most: usize, order: impl Fn(&Value, &Value) -> Ordering) -> Vec<(Vec<char>, Value)> {
+    fn best(
+        &self,
+        most: usize,
+        order: impl Fn(&Value, &Value) -> Ordering,
+    ) -> Vec<(Vec<char>, Value)> {
         if self.all.len() <= most {
             return self.all.clone();
         }

@@ -268,9 +268,9 @@ fn is_bound(low: &[char], after: &[Token]) -> bool {
     let ending = matches!(low, [.., before, 'e' | 'i' | 'a', 't'] if is_latin(*before));
     ending
         && is_space(after.first())
-        && after.get(1).is_some_and(|token| {
-            matches!(clean(&token.text)[..], ['e' | 'a' | 'i', 'l', ..])
-        })
+        && after
+            .get(1)
+            .is_some_and(|token| matches!(clean(&token.text)[..], ['e' | 'a' | 'i', 'l', ..]))
 }
 
 fn arabic_mark(c: char) -> char {

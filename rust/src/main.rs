@@ -35,13 +35,20 @@ fn main() -> ExitCode {
         text = String::from_utf8_lossy(&bytes).into_owned();
     }
 
-    let mut out = if options { list(&text) } else { franco_arabic::convert(&text) };
+    let mut out = if options {
+        list(&text)
+    } else {
+        franco_arabic::convert(&text)
+    };
     if !out.ends_with('\n') {
         out.push('\n');
     }
     let mut stdout = std::io::stdout().lock();
     // `| head` closes the pipe early, and that is not a failure.
-    match stdout.write_all(out.as_bytes()).and_then(|()| stdout.flush()) {
+    match stdout
+        .write_all(out.as_bytes())
+        .and_then(|()| stdout.flush())
+    {
         Err(error) if error.kind() != std::io::ErrorKind::BrokenPipe => {
             eprintln!("{error}");
             ExitCode::FAILURE
@@ -53,8 +60,13 @@ fn main() -> ExitCode {
 /// One line for every word: what was typed, and the spellings that fit.
 fn list(text: &str) -> String {
     let mut out = String::new();
-    for piece in franco_arabic::parse(text).iter().filter(|piece| !piece.options.is_empty()) {
-        let spelling = |word: &franco_arabic::Spelling| format!("{}{}", word.text, if word.known { "" } else { " (guess)" });
+    for piece in franco_arabic::parse(text)
+        .iter()
+        .filter(|piece| !piece.options.is_empty())
+    {
+        let spelling = |word: &franco_arabic::Spelling| {
+            format!("{}{}", word.text, if word.known { "" } else { " (guess)" })
+        };
         let spellings: Vec<String> = piece.options.iter().map(spelling).collect();
         out += &format!("{}\t{}\n", piece.source, spellings.join(" | "));
     }
