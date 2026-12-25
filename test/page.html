@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>maplibre-whatsapp-location, test page</title>
+<body style="margin:0">
+<div id="map" style="height:100vh"></div>
+<script type="module">
+// ?v=5|6 the MapLibre version, and the control's options as JSON
+import {WhatsAppLocation, setLabelLanguage} from '/src/index.js';
+
+const q = new URLSearchParams(location.search);
+const lib = q.get('v') === '5' ? '/node_modules/maplibre-gl-v5/dist/' : '/node_modules/maplibre-gl/dist/';
+const add = (tag, set) => new Promise((done, fail) => document.head.append(Object.assign(document.createElement(tag), set, {onload: done, onerror: fail})));
+await add('link', {rel: 'stylesheet', href: lib + 'maplibre-gl.css'});
+await add('link', {rel: 'stylesheet', href: '/src/style.css'});
+// Version 5 is a script with a global, version 6 is a module.
+if (q.get('v') === '5') { await add('script', {src: lib + 'maplibre-gl.js'}); }
+const maplibregl = q.get('v') === '5' ? window.maplibregl : await import(lib + 'maplibre-gl.mjs');
+
+const label = (id, field) => ({id, type: 'symbol', source: 'empty', layout: {'text-field': field}});
+const map = new maplibregl.Map({
+	container: 'map', center: [31.2357, 30.0444], zoom: 15, fadeDuration: 0, attributionControl: false,
+	style: {
+		version: 8,
+		glyphs: location.origin + '/{fontstack}/{range}.pbf',
+		sources: {empty: {type: 'geojson', data: {type: 'FeatureCollection', features: []}}},
+		layers: [
+			{id: 'land', type: 'background', paint: {'background-color': '#e9efe9'}},
+			label('towns', ['coalesce', ['get', 'name_en'], ['get', 'name']]), label('old', '{name:latin}'), label('shields', ['get', 'ref'])
+		]
+	}
+});
+const control = new WhatsAppLocation({phone: '+20 100 123 4567', ...JSON.parse(q.get('options') || '{}')});
+map.addControl(control);
+const sent = [];
+map.on('whatsapplocation', e => sent.push({lat: e.lngLat.lat, lng: e.lngLat.lng, url: e.url}));
+Object.assign(window, {map, control, sent, setLabelLanguage, version: maplibregl.getVersion()});
+map.once('load', () => { window.ready = true; });
+</script>
+</body>
+</html>
