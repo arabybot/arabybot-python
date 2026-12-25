@@ -51,7 +51,7 @@ This is also the way when phones cannot open the address of your Nextcloud, for 
 2. A message arrives on that phone. Open its link and choose **Yes, send them here**. The link works once, for one day.
 3. Untick the apps that should stay silent. Talk is off at first, because its messages are many.
 
-**Delete my number** on the same page stops everything at once.
+**Delete** on the same page removes your number and stops everything at once.
 
 ## What leaves your server
 

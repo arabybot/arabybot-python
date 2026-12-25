@@ -93,7 +93,7 @@ def comment(user, file, text):
 
 
 def sign_in(browser, user, **options):
-    page = browser.new_context(viewport={"width": 1280, "height": 860}, **options).new_page()
+    page = browser.new_context(viewport={"width": 1280, "height": 860}, device_scale_factor=2, **options).new_page()
     page.on("pageerror", lambda e: problems.append(str(e)) if "notifications_whatsapp" in (e.stack or "") else None)
     page.goto(f"{SITE}/index.php/login")
     page.fill("#user", user)
@@ -189,7 +189,7 @@ with sync_playwright() as play:
     occ("notification:generate", "omar", "Too early")
     check("nothing goes to a number before it is confirmed", sent() == [], got)
 
-    phone = browser.new_context(viewport={"width": 390, "height": 760}, is_mobile=True, has_touch=True).new_page()
+    phone = browser.new_context(viewport={"width": 390, "height": 760}, device_scale_factor=2, is_mobile=True, has_touch=True).new_page()
     phone.goto(link[:-3] + "AAA")
     check("a wrong link confirms nothing", "does not work any more" in phone.content(), phone.content()[:900])
     phone.goto(link)
