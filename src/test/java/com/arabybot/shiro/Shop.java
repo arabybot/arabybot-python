@@ -74,6 +74,9 @@ final class Shop implements AutoCloseable {
         app.addServletMappingDecoded("/", "pages");
         tomcat.getConnector();
         tomcat.start();
+        if (!app.getState().isAvailable()) {
+            throw new IllegalStateException("The application did not start, see its output");
+        }
         port = tomcat.getConnector().getLocalPort();
     }
 
