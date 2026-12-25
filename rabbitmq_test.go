@@ -17,6 +17,8 @@ import (
 
 // These tests need a RabbitMQ of their own: RABBITMQ_TEST_URL=amqp://guest:guest@localhost/ go test ./...
 
+var brief = []time.Duration{10 * time.Millisecond, 10 * time.Millisecond, 10 * time.Millisecond}
+
 type broker struct {
 	*testing.T
 	url     string
@@ -72,10 +74,10 @@ func (b *broker) length(queue string) int {
 	return state.Messages
 }
 
-func (b *broker) until(what string, true_ func() bool) {
+func (b *broker) until(what string, happened func() bool) {
 	b.Helper()
 	for end := time.Now().Add(20 * time.Second); time.Now().Before(end); time.Sleep(50 * time.Millisecond) {
-		if true_() {
+		if happened() {
 			return
 		}
 	}
@@ -83,10 +85,10 @@ func (b *broker) until(what string, true_ func() bool) {
 }
 
 // start runs a bridge and returns the function that ends it.
-func (b *broker) start(stub *api) (*bridge, func() error) {
+func (b *broker) start(stub *api, waits []time.Duration) (*bridge, func() error) {
 	out := &bridge{
 		url: b.url, queue: b.queue, failedQueue: b.queue + ".failed", workers: 4,
-		sender: &sender{client: stub.client(), waits: []time.Duration{10 * time.Millisecond, 10 * time.Millisecond, 10 * time.Millisecond}},
+		sender: &sender{client: stub.client(), waits: waits},
 		log:    log.New(io.Discard, "", 0), reconnect: 50 * time.Millisecond, recheck: 50 * time.Millisecond,
 	}
 	if testing.Verbose() {
@@ -125,11 +127,11 @@ func TestQueues(t *testing.T) {
 				`{"to":"201001234567","template":"unknown","reference":"u"}`,
 				`not json`,
 			)
-			out, stop := b.start(stub)
+			out, stop := b.start(stub, brief)
+			b.until("it takes messages", out.taking.Load)
 			b.until("three are sent and two put aside", func() bool {
 				return b.length(b.queue+".failed") == 2 && b.length(b.queue) == 0 && stub.count("busy") == 3
 			})
-			b.until("it takes messages", out.taking.Load)
 			must(t, stop())
 			if n := b.length(b.queue); n != 0 {
 				t.Errorf("%d messages came back", n)
@@ -162,7 +164,7 @@ func TestReplyAndMessageID(t *testing.T) {
 	for _, body := range []string{`{"to":"201001234567","template":"ok"}`, `{"to":"201001234567","template":"ok"}`, `{"to":"201001234567","template":"unknown"}`} {
 		b.publish(amqp.Publishing{MessageId: "twice", CorrelationId: "c", ReplyTo: answers.Name, Body: []byte(body)})
 	}
-	b.start(stub)
+	b.start(stub, brief)
 	b.until("three answers", func() bool {
 		state, err := b.channel.QueueDeclarePassive(answers.Name, false, true, true, false, nil)
 
@@ -197,7 +199,7 @@ func TestARefusedKeyLosesNothing(t *testing.T) {
 	for range 30 {
 		b.say(`{"to":"201001234567","template":"ok"}`)
 	}
-	out, stop := b.start(stub)
+	out, stop := b.start(stub, brief)
 	b.until("it stops taking and everything is back", func() bool { return !out.taking.Load() && b.length(b.queue) == 30 })
 	time.Sleep(time.Second)
 	if n := b.length(b.queue); n != 30 {
@@ -218,8 +220,7 @@ func TestEndingDuringAWait(t *testing.T) {
 	stub := newAPI()
 	stub.busyFor = 1 << 30
 	b.say(`{"to":"201001234567","template":"busy","reference":"b"}`)
-	out, stop := b.start(stub)
-	out.sender.waits = []time.Duration{time.Hour}
+	_, stop := b.start(stub, []time.Duration{time.Hour})
 	b.until("it was tried", func() bool { return stub.count("busy") > 0 })
 	must(t, stop())
 	b.until("the message is back", func() bool { return b.length(b.queue) == 1 })
@@ -229,8 +230,7 @@ func TestAMissingQueueIsSaid(t *testing.T) {
 	b := rabbit(t, "classic")
 	_, err := b.channel.QueueDelete(b.queue, false, false, false)
 	must(t, err)
-	out, _ := b.start(newAPI())
-	_ = out
+	b.start(newAPI(), brief) // it ends by itself, and its cleanup must not hang on that
 	other := &bridge{url: b.url, queue: b.queue, failedQueue: b.queue + ".failed", workers: 1, sender: &sender{client: newAPI().client()}, log: log.New(io.Discard, "", 0), reconnect: time.Millisecond}
 	if err := other.run(context.Background()); err == nil || !strings.Contains(err.Error(), "create the queue first") {
 		t.Errorf("it said %v", err)
@@ -240,7 +240,7 @@ func TestAMissingQueueIsSaid(t *testing.T) {
 func TestItComesBackAfterALostConnection(t *testing.T) {
 	b := rabbit(t, "quorum")
 	stub := newAPI()
-	out, _ := b.start(stub)
+	out, _ := b.start(stub, brief)
 	b.until("it takes messages", out.taking.Load)
 
 	manage := os.Getenv("RABBITMQ_TEST_MANAGEMENT")
