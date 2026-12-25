@@ -37,17 +37,29 @@ fn chars(text: &str) -> Vec<char> {
 /// "th=ث:0.2|ذ:0.8" is one line.
 fn table(text: &str) -> HashMap<Vec<char>, Vec<Reading>> {
     let readings = |list: &str| {
-        let one = |reading: &str| reading.split_once(':').map(|(arabic, cost)| Reading { arabic: chars(arabic), cost: number(cost) });
+        let one = |reading: &str| {
+            reading.split_once(':').map(|(arabic, cost)| Reading {
+                arabic: chars(arabic),
+                cost: number(cost),
+            })
+        };
         list.split('|').filter_map(one).collect()
     };
-    text.lines().filter_map(|line| line.split_once('=')).map(|(latin, list)| (chars(latin), readings(list))).collect()
+    text.lines()
+        .filter_map(|line| line.split_once('='))
+        .map(|(latin, list)| (chars(latin), readings(list)))
+        .collect()
 }
 
 /// "wel:وال:0.3" is one line.
 fn affixes(text: &str) -> Vec<Affix> {
     let parts = |line: &str| {
         let mut parts = line.split(':');
-        Some(Affix { latin: chars(parts.next()?), arabic: chars(parts.next()?), cost: number(parts.next()?) })
+        Some(Affix {
+            latin: chars(parts.next()?),
+            arabic: chars(parts.next()?),
+            cost: number(parts.next()?),
+        })
     };
     text.lines().filter_map(parts).collect()
 }
@@ -58,14 +70,21 @@ fn number(text: &str) -> f64 {
 
 impl Rules {
     pub fn new() -> Self {
-        let long = |arabic: &str, cost| Reading { arabic: chars(arabic), cost };
+        let long = |arabic: &str, cost| Reading {
+            arabic: chars(arabic),
+            cost,
+        };
         Self {
             middle: table(rules::C),
             start: table(rules::START),
             end: table(rules::END),
             prefixes: affixes(rules::PRE),
             suffixes: affixes(rules::SUF),
-            fix: rules::FIX.lines().filter_map(|line| line.split_once('=')).map(|(latin, arabic)| (chars(latin), chars(arabic))).collect(),
+            fix: rules::FIX
+                .lines()
+                .filter_map(|line| line.split_once('='))
+                .map(|(latin, arabic)| (chars(latin), chars(arabic)))
+                .collect(),
             long_a: vec![long("ا", 0.2), long("", 0.5), long("أ", 0.8)],
         }
     }
@@ -84,14 +103,27 @@ impl Rules {
                 (None, None) => self.middle.get(piece).cloned(),
             };
             if last && i > 1 && matches!(piece, ['e' | 'i' | 'a', 't']) {
-                out.push((2, vec![Reading { arabic: vec!['ة'], cost: if construct { 0.05 } else { 0.75 } }]));
+                out.push((
+                    2,
+                    vec![Reading {
+                        arabic: vec!['ة'],
+                        cost: if construct { 0.05 } else { 0.75 },
+                    }],
+                ));
             }
             out.extend(readings.map(|readings| (length, readings)));
         }
         if let [a, b, ..] = rest {
             if a == b && !is_vowel(*a) {
-                let doubled = |reading: &Reading| Reading { arabic: reading.arabic.clone(), cost: reading.cost - 0.02 };
-                out.extend(self.middle.get(&rest[..1]).map(|readings| (2, readings.iter().map(doubled).collect())));
+                let doubled = |reading: &Reading| Reading {
+                    arabic: reading.arabic.clone(),
+                    cost: reading.cost - 0.02,
+                };
+                out.extend(
+                    self.middle
+                        .get(&rest[..1])
+                        .map(|readings| (2, readings.iter().map(doubled).collect())),
+                );
             }
         }
         out

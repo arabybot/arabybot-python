@@ -102,12 +102,17 @@ impl FrancoArabic {
     /// assert_eq!(FrancoArabic::with_word_list("قمرz\nكمرa").convert("2amar"), "قمر");
     /// ```
     pub fn with_word_list(words: &str) -> Self {
-        Self { reader: Reader::new(words) }
+        Self {
+            reader: Reader::new(words),
+        }
     }
 
     /// The whole text in Arabic script. See [`convert`].
     pub fn convert(&self, text: &str) -> String {
-        self.parse(text).into_iter().map(|piece| piece.text).collect()
+        self.parse(text)
+            .into_iter()
+            .map(|piece| piece.text)
+            .collect()
     }
 
     /// The best Arabic spellings of one word, best first.
@@ -117,7 +122,9 @@ impl FrancoArabic {
     /// assert_eq!(words.iter().map(|word| word.text.as_str()).collect::<Vec<_>>(), ["مطار", "مطر"]);
     /// ```
     pub fn spellings(&self, word: &str, limit: usize) -> Vec<Spelling> {
-        let mut found = self.reader.read(&word.chars().collect::<Vec<_>>(), limit.max(1), false);
+        let mut found = self
+            .reader
+            .read(&word.chars().collect::<Vec<_>>(), limit.max(1), false);
         found.truncate(limit);
         found.into_iter().map(Spelling::from).collect()
     }
@@ -131,17 +138,27 @@ impl FrancoArabic {
             if token.is_address {
                 out.push(other(&token.text, token.text.iter().collect()));
             } else if !low.iter().any(|&c| c.is_ascii_lowercase() || c == '$') {
-                out.push(other(&token.text, token.text.iter().map(|&c| arabic_mark(c)).collect()));
+                out.push(other(
+                    &token.text,
+                    token.text.iter().map(|&c| arabic_mark(c)).collect(),
+                ));
             } else if let Some((piece, used)) = self.joined(&tokens[i..], &low) {
                 out.push(piece);
                 i += used;
                 continue;
             } else {
                 let mut parts = low.split(|&c| c == '-').filter(|part| !part.is_empty());
-                let small = parts.next().map_or(false, steps::joins);
+                let small = parts.next().is_some_and(steps::joins);
                 let whole = parts.next().is_none();
                 let word: Vec<char> = low.iter().copied().filter(|&c| c != '-').collect();
-                out.push(piece(&token.text, self.reader.read(&word, 5, (whole || small) && is_bound(&low, &tokens[i + 1..]))));
+                out.push(piece(
+                    &token.text,
+                    self.reader.read(
+                        &word,
+                        5,
+                        (whole || small) && is_bound(&low, &tokens[i + 1..]),
+                    ),
+                ));
             }
             i += 1;
         }
@@ -161,7 +178,10 @@ impl FrancoArabic {
         let mut front = match steps::single(&small) {
             Some(single) => {
                 let mut front = single.to_owned();
-                if let Some(after) = tokens.get(4).filter(|_| steps::joins(&next) && is_space(tokens.get(3))) {
+                if let Some(after) = tokens
+                    .get(4)
+                    .filter(|_| steps::joins(&next) && is_space(tokens.get(3)))
+                {
                     front += steps::article(&next.iter().collect::<String>());
                     next = clean(&after.text);
                     used = 5;
@@ -179,7 +199,11 @@ impl FrancoArabic {
         let has_article = front.ends_with("ال") || front.ends_with("لل");
         let before: Vec<char> = front.chars().collect();
         let mut options: Vec<Found> = self.reader.read(&next, 6, false);
-        options.retain(|word| !(has_article && word.text.starts_with(&['ا', 'ل']) && word.text != ['ا', 'ل', 'ل', 'ي']));
+        options.retain(|word| {
+            !(has_article
+                && word.text.starts_with(&['ا', 'ل'])
+                && word.text != ['ا', 'ل', 'ل', 'ي'])
+        });
         for word in &mut options {
             word.text.splice(0..0, before.iter().copied());
         }
@@ -190,34 +214,63 @@ impl FrancoArabic {
             if text.starts_with(&['ل', 'ا', 'ل']) {
                 text.remove(1);
             }
-            options.insert(options.len().min(1), Found { text, score: 0.0, known: true });
+            options.insert(
+                options.len().min(1),
+                Found {
+                    text,
+                    score: 0.0,
+                    known: true,
+                },
+            );
         }
         if options.is_empty() {
             let text = [before, self.reader.spell(&next)].concat();
-            options.push(Found { text, score: 0.0, known: false });
+            options.push(Found {
+                text,
+                score: 0.0,
+                known: false,
+            });
         }
-        let source: Vec<char> = tokens[..used].iter().flat_map(|token| token.text.iter().copied()).collect();
+        let source: Vec<char> = tokens[..used]
+            .iter()
+            .flat_map(|token| token.text.iter().copied())
+            .collect();
         Some((piece(&source, options), used))
     }
 }
 
 fn piece(source: &[char], options: Vec<Found>) -> Piece {
     let options: Vec<Spelling> = options.into_iter().map(Spelling::from).collect();
-    Piece { source: source.iter().collect(), text: options.first().map(|best| best.text.clone()).unwrap_or_default(), options }
+    Piece {
+        source: source.iter().collect(),
+        text: options
+            .first()
+            .map(|best| best.text.clone())
+            .unwrap_or_default(),
+        options,
+    }
 }
 
 fn other(source: &[char], text: String) -> Piece {
-    Piece { source: source.iter().collect(), text, options: Vec::new() }
+    Piece {
+        source: source.iter().collect(),
+        text,
+        options: Vec::new(),
+    }
 }
 
 fn is_space(token: Option<&Token>) -> bool {
-    token.map_or(false, |token| token.text == [' '])
+    token.is_some_and(|token| token.text == [' '])
 }
 
 /// "maktabet el madrasa": an ending in -et, -it or -at before a word with the article is ة.
 fn is_bound(low: &[char], after: &[Token]) -> bool {
     let ending = matches!(low, [.., before, 'e' | 'i' | 'a', 't'] if is_latin(*before));
-    ending && is_space(after.first()) && after.get(1).map_or(false, |token| matches!(clean(&token.text)[..], ['e' | 'a' | 'i', 'l', ..]))
+    ending
+        && is_space(after.first())
+        && after.get(1).is_some_and(|token| {
+            matches!(clean(&token.text)[..], ['e' | 'a' | 'i', 'l', ..])
+        })
 }
 
 fn arabic_mark(c: char) -> char {
@@ -231,6 +284,10 @@ fn arabic_mark(c: char) -> char {
 
 impl From<Found> for Spelling {
     fn from(found: Found) -> Self {
-        Self { text: found.text.into_iter().collect(), score: found.score, known: found.known }
+        Self {
+            text: found.text.into_iter().collect(),
+            score: found.score,
+            known: found.known,
+        }
     }
 }

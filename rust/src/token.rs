@@ -21,7 +21,11 @@ fn is_space(c: char) -> bool {
 
 /// Where the signs that pass end.
 fn run(text: &[char], from: usize, test: impl Fn(char) -> bool) -> usize {
-    text.get(from..).map_or(text.len(), |rest| rest.iter().position(|&c| !test(c)).map_or(text.len(), |n| from + n))
+    text.get(from..).map_or(text.len(), |rest| {
+        rest.iter()
+            .position(|&c| !test(c))
+            .map_or(text.len(), |n| from + n)
+    })
 }
 
 pub(crate) fn split(text: &[char]) -> Vec<Token> {
@@ -37,7 +41,10 @@ pub(crate) fn split(text: &[char]) -> Vec<Token> {
         } else {
             (run(rest, 0, |c| c != '@' && c != '#' && !is_word(c)), false)
         };
-        out.push(Token { text: rest[..length].to_vec(), is_address });
+        out.push(Token {
+            text: rest[..length].to_vec(),
+            is_address,
+        });
         i += length;
     }
     out
@@ -47,7 +54,11 @@ fn link(text: &[char]) -> Option<(usize, bool)> {
     ["https://", "http://", "www."].iter().find_map(|start| {
         let length = start.len();
         let begins = text.len() > length && start.chars().eq(text[..length].iter().copied());
-        let end = if begins { run(text, length, |c| !is_space(c)) } else { 0 };
+        let end = if begins {
+            run(text, length, |c| !is_space(c))
+        } else {
+            0
+        };
         (end > length).then_some((end, true))
     })
 }
@@ -68,14 +79,38 @@ fn address(text: &[char]) -> Option<(usize, bool)> {
 /// Used by the tests of this file only: the pieces as text.
 #[cfg(test)]
 fn pieces(text: &str) -> Vec<(String, bool)> {
-    split(&text.chars().collect::<Vec<_>>()).into_iter().map(|t| (t.text.into_iter().collect(), t.is_address)).collect()
+    split(&text.chars().collect::<Vec<_>>())
+        .into_iter()
+        .map(|t| (t.text.into_iter().collect(), t.is_address))
+        .collect()
 }
 
 #[test]
 fn cuts_a_text() {
     let named = |text: &str, is_address| (text.to_owned(), is_address);
-    assert_eq!(pieces("eb3at 3ala info@example.com"), [named("eb3at", false), named(" ", false), named("3ala", false), named(" ", false), named("info@example.com", true)]);
-    assert_eq!(pieces("www. @ # a@b"), [named("www", false), named(". ", false), named("@", true), named(" ", false), named("#", true), named(" ", false), named("a", false), named("@b", true)]);
+    assert_eq!(
+        pieces("eb3at 3ala info@example.com"),
+        [
+            named("eb3at", false),
+            named(" ", false),
+            named("3ala", false),
+            named(" ", false),
+            named("info@example.com", true)
+        ]
+    );
+    assert_eq!(
+        pieces("www. @ # a@b"),
+        [
+            named("www", false),
+            named(". ", false),
+            named("@", true),
+            named(" ", false),
+            named("#", true),
+            named(" ", false),
+            named("a", false),
+            named("@b", true)
+        ]
+    );
     assert_eq!(pieces("www.example.com"), [named("www.example.com", true)]);
     assert!(pieces("").is_empty());
 }
