@@ -9,10 +9,10 @@
 	<name>WhatsApp Notifications</name>
 	<name lang="ar">إشعارات واتساب</name>
 	<name lang="fr">Notifications WhatsApp</name>
-	<summary>Calendar reminders, shares, mentions and every other notification, on WhatsApp</summary>
-	<summary lang="ar">تذكيرات التقويم والمشاركات والإشارات وكل إشعار آخر، على واتساب</summary>
-	<summary lang="fr">Rappels d’agenda, partages, mentions et toute autre notification, sur WhatsApp</summary>
-	<description><![CDATA[People who do not keep the Nextcloud app open still read WhatsApp. This app passes on what appears under the bell: a reminder of the meeting in 15 minutes, a file somebody shared, a mention in a comment, a card that was assigned.
+	<summary>Calendar reminders, mentions, assigned cards and every other notification, on WhatsApp</summary>
+	<summary lang="ar">تذكيرات التقويم والإشارات والبطاقات المسندة وكل إشعار آخر، على واتساب</summary>
+	<summary lang="fr">Rappels d’agenda, mentions, cartes attribuées et toute autre notification, sur WhatsApp</summary>
+	<description><![CDATA[People who do not keep the Nextcloud app open still read WhatsApp. This app passes on what appears under the bell: a reminder of the meeting in 15 minutes, a mention in a comment, a card that was assigned, a file you asked to be reminded of.
 
 * **Each person decides.** They write their number in their own notification settings, confirm it from the phone, and pick the apps that may write to them. Talk is off at first.
 * **A number is confirmed before anything goes to it**, with a link sent to the phone, so a typing mistake never sends your notifications to a stranger.
@@ -26,7 +26,7 @@
 **What leaves your server.** For each message: the phone number, the text of the notification and its link. They go to ArabyBot and from there to WhatsApp. Nothing is sent for people who did not confirm a number, or for the apps they turned off.
 
 Made by ArabyBot. Not affiliated with WhatsApp or Meta.]]></description>
-	<description lang="ar"><![CDATA[من لا يُبقي تطبيق Nextcloud مفتوحًا يقرأ واتساب. ينقل هذا التطبيق ما يظهر تحت الجرس: تذكير بالاجتماع قبل 15 دقيقة، أو ملف شاركه أحد معك، أو إشارة إليك في تعليق، أو بطاقة أُسندت إليك.
+	<description lang="ar"><![CDATA[من لا يُبقي تطبيق Nextcloud مفتوحًا يقرأ واتساب. ينقل هذا التطبيق ما يظهر تحت الجرس: تذكير بالاجتماع قبل 15 دقيقة، أو إشارة إليك في تعليق، أو بطاقة أُسندت إليك، أو ملف طلبت أن تتذكره.
 
 * **كل شخص يقرر لنفسه.** يكتب رقمه في إعدادات إشعاراته، ويؤكده من الهاتف، ويختار التطبيقات التي تكتب له. تطبيق Talk مغلق في البداية.
 * **لا يُرسل شيء إلى رقم قبل تأكيده** برابط يصل إلى الهاتف، فالخطأ في كتابة الرقم لا يرسل إشعاراتك إلى غريب.

@@ -4,6 +4,7 @@
  */
 .nw { max-width: 700px; }
 .nw .settings-hint { margin-block: 0 16px; }
+.nw .settings-hint a { margin: 0; padding: 0; }
 .nw-field { margin-block-end: 16px; }
 .nw-field > label { display: block; font-weight: 600; }
 .nw-field input { box-sizing: border-box; inline-size: 100%; max-inline-size: 420px; margin-inline: 0; }

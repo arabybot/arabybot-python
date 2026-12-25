@@ -85,6 +85,13 @@ def ocs(user, method, address, **fields):
         return json.load(page)["ocs"]["data"]
 
 
+def comment(user, file, text):
+    """Over WebDAV, as the Files app does it."""
+    request = urllib.request.Request(f"{SITE}/remote.php/dav/comments/files/{file}", json.dumps({"actorType": "users", "verb": "comment", "message": text}).encode(), {
+        "Authorization": "Basic " + base64.b64encode(f"{user}:{PASSWORD}".encode()).decode(), "Content-Type": "application/json"}, method="POST")
+    urllib.request.urlopen(request, timeout=60).close()
+
+
 def sign_in(browser, user, **options):
     page = browser.new_context(viewport={"width": 1280, "height": 860}, **options).new_page()
     page.on("pageerror", lambda e: problems.append(str(e)) if "notifications_whatsapp" in (e.stack or "") else None)
@@ -99,7 +106,8 @@ def sign_in(browser, user, **options):
 def picture(page, selector, name):
     if PICTURES:
         page.wait_for_timeout(1200)
-        page.locator(selector).scroll_into_view_if_needed()
+        page.locator(selector).evaluate("e => { e.style.scrollMarginTop = '70px'; e.scrollIntoView(); }")
+        page.wait_for_timeout(300)
         page.screenshot(path=str(APP / "screenshots" / f"{name}.png"))
 
 
@@ -155,7 +163,7 @@ with sync_playwright() as play:
     save('no template "other"', template="other")
     save('no group called "nobody"', template="nextcloud_notification", groups="nobody")
     save("Write the sending number", groups="", **{"from": "12"})
-    save("The key works and the template is approved", **{"from": "", "messagesADay": "3"})
+    save("The key works and the template is approved", **{"from": "", "messagesADay": "50"})
     check("the administrator's page checks the key, the template, the groups and the number", True)
     picture(admin, "#nw-admin", "admin")
     admin.reload()
@@ -194,24 +202,26 @@ with sync_playwright() as play:
     phone.goto(link)
     check("the link works once", "does not work any more" in phone.content())
     omar.reload()
-    check("the number is confirmed", "Confirmed. Up to 3 messages a day" in omar.locator("#nw-personal").inner_text(), omar.locator("#nw-personal").inner_text())
+    check("the number is confirmed", "Confirmed. Up to 50 messages a day" in omar.locator("#nw-personal").inner_text(), omar.locator("#nw-personal").inner_text())
     names = omar.locator("#nw-sources label").all_inner_texts()
     check("the apps that send notifications are listed", len(names) >= 5 and any("shar" in n.lower() for n in names), names)
     picture(omar, "#nw-personal", "personal")
 
     # ------------------------------------------------------------ real notifications
-    ocs("sara", "POST", "apps/files_sharing/api/v1/shares", path="/Documents", shareType="0", shareWith="omar")
+    file = ocs("sara", "POST", "apps/files_sharing/api/v1/shares", path="/Readme.md", shareType="0", shareWith="omar")["file_source"]
+    sent()
+    comment("sara", file, "@omar can you look at the\nsecond page?")
     new = sent()
-    check("a shared folder is announced, once", len(new) == 1 and "Sara Adel" in new[0]["variables"][0] and "Documents" in new[0]["variables"][0], new)
-    check("the message holds the link", "http" in new[0]["variables"][1] and "\n" not in "".join(new[0]["variables"]), new)
+    check("a mention is passed on, once", len(new) == 1 and "Sara Adel" in new[0]["variables"][0] and "Readme.md" in new[0]["variables"][0], new)
+    check("with the text and the link, in one line", "second page?" in new[0]["variables"][1] and "http" in new[0]["variables"][1] and "\n" not in "".join(new[0]["variables"]), new)
     check("nothing is sent twice", sent() == [], got)
 
-    omar.locator("#nw-sources input[value=files_sharing]").uncheck()
+    omar.locator("#nw-sources input[value=comments]").uncheck()
     omar.locator("#nw-sources .nw-answer.nw-good").wait_for()
-    ocs("sara", "POST", "apps/files_sharing/api/v1/shares", path="/Photos", shareType="0", shareWith="omar")
+    comment("sara", file, "@omar and the third")
     check("an app that was turned off stays silent", sent() == [], got)
     omar.reload()
-    check("the choice is kept", not omar.locator("#nw-sources input[value=files_sharing]").is_checked())
+    check("the choice is kept", not omar.locator("#nw-sources input[value=comments]").is_checked())
 
     ocs("omar", "PUT", "apps/user_status/api/v1/user_status/status", statusType="dnd")
     occ("notification:generate", "omar", "Not now")
@@ -232,6 +242,7 @@ with sync_playwright() as play:
     occ("background-job:execute", "--force-execute", str(json.loads(waiting)[0]["id"]))
     new = sent()
     check("and tried again with the same reference", len(new) == 1 and new[0]["reference"] == first[0]["reference"], (first, new))
+    save("The key works", messagesADay="3")
     occ("notification:generate", "omar", "One too many")
     check("the most messages a day is kept", sent() == [], got)
 

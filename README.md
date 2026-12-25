@@ -1,6 +1,6 @@
 # WhatsApp Notifications
 
-Passes on what appears under the bell in Nextcloud to the WhatsApp of the person it is for: a reminder of the meeting in 15 minutes, a shared file, a mention, a card that was assigned.
+Passes on what appears under the bell in Nextcloud to the WhatsApp of the person it is for: a reminder of the meeting in 15 minutes, a mention in a comment, a card that was assigned, a file you asked to be reminded of.
 
 ![The settings of one person: the number, and the apps that may write to it](screenshots/personal.png)
 
@@ -60,6 +60,8 @@ For each message: the phone number, the text of the notification and its link. T
 The key is stored encrypted. The log never holds the key, a text or a whole number.
 
 ## When a message does not arrive
+
+What does not appear under the bell does not come to WhatsApp either. New shares, for example, appear there only after you turn them on in **Personal settings > Notifications**, in the table of activities.
 
 - **The page says the template is not approved.** WhatsApp is still looking at it, or refused it. ArabyBot shows which.
 - **Nothing arrives for anybody.** Look at **Administration settings > Basic settings**: when did the background jobs run last?
