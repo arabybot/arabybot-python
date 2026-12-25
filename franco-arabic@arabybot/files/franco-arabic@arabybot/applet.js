@@ -74,6 +74,7 @@ class FrancoArabic extends Applet.TextApplet {
         this._entry = new St.Entry({ hint_text: _("ezayak ya basha"), can_focus: true, track_hover: true, x_expand: true });
         this._entry.clutter_text.connect('text-changed', () => this._show());
         this._entry.clutter_text.connect('activate', () => this._copy());
+        this._entry.set_style('border: 1px solid rgba(128, 128, 128, 0.6); border-radius: 4px; padding: 6px 10px;');
         box.add_child(this._entry);
 
         this._arabic = new St.Label({ x_expand: true });
@@ -146,6 +147,7 @@ class FrancoArabic extends Applet.TextApplet {
             return;
         for (const option of last.options.filter(item => item.text !== last.text).slice(0, CHOICES)) {
             const button = new St.Button({ label: option.text, style_class: 'popup-menu-item', can_focus: true, reactive: true, track_hover: true });
+            button.set_style('border: 1px solid rgba(128, 128, 128, 0.4); border-radius: 4px; padding: 3px 12px;');
             button.connect('clicked', () => {
                 this._chosen[last.source] = option.text;
                 this._show();
