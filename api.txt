@@ -1,0 +1,695 @@
+### TrlUtil.FormTrlMgr : System.Object
+  P Boolean IgnoreBaseHash set
+  static List`1 CreateListOfCurrentVersion()
+  static Void RenderToTreeControl(List`1 listCustoms, TreeView tv, Dictionary`2 dControls)
+  static Void MergeForms(List`1 lInto, List`1 lFrom, StringBuilder sbUnusedText)
+### TrlUtil.MainForm : System.Windows.Forms.Form
+  .ctor()
+### TrlUtil.MainForm+ImportFn (internal) : System.MulticastDelegate
+  .ctor(Object object, IntPtr method)
+  Void Invoke(KPTranslation trlInto, IOConnectionInfo ioc)
+  IAsyncResult BeginInvoke(KPTranslation trlInto, IOConnectionInfo ioc, AsyncCallback callback, Object object)
+  Void EndInvoke(IAsyncResult result)
+### TrlUtil.PreviewForm : System.Windows.Forms.Form
+  .ctor()
+  Void CopyForm(Form f, Action`1 fCustomizeCopy)
+  Void ShowAccelerators()
+### TrlUtil.App.Configuration.TceConfig : System.Object
+  .ctor()
+  P TceApplication Application set
+### TrlUtil.AccelKeysCheck : System.Object
+  static Void Validate(KPTranslation trl, List`1 lErrors)
+### TrlUtil.App.TuDefs : System.Object
+### TrlUtil.Properties.Resources (internal) : System.Object
+### TrlUtil.App.Configuration.TceApplication : System.Object
+  .ctor()
+  P IOConnectionInfo LastUsedFile set
+### TrlUtil.TrlImport : System.Object
+  static Void Import1xLng(KPTranslation kpInto, String strFile)
+  static Void ImportPo(KPTranslation kpInto, String strFile)
+### TrlUtil.Program : System.Object
+  P TceConfig Config
+  static Void Main(String[] args)
+### TrlUtil.Native.NativeMethods (internal) : System.Object
+### TrlUtil.MainForm+<>c__DisplayClass5 (internal) : System.Object
+  .ctor()
+  Void <UpdatePreviewForm>b__2(Control c)
+### TrlUtil.MainForm+<>c__DisplayClass8 (internal) : System.Object
+  .ctor()
+  Void <PerformValidation>b__7(KPControlCustomization kpcc)
+### <PrivateImplementationDetails>{7987A7B5-97F0-438C-953A-7C9AB3CFC1BD} (internal) : System.Object
+### <PrivateImplementationDetails>{7987A7B5-97F0-438C-953A-7C9AB3CFC1BD}+__StaticArrayInitTypeSize=6 (internal) : System.ValueType
+### KeePass.UI.BannerFactory : System.Object
+  P BfBannerGenerator CustomGenerator set
+  static Image CreateBanner(Int32 nWidth, Int32 nHeight, BannerStyle bs, Image imgIcon, String strTitle, String strLine)
+  static Image CreateBanner(Int32 nWidth, Int32 nHeight, BannerStyle bs, Image imgIcon, String strTitle, String strLine, Boolean bNoCache)
+  static Void CreateBannerEx(Form f, PictureBox picBox, Image imgIcon, String strTitle, String strLine)
+  static Void CreateBannerEx(Form f, PictureBox picBox, Image imgIcon, String strTitle, String strLine, Boolean bNoCache)
+  static Void UpdateBanner(Form f, PictureBox picBox, Image imgIcon, String strTitle, String strLine, Int32& nOldWidth)
+### KeePass.Plugins.IPluginHost : 
+  P MainForm MainWindow
+  P PwDatabase Database
+  P CommandLineArgs CommandLineArgs
+  P AceCustomConfig CustomConfig
+  P CipherPool CipherPool
+  P KeyProviderPool KeyProviderPool
+  P KeyValidatorPool KeyValidatorPool
+  P FileFormatPool FileFormatPool
+  P TempFilesPool TempFilesPool
+  P EcasPool EcasPool
+  P EcasTriggerSystem TriggerSystem
+  P CustomPwGeneratorPool PwGeneratorPool
+  P ColumnProviderPool ColumnProviderPool
+  P ResourceManager Resources
+### KeePassLib.PwEntry : System.Object
+  .ctor(Boolean bCreateNewUuid, Boolean bSetTimes)
+  .ctor(PwGroup pgParent, Boolean bCreateNewUuid, Boolean bSetTimes)
+  P PwUuid Uuid set
+  P PwGroup ParentGroup set
+  P PwUuid PreviousParentGroup set
+  P ProtectedStringDictionary Strings set
+  P ProtectedBinaryDictionary Binaries set
+  P AutoTypeConfig AutoType set
+  P PwObjectList`1 History set
+  P PwIcon IconId set
+  P PwUuid CustomIconUuid set
+  P Color ForegroundColor set
+  P Color BackgroundColor set
+  P DateTime CreationTime set
+  P DateTime LastModificationTime set
+  P DateTime LastAccessTime set
+  P DateTime ExpiryTime set
+  P Boolean Expires set
+  P UInt64 UsageCount set
+  P DateTime LocationChanged set
+  P String OverrideUrl set
+  P Boolean QualityCheck set
+  P List`1 Tags set
+  P StringDictionaryEx CustomData set
+  PwEntry CloneDeep()
+  PwEntry CloneStructure()
+  Boolean EqualsEntry(PwEntry pe, Boolean bIgnoreParentGroup, Boolean bIgnoreLastMod, Boolean bIgnoreLastAccess, Boolean bIgnoreHistory, Boolean bIgnoreThisLastBackup)
+  Boolean EqualsEntry(PwEntry pe, Boolean bIgnoreParentGroup, Boolean bIgnoreLastMod, Boolean bIgnoreLastAccess, Boolean bIgnoreHistory, Boolean bIgnoreThisLastBackup, MemProtCmpMode mpcm)
+  Boolean EqualsEntry(PwEntry pe, PwCompareOptions pco, MemProtCmpMode mpcm)
+  Void AssignProperties(PwEntry peTemplate, Boolean bOnlyIfNewer, Boolean bIncludeHistory, Boolean bAssignLocationChanged)
+  Void Touch(Boolean bModified)
+  Void Touch(Boolean bModified, Boolean bTouchParents)
+  Void CreateBackup()
+  Void CreateBackup(PwDatabase pwHistMntcSettings)
+  Void RestoreFromBackup(UInt32 uBackupIndex)
+  Void RestoreFromBackup(UInt32 uBackupIndex, PwDatabase pwHistMntcSettings)
+  Boolean HasBackupOfData(PwEntry peData, Boolean bIgnoreLastMod, Boolean bIgnoreLastAccess)
+  Boolean MaintainBackups(PwDatabase pwSettings)
+  Boolean GetAutoTypeEnabled()
+  String GetAutoTypeSequence()
+  Boolean GetSearchingEnabled()
+  UInt64 GetSize()
+  Boolean HasTag(String strTag)
+  Boolean AddTag(String strTag)
+  Boolean RemoveTag(String strTag)
+  Boolean IsContainedIn(PwGroup pgContainer)
+  Void SetUuid(PwUuid puNew, Boolean bAlsoChangeHistoryUuids)
+  Void SetCreatedNow()
+  PwEntry Duplicate()
+### KeePass.Plugins.Plugin : System.Object
+  P Image SmallIcon
+  P String UpdateUrl
+  Boolean Initialize(IPluginHost host)
+  Void Terminate()
+  ToolStripMenuItem GetMenuItem(PluginMenuType t)
+### KeePass.Plugins.PluginMenuType : System.Enum
+### KeePassLib.Translation.KpccLayout : System.Object
+  .ctor()
+  P String X set
+  P String Y set
+  P String Width set
+  P String Height set
+  Void SetControlRelativeValue(LayoutParameterEx lp, String strValue)
+  static Nullable`1 ToControlRelativePercent(String strEncoded)
+  static String ToControlRelativeString(String strEncoded)
+### KeePassLib.Translation.KPControlCustomization : System.Object
+  .ctor()
+  P String Name set
+  P String BaseHash set
+  P String Text set
+  P String TextEnglish set
+  P KpccLayout Layout set
+  Int32 CompareTo(KPControlCustomization kpOther)
+  static Boolean ControlSupportsText(Object oControl)
+  static String HashControl(Control c)
+  Boolean MatchHash(String strHash)
+### KeePass.UI.GlobalWindowManager : System.Object
+  P UInt32 WindowCount
+  P Boolean CanCloseAllWindows
+  P Form TopWindow
+  static Void AddWindow(Form form)
+  static Void AddWindow(Form form, IGwmWindow wnd)
+  static Void AddDialog(CommonDialog dlg)
+  static Void RemoveWindow(Form form)
+  static Void RemoveDialog(CommonDialog dlg)
+  static Void CloseAllWindows()
+  static Boolean HasWindow(IntPtr hWnd)
+  static Void CustomizeControl(Control c)
+### KeePass.Forms.MainForm : System.Windows.Forms.Form
+  .ctor()
+  P DocumentManagerEx DocumentManager
+  P PwDatabase ActiveDatabase
+  P ImageList ClientIcons
+  P MenuStrip MainMenu
+  P ToolStripMenuItem ToolsMenu
+  P ContextMenuStrip EntryContextMenu
+  P ContextMenuStrip GroupContextMenu
+  P ContextMenuStrip TrayContextMenu
+  P ToolStripProgressBar MainProgressBar
+  P NotifyIcon MainNotifyIcon
+  P MruList FileMruList
+  Void RefreshEntriesList()
+  Void PerformExport(PwGroup pgDataSource, Boolean bExportDeleted)
+  Void OpenDatabase(IOConnectionInfo ioConnection, CompositeKey cmpKey, Boolean bOpenLocal)
+  Void OnMruExecute(String strDisplayName, Object oTag, ToolStripMenuItem tsmiParent)
+  Void OnMruClear()
+  Void UpdateTrayIcon()
+  Void NotifyUserActivity()
+  StatusBarLogger CreateStatusBarLogger()
+  ShowWarningsLogger CreateShowWarningsLogger()
+  Void ProcessAppMessage(IntPtr wParam, IntPtr lParam)
+  Void ExecuteGlobalAutoType()
+  Void EnsureVisibleForegroundWindow(Boolean bUntray, Boolean bRestoreWindow)
+  Void SaveDatabaseAs(PwDatabase pdToSave, IOConnectionInfo iocTo, Boolean bOnline, Object sender, Boolean bCopy)
+  Boolean UIFileSave(Boolean bForceSave)
+  Void ResetDefaultFocus(Control cExplicit)
+  Void LockAllDocuments()
+  Void MakeDocumentActive(PwDocument ds)
+  Void UpdateUI(Boolean bRecreateTabBar, PwDocument dsSelect, Boolean bUpdateGroupList, PwGroup pgSelect, Boolean bUpdateEntryList, PwGroup pgEntrySource, Boolean bSetModified)
+  Void UpdateUI(Boolean bRecreateTabBar, PwDocument dsSelect, Boolean bUpdateGroupList, PwGroup pgSelect, Boolean bUpdateEntryList, PwGroup pgEntrySource, Boolean bSetModified, Control cOptFocus)
+  Void SelectEntries(PwObjectList`1 lEntries, Boolean bDeselectOthers, Boolean bFocusFirst)
+  Void EnsureVisibleEntry(PwUuid uuid)
+  Boolean UIIsInteractionBlocked()
+  Void UIBlockInteraction(Boolean bBlock)
+  Boolean UIIsAutoUnlockBlocked()
+  Void UIBlockAutoUnlock(Boolean bBlock)
+  Boolean UIIsWindowStateAutoBlocked()
+  Void UIBlockWindowStateAuto(Boolean bBlock)
+  Void AddCustomToolBarButton(String strID, String strName, String strDesc)
+  Void RemoveCustomToolBarButton(String strID)
+  Void RedirectActivationPush(Form formTarget)
+  Void RedirectActivationPop()
+  Boolean IsTrayed()
+  Boolean IsFileLocked(PwDocument ds)
+  Boolean IsAtLeastOneFileOpen()
+  Void SaveConfig()
+  Void SetStatusEx(String strStatusText)
+  Void StartClipboardCountdown()
+  PwEntry GetSelectedEntry(Boolean bRequireSelected)
+  PwEntry GetSelectedEntry(Boolean bRequireSelected, Boolean bGetLastSelectedEntry)
+  PwEntry[] GetSelectedEntries()
+  UInt32 GetSelectedEntriesCount()
+  PwGroup GetSelectedEntriesAsGroup()
+  PwGroup GetSelectedGroup()
+  Void SaveDatabase(PwDatabase pdToSave, Object sender)
+### KeePass.UI.ColumnProvider : System.Object
+  P String[] ColumnNames
+  P HorizontalAlignment TextAlign
+  String GetCellData(String strColumnName, PwEntry pe)
+  Boolean SupportsCellAction(String strColumnName)
+  Void PerformCellAction(String strColumnName, PwEntry pe)
+### KeePass.App.Configuration.AceCustomConfig : System.Object
+  .ctor()
+  Void SetString(String strID, String strValue)
+  Void SetBool(String strID, Boolean bValue)
+  Void SetLong(String strID, Int64 lValue)
+  Void SetULong(String strID, UInt64 uValue)
+  String GetString(String strID)
+  String GetString(String strID, String strDefault)
+  Boolean GetBool(String strID, Boolean bDefault)
+  Int64 GetLong(String strID, Int64 lDefault)
+  UInt64 GetULong(String strID, UInt64 uDefault)
+### KeePassLib.PwDatabase : System.Object
+  .ctor()
+  P PwGroup RootGroup set
+  P IOConnectionInfo IOConnectionInfo
+  P Boolean IsOpen
+  P Boolean Modified set
+  P CompositeKey MasterKey set
+  P DateTime SettingsChanged set
+  P String Name set
+  P DateTime NameChanged set
+  P String Description set
+  P DateTime DescriptionChanged set
+  P String DefaultUserName set
+  P DateTime DefaultUserNameChanged set
+  P UInt32 MaintenanceHistoryDays set
+  P Color Color set
+  P DateTime MasterKeyChanged set
+  P Int64 MasterKeyChangeRec set
+  P Int64 MasterKeyChangeForce set
+  P Boolean MasterKeyChangeForceOnce set
+  P PwUuid DataCipherUuid set
+  P PwCompressionAlgorithm Compression set
+  P KdfParameters KdfParameters set
+  P MemoryProtectionConfig MemoryProtection set
+  P PwObjectList`1 DeletedObjects
+  P List`1 CustomIcons
+  P Boolean UINeedsIconUpdate set
+  P PwUuid LastSelectedGroup set
+  P PwUuid LastTopVisibleGroup set
+  P Boolean RecycleBinEnabled set
+  P PwUuid RecycleBinUuid set
+  P DateTime RecycleBinChanged set
+  P PwUuid EntryTemplatesGroup set
+  P DateTime EntryTemplatesGroupChanged set
+  P Int32 HistoryMaxItems set
+  P Int64 HistoryMaxSize set
+  P StringDictionaryEx CustomData set
+  P VariantDictionary PublicCustomData set
+  P Byte[] HashOfFileOnDisk
+  P Byte[] HashOfLastIO
+  P Boolean UseFileTransactions set
+  P Boolean UseFileLocks set
+  P String DetachBinaries set
+  P String LocalizedAppName set
+  Void New(IOConnectionInfo ioConnection, CompositeKey pwKey)
+  Void Open(IOConnectionInfo ioSource, CompositeKey pwKey, IStatusLogger slLogger)
+  Void Save(IStatusLogger slLogger)
+  Void SaveAs(IOConnectionInfo ioConnection, Boolean bIsPrimaryNow, IStatusLogger slLogger)
+  Void Close()
+  static PwDatabase LoadHeader(IOConnectionInfo ioSource)
+  Void MergeIn(PwDatabase pdSource, PwMergeMethod mm)
+  Void MergeIn(PwDatabase pdSource, PwMergeMethod mm, IStatusLogger slStatus)
+  Boolean MaintainBackups()
+  Int32 GetCustomIconIndex(PwUuid pwIconId)
+  Int32 GetCustomIconIndex(Byte[] pbPngData)
+  Image GetCustomIcon(PwUuid pwIconId)
+  Image GetCustomIcon(PwUuid pwIconId, Int32 w, Int32 h)
+  Boolean DeleteCustomIcons(List`1 lUuids)
+  UInt32 DeleteDuplicateEntries(IStatusLogger sl)
+  UInt32 DeleteEmptyGroups()
+  UInt32 DeleteUnusedCustomIcons()
+### KeePassLib.Translation.KPStringTable : System.Object
+  .ctor()
+  P String Name set
+  P List`1 Strings set
+  Dictionary`2 ToDictionary()
+  Void ApplyTo(ToolStripItemCollection tsic)
+### KeePassLib.Translation.KPFormCustomization : System.Object
+  .ctor()
+  P String FullName set
+  P KPControlCustomization Window set
+  P List`1 Controls set
+  P Form FormEnglish set
+  Void ApplyTo(Form form)
+### KeePass.Program : System.Object
+  P CommandLineArgs CommandLineArgs
+  P Random GlobalRandom
+  P Int32 ApplicationMessage
+  P MainForm MainForm
+  P AppConfigEx Config
+  P KeyProviderPool KeyProviderPool
+  P KeyValidatorPool KeyValidatorPool
+  P FileFormatPool FileFormatPool
+  P KPTranslation Translation
+  P TempFilesPool TempFilesPool
+  P EcasPool EcasPool
+  P EcasTriggerSystem TriggerSystem
+  P CustomPwGeneratorPool PwGeneratorPool
+  P ColumnProviderPool ColumnProviderPool
+  P ResourceManager Resources
+  P Boolean EnableTranslation set
+  P Boolean DesignMode
+  static Void Main(String[] args)
+  static Boolean CommonInit()
+  static Void CommonInitialize()
+  static Void CommonTerminate()
+  static Void NotifyUserActivity()
+  static IntPtr GetSafeMainWindowHandle()
+### KeePass.Plugins.PlgxCsprojLoader : System.Object
+  static Void LoadDefault(String strDirPath, PlgxPluginInfo plgxOutInfo)
+### KeePassLib.Translation.KPStringTableItem : System.Object
+  .ctor()
+  P String Name set
+  P String Value set
+  P String ValueEnglish set
+### KeePass.UI.ColumnProviderPool : System.Object
+  .ctor()
+  P Int32 Count
+  IEnumerator`1 GetEnumerator()
+  Void Add(ColumnProvider prov)
+  Boolean Remove(ColumnProvider prov)
+  String[] GetColumnNames()
+  HorizontalAlignment GetTextAlign(String strColumnName)
+  String GetCellData(String strColumnName, PwEntry pe)
+  Boolean SupportsCellAction(String strColumnName)
+  Void PerformCellAction(String strColumnName, PwEntry pe)
+### KeePass.Plugins.PlgxCache : System.Object
+  static String GetCacheRoot()
+  static String GetCacheDirectory(PlgxPluginInfo plgx, Boolean bEnsureExists)
+  static String GetCacheFile(PlgxPluginInfo plgx, Boolean bMustExist, Boolean bCreateDirectory)
+  static String AddCacheAssembly(String strAssemblyPath, PlgxPluginInfo plgx)
+  static String AddCacheFile(String strNormalFile, PlgxPluginInfo plgx)
+  static UInt64 GetUsedCacheSize()
+  static Void Clear()
+  static Void DeleteOldFilesAsync()
+### KeePassLib.Translation.KPTranslationProperties : System.Object
+  .ctor()
+  P String Application set
+  P String ApplicationVersion set
+  P String NameEnglish set
+  P String NameNative set
+  P String Iso6391Code set
+  P Boolean RightToLeft set
+  P String AuthorName set
+  P String AuthorContact set
+  P String Generator set
+  P String FileUuid set
+  P String LastModified set
+### KeePass.Plugins.PlgxProjectType : System.Enum
+### KeePass.Plugins.PlgxPluginInfo : System.Object
+  .ctor(Boolean bCompiling, Boolean bAllowCached, Boolean bAllowCompile)
+  P Boolean Compiling set
+  P Boolean AllowCached set
+  P Boolean AllowCompile set
+  P TextWriter LogStream set
+  P PlgxProjectType ProjectType set
+  P PwUuid FileUuid set
+  P String BaseFileName set
+  P String CsprojFilePath set
+  P CompilerParameters CompilerParameters set
+  P List`1 SourceFiles set
+  P List`1 IncludedReferencedAssemblies set
+  P List`1 EmbeddedResourceSources set
+  P List`1 VbImports set
+  String GetAbsPath(String strRelPath)
+### KeePassLib.PwUuid : System.Object
+  .ctor(Boolean bCreateNew)
+  .ctor(Byte[] uuidBytes)
+  P Byte[] UuidBytes
+  P Boolean IsZero
+  Boolean EqualsValue(PwUuid uuid)
+  Boolean Equals(Object obj)
+  Boolean Equals(PwUuid other)
+  Int32 GetHashCode()
+  Int32 CompareTo(PwUuid other)
+  String ToHexString()
+### KeePass.Plugins.PlgxException : System.Exception
+  .ctor(String strMessage)
+  P String Message
+### KeePass.Plugins.PlgxPlugin : System.Object
+  static Void Load(String strFilePath, IStatusLogger slStatus)
+  static Void CreateInfoFile(String strPlgxPath)
+  static Void CreateFromCommandLine()
+### KeePassLib.PwGroup : System.Object
+  .ctor()
+  .ctor(Boolean bCreateNewUuid, Boolean bSetTimes)
+  .ctor(Boolean bCreateNewUuid, Boolean bSetTimes, String strName, PwIcon pwIcon)
+  P PwUuid Uuid set
+  P PwGroup ParentGroup set
+  P PwUuid PreviousParentGroup set
+  P String Name set
+  P String Notes set
+  P PwIcon IconId set
+  P PwUuid CustomIconUuid set
+  P Boolean IsExpanded set
+  P DateTime CreationTime set
+  P DateTime LastModificationTime set
+  P DateTime LastAccessTime set
+  P DateTime ExpiryTime set
+  P Boolean Expires set
+  P UInt64 UsageCount set
+  P DateTime LocationChanged set
+  P PwObjectList`1 Groups
+  P PwObjectList`1 Entries
+  P Boolean IsVirtual set
+  P String DefaultAutoTypeSequence set
+  P Nullable`1 EnableAutoType set
+  P Nullable`1 EnableSearching set
+  P PwUuid LastTopVisibleEntry set
+  P List`1 Tags set
+  P StringDictionaryEx CustomData set
+  Void SearchEntries(SearchParameters sp, PwObjectList`1 lResults)
+  Void SearchEntries(SearchParameters sp, PwObjectList`1 lResults, IStatusLogger slStatus)
+  PwGroup CloneDeep()
+  PwGroup CloneStructure()
+  Boolean EqualsGroup(PwGroup pg, PwCompareOptions pco, MemProtCmpMode mpcm)
+  Void AssignProperties(PwGroup pgTemplate, Boolean bOnlyIfNewer, Boolean bAssignLocationChanged)
+  Void Touch(Boolean bModified)
+  Void Touch(Boolean bModified, Boolean bTouchParents)
+  Void GetCounts(Boolean bRecursive, UInt32& uNumGroups, UInt32& uNumEntries)
+  UInt32 GetEntriesCount(Boolean bRecursive)
+  Boolean TraverseTree(TraversalMethod tm, GroupHandler groupHandler, EntryHandler entryHandler)
+  LinkedList`1 GetFlatGroupList()
+  static LinkedList`1 GetFlatEntryList(LinkedList`1 llGroups)
+  Boolean EnableStringFieldProtection(String strFieldName, Boolean bEnable)
+  List`1 BuildEntryTagsList()
+  List`1 BuildEntryTagsList(Boolean bSort)
+  IDictionary`2 BuildEntryTagsDict(Boolean bSort)
+  Void FindEntriesByTag(String strTag, PwObjectList`1 listStorage, Boolean bSearchRecursive)
+  PwGroup FindGroup(PwUuid pu, Boolean bSearchRecursive)
+  IStructureItem FindObject(PwUuid pu, Boolean bRecursive, Nullable`1 obEntries)
+  PwGroup FindCreateGroup(String strName, Boolean bCreateIfNotFound)
+  PwEntry FindEntry(PwUuid pu, Boolean bSearchRecursive)
+  String GetFullPath()
+  String GetFullPath(String strSeparator, Boolean bIncludeTopMostGroup)
+  Void CreateNewItemUuids(Boolean bNewGroups, Boolean bNewEntries, Boolean bRecursive)
+  Void TakeOwnership(Boolean bTakeSubGroups, Boolean bTakeEntries, Boolean bRecursive)
+  PwGroup FindCreateSubTree(String strTree, Char[] vSeparators)
+  PwGroup FindCreateSubTree(String strTree, Char[] vSeparators, Boolean bAllowCreate)
+  PwGroup FindCreateSubTree(String strTree, String[] vSeparators, Boolean bAllowCreate)
+  UInt32 GetDepth()
+  String GetAutoTypeSequenceInherited()
+  Boolean GetAutoTypeEnabledInherited()
+  Boolean GetSearchingEnabledInherited()
+  PwObjectList`1 GetGroups(Boolean bRecursive)
+  PwObjectList`1 GetEntries(Boolean bIncludeSubGroupEntries)
+  List`1 GetObjects(Boolean bRecursive, Nullable`1 bEntries)
+  Boolean IsContainedIn(PwGroup pgContainer)
+  Void AddGroup(PwGroup subGroup, Boolean bTakeOwnership)
+  Void AddGroup(PwGroup subGroup, Boolean bTakeOwnership, Boolean bUpdateLocationChangedOfSub)
+  Void AddEntry(PwEntry pe, Boolean bTakeOwnership)
+  Void AddEntry(PwEntry pe, Boolean bTakeOwnership, Boolean bUpdateLocationChangedOfEntry)
+  Void SortSubGroups(Boolean bRecursive)
+  Void DeleteAllObjects(PwDatabase pdContext)
+  Void SetCreatedNow(Boolean bRecursive)
+  PwGroup Duplicate()
+### KeePass.Util.Spr.SprEngine : System.Object
+  P List`1 FilterPlaceholderHints
+  static String Compile(String strText, Boolean bIsAutoTypeSequence, PwEntry pwEntry, PwDatabase pwDatabase, Boolean bEscapeForAutoType, Boolean bEscapeQuotesForCommandLine)
+  static String Compile(String strText, SprContext ctx)
+  static String TransformContent(String strContent, SprContext ctx)
+  static PwEntry FindRefTarget(String strFullRef, SprContext ctx, Char& chScan, Char& chWanted)
+### KeePassLib.Serialization.IOConnection : System.Object
+  static Stream OpenRead(IOConnectionInfo ioc)
+  static Stream OpenWrite(IOConnectionInfo ioc)
+  static Boolean FileExists(IOConnectionInfo ioc)
+  static Boolean FileExists(IOConnectionInfo ioc, Boolean bThrowErrors)
+  static Void DeleteFile(IOConnectionInfo ioc)
+  static Void RenameFile(IOConnectionInfo iocFrom, IOConnectionInfo iocTo)
+  static Byte[] ReadFile(IOConnectionInfo ioc)
+### KeePass.Util.Spr.SprCompileFlags : System.Enum
+### KeePass.Util.Spr.SprContext : System.Object
+  .ctor()
+  .ctor(PwEntry pe, PwDatabase pd, SprCompileFlags fl)
+  .ctor(PwEntry pe, PwDatabase pd, SprCompileFlags fl, Boolean bEncodeAsAutoTypeSequence, Boolean bEncodeForCommandLine)
+  P PwEntry Entry set
+  P PwDatabase Database set
+  P String Base set
+  P Boolean BaseIsEncoded set
+  P Boolean EncodeAsAutoTypeSequence set
+  P Boolean EncodeForCommandLine set
+  P Boolean ForcePlainTextPasswords set
+  P SprCompileFlags Flags set
+  SprContext Clone()
+### KeePassLib.PwDefs : System.Object
+  static Boolean IsStandardField(String strFieldName)
+  static List`1 GetStandardFields()
+  static Boolean IsTanEntry(PwEntry pe)
+### KeePassLib.SearchParameters : System.Object
+  .ctor()
+  P String Name set
+  P String SearchString set
+  P PwSearchMode SearchMode set
+  P Boolean RegularExpression set
+  P Boolean SearchInTitles set
+  P Boolean SearchInUserNames set
+  P Boolean SearchInPasswords set
+  P Boolean SearchInUrls set
+  P Boolean SearchInNotes set
+  P Boolean SearchInOther set
+  P Boolean SearchInStringNames set
+  P Boolean SearchInTags set
+  P Boolean SearchInUuids set
+  P Boolean SearchInGroupPaths set
+  P Boolean SearchInGroupNames set
+  P Boolean SearchInHistory set
+  P StringComparison ComparisonMode set
+  P Boolean MatchDiacritics set
+  P StrPwEntryDelegate DataTransformationFn set
+  P String DataTransformation set
+  P Boolean ExcludeExpired set
+  P Boolean RespectEntrySearchingDisabled set
+  P SearchParameters None
+  SearchParameters Clone()
+### KeePassLib.Collections.ProtectedStringDictionary : System.Object
+  .ctor()
+  P UInt32 UCount
+  IEnumerator`1 GetEnumerator()
+  Void Clear()
+  ProtectedStringDictionary CloneDeep()
+  Boolean EqualsDictionary(ProtectedStringDictionary d)
+  Boolean EqualsDictionary(ProtectedStringDictionary d, MemProtCmpMode mpcm)
+  Boolean EqualsDictionary(ProtectedStringDictionary d, PwCompareOptions pco, MemProtCmpMode mpcm)
+  ProtectedString Get(String strName)
+  ProtectedString GetSafe(String strName)
+  Boolean Exists(String strName)
+  String ReadSafe(String strName)
+  String ReadSafeEx(String strName)
+  Void Set(String strName, ProtectedString psNewValue)
+  Boolean Remove(String strName)
+  List`1 GetKeys()
+  Void EnableProtection(String strName, Boolean bProtect)
+### KeePass.UI.UIUtil : System.Object
+  P Boolean VistaStyleListsSupported
+  P Boolean IsDarkTheme
+  P Boolean IsHighContrast
+  static Void DisposeButtonImage(Button btn, Image& imgCur)
+  static Void EnableAutoCompletion(ComboBox cb, Boolean bAlsoAutoAppend)
+  static Void EnableAutoCompletion(ToolStripComboBox cb, Boolean bAlsoAutoAppend)
+  static Void EnableAutoCompletion(TextBox tb, Boolean bAlsoAutoAppend, String[] vItems)
+  static Void SetFocus(Control c, Form fParent)
+  static Void SetFocus(Control c, Form fParent, Boolean bToForegroundAndFocus)
+  static Void ResetFocus(Control c, Form fParent)
+  static Void ResetFocus(Control c, Form fParent, Boolean bToForegroundAndFocus)
+  static DialogResult ShowDialog(Form f)
+  static DialogResult ShowDialog(CommonDialog dlg)
+  static DialogResult ShowDialogAndDestroy(Form f)
+  static Boolean ShowDialogNotValue(Form f, DialogResult drNotValue)
+  static Void DestroyForm(Form f)
+  static Image ExtractVistaIcon(Icon ico)
+  static Void ColorToHsv(Color clr, Single& fHue, Single& fSaturation, Single& fValue)
+  static Color ColorFromHsv(Single fHue, Single fSaturation, Single fValue)
+  static Bitmap IconToBitmap(Icon ico, Int32 w, Int32 h)
+  static Icon BitmapToIcon(Bitmap bmp)
+  static Bitmap InvertImage(Image img)
+  static Bitmap CreateGrayImage(Image img)
+  static Image CreateTabColorImage(Color clr, TabControl cTab)
+  static Boolean PlayUacSound()
+  static Image GetWindowImage(IntPtr hWnd, Boolean bPrefSmall)
+  static Void SetWindowState(Form f, FormWindowState fws)
+  static String GetKeysName(Keys k)
+  static Void AssignShortcut(ToolStripMenuItem tsmi, Keys k)
+  static Void SetFocusedItem(ListView lv, ListViewItem lvi, Boolean bAlsoSelect)
+  static Image CreateDropDownImage(Image imgBase)
+  static Bitmap CreateScaledImage(Image img, Int32 w, Int32 h)
+  static Image GetFileIcon(String strFilePath, Int32 w, Int32 h)
+  static Void SetHandled(KeyEventArgs e, Boolean bHandled)
+  static Boolean HandleCommonKeyEvent(KeyEventArgs e, Boolean bDown, Control cCtx)
+  static Size GetIconSize()
+  static Size GetSmallIconSize()
+  static Void RemoveBannerIfNecessary(Form f)
+  static Void SetText(Control c, String strText)
+  static Void PerformOverride(T& o)
+  static Void Initialize(Boolean bReinitialize)
+  static Void RtfSetSelectionLink(RichTextBox rtb)
+  static Boolean RtfIsFirstCharLink(RichTextBox rtb)
+  static Void RtfLinkifyText(RichTextBox rtb, String strLinkText, Boolean bResetSelection)
+  static Void RtfLinkifyText(RichTextBox rtb, String strLinkText, Boolean bResetSelection, Boolean bAll)
+  static Void RtfLinkifyReferences(RichTextBox rtb, Boolean bResetSelection)
+  static Image LoadImage(Byte[] pb)
+  static Image CreateColorBitmap24(Int32 nWidth, Int32 nHeight, Color color)
+  static Image CreateColorBitmap24(Button btnTarget, Color clr)
+  static ImageList BuildImageListUnscaled(List`1 lImages, Int32 nWidth, Int32 nHeight)
+  static ImageList BuildImageList(List`1 lIcons, Int32 nWidth, Int32 nHeight)
+  static List`1 BuildImageListEx(List`1 lIcons, Int32 nWidth, Int32 nHeight)
+  static ImageList ConvertImageList24(List`1 lImages, Int32 nWidth, Int32 nHeight, Color clrBack)
+  static ImageList CloneImageList(ImageList ilSource, Boolean bCloneImages)
+  static Boolean DrawAnimatedRects(Rectangle rectFrom, Rectangle rectTo)
+  static Void SetCueBanner(TextBox tb, String strText)
+  static Void SetCueBanner(ToolStripTextBox tb, String strText)
+  static Void SetCueBanner(ToolStripComboBox tb, String strText)
+  static Bitmap CreateScreenshot()
+  static Bitmap CreateScreenshot(Screen sc)
+  static Void DimImage(Image bmp)
+  static Void PrepareStandardMultilineControl(RichTextBox rtb, Boolean bSimpleTextOnly, Boolean bCtrlEnterAccepts)
+  static Void SetMultilineText(TextBox tb, String str)
+  static Void CreateEntryList(ListView lv, IEnumerable`1 vEntries, List`1 lColumns, ImageList ilStandard)
+  static Void CreateEntryList(ListView lv, List`1 lCtxs, AceAutoTypeCtxFlags f, ImageList ilStandard)
+  static Int32 GetHScrollBarHeight()
+  static Int32 GetVScrollBarWidth()
+  static String CreateFileTypeFilter(String strExtension, String strDescription, Boolean bIncludeAllFiles)
+  static String GetPrimaryFileTypeExt(String strExtensions)
+  static OpenFileDialog CreateOpenFileDialog(String strTitle, String strFilter, Int32 iFilterIndex, String strDefaultExt, Boolean bMultiSelect, Boolean bRestoreDirectory)
+  static OpenFileDialogEx CreateOpenFileDialog(String strTitle, String strFilter, Int32 iFilterIndex, String strDefaultExt, Boolean bMultiSelect, String strContext)
+  static SaveFileDialog CreateSaveFileDialog(String strTitle, String strSuggestedFileName, String strFilter, Int32 iFilterIndex, String strDefaultExt, Boolean bRestoreDirectory)
+  static SaveFileDialog CreateSaveFileDialog(String strTitle, String strSuggestedFileName, String strFilter, Int32 iFilterIndex, String strDefaultExt, Boolean bRestoreDirectory, Boolean bIsDatabaseFile)
+  static SaveFileDialogEx CreateSaveFileDialog(String strTitle, String strSuggestedFileName, String strFilter, Int32 iFilterIndex, String strDefaultExt, String strContext)
+  static FolderBrowserDialog CreateFolderBrowserDialog(String strDescription)
+  static Nullable`1 ShowColorDialog(Color clrDefault)
+  static FontDialog CreateFontDialog(Boolean bEffects)
+  static Void SetGroupNodeToolTip(TreeNode tn, PwGroup pg)
+  static String GetPwGroupToolTip(PwGroup pg)
+  static Color LightenColor(Color clrBase, Double dblFactor)
+  static Color DarkenColor(Color clrBase, Double dblFactor)
+  static Void MoveSelectedItemsInternalOne(ListView lv, PwObjectList`1 v, Boolean bUp)
+  static Void DeleteSelectedItems(ListView lv, PwObjectList`1 vInternalList)
+  static Object[] GetSelectedItemTags(ListView lv)
+  static Void SelectItems(ListView lv, Object[] vItemTags)
+  static Void SetWebBrowserDocument(WebBrowser wb, String strDocumentText)
+  static String GetWebBrowserDocument(WebBrowser wb)
+  static Void SetExplorerTheme(IntPtr hWnd)
+  static Void SetExplorerTheme(Control c, Boolean bUseListFont)
+  static Void SetShield(Button btn, Boolean bSetShield)
+  static Void Configure(ToolStrip ts)
+  static Void ConfigureTbButton(ToolStripItem tb, String strText, String strToolTip)
+  static Void ConfigureTbButton(ToolStripItem tb, String strText, String strToolTip, ToolStripMenuItem tsmiEquiv)
+  static Void ConfigureToolTip(ToolTip tt)
+  static Void CreateGroupList(PwGroup pgContainer, ComboBox cmb, Dictionary`2 outCreatedItems, PwUuid uuidToSelect, Int32& iSelectIndex)
+  static Void MakeInheritableBoolComboBox(ComboBox cmb, Nullable`1 bSelect, Boolean bInheritedState)
+  static Nullable`1 GetInheritableBoolComboBoxValue(ComboBox cmb)
+  static Void SetEnabled(Control c, Boolean bEnabled)
+  static Void SetChecked(CheckBox cb, Boolean bChecked)
+  static Void SetChecked(ToolStripMenuItem tsmi, Boolean bChecked)
+  static Void SetRadioChecked(ToolStripMenuItem tsmi, Boolean bChecked)
+  static Void ResizeColumns(ListView lv, Boolean bBlockUIUpdate)
+  static Void ResizeColumns(ListView lv, Int32[] vRelWidths, Boolean bBlockUIUpdate)
+  static Boolean ColorsEqual(Color c1, Color c2)
+  static Color GetAlternateColor(Color clrBase)
+  static Color GetAlternateColorEx(Color clrBase)
+  static Void SetAlternatingBgColors(ListView lv, Color clrAlternate, Boolean bAlternate)
+  static Boolean SetSortIcon(ListView lv, Int32 iColumn, SortOrder so)
+  static Void SetDisplayIndices(ListView lv, Int32[] v)
+  static Color ColorToGrayscale(Color clr)
+  static Color ColorTowards(Color clr, Color clrBase, Double dblFactor)
+  static Color ColorTowardsGrayscale(Color clr, Color clrBase, Double dblFactor)
+  static Boolean IsDarkColor(Color clr)
+  static Color ColorMiddle(Color clrA, Color clrB)
+  static GraphicsPath CreateRoundedRectangle(Int32 x, Int32 y, Int32 dx, Int32 dy, Int32 r)
+  static Control GetActiveControl(ContainerControl cc)
+  static Void ApplyKeyUIFlags(UInt64 aceUIFlags, CheckBox cbPassword, CheckBox cbKeyFile, CheckBox cbUserAccount, CheckBox cbHidePassword)
+  static Boolean GetGroupsEnabled(ListView lv)
+  static Int32 GetMaxVisibleItemCount(ListView lv)
+  static Int32 GetTopVisibleItem(ListView lv)
+  static Void SetTopVisibleItem(ListView lv, Int32 iIndex)
+  static Void SetTopVisibleItem(ListView lv, Int32 iIndex, Boolean bEnsureSelectedVisible)
+  static UIScrollInfo GetScrollInfo(ListView lv, Boolean bForRestoreOnly)
+  static Void Scroll(ListView lv, UIScrollInfo s, Boolean bEnsureSelectedVisible)
+  static Boolean IsScreenAreaVisible(Rectangle rect)
+  static Void EnsureInsideScreen(Form f)
+  static String GetWindowScreenRect(Form f)
+  static Void SetWindowScreenRect(Form f, String strRect)
+  static String SetWindowScreenRectEx(Form f, String strRect)
+  static String GetColumnWidths(ListView lv)
+  static Void SetColumnWidths(ListView lv, String strSizes)
+  static Image SetButtonImage(Button btn, Image img, Boolean b16To15)
+  static Void OverwriteButtonImage(Button btn, Image& imgCur, Image imgNew)
+### KeePassLib.Translation.KPTranslation : System.Object
+  .ctor()
+  P KPTranslationProperties Properties set
+  P List`1 StringTables set
+  P List`1 Forms set
+  P String UnusedText set
+  static Void Save(KPTranslation kpt, String strFileName, IXmlSerializerEx xs)
+  static Void Save(KPTranslation kpt, Stream sOut, IXmlSerializerEx xs)
+  static KPTranslation Load(String strFile, IXmlSerializerEx xs)
+  static KPTranslation Load(Stream s, IXmlSerializerEx xs)
+  Dictionary`2 SafeGetStringTableDictionary(String strTableName)
+  Void ApplyTo(Form form)
+  Void ApplyTo(String strTableName, ToolStripItemCollection tsic)
