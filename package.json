@@ -1,0 +1,23 @@
+{
+  "name": "hono-whatsapp-otp",
+  "version": "1.0.0",
+  "description": "Confirm a visitor's phone number in a Hono app with a one-time code on WhatsApp",
+  "keywords": ["hono", "hono-middleware", "whatsapp", "otp", "phone-verification", "2fa", "cloudflare-workers", "arabybot"],
+  "homepage": "https://arabybot.com/integrations/hono",
+  "repository": { "type": "git", "url": "git+https://github.com/arabybot/hono-whatsapp-otp.git" },
+  "bugs": "https://github.com/arabybot/hono-whatsapp-otp/issues",
+  "author": "ArabyBot <support@arabybot.com>",
+  "license": "MIT",
+  "type": "module",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "exports": { ".": { "types": "./index.d.ts", "default": "./index.js" } },
+  "files": ["index.js", "index.d.ts"],
+  "sideEffects": false,
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "types": "tsc -p test"
+  },
+  "peerDependencies": { "hono": ">=4.6.0 <6" },
+  "devDependencies": { "hono": "^5.0.0", "typescript": "^5.0.0" }
+}
