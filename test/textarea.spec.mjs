@@ -75,15 +75,16 @@ test("typing keeps the rest of the list, and an ignored word stays ignored", asy
   await expect(page.locator(".tp-item")).toHaveCount(3);
 });
 
-test("a busy service is said in words, and what we know ourselves is not lost forever", async ({page}) => {
+test("a busy service is said in words, beside what is found without it", async ({page}) => {
   let busy = true;
   await service(page, (text) => (busy ? {status: 429, headers: {"access-control-allow-origin": "*"}, body: ""} : found()(text)));
   await page.goto("/test/page.html");
   await page.getByRole("button", {name: "دقّق النص"}).click();
   await expect(page.getByRole("status")).toContainText("مشغولة");
+  await expect(page.locator(".tp-item")).toHaveCount(4);
   busy = false;
   await page.getByRole("button", {name: "دقّق النص"}).click();
-  await expect(page.locator(".tp-item")).toHaveCount(4);
+  await expect(page.getByRole("status")).toHaveText("4 ملاحظات.");
 });
 
 test("destroy leaves the page as it was", async ({page}) => {

@@ -7,11 +7,13 @@ const MOST_PIECES = 3;
 const MOST_SUGGESTIONS = 5;
 
 export class ProofreaderError extends Error {
-  constructor(code) {
+  constructor(code, issues = []) {
     super(code);
     this.name = "ProofreaderError";
     /** "long" | "busy" | "offline" | "refused" */
     this.code = code;
+    /** What was found without the server. */
+    this.issues = issues;
   }
 }
 
@@ -108,7 +110,9 @@ export function merge(mine, theirs) {
  */
 export async function check(text, {language = "auto", server = PUBLIC_SERVER, dialect = false, signal, fetch = globalThis.fetch} = {}) {
   const parts = pieces(text);
-  if (parts.length > MOST_PIECES && server === PUBLIC_SERVER) throw new ProofreaderError("long");
+  const guess = language === "auto" ? LETTER.test(text) : language.startsWith("ar");
+  const fail = (code) => new ProofreaderError(code, guess ? local(text, {dialect}) : []);
+  if (parts.length > MOST_PIECES && server === PUBLIC_SERVER) throw fail("long");
   let heard = language;
   const theirs = [];
   for (const part of parts) {
@@ -118,15 +122,15 @@ export async function check(text, {language = "auto", server = PUBLIC_SERVER, di
       answer = await fetch(`${server.replace(/\/+$/, "")}/check`, {method: "POST", body: new URLSearchParams({language, text: part.text}), signal});
     } catch (e) {
       if (e?.name === "AbortError") throw e;
-      throw new ProofreaderError("offline");
+      throw fail("offline");
     }
-    if (answer.status === 429) throw new ProofreaderError("busy");
-    if (!answer.ok) throw new ProofreaderError("refused");
+    if (answer.status === 429) throw fail("busy");
+    if (!answer.ok) throw fail("refused");
     const json = await answer.json();
     if (language === "auto") heard = json.language?.detectedLanguage?.code || json.language?.code || heard;
     theirs.push(...read(json, text, part.at, {dialect}));
   }
-  const arabic = heard === "auto" ? LETTER.test(text) : heard.startsWith("ar");
+  const arabic = heard === "auto" ? guess : heard.startsWith("ar");
   return {language: heard, issues: merge(arabic ? local(text, {dialect}) : [], theirs)};
 }
 

@@ -81,11 +81,13 @@ const MOST_PIECES = 3;
 const MOST_SUGGESTIONS = 5;
 
 class ProofreaderError extends Error {
-  constructor(code) {
+  constructor(code, issues = []) {
     super(code);
     this.name = "ProofreaderError";
     /** "long" | "busy" | "offline" | "refused" */
     this.code = code;
+    /** What was found without the server. */
+    this.issues = issues;
   }
 }
 
@@ -182,7 +184,9 @@ function merge(mine, theirs) {
  */
 async function check(text, {language = "auto", server = PUBLIC_SERVER, dialect = false, signal, fetch = globalThis.fetch} = {}) {
   const parts = pieces(text);
-  if (parts.length > MOST_PIECES && server === PUBLIC_SERVER) throw new ProofreaderError("long");
+  const guess = language === "auto" ? LETTER.test(text) : language.startsWith("ar");
+  const fail = (code) => new ProofreaderError(code, guess ? local(text, {dialect}) : []);
+  if (parts.length > MOST_PIECES && server === PUBLIC_SERVER) throw fail("long");
   let heard = language;
   const theirs = [];
   for (const part of parts) {
@@ -192,15 +196,15 @@ async function check(text, {language = "auto", server = PUBLIC_SERVER, dialect =
       answer = await fetch(`${server.replace(/\/+$/, "")}/check`, {method: "POST", body: new URLSearchParams({language, text: part.text}), signal});
     } catch (e) {
       if (e?.name === "AbortError") throw e;
-      throw new ProofreaderError("offline");
+      throw fail("offline");
     }
-    if (answer.status === 429) throw new ProofreaderError("busy");
-    if (!answer.ok) throw new ProofreaderError("refused");
+    if (answer.status === 429) throw fail("busy");
+    if (!answer.ok) throw fail("refused");
     const json = await answer.json();
     if (language === "auto") heard = json.language?.detectedLanguage?.code || json.language?.code || heard;
     theirs.push(...read(json, text, part.at, {dialect}));
   }
-  const arabic = heard === "auto" ? LETTER.test(text) : heard.startsWith("ar");
+  const arabic = heard === "auto" ? guess : heard.startsWith("ar");
   return {language: heard, issues: merge(arabic ? local(text, {dialect}) : [], theirs)};
 }
 
@@ -422,6 +426,12 @@ function attach(area, options = {}) {
     state.textContent = message ?? (issues.length ? say.some(issues.length) : say.none);
   }
 
+  /** What is still true of the text as it stands now. */
+  function keep(asked, found) {
+    seen = area.value;
+    return follow(asked, seen, found).filter((i) => !ignored.has(word(i)));
+  }
+
   async function run() {
     running?.abort();
     if (!area.value.trim()) {
@@ -435,14 +445,13 @@ function attach(area, options = {}) {
     const asked = area.value;
     try {
       const found = await check(asked, {...settings(), signal: mineNow.signal});
-      issues = follow(asked, area.value, found.issues).filter((i) => !ignored.has(word(i)));
-      seen = area.value;
+      issues = keep(asked, found.issues);
       draw();
       area.dispatchEvent(new CustomEvent("proofreader:done", {bubbles: true, detail: {language: found.language, issues}}));
     } catch (e) {
       if (e?.name === "AbortError") return issues;
       if (!(e instanceof ProofreaderError)) throw e;
-      issues = [];
+      issues = keep(asked, e.issues);
       draw(say.errors[e.code]);
     } finally {
       if (running === mineNow) {

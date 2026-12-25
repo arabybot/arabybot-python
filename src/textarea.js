@@ -117,6 +117,12 @@ export function attach(area, options = {}) {
     state.textContent = message ?? (issues.length ? say.some(issues.length) : say.none);
   }
 
+  /** What is still true of the text as it stands now. */
+  function keep(asked, found) {
+    seen = area.value;
+    return follow(asked, seen, found).filter((i) => !ignored.has(word(i)));
+  }
+
   async function run() {
     running?.abort();
     if (!area.value.trim()) {
@@ -130,14 +136,13 @@ export function attach(area, options = {}) {
     const asked = area.value;
     try {
       const found = await check(asked, {...settings(), signal: mineNow.signal});
-      issues = follow(asked, area.value, found.issues).filter((i) => !ignored.has(word(i)));
-      seen = area.value;
+      issues = keep(asked, found.issues);
       draw();
       area.dispatchEvent(new CustomEvent("proofreader:done", {bubbles: true, detail: {language: found.language, issues}}));
     } catch (e) {
       if (e?.name === "AbortError") return issues;
       if (!(e instanceof ProofreaderError)) throw e;
-      issues = [];
+      issues = keep(asked, e.issues);
       draw(say.errors[e.code]);
     } finally {
       if (running === mineNow) {
