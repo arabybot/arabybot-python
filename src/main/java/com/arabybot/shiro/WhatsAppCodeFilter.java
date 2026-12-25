@@ -105,6 +105,10 @@ public class WhatsAppCodeFilter extends AccessControlFilter {
     /** Answers every form with a redirect, so that reloading the page neither sends nor checks anything again. */
     private void readForm(ServletRequest request, ServletResponse response, Subject subject, PendingCode pending)
             throws IOException {
+        if (request.getCharacterEncoding() == null) {
+            // Without a charset some servers read the form as Latin-1, and digits typed on an Arabic keyboard are lost.
+            request.setCharacterEncoding("UTF-8");
+        }
         Answer answer = request.getParameter(resendParam) != null
                 ? send(request, subject, pending)
                 : pending.verify(client(), request.getParameter(codeParam));

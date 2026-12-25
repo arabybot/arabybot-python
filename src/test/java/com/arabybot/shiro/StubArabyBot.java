@@ -59,7 +59,7 @@ final class StubArabyBot implements AutoCloseable {
         if (nextSendError != null) {
             String error = nextSendError;
             nextSendError = null;
-            refuse(exchange, 429, error);
+            refuse(exchange, "cooldown".equals(error) ? 429 : 502, error);
             return;
         }
         String phone = request.path("phone").asText();
@@ -86,7 +86,7 @@ final class StubArabyBot implements AutoCloseable {
 
     private void refuse(HttpExchange exchange, int status, String error) throws IOException {
         refused.add(error);
-        write(exchange, status, "{\"success\":false,\"error_code\":\"" + error + "\",\"retry_after\":42,\"message\":\"-\"}");
+        write(exchange, status, "{\"success\":false,\"error_code\":\"" + error + "\"" + (status == 429 ? ",\"retry_after\":42" : "") + ",\"message\":\"-\"}");
     }
 
     private static void write(HttpExchange exchange, int status, String json) throws IOException {

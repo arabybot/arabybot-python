@@ -85,27 +85,22 @@ class WhatsAppCodeFilterTest {
     @Test
     void neverLetsACodeOfOneAccountOpenAnother() throws Exception {
         browser.signIn("omar");
-        assertEquals(List.of("966501234567"), api.sentTo);
-        browser.signIn("sara");
-        assertEquals(List.of("966501234567", "201001234567"), api.sentTo);
-
-        Browser second = new Browser(shop);
-        second.signIn("omar");
-        second.press("/code", "code", StubArabyBot.RIGHT_CODE);
-        assertEquals("/orders for omar", second.open("/orders"));
-        assertEquals(CODE_PAGE, second.signIn("sara"));
-        assertEquals(CODE_PAGE, second.open("/orders"));
-    }
-
-    /** The code of the first account is still open when the password of the second one is typed, without a page between. */
-    @Test
-    void forgetsTheFirstAccountsCodeWhenAnotherSignsIn() throws Exception {
-        browser.signIn("omar");
         api.nextSendError = "wa_send_failed";
-        assertEquals("/code for sara whatsappCodeFailure=wa_send_failed whatsappCodeRetryAfter=42",
-                browser.signIn("sara"));
+        assertEquals("/code for sara whatsappCodeFailure=wa_send_failed", browser.switchTo("sara"));
         assertEquals("/code for sara whatsappCodeFailure=expired",
                 browser.press("/code", "code", StubArabyBot.RIGHT_CODE));
+        assertEquals(CODE_PAGE, browser.open("/orders"));
+        assertEquals(List.of("966501234567", "201001234567"), api.sentTo);
+    }
+
+    @Test
+    void asksAgainWhenAConfirmedSessionChangesHands() throws Exception {
+        browser.signIn("omar");
+        browser.press("/code", "code", StubArabyBot.RIGHT_CODE);
+        assertEquals("/orders for omar", browser.open("/orders"));
+        assertEquals(CODE_PAGE, browser.switchTo("sara"));
+        assertEquals(CODE_PAGE, browser.open("/orders"));
+        assertEquals("/code for omar whatsappCodePhone=•••• 4567", browser.switchTo("omar"));
     }
 
     @Test

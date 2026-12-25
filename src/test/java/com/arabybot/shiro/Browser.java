@@ -40,6 +40,11 @@ final class Browser {
         return press("/login", "username", name, "password", "pw");
     }
 
+    /** Signs in as somebody else without signing out first, the way an application can do it in its own code. */
+    String switchTo(String name) throws IOException, InterruptedException {
+        return press("/switch", "username", name);
+    }
+
     private HttpRequest.Builder request(String path) {
         return HttpRequest.newBuilder(URI.create(shop.url(path))).header("Accept-Language", "ar-EG,ar;q=0.9");
     }

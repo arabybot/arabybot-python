@@ -12,6 +12,7 @@ import java.util.Set;
 import org.apache.catalina.Context;
 import org.apache.catalina.startup.Tomcat;
 import org.apache.shiro.SecurityUtils;
+import org.apache.shiro.authc.UsernamePasswordToken;
 import org.apache.shiro.subject.PrincipalCollection;
 import org.apache.shiro.web.env.EnvironmentLoaderListener;
 import org.apache.shiro.web.servlet.ShiroFilter;
@@ -45,6 +46,7 @@ final class Shop implements AutoCloseable {
             /login = authc
             /logout = logout
             /public = anon
+            /switch = anon
             /strict = waCode
             /** = authc, waCode
             """;
@@ -107,6 +109,11 @@ final class Shop implements AutoCloseable {
 
         @Override
         protected void service(HttpServletRequest request, HttpServletResponse response) throws IOException {
+            if ("/switch".equals(request.getRequestURI())) {
+                SecurityUtils.getSubject().login(new UsernamePasswordToken(request.getParameter("username"), "pw"));
+                response.sendRedirect("/home");
+                return;
+            }
             response.setContentType("text/plain;charset=UTF-8");
             StringBuilder page = new StringBuilder(request.getRequestURI())
                     .append(" for ").append(SecurityUtils.getSubject().getPrincipal());

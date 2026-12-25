@@ -36,4 +36,4 @@ jobs:
           mvn --batch-mode --no-transfer-progress -Dshiro3 dependency:list -DincludeGroupIds=org.apache.shiro | grep "shiro-web" || true
       - name: Show what went wrong
         if: failure()
-        run: grep -hvE "^\s+at (org.junit|java|jdk|org.apache.maven)" target/surefire-reports/*.txt | awk '!seen[$0]++' | cut -c1-300 | head -90 || true
+        run: grep -hvE "^\s+at (org.junit|java|jdk|org.apache.maven)" $(ls target/surefire-reports/*.txt | grep -v output) target/surefire-reports/*output.txt | grep -v "^INFO" | awk '!seen[$0]++' | cut -c1-300 | head -90 || true
