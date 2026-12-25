@@ -8,6 +8,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
+import java.util.List;
 
 /** One person's browser: keeps cookies, follows redirects. */
 final class Browser {
@@ -48,7 +49,7 @@ final class Browser {
 
     /** Closes the browser and opens it again: the session is gone, a "remember me" cookie is still there. */
     void restart() {
-        cookies.getCookieStore().getCookies().stream()
+        List.copyOf(cookies.getCookieStore().getCookies()).stream()
                 .filter(cookie -> cookie.getName().equals("JSESSIONID"))
                 .forEach(cookie -> cookies.getCookieStore().remove(URI.create(shop.url("/")), cookie));
     }
