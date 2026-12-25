@@ -1,0 +1,23 @@
+{
+  "name": "sanity-whatsapp-alerts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Sanity Function that sends approved WhatsApp templates when documents change",
+  "homepage": "https://arabybot.com/integrations/sanity",
+  "repository": { "type": "git", "url": "git+https://github.com/arabybot/sanity-whatsapp-alerts.git" },
+  "author": "ArabyBot <support@arabybot.com>",
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node --test test/function.test.ts",
+    "test:cli": "node --test --test-concurrency=1 test/cli.test.mjs",
+    "types": "tsc"
+  },
+  "devDependencies": {
+    "@sanity/blueprints": "latest",
+    "@types/node": "^24.0.0",
+    "sanity": "latest",
+    "typescript": "^5.9.0"
+  }
+}

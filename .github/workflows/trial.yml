@@ -1,0 +1,27 @@
+name: trial
+on:
+  push:
+    branches: [sanity-trial]
+permissions:
+  contents: write
+jobs:
+  try:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: {node-version: 24}
+      - run: |
+          set +e; mkdir -p /tmp/rep
+          npm install --no-audit --no-fund > /tmp/rep/install.txt 2>&1
+          npm test > /tmp/rep/unit.txt 2>&1; echo "exit $?" >> /tmp/rep/unit.txt
+          npm run types > /tmp/rep/types.txt 2>&1; echo "exit $?" >> /tmp/rep/types.txt
+          npx sanity --version > /tmp/rep/cli.txt 2>&1
+          npm run test:cli >> /tmp/rep/cli.txt 2>&1; echo "exit $?" >> /tmp/rep/cli.txt
+          npx sanity functions test story-is-live --event create --data '{"_id":"x","_rev":"r","_type":"post","title":"T","slug":{"current":"s"}}' > /tmp/rep/raw.txt 2>&1; echo "exit $?" >> /tmp/rep/raw.txt
+          npx sanity blueprints plan > /tmp/rep/plan.txt 2>&1; echo "exit $?" >> /tmp/rep/plan.txt
+      - if: always()
+        run: |
+          git checkout -q --orphan rep; git rm -rfq --cached .; mkdir -p out; cp /tmp/rep/* out/
+          git add -f out; git -c user.name=t -c user.email=t@users.noreply.github.com commit -qm report; git push -qf origin rep:sanity-report
