@@ -1,0 +1,25 @@
+{
+  "name": "@arabybot/ai-sdk",
+  "version": "1.0.0",
+  "description": "WhatsApp tools for the AI SDK: send approved templates and replies over the official WhatsApp Business API, to the people you allow",
+  "keywords": ["ai-sdk", "ai", "ai-agents", "tools", "whatsapp", "whatsapp-business-api", "whatsapp-templates", "messaging", "arabic", "arabybot"],
+  "homepage": "https://arabybot.com/integrations/ai-sdk?lang=en",
+  "repository": { "type": "git", "url": "git+https://github.com/arabybot/ai-sdk-whatsapp.git" },
+  "bugs": "https://github.com/arabybot/ai-sdk-whatsapp/issues",
+  "author": "ArabyBot <support@arabybot.com>",
+  "license": "MIT",
+  "type": "module",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "exports": { ".": { "types": "./index.d.ts", "default": "./index.js" } },
+  "files": ["index.js", "index.d.ts"],
+  "sideEffects": false,
+  "engines": { "node": ">=20.3" },
+  "scripts": {
+    "test": "node --test test/tools.test.js",
+    "types": "tsc -p test"
+  },
+  "dependencies": { "@arabybot/sdk": "^1.0.1" },
+  "peerDependencies": { "ai": "^5.0.0 || ^6.0.0 || ^7.0.0", "zod": "^3.25.76 || ^4.1.8" },
+  "devDependencies": { "@types/node": "^24.0.0", "ai": "^7.0.0", "typescript": "^5.0.0", "zod": "^4.1.8" }
+}
