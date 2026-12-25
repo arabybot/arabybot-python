@@ -1,0 +1,36 @@
+
+> sanity-whatsapp-alerts@1.0.0 test
+> node --test test/function.test.ts
+
+WhatsApp: 2 of 2 sent, template story_is_live
+✔ the team gets the template, one message a phone (36.876733ms)
+WhatsApp: 1 of 1 sent, template booking_confirmed
+No phone on the document, so no WhatsApp message
+No phone on the document, so no WhatsApp message
+1 of the phones on the document left out: write them with the country code
+✔ the phone on the document wins over the team (5.450769ms)
+✔ a document without a phone writes to nobody, not to the team (0.910487ms)
+WhatsApp: 1 of 1 sent, template story_is_live
+✔ the same phone twice is one message (5.336907ms)
+WhatsApp: 1 of 1 sent, template story_is_live
+WhatsApp: 1 of 1 sent, template story_is_live
+WhatsApp: 1 of 1 sent, template story_is_live
+✔ the same revision twice keeps its reference, a new revision has its own (10.877424ms)
+WhatsApp: 1 of 1 sent, template story_is_live
+✔ variables fit in a template (2.693015ms)
+WhatsApp: 1 of 1 sent, template story_is_live
+✔ a busy moment is asked again with the same reference (3009.87383ms)
+WhatsApp: 1 of 2 sent, template story_is_live
+✔ a refusal is not asked again, and the error hides the phone (3.872749ms)
+✔ a missing key, template or revision says what to do (0.430753ms)
+✔ a list of customers is refused (0.414002ms)
+✔ phones (0.117449ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3235.074154
+exit 0

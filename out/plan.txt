@@ -1,0 +1,3 @@
+ ›   Error: No API token found.
+ ›   Try this: Run `npx @sanity/cli login` to authenticate.
+exit 2

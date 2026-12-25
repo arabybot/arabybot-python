@@ -1,0 +1,12 @@
+- Executing function...
+[31m✖[39m Function execution failed.
+ ›   Error: Error: ARABYBOT_SEND_KEY is missing. Add it with: npx sanity 
+ ›   functions env add <function> ARABYBOT_SEND_KEY <key>
+ ›       at handler (/home/runner/work/arabybot-python/arabybot-python/function
+ ›   s/whatsapp-alert/.build/function-story-is-live/index.ts:71:11)
+ ›       at process.<anonymous> 
+ ›   (file:///home/runner/work/arabybot-python/arabybot-python/node_modules/@sa
+ ›   nity/runtime-cli/dist/utils/functions/child-process-wrapper.js:104:26)
+ ›       at process.processTicksAndRejections 
+ ›   (node:internal/process/task_queues:104:5)
+exit 2
