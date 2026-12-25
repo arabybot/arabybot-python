@@ -1,0 +1,23 @@
+- hosts: localhost
+  gather_facts: false
+  tasks:
+    - name: Check mode sends nothing
+      community.general.arabybot_message:
+        api_key: abk_wrong
+        to: "201001234567"
+        template: deployment_finished
+        variables: [web1, 1.0]
+      check_mode: true
+      register: dry
+    - ansible.builtin.assert:
+        that: [dry is changed, dry.message_id is not defined]
+    - name: The API refuses a wrong key
+      community.general.arabybot_message:
+        api_key: abk_wrong
+        to: "201001234567"
+        text: Hello
+      ignore_errors: true
+      register: wrong
+    - ansible.builtin.debug: { var: wrong }
+    - ansible.builtin.assert:
+        that: [wrong is failed, wrong.error_code == "INVALID_KEY"]

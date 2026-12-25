@@ -1,0 +1,50 @@
+name: Ansible trial
+on:
+  push:
+    branches: [ansible-trial]
+permissions:
+  contents: write
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: { path: mine }
+      - uses: actions/checkout@v5
+        with: { repository: ansible-collections/community.general, path: ansible_collections/community/general, fetch-depth: 1 }
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.13' }
+      - name: look
+        run: |
+          mkdir -p /tmp/r; set +e
+          pip install -q nox antsibull-nox ansible-core 2>&1 | tail -1
+          C=$PWD/ansible_collections/community/general
+          cp -r mine/new/. $C/
+          cd $C
+          python - <<'P'
+          t = open(".github/BOTMETA.yml").read()
+          a = "  $modules/archive.py:\n"
+          assert t.count(a) == 1
+          new = "  $modules/arabybot_message.py:\n    maintainers: arabyhost\n"
+          t = t.replace(a, new + a)
+          open(".github/BOTMETA.yml", "w").write(t)
+          P
+          git -c user.name=t -c user.email=t@example.com add -A
+          git -c user.name=t -c user.email=t@example.com commit -qm new
+          nox -Re formatters > /tmp/r/format.txt 2>&1; echo "formatters exit $?" | tee -a /tmp/r/sum.txt
+          git diff > /tmp/r/format.diff
+          cp plugins/modules/arabybot_message.py tests/unit/plugins/modules/test_arabybot_message.py /tmp/r/
+          git -c user.name=t -c user.email=t@example.com commit -qam formatted
+          nox -l > /tmp/r/sessions.txt 2>&1
+          for s in codeqa typing yamllint docs-check license-check extra-checks botmeta; do nox -Re $s > /tmp/r/$s.txt 2>&1; echo "$s exit $?" | tee -a /tmp/r/sum.txt; done
+          nox -Re ansible-test-sanity-devel -- plugins/modules/arabybot_message.py tests/unit/plugins/modules/test_arabybot_message.py .github/BOTMETA.yml > /tmp/r/sanity.txt 2>&1; echo "sanity exit $?" | tee -a /tmp/r/sum.txt
+          nox -Re ansible-test-units-devel -- tests/unit/plugins/modules/test_arabybot_message.py > /tmp/r/units.txt 2>&1; echo "units exit $?" | tee -a /tmp/r/sum.txt
+          nox -Re ansible-test-units-2.19 -- tests/unit/plugins/modules/test_arabybot_message.py > /tmp/r/units219.txt 2>&1; echo "units 2.19 exit $?" | tee -a /tmp/r/sum.txt
+          cd $GITHUB_WORKSPACE
+          ANSIBLE_COLLECTIONS_PATH=$PWD ansible-playbook mine/play.yml > /tmp/r/play.txt 2>&1; echo "play exit $?" | tee -a /tmp/r/sum.txt
+          ANSIBLE_COLLECTIONS_PATH=$PWD ansible-doc community.general.arabybot_message > /tmp/r/doc.txt 2>&1
+          exit 0
+      - if: always()
+        run: |
+          cd /tmp/r && git init -q -b p && git add -A && git -c user.name=t -c user.email=t@example.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" p:ansible-report
