@@ -1,0 +1,7 @@
+nox > Running session typing
+nox > uv binary not found.
+nox > Creating virtual environment (virtualenv) using python in .nox/typing
+nox > python -m pip install mypy 'ansible-core>=2.19.0' pytest -r tests/unit/requirements.txt cryptography dnspython lxml-stubs types-mock types-paramiko types-passlib types-psutil types-PyYAML types-requests -U
+nox > cd /home/runner/work/arabybot-python/arabybot-python/ansible_collections/community/general/.nox/typing/collection-root
+nox > mypy --config-file /home/runner/work/arabybot-python/arabybot-python/ansible_collections/community/general/.mypy.ini --namespace-packages --explicit-package-bases --output json ansible_collections/community/general
+nox > Session typing was successful in 21 seconds.

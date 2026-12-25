@@ -1,0 +1,10 @@
+nox > Running session docs-check
+nox > uv binary not found.
+nox > Creating virtual environment (virtualenv) using python in .nox/docs-check
+nox > python -m pip install antsibull-docs ansible-core antsibull-docutils -U
+nox > python /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/antsibull_nox/data/rst-extra.py --data /home/runner/work/arabybot-python/arabybot-python/ansible_collections/community/general/.nox/docs-check/tmp/rst-extra-data.json
+nox > python /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/antsibull_nox/data/get-package-versions.py --data /home/runner/work/arabybot-python/arabybot-python/ansible_collections/community/general/.nox/docs-check/tmp/get-package-versions-data.json
+nox > Detected antsibull-docs version 2.30.0
+nox > cd /tmp/antsibull-nox-docs-check-collection-root-w7981h6h/ansible_collections/community/general
+nox > antsibull-docs lint-collection-docs --plugin-docs --skip-rstcheck . --validate-collection-refs all --check-extra-docs-refs --message-format json
+nox > Session docs-check was successful in 16 seconds.

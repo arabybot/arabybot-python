@@ -1,0 +1,6 @@
+nox > Running session botmeta
+nox > uv binary not found.
+nox > Creating virtual environment (virtualenv) using python in .nox/botmeta
+nox > python -m pip install PyYAML pydantic -U
+nox > python tests/sanity/extra/botmeta.py
+nox > Session botmeta was successful in 3 seconds.

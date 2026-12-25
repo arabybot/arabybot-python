@@ -1,0 +1,6 @@
+nox > Running session extra-checks
+nox > uv binary not found.
+nox > /opt/hostedtoolcache/Python/3.13.18/x64/bin/python /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/antsibull_nox/data/no-unwanted-files.py --data /home/runner/work/arabybot-python/arabybot-python/ansible_collections/community/general/.nox/extra-checks/tmp/no-unwanted-files-data.json
+nox > /opt/hostedtoolcache/Python/3.13.18/x64/bin/python /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/antsibull_nox/data/action-groups.py --data /home/runner/work/arabybot-python/arabybot-python/ansible_collections/community/general/.nox/extra-checks/tmp/action-groups-data.json
+nox > /opt/hostedtoolcache/Python/3.13.18/x64/bin/python /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/antsibull_nox/data/no-trailing-whitespace.py --data /home/runner/work/arabybot-python/arabybot-python/ansible_collections/community/general/.nox/extra-checks/tmp/no-trailing-whitespace-data.json
+nox > Session extra-checks was successful.

@@ -1,0 +1,155 @@
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/ansible/_internal/_ssh/_ssh_agent.py:17: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+> MODULE [1mcommunity.general.arabybot_message[0m (/home/runner/work/arabybot-python/arabybot-python/ansible_collections/community/general/plugins/modules/arabybot_message.py)
+
+  Sends an approved WhatsApp template, or a text, from a WhatsApp
+  Business number that is connected to ArabyBot
+  <https://arabybot.com/?lang=en>.
+  WhatsApp accepts a text only within 24 hours of the recipient's last
+  message to the number. A template is accepted at any time, which
+  makes it the one to use for alerts and reports.
+
+[1mOPTIONS[0m (red indicates it is required):
+
+   [1mapi_key[0m  The send key of the ArabyBot account.
+        type: str
+
+   buttons  Values of the variable buttons of the template, in their
+            order.
+            Only used with `template'.
+        default: null
+        elements: str
+        type: list
+
+   header  Value of the header of the template. This is the URL of the
+           image, video, or document, or the text of the variable in
+           the header.
+           Only used with `template'.
+        default: null
+        type: str
+
+   language  Language of the template, for example `ar' or `en'.
+             Only used with `template'.
+        default: null
+        type: str
+
+   reference  A name for this message, up to 100 characters.
+              A message with the same reference is sent only once, so
+              a play can be run again without repeating the message.
+        default: null
+        type: str
+
+   sender  The number to send from, if more than one is connected to
+           the account.
+           Without it the default number of the account is used.
+        default: null
+        type: str
+
+   template  Name of an approved template.
+             Exactly one of `template' and `text' is required.
+        default: null
+        type: str
+
+   text    Text of the message, up to 4096 characters.
+           Exactly one of `template' and `text' is required.
+        default: null
+        type: str
+
+   timeout  Time to wait for an answer, in seconds.
+        default: 30
+        type: int
+
+   [1mto[0m      Telephone number of the recipient with its country code,
+           for example `201001234567'.
+        type: str
+
+   variables  Values of the variables in the body of the template, in
+              their order.
+              Only used with `template'.
+        default: null
+        elements: str
+        type: list
+
+[1mATTRIBUTES:[0m
+
+        [4mcheck_mode:[0m
+        description: Can run in `check_mode' and return changed status prediction without
+          modifying target.
+        details:
+        - Nothing is sent in check mode.
+        support: full
+
+        [4mdiff_mode:[0m
+        description: Returns details on what has changed (or possibly needs changing in `check_mode'),
+          when in diff mode.
+        support: none
+
+[1mNOTES:[0m
+      * The module contacts the API from the host it runs on.
+        Use `delegate_to=localhost' to send from the control
+        node.
+
+[1mSEE ALSO:[0m
+      * ArabyBot send API
+           Reference of the API used by this module.
+           https://arabybot.com/developers?lang=en
+
+[1mAUTHOR[0m: ArabyBot (@arabyhost)
+
+[1mEXAMPLES:[0m
+- name: Tell the team that the deployment has finished
+  community.general.arabybot_message:
+    api_key: "{{ arabybot_api_key }}"
+    to: "201001234567"
+    template: deployment_finished
+    language: en
+    variables:
+      - "{{ inventory_hostname }}"
+      - "{{ app_version }}"
+  delegate_to: localhost
+
+- name: Send the message once for each version, however often the play runs
+  community.general.arabybot_message:
+    api_key: "{{ arabybot_api_key }}"
+    to: "201001234567"
+    template: deployment_finished
+    language: en
+    variables:
+      - "{{ inventory_hostname }}"
+      - "{{ app_version }}"
+    reference: "deploy-{{ inventory_hostname }}-{{ app_version }}"
+  delegate_to: localhost
+
+- name: Answer someone who has written to the number in the last 24 hours
+  community.general.arabybot_message:
+    api_key: "{{ arabybot_api_key }}"
+    to: "201001234567"
+    text: The backup of {{ inventory_hostname }} is complete.
+  delegate_to: localhost
+
+[1mRETURN VALUES:[0m
+
+   duplicate  Whether a message with the same `reference' had already
+              been sent, so that nothing was sent now.
+        returned: success and not in check mode
+        sample: false
+        type: bool
+
+   error_code  Code of the error in the answer of the API.
+        returned: failure, when the API gave one
+        sample: TEMPLATE_NOT_FOUND
+        type: str
+
+   message_id  The ID of the message, with which its delivery can be
+               followed in the API.
+        returned: success and not in check mode
+        sample: 48213
+        type: int
+
+   status  State of the message when the API answered.
+           `accepted' means that WhatsApp has taken the message, and
+           `queued' that it waits for its turn.
+        returned: success and not in check mode
+        sample: accepted
+        type: str
+

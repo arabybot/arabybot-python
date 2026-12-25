@@ -1,0 +1,49 @@
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/ansible/_internal/_ssh/_ssh_agent.py:17: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+[WARNING]: No inventory was parsed, only implicit localhost is available
+[WARNING]: provided hosts list is empty, only localhost is available. Note that the implicit localhost does not match 'all'
+
+PLAY [localhost] ***************************************************************
+
+TASK [Check mode sends nothing] ************************************************
+changed: [localhost]
+
+TASK [ansible.builtin.assert] **************************************************
+ok: [localhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [The API refuses a wrong key] *********************************************
+[ERROR]: Task failed: Module failed: The message was not sent (HTTP status 401): The API key is wrong or was revoked. Create one under Developer Tools.
+Origin: /home/runner/work/arabybot-python/arabybot-python/mine/play.yml:14:7
+
+12     - ansible.builtin.assert:
+13         that: [dry is changed, dry.message_id is not defined]
+14     - name: The API refuses a wrong key
+         ^ column 7
+
+fatal: [localhost]: FAILED! => {"changed": false, "error_code": "INVALID_KEY", "msg": "The message was not sent (HTTP status 401): The API key is wrong or was revoked. Create one under Developer Tools."}
+...ignoring
+
+TASK [ansible.builtin.debug] ***************************************************
+ok: [localhost] => {
+    "wrong": {
+        "ansible_parsed": true,
+        "changed": false,
+        "error_code": "INVALID_KEY",
+        "exception": "(traceback unavailable)",
+        "failed": true,
+        "msg": "The message was not sent (HTTP status 401): The API key is wrong or was revoked. Create one under Developer Tools."
+    }
+}
+
+TASK [ansible.builtin.assert] **************************************************
+ok: [localhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=5    changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=1   
+

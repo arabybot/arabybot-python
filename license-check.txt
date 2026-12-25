@@ -1,0 +1,21 @@
+nox > Running session license-check
+nox > uv binary not found.
+nox > Creating virtual environment (virtualenv) using python in .nox/license-check
+nox > python -m pip install 'reuse[charset-normalizer]' -U
+nox > reuse lint
+# SUMMARY
+
+* Bad licenses: 0
+* Deprecated licenses: 0
+* Licenses without file extension: 0
+* Missing licenses: 0
+* Unused licenses: 0
+* Used licenses: BSD-2-Clause, GPL-3.0-or-later, MIT
+* Read errors: 0
+* Invalid SPDX License Expressions: 0
+* Files with copyright information: 3119 / 3119
+* Files with license information: 3119 / 3119
+
+Congratulations! Your project is compliant with version 3.3 of the REUSE Specification :-)
+nox > /opt/hostedtoolcache/Python/3.13.18/x64/bin/python /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/antsibull_nox/data/license-check.py --data /home/runner/work/arabybot-python/arabybot-python/ansible_collections/community/general/.nox/license-check/tmp/license-check-data.json
+nox > Session license-check was successful in 3 seconds.

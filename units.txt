@@ -1,0 +1,1704 @@
+nox > Running session ansible-test-units-devel-3.10
+nox > uv binary not found.
+nox > Creating virtual environment (virtualenv) using python in .nox/ansible-test-units-devel-3-10
+nox > python -m pip install https://github.com/ansible/ansible/archive/devel.tar.gz -U
+nox > cd /tmp/antsibull-nox-ansible-test-units-devel-3.10-collection-root-3lzub931/ansible_collections/community/general
+nox > ansible-test env --dump --show -v --color no
+Configured locale: en_US.UTF-8
+Run command: docker -v
+Detected "docker" container runtime version: Docker version 29.4.2, build 055a478
+Run command: docker info --format '{{ json . }}'
+Run command: docker version --format '{{ json . }}'
+Container runtime: docker client=29.4.2 server=29.4.2 cgroup=v2
+ansible:
+  version: 2.23.0.dev0
+container_id: None
+docker:
+  executable: /usr/bin/docker
+git: None
+interpreters:
+  3.13: /home/runner/work/arabybot-python/arabybot-python/ansible_collections/community/general/.nox/ansible-test-units-devel-3-10/bin/python
+  3.14: /usr/bin/python3.14
+location:
+  cwd: /tmp/antsibull-nox-ansible-test-units-devel-3.10-collection-root-3lzub931/ansible_collections/community/general
+  pwd: /tmp/antsibull-nox-ansible-test-units-devel-3.10-collection-root-3lzub931/ansible_collections/community/general
+platform:
+  datetime: 2026-12-25T08:17:00Z
+  platform: Linux-7.0.0-1024-azure-x86_64-with-glibc2.43
+  uname:
+    - Linux
+    - runnervmee2he
+    - 7.0.0-1024-azure
+    - #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026
+    - x86_64
+    - 
+python:
+  executable: /home/runner/work/arabybot-python/arabybot-python/ansible_collections/community/general/.nox/ansible-test-units-devel-3-10/bin/python
+  version: 3.13.18
+nox > ansible-test units --color no -v --docker --python 3.10 tests/unit/plugins/modules/test_arabybot_message.py
+Configured locale: en_US.UTF-8
+Loaded configuration: tests/config.yml
+Run command: docker -v
+Detected "docker" container runtime version: Docker version 29.4.2, build 055a478
+Run command: docker info --format '{{ json . }}'
+Run command: docker version --format '{{ json . }}'
+Container runtime: docker client=29.4.2 server=29.4.2 cgroup=v2
+Assuming Docker is available on localhost.
+Run command: docker image inspect quay.io/ansible/default-test-container:v2.23-3
+Run command: docker image inspect quay.io/ansible/ansible-test-utility-container:3.7.0
+Run command: docker run --volume /sys/fs/cgroup:/probe:ro --name ansible-test-probe-cKf5oIQ7 --rm quay.io/ansible/ansible-test-utility-container:3.7.0 sh -c 'audit-status && cat /proc/sys/fs/nr_open && ulimit -Hn && (cat /proc/1/loginuid; echo) && echo "-" && cat /proc/1/cgroup && echo "-" && cat /proc/1/mountinfo'
+Container host audit status: EPERM (-1)
+Container host max open files: 65536
+Container loginuid: 4294967295 (not set)
+Starting new "ansible-test-controller-cKf5oIQ7" container.
+Run command: docker run --tmpfs /tmp:exec --tmpfs /run:exec --tmpfs /run/lock --volume /var/run/docker.sock:/var/run/docker.sock --cgroupns private -dt --ulimit nofile=10240 --name ansible-test-controller-cKf5oIQ7 quay.io/ansible/default-test-container:v2.23-3 sh -c 'env sleep 60 ; exec /sbin/init'
+Adding "ansible-test-controller-cKf5oIQ7" to container database.
+Run command: docker container inspect ansible-test-controller-cKf5oIQ7
+Run command: docker run --pid host --privileged --name ansible-test-init-controller-cKf5oIQ7 --rm quay.io/ansible/ansible-test-utility-container:3.7.0 nsenter -t 4246 -m -p sh -c 'mount -o remount,rw /sys/fs/cgroup/ && pkill sleep'
+Stream command with data: docker exec -i ansible-test-controller-cKf5oIQ7 /bin/sh
+Bootstrapping Python 3.10 at: /usr/bin/python3.10
+Bootstrapping Python 3.15 at: /usr/bin/python3.15
+Detected PowerShell 7.6 at: /usr/local/bin/pwsh7.6
+Scanning collection root: /tmp/antsibull-nox-ansible-test-units-devel-3.10-collection-root-3lzub931/ansible_collections
+Including collection: community.general (3512 files)
+Including collection: community.internal_test_tools (113 files)
+Including collection: community.library_inventory_filtering_v1 (73 files)
+Creating a payload archive containing 4756 files...
+Created a 4460570 byte payload archive containing 4756 files in 0 seconds.
+Run command with stdin: docker exec -i ansible-test-controller-cKf5oIQ7 tar oxzf - -C /root
+Creating container database.
+Run command: docker exec ansible-test-controller-cKf5oIQ7 mkdir -p /root/ansible_collections/community/general/tests/output/junit /root/ansible_collections/community/general/tests/output/coverage
+Run command: docker exec ansible-test-controller-cKf5oIQ7 chmod 777 /root/ansible_collections/community/general/tests/output/junit /root/ansible_collections/community/general/tests/output/coverage
+Run command: docker exec ansible-test-controller-cKf5oIQ7 chmod 755 /root
+Run command: docker exec ansible-test-controller-cKf5oIQ7 useradd pytest --create-home
+Stream command: docker exec ansible-test-controller-cKf5oIQ7 /usr/bin/env ANSIBLE_TEST_CONTENT_ROOT=/root/ansible_collections/community/general LC_ALL=en_US.UTF-8 /usr/bin/python3.15 /root/ansible/bin/ansible-test units -v --containers '{}' --requirements-mode only --truncate 0 --color no --host-path tests/output/.tmp/host-khtccen1 --metadata tests/output/.tmp/metadata-ysnpf9g2.json -- tests/unit/plugins/modules/test_arabybot_message.py
+Configured locale: en_US.UTF-8
+Parsing container database.
+Installing requirements for Python 3.10
+Stream command with data: /usr/bin/python3.10
+Execute command: /usr/bin/python3.10 /tmp/ansible-test-ahpjucfr-pip.py install --disable-pip-version-check -r requirements/units.txt -c requirements/constraints.txt
+Execute command: /usr/bin/python3.10 /tmp/ansible-test-ahpjucfr-pip.py install --disable-pip-version-check -r tests/unit/requirements.txt -c requirements/constraints.txt
+Collecting python-memcached (from -r tests/unit/requirements.txt (line 7))
+  Downloading python_memcached-1.62-py2.py3-none-any.whl.metadata (2.3 kB)
+Collecting redis (from -r tests/unit/requirements.txt (line 10))
+  Downloading redis-8.1.0-py3-none-any.whl.metadata (16 kB)
+Collecting linode_api4 (from -r tests/unit/requirements.txt (line 14))
+  Downloading linode_api4-5.49.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting python-gitlab (from -r tests/unit/requirements.txt (line 17))
+  Downloading python_gitlab-8.6.0-py3-none-any.whl.metadata (8.5 kB)
+Collecting PyGithub (from -r tests/unit/requirements.txt (line 18))
+  Downloading pygithub-2.11.0-py3-none-any.whl.metadata (3.9 kB)
+Collecting httmock (from -r tests/unit/requirements.txt (line 19))
+  Downloading httmock-1.4.0-py3-none-any.whl.metadata (2.4 kB)
+Collecting pynacl (from -r tests/unit/requirements.txt (line 20))
+  Downloading pynacl-1.6.2-cp38-abi3-manylinux_2_34_x86_64.whl.metadata (10.0 kB)
+Collecting lxml (from -r tests/unit/requirements.txt (line 23))
+  Downloading lxml-6.2.1-cp310-cp310-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (4.6 kB)
+Collecting semantic_version (from -r tests/unit/requirements.txt (line 24))
+  Downloading semantic_version-2.10.0-py2.py3-none-any.whl.metadata (9.7 kB)
+Collecting datadog-api-client>=1.0.0b3 (from -r tests/unit/requirements.txt (line 27))
+  Downloading datadog_api_client-2.64.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting dnsimple>=2 (from -r tests/unit/requirements.txt (line 30))
+  Downloading dnsimple-2.15.0-py3-none-any.whl.metadata (5.5 kB)
+Collecting dnspython (from -r tests/unit/requirements.txt (line 33))
+  Downloading dnspython-2.8.0-py3-none-any.whl.metadata (5.7 kB)
+Collecting elastic-apm (from -r tests/unit/requirements.txt (line 43))
+  Downloading elastic_apm-6.26.3-py2.py3-none-any.whl.metadata (3.8 kB)
+Collecting python-nomad>=2.0.0 (from -r tests/unit/requirements.txt (line 49))
+  Downloading python_nomad-2.1.0-py3-none-any.whl.metadata (6.3 kB)
+Collecting python-jenkins>=0.4.12 (from -r tests/unit/requirements.txt (line 52))
+  Downloading python_jenkins-1.8.3-py3-none-any.whl.metadata (3.7 kB)
+Collecting jsonpatch (from -r tests/unit/requirements.txt (line 55))
+  Downloading jsonpatch-1.46-py3-none-any.whl.metadata (4.7 kB)
+Collecting paramiko>=3.0.0 (from -r tests/unit/requirements.txt (line 58))
+  Downloading paramiko-5.1.0-py3-none-any.whl.metadata (3.8 kB)
+Collecting passlib[argon2] (from -r tests/unit/requirements.txt (line 46))
+  Downloading passlib-1.9.6-py3-none-any.whl.metadata (3.8 kB)
+Collecting async-timeout>=4.0.3 (from redis->-r tests/unit/requirements.txt (line 10))
+  Downloading async_timeout-5.0.1-py3-none-any.whl.metadata (5.1 kB)
+Collecting requests (from linode_api4->-r tests/unit/requirements.txt (line 14))
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting polling (from linode_api4->-r tests/unit/requirements.txt (line 14))
+  Downloading polling-0.3.2.tar.gz (5.2 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting deprecated (from linode_api4->-r tests/unit/requirements.txt (line 14))
+  Downloading deprecated-1.3.1-py2.py3-none-any.whl.metadata (5.9 kB)
+Collecting requests-toolbelt>=1.0.0 (from python-gitlab->-r tests/unit/requirements.txt (line 17))
+  Downloading requests_toolbelt-1.0.0-py2.py3-none-any.whl.metadata (14 kB)
+Collecting pyjwt>=2.4.0 (from pyjwt[crypto]>=2.4.0->PyGithub->-r tests/unit/requirements.txt (line 18))
+  Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+Collecting urllib3>=1.26.0 (from PyGithub->-r tests/unit/requirements.txt (line 18))
+  Downloading urllib3-2.8.1-py3-none-any.whl.metadata (6.9 kB)
+Collecting cffi>=2.0.0 (from pynacl->-r tests/unit/requirements.txt (line 20))
+  Downloading cffi-2.1.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+Collecting certifi (from datadog-api-client>=1.0.0b3->-r tests/unit/requirements.txt (line 27))
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting python-dateutil (from datadog-api-client>=1.0.0b3->-r tests/unit/requirements.txt (line 27))
+  Downloading python_dateutil-3.0.0-py2.py3-none-any.whl.metadata (8.2 kB)
+Collecting omitempty<0.2.0,>=0.1.1 (from dnsimple>=2->-r tests/unit/requirements.txt (line 30))
+  Downloading omitempty-0.1.1.tar.gz (2.7 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting charset_normalizer<4,>=2 (from requests->linode_api4->-r tests/unit/requirements.txt (line 14))
+  Downloading charset_normalizer-3.5.3-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting idna<4,>=2.5 (from requests->linode_api4->-r tests/unit/requirements.txt (line 14))
+  Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+Collecting wrapt!=1.15.0,>=1.14.1 (from elastic-apm->-r tests/unit/requirements.txt (line 43))
+  Downloading wrapt-2.5.2-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (7.6 kB)
+Collecting ecs_logging (from elastic-apm->-r tests/unit/requirements.txt (line 43))
+  Downloading ecs_logging-2.3.0-py3-none-any.whl.metadata (2.8 kB)
+Collecting argon2-cffi>=18.2.0 (from passlib[argon2]->-r tests/unit/requirements.txt (line 46))
+  Downloading argon2_cffi-25.1.0-py3-none-any.whl.metadata (4.1 kB)
+Collecting pbr>=0.8.2 (from python-jenkins>=0.4.12->-r tests/unit/requirements.txt (line 52))
+  Downloading pbr-7.1.3-py2.py3-none-any.whl.metadata (4.1 kB)
+Collecting multi-key-dict (from python-jenkins>=0.4.12->-r tests/unit/requirements.txt (line 52))
+  Downloading multi_key_dict-2.0.4-py3-none-any.whl.metadata (2.2 kB)
+Collecting jsonpointer>=3.8 (from jsonpatch->-r tests/unit/requirements.txt (line 55))
+  Downloading jsonpointer-3.13-py3-none-any.whl.metadata (2.7 kB)
+Collecting bcrypt>=3.2 (from paramiko>=3.0.0->-r tests/unit/requirements.txt (line 58))
+  Downloading bcrypt-5.1.0-cp39-abi3-manylinux_2_34_x86_64.whl.metadata (6.2 kB)
+Collecting cryptography>=3.3 (from paramiko>=3.0.0->-r tests/unit/requirements.txt (line 58))
+  Downloading cryptography-51.0.1-cp39-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+Collecting invoke>=2.0 (from paramiko>=3.0.0->-r tests/unit/requirements.txt (line 58))
+  Downloading invoke-3.0.3-py3-none-any.whl.metadata (3.2 kB)
+Collecting argon2-cffi-bindings (from argon2-cffi>=18.2.0->passlib[argon2]->-r tests/unit/requirements.txt (line 46))
+  Downloading argon2_cffi_bindings-26.2.0-cp310-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (7.6 kB)
+Collecting pycparser (from cffi>=2.0.0->pynacl->-r tests/unit/requirements.txt (line 20))
+  Downloading pycparser-3.11-py3-none-any.whl.metadata (8.2 kB)
+Collecting setuptools (from pbr>=0.8.2->python-jenkins>=0.4.12->-r tests/unit/requirements.txt (line 52))
+  Using cached setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+Collecting six>=1.6 (from python-dateutil->datadog-api-client>=1.0.0b3->-r tests/unit/requirements.txt (line 27))
+  Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting tzdata (from python-dateutil->datadog-api-client>=1.0.0b3->-r tests/unit/requirements.txt (line 27))
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Downloading python_memcached-1.62-py2.py3-none-any.whl (15 kB)
+Downloading redis-8.1.0-py3-none-any.whl (560 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 560.6/560.6 kB 43.5 MB/s  0:00:00
+Downloading linode_api4-5.49.0-py3-none-any.whl (161 kB)
+Downloading python_gitlab-8.6.0-py3-none-any.whl (159 kB)
+Downloading pygithub-2.11.0-py3-none-any.whl (473 kB)
+Downloading httmock-1.4.0-py3-none-any.whl (4.8 kB)
+Downloading pynacl-1.6.2-cp38-abi3-manylinux_2_34_x86_64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 110.1 MB/s  0:00:00
+Downloading lxml-6.2.1-cp310-cp310-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (5.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 158.3 MB/s  0:00:00
+Downloading semantic_version-2.10.0-py2.py3-none-any.whl (15 kB)
+Downloading datadog_api_client-2.64.0-py3-none-any.whl (12.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.1/12.1 MB 150.9 MB/s  0:00:00
+Downloading dnsimple-2.15.0-py3-none-any.whl (46 kB)
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading charset_normalizer-3.5.3-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+Downloading idna-3.22-py3-none-any.whl (70 kB)
+Downloading urllib3-2.8.1-py3-none-any.whl (137 kB)
+Downloading dnspython-2.8.0-py3-none-any.whl (331 kB)
+Downloading elastic_apm-6.26.3-py2.py3-none-any.whl (353 kB)
+Downloading passlib-1.9.6-py3-none-any.whl (307 kB)
+Downloading python_nomad-2.1.0-py3-none-any.whl (37 kB)
+Downloading python_jenkins-1.8.3-py3-none-any.whl (29 kB)
+Downloading jsonpatch-1.46-py3-none-any.whl (25 kB)
+Downloading paramiko-5.1.0-py3-none-any.whl (211 kB)
+Downloading argon2_cffi-25.1.0-py3-none-any.whl (14 kB)
+Downloading async_timeout-5.0.1-py3-none-any.whl (6.2 kB)
+Downloading bcrypt-5.1.0-cp39-abi3-manylinux_2_34_x86_64.whl (265 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading cffi-2.1.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (218 kB)
+Downloading cryptography-51.0.1-cp39-abi3-manylinux_2_34_x86_64.whl (5.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.0/5.0 MB 182.7 MB/s  0:00:00
+Downloading invoke-3.0.3-py3-none-any.whl (160 kB)
+Downloading jsonpointer-3.13-py3-none-any.whl (10 kB)
+Downloading pbr-7.1.3-py2.py3-none-any.whl (136 kB)
+Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+Downloading requests_toolbelt-1.0.0-py2.py3-none-any.whl (54 kB)
+Downloading wrapt-2.5.2-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (231 kB)
+Downloading argon2_cffi_bindings-26.2.0-cp310-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (26 kB)
+Downloading deprecated-1.3.1-py2.py3-none-any.whl (11 kB)
+Downloading ecs_logging-2.3.0-py3-none-any.whl (14 kB)
+Downloading multi_key_dict-2.0.4-py3-none-any.whl (10 kB)
+Downloading pycparser-3.11-py3-none-any.whl (51 kB)
+Downloading python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
+Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Using cached setuptools-84.2.1-py3-none-any.whl (876 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Building wheels for collected packages: omitempty, polling
+  Building wheel for omitempty (pyproject.toml): started
+  Building wheel for omitempty (pyproject.toml): finished with status 'done'
+  Created wheel for omitempty: filename=omitempty-0.1.1-py3-none-any.whl size=3291 sha256=e680cbcf587819a2fb79499031b3c753e9fc6780c39b6e7845755245cafe7651
+  Stored in directory: /root/.cache/pip/wheels/66/36/ff/3a73bc120606db257eac7918184c1763edc05b412cc6dfcee2
+  Building wheel for polling (pyproject.toml): started
+  Building wheel for polling (pyproject.toml): finished with status 'done'
+  Created wheel for polling: filename=polling-0.3.2-py3-none-any.whl size=4180 sha256=ad4e2f0f06814de2fd32e60d3f6e68d01d23c24a1392540da1008d6418052adc
+  Stored in directory: /root/.cache/pip/wheels/15/00/39/102a6b8c45f85795140deb543fb35f42b5510471a498a130ce
+Successfully built omitempty polling
+Installing collected packages: python-memcached, polling, omitempty, wrapt, urllib3, tzdata, six, setuptools, semantic_version, pyjwt, pycparser, passlib, multi-key-dict, lxml, jsonpointer, invoke, idna, ecs_logging, dnspython, charset_normalizer, certifi, bcrypt, async-timeout, requests, redis, python-dateutil, pbr, jsonpatch, elastic-apm, deprecated, cffi, requests-toolbelt, python-nomad, python-jenkins, pynacl, linode_api4, httmock, dnsimple, datadog-api-client, cryptography, argon2-cffi-bindings, python-gitlab, paramiko, argon2-cffi, PyGithub
+
+Successfully installed PyGithub-2.11.0 argon2-cffi-25.1.0 argon2-cffi-bindings-26.2.0 async-timeout-5.0.1 bcrypt-5.1.0 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 cryptography-51.0.1 datadog-api-client-2.64.0 deprecated-1.3.1 dnsimple-2.15.0 dnspython-2.8.0 ecs_logging-2.3.0 elastic-apm-6.26.3 httmock-1.4.0 idna-3.22 invoke-3.0.3 jsonpatch-1.46 jsonpointer-3.13 linode_api4-5.49.0 lxml-6.2.1 multi-key-dict-2.0.4 omitempty-0.1.1 paramiko-5.1.0 passlib-1.9.6 pbr-7.1.3 polling-0.3.2 pycparser-3.11 pyjwt-2.15.1 pynacl-1.6.2 python-dateutil-3.0.0 python-gitlab-8.6.0 python-jenkins-1.8.3 python-memcached-1.62 python-nomad-2.1.0 redis-8.1.0 requests-2.34.2 requests-toolbelt-1.0.0 semantic_version-2.10.0 setuptools-84.2.1 six-1.17.0 tzdata-2026.6 urllib3-2.8.1 wrapt-2.5.2
+Run command: /usr/bin/python3.10 /root/ansible/test/lib/ansible_test/_util/target/tools/yamlcheck.py
+Run command: docker container inspect ansible-test-controller-cKf5oIQ7
+Run command: docker network disconnect bridge ansible-test-controller-cKf5oIQ7
+Stream command: docker exec --user pytest ansible-test-controller-cKf5oIQ7 /usr/bin/env ANSIBLE_TEST_CONTENT_ROOT=/root/ansible_collections/community/general LC_ALL=en_US.UTF-8 /usr/bin/python3.15 /root/ansible/bin/ansible-test units -v --containers '{}' --requirements-mode skip --truncate 0 --color no --host-path tests/output/.tmp/host-khtccen1 --metadata tests/output/.tmp/metadata-ysnpf9g2.json -- tests/unit/plugins/modules/test_arabybot_message.py
+Configured locale: en_US.UTF-8
+Unit test modules with Python 3.10
+Initializing "/tmp/ansible-test-h7z19z7m-injector" as the temporary injector directory.
+Injecting "/tmp/python-ptl1jyrm-ansible/python" as a execv wrapper for the "/usr/bin/python3.10" interpreter.
+Stream command: pytest -r a -n auto --color no -p no:cacheprovider -c /root/ansible/test/lib/ansible_test/_data/pytest/config/default.ini --junit-xml /root/ansible_collections/community/general/tests/output/junit/python3.10-modules-units.xml --strict-markers --rootdir /root/ansible_collections/community/general --confcutdir /root/ansible_collections/community/general -v tests/unit/plugins/modules/test_arabybot_message.py
+============================= test session starts ==============================
+platform linux -- Python 3.10.22, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3.10
+rootdir: /root/ansible_collections/community/general
+configfile: ../../../ansible/test/lib/ansible_test/_data/pytest/config/default.ini
+plugins: xdist-3.8.0, mock-3.17.0
+created: 4/4 workers
+4 workers [14 items]
+
+scheduling tests via LoadScheduling
+
+tests/unit/plugins/modules/test_arabybot_message.py::test_failure_without_a_json_object[<html>Bad gateway</html>] 
+tests/unit/plugins/modules/test_arabybot_message.py::test_refusal_of_the_api 
+tests/unit/plugins/modules/test_arabybot_message.py::test_template 
+tests/unit/plugins/modules/test_arabybot_message.py::test_message_already_sent_is_no_change 
+[gw3] [  7%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_failure_without_a_json_object[<html>Bad gateway</html>] 
+tests/unit/plugins/modules/test_arabybot_message.py::test_failure_without_a_json_object[[]] 
+[gw0] [ 14%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_template 
+[gw2] [ 21%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_refusal_of_the_api 
+[gw1] [ 28%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_message_already_sent_is_no_change 
+tests/unit/plugins/modules/test_arabybot_message.py::test_text_with_sender_and_reference 
+tests/unit/plugins/modules/test_arabybot_message.py::test_check_mode_sends_nothing 
+tests/unit/plugins/modules/test_arabybot_message.py::test_failure_without_a_json_object[] 
+[gw3] [ 35%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_failure_without_a_json_object[[]] 
+tests/unit/plugins/modules/test_arabybot_message.py::test_no_connection 
+[gw1] [ 42%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_check_mode_sends_nothing 
+[gw0] [ 50%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_text_with_sender_and_reference 
+[gw2] [ 57%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_failure_without_a_json_object[] 
+tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[both] 
+tests/unit/plugins/modules/test_arabybot_message.py::test_success_status_without_success_in_the_answer 
+tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[neither] 
+[gw3] [ 64%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_no_connection 
+tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[variables with text] 
+[gw0] [ 71%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_success_status_without_success_in_the_answer 
+[gw2] [ 78%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[neither] 
+[gw1] [ 85%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[both] 
+tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[language with text] 
+[gw3] [ 92%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[variables with text] 
+[gw1] [100%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[language with text] 
+
+- generated xml file: /root/ansible_collections/community/general/tests/output/junit/python3.10-modules-units.xml -
+============================== 14 passed in 0.80s ==============================
+Run command with stdout: docker exec --user pytest -i ansible-test-controller-cKf5oIQ7 sh -c 'tar cf - -C /root/ansible_collections/community/general/tests --exclude .tmp output | gzip'
+Run command with stdin: tar oxzf - -C /tmp/antsibull-nox-ansible-test-units-devel-3.10-collection-root-3lzub931/ansible_collections/community/general/tests
+Run command: docker stop -t 0 ansible-test-controller-cKf5oIQ7
+Run command: docker rm -v ansible-test-controller-cKf5oIQ7
+nox > Session ansible-test-units-devel-3.10 was successful in 28 seconds.
+nox > Running session ansible-test-units-devel-3.11
+nox > Creating virtual environment (virtualenv) using python in .nox/ansible-test-units-devel-3-11
+nox > python -m pip install https://github.com/ansible/ansible/archive/devel.tar.gz -U
+nox > cd /tmp/antsibull-nox-ansible-test-units-devel-3.11-collection-root-8alywadx/ansible_collections/community/general
+nox > ansible-test env --dump --show -v --color no
+Configured locale: en_US.UTF-8
+Run command: docker -v
+Detected "docker" container runtime version: Docker version 29.4.2, build 055a478
+Run command: docker info --format '{{ json . }}'
+Run command: docker version --format '{{ json . }}'
+Container runtime: docker client=29.4.2 server=29.4.2 cgroup=v2
+ansible:
+  version: 2.23.0.dev0
+container_id: None
+docker:
+  executable: /usr/bin/docker
+git: None
+interpreters:
+  3.13: /home/runner/work/arabybot-python/arabybot-python/ansible_collections/community/general/.nox/ansible-test-units-devel-3-11/bin/python
+  3.14: /usr/bin/python3.14
+location:
+  cwd: /tmp/antsibull-nox-ansible-test-units-devel-3.11-collection-root-8alywadx/ansible_collections/community/general
+  pwd: /tmp/antsibull-nox-ansible-test-units-devel-3.11-collection-root-8alywadx/ansible_collections/community/general
+platform:
+  datetime: 2026-12-25T08:17:28Z
+  platform: Linux-7.0.0-1024-azure-x86_64-with-glibc2.43
+  uname:
+    - Linux
+    - runnervmee2he
+    - 7.0.0-1024-azure
+    - #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026
+    - x86_64
+    - 
+python:
+  executable: /home/runner/work/arabybot-python/arabybot-python/ansible_collections/community/general/.nox/ansible-test-units-devel-3-11/bin/python
+  version: 3.13.18
+nox > ansible-test units --color no -v --docker --python 3.11 tests/unit/plugins/modules/test_arabybot_message.py
+Configured locale: en_US.UTF-8
+Loaded configuration: tests/config.yml
+Run command: docker -v
+Detected "docker" container runtime version: Docker version 29.4.2, build 055a478
+Run command: docker info --format '{{ json . }}'
+Run command: docker version --format '{{ json . }}'
+Container runtime: docker client=29.4.2 server=29.4.2 cgroup=v2
+Assuming Docker is available on localhost.
+Run command: docker image inspect quay.io/ansible/default-test-container:v2.23-3
+Run command: docker image inspect quay.io/ansible/ansible-test-utility-container:3.7.0
+Run command: docker run --volume /sys/fs/cgroup:/probe:ro --name ansible-test-probe-50gzRzTQ --rm quay.io/ansible/ansible-test-utility-container:3.7.0 sh -c 'audit-status && cat /proc/sys/fs/nr_open && ulimit -Hn && (cat /proc/1/loginuid; echo) && echo "-" && cat /proc/1/cgroup && echo "-" && cat /proc/1/mountinfo'
+Container host audit status: EPERM (-1)
+Container host max open files: 65536
+Container loginuid: 4294967295 (not set)
+Starting new "ansible-test-controller-50gzRzTQ" container.
+Run command: docker run --tmpfs /tmp:exec --tmpfs /run:exec --tmpfs /run/lock --volume /var/run/docker.sock:/var/run/docker.sock --cgroupns private -dt --ulimit nofile=10240 --name ansible-test-controller-50gzRzTQ quay.io/ansible/default-test-container:v2.23-3 sh -c 'env sleep 60 ; exec /sbin/init'
+Adding "ansible-test-controller-50gzRzTQ" to container database.
+Run command: docker container inspect ansible-test-controller-50gzRzTQ
+Run command: docker run --pid host --privileged --name ansible-test-init-controller-50gzRzTQ --rm quay.io/ansible/ansible-test-utility-container:3.7.0 nsenter -t 5256 -m -p sh -c 'mount -o remount,rw /sys/fs/cgroup/ && pkill sleep'
+Stream command with data: docker exec -i ansible-test-controller-50gzRzTQ /bin/sh
+Bootstrapping Python 3.11 at: /usr/bin/python3.11
+Bootstrapping Python 3.15 at: /usr/bin/python3.15
+Detected PowerShell 7.6 at: /usr/local/bin/pwsh7.6
+Scanning collection root: /tmp/antsibull-nox-ansible-test-units-devel-3.11-collection-root-8alywadx/ansible_collections
+Including collection: community.general (3512 files)
+Including collection: community.internal_test_tools (113 files)
+Including collection: community.library_inventory_filtering_v1 (73 files)
+Creating a payload archive containing 4756 files...
+Created a 4460556 byte payload archive containing 4756 files in 0 seconds.
+Run command with stdin: docker exec -i ansible-test-controller-50gzRzTQ tar oxzf - -C /root
+Creating container database.
+Run command: docker exec ansible-test-controller-50gzRzTQ mkdir -p /root/ansible_collections/community/general/tests/output/junit /root/ansible_collections/community/general/tests/output/coverage
+Run command: docker exec ansible-test-controller-50gzRzTQ chmod 777 /root/ansible_collections/community/general/tests/output/junit /root/ansible_collections/community/general/tests/output/coverage
+Run command: docker exec ansible-test-controller-50gzRzTQ chmod 755 /root
+Run command: docker exec ansible-test-controller-50gzRzTQ useradd pytest --create-home
+Stream command: docker exec ansible-test-controller-50gzRzTQ /usr/bin/env ANSIBLE_TEST_CONTENT_ROOT=/root/ansible_collections/community/general LC_ALL=en_US.UTF-8 /usr/bin/python3.15 /root/ansible/bin/ansible-test units -v --containers '{}' --requirements-mode only --truncate 0 --color no --host-path tests/output/.tmp/host-cad0w1fn --metadata tests/output/.tmp/metadata-6tyhl7m_.json -- tests/unit/plugins/modules/test_arabybot_message.py
+Configured locale: en_US.UTF-8
+Parsing container database.
+Installing requirements for Python 3.11
+Stream command with data: /usr/bin/python3.11
+Execute command: /usr/bin/python3.11 /tmp/ansible-test-5clvvtkc-pip.py install --disable-pip-version-check -r requirements/units.txt -c requirements/constraints.txt
+Execute command: /usr/bin/python3.11 /tmp/ansible-test-5clvvtkc-pip.py install --disable-pip-version-check -r tests/unit/requirements.txt -c requirements/constraints.txt
+Collecting python-memcached (from -r tests/unit/requirements.txt (line 7))
+  Downloading python_memcached-1.62-py2.py3-none-any.whl.metadata (2.3 kB)
+Collecting redis (from -r tests/unit/requirements.txt (line 10))
+  Downloading redis-8.2.1-py3-none-any.whl.metadata (18 kB)
+Collecting async-timeout (from -r tests/unit/requirements.txt (line 11))
+  Downloading async_timeout-5.0.1-py3-none-any.whl.metadata (5.1 kB)
+Collecting linode_api4 (from -r tests/unit/requirements.txt (line 14))
+  Downloading linode_api4-5.50.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting python-gitlab (from -r tests/unit/requirements.txt (line 17))
+  Downloading python_gitlab-9.1.0-py3-none-any.whl.metadata (8.5 kB)
+Collecting PyGithub (from -r tests/unit/requirements.txt (line 18))
+  Downloading pygithub-2.11.0-py3-none-any.whl.metadata (3.9 kB)
+Collecting httmock (from -r tests/unit/requirements.txt (line 19))
+  Downloading httmock-1.4.0-py3-none-any.whl.metadata (2.4 kB)
+Collecting pynacl (from -r tests/unit/requirements.txt (line 20))
+  Downloading pynacl-1.6.2-cp38-abi3-manylinux_2_34_x86_64.whl.metadata (10.0 kB)
+Collecting lxml (from -r tests/unit/requirements.txt (line 23))
+  Downloading lxml-6.2.1-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (4.6 kB)
+Collecting semantic_version (from -r tests/unit/requirements.txt (line 24))
+  Downloading semantic_version-2.10.0-py2.py3-none-any.whl.metadata (9.7 kB)
+Collecting datadog-api-client>=1.0.0b3 (from -r tests/unit/requirements.txt (line 27))
+  Downloading datadog_api_client-2.64.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting dnsimple>=2 (from -r tests/unit/requirements.txt (line 30))
+  Downloading dnsimple-2.15.0-py3-none-any.whl.metadata (5.5 kB)
+Collecting dnspython (from -r tests/unit/requirements.txt (line 33))
+  Downloading dnspython-2.9.2-py3-none-any.whl.metadata (5.8 kB)
+Collecting elastic-apm (from -r tests/unit/requirements.txt (line 43))
+  Downloading elastic_apm-6.26.3-py2.py3-none-any.whl.metadata (3.8 kB)
+Collecting python-nomad>=2.0.0 (from -r tests/unit/requirements.txt (line 49))
+  Downloading python_nomad-2.1.0-py3-none-any.whl.metadata (6.3 kB)
+Collecting python-jenkins>=0.4.12 (from -r tests/unit/requirements.txt (line 52))
+  Downloading python_jenkins-1.8.3-py3-none-any.whl.metadata (3.7 kB)
+Collecting jsonpatch (from -r tests/unit/requirements.txt (line 55))
+  Downloading jsonpatch-1.49-py3-none-any.whl.metadata (4.9 kB)
+Collecting paramiko>=3.0.0 (from -r tests/unit/requirements.txt (line 58))
+  Downloading paramiko-5.1.0-py3-none-any.whl.metadata (3.8 kB)
+Collecting passlib[argon2] (from -r tests/unit/requirements.txt (line 46))
+  Downloading passlib-1.9.6-py3-none-any.whl.metadata (3.8 kB)
+Collecting requests (from linode_api4->-r tests/unit/requirements.txt (line 14))
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting polling (from linode_api4->-r tests/unit/requirements.txt (line 14))
+  Downloading polling-0.3.2.tar.gz (5.2 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting deprecated (from linode_api4->-r tests/unit/requirements.txt (line 14))
+  Downloading deprecated-1.3.1-py2.py3-none-any.whl.metadata (5.9 kB)
+Collecting requests-toolbelt>=1.0.0 (from python-gitlab->-r tests/unit/requirements.txt (line 17))
+  Downloading requests_toolbelt-1.0.0-py2.py3-none-any.whl.metadata (14 kB)
+Collecting pyjwt>=2.4.0 (from pyjwt[crypto]>=2.4.0->PyGithub->-r tests/unit/requirements.txt (line 18))
+  Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+Collecting typing-extensions>=4.5.0 (from PyGithub->-r tests/unit/requirements.txt (line 18))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting urllib3>=1.26.0 (from PyGithub->-r tests/unit/requirements.txt (line 18))
+  Downloading urllib3-2.8.1-py3-none-any.whl.metadata (6.9 kB)
+Collecting cffi>=2.0.0 (from pynacl->-r tests/unit/requirements.txt (line 20))
+  Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+Collecting certifi (from datadog-api-client>=1.0.0b3->-r tests/unit/requirements.txt (line 27))
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting python-dateutil (from datadog-api-client>=1.0.0b3->-r tests/unit/requirements.txt (line 27))
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting omitempty<0.2.0,>=0.1.1 (from dnsimple>=2->-r tests/unit/requirements.txt (line 30))
+  Downloading omitempty-0.1.1.tar.gz (2.7 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting charset_normalizer<4,>=2 (from requests->linode_api4->-r tests/unit/requirements.txt (line 14))
+  Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting idna<4,>=2.5 (from requests->linode_api4->-r tests/unit/requirements.txt (line 14))
+  Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+Collecting wrapt!=1.15.0,>=1.14.1 (from elastic-apm->-r tests/unit/requirements.txt (line 43))
+  Downloading wrapt-2.5.2-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (7.6 kB)
+Collecting ecs_logging (from elastic-apm->-r tests/unit/requirements.txt (line 43))
+  Downloading ecs_logging-2.3.0-py3-none-any.whl.metadata (2.8 kB)
+Collecting argon2-cffi>=18.2.0 (from passlib[argon2]->-r tests/unit/requirements.txt (line 46))
+  Downloading argon2_cffi-25.1.0-py3-none-any.whl.metadata (4.1 kB)
+Collecting pbr>=0.8.2 (from python-jenkins>=0.4.12->-r tests/unit/requirements.txt (line 52))
+  Downloading pbr-7.1.3-py2.py3-none-any.whl.metadata (4.1 kB)
+Collecting multi-key-dict (from python-jenkins>=0.4.12->-r tests/unit/requirements.txt (line 52))
+  Downloading multi_key_dict-2.0.4-py3-none-any.whl.metadata (2.2 kB)
+Collecting jsonpointer>=3.8 (from jsonpatch->-r tests/unit/requirements.txt (line 55))
+  Downloading jsonpointer-3.13-py3-none-any.whl.metadata (2.7 kB)
+Collecting bcrypt>=3.2 (from paramiko>=3.0.0->-r tests/unit/requirements.txt (line 58))
+  Downloading bcrypt-5.1.0-cp39-abi3-manylinux_2_34_x86_64.whl.metadata (6.2 kB)
+Collecting cryptography>=3.3 (from paramiko>=3.0.0->-r tests/unit/requirements.txt (line 58))
+  Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+Collecting invoke>=2.0 (from paramiko>=3.0.0->-r tests/unit/requirements.txt (line 58))
+  Downloading invoke-3.0.3-py3-none-any.whl.metadata (3.2 kB)
+Collecting argon2-cffi-bindings (from argon2-cffi>=18.2.0->passlib[argon2]->-r tests/unit/requirements.txt (line 46))
+  Downloading argon2_cffi_bindings-26.2.0-cp310-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (7.6 kB)
+Collecting pycparser (from cffi>=2.0.0->pynacl->-r tests/unit/requirements.txt (line 20))
+  Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+Collecting setuptools (from pbr>=0.8.2->python-jenkins>=0.4.12->-r tests/unit/requirements.txt (line 52))
+  Using cached setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+Collecting tzdata (from python-dateutil->datadog-api-client>=1.0.0b3->-r tests/unit/requirements.txt (line 27))
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Downloading python_memcached-1.62-py2.py3-none-any.whl (15 kB)
+Downloading redis-8.2.1-py3-none-any.whl (752 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 752.1/752.1 kB 145.8 MB/s  0:00:00
+Downloading async_timeout-5.0.1-py3-none-any.whl (6.2 kB)
+Downloading linode_api4-5.50.0-py3-none-any.whl (168 kB)
+Downloading python_gitlab-9.1.0-py3-none-any.whl (161 kB)
+Downloading pygithub-2.11.0-py3-none-any.whl (473 kB)
+Downloading httmock-1.4.0-py3-none-any.whl (4.8 kB)
+Downloading pynacl-1.6.2-cp38-abi3-manylinux_2_34_x86_64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 267.9 MB/s  0:00:00
+Downloading lxml-6.2.1-cp311-cp311-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (5.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 285.5 MB/s  0:00:00
+Downloading semantic_version-2.10.0-py2.py3-none-any.whl (15 kB)
+Downloading datadog_api_client-2.64.0-py3-none-any.whl (12.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.1/12.1 MB 183.8 MB/s  0:00:00
+Downloading dnsimple-2.15.0-py3-none-any.whl (46 kB)
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+Downloading idna-3.22-py3-none-any.whl (70 kB)
+Downloading urllib3-2.8.1-py3-none-any.whl (137 kB)
+Downloading dnspython-2.9.2-py3-none-any.whl (360 kB)
+Downloading elastic_apm-6.26.3-py2.py3-none-any.whl (353 kB)
+Downloading passlib-1.9.6-py3-none-any.whl (307 kB)
+Downloading python_nomad-2.1.0-py3-none-any.whl (37 kB)
+Downloading python_jenkins-1.8.3-py3-none-any.whl (29 kB)
+Downloading jsonpatch-1.49-py3-none-any.whl (27 kB)
+Downloading paramiko-5.1.0-py3-none-any.whl (211 kB)
+Downloading argon2_cffi-25.1.0-py3-none-any.whl (14 kB)
+Downloading bcrypt-5.1.0-cp39-abi3-manylinux_2_34_x86_64.whl (265 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading cffi-2.1.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (217 kB)
+Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 230.9 MB/s  0:00:00
+Downloading invoke-3.0.3-py3-none-any.whl (160 kB)
+Downloading jsonpointer-3.13-py3-none-any.whl (10 kB)
+Downloading pbr-7.1.3-py2.py3-none-any.whl (136 kB)
+Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+Downloading requests_toolbelt-1.0.0-py2.py3-none-any.whl (54 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading wrapt-2.5.2-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (240 kB)
+Downloading argon2_cffi_bindings-26.2.0-cp310-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (26 kB)
+Downloading deprecated-1.3.1-py2.py3-none-any.whl (11 kB)
+Downloading ecs_logging-2.3.0-py3-none-any.whl (14 kB)
+Downloading multi_key_dict-2.0.4-py3-none-any.whl (10 kB)
+Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Using cached setuptools-84.2.1-py3-none-any.whl (876 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Building wheels for collected packages: omitempty, polling
+  Building wheel for omitempty (pyproject.toml): started
+  Building wheel for omitempty (pyproject.toml): finished with status 'done'
+  Created wheel for omitempty: filename=omitempty-0.1.1-py3-none-any.whl size=3291 sha256=99d9cb998410c088237af32503cbb7ff85e1b36e41f28e59c291dd8800bd782a
+  Stored in directory: /root/.cache/pip/wheels/59/1c/d8/34005806c4e1f6162f910992d5e2916845a54bb1801931d37d
+  Building wheel for polling (pyproject.toml): started
+  Building wheel for polling (pyproject.toml): finished with status 'done'
+  Created wheel for polling: filename=polling-0.3.2-py3-none-any.whl size=4180 sha256=e9ff97729d3fbc8f99bb31729e19bee0e65f0ad7074dafbdf412582c31b7cc48
+  Stored in directory: /root/.cache/pip/wheels/92/b9/62/cedeba300a4e1a41f7f707add2bbfda8c0dea1f682fed11ab1
+Successfully built omitempty polling
+Installing collected packages: python-memcached, polling, omitempty, wrapt, urllib3, tzdata, typing-extensions, setuptools, semantic_version, redis, pyjwt, pycparser, passlib, multi-key-dict, lxml, jsonpointer, invoke, idna, ecs_logging, dnspython, charset_normalizer, certifi, bcrypt, async-timeout, requests, python-dateutil, pbr, jsonpatch, elastic-apm, deprecated, cffi, requests-toolbelt, python-nomad, python-jenkins, pynacl, linode_api4, httmock, dnsimple, datadog-api-client, cryptography, argon2-cffi-bindings, python-gitlab, paramiko, argon2-cffi, PyGithub
+
+Successfully installed PyGithub-2.11.0 argon2-cffi-25.1.0 argon2-cffi-bindings-26.2.0 async-timeout-5.0.1 bcrypt-5.1.0 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 cryptography-51.0.1 datadog-api-client-2.64.0 deprecated-1.3.1 dnsimple-2.15.0 dnspython-2.9.2 ecs_logging-2.3.0 elastic-apm-6.26.3 httmock-1.4.0 idna-3.22 invoke-3.0.3 jsonpatch-1.49 jsonpointer-3.13 linode_api4-5.50.0 lxml-6.2.1 multi-key-dict-2.0.4 omitempty-0.1.1 paramiko-5.1.0 passlib-1.9.6 pbr-7.1.3 polling-0.3.2 pycparser-3.12 pyjwt-2.15.1 pynacl-1.6.2 python-dateutil-4.0.0 python-gitlab-9.1.0 python-jenkins-1.8.3 python-memcached-1.62 python-nomad-2.1.0 redis-8.2.1 requests-2.34.2 requests-toolbelt-1.0.0 semantic_version-2.10.0 setuptools-84.2.1 typing-extensions-4.16.0 tzdata-2026.6 urllib3-2.8.1 wrapt-2.5.2
+Run command: /usr/bin/python3.11 /root/ansible/test/lib/ansible_test/_util/target/tools/yamlcheck.py
+Run command: docker container inspect ansible-test-controller-50gzRzTQ
+Run command: docker network disconnect bridge ansible-test-controller-50gzRzTQ
+Stream command: docker exec --user pytest ansible-test-controller-50gzRzTQ /usr/bin/env ANSIBLE_TEST_CONTENT_ROOT=/root/ansible_collections/community/general LC_ALL=en_US.UTF-8 /usr/bin/python3.15 /root/ansible/bin/ansible-test units -v --containers '{}' --requirements-mode skip --truncate 0 --color no --host-path tests/output/.tmp/host-cad0w1fn --metadata tests/output/.tmp/metadata-6tyhl7m_.json -- tests/unit/plugins/modules/test_arabybot_message.py
+Configured locale: en_US.UTF-8
+Unit test modules with Python 3.11
+Initializing "/tmp/ansible-test-35r7rhqb-injector" as the temporary injector directory.
+Injecting "/tmp/python-91m07jbp-ansible/python" as a execv wrapper for the "/usr/bin/python3.11" interpreter.
+Stream command: pytest -r a -n auto --color no -p no:cacheprovider -c /root/ansible/test/lib/ansible_test/_data/pytest/config/default.ini --junit-xml /root/ansible_collections/community/general/tests/output/junit/python3.11-modules-units.xml --strict-markers --rootdir /root/ansible_collections/community/general --confcutdir /root/ansible_collections/community/general -v tests/unit/plugins/modules/test_arabybot_message.py
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3.11
+rootdir: /root/ansible_collections/community/general
+configfile: ../../../ansible/test/lib/ansible_test/_data/pytest/config/default.ini
+plugins: xdist-3.8.0, mock-3.17.0
+created: 4/4 workers
+4 workers [14 items]
+
+scheduling tests via LoadScheduling
+
+tests/unit/plugins/modules/test_arabybot_message.py::test_failure_without_a_json_object[<html>Bad gateway</html>] 
+tests/unit/plugins/modules/test_arabybot_message.py::test_refusal_of_the_api 
+tests/unit/plugins/modules/test_arabybot_message.py::test_message_already_sent_is_no_change 
+tests/unit/plugins/modules/test_arabybot_message.py::test_template 
+[gw2] [  7%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_refusal_of_the_api 
+[gw0] [ 14%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_template 
+[gw3] [ 21%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_failure_without_a_json_object[<html>Bad gateway</html>] 
+[gw1] [ 28%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_message_already_sent_is_no_change 
+tests/unit/plugins/modules/test_arabybot_message.py::test_failure_without_a_json_object[] 
+tests/unit/plugins/modules/test_arabybot_message.py::test_text_with_sender_and_reference 
+tests/unit/plugins/modules/test_arabybot_message.py::test_failure_without_a_json_object[[]] 
+tests/unit/plugins/modules/test_arabybot_message.py::test_check_mode_sends_nothing 
+[gw0] [ 35%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_text_with_sender_and_reference 
+[gw1] [ 42%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_check_mode_sends_nothing 
+tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[both] 
+tests/unit/plugins/modules/test_arabybot_message.py::test_success_status_without_success_in_the_answer 
+[gw2] [ 50%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_failure_without_a_json_object[] 
+[gw3] [ 57%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_failure_without_a_json_object[[]] 
+tests/unit/plugins/modules/test_arabybot_message.py::test_no_connection 
+tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[neither] 
+[gw1] [ 64%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[both] 
+tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[language with text] 
+[gw0] [ 71%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_success_status_without_success_in_the_answer 
+tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[variables with text] 
+[gw2] [ 78%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_no_connection 
+[gw3] [ 85%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[neither] 
+[gw1] [ 92%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[language with text] 
+[gw0] [100%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[variables with text] 
+
+- generated xml file: /root/ansible_collections/community/general/tests/output/junit/python3.11-modules-units.xml -
+============================== 14 passed in 0.69s ==============================
+Run command with stdout: docker exec --user pytest -i ansible-test-controller-50gzRzTQ sh -c 'tar cf - -C /root/ansible_collections/community/general/tests --exclude .tmp output | gzip'
+Run command with stdin: tar oxzf - -C /tmp/antsibull-nox-ansible-test-units-devel-3.11-collection-root-8alywadx/ansible_collections/community/general/tests
+Run command: docker stop -t 0 ansible-test-controller-50gzRzTQ
+Run command: docker rm -v ansible-test-controller-50gzRzTQ
+nox > Session ansible-test-units-devel-3.11 was successful in 26 seconds.
+nox > Running session ansible-test-units-devel-3.12
+nox > Creating virtual environment (virtualenv) using python in .nox/ansible-test-units-devel-3-12
+nox > python -m pip install https://github.com/ansible/ansible/archive/devel.tar.gz -U
+nox > cd /tmp/antsibull-nox-ansible-test-units-devel-3.12-collection-root-skyvbthx/ansible_collections/community/general
+nox > ansible-test env --dump --show -v --color no
+Configured locale: en_US.UTF-8
+Run command: docker -v
+Detected "docker" container runtime version: Docker version 29.4.2, build 055a478
+Run command: docker info --format '{{ json . }}'
+Run command: docker version --format '{{ json . }}'
+Container runtime: docker client=29.4.2 server=29.4.2 cgroup=v2
+ansible:
+  version: 2.23.0.dev0
+container_id: None
+docker:
+  executable: /usr/bin/docker
+git: None
+interpreters:
+  3.13: /home/runner/work/arabybot-python/arabybot-python/ansible_collections/community/general/.nox/ansible-test-units-devel-3-12/bin/python
+  3.14: /usr/bin/python3.14
+location:
+  cwd: /tmp/antsibull-nox-ansible-test-units-devel-3.12-collection-root-skyvbthx/ansible_collections/community/general
+  pwd: /tmp/antsibull-nox-ansible-test-units-devel-3.12-collection-root-skyvbthx/ansible_collections/community/general
+platform:
+  datetime: 2026-12-25T08:17:54Z
+  platform: Linux-7.0.0-1024-azure-x86_64-with-glibc2.43
+  uname:
+    - Linux
+    - runnervmee2he
+    - 7.0.0-1024-azure
+    - #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026
+    - x86_64
+    - 
+python:
+  executable: /home/runner/work/arabybot-python/arabybot-python/ansible_collections/community/general/.nox/ansible-test-units-devel-3-12/bin/python
+  version: 3.13.18
+nox > ansible-test units --color no -v --docker --python 3.12 tests/unit/plugins/modules/test_arabybot_message.py
+Configured locale: en_US.UTF-8
+Loaded configuration: tests/config.yml
+Run command: docker -v
+Detected "docker" container runtime version: Docker version 29.4.2, build 055a478
+Run command: docker info --format '{{ json . }}'
+Run command: docker version --format '{{ json . }}'
+Container runtime: docker client=29.4.2 server=29.4.2 cgroup=v2
+Assuming Docker is available on localhost.
+Run command: docker image inspect quay.io/ansible/default-test-container:v2.23-3
+Run command: docker image inspect quay.io/ansible/ansible-test-utility-container:3.7.0
+Run command: docker run --volume /sys/fs/cgroup:/probe:ro --name ansible-test-probe-eK4LrSZZ --rm quay.io/ansible/ansible-test-utility-container:3.7.0 sh -c 'audit-status && cat /proc/sys/fs/nr_open && ulimit -Hn && (cat /proc/1/loginuid; echo) && echo "-" && cat /proc/1/cgroup && echo "-" && cat /proc/1/mountinfo'
+Container host audit status: EPERM (-1)
+Container host max open files: 65536
+Container loginuid: 4294967295 (not set)
+Starting new "ansible-test-controller-eK4LrSZZ" container.
+Run command: docker run --tmpfs /tmp:exec --tmpfs /run:exec --tmpfs /run/lock --volume /var/run/docker.sock:/var/run/docker.sock --cgroupns private -dt --ulimit nofile=10240 --name ansible-test-controller-eK4LrSZZ quay.io/ansible/default-test-container:v2.23-3 sh -c 'env sleep 60 ; exec /sbin/init'
+Adding "ansible-test-controller-eK4LrSZZ" to container database.
+Run command: docker container inspect ansible-test-controller-eK4LrSZZ
+Run command: docker run --pid host --privileged --name ansible-test-init-controller-eK4LrSZZ --rm quay.io/ansible/ansible-test-utility-container:3.7.0 nsenter -t 6245 -m -p sh -c 'mount -o remount,rw /sys/fs/cgroup/ && pkill sleep'
+Stream command with data: docker exec -i ansible-test-controller-eK4LrSZZ /bin/sh
+Bootstrapping Python 3.12 at: /usr/bin/python3.12
+Bootstrapping Python 3.15 at: /usr/bin/python3.15
+Detected PowerShell 7.6 at: /usr/local/bin/pwsh7.6
+Scanning collection root: /tmp/antsibull-nox-ansible-test-units-devel-3.12-collection-root-skyvbthx/ansible_collections
+Including collection: community.general (3512 files)
+Including collection: community.internal_test_tools (113 files)
+Including collection: community.library_inventory_filtering_v1 (73 files)
+Creating a payload archive containing 4756 files...
+Created a 4460525 byte payload archive containing 4756 files in 0 seconds.
+Run command with stdin: docker exec -i ansible-test-controller-eK4LrSZZ tar oxzf - -C /root
+Creating container database.
+Run command: docker exec ansible-test-controller-eK4LrSZZ mkdir -p /root/ansible_collections/community/general/tests/output/junit /root/ansible_collections/community/general/tests/output/coverage
+Run command: docker exec ansible-test-controller-eK4LrSZZ chmod 777 /root/ansible_collections/community/general/tests/output/junit /root/ansible_collections/community/general/tests/output/coverage
+Run command: docker exec ansible-test-controller-eK4LrSZZ chmod 755 /root
+Run command: docker exec ansible-test-controller-eK4LrSZZ useradd pytest --create-home
+Stream command: docker exec ansible-test-controller-eK4LrSZZ /usr/bin/env ANSIBLE_TEST_CONTENT_ROOT=/root/ansible_collections/community/general LC_ALL=en_US.UTF-8 /usr/bin/python3.15 /root/ansible/bin/ansible-test units -v --containers '{}' --requirements-mode only --truncate 0 --color no --host-path tests/output/.tmp/host-pgrw81gm --metadata tests/output/.tmp/metadata-441ptpw6.json -- tests/unit/plugins/modules/test_arabybot_message.py
+Configured locale: en_US.UTF-8
+Parsing container database.
+Installing requirements for Python 3.12
+Stream command with data: /usr/bin/python3.12
+Execute command: /usr/bin/python3.12 /tmp/ansible-test-i7nl983c-pip.py install --disable-pip-version-check -r requirements/units.txt -c requirements/constraints.txt
+Execute command: /usr/bin/python3.12 /tmp/ansible-test-i7nl983c-pip.py install --disable-pip-version-check -r tests/unit/requirements.txt -c requirements/constraints.txt
+Collecting python-memcached (from -r tests/unit/requirements.txt (line 7))
+  Downloading python_memcached-1.62-py2.py3-none-any.whl.metadata (2.3 kB)
+Collecting redis (from -r tests/unit/requirements.txt (line 10))
+  Downloading redis-8.2.1-py3-none-any.whl.metadata (18 kB)
+Collecting linode_api4 (from -r tests/unit/requirements.txt (line 14))
+  Downloading linode_api4-5.50.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting python-gitlab (from -r tests/unit/requirements.txt (line 17))
+  Downloading python_gitlab-9.1.0-py3-none-any.whl.metadata (8.5 kB)
+Collecting PyGithub (from -r tests/unit/requirements.txt (line 18))
+  Downloading pygithub-2.11.0-py3-none-any.whl.metadata (3.9 kB)
+Collecting httmock (from -r tests/unit/requirements.txt (line 19))
+  Downloading httmock-1.4.0-py3-none-any.whl.metadata (2.4 kB)
+Collecting pynacl (from -r tests/unit/requirements.txt (line 20))
+  Downloading pynacl-1.6.2-cp38-abi3-manylinux_2_34_x86_64.whl.metadata (10.0 kB)
+Collecting lxml (from -r tests/unit/requirements.txt (line 23))
+  Downloading lxml-6.2.1-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (4.6 kB)
+Collecting semantic_version (from -r tests/unit/requirements.txt (line 24))
+  Downloading semantic_version-2.10.0-py2.py3-none-any.whl.metadata (9.7 kB)
+Collecting datadog-api-client>=1.0.0b3 (from -r tests/unit/requirements.txt (line 27))
+  Downloading datadog_api_client-2.64.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting dnsimple>=2 (from -r tests/unit/requirements.txt (line 30))
+  Downloading dnsimple-8.1.0-py3-none-any.whl.metadata (6.2 kB)
+Collecting dnspython (from -r tests/unit/requirements.txt (line 33))
+  Downloading dnspython-2.9.2-py3-none-any.whl.metadata (5.8 kB)
+Collecting elastic-apm (from -r tests/unit/requirements.txt (line 43))
+  Downloading elastic_apm-6.26.3-py2.py3-none-any.whl.metadata (3.8 kB)
+Collecting python-nomad>=2.0.0 (from -r tests/unit/requirements.txt (line 49))
+  Downloading python_nomad-2.1.0-py3-none-any.whl.metadata (6.3 kB)
+Collecting python-jenkins>=0.4.12 (from -r tests/unit/requirements.txt (line 52))
+  Downloading python_jenkins-1.8.3-py3-none-any.whl.metadata (3.7 kB)
+Collecting jsonpatch (from -r tests/unit/requirements.txt (line 55))
+  Downloading jsonpatch-1.49-py3-none-any.whl.metadata (4.9 kB)
+Collecting paramiko>=3.0.0 (from -r tests/unit/requirements.txt (line 58))
+  Downloading paramiko-5.1.0-py3-none-any.whl.metadata (3.8 kB)
+Collecting passlib[argon2] (from -r tests/unit/requirements.txt (line 46))
+  Downloading passlib-1.9.6-py3-none-any.whl.metadata (3.8 kB)
+Collecting requests (from linode_api4->-r tests/unit/requirements.txt (line 14))
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting polling (from linode_api4->-r tests/unit/requirements.txt (line 14))
+  Downloading polling-0.3.2.tar.gz (5.2 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting deprecated (from linode_api4->-r tests/unit/requirements.txt (line 14))
+  Downloading deprecated-3.0.1-py3-none-any.whl.metadata (6.5 kB)
+Collecting requests-toolbelt>=1.0.0 (from python-gitlab->-r tests/unit/requirements.txt (line 17))
+  Downloading requests_toolbelt-1.0.0-py2.py3-none-any.whl.metadata (14 kB)
+Collecting pyjwt>=2.4.0 (from pyjwt[crypto]>=2.4.0->PyGithub->-r tests/unit/requirements.txt (line 18))
+  Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+Collecting typing-extensions>=4.5.0 (from PyGithub->-r tests/unit/requirements.txt (line 18))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting urllib3>=1.26.0 (from PyGithub->-r tests/unit/requirements.txt (line 18))
+  Downloading urllib3-2.8.1-py3-none-any.whl.metadata (6.9 kB)
+Collecting cffi>=2.0.0 (from pynacl->-r tests/unit/requirements.txt (line 20))
+  Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+Collecting certifi (from datadog-api-client>=1.0.0b3->-r tests/unit/requirements.txt (line 27))
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting python-dateutil (from datadog-api-client>=1.0.0b3->-r tests/unit/requirements.txt (line 27))
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting idna>=3.15 (from dnsimple>=2->-r tests/unit/requirements.txt (line 30))
+  Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+Collecting omitempty<0.2.0,>=0.1.1 (from dnsimple>=2->-r tests/unit/requirements.txt (line 30))
+  Downloading omitempty-0.1.1.tar.gz (2.7 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting charset_normalizer<4,>=2 (from requests->linode_api4->-r tests/unit/requirements.txt (line 14))
+  Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting wrapt!=1.15.0,>=1.14.1 (from elastic-apm->-r tests/unit/requirements.txt (line 43))
+  Downloading wrapt-2.5.2-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (7.6 kB)
+Collecting ecs_logging (from elastic-apm->-r tests/unit/requirements.txt (line 43))
+  Downloading ecs_logging-2.3.0-py3-none-any.whl.metadata (2.8 kB)
+Collecting argon2-cffi>=18.2.0 (from passlib[argon2]->-r tests/unit/requirements.txt (line 46))
+  Downloading argon2_cffi-25.1.0-py3-none-any.whl.metadata (4.1 kB)
+Collecting pbr>=0.8.2 (from python-jenkins>=0.4.12->-r tests/unit/requirements.txt (line 52))
+  Downloading pbr-7.1.3-py2.py3-none-any.whl.metadata (4.1 kB)
+Collecting multi-key-dict (from python-jenkins>=0.4.12->-r tests/unit/requirements.txt (line 52))
+  Downloading multi_key_dict-2.0.4-py3-none-any.whl.metadata (2.2 kB)
+Collecting jsonpointer>=3.8 (from jsonpatch->-r tests/unit/requirements.txt (line 55))
+  Downloading jsonpointer-3.13-py3-none-any.whl.metadata (2.7 kB)
+Collecting bcrypt>=3.2 (from paramiko>=3.0.0->-r tests/unit/requirements.txt (line 58))
+  Downloading bcrypt-5.1.0-cp39-abi3-manylinux_2_34_x86_64.whl.metadata (6.2 kB)
+Collecting cryptography>=3.3 (from paramiko>=3.0.0->-r tests/unit/requirements.txt (line 58))
+  Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+Collecting invoke>=2.0 (from paramiko>=3.0.0->-r tests/unit/requirements.txt (line 58))
+  Downloading invoke-3.0.3-py3-none-any.whl.metadata (3.2 kB)
+Collecting argon2-cffi-bindings (from argon2-cffi>=18.2.0->passlib[argon2]->-r tests/unit/requirements.txt (line 46))
+  Downloading argon2_cffi_bindings-26.2.0-cp310-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (7.6 kB)
+Collecting pycparser (from cffi>=2.0.0->pynacl->-r tests/unit/requirements.txt (line 20))
+  Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+Collecting setuptools (from pbr>=0.8.2->python-jenkins>=0.4.12->-r tests/unit/requirements.txt (line 52))
+  Using cached setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+Collecting tzdata (from python-dateutil->datadog-api-client>=1.0.0b3->-r tests/unit/requirements.txt (line 27))
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Downloading python_memcached-1.62-py2.py3-none-any.whl (15 kB)
+Downloading redis-8.2.1-py3-none-any.whl (752 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 752.1/752.1 kB 41.0 MB/s  0:00:00
+Downloading linode_api4-5.50.0-py3-none-any.whl (168 kB)
+Downloading python_gitlab-9.1.0-py3-none-any.whl (161 kB)
+Downloading pygithub-2.11.0-py3-none-any.whl (473 kB)
+Downloading httmock-1.4.0-py3-none-any.whl (4.8 kB)
+Downloading pynacl-1.6.2-cp38-abi3-manylinux_2_34_x86_64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 98.3 MB/s  0:00:00
+Downloading lxml-6.2.1-cp312-cp312-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (5.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 179.7 MB/s  0:00:00
+Downloading semantic_version-2.10.0-py2.py3-none-any.whl (15 kB)
+Downloading datadog_api_client-2.64.0-py3-none-any.whl (12.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.1/12.1 MB 172.7 MB/s  0:00:00
+Downloading dnsimple-8.1.0-py3-none-any.whl (48 kB)
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+Downloading idna-3.22-py3-none-any.whl (70 kB)
+Downloading urllib3-2.8.1-py3-none-any.whl (137 kB)
+Downloading dnspython-2.9.2-py3-none-any.whl (360 kB)
+Downloading elastic_apm-6.26.3-py2.py3-none-any.whl (353 kB)
+Downloading passlib-1.9.6-py3-none-any.whl (307 kB)
+Downloading python_nomad-2.1.0-py3-none-any.whl (37 kB)
+Downloading python_jenkins-1.8.3-py3-none-any.whl (29 kB)
+Downloading jsonpatch-1.49-py3-none-any.whl (27 kB)
+Downloading paramiko-5.1.0-py3-none-any.whl (211 kB)
+Downloading argon2_cffi-25.1.0-py3-none-any.whl (14 kB)
+Downloading bcrypt-5.1.0-cp39-abi3-manylinux_2_34_x86_64.whl (265 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+Downloading cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 248.5 MB/s  0:00:00
+Downloading invoke-3.0.3-py3-none-any.whl (160 kB)
+Downloading jsonpointer-3.13-py3-none-any.whl (10 kB)
+Downloading pbr-7.1.3-py2.py3-none-any.whl (136 kB)
+Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+Downloading requests_toolbelt-1.0.0-py2.py3-none-any.whl (54 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading wrapt-2.5.2-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (250 kB)
+Downloading argon2_cffi_bindings-26.2.0-cp310-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (26 kB)
+Downloading deprecated-3.0.1-py3-none-any.whl (22 kB)
+Downloading ecs_logging-2.3.0-py3-none-any.whl (14 kB)
+Downloading multi_key_dict-2.0.4-py3-none-any.whl (10 kB)
+Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Using cached setuptools-84.2.1-py3-none-any.whl (876 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Building wheels for collected packages: omitempty, polling
+  Building wheel for omitempty (pyproject.toml): started
+  Building wheel for omitempty (pyproject.toml): finished with status 'done'
+  Created wheel for omitempty: filename=omitempty-0.1.1-py3-none-any.whl size=3291 sha256=8e58e4ce47a8eb86f7d727efcd0ac7c95345bf2e8069e552b5be55f266cba049
+  Stored in directory: /root/.cache/pip/wheels/24/e0/5d/2eb92163a3462ceb75bfa7c677ad11cb09bd480ad3d71fb470
+  Building wheel for polling (pyproject.toml): started
+  Building wheel for polling (pyproject.toml): finished with status 'done'
+  Created wheel for polling: filename=polling-0.3.2-py3-none-any.whl size=4180 sha256=9a55d5cc2fc21edeff36360fe16c45d054c0ddfbfa4c271dd9bf74d0ef0eb516
+  Stored in directory: /root/.cache/pip/wheels/64/20/28/70ad0540b7d1f5b6d4a6367e6c3fc691f7d353d9e57e7df5ce
+Successfully built omitempty polling
+Installing collected packages: python-memcached, polling, omitempty, wrapt, urllib3, tzdata, typing-extensions, setuptools, semantic_version, redis, pyjwt, pycparser, passlib, multi-key-dict, lxml, jsonpointer, invoke, idna, ecs_logging, dnspython, charset_normalizer, certifi, bcrypt, requests, python-dateutil, pbr, jsonpatch, elastic-apm, deprecated, cffi, requests-toolbelt, python-nomad, python-jenkins, pynacl, linode_api4, httmock, dnsimple, datadog-api-client, cryptography, argon2-cffi-bindings, python-gitlab, paramiko, argon2-cffi, PyGithub
+
+Successfully installed PyGithub-2.11.0 argon2-cffi-25.1.0 argon2-cffi-bindings-26.2.0 bcrypt-5.1.0 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 cryptography-51.0.1 datadog-api-client-2.64.0 deprecated-3.0.1 dnsimple-8.1.0 dnspython-2.9.2 ecs_logging-2.3.0 elastic-apm-6.26.3 httmock-1.4.0 idna-3.22 invoke-3.0.3 jsonpatch-1.49 jsonpointer-3.13 linode_api4-5.50.0 lxml-6.2.1 multi-key-dict-2.0.4 omitempty-0.1.1 paramiko-5.1.0 passlib-1.9.6 pbr-7.1.3 polling-0.3.2 pycparser-3.12 pyjwt-2.15.1 pynacl-1.6.2 python-dateutil-4.0.0 python-gitlab-9.1.0 python-jenkins-1.8.3 python-memcached-1.62 python-nomad-2.1.0 redis-8.2.1 requests-2.34.2 requests-toolbelt-1.0.0 semantic_version-2.10.0 setuptools-84.2.1 typing-extensions-4.16.0 tzdata-2026.6 urllib3-2.8.1 wrapt-2.5.2
+Run command: /usr/bin/python3.12 /root/ansible/test/lib/ansible_test/_util/target/tools/yamlcheck.py
+Run command: docker container inspect ansible-test-controller-eK4LrSZZ
+Run command: docker network disconnect bridge ansible-test-controller-eK4LrSZZ
+Stream command: docker exec --user pytest ansible-test-controller-eK4LrSZZ /usr/bin/env ANSIBLE_TEST_CONTENT_ROOT=/root/ansible_collections/community/general LC_ALL=en_US.UTF-8 /usr/bin/python3.15 /root/ansible/bin/ansible-test units -v --containers '{}' --requirements-mode skip --truncate 0 --color no --host-path tests/output/.tmp/host-pgrw81gm --metadata tests/output/.tmp/metadata-441ptpw6.json -- tests/unit/plugins/modules/test_arabybot_message.py
+Configured locale: en_US.UTF-8
+Unit test modules with Python 3.12
+Initializing "/tmp/ansible-test-wbqxtsx2-injector" as the temporary injector directory.
+Injecting "/tmp/python-5q0k0egy-ansible/python" as a execv wrapper for the "/usr/bin/python3.12" interpreter.
+Stream command: pytest -r a -n auto --color no -p no:cacheprovider -c /root/ansible/test/lib/ansible_test/_data/pytest/config/default.ini --junit-xml /root/ansible_collections/community/general/tests/output/junit/python3.12-modules-units.xml --strict-markers --rootdir /root/ansible_collections/community/general --confcutdir /root/ansible_collections/community/general -v tests/unit/plugins/modules/test_arabybot_message.py
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3.12
+rootdir: /root/ansible_collections/community/general
+configfile: ../../../ansible/test/lib/ansible_test/_data/pytest/config/default.ini
+plugins: xdist-3.8.0, mock-3.17.0
+created: 4/4 workers
+4 workers [14 items]
+
+scheduling tests via LoadScheduling
+
+tests/unit/plugins/modules/test_arabybot_message.py::test_failure_without_a_json_object[<html>Bad gateway</html>] 
+tests/unit/plugins/modules/test_arabybot_message.py::test_template 
+tests/unit/plugins/modules/test_arabybot_message.py::test_message_already_sent_is_no_change 
+tests/unit/plugins/modules/test_arabybot_message.py::test_refusal_of_the_api 
+[gw3] [  7%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_failure_without_a_json_object[<html>Bad gateway</html>] 
+[gw0] [ 14%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_template 
+[gw2] [ 21%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_refusal_of_the_api 
+[gw1] [ 28%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_message_already_sent_is_no_change 
+tests/unit/plugins/modules/test_arabybot_message.py::test_failure_without_a_json_object[[]] 
+tests/unit/plugins/modules/test_arabybot_message.py::test_check_mode_sends_nothing 
+tests/unit/plugins/modules/test_arabybot_message.py::test_text_with_sender_and_reference 
+tests/unit/plugins/modules/test_arabybot_message.py::test_failure_without_a_json_object[] 
+[gw3] [ 35%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_failure_without_a_json_object[[]] 
+tests/unit/plugins/modules/test_arabybot_message.py::test_no_connection 
+[gw1] [ 42%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_check_mode_sends_nothing 
+[gw2] [ 50%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_failure_without_a_json_object[] 
+tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[both] 
+tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[neither] 
+[gw0] [ 57%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_text_with_sender_and_reference 
+tests/unit/plugins/modules/test_arabybot_message.py::test_success_status_without_success_in_the_answer 
+[gw3] [ 64%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_no_connection 
+tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[variables with text] 
+[gw1] [ 71%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[both] 
+[gw2] [ 78%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[neither] 
+tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[language with text] 
+[gw0] [ 85%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_success_status_without_success_in_the_answer 
+[gw3] [ 92%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[variables with text] 
+[gw1] [100%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[language with text] 
+
+- generated xml file: /root/ansible_collections/community/general/tests/output/junit/python3.12-modules-units.xml -
+============================== 14 passed in 0.72s ==============================
+Run command with stdout: docker exec --user pytest -i ansible-test-controller-eK4LrSZZ sh -c 'tar cf - -C /root/ansible_collections/community/general/tests --exclude .tmp output | gzip'
+Run command with stdin: tar oxzf - -C /tmp/antsibull-nox-ansible-test-units-devel-3.12-collection-root-skyvbthx/ansible_collections/community/general/tests
+Run command: docker stop -t 0 ansible-test-controller-eK4LrSZZ
+Run command: docker rm -v ansible-test-controller-eK4LrSZZ
+nox > Session ansible-test-units-devel-3.12 was successful in 26 seconds.
+nox > Running session ansible-test-units-devel-3.13
+nox > Creating virtual environment (virtualenv) using python in .nox/ansible-test-units-devel-3-13
+nox > python -m pip install https://github.com/ansible/ansible/archive/devel.tar.gz -U
+nox > cd /tmp/antsibull-nox-ansible-test-units-devel-3.13-collection-root-p7m6eyfi/ansible_collections/community/general
+nox > ansible-test env --dump --show -v --color no
+Configured locale: en_US.UTF-8
+Run command: docker -v
+Detected "docker" container runtime version: Docker version 29.4.2, build 055a478
+Run command: docker info --format '{{ json . }}'
+Run command: docker version --format '{{ json . }}'
+Container runtime: docker client=29.4.2 server=29.4.2 cgroup=v2
+ansible:
+  version: 2.23.0.dev0
+container_id: None
+docker:
+  executable: /usr/bin/docker
+git: None
+interpreters:
+  3.13: /home/runner/work/arabybot-python/arabybot-python/ansible_collections/community/general/.nox/ansible-test-units-devel-3-13/bin/python
+  3.14: /usr/bin/python3.14
+location:
+  cwd: /tmp/antsibull-nox-ansible-test-units-devel-3.13-collection-root-p7m6eyfi/ansible_collections/community/general
+  pwd: /tmp/antsibull-nox-ansible-test-units-devel-3.13-collection-root-p7m6eyfi/ansible_collections/community/general
+platform:
+  datetime: 2026-12-25T08:18:21Z
+  platform: Linux-7.0.0-1024-azure-x86_64-with-glibc2.43
+  uname:
+    - Linux
+    - runnervmee2he
+    - 7.0.0-1024-azure
+    - #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026
+    - x86_64
+    - 
+python:
+  executable: /home/runner/work/arabybot-python/arabybot-python/ansible_collections/community/general/.nox/ansible-test-units-devel-3-13/bin/python
+  version: 3.13.18
+nox > ansible-test units --color no -v --docker --python 3.13 tests/unit/plugins/modules/test_arabybot_message.py
+Configured locale: en_US.UTF-8
+Loaded configuration: tests/config.yml
+Run command: docker -v
+Detected "docker" container runtime version: Docker version 29.4.2, build 055a478
+Run command: docker info --format '{{ json . }}'
+Run command: docker version --format '{{ json . }}'
+Container runtime: docker client=29.4.2 server=29.4.2 cgroup=v2
+Assuming Docker is available on localhost.
+Run command: docker image inspect quay.io/ansible/default-test-container:v2.23-3
+Run command: docker image inspect quay.io/ansible/ansible-test-utility-container:3.7.0
+Run command: docker run --volume /sys/fs/cgroup:/probe:ro --name ansible-test-probe-cA21SjnF --rm quay.io/ansible/ansible-test-utility-container:3.7.0 sh -c 'audit-status && cat /proc/sys/fs/nr_open && ulimit -Hn && (cat /proc/1/loginuid; echo) && echo "-" && cat /proc/1/cgroup && echo "-" && cat /proc/1/mountinfo'
+Container host audit status: EPERM (-1)
+Container host max open files: 65536
+Container loginuid: 4294967295 (not set)
+Starting new "ansible-test-controller-cA21SjnF" container.
+Run command: docker run --tmpfs /tmp:exec --tmpfs /run:exec --tmpfs /run/lock --volume /var/run/docker.sock:/var/run/docker.sock --cgroupns private -dt --ulimit nofile=10240 --name ansible-test-controller-cA21SjnF quay.io/ansible/default-test-container:v2.23-3 sh -c 'env sleep 60 ; exec /sbin/init'
+Adding "ansible-test-controller-cA21SjnF" to container database.
+Run command: docker container inspect ansible-test-controller-cA21SjnF
+Run command: docker run --pid host --privileged --name ansible-test-init-controller-cA21SjnF --rm quay.io/ansible/ansible-test-utility-container:3.7.0 nsenter -t 7246 -m -p sh -c 'mount -o remount,rw /sys/fs/cgroup/ && pkill sleep'
+Stream command with data: docker exec -i ansible-test-controller-cA21SjnF /bin/sh
+Bootstrapping Python 3.13 at: /usr/bin/python3.13
+Detected PowerShell 7.6 at: /usr/local/bin/pwsh7.6
+Scanning collection root: /tmp/antsibull-nox-ansible-test-units-devel-3.13-collection-root-p7m6eyfi/ansible_collections
+Including collection: community.general (3512 files)
+Including collection: community.internal_test_tools (113 files)
+Including collection: community.library_inventory_filtering_v1 (73 files)
+Creating a payload archive containing 4756 files...
+Created a 4460452 byte payload archive containing 4756 files in 0 seconds.
+Run command with stdin: docker exec -i ansible-test-controller-cA21SjnF tar oxzf - -C /root
+Creating container database.
+Run command: docker exec ansible-test-controller-cA21SjnF mkdir -p /root/ansible_collections/community/general/tests/output/junit /root/ansible_collections/community/general/tests/output/coverage
+Run command: docker exec ansible-test-controller-cA21SjnF chmod 777 /root/ansible_collections/community/general/tests/output/junit /root/ansible_collections/community/general/tests/output/coverage
+Run command: docker exec ansible-test-controller-cA21SjnF chmod 755 /root
+Run command: docker exec ansible-test-controller-cA21SjnF useradd pytest --create-home
+Stream command: docker exec ansible-test-controller-cA21SjnF /usr/bin/env ANSIBLE_TEST_CONTENT_ROOT=/root/ansible_collections/community/general LC_ALL=en_US.UTF-8 /usr/bin/python3.13 /root/ansible/bin/ansible-test units -v --containers '{}' --requirements-mode only --truncate 0 --color no --host-path tests/output/.tmp/host-rkxd0wdg --metadata tests/output/.tmp/metadata-l7rmaic8.json -- tests/unit/plugins/modules/test_arabybot_message.py
+Configured locale: en_US.UTF-8
+Parsing container database.
+Installing requirements for Python 3.13
+Stream command with data: /usr/bin/python3.13
+Execute command: /usr/bin/python3.13 /tmp/ansible-test-2nbuwltj-pip.py install --disable-pip-version-check -r requirements/units.txt -c requirements/constraints.txt
+Execute command: /usr/bin/python3.13 /tmp/ansible-test-2nbuwltj-pip.py install --disable-pip-version-check -r tests/unit/requirements.txt -c requirements/constraints.txt
+Collecting python-memcached (from -r tests/unit/requirements.txt (line 7))
+  Downloading python_memcached-1.62-py2.py3-none-any.whl.metadata (2.3 kB)
+Collecting redis (from -r tests/unit/requirements.txt (line 10))
+  Downloading redis-8.2.1-py3-none-any.whl.metadata (18 kB)
+Collecting linode_api4 (from -r tests/unit/requirements.txt (line 14))
+  Downloading linode_api4-5.50.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting python-gitlab (from -r tests/unit/requirements.txt (line 17))
+  Downloading python_gitlab-9.1.0-py3-none-any.whl.metadata (8.5 kB)
+Collecting PyGithub (from -r tests/unit/requirements.txt (line 18))
+  Downloading pygithub-2.11.0-py3-none-any.whl.metadata (3.9 kB)
+Collecting httmock (from -r tests/unit/requirements.txt (line 19))
+  Downloading httmock-1.4.0-py3-none-any.whl.metadata (2.4 kB)
+Collecting pynacl (from -r tests/unit/requirements.txt (line 20))
+  Downloading pynacl-1.6.2-cp38-abi3-manylinux_2_34_x86_64.whl.metadata (10.0 kB)
+Collecting lxml (from -r tests/unit/requirements.txt (line 23))
+  Downloading lxml-6.2.1-cp313-cp313-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (4.6 kB)
+Collecting semantic_version (from -r tests/unit/requirements.txt (line 24))
+  Downloading semantic_version-2.10.0-py2.py3-none-any.whl.metadata (9.7 kB)
+Collecting datadog-api-client>=1.0.0b3 (from -r tests/unit/requirements.txt (line 27))
+  Downloading datadog_api_client-2.64.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting dnsimple>=2 (from -r tests/unit/requirements.txt (line 30))
+  Downloading dnsimple-8.1.0-py3-none-any.whl.metadata (6.2 kB)
+Collecting dnspython (from -r tests/unit/requirements.txt (line 33))
+  Downloading dnspython-2.9.2-py3-none-any.whl.metadata (5.8 kB)
+Collecting elastic-apm (from -r tests/unit/requirements.txt (line 43))
+  Downloading elastic_apm-6.26.3-py2.py3-none-any.whl.metadata (3.8 kB)
+Collecting python-nomad>=2.0.0 (from -r tests/unit/requirements.txt (line 49))
+  Downloading python_nomad-2.1.0-py3-none-any.whl.metadata (6.3 kB)
+Collecting python-jenkins>=0.4.12 (from -r tests/unit/requirements.txt (line 52))
+  Downloading python_jenkins-1.8.3-py3-none-any.whl.metadata (3.7 kB)
+Collecting jsonpatch (from -r tests/unit/requirements.txt (line 55))
+  Downloading jsonpatch-1.49-py3-none-any.whl.metadata (4.9 kB)
+Collecting paramiko>=3.0.0 (from -r tests/unit/requirements.txt (line 58))
+  Downloading paramiko-5.1.0-py3-none-any.whl.metadata (3.8 kB)
+Collecting passlib[argon2] (from -r tests/unit/requirements.txt (line 46))
+  Downloading passlib-1.9.6-py3-none-any.whl.metadata (3.8 kB)
+Collecting polling (from linode_api4->-r tests/unit/requirements.txt (line 14))
+  Downloading polling-0.3.2.tar.gz (5.2 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting deprecated (from linode_api4->-r tests/unit/requirements.txt (line 14))
+  Downloading deprecated-3.0.1-py3-none-any.whl.metadata (6.5 kB)
+Collecting requests-toolbelt>=1.0.0 (from python-gitlab->-r tests/unit/requirements.txt (line 17))
+  Downloading requests_toolbelt-1.0.0-py2.py3-none-any.whl.metadata (14 kB)
+Collecting pyjwt>=2.4.0 (from pyjwt[crypto]>=2.4.0->PyGithub->-r tests/unit/requirements.txt (line 18))
+  Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+Collecting python-dateutil (from datadog-api-client>=1.0.0b3->-r tests/unit/requirements.txt (line 27))
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting typing-extensions>=4.0.0 (from datadog-api-client>=1.0.0b3->-r tests/unit/requirements.txt (line 27))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting omitempty<0.2.0,>=0.1.1 (from dnsimple>=2->-r tests/unit/requirements.txt (line 30))
+  Downloading omitempty-0.1.1.tar.gz (2.7 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting wrapt!=1.15.0,>=1.14.1 (from elastic-apm->-r tests/unit/requirements.txt (line 43))
+  Downloading wrapt-2.5.2-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (7.6 kB)
+Collecting ecs_logging (from elastic-apm->-r tests/unit/requirements.txt (line 43))
+  Downloading ecs_logging-2.3.0-py3-none-any.whl.metadata (2.8 kB)
+Collecting argon2-cffi>=18.2.0 (from passlib[argon2]->-r tests/unit/requirements.txt (line 46))
+  Downloading argon2_cffi-25.1.0-py3-none-any.whl.metadata (4.1 kB)
+Collecting pbr>=0.8.2 (from python-jenkins>=0.4.12->-r tests/unit/requirements.txt (line 52))
+  Downloading pbr-7.1.3-py2.py3-none-any.whl.metadata (4.1 kB)
+Collecting multi-key-dict (from python-jenkins>=0.4.12->-r tests/unit/requirements.txt (line 52))
+  Downloading multi_key_dict-2.0.4-py3-none-any.whl.metadata (2.2 kB)
+Collecting jsonpointer>=3.8 (from jsonpatch->-r tests/unit/requirements.txt (line 55))
+  Downloading jsonpointer-3.13-py3-none-any.whl.metadata (2.7 kB)
+Collecting bcrypt>=3.2 (from paramiko>=3.0.0->-r tests/unit/requirements.txt (line 58))
+  Downloading bcrypt-5.1.0-cp39-abi3-manylinux_2_34_x86_64.whl.metadata (6.2 kB)
+Collecting invoke>=2.0 (from paramiko>=3.0.0->-r tests/unit/requirements.txt (line 58))
+  Downloading invoke-3.0.3-py3-none-any.whl.metadata (3.2 kB)
+Collecting argon2-cffi-bindings (from argon2-cffi>=18.2.0->passlib[argon2]->-r tests/unit/requirements.txt (line 46))
+  Downloading argon2_cffi_bindings-26.2.0-cp310-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (7.6 kB)
+Collecting setuptools (from pbr>=0.8.2->python-jenkins>=0.4.12->-r tests/unit/requirements.txt (line 52))
+  Using cached setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+Collecting tzdata (from python-dateutil->datadog-api-client>=1.0.0b3->-r tests/unit/requirements.txt (line 27))
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Downloading python_memcached-1.62-py2.py3-none-any.whl (15 kB)
+Downloading redis-8.2.1-py3-none-any.whl (752 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 752.1/752.1 kB 104.9 MB/s  0:00:00
+Downloading linode_api4-5.50.0-py3-none-any.whl (168 kB)
+Downloading python_gitlab-9.1.0-py3-none-any.whl (161 kB)
+Downloading pygithub-2.11.0-py3-none-any.whl (473 kB)
+Downloading httmock-1.4.0-py3-none-any.whl (4.8 kB)
+Downloading pynacl-1.6.2-cp38-abi3-manylinux_2_34_x86_64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 193.0 MB/s  0:00:00
+Downloading lxml-6.2.1-cp313-cp313-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (5.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 158.1 MB/s  0:00:00
+Downloading semantic_version-2.10.0-py2.py3-none-any.whl (15 kB)
+Downloading datadog_api_client-2.64.0-py3-none-any.whl (12.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.1/12.1 MB 126.3 MB/s  0:00:00
+Downloading dnsimple-8.1.0-py3-none-any.whl (48 kB)
+Downloading dnspython-2.9.2-py3-none-any.whl (360 kB)
+Downloading elastic_apm-6.26.3-py2.py3-none-any.whl (353 kB)
+Downloading passlib-1.9.6-py3-none-any.whl (307 kB)
+Downloading python_nomad-2.1.0-py3-none-any.whl (37 kB)
+Downloading python_jenkins-1.8.3-py3-none-any.whl (29 kB)
+Downloading jsonpatch-1.49-py3-none-any.whl (27 kB)
+Downloading paramiko-5.1.0-py3-none-any.whl (211 kB)
+Downloading argon2_cffi-25.1.0-py3-none-any.whl (14 kB)
+Downloading bcrypt-5.1.0-cp39-abi3-manylinux_2_34_x86_64.whl (265 kB)
+Downloading invoke-3.0.3-py3-none-any.whl (160 kB)
+Downloading jsonpointer-3.13-py3-none-any.whl (10 kB)
+Downloading pbr-7.1.3-py2.py3-none-any.whl (136 kB)
+Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+Downloading requests_toolbelt-1.0.0-py2.py3-none-any.whl (54 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading wrapt-2.5.2-cp313-cp313-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (248 kB)
+Downloading argon2_cffi_bindings-26.2.0-cp310-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (26 kB)
+Downloading deprecated-3.0.1-py3-none-any.whl (22 kB)
+Downloading ecs_logging-2.3.0-py3-none-any.whl (14 kB)
+Downloading multi_key_dict-2.0.4-py3-none-any.whl (10 kB)
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Using cached setuptools-84.2.1-py3-none-any.whl (876 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Building wheels for collected packages: omitempty, polling
+  Building wheel for omitempty (pyproject.toml): started
+  Building wheel for omitempty (pyproject.toml): finished with status 'done'
+  Created wheel for omitempty: filename=omitempty-0.1.1-py3-none-any.whl size=3291 sha256=9a2c5a1d0497fc91eb7d3ff940df1832c7ff0f2b883b9e5efe0bc60f839020c2
+  Stored in directory: /root/.cache/pip/wheels/1e/a2/ff/26bec1d3b92a5575200de6219bb8e6c5e63b4e925d1ca1b0ad
+  Building wheel for polling (pyproject.toml): started
+  Building wheel for polling (pyproject.toml): finished with status 'done'
+  Created wheel for polling: filename=polling-0.3.2-py3-none-any.whl size=4180 sha256=333995962937f76024527353b128a34b8ab3a4d695538c92c5a6e2faad19cfb6
+  Stored in directory: /root/.cache/pip/wheels/2b/93/00/4311ebc0ebffaa4ae0a0bc2eeda931ac91670b350e6fd02d75
+Successfully built omitempty polling
+Installing collected packages: python-memcached, polling, omitempty, wrapt, tzdata, typing-extensions, setuptools, semantic_version, redis, pyjwt, passlib, multi-key-dict, lxml, jsonpointer, invoke, ecs_logging, dnspython, bcrypt, requests-toolbelt, python-nomad, python-dateutil, pynacl, pbr, jsonpatch, httmock, elastic-apm, dnsimple, deprecated, argon2-cffi-bindings, python-jenkins, python-gitlab, paramiko, linode_api4, datadog-api-client, argon2-cffi, PyGithub
+
+Successfully installed PyGithub-2.11.0 argon2-cffi-25.1.0 argon2-cffi-bindings-26.2.0 bcrypt-5.1.0 datadog-api-client-2.64.0 deprecated-3.0.1 dnsimple-8.1.0 dnspython-2.9.2 ecs_logging-2.3.0 elastic-apm-6.26.3 httmock-1.4.0 invoke-3.0.3 jsonpatch-1.49 jsonpointer-3.13 linode_api4-5.50.0 lxml-6.2.1 multi-key-dict-2.0.4 omitempty-0.1.1 paramiko-5.1.0 passlib-1.9.6 pbr-7.1.3 polling-0.3.2 pyjwt-2.15.1 pynacl-1.6.2 python-dateutil-4.0.0 python-gitlab-9.1.0 python-jenkins-1.8.3 python-memcached-1.62 python-nomad-2.1.0 redis-8.2.1 requests-toolbelt-1.0.0 semantic_version-2.10.0 setuptools-84.2.1 typing-extensions-4.16.0 tzdata-2026.6 wrapt-2.5.2
+Run command: /usr/bin/python3.13 /root/ansible/test/lib/ansible_test/_util/target/tools/yamlcheck.py
+Run command: docker container inspect ansible-test-controller-cA21SjnF
+Run command: docker network disconnect bridge ansible-test-controller-cA21SjnF
+Stream command: docker exec --user pytest ansible-test-controller-cA21SjnF /usr/bin/env ANSIBLE_TEST_CONTENT_ROOT=/root/ansible_collections/community/general LC_ALL=en_US.UTF-8 /usr/bin/python3.13 /root/ansible/bin/ansible-test units -v --containers '{}' --requirements-mode skip --truncate 0 --color no --host-path tests/output/.tmp/host-rkxd0wdg --metadata tests/output/.tmp/metadata-l7rmaic8.json -- tests/unit/plugins/modules/test_arabybot_message.py
+Configured locale: en_US.UTF-8
+Unit test modules with Python 3.13
+Initializing "/tmp/ansible-test-_8zxdm54-injector" as the temporary injector directory.
+Injecting "/tmp/python-mz5_t9ej-ansible/python" as a execv wrapper for the "/usr/bin/python3.13" interpreter.
+Stream command: pytest -r a -n auto --color no -p no:cacheprovider -c /root/ansible/test/lib/ansible_test/_data/pytest/config/default.ini --junit-xml /root/ansible_collections/community/general/tests/output/junit/python3.13-modules-units.xml --strict-markers --rootdir /root/ansible_collections/community/general --confcutdir /root/ansible_collections/community/general -v tests/unit/plugins/modules/test_arabybot_message.py
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3.13
+rootdir: /root/ansible_collections/community/general
+configfile: ../../../ansible/test/lib/ansible_test/_data/pytest/config/default.ini
+plugins: xdist-3.8.0, mock-3.17.0
+created: 4/4 workers
+4 workers [14 items]
+
+scheduling tests via LoadScheduling
+
+tests/unit/plugins/modules/test_arabybot_message.py::test_failure_without_a_json_object[<html>Bad gateway</html>] 
+tests/unit/plugins/modules/test_arabybot_message.py::test_template 
+tests/unit/plugins/modules/test_arabybot_message.py::test_message_already_sent_is_no_change 
+tests/unit/plugins/modules/test_arabybot_message.py::test_refusal_of_the_api 
+[gw1] [  7%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_message_already_sent_is_no_change 
+[gw3] [ 14%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_failure_without_a_json_object[<html>Bad gateway</html>] 
+[gw0] [ 21%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_template 
+[gw2] [ 28%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_refusal_of_the_api 
+tests/unit/plugins/modules/test_arabybot_message.py::test_failure_without_a_json_object[[]] 
+tests/unit/plugins/modules/test_arabybot_message.py::test_failure_without_a_json_object[] 
+tests/unit/plugins/modules/test_arabybot_message.py::test_check_mode_sends_nothing 
+tests/unit/plugins/modules/test_arabybot_message.py::test_text_with_sender_and_reference 
+[gw2] [ 35%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_failure_without_a_json_object[] 
+tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[neither] 
+[gw1] [ 42%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_check_mode_sends_nothing 
+tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[both] 
+[gw0] [ 50%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_text_with_sender_and_reference 
+[gw3] [ 57%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_failure_without_a_json_object[[]] 
+tests/unit/plugins/modules/test_arabybot_message.py::test_success_status_without_success_in_the_answer 
+tests/unit/plugins/modules/test_arabybot_message.py::test_no_connection 
+[gw2] [ 64%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[neither] 
+[gw1] [ 71%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[both] 
+tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[variables with text] 
+tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[language with text] 
+[gw3] [ 78%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_no_connection 
+[gw0] [ 85%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_success_status_without_success_in_the_answer 
+[gw1] [ 92%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[language with text] 
+[gw2] [100%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[variables with text] 
+
+- generated xml file: /root/ansible_collections/community/general/tests/output/junit/python3.13-modules-units.xml -
+============================== 14 passed in 0.72s ==============================
+Run command with stdout: docker exec --user pytest -i ansible-test-controller-cA21SjnF sh -c 'tar cf - -C /root/ansible_collections/community/general/tests --exclude .tmp output | gzip'
+Run command with stdin: tar oxzf - -C /tmp/antsibull-nox-ansible-test-units-devel-3.13-collection-root-p7m6eyfi/ansible_collections/community/general/tests
+Run command: docker stop -t 0 ansible-test-controller-cA21SjnF
+Run command: docker rm -v ansible-test-controller-cA21SjnF
+nox > Session ansible-test-units-devel-3.13 was successful in 25 seconds.
+nox > Running session ansible-test-units-devel-3.14
+nox > Creating virtual environment (virtualenv) using python in .nox/ansible-test-units-devel-3-14
+nox > python -m pip install https://github.com/ansible/ansible/archive/devel.tar.gz -U
+nox > cd /tmp/antsibull-nox-ansible-test-units-devel-3.14-collection-root-o8vm1_fa/ansible_collections/community/general
+nox > ansible-test env --dump --show -v --color no
+Configured locale: en_US.UTF-8
+Run command: docker -v
+Detected "docker" container runtime version: Docker version 29.4.2, build 055a478
+Run command: docker info --format '{{ json . }}'
+Run command: docker version --format '{{ json . }}'
+Container runtime: docker client=29.4.2 server=29.4.2 cgroup=v2
+ansible:
+  version: 2.23.0.dev0
+container_id: None
+docker:
+  executable: /usr/bin/docker
+git: None
+interpreters:
+  3.13: /home/runner/work/arabybot-python/arabybot-python/ansible_collections/community/general/.nox/ansible-test-units-devel-3-14/bin/python
+  3.14: /usr/bin/python3.14
+location:
+  cwd: /tmp/antsibull-nox-ansible-test-units-devel-3.14-collection-root-o8vm1_fa/ansible_collections/community/general
+  pwd: /tmp/antsibull-nox-ansible-test-units-devel-3.14-collection-root-o8vm1_fa/ansible_collections/community/general
+platform:
+  datetime: 2026-12-25T08:18:47Z
+  platform: Linux-7.0.0-1024-azure-x86_64-with-glibc2.43
+  uname:
+    - Linux
+    - runnervmee2he
+    - 7.0.0-1024-azure
+    - #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026
+    - x86_64
+    - 
+python:
+  executable: /home/runner/work/arabybot-python/arabybot-python/ansible_collections/community/general/.nox/ansible-test-units-devel-3-14/bin/python
+  version: 3.13.18
+nox > ansible-test units --color no -v --docker --python 3.14 tests/unit/plugins/modules/test_arabybot_message.py
+Configured locale: en_US.UTF-8
+Loaded configuration: tests/config.yml
+Run command: docker -v
+Detected "docker" container runtime version: Docker version 29.4.2, build 055a478
+Run command: docker info --format '{{ json . }}'
+Run command: docker version --format '{{ json . }}'
+Container runtime: docker client=29.4.2 server=29.4.2 cgroup=v2
+Assuming Docker is available on localhost.
+Run command: docker image inspect quay.io/ansible/default-test-container:v2.23-3
+Run command: docker image inspect quay.io/ansible/ansible-test-utility-container:3.7.0
+Run command: docker run --volume /sys/fs/cgroup:/probe:ro --name ansible-test-probe-hBg4Fiaa --rm quay.io/ansible/ansible-test-utility-container:3.7.0 sh -c 'audit-status && cat /proc/sys/fs/nr_open && ulimit -Hn && (cat /proc/1/loginuid; echo) && echo "-" && cat /proc/1/cgroup && echo "-" && cat /proc/1/mountinfo'
+Container host audit status: EPERM (-1)
+Container host max open files: 65536
+Container loginuid: 4294967295 (not set)
+Starting new "ansible-test-controller-hBg4Fiaa" container.
+Run command: docker run --tmpfs /tmp:exec --tmpfs /run:exec --tmpfs /run/lock --volume /var/run/docker.sock:/var/run/docker.sock --cgroupns private -dt --ulimit nofile=10240 --name ansible-test-controller-hBg4Fiaa quay.io/ansible/default-test-container:v2.23-3 sh -c 'env sleep 60 ; exec /sbin/init'
+Adding "ansible-test-controller-hBg4Fiaa" to container database.
+Run command: docker container inspect ansible-test-controller-hBg4Fiaa
+Run command: docker run --pid host --privileged --name ansible-test-init-controller-hBg4Fiaa --rm quay.io/ansible/ansible-test-utility-container:3.7.0 nsenter -t 8241 -m -p sh -c 'mount -o remount,rw /sys/fs/cgroup/ && pkill sleep'
+Stream command with data: docker exec -i ansible-test-controller-hBg4Fiaa /bin/sh
+Bootstrapping Python 3.14 at: /usr/bin/python3.14
+Detected PowerShell 7.6 at: /usr/local/bin/pwsh7.6
+Scanning collection root: /tmp/antsibull-nox-ansible-test-units-devel-3.14-collection-root-o8vm1_fa/ansible_collections
+Including collection: community.general (3512 files)
+Including collection: community.internal_test_tools (113 files)
+Including collection: community.library_inventory_filtering_v1 (73 files)
+Creating a payload archive containing 4756 files...
+Created a 4460480 byte payload archive containing 4756 files in 0 seconds.
+Run command with stdin: docker exec -i ansible-test-controller-hBg4Fiaa tar oxzf - -C /root
+Creating container database.
+Run command: docker exec ansible-test-controller-hBg4Fiaa mkdir -p /root/ansible_collections/community/general/tests/output/junit /root/ansible_collections/community/general/tests/output/coverage
+Run command: docker exec ansible-test-controller-hBg4Fiaa chmod 777 /root/ansible_collections/community/general/tests/output/junit /root/ansible_collections/community/general/tests/output/coverage
+Run command: docker exec ansible-test-controller-hBg4Fiaa chmod 755 /root
+Run command: docker exec ansible-test-controller-hBg4Fiaa useradd pytest --create-home
+Stream command: docker exec ansible-test-controller-hBg4Fiaa /usr/bin/env ANSIBLE_TEST_CONTENT_ROOT=/root/ansible_collections/community/general LC_ALL=en_US.UTF-8 /usr/bin/python3.14 /root/ansible/bin/ansible-test units -v --containers '{}' --requirements-mode only --truncate 0 --color no --host-path tests/output/.tmp/host-1erhifo8 --metadata tests/output/.tmp/metadata-147yu325.json -- tests/unit/plugins/modules/test_arabybot_message.py
+Configured locale: en_US.UTF-8
+Parsing container database.
+Installing requirements for Python 3.14
+Stream command with data: /usr/bin/python3.14
+Execute command: /usr/bin/python3.14 /tmp/ansible-test-uliun400-pip.py install --disable-pip-version-check -r requirements/units.txt -c requirements/constraints.txt
+Execute command: /usr/bin/python3.14 /tmp/ansible-test-uliun400-pip.py install --disable-pip-version-check -r tests/unit/requirements.txt -c requirements/constraints.txt
+Collecting python-memcached (from -r tests/unit/requirements.txt (line 7))
+  Downloading python_memcached-1.62-py2.py3-none-any.whl.metadata (2.3 kB)
+Collecting redis (from -r tests/unit/requirements.txt (line 10))
+  Downloading redis-8.2.1-py3-none-any.whl.metadata (18 kB)
+Collecting linode_api4 (from -r tests/unit/requirements.txt (line 14))
+  Downloading linode_api4-5.50.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting python-gitlab (from -r tests/unit/requirements.txt (line 17))
+  Downloading python_gitlab-9.1.0-py3-none-any.whl.metadata (8.5 kB)
+Collecting PyGithub (from -r tests/unit/requirements.txt (line 18))
+  Downloading pygithub-2.11.0-py3-none-any.whl.metadata (3.9 kB)
+Collecting httmock (from -r tests/unit/requirements.txt (line 19))
+  Downloading httmock-1.4.0-py3-none-any.whl.metadata (2.4 kB)
+Collecting pynacl (from -r tests/unit/requirements.txt (line 20))
+  Downloading pynacl-1.6.2-cp38-abi3-manylinux_2_34_x86_64.whl.metadata (10.0 kB)
+Collecting lxml (from -r tests/unit/requirements.txt (line 23))
+  Downloading lxml-6.2.1-cp314-cp314-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (4.6 kB)
+Collecting semantic_version (from -r tests/unit/requirements.txt (line 24))
+  Downloading semantic_version-2.10.0-py2.py3-none-any.whl.metadata (9.7 kB)
+Collecting datadog-api-client>=1.0.0b3 (from -r tests/unit/requirements.txt (line 27))
+  Downloading datadog_api_client-2.64.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting dnsimple>=2 (from -r tests/unit/requirements.txt (line 30))
+  Downloading dnsimple-8.1.0-py3-none-any.whl.metadata (6.2 kB)
+Collecting dnspython (from -r tests/unit/requirements.txt (line 33))
+  Downloading dnspython-2.9.2-py3-none-any.whl.metadata (5.8 kB)
+Collecting elastic-apm (from -r tests/unit/requirements.txt (line 43))
+  Downloading elastic_apm-6.26.3-py2.py3-none-any.whl.metadata (3.8 kB)
+Collecting python-nomad>=2.0.0 (from -r tests/unit/requirements.txt (line 49))
+  Downloading python_nomad-2.1.0-py3-none-any.whl.metadata (6.3 kB)
+Collecting python-jenkins>=0.4.12 (from -r tests/unit/requirements.txt (line 52))
+  Downloading python_jenkins-1.8.3-py3-none-any.whl.metadata (3.7 kB)
+Collecting jsonpatch (from -r tests/unit/requirements.txt (line 55))
+  Downloading jsonpatch-1.49-py3-none-any.whl.metadata (4.9 kB)
+Collecting paramiko>=3.0.0 (from -r tests/unit/requirements.txt (line 58))
+  Downloading paramiko-5.1.0-py3-none-any.whl.metadata (3.8 kB)
+Collecting passlib[argon2] (from -r tests/unit/requirements.txt (line 46))
+  Downloading passlib-1.9.6-py3-none-any.whl.metadata (3.8 kB)
+Collecting polling (from linode_api4->-r tests/unit/requirements.txt (line 14))
+  Downloading polling-0.3.2.tar.gz (5.2 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting deprecated (from linode_api4->-r tests/unit/requirements.txt (line 14))
+  Downloading deprecated-3.0.1-py3-none-any.whl.metadata (6.5 kB)
+Collecting requests-toolbelt>=1.0.0 (from python-gitlab->-r tests/unit/requirements.txt (line 17))
+  Downloading requests_toolbelt-1.0.0-py2.py3-none-any.whl.metadata (14 kB)
+Collecting pyjwt>=2.4.0 (from pyjwt[crypto]>=2.4.0->PyGithub->-r tests/unit/requirements.txt (line 18))
+  Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+Collecting python-dateutil (from datadog-api-client>=1.0.0b3->-r tests/unit/requirements.txt (line 27))
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting typing-extensions>=4.0.0 (from datadog-api-client>=1.0.0b3->-r tests/unit/requirements.txt (line 27))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting omitempty<0.2.0,>=0.1.1 (from dnsimple>=2->-r tests/unit/requirements.txt (line 30))
+  Downloading omitempty-0.1.1.tar.gz (2.7 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting wrapt!=1.15.0,>=1.14.1 (from elastic-apm->-r tests/unit/requirements.txt (line 43))
+  Downloading wrapt-2.5.2-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (7.6 kB)
+Collecting ecs_logging (from elastic-apm->-r tests/unit/requirements.txt (line 43))
+  Downloading ecs_logging-2.3.0-py3-none-any.whl.metadata (2.8 kB)
+Collecting argon2-cffi>=18.2.0 (from passlib[argon2]->-r tests/unit/requirements.txt (line 46))
+  Downloading argon2_cffi-25.1.0-py3-none-any.whl.metadata (4.1 kB)
+Collecting pbr>=0.8.2 (from python-jenkins>=0.4.12->-r tests/unit/requirements.txt (line 52))
+  Downloading pbr-7.1.3-py2.py3-none-any.whl.metadata (4.1 kB)
+Collecting multi-key-dict (from python-jenkins>=0.4.12->-r tests/unit/requirements.txt (line 52))
+  Downloading multi_key_dict-2.0.4-py3-none-any.whl.metadata (2.2 kB)
+Collecting jsonpointer>=3.8 (from jsonpatch->-r tests/unit/requirements.txt (line 55))
+  Downloading jsonpointer-3.13-py3-none-any.whl.metadata (2.7 kB)
+Collecting bcrypt>=3.2 (from paramiko>=3.0.0->-r tests/unit/requirements.txt (line 58))
+  Downloading bcrypt-5.1.0-cp39-abi3-manylinux_2_34_x86_64.whl.metadata (6.2 kB)
+Collecting invoke>=2.0 (from paramiko>=3.0.0->-r tests/unit/requirements.txt (line 58))
+  Downloading invoke-3.0.3-py3-none-any.whl.metadata (3.2 kB)
+Collecting argon2-cffi-bindings (from argon2-cffi>=18.2.0->passlib[argon2]->-r tests/unit/requirements.txt (line 46))
+  Downloading argon2_cffi_bindings-26.2.0-cp310-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (7.6 kB)
+Collecting setuptools (from pbr>=0.8.2->python-jenkins>=0.4.12->-r tests/unit/requirements.txt (line 52))
+  Using cached setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+Collecting tzdata (from python-dateutil->datadog-api-client>=1.0.0b3->-r tests/unit/requirements.txt (line 27))
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Downloading python_memcached-1.62-py2.py3-none-any.whl (15 kB)
+Downloading redis-8.2.1-py3-none-any.whl (752 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 752.1/752.1 kB 140.6 MB/s  0:00:00
+Downloading linode_api4-5.50.0-py3-none-any.whl (168 kB)
+Downloading python_gitlab-9.1.0-py3-none-any.whl (161 kB)
+Downloading pygithub-2.11.0-py3-none-any.whl (473 kB)
+Downloading httmock-1.4.0-py3-none-any.whl (4.8 kB)
+Downloading pynacl-1.6.2-cp38-abi3-manylinux_2_34_x86_64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 227.4 MB/s  0:00:00
+Downloading lxml-6.2.1-cp314-cp314-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (5.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 219.0 MB/s  0:00:00
+Downloading semantic_version-2.10.0-py2.py3-none-any.whl (15 kB)
+Downloading datadog_api_client-2.64.0-py3-none-any.whl (12.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.1/12.1 MB 186.8 MB/s  0:00:00
+Downloading dnsimple-8.1.0-py3-none-any.whl (48 kB)
+Downloading dnspython-2.9.2-py3-none-any.whl (360 kB)
+Downloading elastic_apm-6.26.3-py2.py3-none-any.whl (353 kB)
+Downloading passlib-1.9.6-py3-none-any.whl (307 kB)
+Downloading python_nomad-2.1.0-py3-none-any.whl (37 kB)
+Downloading python_jenkins-1.8.3-py3-none-any.whl (29 kB)
+Downloading jsonpatch-1.49-py3-none-any.whl (27 kB)
+Downloading paramiko-5.1.0-py3-none-any.whl (211 kB)
+Downloading argon2_cffi-25.1.0-py3-none-any.whl (14 kB)
+Downloading bcrypt-5.1.0-cp39-abi3-manylinux_2_34_x86_64.whl (265 kB)
+Downloading invoke-3.0.3-py3-none-any.whl (160 kB)
+Downloading jsonpointer-3.13-py3-none-any.whl (10 kB)
+Downloading pbr-7.1.3-py2.py3-none-any.whl (136 kB)
+Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+Downloading requests_toolbelt-1.0.0-py2.py3-none-any.whl (54 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading wrapt-2.5.2-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (251 kB)
+Downloading argon2_cffi_bindings-26.2.0-cp310-abi3-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (26 kB)
+Downloading deprecated-3.0.1-py3-none-any.whl (22 kB)
+Downloading ecs_logging-2.3.0-py3-none-any.whl (14 kB)
+Downloading multi_key_dict-2.0.4-py3-none-any.whl (10 kB)
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Using cached setuptools-84.2.1-py3-none-any.whl (876 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Building wheels for collected packages: omitempty, polling
+  Building wheel for omitempty (pyproject.toml): started
+  Building wheel for omitempty (pyproject.toml): finished with status 'done'
+  Created wheel for omitempty: filename=omitempty-0.1.1-py3-none-any.whl size=3291 sha256=b3d9d0f2d5785fe0491936d10f2d120b168eb1f7dfaff1e8c2e696758d2dab5a
+  Stored in directory: /root/.cache/pip/wheels/1b/2f/41/59619d7ae578228844ea78826f085e810783d445edc6a16612
+  Building wheel for polling (pyproject.toml): started
+  Building wheel for polling (pyproject.toml): finished with status 'done'
+  Created wheel for polling: filename=polling-0.3.2-py3-none-any.whl size=4180 sha256=fef8d464712ff45c626fb6f7d6035a2605bfbc6ca31a1b37e7f0f069d4ab1a44
+  Stored in directory: /root/.cache/pip/wheels/ea/cc/e6/f58ce0a18e37b2967202e763d650e4ae29c3326177badb50a6
+Successfully built omitempty polling
+Installing collected packages: python-memcached, polling, omitempty, wrapt, tzdata, typing-extensions, setuptools, semantic_version, redis, pyjwt, passlib, multi-key-dict, lxml, jsonpointer, invoke, ecs_logging, dnspython, bcrypt, requests-toolbelt, python-nomad, python-dateutil, pynacl, pbr, jsonpatch, httmock, elastic-apm, dnsimple, deprecated, argon2-cffi-bindings, python-jenkins, python-gitlab, paramiko, linode_api4, datadog-api-client, argon2-cffi, PyGithub
+
+Successfully installed PyGithub-2.11.0 argon2-cffi-25.1.0 argon2-cffi-bindings-26.2.0 bcrypt-5.1.0 datadog-api-client-2.64.0 deprecated-3.0.1 dnsimple-8.1.0 dnspython-2.9.2 ecs_logging-2.3.0 elastic-apm-6.26.3 httmock-1.4.0 invoke-3.0.3 jsonpatch-1.49 jsonpointer-3.13 linode_api4-5.50.0 lxml-6.2.1 multi-key-dict-2.0.4 omitempty-0.1.1 paramiko-5.1.0 passlib-1.9.6 pbr-7.1.3 polling-0.3.2 pyjwt-2.15.1 pynacl-1.6.2 python-dateutil-4.0.0 python-gitlab-9.1.0 python-jenkins-1.8.3 python-memcached-1.62 python-nomad-2.1.0 redis-8.2.1 requests-toolbelt-1.0.0 semantic_version-2.10.0 setuptools-84.2.1 typing-extensions-4.16.0 tzdata-2026.6 wrapt-2.5.2
+Run command: /usr/bin/python3.14 /root/ansible/test/lib/ansible_test/_util/target/tools/yamlcheck.py
+Run command: docker container inspect ansible-test-controller-hBg4Fiaa
+Run command: docker network disconnect bridge ansible-test-controller-hBg4Fiaa
+Stream command: docker exec --user pytest ansible-test-controller-hBg4Fiaa /usr/bin/env ANSIBLE_TEST_CONTENT_ROOT=/root/ansible_collections/community/general LC_ALL=en_US.UTF-8 /usr/bin/python3.14 /root/ansible/bin/ansible-test units -v --containers '{}' --requirements-mode skip --truncate 0 --color no --host-path tests/output/.tmp/host-1erhifo8 --metadata tests/output/.tmp/metadata-147yu325.json -- tests/unit/plugins/modules/test_arabybot_message.py
+Configured locale: en_US.UTF-8
+Unit test modules with Python 3.14
+Initializing "/tmp/ansible-test-74hvbb2y-injector" as the temporary injector directory.
+Injecting "/tmp/python-u98ifbr9-ansible/python" as a execv wrapper for the "/usr/bin/python3.14" interpreter.
+Stream command: pytest -r a -n auto --color no -p no:cacheprovider -c /root/ansible/test/lib/ansible_test/_data/pytest/config/default.ini --junit-xml /root/ansible_collections/community/general/tests/output/junit/python3.14-modules-units.xml --strict-markers --rootdir /root/ansible_collections/community/general --confcutdir /root/ansible_collections/community/general -v tests/unit/plugins/modules/test_arabybot_message.py
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3.14
+rootdir: /root/ansible_collections/community/general
+configfile: ../../../ansible/test/lib/ansible_test/_data/pytest/config/default.ini
+plugins: xdist-3.8.0, mock-3.17.0
+created: 4/4 workers
+4 workers [14 items]
+
+scheduling tests via LoadScheduling
+
+tests/unit/plugins/modules/test_arabybot_message.py::test_failure_without_a_json_object[<html>Bad gateway</html>] 
+tests/unit/plugins/modules/test_arabybot_message.py::test_refusal_of_the_api 
+tests/unit/plugins/modules/test_arabybot_message.py::test_template 
+tests/unit/plugins/modules/test_arabybot_message.py::test_message_already_sent_is_no_change 
+[gw2] [  7%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_refusal_of_the_api 
+[gw1] [ 14%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_message_already_sent_is_no_change 
+tests/unit/plugins/modules/test_arabybot_message.py::test_failure_without_a_json_object[] 
+tests/unit/plugins/modules/test_arabybot_message.py::test_check_mode_sends_nothing 
+[gw0] [ 21%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_template 
+[gw3] [ 28%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_failure_without_a_json_object[<html>Bad gateway</html>] 
+tests/unit/plugins/modules/test_arabybot_message.py::test_text_with_sender_and_reference 
+tests/unit/plugins/modules/test_arabybot_message.py::test_failure_without_a_json_object[[]] 
+[gw2] [ 35%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_failure_without_a_json_object[] 
+tests/unit/plugins/modules/test_arabybot_message.py::test_no_connection 
+[gw0] [ 42%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_text_with_sender_and_reference 
+[gw1] [ 50%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_check_mode_sends_nothing 
+tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[neither] 
+tests/unit/plugins/modules/test_arabybot_message.py::test_success_status_without_success_in_the_answer 
+[gw3] [ 57%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_failure_without_a_json_object[[]] 
+tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[both] 
+[gw2] [ 64%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_no_connection 
+[gw0] [ 71%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[neither] 
+tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[variables with text] 
+[gw1] [ 78%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_success_status_without_success_in_the_answer 
+tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[language with text] 
+[gw3] [ 85%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[both] 
+[gw0] [ 92%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[language with text] 
+[gw2] [100%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[variables with text] 
+
+- generated xml file: /root/ansible_collections/community/general/tests/output/junit/python3.14-modules-units.xml -
+============================== 14 passed in 0.82s ==============================
+Run command with stdout: docker exec --user pytest -i ansible-test-controller-hBg4Fiaa sh -c 'tar cf - -C /root/ansible_collections/community/general/tests --exclude .tmp output | gzip'
+Run command with stdin: tar oxzf - -C /tmp/antsibull-nox-ansible-test-units-devel-3.14-collection-root-o8vm1_fa/ansible_collections/community/general/tests
+Run command: docker stop -t 0 ansible-test-controller-hBg4Fiaa
+Run command: docker rm -v ansible-test-controller-hBg4Fiaa
+nox > Session ansible-test-units-devel-3.14 was successful in 26 seconds.
+nox > Running session ansible-test-units-devel-3.15
+nox > Creating virtual environment (virtualenv) using python in .nox/ansible-test-units-devel-3-15
+nox > python -m pip install https://github.com/ansible/ansible/archive/devel.tar.gz -U
+nox > cd /tmp/antsibull-nox-ansible-test-units-devel-3.15-collection-root-r74vc9l5/ansible_collections/community/general
+nox > ansible-test env --dump --show -v --color no
+Configured locale: en_US.UTF-8
+Run command: docker -v
+Detected "docker" container runtime version: Docker version 29.4.2, build 055a478
+Run command: docker info --format '{{ json . }}'
+Run command: docker version --format '{{ json . }}'
+Container runtime: docker client=29.4.2 server=29.4.2 cgroup=v2
+ansible:
+  version: 2.23.0.dev0
+container_id: None
+docker:
+  executable: /usr/bin/docker
+git: None
+interpreters:
+  3.13: /home/runner/work/arabybot-python/arabybot-python/ansible_collections/community/general/.nox/ansible-test-units-devel-3-15/bin/python
+  3.14: /usr/bin/python3.14
+location:
+  cwd: /tmp/antsibull-nox-ansible-test-units-devel-3.15-collection-root-r74vc9l5/ansible_collections/community/general
+  pwd: /tmp/antsibull-nox-ansible-test-units-devel-3.15-collection-root-r74vc9l5/ansible_collections/community/general
+platform:
+  datetime: 2026-12-25T08:19:14Z
+  platform: Linux-7.0.0-1024-azure-x86_64-with-glibc2.43
+  uname:
+    - Linux
+    - runnervmee2he
+    - 7.0.0-1024-azure
+    - #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026
+    - x86_64
+    - 
+python:
+  executable: /home/runner/work/arabybot-python/arabybot-python/ansible_collections/community/general/.nox/ansible-test-units-devel-3-15/bin/python
+  version: 3.13.18
+nox > ansible-test units --color no -v --docker --python 3.15 tests/unit/plugins/modules/test_arabybot_message.py
+Configured locale: en_US.UTF-8
+Loaded configuration: tests/config.yml
+Run command: docker -v
+Detected "docker" container runtime version: Docker version 29.4.2, build 055a478
+Run command: docker info --format '{{ json . }}'
+Run command: docker version --format '{{ json . }}'
+Container runtime: docker client=29.4.2 server=29.4.2 cgroup=v2
+Assuming Docker is available on localhost.
+Run command: docker image inspect quay.io/ansible/default-test-container:v2.23-3
+Run command: docker image inspect quay.io/ansible/ansible-test-utility-container:3.7.0
+Run command: docker run --volume /sys/fs/cgroup:/probe:ro --name ansible-test-probe-SaDyNCMw --rm quay.io/ansible/ansible-test-utility-container:3.7.0 sh -c 'audit-status && cat /proc/sys/fs/nr_open && ulimit -Hn && (cat /proc/1/loginuid; echo) && echo "-" && cat /proc/1/cgroup && echo "-" && cat /proc/1/mountinfo'
+Container host audit status: EPERM (-1)
+Container host max open files: 65536
+Container loginuid: 4294967295 (not set)
+Starting new "ansible-test-controller-SaDyNCMw" container.
+Run command: docker run --tmpfs /tmp:exec --tmpfs /run:exec --tmpfs /run/lock --volume /var/run/docker.sock:/var/run/docker.sock --cgroupns private -dt --ulimit nofile=10240 --name ansible-test-controller-SaDyNCMw quay.io/ansible/default-test-container:v2.23-3 sh -c 'env sleep 60 ; exec /sbin/init'
+Adding "ansible-test-controller-SaDyNCMw" to container database.
+Run command: docker container inspect ansible-test-controller-SaDyNCMw
+Run command: docker run --pid host --privileged --name ansible-test-init-controller-SaDyNCMw --rm quay.io/ansible/ansible-test-utility-container:3.7.0 nsenter -t 9244 -m -p sh -c 'mount -o remount,rw /sys/fs/cgroup/ && pkill sleep'
+Stream command with data: docker exec -i ansible-test-controller-SaDyNCMw /bin/sh
+Bootstrapping Python 3.15 at: /usr/bin/python3.15
+Detected PowerShell 7.6 at: /usr/local/bin/pwsh7.6
+Scanning collection root: /tmp/antsibull-nox-ansible-test-units-devel-3.15-collection-root-r74vc9l5/ansible_collections
+Including collection: community.general (3512 files)
+Including collection: community.internal_test_tools (113 files)
+Including collection: community.library_inventory_filtering_v1 (73 files)
+Creating a payload archive containing 4756 files...
+Created a 4460461 byte payload archive containing 4756 files in 0 seconds.
+Run command with stdin: docker exec -i ansible-test-controller-SaDyNCMw tar oxzf - -C /root
+Creating container database.
+Run command: docker exec ansible-test-controller-SaDyNCMw mkdir -p /root/ansible_collections/community/general/tests/output/junit /root/ansible_collections/community/general/tests/output/coverage
+Run command: docker exec ansible-test-controller-SaDyNCMw chmod 777 /root/ansible_collections/community/general/tests/output/junit /root/ansible_collections/community/general/tests/output/coverage
+Run command: docker exec ansible-test-controller-SaDyNCMw chmod 755 /root
+Run command: docker exec ansible-test-controller-SaDyNCMw useradd pytest --create-home
+Stream command: docker exec ansible-test-controller-SaDyNCMw /usr/bin/env ANSIBLE_TEST_CONTENT_ROOT=/root/ansible_collections/community/general LC_ALL=en_US.UTF-8 /usr/bin/python3.15 /root/ansible/bin/ansible-test units -v --containers '{}' --requirements-mode only --truncate 0 --color no --host-path tests/output/.tmp/host-5vv4d2xr --metadata tests/output/.tmp/metadata-uvzr6dv7.json -- tests/unit/plugins/modules/test_arabybot_message.py
+Configured locale: en_US.UTF-8
+Parsing container database.
+Installing requirements for Python 3.15
+Stream command with data: /usr/bin/python3.15
+Execute command: /usr/bin/python3.15 /tmp/ansible-test-hhhzy0ts-pip.py install --disable-pip-version-check -r requirements/units.txt -c requirements/constraints.txt
+Execute command: /usr/bin/python3.15 /tmp/ansible-test-hhhzy0ts-pip.py install --disable-pip-version-check -r tests/unit/requirements.txt -c requirements/constraints.txt
+Collecting python-memcached (from -r tests/unit/requirements.txt (line 7))
+  Downloading python_memcached-1.62-py2.py3-none-any.whl.metadata (2.3 kB)
+Collecting redis (from -r tests/unit/requirements.txt (line 10))
+  Downloading redis-8.2.1-py3-none-any.whl.metadata (18 kB)
+Collecting linode_api4 (from -r tests/unit/requirements.txt (line 14))
+  Downloading linode_api4-5.50.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting python-gitlab (from -r tests/unit/requirements.txt (line 17))
+  Downloading python_gitlab-9.1.0-py3-none-any.whl.metadata (8.5 kB)
+Collecting PyGithub (from -r tests/unit/requirements.txt (line 18))
+  Downloading pygithub-2.11.0-py3-none-any.whl.metadata (3.9 kB)
+Collecting httmock (from -r tests/unit/requirements.txt (line 19))
+  Downloading httmock-1.4.0-py3-none-any.whl.metadata (2.4 kB)
+Collecting pynacl (from -r tests/unit/requirements.txt (line 20))
+  Downloading pynacl-1.6.2-cp38-abi3-manylinux_2_34_x86_64.whl.metadata (10.0 kB)
+Collecting lxml (from -r tests/unit/requirements.txt (line 23))
+  Downloading lxml-6.2.1-cp315-cp315-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (4.6 kB)
+Collecting semantic_version (from -r tests/unit/requirements.txt (line 24))
+  Downloading semantic_version-2.10.0-py2.py3-none-any.whl.metadata (9.7 kB)
+Collecting datadog-api-client>=1.0.0b3 (from -r tests/unit/requirements.txt (line 27))
+  Downloading datadog_api_client-2.64.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting dnsimple>=2 (from -r tests/unit/requirements.txt (line 30))
+  Downloading dnsimple-8.1.0-py3-none-any.whl.metadata (6.2 kB)
+Collecting dnspython (from -r tests/unit/requirements.txt (line 33))
+  Downloading dnspython-2.9.2-py3-none-any.whl.metadata (5.8 kB)
+Collecting elastic-apm (from -r tests/unit/requirements.txt (line 43))
+  Downloading elastic_apm-6.26.3-py2.py3-none-any.whl.metadata (3.8 kB)
+Collecting python-nomad>=2.0.0 (from -r tests/unit/requirements.txt (line 49))
+  Downloading python_nomad-2.1.0-py3-none-any.whl.metadata (6.3 kB)
+Collecting python-jenkins>=0.4.12 (from -r tests/unit/requirements.txt (line 52))
+  Downloading python_jenkins-1.8.3-py3-none-any.whl.metadata (3.7 kB)
+Collecting jsonpatch (from -r tests/unit/requirements.txt (line 55))
+  Downloading jsonpatch-1.49-py3-none-any.whl.metadata (4.9 kB)
+Collecting paramiko>=3.0.0 (from -r tests/unit/requirements.txt (line 58))
+  Downloading paramiko-5.1.0-py3-none-any.whl.metadata (3.8 kB)
+Collecting passlib[argon2] (from -r tests/unit/requirements.txt (line 46))
+  Downloading passlib-1.9.6-py3-none-any.whl.metadata (3.8 kB)
+Collecting polling (from linode_api4->-r tests/unit/requirements.txt (line 14))
+  Downloading polling-0.3.2.tar.gz (5.2 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting deprecated (from linode_api4->-r tests/unit/requirements.txt (line 14))
+  Downloading deprecated-3.0.1-py3-none-any.whl.metadata (6.5 kB)
+Collecting requests-toolbelt>=1.0.0 (from python-gitlab->-r tests/unit/requirements.txt (line 17))
+  Downloading requests_toolbelt-1.0.0-py2.py3-none-any.whl.metadata (14 kB)
+Collecting pyjwt>=2.4.0 (from pyjwt[crypto]>=2.4.0->PyGithub->-r tests/unit/requirements.txt (line 18))
+  Downloading pyjwt-2.15.1-py3-none-any.whl.metadata (3.5 kB)
+Collecting python-dateutil (from datadog-api-client>=1.0.0b3->-r tests/unit/requirements.txt (line 27))
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting typing-extensions>=4.0.0 (from datadog-api-client>=1.0.0b3->-r tests/unit/requirements.txt (line 27))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting omitempty<0.2.0,>=0.1.1 (from dnsimple>=2->-r tests/unit/requirements.txt (line 30))
+  Downloading omitempty-0.1.1.tar.gz (2.7 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting wrapt!=1.15.0,>=1.14.1 (from elastic-apm->-r tests/unit/requirements.txt (line 43))
+  Downloading wrapt-2.5.2-cp315-cp315-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (7.6 kB)
+Collecting ecs_logging (from elastic-apm->-r tests/unit/requirements.txt (line 43))
+  Downloading ecs_logging-2.3.0-py3-none-any.whl.metadata (2.8 kB)
+Collecting argon2-cffi>=18.2.0 (from passlib[argon2]->-r tests/unit/requirements.txt (line 46))
+  Downloading argon2_cffi-25.1.0-py3-none-any.whl.metadata (4.1 kB)
+Collecting pbr>=0.8.2 (from python-jenkins>=0.4.12->-r tests/unit/requirements.txt (line 52))
+  Downloading pbr-7.1.3-py2.py3-none-any.whl.metadata (4.1 kB)
+Collecting multi-key-dict (from python-jenkins>=0.4.12->-r tests/unit/requirements.txt (line 52))
+  Downloading multi_key_dict-2.0.4-py3-none-any.whl.metadata (2.2 kB)
+Collecting jsonpointer>=3.8 (from jsonpatch->-r tests/unit/requirements.txt (line 55))
+  Downloading jsonpointer-3.13-py3-none-any.whl.metadata (2.7 kB)
+Collecting bcrypt>=3.2 (from paramiko>=3.0.0->-r tests/unit/requirements.txt (line 58))
+  Downloading bcrypt-5.1.0-cp315-abi3.abi3t-manylinux_2_34_x86_64.whl.metadata (6.2 kB)
+Collecting invoke>=2.0 (from paramiko>=3.0.0->-r tests/unit/requirements.txt (line 58))
+  Downloading invoke-3.0.3-py3-none-any.whl.metadata (3.2 kB)
+Collecting argon2-cffi-bindings (from argon2-cffi>=18.2.0->passlib[argon2]->-r tests/unit/requirements.txt (line 46))
+  Downloading argon2_cffi_bindings-26.2.0-cp315-abi3.abi3t-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl.metadata (7.6 kB)
+Collecting setuptools (from pbr>=0.8.2->python-jenkins>=0.4.12->-r tests/unit/requirements.txt (line 52))
+  Using cached setuptools-84.2.1-py3-none-any.whl.metadata (6.6 kB)
+Collecting tzdata (from python-dateutil->datadog-api-client>=1.0.0b3->-r tests/unit/requirements.txt (line 27))
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Downloading python_memcached-1.62-py2.py3-none-any.whl (15 kB)
+Downloading redis-8.2.1-py3-none-any.whl (752 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 752.1/752.1 kB 115.4 MB/s  0:00:00
+Downloading linode_api4-5.50.0-py3-none-any.whl (168 kB)
+Downloading python_gitlab-9.1.0-py3-none-any.whl (161 kB)
+Downloading pygithub-2.11.0-py3-none-any.whl (473 kB)
+Downloading httmock-1.4.0-py3-none-any.whl (4.8 kB)
+Downloading pynacl-1.6.2-cp38-abi3-manylinux_2_34_x86_64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 225.1 MB/s  0:00:00
+Downloading lxml-6.2.1-cp315-cp315-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (5.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 226.5 MB/s  0:00:00
+Downloading semantic_version-2.10.0-py2.py3-none-any.whl (15 kB)
+Downloading datadog_api_client-2.64.0-py3-none-any.whl (12.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.1/12.1 MB 162.8 MB/s  0:00:00
+Downloading dnsimple-8.1.0-py3-none-any.whl (48 kB)
+Downloading dnspython-2.9.2-py3-none-any.whl (360 kB)
+Downloading elastic_apm-6.26.3-py2.py3-none-any.whl (353 kB)
+Downloading passlib-1.9.6-py3-none-any.whl (307 kB)
+Downloading python_nomad-2.1.0-py3-none-any.whl (37 kB)
+Downloading python_jenkins-1.8.3-py3-none-any.whl (29 kB)
+Downloading jsonpatch-1.49-py3-none-any.whl (27 kB)
+Downloading paramiko-5.1.0-py3-none-any.whl (211 kB)
+Downloading argon2_cffi-25.1.0-py3-none-any.whl (14 kB)
+Downloading bcrypt-5.1.0-cp315-abi3.abi3t-manylinux_2_34_x86_64.whl (257 kB)
+Downloading invoke-3.0.3-py3-none-any.whl (160 kB)
+Downloading jsonpointer-3.13-py3-none-any.whl (10 kB)
+Downloading pbr-7.1.3-py2.py3-none-any.whl (136 kB)
+Downloading pyjwt-2.15.1-py3-none-any.whl (33 kB)
+Downloading requests_toolbelt-1.0.0-py2.py3-none-any.whl (54 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading wrapt-2.5.2-cp315-cp315-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (252 kB)
+Downloading argon2_cffi_bindings-26.2.0-cp315-abi3.abi3t-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (26 kB)
+Downloading deprecated-3.0.1-py3-none-any.whl (22 kB)
+Downloading ecs_logging-2.3.0-py3-none-any.whl (14 kB)
+Downloading multi_key_dict-2.0.4-py3-none-any.whl (10 kB)
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Using cached setuptools-84.2.1-py3-none-any.whl (876 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Building wheels for collected packages: omitempty, polling
+  Building wheel for omitempty (pyproject.toml): started
+  Building wheel for omitempty (pyproject.toml): finished with status 'done'
+  Created wheel for omitempty: filename=omitempty-0.1.1-py3-none-any.whl size=3291 sha256=fb0d237dfd53c8f0e719882de9c90e9ce71199ca011e3bf421e08ab140e11d8a
+  Stored in directory: /root/.cache/pip/wheels/44/15/ce/1ae8bbf93542d8792b2456d15900f691d2636d0c218f15a910
+  Building wheel for polling (pyproject.toml): started
+  Building wheel for polling (pyproject.toml): finished with status 'done'
+  Created wheel for polling: filename=polling-0.3.2-py3-none-any.whl size=4180 sha256=32be6b876472df9582d46444183e1aa62be41e28c10da7b4392b8942b926453b
+  Stored in directory: /root/.cache/pip/wheels/37/15/2f/a4cadfb4370c3d9c613627ad66ae5d944b47d2a1654d3e17ce
+Successfully built omitempty polling
+Installing collected packages: python-memcached, polling, omitempty, wrapt, tzdata, typing-extensions, setuptools, semantic_version, redis, pyjwt, passlib, multi-key-dict, lxml, jsonpointer, invoke, ecs_logging, dnspython, bcrypt, requests-toolbelt, python-nomad, python-dateutil, pynacl, pbr, jsonpatch, httmock, elastic-apm, dnsimple, deprecated, argon2-cffi-bindings, python-jenkins, python-gitlab, paramiko, linode_api4, datadog-api-client, argon2-cffi, PyGithub
+
+Successfully installed PyGithub-2.11.0 argon2-cffi-25.1.0 argon2-cffi-bindings-26.2.0 bcrypt-5.1.0 datadog-api-client-2.64.0 deprecated-3.0.1 dnsimple-8.1.0 dnspython-2.9.2 ecs_logging-2.3.0 elastic-apm-6.26.3 httmock-1.4.0 invoke-3.0.3 jsonpatch-1.49 jsonpointer-3.13 linode_api4-5.50.0 lxml-6.2.1 multi-key-dict-2.0.4 omitempty-0.1.1 paramiko-5.1.0 passlib-1.9.6 pbr-7.1.3 polling-0.3.2 pyjwt-2.15.1 pynacl-1.6.2 python-dateutil-4.0.0 python-gitlab-9.1.0 python-jenkins-1.8.3 python-memcached-1.62 python-nomad-2.1.0 redis-8.2.1 requests-toolbelt-1.0.0 semantic_version-2.10.0 setuptools-84.2.1 typing-extensions-4.16.0 tzdata-2026.6 wrapt-2.5.2
+Run command: /usr/bin/python3.15 /root/ansible/test/lib/ansible_test/_util/target/tools/yamlcheck.py
+Run command: docker container inspect ansible-test-controller-SaDyNCMw
+Run command: docker network disconnect bridge ansible-test-controller-SaDyNCMw
+Stream command: docker exec --user pytest ansible-test-controller-SaDyNCMw /usr/bin/env ANSIBLE_TEST_CONTENT_ROOT=/root/ansible_collections/community/general LC_ALL=en_US.UTF-8 /usr/bin/python3.15 /root/ansible/bin/ansible-test units -v --containers '{}' --requirements-mode skip --truncate 0 --color no --host-path tests/output/.tmp/host-5vv4d2xr --metadata tests/output/.tmp/metadata-uvzr6dv7.json -- tests/unit/plugins/modules/test_arabybot_message.py
+Configured locale: en_US.UTF-8
+Unit test modules with Python 3.15
+Initializing "/tmp/ansible-test-kp4dzumi-injector" as the temporary injector directory.
+Injecting "/tmp/python-9wvzbanp-ansible/python" as a execv wrapper for the "/usr/bin/python3.15" interpreter.
+Stream command: pytest -r a -n auto --color no -p no:cacheprovider -c /root/ansible/test/lib/ansible_test/_data/pytest/config/default.ini --junit-xml /root/ansible_collections/community/general/tests/output/junit/python3.15-modules-units.xml --strict-markers --rootdir /root/ansible_collections/community/general --confcutdir /root/ansible_collections/community/general -v tests/unit/plugins/modules/test_arabybot_message.py
+============================= test session starts ==============================
+platform linux -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3.15
+rootdir: /root/ansible_collections/community/general
+configfile: ../../../ansible/test/lib/ansible_test/_data/pytest/config/default.ini
+plugins: xdist-3.8.0, mock-3.17.0
+created: 4/4 workers
+4 workers [14 items]
+
+scheduling tests via LoadScheduling
+
+tests/unit/plugins/modules/test_arabybot_message.py::test_failure_without_a_json_object[<html>Bad gateway</html>] 
+tests/unit/plugins/modules/test_arabybot_message.py::test_message_already_sent_is_no_change 
+tests/unit/plugins/modules/test_arabybot_message.py::test_refusal_of_the_api 
+tests/unit/plugins/modules/test_arabybot_message.py::test_template 
+[gw3] [  7%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_failure_without_a_json_object[<html>Bad gateway</html>] 
+[gw0] [ 14%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_template 
+[gw2] [ 21%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_refusal_of_the_api 
+tests/unit/plugins/modules/test_arabybot_message.py::test_failure_without_a_json_object[[]] 
+[gw1] [ 28%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_message_already_sent_is_no_change 
+tests/unit/plugins/modules/test_arabybot_message.py::test_check_mode_sends_nothing 
+tests/unit/plugins/modules/test_arabybot_message.py::test_text_with_sender_and_reference 
+tests/unit/plugins/modules/test_arabybot_message.py::test_failure_without_a_json_object[] 
+[gw2] [ 35%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_failure_without_a_json_object[] 
+[gw0] [ 42%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_text_with_sender_and_reference 
+tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[neither] 
+tests/unit/plugins/modules/test_arabybot_message.py::test_success_status_without_success_in_the_answer 
+[gw3] [ 50%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_failure_without_a_json_object[[]] 
+[gw1] [ 57%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_check_mode_sends_nothing 
+tests/unit/plugins/modules/test_arabybot_message.py::test_no_connection 
+tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[both] 
+[gw0] [ 64%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_success_status_without_success_in_the_answer 
+[gw3] [ 71%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_no_connection 
+tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[language with text] 
+[gw2] [ 78%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[neither] 
+tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[variables with text] 
+[gw1] [ 85%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[both] 
+[gw0] [ 92%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[language with text] 
+[gw2] [100%] PASSED tests/unit/plugins/modules/test_arabybot_message.py::test_wrong_options[variables with text] 
+
+- generated xml file: /root/ansible_collections/community/general/tests/output/junit/python3.15-modules-units.xml -
+============================== 14 passed in 0.80s ==============================
+Run command with stdout: docker exec --user pytest -i ansible-test-controller-SaDyNCMw sh -c 'tar cf - -C /root/ansible_collections/community/general/tests --exclude .tmp output | gzip'
+Run command with stdin: tar oxzf - -C /tmp/antsibull-nox-ansible-test-units-devel-3.15-collection-root-r74vc9l5/ansible_collections/community/general/tests
+Run command: docker stop -t 0 ansible-test-controller-SaDyNCMw
+Run command: docker rm -v ansible-test-controller-SaDyNCMw
+nox > Session ansible-test-units-devel-3.15 was successful in 27 seconds.
+nox > Running session ansible-test-units-devel
+nox > Creating virtual environment (virtualenv) using python in .nox/ansible-test-units-devel
+nox > Session ansible-test-units-devel was successful.
+nox > Ran 7 sessions in 3 minutes:
+nox > * ansible-test-units-devel-3.10: success, took 28 seconds
+nox > * ansible-test-units-devel-3.11: success, took 26 seconds
+nox > * ansible-test-units-devel-3.12: success, took 26 seconds
+nox > * ansible-test-units-devel-3.13: success, took 25 seconds
+nox > * ansible-test-units-devel-3.14: success, took 26 seconds
+nox > * ansible-test-units-devel-3.15: success, took 27 seconds
+nox > * ansible-test-units-devel: success

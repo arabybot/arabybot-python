@@ -1,0 +1,276 @@
+nox > Running session ansible-test-sanity-devel
+nox > uv binary not found.
+nox > Creating virtual environment (virtualenv) using python in .nox/ansible-test-sanity-devel
+nox > python -m pip install https://github.com/ansible/ansible/archive/devel.tar.gz -U
+nox > cd /tmp/antsibull-nox-ansible-test-sanity-devel-collection-root-n9ytfyok/ansible_collections/community/general
+nox > ansible-test env --dump --show -v --color no
+Configured locale: en_US.UTF-8
+Run command: docker -v
+Detected "docker" container runtime version: Docker version 29.4.2, build 055a478
+Run command: docker info --format '{{ json . }}'
+Run command: docker version --format '{{ json . }}'
+Container runtime: docker client=29.4.2 server=29.4.2 cgroup=v2
+ansible:
+  version: 2.23.0.dev0
+container_id: None
+docker:
+  executable: /usr/bin/docker
+git: None
+interpreters:
+  3.13: /home/runner/work/arabybot-python/arabybot-python/ansible_collections/community/general/.nox/ansible-test-sanity-devel/bin/python
+  3.14: /usr/bin/python3.14
+location:
+  cwd: /tmp/antsibull-nox-ansible-test-sanity-devel-collection-root-n9ytfyok/ansible_collections/community/general
+  pwd: /tmp/antsibull-nox-ansible-test-sanity-devel-collection-root-n9ytfyok/ansible_collections/community/general
+platform:
+  datetime: 2026-12-25T08:16:18Z
+  platform: Linux-7.0.0-1024-azure-x86_64-with-glibc2.43
+  uname:
+    - Linux
+    - runnervmee2he
+    - 7.0.0-1024-azure
+    - #25-Ubuntu SMP PREEMPT Wed Dec  2 14:21:04 UTC 2026
+    - x86_64
+    - 
+python:
+  executable: /home/runner/work/arabybot-python/arabybot-python/ansible_collections/community/general/.nox/ansible-test-sanity-devel/bin/python
+  version: 3.13.18
+nox > ansible-test sanity --color no -v --docker default plugins/modules/arabybot_message.py tests/unit/plugins/modules/test_arabybot_message.py .github/BOTMETA.yml
+Configured locale: en_US.UTF-8
+Run command: docker -v
+Detected "docker" container runtime version: Docker version 29.4.2, build 055a478
+Run command: docker info --format '{{ json . }}'
+Run command: docker version --format '{{ json . }}'
+Container runtime: docker client=29.4.2 server=29.4.2 cgroup=v2
+Assuming Docker is available on localhost.
+Run command: docker image inspect quay.io/ansible/default-test-container:v2.23-3
+Stream command: docker pull quay.io/ansible/default-test-container:v2.23-3
+v2.23-3: Pulling from ansible/default-test-container
+73b86be9fe35: Pulling fs layer
+a69376e48bdd: Pulling fs layer
+0986b8b8167f: Pulling fs layer
+8c8286778a97: Pulling fs layer
+4c47ceb90ad4: Pulling fs layer
+4feb0f10901a: Pulling fs layer
+ef687c38fbd5: Pulling fs layer
+aa06ad0198a2: Pulling fs layer
+b530882b33e5: Pulling fs layer
+568fc3ff791e: Pulling fs layer
+a686a99c1af7: Pulling fs layer
+ce79af1d80f2: Pulling fs layer
+54250ab0aaf0: Pulling fs layer
+5959c973dc3a: Pulling fs layer
+f9484d28b307: Pulling fs layer
+f2ecb0082c03: Pulling fs layer
+021669f77693: Pulling fs layer
+019884f7f0fa: Pulling fs layer
+299480c4cb7e: Pulling fs layer
+b16727280fe5: Pulling fs layer
+e69a72394638: Pulling fs layer
+f9484d28b307: Download complete
+568fc3ff791e: Download complete
+021669f77693: Download complete
+b530882b33e5: Download complete
+ce79af1d80f2: Download complete
+a69376e48bdd: Download complete
+8c8286778a97: Download complete
+0986b8b8167f: Download complete
+73b86be9fe35: Download complete
+54250ab0aaf0: Download complete
+019884f7f0fa: Download complete
+b16727280fe5: Download complete
+4feb0f10901a: Download complete
+aa06ad0198a2: Download complete
+4c47ceb90ad4: Download complete
+e69a72394638: Download complete
+a686a99c1af7: Download complete
+f2ecb0082c03: Download complete
+5959c973dc3a: Download complete
+ef687c38fbd5: Download complete
+021669f77693: Pull complete
+ce79af1d80f2: Pull complete
+f2ecb0082c03: Pull complete
+299480c4cb7e: Download complete
+568fc3ff791e: Pull complete
+a69376e48bdd: Pull complete
+b16727280fe5: Pull complete
+299480c4cb7e: Pull complete
+aa06ad0198a2: Pull complete
+ef687c38fbd5: Pull complete
+019884f7f0fa: Pull complete
+a686a99c1af7: Pull complete
+73b86be9fe35: Pull complete
+54250ab0aaf0: Pull complete
+4c47ceb90ad4: Pull complete
+b530882b33e5: Pull complete
+8c8286778a97: Pull complete
+0986b8b8167f: Pull complete
+4feb0f10901a: Pull complete
+f9484d28b307: Pull complete
+5959c973dc3a: Pull complete
+e69a72394638: Pull complete
+Digest: sha256:249e44d823b7569f8691cb7af739252ac892dcc8a654ebdda2cd83150ae767dd
+Status: Downloaded newer image for quay.io/ansible/default-test-container:v2.23-3
+quay.io/ansible/default-test-container:v2.23-3
+Run command: docker image inspect quay.io/ansible/default-test-container:v2.23-3
+Run command: ssh-keygen -m PEM -q -t rsa -N '' -f /home/runner/.ansible/test/id_rsa
+Run command: docker image inspect quay.io/ansible/ansible-test-utility-container:3.7.0
+Stream command: docker pull quay.io/ansible/ansible-test-utility-container:3.7.0
+3.7.0: Pulling from ansible/ansible-test-utility-container
+41067c9f20e8: Pulling fs layer
+6021ecbea249: Pulling fs layer
+2494428db353: Pulling fs layer
+0548099890ec: Pulling fs layer
+41067c9f20e8: Download complete
+0548099890ec: Download complete
+2494428db353: Download complete
+6021ecbea249: Download complete
+6021ecbea249: Pull complete
+41067c9f20e8: Pull complete
+0548099890ec: Pull complete
+2494428db353: Pull complete
+Digest: sha256:39673d0c40115da3747b347d088ad2fe7b875494097ecfa2a3ade219b4413c2f
+Status: Downloaded newer image for quay.io/ansible/ansible-test-utility-container:3.7.0
+quay.io/ansible/ansible-test-utility-container:3.7.0
+Run command: docker image inspect quay.io/ansible/ansible-test-utility-container:3.7.0
+Run command: docker run --volume /sys/fs/cgroup:/probe:ro --name ansible-test-probe-64fQjydY --rm quay.io/ansible/ansible-test-utility-container:3.7.0 sh -c 'audit-status && cat /proc/sys/fs/nr_open && ulimit -Hn && (cat /proc/1/loginuid; echo) && echo "-" && cat /proc/1/cgroup && echo "-" && cat /proc/1/mountinfo'
+Container host audit status: EPERM (-1)
+Container host max open files: 65536
+Container loginuid: 4294967295 (not set)
+Starting new "ansible-test-controller-64fQjydY" container.
+Run command: docker run --tmpfs /tmp:exec --tmpfs /run:exec --tmpfs /run/lock --volume /var/run/docker.sock:/var/run/docker.sock --cgroupns private -dt --ulimit nofile=10240 --name ansible-test-controller-64fQjydY quay.io/ansible/default-test-container:v2.23-3 sh -c 'env sleep 60 ; exec /sbin/init'
+Adding "ansible-test-controller-64fQjydY" to container database.
+Run command: docker container inspect ansible-test-controller-64fQjydY
+Run command: docker run --pid host --privileged --name ansible-test-init-controller-64fQjydY --rm quay.io/ansible/ansible-test-utility-container:3.7.0 nsenter -t 3309 -m -p sh -c 'mount -o remount,rw /sys/fs/cgroup/ && pkill sleep'
+Stream command with data: docker exec -i ansible-test-controller-64fQjydY /bin/sh
+Bootstrapping Python 3.10 at: /usr/bin/python3.10
+Bootstrapping Python 3.11 at: /usr/bin/python3.11
+Bootstrapping Python 3.12 at: /usr/bin/python3.12
+Bootstrapping Python 3.13 at: /usr/bin/python3.13
+Bootstrapping Python 3.14 at: /usr/bin/python3.14
+Bootstrapping Python 3.15 at: /usr/bin/python3.15
+Detected PowerShell 7.6 at: /usr/local/bin/pwsh7.6
+Loaded configuration: tests/config.yml
+Scanning collection root: /tmp/antsibull-nox-ansible-test-sanity-devel-collection-root-n9ytfyok/ansible_collections
+Including collection: community.general (3512 files)
+Including collection: community.library_inventory_filtering_v1 (73 files)
+Creating a payload archive containing 4643 files...
+Created a 4389522 byte payload archive containing 4643 files in 0 seconds.
+Run command with stdin: docker exec -i ansible-test-controller-64fQjydY tar oxzf - -C /root
+Creating container database.
+Stream command: docker exec ansible-test-controller-64fQjydY /usr/bin/env ANSIBLE_TEST_CONTENT_ROOT=/root/ansible_collections/community/general LC_ALL=en_US.UTF-8 /usr/bin/python3.15 /root/ansible/bin/ansible-test sanity -v --containers '{}' --truncate 0 --color no --host-path tests/output/.tmp/host-tmragqfk --metadata tests/output/.tmp/metadata-5go1of0v.json -- plugins/modules/arabybot_message.py tests/unit/plugins/modules/test_arabybot_message.py .github/BOTMETA.yml
+Configured locale: en_US.UTF-8
+Parsing container database.
+Read 15 sanity test ignore line(s) for Ansible 2.23 from: tests/sanity/ignore-2.23.txt
+Running sanity test "action-plugin-docs"
+Initializing "/tmp/ansible-test-c_ppa57p-injector" as the temporary injector directory.
+Run command with data: /root/.ansible/test/venv/sanity/3.15/4f53cda1/bin/python /root/ansible/test/lib/ansible_test/_util/controller/sanity/code-smell/action-plugin-docs.py
+Running sanity test "ansible-doc"
+Run command: ansible-doc -t module community.general.arabybot_message
+Run command: ansible-doc -t module --json community.general.arabybot_message
+Running sanity test "changelog"
+No tests applicable.
+Running sanity test "compile" on Python 3.10
+Run command with data: /usr/bin/python3.10 /root/ansible/test/lib/ansible_test/_util/target/sanity/compile/compile.py
+Running sanity test "compile" on Python 3.11
+Run command with data: /usr/bin/python3.11 /root/ansible/test/lib/ansible_test/_util/target/sanity/compile/compile.py
+Running sanity test "compile" on Python 3.12
+Run command with data: /usr/bin/python3.12 /root/ansible/test/lib/ansible_test/_util/target/sanity/compile/compile.py
+Running sanity test "compile" on Python 3.13
+Run command with data: /usr/bin/python3.13 /root/ansible/test/lib/ansible_test/_util/target/sanity/compile/compile.py
+Running sanity test "compile" on Python 3.14
+Run command with data: /usr/bin/python3.14 /root/ansible/test/lib/ansible_test/_util/target/sanity/compile/compile.py
+Running sanity test "compile" on Python 3.15
+Run command with data: /usr/bin/python3.15 /root/ansible/test/lib/ansible_test/_util/target/sanity/compile/compile.py
+Running sanity test "empty-init"
+No tests applicable.
+Running sanity test "ignores"
+Running sanity test "import" on Python 3.10
+Run command with data: importer.py
+Running sanity test "import" on Python 3.11
+Run command with data: importer.py
+Running sanity test "import" on Python 3.12
+Run command with data: importer.py
+Running sanity test "import" on Python 3.13
+Run command with data: importer.py
+Running sanity test "import" on Python 3.14
+Run command with data: importer.py
+Running sanity test "import" on Python 3.15
+Run command with data: importer.py
+Running sanity test "line-endings"
+Run command with data: /root/.ansible/test/venv/sanity/3.15/4f53cda1/bin/python /root/ansible/test/lib/ansible_test/_util/controller/sanity/code-smell/line-endings.py
+Running sanity test "no-assert"
+Run command with data: /root/.ansible/test/venv/sanity/3.15/4f53cda1/bin/python /root/ansible/test/lib/ansible_test/_util/controller/sanity/code-smell/no-assert.py
+Running sanity test "no-get-exception"
+Run command with data: /root/.ansible/test/venv/sanity/3.15/4f53cda1/bin/python /root/ansible/test/lib/ansible_test/_util/controller/sanity/code-smell/no-get-exception.py
+Running sanity test "no-illegal-filenames"
+Run command with data: /root/.ansible/test/venv/sanity/3.15/4f53cda1/bin/python /root/ansible/test/lib/ansible_test/_util/controller/sanity/code-smell/no-illegal-filenames.py
+Running sanity test "no-smart-quotes"
+Run command with data: /root/.ansible/test/venv/sanity/3.15/4f53cda1/bin/python /root/ansible/test/lib/ansible_test/_util/controller/sanity/code-smell/no-smart-quotes.py
+Running sanity test "pep8"
+Run command: /root/.ansible/test/venv/sanity.pep8/3.15/8f843c00/bin/python -m pycodestyle --max-line-length 160 --config /dev/null --ignore E203,E402,E701,E704,E741,W503,W504 plugins/modules/arabybot_message.py tests/unit/plugins/modules/test_arabybot_message.py
+Running sanity test "pslint"
+No tests applicable.
+Running sanity test "pylint"
+Run command: /root/.ansible/test/venv/sanity.pylint/3.15/f7015ea9/bin/python /root/ansible/test/lib/ansible_test/_util/controller/tools/collection_detail.py /root/ansible_collections/community/general
+Checking 1 file(s) in context 'modules' (target) with config: /root/ansible/test/lib/ansible_test/_util/controller/sanity/pylint/config/collection.cfg
+Run command: /root/.ansible/test/venv/sanity.pylint/3.15/f7015ea9/bin/python -m pylint --py-version 3.10 --load-plugins ansible_test._util.controller.sanity.pylint.plugins.deprecated_calls,ansible_test._util.controller.sanity.pylint.plugins.deprecated_comment,ansible_test._util.controller.sanity.pylint.plugins.hide_unraisable,ansible_test._util.controller.sanity.pylint.plugins.string_format,ansible_test._util.controller.sanity.pylint.plugins.unwanted --rcfile /root/ansible/test/lib/ansible_test/_util/controller/sanity/pylint/config/collection.cfg --jobs 0 --reports n --output-format json --collection-name community.general --collection-path /root/ansible_collections/community/general --collection-version 14.2.0 plugins/modules/arabybot_message.py
+Checking 1 file(s) in context 'units' (target) with config: /root/ansible/test/lib/ansible_test/_util/controller/sanity/pylint/config/collection.cfg
+Run command: /root/.ansible/test/venv/sanity.pylint/3.15/f7015ea9/bin/python -m pylint --py-version 3.10 --load-plugins ansible_test._util.controller.sanity.pylint.plugins.deprecated_calls,ansible_test._util.controller.sanity.pylint.plugins.deprecated_comment,ansible_test._util.controller.sanity.pylint.plugins.hide_unraisable,ansible_test._util.controller.sanity.pylint.plugins.string_format,ansible_test._util.controller.sanity.pylint.plugins.unwanted --rcfile /root/ansible/test/lib/ansible_test/_util/controller/sanity/pylint/config/collection.cfg --jobs 0 --reports n --output-format json --collection-name community.general --collection-path /root/ansible_collections/community/general --collection-version 14.2.0 tests/unit/plugins/modules/test_arabybot_message.py
+Running sanity test "replace-urlopen"
+Run command with data: /root/.ansible/test/venv/sanity/3.15/4f53cda1/bin/python /root/ansible/test/lib/ansible_test/_util/controller/sanity/code-smell/replace-urlopen.py
+Running sanity test "runtime-metadata"
+No tests applicable.
+Running sanity test "shebang"
+Run command with data: /root/.ansible/test/venv/sanity/3.15/4f53cda1/bin/python /root/ansible/test/lib/ansible_test/_util/controller/sanity/code-smell/shebang.py
+Running sanity test "shellcheck"
+No tests applicable.
+Running sanity test "symlinks"
+Run command with data: /root/.ansible/test/venv/sanity/3.15/4f53cda1/bin/python /root/ansible/test/lib/ansible_test/_util/controller/sanity/code-smell/symlinks.py
+Running sanity test "use-argspec-type-path"
+Run command with data: /root/.ansible/test/venv/sanity/3.15/4f53cda1/bin/python /root/ansible/test/lib/ansible_test/_util/controller/sanity/code-smell/use-argspec-type-path.py
+Running sanity test "use-compat-six"
+Run command with data: /root/.ansible/test/venv/sanity/3.15/4f53cda1/bin/python /root/ansible/test/lib/ansible_test/_util/controller/sanity/code-smell/use-compat-six.py
+Running sanity test "validate-modules"
+Injecting "/tmp/pwsh-tw_5du5q-ansible/pwsh" as a execv wrapper for the "/usr/local/bin/pwsh7.6" interpreter.
+Run command: /root/.ansible/test/venv/sanity.validate-modules/3.15/ef96da85/bin/python /root/ansible/test/lib/ansible_test/_util/controller/tools/collection_detail.py /root/ansible_collections/community/general
+Run command: /root/.ansible/test/venv/sanity.validate-modules/3.15/ef96da85/bin/python /root/ansible/test/lib/ansible_test/_util/controller/sanity/validate-modules/validate.py --format json --arg-spec --collection ansible_collections/community/general --collection-version 14.2.0 plugins/modules/arabybot_message.py
+Running sanity test "yamllint"
+Run command: /usr/bin/python3.15 /root/ansible/test/lib/ansible_test/_util/target/tools/virtualenvcheck.py
+Run command: /usr/bin/python3.15 -m venv --without-pip /root/.ansible/test/venv/sanity.yamllint/3.15/673c04c3
+Created Python 3.15 virtual environment using "venv": /root/.ansible/test/venv/sanity.yamllint/3.15/673c04c3
+Installing requirements for Python 3.15 [venv]
+Stream command with data: /root/.ansible/test/venv/sanity.yamllint/3.15/673c04c3/bin/python
+Using cached pip 26.2.2 bootstrap script: /root/.ansible/test/cache/get_pip_26_2_2.py
+Execute command: /root/.ansible/test/venv/sanity.yamllint/3.15/673c04c3/bin/python /tmp/ansible-test-0ov3egbr-pip.py --disable-pip-version-check pip==26.2.2 --no-setuptools --no-wheel
+Collecting pip==26.2.2
+  Downloading pip-26.2.2-py3-none-any.whl.metadata (4.6 kB)
+Downloading pip-26.2.2-py3-none-any.whl (1.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 134.6 MB/s  0:00:00
+Installing collected packages: pip
+Successfully installed pip-26.2.2
+Execute command: /root/.ansible/test/venv/sanity.yamllint/3.15/673c04c3/bin/python /tmp/ansible-test-0ov3egbr-pip.py install --disable-pip-version-check -r requirements/sanity.yamllint.txt
+Collecting pathspec==1.1.1 (from -r requirements/sanity.yamllint.txt (line 2))
+  Downloading pathspec-1.1.1-py3-none-any.whl.metadata (14 kB)
+Collecting PyYAML==6.0.4 (from -r requirements/sanity.yamllint.txt (line 3))
+  Downloading pyyaml-6.0.4-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting yamllint==1.38.0 (from -r requirements/sanity.yamllint.txt (line 4))
+  Downloading yamllint-1.38.0-py3-none-any.whl.metadata (4.2 kB)
+Downloading pathspec-1.1.1-py3-none-any.whl (57 kB)
+Downloading pyyaml-6.0.4-cp315-cp315-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (833 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 833.1/833.1 kB 150.5 MB/s  0:00:00
+Downloading yamllint-1.38.0-py3-none-any.whl (68 kB)
+Installing collected packages: PyYAML, pathspec, yamllint
+
+Successfully installed PyYAML-6.0.4 pathspec-1.1.1 yamllint-1.38.0
+Execute command: /root/.ansible/test/venv/sanity.yamllint/3.15/673c04c3/bin/python /tmp/ansible-test-0ov3egbr-pip.py uninstall -y --disable-pip-version-check pip
+Run command: /root/.ansible/test/venv/sanity.yamllint/3.15/673c04c3/bin/python /root/ansible/test/lib/ansible_test/_util/target/tools/yamlcheck.py
+Run command with data: /root/.ansible/test/venv/sanity.yamllint/3.15/673c04c3/bin/python /root/ansible/test/lib/ansible_test/_util/controller/sanity/yamllint/yamllinter.py
+WARNING: The following sanity test virtual environments are out-of-date in the "default" container: sanity.yamllint-3.15
+WARNING: Reviewing previous 1 warning(s):
+WARNING: The following sanity test virtual environments are out-of-date in the "default" container: sanity.yamllint-3.15
+Run command with stdout: docker exec -i ansible-test-controller-64fQjydY sh -c 'tar cf - -C /root/ansible_collections/community/general/tests --exclude .tmp output | gzip'
+Run command with stdin: tar oxzf - -C /tmp/antsibull-nox-ansible-test-sanity-devel-collection-root-n9ytfyok/ansible_collections/community/general/tests
+Run command: docker stop -t 0 ansible-test-controller-64fQjydY
+Run command: docker rm -v ansible-test-controller-64fQjydY
+nox > Session ansible-test-sanity-devel was successful in 44 seconds.

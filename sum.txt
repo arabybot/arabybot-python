@@ -1,0 +1,12 @@
+formatters exit 0
+codeqa exit 0
+typing exit 0
+yamllint exit 0
+docs-check exit 0
+license-check exit 0
+extra-checks exit 0
+botmeta exit 0
+sanity exit 0
+units exit 0
+units 2.19 exit 0
+play exit 0

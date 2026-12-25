@@ -1,0 +1,8 @@
+nox > Running session yamllint
+nox > uv binary not found.
+nox > Creating virtual environment (virtualenv) using python in .nox/yamllint
+nox > python -m pip install yamllint antsibull-docutils -U
+nox > python /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/antsibull_nox/data/file-yamllint.py --data /home/runner/work/arabybot-python/arabybot-python/ansible_collections/community/general/.nox/yamllint/tmp/file-yamllint-data.json
+nox > python /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/antsibull_nox/data/plugin-yamllint.py --data /home/runner/work/arabybot-python/arabybot-python/ansible_collections/community/general/.nox/yamllint/tmp/plugin-yamllint-data.json
+nox > python /opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/antsibull_nox/data/rst-yamllint.py --data /home/runner/work/arabybot-python/arabybot-python/ansible_collections/community/general/.nox/yamllint/tmp/rst-yamllint-data.json
+nox > Session yamllint was successful in 15 seconds.
