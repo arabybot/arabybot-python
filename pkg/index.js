@@ -3,6 +3,7 @@ import { BaseToolkit, tool } from '@langchain/core/tools';
 import { ArabyBot } from '@arabybot/sdk';
 
 const PHONE_API = 'https://arabybot.com/api/v1/phone';
+const FRESH = 5 * 60_000;
 
 /** +966 50 123 4567, 00966501234567 → 966501234567 */
 const digits = value => String(value ?? '').replace(/\D/g, '').replace(/^00/, '');
@@ -47,9 +48,7 @@ export class ArabyBotToolkit extends BaseToolkit {
     const to = { type: 'string', description: 'The phone number with its country code, such as 966501234567' };
     this.tools = [
       make('whatsapp_templates', 'List the approved WhatsApp templates this business can send, with their text. {{1}}, {{2}} are the variables to fill.', {}, [],
-        async () => (await this.api.templates({ from: this.from })).templates
-          .filter(t => String(t.status).toUpperCase() === 'APPROVED' && (!this.names || this.names.has(t.name)))
-          .map(({ name, language, category, body }) => ({ name, language, category, body }))),
+        () => this.#templates(true)),
       make('send_whatsapp_template', 'Send an approved WhatsApp template to a customer. Use it to write first, or when the customer has not written for more than 24 hours.',
         {
           to,
@@ -58,8 +57,8 @@ export class ArabyBotToolkit extends BaseToolkit {
           variables: { type: 'array', items: { type: 'string' }, description: 'The values of {{1}}, {{2}} and so on, in order' },
         }, ['to', 'template'],
         async ({ to: phone, template, language, variables }, config) => {
-          if (this.names && !this.names.has(template)) throw refuse('template_not_allowed', `This agent may not send the template "${template}".`);
           const number = await this.#number(phone);
+          await this.#fits(template, language, variables);
           return sent(await this.api.sendTemplate({
             to: number, template, ...(language ? { language } : {}), ...(variables?.length ? { variables } : {}), ...(this.from ? { from: this.from } : {}),
             reference: reference(config, number, template, language, variables),
@@ -79,6 +78,33 @@ export class ArabyBotToolkit extends BaseToolkit {
         }),
       phoneTool(),
     ];
+  }
+
+  /** The approved templates this agent may use. Kept for five minutes, so a run of messages asks once. */
+  async #templates(fresh) {
+    if (fresh || !this.read || Date.now() - this.read.at > FRESH) {
+      const { templates } = await this.api.templates({ from: this.from });
+      this.read = {
+        at: Date.now(),
+        list: templates
+          .filter(t => String(t.status).toUpperCase() === 'APPROVED' && (!this.names || this.names.has(t.name)))
+          .map(({ name, language, category, body }) => ({ name, language, category, body })),
+      };
+    }
+    return this.read.list;
+  }
+
+  /** Models invent template names and skip variables. The refusal hands them the real list, so the next try is right. */
+  async #fits(name, language, variables = []) {
+    const list = await this.#templates();
+    const found = list.filter(t => t.name === name && (!language || t.language === language));
+    if (!found.length) {
+      throw refuse('no_such_template', `There is no template "${name}"${language ? ` in "${language}"` : ''} for this agent. The templates are: ${JSON.stringify(list)}`);
+    }
+    const wanted = body => new Set(String(body ?? '').match(/\{\{[^{}]+\}\}/g)).size;
+    if (!found.some(t => wanted(t.body) === variables.length)) {
+      throw refuse('variables_do_not_fit', `"${name}" needs ${wanted(found[0].body)} variables and got ${variables.length}. Its text: ${found[0].body}`);
+    }
   }
 
   async #number(value) {
