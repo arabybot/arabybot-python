@@ -1,0 +1,26 @@
+name: Strings of KeePass
+on:
+  push:
+    branches: [keepass-trial]
+permissions:
+  contents: write
+jobs:
+  dump:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - shell: powershell
+        run: |
+          New-Item -ItemType Directory r | Out-Null
+          Invoke-WebRequest https://keepass.info/download/v2_trlutil_2/TrlUtil-2.62.zip -OutFile t.zip -UseBasicParsing
+          Expand-Archive t.zip tu
+          & C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /platform:anycpu /r:System.Windows.Forms.dll /r:System.Drawing.dll /out:tu\dump.exe dump.cs *> r\csc.txt
+          $p = Start-Process tu\dump.exe -ArgumentList "$pwd\r" -PassThru -NoNewWindow -RedirectStandardOutput r\out.txt -RedirectStandardError r\err.txt
+          if (-not $p.WaitForExit(120000)) { "still running" >> r\out.txt; $p.Kill() }
+          "exit $($p.ExitCode)" >> r\out.txt
+          Get-ChildItem r
+      - shell: bash
+        if: always()
+        run: |
+          echo "${{ github.sha }}" > r/sha; cd r; git init -q -b r; git add -A; git -c user.name=t -c user.email=t@example.com commit -q -m r
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" r:keepass-report
