@@ -1,6 +1,6 @@
 {
   "name": "maplibre-whatsapp-location",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A MapLibre GL JS control that lets a visitor put a pin on their door and send the place to your WhatsApp number, with map labels in Arabic.",
   "keywords": ["maplibre", "maplibre-gl", "whatsapp", "location", "delivery", "checkout", "arabic", "rtl"],
   "homepage": "https://arabybot.com/integrations/maplibre?lang=en",

@@ -83,14 +83,16 @@ export function whatsappLocationUrl({lat, lng}, {phone, message = '{link}', plac
  * @param {string} language such as `ar`
  */
 export function setLabelLanguage(map, language) {
-	const write = () => {
-		for (const {id, type, layout} of map.getStyle().layers) {
+	const write = ({layers}) => {
+		for (const {id, type, layout} of layers) {
 			if (type === 'symbol' && JSON.stringify(layout?.['text-field'] ?? '').includes('name')) {
 				map.setLayoutProperty(id, 'text-field', ['coalesce', ['get', `name:${language}`], ['get', `name_${language}`], ['get', 'name']]);
 			}
 		}
 	};
-	if (map.isStyleLoaded()) { write(); } else { map.once('style.load', write); }
+	// Not isStyleLoaded(): that one stays false while tiles are on their way, when "style.load" is already over
+	const style = map.getStyle();
+	if (style) { write(style); } else { map.once('style.load', () => write(map.getStyle())); }
 }
 
 /**

@@ -18,13 +18,13 @@ It was made for cities where a written address is "behind the mosque, third door
 
 ```html
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@6.23.1/dist/maplibre-gl.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/arabybot/maplibre-whatsapp-location@1.0.0/src/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/arabybot/maplibre-whatsapp-location@1.0.1/src/style.css">
 
 <div id="map" style="height: 420px"></div>
 
 <script type="module">
   import {Map} from 'https://cdn.jsdelivr.net/npm/maplibre-gl@6.23.1/dist/maplibre-gl.mjs';
-  import {WhatsAppLocation, setLabelLanguage} from 'https://cdn.jsdelivr.net/gh/arabybot/maplibre-whatsapp-location@1.0.0/src/index.js';
+  import {WhatsAppLocation, setLabelLanguage} from 'https://cdn.jsdelivr.net/gh/arabybot/maplibre-whatsapp-location@1.0.1/src/index.js';
 
   const map = new Map({
     container: 'map',

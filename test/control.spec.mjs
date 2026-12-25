@@ -108,6 +108,37 @@ for (const v of ['5', '6']) {
 			expect(fields).toEqual([arabic, arabic, ['get', 'ref']]);
 		});
 
+		test('the names turn Arabic at every moment of loading', async ({page}) => {
+			await open(page);
+			const seen = await page.evaluate(async () => {
+				const Map = window.map.constructor;
+				const style = {
+					version: 8,
+					glyphs: `${location.origin}/none/{fontstack}/{range}.pbf`,
+					sources: {slow: {type: 'vector', tiles: [`${location.origin}/slow/{z}/{x}/{y}.pbf`], maxzoom: 14}},
+					layers: [{id: 'names', type: 'symbol', source: 'slow', 'source-layer': 'place', layout: {'text-field': ['get', 'name'], 'text-font': ['none']}}]
+				};
+				const results = {};
+				for (const moment of ['before', 'inside', 'after']) {
+					const box = document.body.appendChild(Object.assign(document.createElement('div'), {style: 'width:300px;height:200px'}));
+					const map = new Map({container: box, style, center: [31.2357, 30.0444], zoom: 12});
+					map.on('error', () => {});
+					if (moment === 'before') { window.setLabelLanguage(map, 'ar'); }
+					await new Promise(done => map.once('style.load', () => {
+						if (moment === 'inside') { window.setLabelLanguage(map, 'ar'); }
+						done();
+					}));
+					if (moment === 'after') { window.setLabelLanguage(map, 'ar'); }
+					await new Promise(done => setTimeout(done, 50));
+					results[moment] = JSON.stringify(map.getLayoutProperty('names', 'text-field')).includes('name:ar');
+					map.remove();
+					box.remove();
+				}
+				return results;
+			});
+			expect(seen).toEqual({before: true, inside: true, after: true});
+		});
+
 		test('it leaves nothing behind', async ({page}) => {
 			await open(page);
 			await page.evaluate(() => window.map.removeControl(window.control));
