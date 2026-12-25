@@ -68,6 +68,8 @@ class FrancoArabic extends Applet.TextApplet {
         this.menu = new Applet.AppletPopupMenu(this, orientation);
         this.menuManager.addMenu(this.menu);
 
+        // The Arabic stays on the right in every language; the notes follow the desktop.
+        const rtl = Clutter.get_default_text_direction() === Clutter.TextDirection.RTL;
         const box = new St.BoxLayout({ vertical: true });
         box.set_style('padding: 12px 16px; spacing: 10px; width: %dpx;'.format(WIDTH));
 
@@ -84,11 +86,12 @@ class FrancoArabic extends Applet.TextApplet {
         this._arabic.clutter_text.ellipsize = Pango.EllipsizeMode.NONE;
         box.add_child(this._arabic);
 
-        this._choices = new St.BoxLayout({ x_align: Clutter.ActorAlign.END });
+        this._choices = new St.BoxLayout({ x_align: rtl ? Clutter.ActorAlign.START : Clutter.ActorAlign.END });
         this._choices.set_style('spacing: 6px;');
         box.add_child(this._choices);
 
         this._note = new St.Label({ style_class: 'popup-inactive-menu-item' });
+        this._note.set_style(rtl ? 'text-align: right;' : '');
         box.add_child(this._note);
 
         this.menu.addActor(box);
@@ -153,7 +156,11 @@ class FrancoArabic extends Applet.TextApplet {
                 this._show();
                 global.stage.set_key_focus(this._entry.clutter_text);
             });
-            this._choices.insert_child_at_index(button, 0);
+            // The likeliest one stands next to the Arabic, on the right.
+            if (this._choices.get_text_direction() === Clutter.TextDirection.RTL)
+                this._choices.add_child(button);
+            else
+                this._choices.insert_child_at_index(button, 0);
         }
     }
 
