@@ -59,7 +59,10 @@ jobs:
       - run: pip install --quiet pika && python3 examples/publish.py
       - run: composer require --quiet php-amqplib/php-amqplib && php examples/publish.php
       - run: npm install --silent --no-save amqplib && node examples/publish.mjs
-      - run: go test -v -run TestThePublishersOfTheExamples .
+      - run: |
+          go test -v -run TestThePublishersOfTheExamples . > out.txt 2>&1 && ok=1 || ok=
+          cat out.txt
+          [ -n "$ok" ] || { echo "::error::$(tail -20 out.txt | sed 's/%/%25/g' | awk 1 ORS='%0A')"; exit 1; }
         env:
           EXAMPLES_RAN: 1
           RABBITMQ_TEST_URL: amqp://guest:guest@localhost:5672/
