@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>leaflet-whatsapp-location, test page</title>
+<body style="margin:0">
+<div id="map" style="height:100vh"></div>
+<script>
+// ?v=1|2 the Leaflet version, ?build=module|script, and the control's options as JSON
+const q = new URLSearchParams(location.search);
+const lib = q.get('v') === '1' ? '/node_modules/leaflet-v1/dist/' : '/node_modules/leaflet/dist/';
+const css = (href) => document.head.append(Object.assign(document.createElement('link'), {rel: 'stylesheet', href}));
+css(lib + 'leaflet.css');
+css('/src/leaflet-whatsapp-location.css');
+
+function start(L, WhatsAppLocation) {
+	const map = new L.Map('map', {center: [30.0444, 31.2357], zoom: 16, fadeAnimation: false, zoomAnimation: false, inertia: false});
+	const control = new WhatsAppLocation({phone: '+20 100 123 4567', ...JSON.parse(q.get('options') || '{}')}).addTo(map);
+	const sent = [];
+	map.on('whatsapplocation', (e) => sent.push({lat: e.latlng.lat, lng: e.latlng.lng, url: e.url}));
+	Object.assign(window, {map, control, sent, version: L.version, ready: true});
+}
+const script = (src) => new Promise((done, fail) => document.head.append(Object.assign(document.createElement('script'), {src, onload: done, onerror: fail})));
+if (q.get('build') === 'script') {
+	script(lib + (q.get('v') === '1' ? 'leaflet.js' : 'leaflet-global.js'))
+		.then(() => script('/dist/leaflet-whatsapp-location.js'))
+		.then(() => start(window.L, window.L.WhatsAppLocation));
+} else {
+	const map = document.createElement('script');
+	map.type = 'importmap';
+	map.textContent = JSON.stringify({imports: {leaflet: lib + (q.get('v') === '1' ? 'leaflet-src.esm.js' : 'leaflet.js')}});
+	document.head.append(map);
+	Promise.all([import('leaflet'), import('/src/WhatsAppLocation.js')]).then(([L, mine]) => start(L, mine.WhatsAppLocation));
+}
+</script>
+</body>
+</html>

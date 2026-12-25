@@ -1,0 +1,28 @@
+{
+  "name": "leaflet-whatsapp-location",
+  "version": "1.0.0",
+  "description": "A Leaflet control that lets a visitor put a pin on their door and send the place to your WhatsApp number.",
+  "keywords": ["leaflet", "leaflet-plugin", "whatsapp", "location", "delivery", "checkout", "arabic", "rtl"],
+  "homepage": "https://arabybot.com/integrations/leaflet?lang=en",
+  "repository": {"type": "git", "url": "git+https://github.com/arabybot/leaflet-whatsapp-location.git"},
+  "bugs": "https://github.com/arabybot/leaflet-whatsapp-location/issues",
+  "license": "MIT",
+  "author": "ArabyBot <support@arabybot.com> (https://arabybot.com)",
+  "type": "module",
+  "exports": {
+    ".": {"types": "./src/index.d.ts", "default": "./src/WhatsAppLocation.js"},
+    "./leaflet-whatsapp-location.css": "./src/leaflet-whatsapp-location.css"
+  },
+  "files": ["src", "dist"],
+  "sideEffects": ["*.css"],
+  "scripts": {
+    "build": "node build/build.mjs",
+    "test": "node build/build.mjs --check && playwright test"
+  },
+  "peerDependencies": {"leaflet": "^1.9.0 || ^2.0.0-beta.1"},
+  "devDependencies": {
+    "@playwright/test": "^1.50.0",
+    "leaflet": "^2.0.0-beta.6",
+    "leaflet-v1": "npm:leaflet@^1.9.4"
+  }
+}
