@@ -1,0 +1,88 @@
+
+added 16 packages in 2s
+npm warn deprecated uuid@10.0.0: uuid@10 and below is no longer supported.  For ESM codebases, update to uuid@latest.  For CommonJS codebases, use uuid@11 (but be aware this version will likely be deprecated in 2028).
+
+added 17 packages, removed 1 package, and changed 2 packages in 1s
+@arabybot/langchain@1.0.0 /home/runner/work/arabybot-python/arabybot-python
+└── @langchain/core@1.0.0
+
+
+> @arabybot/langchain@1.0.0 test
+> node --test test/toolkit.test.js
+
+TAP version 13
+# Subtest: says who the agent may write to, or does not start
+ok 1 - says who the agent may write to, or does not start
+  ---
+  duration_ms: 0.899121
+  ...
+# Subtest: every tool has a name, a description and a schema a model can read
+ok 2 - every tool has a name, a description and a schema a model can read
+  ---
+  duration_ms: 1.003838
+  ...
+# Subtest: lists approved templates only, and only the ones allowed
+ok 3 - lists approved templates only, and only the ones allowed
+  ---
+  duration_ms: 14.129164
+  ...
+# Subtest: sends a template with its variables
+ok 4 - sends a template with its variables
+  ---
+  duration_ms: 1.619815
+  ...
+# Subtest: the same tool call never sends twice
+ok 5 - the same tool call never sends twice
+  ---
+  duration_ms: 1.458802
+  ...
+# Subtest: refuses numbers and templates outside the lists before calling ArabyBot
+ok 6 - refuses numbers and templates outside the lists before calling ArabyBot
+  ---
+  duration_ms: 1.132692
+  ...
+# Subtest: an invented template or a missing variable is answered with the real ones, and nothing is sent
+ok 7 - an invented template or a missing variable is answered with the real ones, and nothing is sent
+  ---
+  duration_ms: 1.242778
+  ...
+# Subtest: a function can decide, and texts can be turned off
+ok 8 - a function can decide, and texts can be turned off
+  ---
+  duration_ms: 1.059703
+  ...
+# Subtest: a refusal from ArabyBot reaches the model as an answer
+ok 9 - a refusal from ArabyBot reaches the model as an answer
+  ---
+  duration_ms: 0.807223
+  ...
+# Subtest: reads a message's status
+ok 10 - reads a message's status
+  ---
+  duration_ms: 0.749577
+  ...
+# Subtest: a missing argument is refused by the schema
+ok 11 - a missing argument is refused by the schema
+  ---
+  duration_ms: 0.326561
+  ...
+# Subtest: reads a phone number as people type it (live)
+ok 12 - reads a phone number as people type it (live)
+  ---
+  duration_ms: 617.325529
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 780.406426
+tests exit 0
+
+> @arabybot/langchain@1.0.0 types
+> tsc -p test
+
+types exit 0
