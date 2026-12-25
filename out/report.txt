@@ -1,0 +1,30 @@
+dbus-daemon[10400]: [session uid=1001 pid=10400 pidfd=5] Activating service name='ca.desrt.dconf' requested by ':1.0' (uid=1001 pid=10405 comm="gsettings set org.cinnamon enabled-applets ['panel" label="unconfined")
+dbus-daemon[10400]: [session uid=1001 pid=10400 pidfd=5] Successfully activated service 'ca.desrt.dconf'
+dbus-daemon[10400]: [session uid=1001 pid=10400 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.4' (uid=1001 pid=10425 comm="cinnamon" label="unconfined")
+dbus-daemon[10400]: [session uid=1001 pid=10400 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'
+dbus-daemon[10400]: [session uid=1001 pid=10400 pidfd=5] Activating service name='org.a11y.Bus' requested by ':1.8' (uid=1001 pid=10425 comm="cinnamon" label="unconfined")
+dbus-daemon[10400]: [session uid=1001 pid=10400 pidfd=5] Successfully activated service 'org.a11y.Bus'
+dbus-daemon[10400]: [session uid=1001 pid=10400 pidfd=5] Activating service name='org.gtk.vfs.UDisks2VolumeMonitor' requested by ':1.4' (uid=1001 pid=10425 comm="cinnamon" label="unconfined")
+dbus-daemon[10400]: [session uid=1001 pid=10400 pidfd=5] Successfully activated service 'org.gtk.vfs.UDisks2VolumeMonitor'
+dbus-daemon[10472]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=1001 pid=10425 comm="cinnamon" label="unconfined")
+dbus-daemon[10472]: Successfully activated service 'org.a11y.atspi.Registry'
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+Cinnamon Cinnamon 6.4.13 ready after 2s
+dbus-daemon[10400]: [session uid=1001 pid=10400 pidfd=5] Activating service name='org.gtk.vfs.Metadata' requested by ':1.4' (uid=1001 pid=10425 comm="cinnamon" label="unconfined")
+dbus-daemon[10400]: [session uid=1001 pid=10400 pidfd=5] Successfully activated service 'org.gtk.vfs.Metadata'
+running: (true, '"true"')
+ezayak ya basha 3amel eh -> (true, '"إزيك يا باشا عامل إيه"')
+choices: (true, '"[\\"يه\\",\\"أه\\",\\"اه\\"]"')
+wa7ashteny awy, hanetkabel emta? -> (true, '"وحشتني أوي، هنتقبل امتى؟"')
+choices: (true, '"[\\"عمت\\",\\"أمت\\",\\"عمتى\\"]"')
+after a choice: (true, '"وحشتني أوي، هنتقبل عمتى؟"')
+copied: وحشتني أوي، هنتقبل عمتى؟
+open: (true, '"false"')
+1
+key known: (true, '"<Primary><Alt>f"')
+opened by the shortcut: (true, '"true"')
+still running: (true, '"false"')
+--- errors of the applet
+22:Cjs-Message: 04:01:15.748: JS LOG: [LookingGlass/info] Installing settings for franco-arabic@arabybot
+23:Cjs-Message: 04:01:15.748: JS LOG: [LookingGlass/info] Settings successfully installed for franco-arabic@arabybot
+A connection to the bus can't be made

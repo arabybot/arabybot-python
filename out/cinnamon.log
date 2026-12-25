@@ -1,0 +1,45 @@
+Xlib:  extension "DPMS" missing on display ":99".
+
+(cinnamon:10425): mutter-WARNING **: 04:01:15.224: Failed to use linear monitor configuration: Invalid mode 1100x760 (-nan) for monitor 'unknown unknown'
+
+(cinnamon:10425): mutter-WARNING **: 04:01:15.224: Failed to use fallback monitor configuration: Invalid mode 1100x760 (-nan) for monitor 'unknown unknown'
+Xlib:  extension "DPMS" missing on display ":99".
+Cjs-Message: 04:01:15.485: JS LOG: About to start Cinnamon (X11 backend)
+Cjs-Message: 04:01:15.501: JS LOG: [LookingGlass/info] Cinnamon.AppSystem.get_default() started in 0 ms
+Cjs-Message: 04:01:15.502: JS LOG: [LookingGlass/info] loading default theme
+Cjs-Message: 04:01:15.640: JS LOG: [LookingGlass/info] NetworkManager agent: enabled
+Cjs-Message: 04:01:15.641: JS LOG: [LookingGlass/warning] Failed to register Polkit Agent
+Cjs-Message: 04:01:15.641: JS LOG: [LookingGlass/info] Polkit agent: enabled
+Cjs-Message: 04:01:15.641: JS LOG: [LookingGlass/info] SSH agent: enabled
+Cjs-Message: 04:01:15.644: JS LOG: [LookingGlass/info] loaded at Fri Dec 25 2026 04:01:15 GMT+0000 (Coordinated Universal Time)
+Cjs-Message: 04:01:15.644: JS LOG: Cinnamon started at Fri Dec 25 2026 04:01:15 GMT+0000 (Coordinated Universal Time)
+Cjs-Message: 04:01:15.647: JS LOG: [LookingGlass/info] ExtensionSystem started in 0 ms
+Cjs-Message: 04:01:15.647: JS LOG: [LookingGlass/info] DeskletManager started in 0 ms
+Cjs-Message: 04:01:15.647: JS LOG: [LookingGlass/info] SearchProviderManager started in 0 ms
+Cjs-Message: 04:01:15.698: JS LOG: [LookingGlass/info] Installing settings for calendar@cinnamon.org
+Cjs-Message: 04:01:15.698: JS LOG: [LookingGlass/info] Settings successfully installed for calendar@cinnamon.org
+Cjs-Message: 04:01:15.722: JS LOG: [LookingGlass/info] Loaded applet calendar@cinnamon.org in 40 ms
+Cjs-Message: 04:01:15.748: JS LOG: [LookingGlass/info] Installing settings for franco-arabic@arabybot
+Cjs-Message: 04:01:15.748: JS LOG: [LookingGlass/info] Settings successfully installed for franco-arabic@arabybot
+Cjs-Message: 04:01:15.777: JS LOG: [LookingGlass/info] Loaded applet franco-arabic@arabybot in 55 ms
+
+(cinnamon:10425): St-CRITICAL **: 04:01:15.784: cr_parser_new_from_buf: assertion 'a_buf && a_len' failed
+
+(cinnamon:10425): St-CRITICAL **: 04:01:15.784: cr_declaration_parse_list_from_buf: assertion 'parser' failed
+Cjs-Message: 04:01:16.131: JS LOG: [LookingGlass/info] Installing settings for menu@cinnamon.org
+Cjs-Message: 04:01:16.131: JS LOG: [LookingGlass/info] Settings successfully installed for menu@cinnamon.org
+Cjs-Message: 04:01:16.246: JS LOG: [LookingGlass/info] Loaded applet menu@cinnamon.org in 469 ms
+Cjs-Message: 04:01:16.246: JS LOG: [LookingGlass/info] AppletManager started in 601 ms
+Cjs-Message: 04:01:16.248: JS LOG: [LookingGlass/info] Cinnamon took 763 ms to start
+
+(cinnamon:10425): XApp-WARNING **: 04:01:16.261: Switcheroo-control doesn't appear to be running, checking for Ubuntu support...
+Cjs-Message: 04:01:16.275: JS LOG: [LookingGlass/info] GPU offload supported: false
+Cjs-Message: 04:01:20.091: JS LOG: Enabling WindowAttentionHandler
+
+(cinnamon:10425): St-CRITICAL **: 04:01:20.169: cr_parser_new_from_buf: assertion 'a_buf && a_len' failed
+
+(cinnamon:10425): St-CRITICAL **: 04:01:20.169: cr_declaration_parse_list_from_buf: assertion 'parser' failed
+
+(cinnamon:10425): St-CRITICAL **: 04:01:20.170: cr_parser_new_from_buf: assertion 'a_buf && a_len' failed
+
+(cinnamon:10425): St-CRITICAL **: 04:01:20.170: cr_declaration_parse_list_from_buf: assertion 'parser' failed
