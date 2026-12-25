@@ -78,8 +78,8 @@ def sent():
     return new
 
 
-def ocs(user, method, path, **fields):
-    request = urllib.request.Request(f"{SITE}/ocs/v2.php/{path}?format=json", urllib.parse.urlencode(fields).encode(), {
+def ocs(user, method, address, **fields):
+    request = urllib.request.Request(f"{SITE}/ocs/v2.php/{address}?format=json", urllib.parse.urlencode(fields).encode(), {
         "Authorization": "Basic " + base64.b64encode(f"{user}:{PASSWORD}".encode()).decode(), "OCS-APIRequest": "true"}, method=method)
     with urllib.request.urlopen(request, timeout=60) as page:
         return json.load(page)["ocs"]["data"]
