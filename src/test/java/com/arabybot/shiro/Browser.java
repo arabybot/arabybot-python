@@ -13,8 +13,9 @@ import java.nio.charset.StandardCharsets;
 final class Browser {
 
     private final Shop shop;
+    private final CookieManager cookies = new CookieManager();
     private final HttpClient http = HttpClient.newBuilder()
-            .cookieHandler(new CookieManager())
+            .cookieHandler(cookies)
             .followRedirects(HttpClient.Redirect.NORMAL)
             .build();
 
@@ -43,6 +44,13 @@ final class Browser {
     /** Signs in as somebody else without signing out first, the way an application can do it in its own code. */
     String switchTo(String name) throws IOException, InterruptedException {
         return press("/switch", "username", name);
+    }
+
+    /** Closes the browser and opens it again: the session is gone, a "remember me" cookie is still there. */
+    void restart() {
+        cookies.getCookieStore().getCookies().stream()
+                .filter(cookie -> cookie.getName().equals("JSESSIONID"))
+                .forEach(cookie -> cookies.getCookieStore().remove(URI.create(shop.url("/")), cookie));
     }
 
     private HttpRequest.Builder request(String path) {

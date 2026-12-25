@@ -14,6 +14,7 @@ import org.apache.catalina.startup.Tomcat;
 import org.apache.shiro.SecurityUtils;
 import org.apache.shiro.authc.UsernamePasswordToken;
 import org.apache.shiro.subject.PrincipalCollection;
+import org.apache.shiro.subject.SimplePrincipalCollection;
 import org.apache.shiro.web.env.EnvironmentLoaderListener;
 import org.apache.shiro.web.servlet.ShiroFilter;
 import org.apache.tomcat.util.descriptor.web.FilterDef;
@@ -47,6 +48,7 @@ final class Shop implements AutoCloseable {
             /logout = logout
             /public = anon
             /switch = anon
+            /step-into-omar = authc
             /strict = waCode
             /** = authc, waCode
             """;
@@ -111,6 +113,11 @@ final class Shop implements AutoCloseable {
         protected void service(HttpServletRequest request, HttpServletResponse response) throws IOException {
             if ("/switch".equals(request.getRequestURI())) {
                 SecurityUtils.getSubject().login(new UsernamePasswordToken(request.getParameter("username"), "pw"));
+                response.sendRedirect("/home");
+                return;
+            }
+            if ("/step-into-omar".equals(request.getRequestURI())) {
+                SecurityUtils.getSubject().runAs(new SimplePrincipalCollection("omar", "support"));
                 response.sendRedirect("/home");
                 return;
             }

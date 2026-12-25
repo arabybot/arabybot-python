@@ -121,6 +121,26 @@ class WhatsAppCodeFilterTest {
     }
 
     @Test
+    void sendsSomebodyWhoIsOnlyRememberedToTheLoginPage() throws Exception {
+        browser.press("/login", "username", "sara", "password", "pw", "rememberMe", "true");
+        browser.press("/code", "code", StubArabyBot.RIGHT_CODE);
+        browser.restart();
+        assertEquals("/public for sara", browser.open("/public"));
+        assertEquals("/login for sara", browser.open("/strict"));
+        assertEquals(1, api.sentTo.size());
+    }
+
+    @Test
+    void asksAnAdministratorForTheirOwnCodeNotTheOtherPersons() throws Exception {
+        browser.signIn("sara");
+        assertEquals("/code for omar whatsappCodePhone=•••• 4567", browser.open("/step-into-omar"));
+        assertEquals(List.of("201001234567"), api.sentTo);
+        assertEquals("/home for omar", browser.press("/code", "code", StubArabyBot.RIGHT_CODE));
+        assertEquals("/orders for omar", browser.open("/orders"));
+        assertEquals(1, api.sentTo.size());
+    }
+
+    @Test
     void letsNobodyInWithoutANumber() throws Exception {
         assertEquals("/code for nobody whatsappCodeFailure=no_phone", browser.signIn("nobody"));
         assertEquals("/code for nobody whatsappCodeFailure=no_phone", browser.open("/orders"));
