@@ -2,7 +2,7 @@ ev "$A.menu.open()" > /dev/null; sleep 2; shot empty
 for t in "ezayak ya basha 3amel eh" "wa7ashteny awy, hanetkabel emta?"; do
   xdotool key ctrl+a; xdotool type --delay 40 "$t"; sleep 1.5
   echo "$t -> $(ev "$A._arabic.get_text()")"
-  echo "choices: $(ev "JSON.stringify($A._choices.get_children().map(b=>b.label))")"
+  echo "choices: $(ev "JSON.stringify($A._choices.get_children().map(b=>b.label))")"; n=$((n+1)); shot typed$n
 done; shot typed
 ev "$A._choices.get_children().pop().emit('clicked',1); 1" > /dev/null; sleep 1; echo "after a choice: $(ev "$A._arabic.get_text()")"; shot chosen
 xdotool key Return; sleep 1; echo "copied: $(timeout 5 xclip -o -selection clipboard)"; echo "open: $(ev "String($A.menu.isOpen)")"
