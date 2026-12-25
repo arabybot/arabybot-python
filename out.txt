@@ -1,0 +1,47 @@
+
+added 35 packages in 2s
+
+up to date in 225ms
+@arabybot/ai-sdk@1.0.0 /home/runner/work/arabybot-python/arabybot-python
+├─┬ ai@7.1.20
+│ ├─┬ @ai-sdk/gateway@4.0.180
+│ │ ├─┬ @vercel/oidc@6.0.4
+│ │ │ └─┬ @vercel/cli-config@0.6.1
+│ │ │   └── zod@4.6.7 deduped
+│ │ └── zod@4.6.7 deduped
+│ ├─┬ @ai-sdk/provider-utils@5.0.99
+│ │ └── zod@4.6.7 deduped
+│ └── zod@4.6.7 deduped
+└── zod@4.6.7
+
+
+> @arabybot/ai-sdk@1.0.0 test
+> node --test test/tools.test.js
+
+✔ says who the agent may write to, or does not start (0.895324ms)
+✔ every tool has a description and a schema a model can read (3.386743ms)
+✔ lists approved templates only, and only the ones allowed (16.53239ms)
+✔ sends a template with its variables (1.590046ms)
+✔ the same tool call never sends twice (0.937527ms)
+✔ refuses numbers and templates outside the lists before calling ArabyBot (0.557016ms)
+✔ an invented template or a missing variable is answered with the real ones, and nothing is sent (0.597036ms)
+✔ a function can decide, and texts can be turned off (0.662935ms)
+✔ a refusal from ArabyBot reaches the model as an answer (0.67328ms)
+✔ reads a message's status (0.683165ms)
+✔ generateText runs a tool, and a call without its text never reaches it (10.401379ms)
+✔ streamText runs a tool too (11.531275ms)
+✔ reads a phone number as people type it (live) (1061.206293ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1236.189433
+tests exit 0
+
+> @arabybot/ai-sdk@1.0.0 types
+> tsc -p test
+
+types exit 0
