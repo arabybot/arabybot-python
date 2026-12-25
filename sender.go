@@ -20,11 +20,11 @@ const (
 	stopped             // the program is ending
 )
 
-// waits are the pauses between the tries of one message. Their sum stays well under RabbitMQ's 30 minutes, after which
-// it takes an unacknowledged message back and closes the channel.
-var waits = []time.Duration{5 * time.Second, 15 * time.Second, 30 * time.Second, time.Minute, 2 * time.Minute, 5 * time.Minute}
+// waits are the pauses between the tries of one message. Even at their longest they stay well under RabbitMQ's 30
+// minutes, after which it takes an unacknowledged message back and closes the channel.
+var waits = []time.Duration{5 * time.Second, 15 * time.Second, 30 * time.Second, time.Minute, 2 * time.Minute, 3 * time.Minute}
 
-const longestWait = 5 * time.Minute
+const longestWait = 3 * time.Minute
 
 type sender struct {
 	client *arabybot.Client

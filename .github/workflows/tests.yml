@@ -40,6 +40,30 @@ jobs:
           RABBITMQ_TEST_URL: amqp://guest:guest@localhost:5672/
           RABBITMQ_TEST_MANAGEMENT: http://guest:guest@localhost:15672
 
+  examples:
+    runs-on: ubuntu-latest
+    services:
+      rabbitmq:
+        image: rabbitmq:4-alpine
+        ports: ['5672:5672']
+        options: >-
+          --health-cmd "rabbitmq-diagnostics -q check_port_connectivity"
+          --health-interval 5s --health-timeout 10s --health-retries 20
+    env:
+      RABBITMQ_URL: amqp://guest:guest@localhost:5672/
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v6
+        with:
+          go-version: stable
+      - run: pip install --quiet pika && python3 examples/publish.py
+      - run: composer require --quiet php-amqplib/php-amqplib && php examples/publish.php
+      - run: npm install --silent --no-save amqplib && node examples/publish.mjs
+      - run: go test -v -run TestThePublishersOfTheExamples .
+        env:
+          EXAMPLES_RAN: 1
+          RABBITMQ_TEST_URL: amqp://guest:guest@localhost:5672/
+
   oldest-go:
     runs-on: ubuntu-latest
     steps:

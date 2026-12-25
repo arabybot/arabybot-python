@@ -169,7 +169,7 @@ func TestTheWaitsFitIntoRabbitMQsPatience(t *testing.T) {
 	for _, wait := range waits {
 		total += max(wait, longestWait) + 30*time.Second // the longest pause ArabyBot may ask for, and the longest request
 	}
-	if total > 35*time.Minute {
+	if total > 25*time.Minute {
 		t.Errorf("a message may be held for %s", total)
 	}
 }

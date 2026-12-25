@@ -20,6 +20,7 @@ import (
 	"time"
 
 	arabybot "github.com/arabybot/arabybot-go"
+	amqp "github.com/rabbitmq/amqp091-go"
 )
 
 var version = "1.0.0"
@@ -61,6 +62,10 @@ func main() {
 	if url == "" || key == "" || *queue == "" || *workers < 1 || flag.NArg() > 0 {
 		flag.Usage()
 		os.Exit(2)
+	}
+	if _, err := amqp.ParseURI(url); err != nil {
+		// The reason may quote the address, and with it the password.
+		exitOn(errors.New("RABBITMQ_URL is not an address such as amqp://user:password@localhost:5672/ (write %40 for an @ in the password)"))
 	}
 	if *failedQueue == "" {
 		*failedQueue = *queue + ".failed"
