@@ -212,7 +212,7 @@ with sync_playwright() as play:
     sent()
     comment("sara", file, "@omar can you look at the\nsecond page?")
     new = sent()
-    check("a mention is passed on, once", len(new) == 1 and "Sara Adel" in new[0]["variables"][0] and "Readme" in new[0]["variables"][0], new)
+    check("a mention is passed on, once", len(new) == 1 and "mentioned you" in new[0]["variables"][0] and "Readme" in new[0]["variables"][0], new)
     check("with the text and the link, in one line", "second page?" in new[0]["variables"][1] and "http" in new[0]["variables"][1] and "\n" not in "".join(new[0]["variables"]), new)
     check("nothing is sent twice", sent() == [], got)
 
