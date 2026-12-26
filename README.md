@@ -15,7 +15,7 @@ A step for [Directus](https://directus.com) Flows that reads when domain names e
 
 ## Requirements
 
-Directus 10.10 or newer, self-hosted or in the cloud, on a server that may open HTTPS connections. Every change is tested on a running Directus 10, 11 and 12.
+Directus 10.10.7 or newer, self-hosted or in the cloud, on a server that may open HTTPS connections. Every change is tested on a running Directus 10, 11 and 12.
 
 ## Install
 

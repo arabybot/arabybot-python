@@ -65,6 +65,15 @@ export async function log(id) {
   return entry?.data;
 }
 
+/** Waits until Directus has written this to its own log. */
+export async function written(pattern) {
+  for (let left = 30; left; left--) {
+    if (pattern.test(run('docker', 'logs', 'directus'))) return;
+    await wait(500);
+  }
+  throw new Error(`Not in the log of Directus: ${pattern}`);
+}
+
 /** Pictures of the Data Studio, when Playwright is installed. */
 export async function pictures(version, shots) {
   let chromium;
@@ -82,10 +91,12 @@ export async function pictures(version, shots) {
     await page.setViewportSize({ width: step ? 1280 : 1720, height });
     await page.goto(`${URL_}/admin/${version.startsWith('12') ? '' : 'settings/'}flows/${id}${step ? `/${step}` : ''}`);
     await page.waitForLoadState('networkidle');
-    // Directus 11 asks for the project's owner here, and Directus 12 for a licence key.
+    // Directus 11 asks for the project's owner here, and Directus 12 for a licence key first.
     const later = page.getByRole('button', { name: /^(Skip|Remind Later)$/ });
-    if (await later.waitFor({ timeout: 3000 }).then(() => true, () => false)) await later.click();
-    await wait(1500);
+    while (await later.waitFor({ timeout: 3000 }).then(() => true, () => false)) {
+      await later.click();
+      await wait(1000);
+    }
     const area = step ? page.locator('.v-drawer').last() : page.locator('body');
     await area.screenshot({ path: join(ROOT, 'shots', `${name}-${version}.png`) });
   }

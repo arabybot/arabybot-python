@@ -1,6 +1,6 @@
 // node test/e2e.js 12.8.0: the built extension in a running Directus, asking the real registries. Needs Docker.
 import assert from 'node:assert/strict';
-import { api, flow, log, once, pictures, run, start } from './directus.js';
+import { api, flow, log, once, pictures, start, written } from './directus.js';
 
 const TYPE = 'domain-expiry';
 const version = await start(process.argv[2] ?? 'latest', 'directus-extension-domain-expiry');
@@ -38,7 +38,7 @@ const steps = days => [
 const story = await flow('Domains that expire soon', 'webhook', { method: 'POST', async: false, return: 'expiry' }, steps(3660));
 const result = await api('POST', `/flows/trigger/${story.id}`, {});
 assert.deepEqual(result.domains.map(d => d.id).toSorted(), [1, 2]);
-assert.match(run('docker', 'logs', 'directus'), /Domains: \S+ expires on 20/);
+await written(/Domains: \S+ expires on 20/);
 assert.match(JSON.stringify(await log(story.id)), /"due":true/);
 console.log('Every step passed.');
 
@@ -47,7 +47,6 @@ const picture = await flow('Domains that expire soon', 'schedule', { cron: '0 7 
   : step)));
 await pictures(version, [
   { name: 'flow', language: 'en-US', flow: picture.id, height: 760 },
-  { name: 'options', language: 'en-US', flow: picture.id, step: picture.steps.expiry, height: 1100 },
-  { name: 'options-ar', language: 'ar-SA', flow: picture.id, step: picture.steps.expiry, height: 1100 },
-  { name: 'new', language: 'en-US', flow: picture.id, step: '+', height: 1000 },
+  { name: 'options', language: 'en-US', flow: picture.id, step: picture.steps.expiry, height: 870 },
+  { name: 'options-ar', language: 'ar-SA', flow: picture.id, step: picture.steps.expiry, height: 870 },
 ]);
