@@ -1,0 +1,55 @@
+name: Ansible collection trial
+on:
+  push:
+    branches: [infra-notify]
+permissions:
+  contents: write
+jobs:
+  trial:
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        ansible: ['2.18', '2.20', '2.22']
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with: { path: src }
+      - uses: actions/setup-python@v7
+        with: { python-version: '3.13' }
+      - name: Everything
+        run: |
+          set +e
+          O=$PWD/out/${{ matrix.ansible }}; mkdir -p $O
+          s() { echo "${{ matrix.ansible }} $1 exit $2" >> $O/sum.txt; }
+          pip install -q "ansible-core~=${{ matrix.ansible }}.0" > $O/pip.txt 2>&1; s pip $?
+          ansible --version > $O/versions.txt
+          NS=$(sed -n 's/^namespace: //p' src/galaxy.yml); NAME=$(sed -n 's/^name: //p' src/galaxy.yml)
+          mkdir -p ansible_collections/$NS && cp -r src ansible_collections/$NS/$NAME && cd ansible_collections/$NS/$NAME && /bin/rm -rf .git .github && git init -q && git add -A && git -c user.name=t -c user.email=t@example.com commit -qm x
+          ansible-test sanity --docker > $O/sanity.txt 2>&1; s sanity $?
+          ansible-test units --docker > $O/units.txt 2>&1; s units $?
+          ansible-test integration --docker > $O/integration.txt 2>&1; s integration $?
+          ansible-galaxy collection build --output-path $O > $O/build.txt 2>&1; s build $?
+          if [ "${{ matrix.ansible }}" = "2.22" ]; then
+            export ANSIBLE_COLLECTIONS_PATH=$PWD/../../..
+            for m in plugins/modules/*.py; do ansible-doc $NS.$NAME.$(basename $m .py); done > $O/doc.txt 2>&1
+            [ -d plugins/callback ] && ansible-doc -t callback $NS.$NAME.$(basename $(ls plugins/callback/*.py | grep -v __init__ | head -1) .py) >> $O/doc.txt 2>&1
+            python -m venv /tmp/gi && /tmp/gi/bin/pip install -q galaxy-importer ansible-lint > $O/pip-importer.txt 2>&1
+            /tmp/gi/bin/ansible-lint --version > $O/lint.txt 2>&1; PATH=/tmp/gi/bin:$PATH ansible-lint --profile production --offline >> $O/lint.txt 2>&1; s ansible-lint $?
+            PATH=/tmp/gi/bin:$PATH /tmp/gi/bin/python -m galaxy_importer.main $O/$NS-$NAME-*.tar.gz > $O/importer.txt 2>&1; s galaxy-importer $?
+          fi
+          true
+      - uses: actions/upload-artifact@v4
+        with: { name: 'out-${{ matrix.ansible }}', path: out }
+  report:
+    needs: trial
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - run: |
+          cd out && echo "$GITHUB_SHA" > sha && cat */sum.txt > sum.txt
+          git init -q -b infra-notify-report && git add -A -f
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-notify-report

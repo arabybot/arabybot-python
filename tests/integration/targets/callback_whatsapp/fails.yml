@@ -1,0 +1,31 @@
+---
+# Copyright (c) 2026, ArabyBot <support@arabybot.com>
+# GNU General Public License v3.0+ (see LICENSE or https://www.gnu.org/licenses/gpl-3.0.txt)
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+- name: Five web servers and a database that is not there
+  hosts: all
+  gather_facts: false
+  tasks:
+    - name: Reach everything
+      ansible.builtin.ping:
+
+    - name: Ignored
+      ansible.builtin.fail:
+        msg: ignored
+      ignore_errors: true
+
+    - name: Go on after an error
+      block:
+        - name: Fail and be rescued
+          ansible.builtin.fail:
+            msg: rescued
+      rescue:
+        - name: Carry on
+          ansible.builtin.debug:
+            msg: fine
+
+    - name: Restart nginx
+      ansible.builtin.fail:
+        msg: "Unable to start service nginx:\n\n    the port 80 is taken"
+      when: inventory_hostname != 'web5'

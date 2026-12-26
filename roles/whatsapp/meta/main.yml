@@ -1,0 +1,15 @@
+---
+# Copyright (c) 2026, ArabyBot <support@arabybot.com>
+# GNU General Public License v3.0+ (see LICENSE or https://www.gnu.org/licenses/gpl-3.0.txt)
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+galaxy_info:
+  author: ArabyBot
+  description: Send an approved WhatsApp template to every phone in a list, once for the play
+  license: GPL-3.0-or-later
+  min_ansible_version: '2.18'
+  platforms:
+    - name: GenericLinux
+      versions: [all]
+  galaxy_tags: [whatsapp, notification]
+dependencies: []

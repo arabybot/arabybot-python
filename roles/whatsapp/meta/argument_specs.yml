@@ -1,0 +1,52 @@
+---
+# Copyright (c) 2026, ArabyBot <support@arabybot.com>
+# GNU General Public License v3.0+ (see LICENSE or https://www.gnu.org/licenses/gpl-3.0.txt)
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+argument_specs:
+  main:
+    short_description: Send an approved WhatsApp template to every phone in a list, once for the play
+    description:
+      - However many hosts the play has, each phone gets one message. It is sent from the control node.
+      - In check mode nothing is sent.
+      - The role sets C(whatsapp_result), a list with the phone, the ID and the status of each message.
+    author: ArabyBot
+    options:
+      whatsapp_api_key:
+        description: The send key of the ArabyBot account. Keep it in a vault.
+        type: str
+        required: true
+      whatsapp_phones:
+        description: Who gets the message. Phone numbers with their country codes, digits only, such as V(201001234567).
+        type: list
+        elements: str
+        required: true
+      whatsapp_template:
+        description: Name of the approved template.
+        type: str
+        required: true
+      whatsapp_language:
+        description: Language of the template, such as V(en) or V(ar).
+        type: str
+        default: en
+      whatsapp_variables:
+        description:
+          - Values of the variables in the text of the template, in their order.
+          - Line breaks and runs of spaces become one space, because WhatsApp refuses them there.
+        type: list
+        elements: str
+        default: []
+      whatsapp_sender:
+        description: The number to send from, when the account has more than one.
+        type: str
+        default: ''
+      whatsapp_reference:
+        description:
+          - A name for this message, up to 80 characters. The same reference reaches a phone only once, however often the play runs.
+          - Without it, every run sends a new message.
+        type: str
+        default: ''
+      whatsapp_api_url:
+        description: Address of the API. Only a test needs another one.
+        type: str
+        default: https://app.arabybot.com/api/v1/messages/template

@@ -1,0 +1,19 @@
+---
+# Copyright (c) 2026, ArabyBot <support@arabybot.com>
+# GNU General Public License v3.0+ (see LICENSE or https://www.gnu.org/licenses/gpl-3.0.txt)
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+- name: A run that goes well
+  hosts: web1:web5
+  gather_facts: false
+  tasks:
+    - name: Go on after an error
+      block:
+        - name: Fail and be rescued
+          ansible.builtin.fail:
+            msg: rescued
+      rescue:
+        - name: Change something
+          ansible.builtin.debug:
+            msg: fine
+          changed_when: true

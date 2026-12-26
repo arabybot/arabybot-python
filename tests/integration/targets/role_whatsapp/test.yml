@@ -1,0 +1,78 @@
+---
+# Copyright (c) 2026, ArabyBot <support@arabybot.com>
+# GNU General Public License v3.0+ (see LICENSE or https://www.gnu.org/licenses/gpl-3.0.txt)
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+- name: Three hosts, one message for each phone
+  hosts: all
+  gather_facts: false
+  vars:
+    ansible_connection: local
+    ansible_python_interpreter: "{{ ansible_playbook_python }}"
+    whatsapp_api_url: http://127.0.0.1:28085/
+    whatsapp_api_key: "{{ 'abk' ~ '_test' }}"
+    whatsapp_phones: ['201001234567', '966501234567']
+    whatsapp_template: deployment_finished
+    whatsapp_variables: [shop, "2.4.0\n  (nightly)"]
+    # What the stand-in was asked so far
+    sent: "{{ lookup('ansible.builtin.file', lookup('ansible.builtin.env', 'CALLS')).splitlines() | map('from_json') | list }}"
+  tasks:
+    - name: Send
+      ansible.builtin.include_role:
+        name: arabybot.notify.whatsapp
+
+    - name: Check what was sent
+      ansible.builtin.assert:
+        that:
+          - sent | map(attribute='to') == ['201001234567', '966501234567']
+          - sent[0].variables == ['shop', '2.4.0 (nightly)']
+          - sent[0].language == 'en'
+          - sent[0].reference != sent[1].reference
+          - "'from' not in sent[0]"
+          - whatsapp_result | map(attribute='sent') == [true, true]
+          - whatsapp_result | map(attribute='id') == [1, 2]
+      when: not ansible_check_mode
+
+    - name: Send with a reference, twice
+      ansible.builtin.include_role:
+        name: arabybot.notify.whatsapp
+      vars:
+        whatsapp_reference: shop-2.4.0
+        whatsapp_phones: ['201001234567']
+        whatsapp_sender: '201112223334'
+      loop: [1, 2]
+
+    - name: Send while the API is busy
+      ansible.builtin.include_role:
+        name: arabybot.notify.whatsapp
+      vars:
+        whatsapp_template: busy
+        whatsapp_phones: ['201001234567']
+
+    - name: Send a template that does not exist
+      when: not ansible_check_mode
+      block:
+        - name: Send it
+          ansible.builtin.include_role:
+            name: arabybot.notify.whatsapp
+          vars:
+            whatsapp_template: missing
+
+        - name: Remember that nothing failed
+          ansible.builtin.set_fact:
+            nothing_failed: true
+      rescue:
+        - name: Read the reason
+          ansible.builtin.debug:
+            var: ansible_failed_result.msg
+
+    - name: Two for all, two with the reference, two while busy, two that were refused
+      ansible.builtin.assert:
+        that:
+          - nothing_failed is not defined
+          - whatsapp_result | map(attribute='error') | unique == ['TEMPLATE_NOT_FOUND: No such template.']
+          - sent | map(attribute='answered') == [200, 200, 200, 200, 503, 200, 404, 404]
+          - sent[2].reference == 'ansible-shop-2.4.0-4567'
+          - sent[3].reference == sent[2].reference
+          - sent[2].from == '201112223334'
+      when: not ansible_check_mode

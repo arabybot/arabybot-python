@@ -1,0 +1,26 @@
+namespace: arabybot
+name: notify
+version: 1.0.0
+readme: README.md
+authors:
+  - ArabyBot <support@arabybot.com>
+description: One WhatsApp message when a playbook fails, and a role that sends an approved WhatsApp template
+license:
+  - GPL-3.0-or-later
+tags:
+  - whatsapp
+  - notification
+  - callback
+  - alerting
+  - monitoring
+  - tools
+  - arabic
+dependencies: {}
+repository: https://github.com/arabybot/ansible-collection-notify
+documentation: https://github.com/arabybot/ansible-collection-notify#readme
+homepage: https://arabybot.com/developers?lang=en
+issues: https://github.com/arabybot/ansible-collection-notify/issues
+build_ignore:
+  - .github
+  - .gitignore
+  - '*.tar.gz'

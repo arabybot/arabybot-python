@@ -1,0 +1,14 @@
+---
+# Copyright (c) 2026, ArabyBot <support@arabybot.com>
+# GNU General Public License v3.0+ (see LICENSE or https://www.gnu.org/licenses/gpl-3.0.txt)
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+- name: A loop
+  hosts: web1
+  gather_facts: false
+  tasks:
+    - name: Install the packages
+      ansible.builtin.fail:
+        msg: No package {{ item }} available
+      when: item == 'ngnix'
+      loop: [git, ngnix, curl]

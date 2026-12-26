@@ -1,0 +1,75 @@
+---
+# Copyright (c) 2026, ArabyBot <support@arabybot.com>
+# GNU General Public License v3.0+ (see LICENSE or https://www.gnu.org/licenses/gpl-3.0.txt)
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+- name: Give this message a name
+  ansible.builtin.set_fact:
+    whatsapp__name: "{{ whatsapp_reference or lookup('ansible.builtin.password', '/dev/null', length=24, chars=['ascii_lowercase', 'digits']) }}"
+    whatsapp_result: []
+  run_once: true
+
+- name: Send the template to every phone
+  ansible.builtin.uri:
+    url: "{{ whatsapp_api_url }}"
+    method: POST
+    headers:
+      Authorization: Bearer {{ whatsapp_api_key }}
+      Accept: application/json
+    body_format: json
+    body: "{{ whatsapp__message | combine({'from': whatsapp_sender} if whatsapp_sender else {}) }}"
+    follow_redirects: none
+    status_code: [200, 202]
+    return_content: true
+  vars:
+    whatsapp__message:
+      to: "{{ whatsapp__phone }}"
+      template: "{{ whatsapp_template }}"
+      language: "{{ whatsapp_language }}"
+      variables: "{{ whatsapp_variables | map('string') | map('regex_replace', '\\s+', ' ') | map('trim') | list }}"
+      reference: ansible-{{ whatsapp__name }}-{{ whatsapp__phone[-4:] }}
+  loop: "{{ whatsapp_phones }}"
+  loop_control:
+    loop_var: whatsapp__phone
+  register: whatsapp__sent
+  # A second try with the same reference never arrives twice.
+  until: whatsapp__sent.status | default(0) not in [-1, 0, 429, 500, 502, 503, 504]
+  retries: 2
+  delay: 3
+  changed_when: not ((whatsapp__sent.json | default({})).duplicate | default(false))
+  failed_when: false
+  when: not ansible_check_mode
+  no_log: true # the header holds the key
+  delegate_to: localhost
+  become: false
+  run_once: true
+
+- name: Remember what became of each message
+  ansible.builtin.set_fact:
+    whatsapp_result: "{{ whatsapp_result + [whatsapp__one] }}"
+  vars:
+    whatsapp__answer: "{{ whatsapp__item.json | default({}) }}"
+    whatsapp__one:
+      phone: "{{ whatsapp__item.whatsapp__phone }}"
+      sent: "{{ whatsapp__item.status | default(0) in [200, 202] and whatsapp__answer.success | default(false) }}"
+      id: "{{ whatsapp__answer.id | default('') }}"
+      status: "{{ whatsapp__answer.status | default('') }}"
+      error: "{{ (whatsapp__answer.error_code ~ ': ' ~ whatsapp__answer.message_en) if whatsapp__answer.error_code is defined else whatsapp__item.msg | default('') }}"
+  loop: "{{ whatsapp__sent.results | default([]) }}"
+  loop_control:
+    loop_var: whatsapp__item
+  when: whatsapp__item is not skipped
+  no_log: true
+  run_once: true
+
+- name: Say why a message was not sent
+  ansible.builtin.assert:
+    that: whatsapp__failed | length == 0
+    fail_msg: >-
+      {{ whatsapp__failed | length }} of {{ whatsapp_phones | length }} WhatsApp messages were not sent:
+      {{ whatsapp__failed | map(attribute='error') | unique | join('; ') }}
+    quiet: true
+  vars:
+    whatsapp__failed: "{{ whatsapp_result | rejectattr('sent') | list }}"
+  when: not ansible_check_mode
+  run_once: true
