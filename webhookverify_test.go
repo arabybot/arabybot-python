@@ -262,19 +262,19 @@ func TestKeysFromElsewhere(t *testing.T) {
 // A mistake has to keep Caddy from taking the configuration.
 func TestMistakes(t *testing.T) {
 	for text, message := range map[string]string{
-		"webhook_verify":                                               "no secret to check signatures with",
-		"webhook_verify stripe {\n secret x\n}":                        "provider must be meta, github or arabybot",
-		"webhook_verify {\n secret {env.NOT_SET_ANYWHERE}\n}":          "secret 1",
-		"webhook_verify {\n secret {file./does/not/exist}\n}":          "secret 1",
-		"webhook_verify {\n secret {nothing.known}\n}":                 "secret 1",
-		"webhook_verify {\n secret\n}":                                 "wrong argument count",
-		"webhook_verify github {\n secret x\n verify_token y\n}":       "verify_token is only for meta",
-		"webhook_verify {\n secret x\n verify_token {env.NOT_SET}\n}":  "verify_token",
-		"webhook_verify {\n secret x\n max_size many\n}":               "max_size must be a size",
-		"webhook_verify {\n secret x\n max_size 0\n}":                  "max_size must be a size",
-		"webhook_verify {\n secret x\n max_age soon\n}":                "max_age must be a time",
-		"webhook_verify {\n secret x\n reportonly\n}":                  "does not know",
-		"webhook_verify meta github {\n secret x\n}":                   "wrong argument count",
+		"webhook_verify":                                              "no secret to check signatures with",
+		"webhook_verify stripe {\n secret x\n}":                       "provider must be meta, github or arabybot",
+		"webhook_verify {\n secret {env.NOT_SET_ANYWHERE}\n}":         "secret 1",
+		"webhook_verify {\n secret {file./does/not/exist}\n}":         "secret 1",
+		"webhook_verify {\n secret {nothing.known}\n}":                "secret 1",
+		"webhook_verify {\n secret\n}":                                "wrong argument count",
+		"webhook_verify github {\n secret x\n verify_token y\n}":      "verify_token is only for meta",
+		"webhook_verify {\n secret x\n verify_token {env.NOT_SET}\n}": "verify_token",
+		"webhook_verify {\n secret x\n max_size many\n}":              "max_size must be a size",
+		"webhook_verify {\n secret x\n max_size 0\n}":                 "max_size must be a size",
+		"webhook_verify {\n secret x\n max_age soon\n}":               "max_age must be a time",
+		"webhook_verify {\n secret x\n reportonly\n}":                 "does not know",
+		"webhook_verify meta github {\n secret x\n}":                  "wrong argument count",
 	} {
 		t.Run(text, func(t *testing.T) {
 			caddytest.AssertLoadError(t, site(text), "caddyfile", message)
@@ -373,13 +373,6 @@ func TestAdapt(t *testing.T) {
 									"handler": "subroute",
 									"routes": [
 										{
-											"match": [
-												{
-													"path": [
-														"/webhook/whatsapp*"
-													]
-												}
-											],
 											"handle": [
 												{
 													"handler": "webhook_verify",
@@ -392,6 +385,13 @@ func TestAdapt(t *testing.T) {
 														"{env.META_APP_SECRET_BEFORE}"
 													],
 													"verify_token": "{env.META_VERIFY_TOKEN}"
+												}
+											],
+											"match": [
+												{
+													"path": [
+														"/webhook/whatsapp*"
+													]
 												}
 											]
 										},

@@ -1,0 +1,17 @@
+{
+	admin off
+	auto_https off
+}
+
+:8000 {
+	webhook_verify /webhook/whatsapp* meta {
+		secret       {env.META_APP_SECRET}
+		verify_token {env.META_VERIFY_TOKEN}
+	}
+	reverse_proxy 127.0.0.1:8001
+}
+
+# Stands in for your application: it says what reached it.
+:8001 {
+	respond "the application got it, verified: {header.X-Webhook-Verified}"
+}
