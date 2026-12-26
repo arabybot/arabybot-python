@@ -1,0 +1,23 @@
+arabyhost:
+    display_name: ArabyHost
+    categories:
+        - other
+    auth_mode: API_KEY
+    proxy:
+        base_url: https://panel.arabyhost.com/api/partner/v1
+        headers:
+            authorization: Bearer ${apiKey}
+        verification:
+            method: GET
+            endpoints:
+                - /account
+    docs: https://nango.dev/docs/api-integrations/arabyhost
+    docs_connect: https://nango.dev/docs/api-integrations/arabyhost/connect
+    credentials:
+        apiKey:
+            type: string
+            title: API Key
+            description: Your ArabyHost Domain API key, or the public test key ahdp_test.
+            pattern: '^ahdp_(test|[A-Za-z0-9]{48})$'
+            example: ahdp_Qm7x****************************************Rk2d
+            doc_section: '#step-1-create-an-api-key'

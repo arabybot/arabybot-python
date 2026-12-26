@@ -1,0 +1,35 @@
+---
+title: 'ArabyHost - How do I link my account?'
+sidebarTitle: 'ArabyHost'
+---
+
+## Overview
+
+To authenticate with ArabyHost, you need:
+
+1. **API Key** — a key from the Domain API page of your ArabyHost panel. It starts with `ahdp_`.
+
+This guide will show you how to create it.
+
+### Prerequisites
+
+- An ArabyHost account with access to the Domain API. If you don't have one, [request a reseller account](https://arabyhost.com/en/domain-reseller/). Requests are reviewed within a working day.
+- To try the connection without an account, skip to step 2 and enter the public test key `ahdp_test`.
+
+### Step 1: Create an API key
+
+1. Sign in to the [ArabyHost panel](https://panel.arabyhost.com/).
+2. Open **Domain API**.
+3. Create a key and confirm your password when asked.
+4. If you restrict the key to IP addresses, allow the addresses your Nango instance calls from.
+5. Copy the key right away. It is shown once.
+
+### Step 2: Enter your API key in the Connect UI
+
+1. Open the form where you need to authenticate with ArabyHost.
+2. Enter your API key in the **API Key** field.
+3. Submit the form, and you should be successfully authenticated.
+
+<img src="/api-integrations/arabyhost/form.png" alt="ArabyHost Connect UI form with the API Key field" style={{maxWidth: "450px" }}/>
+
+You are now connected to ArabyHost.

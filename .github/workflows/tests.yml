@@ -1,0 +1,39 @@
+name: Nango trial
+on:
+  push:
+    branches: [infra-nango]
+permissions:
+  contents: write
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with: {node-version: 22}
+      - name: Both providers in a checkout of Nango
+        run: |
+          set +e
+          O=$PWD/../out; mkdir -p $O; O=$(cd $O && pwd)
+          git clone -q --depth 1 https://github.com/NangoHQ/nango.git ../work/src 2>/dev/null || { mkdir -p ../work && git clone -q --depth 1 https://github.com/NangoHQ/nango.git ../work/src; }
+          W=$(cd ../work && pwd); H=$PWD
+          cd $W/src; (HUSKY=0 npm ci --no-audit --no-fund > $O/ci.txt 2>&1; echo "npm ci exit $?") | tee $O/steps.txt
+          for b in ab:arabybot ah:arabyhost; do
+            d=${b%%:*}; p=${b##*:}; git stash -u -q 2>/dev/null; git checkout -q . ; git clean -fdq
+            python3 $H/apply.py . $H/$d $p >> $O/steps.txt 2>&1
+            npm run test:providers > $O/providers-$p.txt 2>&1; echo "$p test:providers exit $?" >> $O/steps.txt
+            npm run docs:generate > $O/docs-$p.txt 2>&1; echo "$p docs:generate exit $?" >> $O/steps.txt
+            npx prettier --check docs/api-integrations/$p.mdx docs/api-integrations/$p/connect.mdx docs/docs.json packages/providers/providers.yaml > $O/prettier-$p.txt 2>&1; echo "$p prettier exit $?" >> $O/steps.txt
+            git add -A; git diff --cached --stat > $O/stat-$p.txt; git diff --cached --binary > $O/$p.patch; git reset -q
+          done
+          git checkout -q .; git clean -fdq
+          for b in ab:arabybot ah:arabyhost; do python3 $H/apply.py . $H/${b%%:*} ${b##*:}; done
+          cd $W; bash $H/live.sh $O > $O/live.txt 2>&1
+          mkdir -p pw && cd pw && cp $H/form.mjs . && npm init -y > /dev/null && npm i playwright > /dev/null 2>&1 && npx playwright install --with-deps chromium > /dev/null 2>&1; node form.mjs $O > $O/form.txt 2>&1
+          true
+      - name: Report
+        run: |
+          cd ../out && echo "$GITHUB_SHA" > sha && cat steps.txt live.txt form.txt > sum.txt; git init -q -b infra-nango-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-nango-report
