@@ -3,7 +3,7 @@ import assert from 'node:assert';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { start, until, wait } from './desktop.mjs';
+import { start, tidy, until, wait } from './desktop.mjs';
 
 const [app, pictures = 'pictures'] = process.argv.slice(2);
 const root = path.join(import.meta.dirname, '..');
@@ -20,19 +20,21 @@ const NOTES = [
   ['الشغل', 'Printing press', 'Ask Ahmed about the invoice before Sunday.\n\nالمطبعة: شارع الجمهورية'],
 ];
 
-const run = async (name, locale, body) => {
+const run = async (name, locale, body, theme = 1) => {
   let joplin;
   try {
-    joplin = await start({ app, jpl, id, language: locale, settings: { theme: 1 } });
+    joplin = await start({ app, jpl, id, language: locale, settings: { theme } });
     const folders = {};
-    let last;
+    let open;
     for (const [folder, title, text] of NOTES) {
       folders[folder] ??= (await joplin.post(['folders'], { title: folder })).id;
-      last = await joplin.post(['notes'], { title, body: text, parent_id: folders[folder] });
+      const note = await joplin.post(['notes'], { title, body: text, parent_id: folders[folder] });
+      if (title === 'اجتماع الفريق') open = note;
     }
     await joplin.main.setViewportSize({ width: 1280, height: 800 }).catch(() => {});
-    await joplin.plugin.evaluate(one => joplin.commands.execute('openNote', one), last.id); // the button is above a note
-    await until('a note to open', async () => (await joplin.main.locator('.title-input').inputValue()) === last.title);
+    await joplin.plugin.evaluate(one => joplin.commands.execute('openNote', one), open.id); // the button is above a note
+    await until('a note to open', async () => (await joplin.main.locator('.title-input').inputValue()) === open.title);
+    await tidy(joplin.main);
     await body({ ...joplin, folders });
     const errors = joplin.log().split('\n').filter(line => /error/i.test(line) && line.includes(id));
     assert.deepEqual(errors, []);
@@ -67,7 +69,12 @@ await run('english', 'en_GB', async joplin => {
 
   // The shortcut opens it, with the cursor in the field
   // It belongs to the menu, so the key has to come from outside the page
-  try { execFileSync('xdotool', ['search', '--onlyvisible', '--name', 'Joplin', 'windowfocus', '--sync', 'key', 'ctrl+shift+a'], { timeout: 8000, stdio: 'ignore' }); } catch { /* no xdotool here */ }
+  try {
+    const windows = execFileSync('xdotool', ['search', '--onlyvisible', '--class', 'joplin'], { timeout: 8000 }).toString().trim().split('\n');
+    execFileSync('xdotool', ['windowfocus', windows[windows.length - 1]], { timeout: 8000 });
+    await wait(800);
+    execFileSync('xdotool', ['key', '--clearmodifiers', 'ctrl+shift+a'], { timeout: 8000 });
+  } catch (error) { console.log(`# xdotool: ${error.message}`); }
   const frame = await until('the panel after the shortcut', async () => (await visible()) && panelOf(joplin), 10000)
     .catch(async () => {
       console.log('# the shortcut did not arrive, so the button is pressed');
@@ -151,6 +158,7 @@ await run('many', 'en_GB', async joplin => {
   await joplin.main.locator('[title*="Arabic search"]').first().click();
   const frame = await panelOf(joplin);
   await search(frame, 'ملاحظه 2999', ['ملاحظة 2999']);
+  await joplin.main.screenshot({ path: path.join(pictures, 'dark.png') });
   console.log(`# 3,000 notes read and searched ${Date.now() - from} ms after the click`);
   from = Date.now();
   await frame.locator('#typed').fill('khota ta2rir');
@@ -163,4 +171,4 @@ await run('many', 'en_GB', async joplin => {
   from = Date.now();
   await until('the new notes to show', async () => (await titles(frame)).includes('ملاحظة 3399'));
   console.log(`# 400 new notes showed ${Date.now() - from} ms after the last one was written`);
-});
+}, 2);

@@ -7,6 +7,9 @@ import { chromium } from 'playwright-core';
 
 export const wait = ms => new Promise(go => setTimeout(go, ms));
 
+/** Closes the notice of newer versions about the editor, which would be in the way of the pictures */
+export const tidy = main => main.getByText('Keep it enabled').click({ timeout: 3000 }).catch(() => {});
+
 export async function until(what, check, patience = 60000) {
   const end = Date.now() + patience;
   let error;
@@ -39,8 +42,6 @@ export async function start({ app, jpl, id, language = 'en_GB', settings = {}, p
     const main = await until('the main window', () => pages().find(one => /\/index\.html/.test(one.url())));
     const plugin = await until('the plugin', () => pages().find(one => one.url().includes(`pluginId=${encodeURIComponent(id)}`)));
     await until('the plugin to run', () => plugin.evaluate(() => typeof joplin !== 'undefined'));
-    // A notice of newer versions about the editor, in the way of the pictures
-    await main.getByText('Keep it enabled').click({ timeout: 1500 }).catch(() => {});
     const stop = async () => {
       await browser.close().catch(() => {});
       child.kill();
