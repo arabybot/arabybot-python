@@ -1,0 +1,23 @@
+
+> joplin-plugin-arabic-search@1.0.0 test
+> node --test test/engine.test.js
+
+✔ one spelling for the letters that people mix (0.959095ms)
+✔ the places lead back to the letters that were written (0.209321ms)
+✔ a note is found in any spelling (1.85055ms)
+✔ quotes keep words together (0.241789ms)
+✔ the other keyboard language (0.278804ms)
+✔ Franco (2.232528ms)
+✔ the title comes before the text, and then the newest note (0.16813ms)
+✔ a changed or removed note (0.167139ms)
+✔ nothing typed finds nothing (0.138936ms)
+✔ the line under a title (1.02925ms)
+✔ what nobody searches for stays out (0.516868ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 235.734698
