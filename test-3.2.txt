@@ -1,0 +1,11 @@
+ruby 3.2.11 (2026-03-27 revision 5483bfc1ae) [x86_64-linux]
+Run options: --seed 57400
+
+# Running:
+
+.....................
+
+Finished in 0.327033s, 64.2138 runs/s, 12653.1752 assertions/s.
+
+21 runs, 4138 assertions, 0 failures, 0 errors, 0 skips
+exit 0

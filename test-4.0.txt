@@ -1,0 +1,11 @@
+ruby 4.0.10 (2026-11-19 revision a704b7cd95) +PRISM [x86_64-linux]
+Run options: --seed 57931
+
+# Running:
+
+.....................
+
+Finished in 0.275482s, 76.2301 runs/s, 15020.9634 assertions/s.
+
+21 runs, 4138 assertions, 0 failures, 0 errors, 0 skips
+exit 0

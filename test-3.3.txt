@@ -1,0 +1,11 @@
+ruby 3.3.14 (2026-11-19 revision f4c37f481b) [x86_64-linux]
+Run options: --seed 48762
+
+# Running:
+
+.....................
+
+Finished in 0.229292s, 91.5865 runs/s, 18046.8930 assertions/s.
+
+21 runs, 4138 assertions, 0 failures, 0 errors, 0 skips
+exit 0
