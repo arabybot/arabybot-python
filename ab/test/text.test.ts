@@ -13,6 +13,9 @@ describe("prose", () => {
   it("converts a sentence and its punctuation", () => {
     assert.equal(convert("ezayak ya sa7by? tamam, el7amdulellah."), "إزيك يا صاحبي؟ تمام، الحمد لله.");
   });
+  it("reads a vowel written twice as a long one", () => {
+    assert.equal(convert("el beit b3eed"), "البيت بعيد");
+  });
   it("reads $ inside a word as a letter", () => {
     assert.equal(convert("3ala$an 5atrak"), "علشان خاطرك");
   });
@@ -81,7 +84,7 @@ describe("while typing", () => {
     assert.equal(wordBefore("fe el"), null);
   });
   it("stays away from numbers, code, links, tags and addresses", () => {
-    for (const line of ["2026", "`npm ins", "[[Meet", "[x](exam", "#pro", "https://exa", "<div", "me@exam", "/templ", "a"]) {
+    for (const line of ["2026", "`npm ins", "[[Meet", "[x](exam", "#pro", "https", "www", "https://exa", "<div", "me@exam", "/templ", "a"]) {
       assert.equal(wordBefore(line), null, line);
     }
   });

@@ -71,6 +71,8 @@ function make() {
       else if (p === 'a' && LONG.test(s.slice(i))) { t = PART; }
       else { t = C[p]; }
       if (i + n === s.length && i > 1 && (p === 'et' || p === 'it' || p === 'at')) { out.push([2, [['ة', cons ? .05 : .75]]]); }
+      // A vowel written twice is a long one, so it is seldom left out: b3eed is بعيد, not بعد.
+      if (t && n === 1 && /[aeou]/.test(p) && (s.charAt(i + 1) === p || (i && s.charAt(i - 1) === p))) { t = t.map(function (x) { return x[0] ? x : ['', x[1] + .4]; }); }
       if (t) { out.push([n, t]); }
     }
     p = s.charAt(i);

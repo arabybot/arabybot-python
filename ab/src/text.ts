@@ -88,12 +88,15 @@ const JOINED = new Set(
   "w we wa wi b be le el al il l bel bil lel lil fel fil wel wil 3al mel mil".split(" "),
 );
 
+/** The start of an address: https:// or www. */
+const ADDRESS = /^(?:https?|ftp|file|mailto|obsidian|www)$/i;
+
 /** The Latin word (with its article) that ends at the cursor, or null when there is nothing to convert. */
 export function wordBefore(line: string): string | null {
   const tail = /(?:^|[^A-Za-z0-9'$])((?:[A-Za-z0-9'$]+ ){0,2}[A-Za-z0-9'$]+)$/.exec(line)?.[1];
   if (!tail) return null;
   const last = tail.slice(tail.lastIndexOf(" ") + 1);
-  if (last.length < 2 || !/[A-Za-z]/.test(last) || JOINED.has(last.toLowerCase())) return null;
+  if (last.length < 2 || !/[A-Za-z]/.test(last) || JOINED.has(last.toLowerCase()) || ADDRESS.test(last)) return null;
   const kept = keptRanges(line);
   const start = line.length - last.length;
   if (kept.some(([from, to]) => from < line.length && to > start)) return null;
