@@ -3,7 +3,7 @@
 import assert from 'node:assert';
 import fs from 'node:fs';
 import path from 'node:path';
-import { start, until, wait } from './desktop.mjs';
+import { start, tidy, until, wait, within } from './desktop.mjs';
 
 const [app, pictures = 'pictures', live] = process.argv.slice(2);
 const root = path.join(import.meta.dirname, '..');
@@ -41,18 +41,18 @@ async function registries(page) {
 const run = async (name, locale, body, { real } = {}) => {
   let joplin;
   try {
-    joplin = await start({ app, jpl, id, language: locale, settings: { theme: 1 } });
+    joplin = await start({ app, jpl, id, language: locale });
     if (!real) await registries(joplin.plugin);
     await joplin.main.setViewportSize({ width: 1280, height: 800 }).catch(() => {});
     const folder = await joplin.post(['folders'], { title: locale === 'ar' ? 'الدومينات' : 'Domains' });
     await joplin.plugin.evaluate(one => joplin.commands.execute('openFolder', one), folder.id);
     await wait(500);
-    await body({ ...joplin, folder });
+    await within(name, 180000, body({ ...joplin, folder }));
     const errors = joplin.log().split('\n').filter(line => /error/i.test(line) && line.includes(id));
     assert.deepEqual(errors, []);
     console.log(`ok ${name}`);
   } catch (error) {
-    if (joplin) await joplin.main.screenshot({ path: path.join(pictures, `failed-${name}.png`) }).catch(() => {});
+    if (joplin) await joplin.main.screenshot({ path: path.join(pictures, `failed-${name}.png`), timeout: 10000 }).catch(() => {});
     if (joplin) fs.writeFileSync(path.join(pictures, `failed-${name}.log`), joplin.log());
     console.log(`not ok ${name}: ${error.stack}`);
     process.exitCode = 1;
@@ -91,6 +91,7 @@ await run('english', 'en_GB', async joplin => {
   assert.deepEqual(rows.map(row => row[2]), ['-20', '12', '200', '400', '–', '–']);
   assert.match(rows[0][0], /^lost\.com Expired and taken down/);
   await press(joplin, 'Close');
+  console.log('# added');
 
   const notes = await notesOf(joplin);
   assert.deepEqual(Object.keys(notes).sort(), ['example.com', 'example.com.eg', 'example.org', 'lost.com', 'shop.co.uk']);
@@ -110,13 +111,15 @@ await run('english', 'en_GB', async joplin => {
     await wait(400);
     const list = await rowsOf(frame);
     await press(joplin, 'Close');
-    await until('the dialog to close', async () => !(await Promise.all(joplin.main.frames().map(one => one.locator('.domain-expiry table').count().catch(() => 0)))).some(Boolean)).catch(() => {});
+    await until('the dialog to close', async () => !(await Promise.all(joplin.main.frames().map(one => one.locator('.domain-expiry table').count().catch(() => 0)))).some(Boolean), 3000).catch(() => {});
     return list;
   };
   await wait(1200);
   await again();
   const same = await notesOf(joplin);
   for (const title of Object.keys(notes)) assert.equal(same[title].updated_time, notes[title].updated_time, title);
+
+  console.log('# checked again');
 
   // example.org is renewed after its to-do was ticked off; the owner wrote something under the facts
   await joplin.put(['notes', notes['example.org'].id], { todo_completed: Date.now(), body: `${notes['example.org'].body}Paid by the bakery` });
@@ -131,6 +134,8 @@ await run('english', 'en_GB', async joplin => {
   assert.equal(renewed['example.com'].todo_due, morning(155));
   assert.match(renewed['shop.co.uk'].body, /State:\*\* The registry does not know this domain/);
   assert.equal(renewed['shop.co.uk'].todo_due, morning(1));
+
+  console.log('# renewed');
 
   // The same domain twice, and something that is no domain
   const twice = await add(joplin, 'example.com', 'Add');
@@ -150,7 +155,10 @@ await run('english', 'en_GB', async joplin => {
 
   await joplin.plugin.evaluate(one => joplin.commands.execute('openNote', one), renewed['example.org'].id);
   await wait(1500);
+  await tidy(joplin.main);
   await joplin.main.screenshot({ path: path.join(pictures, 'note.png') });
+
+  console.log('# joined');
 
   // No connection at all
   await joplin.plugin.unroute(/^https:\/\//);
@@ -179,6 +187,8 @@ await run('arabic', 'ar', async joplin => {
   await press(joplin, 'إغلاق');
   assert.ok((await notesOf(joplin))['مثال.com'].todo_due > Date.now());
 
+  console.log('# in Arabic');
+
   // Many domains: the list scrolls and the button stays where it can be pressed
   const many = Array.from({ length: 40 }, (_, i) => `shop-${i + 1}.com`);
   many.forEach((name, i) => { world[name] = domain(20 + i * 9); });
@@ -200,3 +210,5 @@ if (live) {
     await press(joplin, 'Close');
   }, { real: true });
 }
+
+process.exit();

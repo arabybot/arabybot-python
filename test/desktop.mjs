@@ -7,6 +7,9 @@ import { chromium } from 'playwright-core';
 
 export const wait = ms => new Promise(go => setTimeout(go, ms));
 
+/** Closes the notice of newer versions about the editor, which would be in the way of the pictures */
+export const tidy = main => main.getByText('Keep it enabled').click({ timeout: 3000 }).catch(() => {});
+
 export async function until(what, check, patience = 60000) {
   const end = Date.now() + patience;
   let error;
@@ -20,12 +23,18 @@ export async function until(what, check, patience = 60000) {
   throw new Error(`Waited too long for ${what}${error ? `: ${error.message}` : ''}`);
 }
 
+/** Gives up on work that never answers, for example behind a message of the system that nobody closes */
+export const within = (what, ms, work) => {
+  let timer;
+  const late = new Promise((_, no) => { timer = setTimeout(() => no(new Error(`${what} took longer than ${ms / 1000} seconds`)), ms); });
+  return Promise.race([work, late]).finally(() => clearTimeout(timer));
+};
+
 /** app is Joplin's program; id the plugin's; a new profile takes the language of the system, so that is what is set */
-export async function start({ app, jpl, id, language = 'en_GB', settings = {}, port = 9333 }) {
+export async function start({ app, jpl, id, language = 'en_GB', port = 9333 }) {
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'joplin-'));
   fs.mkdirSync(path.join(profile, 'plugins'));
   fs.copyFileSync(jpl, path.join(profile, 'plugins', path.basename(jpl)));
-  fs.writeFileSync(path.join(profile, 'settings.json'), JSON.stringify({ $schema: 'https://joplinapp.org/schema/settings.json', ...settings }));
   const child = spawn(app, ['--no-sandbox', `--remote-debugging-port=${port}`, '--disable-gpu', '--no-welcome', '--profile', profile], {
     stdio: ['ignore', 'pipe', 'pipe'],
     env: { ...process.env, LANG: `${language}.UTF-8`, LC_ALL: `${language}.UTF-8`, LANGUAGE: language },
@@ -39,13 +48,13 @@ export async function start({ app, jpl, id, language = 'en_GB', settings = {}, p
     const main = await until('the main window', () => pages().find(one => /\/index\.html/.test(one.url())));
     const plugin = await until('the plugin', () => pages().find(one => one.url().includes(`pluginId=${encodeURIComponent(id)}`)));
     await until('the plugin to run', () => plugin.evaluate(() => typeof joplin !== 'undefined'));
-    // A notice of newer versions about the editor, in the way of the pictures
-    await main.getByText('Keep it enabled').click({ timeout: 1500 }).catch(() => {});
     const stop = async () => {
-      await browser.close().catch(() => {});
+      await within('closing', 5000, browser.close()).catch(() => {});
       child.kill();
       await wait(1500);
       child.kill('SIGKILL');
+      child.stdout.destroy();
+      child.stderr.destroy();
     };
     return {
       main, plugin, profile, stop, pages,

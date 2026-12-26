@@ -167,14 +167,14 @@ const question = (words, days) => `<form name="add" class="domain-expiry" dir="$
 function table(rows, words) {
   const now = Date.now();
   const sorted = [...rows].sort((a, b) => (a.answer.expires || Infinity) - (b.answer.expires || Infinity) || a.name.localeCompare(b.name));
-  return `<div class="domain-expiry" dir="${words.dir}"><table>
+  return `<div class="domain-expiry" dir="${words.dir}"><div class="rows" tabindex="0" role="region" aria-label="${safe(words.menu)}"><table>
   <thead><tr><th>${safe(words.domain)}</th><th>${safe(words.expires)}</th><th>${safe(words.left)}</th></tr></thead>
   <tbody>${sorted.map(({ name, answer, note }) => {
     const left = answer.expires ? daysLeft(answer.expires, now) : null;
     const more = [note, words.states[answer.status]].filter(Boolean).map(text => `<small>${safe(text)}</small>`).join('');
     return `<tr${left !== null && left <= 30 ? ' class="soon"' : ''}><td><bdi>${safe(name)}</bdi>${more}</td><td>${answer.expires ? safe(day(answer.expires, words)) : '–'}</td><td>${left === null ? '–' : left}</td></tr>`;
   }).join('')}</tbody>
-</table></div>`;
+</table></div></div>`;
 }
 },
 "./names.js": function (module, exports, require) {

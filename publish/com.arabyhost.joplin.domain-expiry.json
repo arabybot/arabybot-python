@@ -6,7 +6,7 @@
 	"name": "Domain Expiry",
 	"description": "Keeps a to-do for each of your domains, due some days before the domain expires. The date comes from the domain's own registry, and moves by itself when you renew.",
 	"author": "ArabyHost",
-	"homepage_url": "https://arabyhost.com/en/guides/when-does-a-domain-expire/",
+	"homepage_url": "https://arabyhost.com/en/guides/domain-expiry-monitoring/",
 	"repository_url": "https://github.com/arabyhost/joplin-plugin-domain-expiry",
 	"keywords": [
 		"domain",
@@ -25,6 +25,6 @@
 	],
 	"screenshots": [],
 	"icons": {},
-	"_publish_hash": "sha256:52982e7bde45aaf3ab3a213f9e549d2050d1793234270a1173e293092fcd365c",
+	"_publish_hash": "sha256:72a73dad2584ba5c05d59f5485c65e032f8223dba0c3a18be519614db7445ad5",
 	"_publish_commit": ""
 }
