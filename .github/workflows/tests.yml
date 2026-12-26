@@ -16,16 +16,8 @@ jobs:
           mkdir -p ../out; echo '{"private":true,"type":"module"}' > package.json
           sudo apt-get -qq update; sudo apt-get -qq install -y fonts-noto-core fonts-noto-extra > /dev/null
           npm install --no-save playwright puppeteer-core @puppeteer/browsers > /dev/null 2>&1
-          npx playwright install --with-deps chromium firefox webkit > ../out/install.txt 2>&1 || true
-          timeout 150 node pw.mjs || true
-          (python3 -m http.server 8099 > /dev/null 2>&1 &)
-          timeout 60 npx playwright screenshot --browser=webkit --viewport-size=390,800 --full-page https://arabybot.com/ ../out/ab-webkit.png || true
-          for v in chrome@stable chrome@137 chrome@138 firefox@stable firefox@stable_147.0 firefox@stable_148.0; do
-            echo "== $v" >> ../out/old-install.txt
-            p=$(timeout 90 npx @puppeteer/browsers install $v --path "$RUNNER_TEMP/b" 2>>../out/old-install.txt | tail -1 | cut -d' ' -f2-); echo "$p" >> ../out/old-install.txt
-            timeout 60 node old.mjs "${v/@/-}" "${v%@*}" "$p" >> ../out/old-install.txt 2>&1 || true
-          done
-          cp package.json ../out/; npm ls --depth 0 > ../out/npm.txt 2>&1 || true
+          npx playwright install --with-deps chrome chromium firefox webkit > ../out/install.txt 2>&1 || true
+          timeout 150 node strip.mjs > ../out/strip.txt 2>&1 || true
       - run: cp -r ../out out
         if: always()
       - uses: actions/upload-artifact@v5
@@ -42,7 +34,7 @@ jobs:
           mkdir -p ../out; echo '{"private":true,"type":"module"}' > package.json
           timeout 200 bash lint.sh < /dev/null || true
           npm install --no-save playwright > /dev/null 2>&1; npx playwright install --with-deps chromium firefox webkit > /dev/null 2>&1 || true
-          timeout 400 node h3.mjs open || true
+          timeout 500 node first.mjs > ../out/first.txt 2>&1 || true
       - run: cp -r ../out out
         if: always()
       - uses: actions/upload-artifact@v5

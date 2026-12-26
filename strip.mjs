@@ -1,0 +1,3 @@
+import { chromium, firefox, webkit } from 'playwright'; import { readFileSync } from 'node:fs';
+for (const [n, l] of [['chrome', () => chromium.launch({ channel: 'chrome' })], ['firefox', () => firefox.launch()], ['webkit', () => webkit.launch()]]) { try { const b = await l(); const p = await b.newPage({ viewport: { width: 900, height: 200 }, deviceScaleFactor: 2 }); await p.setContent(readFileSync('strip.html', 'utf8')); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(400); await p.locator('#s').screenshot({ path: `../out/strip-${n}.png` }); console.log(n, b.version()); await b.close(); } catch (e) { console.log(n, String(e).slice(0, 300)); } }
+process.exit(0);

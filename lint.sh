@@ -1,6 +1,6 @@
 #!/bin/bash
 # the ways to find it in a code base
-O=$PWD/../out; mkdir -p css && cat > css/a.css <<'C'
+O=$PWD/../out; mkdir -p css tw && cat > css/a.css <<'C'
 .eyebrow { letter-spacing: .08em; text-transform: uppercase }
 .title { letter-spacing: -0.02em }
 .reset { letter-spacing: 0 }
