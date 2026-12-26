@@ -67,9 +67,9 @@ notes:
 
 EXAMPLES = r"""
 - name: Pack the site that was built here
-  community.general.archive:
-    path: "{{ playbook_dir }}/dist/"
-    dest: /tmp/site.tar.gz
+  ansible.builtin.command: tar -czf /tmp/site.tar.gz -C dist .
+  changed_when: false
+  check_mode: false
   delegate_to: localhost
 
 - name: Put it online

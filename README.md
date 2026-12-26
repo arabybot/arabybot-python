@@ -36,6 +36,7 @@ Then create a token in cPanel under **Security › Manage API Tokens**. A token 
     - name: Pack what was built
       ansible.builtin.command: tar -czf site.tar.gz -C dist .
       changed_when: false
+      check_mode: false # a dry run compares this archive too
 
     - name: Put it online
       arabyhost.cpanel.deploy_files:
@@ -63,7 +64,33 @@ Then create a token in cPanel under **Security › Manage API Tokens**. A token 
         label: "{{ item.name }}"
 ```
 
-OUTPUT
+The first run, with `--diff`:
+
+```
+TASK [Put it online] ***********************************************************
+changed: [localhost]
+
+TASK [Point the shop to its own server] ****************************************
+--- before
++++ after
+@@ -0,0 +1 @@
++shop.example.com. 14400 A 203.0.113.10
+
+changed: [localhost]
+
+TASK [Look for certificates that nobody renewed] *******************************
+ok: [localhost]
+
+TASK [Name them] ***************************************************************
+ok: [localhost] => (item=old.example.com) => {
+    "msg": "-3 days left"
+}
+ok: [localhost] => (item=shop.example.com) => {
+    "msg": "5 days left"
+}
+```
+
+The second run ends with `changed=0`. With `--check` nothing is uploaded or changed, and the output says what would be.
 
 `ansible-doc arabyhost.cpanel.dns_record` prints every option with more examples, and so on for the other modules.
 
