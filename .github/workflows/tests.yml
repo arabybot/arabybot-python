@@ -1,0 +1,25 @@
+name: Octave trial
+on:
+  push:
+    branches: [infra-oct]
+permissions:
+  contents: write
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          set +e
+          mkdir -p ../out
+          for v in 6.4.0 8.4.0 9.4.0 10.3.0 11.3.0; do
+            docker run --rm -v "$PWD:/w:ro" -v "$PWD/../out:/out" -e V=$v docker.io/gnuoctave/octave:$v bash /w/trial.sh > ../out/log-$v.txt 2>&1
+            docker image rm docker.io/gnuoctave/octave:$v > /dev/null 2>&1
+          done
+          sudo chown -R "$USER" ../out; true
+      - name: Report
+        run: |
+          cd ../out && echo "$GITHUB_SHA" > sha && cat sum-*.txt > sum.txt; git init -q -b infra-oct-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-oct-report

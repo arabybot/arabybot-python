@@ -1,0 +1,5 @@
+arabic-text 1.0.0 (2026-12-27)
+==============================
+
+First release: arabic_label, arabic_normalize, arabic_contains,
+arabic_strip_marks, arabic_digits and arabic_letters.

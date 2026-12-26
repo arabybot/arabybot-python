@@ -1,0 +1,5 @@
+weblog 1.0.0 (2026-12-27)
+=========================
+
+First release: weblog_read, weblog_top, weblog_rate, weblog_peak, weblog_plot,
+weblog_is_bot, weblog_mask and weblog_workers.

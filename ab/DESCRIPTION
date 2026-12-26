@@ -1,0 +1,14 @@
+Name: arabic-text
+Version: 1.0.0
+Date: 2026-12-27
+Author: ArabyBot <support@arabybot.com>
+Maintainer: ArabyBot <support@arabybot.com>
+Title: Arabic text in plots and data
+Description: Joins and orders Arabic so that titles, labels and legends of a
+ plot can be read, and makes different spellings of one Arabic word equal for
+ searching, grouping and joining tables. Digits, vowel signs, letter counts.
+ Written in m-files only, nothing to compile.
+Categories: Strings
+Depends: octave (>= 6.1.0)
+License: MIT
+Url: https://arabybot.com/open-source

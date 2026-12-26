@@ -1,0 +1,14 @@
+Name: weblog
+Version: 1.0.0
+Date: 2026-12-27
+Author: ArabyHost <support@arabyhost.com>
+Maintainer: ArabyHost <support@arabyhost.com>
+Title: Web server access logs
+Description: Reads the access log of Apache, Nginx or LiteSpeed into columns,
+ counts pages, addresses and errors, finds the busiest minute, tells robots
+ from people, and gives the number of PHP workers a peak needs (Erlang C).
+ Written in m-files only, nothing to compile.
+Categories: Data import, Statistics
+Depends: octave (>= 6.1.0)
+License: MIT
+Url: https://arabyhost.com/en/open-source/

@@ -1,0 +1,10 @@
+arabic-text >> Arabic text
+Plots
+ arabic_label
+Comparing and searching
+ arabic_normalize
+ arabic_contains
+ arabic_strip_marks
+Numbers and counts
+ arabic_digits
+ arabic_letters
