@@ -34,10 +34,10 @@ use yii\log\Target;
  */
 class LogTarget extends Target
 {
-    /** Nothing about the request or its visitor goes into a message. */
+    /** @var string[] nothing about the request or its visitor goes into a message */
     public $logVars = [];
 
-    /** Pages that were not found and forms that were refused are errors for Yii, and robots cause many of them. */
+    /** @var string[] pages that were not found and forms that were refused: errors for Yii, and robots cause many */
     public $except = ['yii\web\HttpException:4*'];
 
     /** @var WhatsApp|string|array<string, mixed> the component, its name, or its configuration */
@@ -90,7 +90,9 @@ class LogTarget extends Target
      */
     public function export(): void
     {
-        $taken = $this->take($this->messages);
+        /** @var array<int, array<int, mixed>> $messages */
+        $messages = $this->messages;
+        $taken = $this->take($messages);
         if ($taken === null) {
             return;
         }
@@ -100,7 +102,7 @@ class LogTarget extends Target
             'template' => $this->template,
             'variables' => $this->variables !== null
                 ? ($this->variables)($error, $more, $message)
-                : [self::line(Yii::$app->name, 60), $error, (string) $more],
+                : [self::line(Yii::$app->name ?? 'Yii', 60), $error, (string) $more],
         ];
         $body += array_filter(['language' => $this->language ?? $this->component()->language, 'from' => $this->component()->from]);
 
@@ -137,7 +139,15 @@ class LogTarget extends Target
         }
         $line = self::line($text, 200);
 
-        return $line !== '' ? $line : self::line(is_string($message[2] ?? null) ? $message[2] : 'error', 200);
+        return $line !== '' ? $line : self::line(self::category($message), 200);
+    }
+
+    /**
+     * @param array<int, mixed> $message
+     */
+    private static function category(array $message): string
+    {
+        return is_string($message[2] ?? null) ? $message[2] : 'application';
     }
 
     private static function line(string $text, int $length): string
@@ -147,13 +157,17 @@ class LogTarget extends Target
         return mb_strlen($text) > $length ? mb_substr($text, 0, $length - 1) . '…' : $text;
     }
 
-    /** What makes two errors the same: where they were thrown, or their text without its numbers. */
-    private function keyOf(mixed $message): string
+    /**
+     * What makes two errors the same: where they were thrown, or their text without its numbers.
+     *
+     * @param array<int, mixed> $message
+     */
+    private function keyOf(array $message): string
     {
-        $text = is_array($message) ? $message[0] ?? null : null;
+        $text = $message[0] ?? null;
         $same = $text instanceof Throwable
             ? $text::class . $text->getFile() . $text->getLine()
-            : ($message[2] ?? '') . preg_replace('/\d+/', '#', $this->describe((array) $message));
+            : self::category($message) . preg_replace('/\d+/', '#', $this->describe($message));
 
         return substr(sha1($same), 0, 16);
     }
@@ -167,8 +181,7 @@ class LogTarget extends Target
      */
     private function take(array $messages): ?array
     {
-        $path = Yii::getAlias($this->stateFile);
-        $file = is_string($path) ? @fopen($path, 'c+') : false;
+        $file = @fopen((string) Yii::getAlias($this->stateFile), 'c+');
         if ($file === false || !flock($file, LOCK_EX)) {
             // Without the count nothing is sent: silence is better than a message for every failing request.
             throw new LogRuntimeException("$this->stateFile cannot be written, so no error is reported on WhatsApp.");

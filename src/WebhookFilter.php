@@ -62,7 +62,7 @@ class WebhookFilter extends ActionFilter
         if ($this->tolerance < 1) {
             throw new InvalidConfigException(static::class . '::$tolerance must be at least 1.');
         }
-        $request = Yii::$app->getRequest();
+        $request = Yii::$app?->getRequest();
         if (!$request instanceof Request) {
             throw new InvalidConfigException(static::class . ' works on web requests only.');
         }

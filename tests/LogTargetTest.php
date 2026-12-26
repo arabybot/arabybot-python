@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace ArabyBot\Yii2\Tests;
 
 use ArabyBot\Yii2\LogTarget;
+use PHPUnit\Framework\Attributes\DataProvider;
 use RuntimeException;
 use Yii;
 use yii\base\InvalidConfigException;
@@ -143,7 +144,7 @@ final class LogTargetTest extends TestCase
         new LogTarget(['template' => 'server_error']);
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('storms')]
+    #[DataProvider('storms')]
     public function testAStormOfProcesses(string $kind, int $messages): void
     {
         $processes = [];

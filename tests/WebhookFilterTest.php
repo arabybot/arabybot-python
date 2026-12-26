@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace ArabyBot\Yii2\Tests;
 
 use ArabyBot\Yii2\WebhookFilter;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Yii;
 use yii\base\InvalidConfigException;
 use yii\web\BadRequestHttpException;
@@ -59,22 +60,28 @@ final class WebhookFilterTest extends TestCase
         self::assertSame(json_decode(self::BODY, true), $event);
     }
 
-    public function testWhatIsRefused(): void
+    /**
+     * @param array<string, string> $headers
+     */
+    #[DataProvider('refused')]
+    public function testWhatIsRefused(array $headers): void
     {
-        foreach ([
-            'no signature' => [],
-            'a changed order' => self::signed('{"event":"order.created","order":{"number":"1"}}'),
-            'an old request' => self::signed(self::BODY, time() - 301),
-            'a time that is not one' => ['X-ArabyBot-Timestamp' => 'now'] + self::signed(self::BODY),
-        ] as $what => $headers) {
-            self::application(self::$folder);
-            try {
-                $this->post('hooks/orders', self::BODY, $headers);
-                self::fail("Let through: $what");
-            } catch (BadRequestHttpException $e) {
-                self::assertSame('The signature is missing, wrong or too old.', $e->getMessage(), $what);
-            }
-        }
+        $this->expectException(BadRequestHttpException::class);
+        $this->expectExceptionMessage('The signature is missing, wrong or too old.');
+        $this->post('hooks/orders', self::BODY, $headers);
+    }
+
+    /**
+     * @return array<string, array{array<string, string>}>
+     */
+    public static function refused(): array
+    {
+        return [
+            'no signature' => [[]],
+            'a changed order' => [self::signed('{"event":"order.created","order":{"number":"1"}}')],
+            'an old request' => [self::signed(self::BODY, time() - 301)],
+            'a time that is not one' => [['X-ArabyBot-Timestamp' => 'now'] + self::signed(self::BODY)],
+        ];
     }
 
     public function testOtherActionsKeepTheirCsrfCheck(): void

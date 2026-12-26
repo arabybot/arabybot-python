@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include: [{ php: "8.2", versions: "--prefer-lowest" }, { php: "8.4", versions: "" }, { php: "8.5", versions: "" }]
+        include: [{ php: "8.2", versions: "--prefer-lowest --no-security-blocking" }, { php: "8.3", versions: "" }, { php: "8.4", versions: "" }, { php: "8.5", versions: "" }]
     services: {}
     steps:
       - uses: actions/checkout@v5
