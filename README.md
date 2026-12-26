@@ -51,7 +51,11 @@ That is all. Try it with a playbook that has to fail:
         msg: "Unable to start service nginx: the port 80 is taken"
 ```
 
-OUTPUT
+With four hosts in the inventory, each of the two phones gets this once:
+
+> Server alert: **fails.yml failed on 4 of 4 hosts**
+> Details: **web1, web2, web3 and 1 more: Restart nginx: Unable to start service nginx: the port 80 is taken**
+> Sent by your monitoring system.
 
 Every setting is an environment variable too, which suits a pipeline:
 

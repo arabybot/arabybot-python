@@ -70,7 +70,7 @@
       ansible.builtin.assert:
         that:
           - nothing_failed is not defined
-          - whatsapp_result | map(attribute='error') | unique == ['TEMPLATE_NOT_FOUND: No such template.']
+          - "whatsapp_result | map(attribute='error') | unique == ['TEMPLATE_NOT_FOUND: No such template.']"
           - sent | map(attribute='answered') == [200, 200, 200, 200, 503, 200, 404, 404]
           - sent[2].reference is match('^ansible-[0-9a-f]{32}$')
           - sent[3].reference == sent[2].reference
