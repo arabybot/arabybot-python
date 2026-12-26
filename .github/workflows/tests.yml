@@ -19,7 +19,7 @@ jobs:
           printf 'subjectAltName=DNS:app.arabybot.com' > san
           openssl x509 -req -in c.csr -CA ca.pem -CAkey ca.key -CAcreateserial -days 2 -extfile san -out cert.pem
           chmod 644 *.pem
-          for v in 10.13.1 11 latest; do node run.mjs $v > ../out/log-$v.txt 2>&1; done
+          for v in 10.10.0 10.10.7 10.11.2 10.12.1 10.13.0 11.0.0; do node run.mjs $v > ../out/log-$v.txt 2>&1; done
           docker images > ../out/images.txt
           true
       - name: Report

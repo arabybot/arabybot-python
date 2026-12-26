@@ -5,7 +5,7 @@ const say = (...a) => { const l = a.map(x => typeof x === 'string' ? x : JSON.st
 const sh = c => { try { return execSync(c, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }); } catch (e) { return 'FAILED ' + e.stdout + e.stderr; } };
 sh('docker rm -f dir mock; docker network create n');
 say(sh(`docker run -d --name mock --network n --network-alias app.arabybot.com -v $PWD:/w node:24-alpine node /w/mock.mjs`));
-say(sh(`docker run -d --name dir --network n -p 8055:8055 -v $PWD/ext:/directus/extensions/directus-extension-probe -v $PWD/ca.pem:/ca.pem -e NODE_EXTRA_CA_CERTS=/ca.pem -e SECRET=test-secret-test-secret-test-secret -e ADMIN_EMAIL=admin@example.com -e ADMIN_PASSWORD=Test-password-1 -e DB_CLIENT=sqlite3 -e DB_FILENAME=/directus/database/data.db -e FLOWS_ENV_ALLOW_LIST=MY_KEY -e MY_KEY=abk_env directus/directus:${V}`));
+say(sh(`docker run -d --name dir --network n -p 8055:8055 -v $PWD/ext:/directus/extensions/directus-extension-probe -v $PWD/ca.pem:/ca.pem -e NODE_EXTRA_CA_CERTS=/ca.pem -e KEY=k1 -e SECRET=test-secret-test-secret-test-secret -e ADMIN_EMAIL=admin@example.com -e ADMIN_PASSWORD=Test-password-1 -e DB_CLIENT=sqlite3 -e DB_FILENAME=/directus/database/data.db -e FLOWS_ENV_ALLOW_LIST=MY_KEY -e MY_KEY=abk_env directus/directus:${V}`));
 const B = 'http://localhost:8055';
 for (let i = 0; i < 90; i++) { try { if ((await fetch(B + '/server/ping')).ok) break; } catch {} await new Promise(r => setTimeout(r, 1000)); }
 let token;
