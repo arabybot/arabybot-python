@@ -7,7 +7,7 @@ const A = "/a/public/index.html", B = "/b/public/index.html";
   const s = await start({ theme: "light", scale: 2, width: 1600, height: 850 }); const p = s.page; await newFile(s, "Order updates");
   await install(s, url("a/public"), "a"); await open(s, "Chat Message Templates"); let f = frame(s, A); await p.waitForTimeout(1000);
   await f.locator("#place").click(); await p.waitForTimeout(6000); await p.mouse.move(700, 800); await shot(s, "pa1"); await close(s); await p.mouse.click(400, 790);
-  await view(s, { zoom: 2, center: { x: 300, y: 475 } }); await shot(s, "pa1-close");
+  await view(s, { fit: 1.6 }); await shot(s, "pa1-close");
   await s.browser.close();
 }
 {
@@ -25,7 +25,7 @@ const A = "/a/public/index.html", B = "/b/public/index.html";
   await f.locator("#checksTitle").evaluate((e) => e.scrollIntoView({ block: "start" })); await p.waitForTimeout(300); await shot(s, "pa3");
   await p.keyboard.press("Control+z"); await f.locator("#lang").click(); await f.locator("#start").selectOption("offer"); await f.locator("input[name=look][value=dark]").check({ force: true }); await f.locator("#place").click(); await p.waitForTimeout(7000); await close(s); await p.mouse.click(360, 790);
   await install(s, url("harness/tree"), "t"); await open(s, "Tree"); await p.waitForTimeout(1500); await close(s);
-  await view(s, { zoom: 2, center: { x: 300, y: 475 } }); await shot(s, "pa3-close"); await s.browser.close();
+  await view(s, { fit: 1.6 }); await shot(s, "pa3-close"); await s.browser.close();
 }
 { // the check, light
   const s = await start({ theme: "light", scale: 2, width: 1600, height: 830 }); const p = s.page; await newFile(s, "Nile Bakery website");
