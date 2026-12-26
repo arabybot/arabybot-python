@@ -1,0 +1,37 @@
+name: Hosted documentation
+on:
+  push:
+    branches: [infra-docs]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.14'}
+      - name: Build both
+        run: |
+          set +e
+          mkdir -p ../out; O=$(realpath ../out)
+          for b in ab ah; do
+            python -m venv /tmp/$b; . /tmp/$b/bin/activate
+            pip install -q -r $b/docs/requirements.txt ./$b > $O/pip-$b.txt 2>&1
+            sphinx-build -W --keep-going -b dirhtml $b/docs $O/html/$b > $O/build-$b.txt 2>&1; echo "$b build exit $?" >> $O/steps.txt
+            sphinx-build -W --keep-going -b linkcheck $b/docs ../links-$b > $O/links-$b.txt 2>&1; echo "$b links exit $?" >> $O/steps.txt
+            grep -E "broken|redirect" $O/links-$b.txt | cut -c1-200 >> $O/steps.txt
+            deactivate
+          done
+          python tidy.py $O/html >> $O/steps.txt 2>&1
+          pip install -q playwright && playwright install --with-deps chromium > /dev/null 2>&1
+          (cd $O/html && python -m http.server 8100 > /dev/null 2>&1 &)
+          sleep 2
+          python shots.py $O >> $O/steps.txt 2>&1
+          true
+      - name: Report
+        run: |
+          cd ../out && echo "$GITHUB_SHA" > sha && cp steps.txt sum.txt; git init -q -b infra-docs-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-docs-report

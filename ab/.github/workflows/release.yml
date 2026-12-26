@@ -1,0 +1,26 @@
+name: Release
+
+on:
+  push:
+    tags: ['[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install build && python -m build
+      - name: Publish the release
+        run: gh release create "$GITHUB_REF_NAME" dist/* --title "django-arabic-search $GITHUB_REF_NAME" --notes "$NOTES"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTES: |
+            The `arabic` lookup for querysets and the Django admin, and the `Arabic` expression for indexes and unique constraints. PostgreSQL and SQLite. What changed in each version: CHANGELOG.md.
+
+            How it works, with measured times: https://arabybot.com/guides/arabic-search-django
