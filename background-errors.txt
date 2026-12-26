@@ -1,0 +1,5 @@
+Practising on http://127.0.0.1:8090
+POST /api/v1/messages/template 404 {"to": "966501234567", "template": "order_shiped"}
+POST /api/v1/messages/template 200 {"to": "966501234567", "template": "order_shipped", "variables": ["Sara", "1050"], "reference": "order-1050-shipped"}
+POST /api/v1/messages/template 422 {"to": "12", "template": "order_shipped", "variables": ["Omar", "1051"], "reference": "order-1051-shipped"}
+POST /api/v1/messages/template 200 {"to": "966501234569", "template": "order_shipped", "variables": ["Mona", "1052"], "reference": "order-1052-shipped"}

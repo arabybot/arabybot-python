@@ -1,0 +1,12 @@
+run   howto/whatsapp.md: cp $TRY/../docs/examples/practice.py . -> 0
+ok    howto/whatsapp.md: >>> from arabybot import ArabyBot
+ok    howto/whatsapp.md: >>> client = ArabyBot(send_key="abk_practice", base_url="http://127.0.0.1:8090")
+ok    howto/whatsapp.md: >>> client.whatsapp.send_text(to="966501234567", text="We are open until 10 tonight.")["status"]
+ok    howto/whatsapp.md: >>> total = 1250
+ok    howto/whatsapp.md: >>> sent = client.whatsapp.send_template(
+ok    howto/whatsapp.md: >>> [number["number"] for number in client.whatsapp.me()["numbers"]]
+ok    howto/whatsapp.md: >>> sent = client.whatsapp.send_text(to="966501234567", text="Hello", from_="966500000000")
+ok    howto/whatsapp.md: >>> client.whatsapp.message(sent["id"])["status"]
+
+8 examples run, 0 differ
+exit 0

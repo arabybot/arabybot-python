@@ -1,0 +1,15 @@
+file  howto/webhooks.md: orders_flask.py
+run   howto/webhooks.md: pip install -q flask django fastapi uvicorn -> 0
+file  howto/webhooks.md: send_order.py
+ok    howto/webhooks.md: $ python send_order.py http://127.0.0.1:5000/arabybot/orders
+ok    howto/webhooks.md: $ curl -s -d '{"event": "order.created"}' http://127.0.0.1:5000/arabybot/orders
+file  howto/webhooks.md: orders_django.py
+run   howto/webhooks.md: python $TRY/django_run.py -> 0
+run   howto/webhooks.md: python send_order.py http://127.0.0.1:8001/arabybot/orders | grep "200 Thank you" -> 0
+file  howto/webhooks.md: orders_fastapi.py
+run   howto/webhooks.md: python send_order.py http://127.0.0.1:8002/arabybot/orders | grep "200" -> 0
+run   howto/webhooks.md: test "$(curl -s -o /dev/null -w '%{http_code}' -d '{}' http://127.0.0.1:8002/arabybot/orders)" = 401 -> 0
+run   howto/webhooks.md: test "$(curl -s -o /dev/null -w '%{http_code}' -d '{}' http://127.0.0.1:8001/arabybot/orders)" = 401 -> 0
+
+2 examples run, 0 differ
+exit 0

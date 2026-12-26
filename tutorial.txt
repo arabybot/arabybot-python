@@ -1,0 +1,20 @@
+ok    tutorial.md: python -m venv .venv
+run   tutorial.md: python -m pip install -q $SOURCE -> 0
+run   tutorial.md: cp $TRY/../docs/examples/practice.py . -> 0
+ok    tutorial.md: >>> from arabybot import ArabyBot
+ok    tutorial.md: >>> client = ArabyBot(send_key="abk_practice", base_url="http://127.0.0.1:8090")
+ok    tutorial.md: >>> for template in client.whatsapp.templates()["templates"]:
+ok    tutorial.md: >>> sent = client.whatsapp.send_template(
+ok    tutorial.md: >>> sent["id"], sent["status"]
+ok    tutorial.md: >>> client.whatsapp.message(sent["id"])["status"]
+ok    tutorial.md: >>> client.whatsapp.message(sent["id"])["status"]
+ok    tutorial.md: >>> def tell(order, name, phone):
+ok    tutorial.md: >>> tell("1043", "Omar", "966501234568")["duplicate"]
+ok    tutorial.md: >>> tell("1043", "Omar", "966501234568")["duplicate"]
+file  tutorial.md: shipped.py
+ok    tutorial.md: $ python shipped.py 1044 Mona 966501234569
+ok    tutorial.md: $ python shipped.py 1044 Mona 966501234569
+ok    tutorial.md: $ python shipped.py 1045 Ali 0501234567x
+
+14 examples run, 0 differ
+exit 0

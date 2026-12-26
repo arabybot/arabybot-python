@@ -1,0 +1,6 @@
+Practising on http://127.0.0.1:8090
+POST /api/v1/messages/text 200 {"to": "966501234567", "text": "We are open until 10 tonight."}
+POST /api/v1/messages/template 200 {"to": "966501234567", "template": "order_shipped", "language": "en", "variables": ["Sara", "1042 (1,250 SAR)"]}
+GET /api/v1/me 200 
+POST /api/v1/messages/text 200 {"to": "966501234567", "text": "Hello", "from": "966500000000"}
+GET /api/v1/messages/514 200 

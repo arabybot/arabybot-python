@@ -1,0 +1,17 @@
+run   howto/otp.md: cp $TRY/../docs/examples/practice.py . -> 0
+ok    howto/otp.md: >>> from arabybot import ArabyBot, ArabyBotError
+ok    howto/otp.md: >>> client = ArabyBot(otp_public_key="ab_otp_practice", otp_secret="sk_otp_practice", base_url="http://127.0.0.1:8090")
+ok    howto/otp.md: >>> request_id = client.otp.send(phone="966501234567", lang="en")["request_id"]
+ok    howto/otp.md: >>> client.otp.verify(request_id, "482913")["phone"]
+ok    howto/otp.md: >>> def check(request_id, typed):
+ok    howto/otp.md: >>> request_id = client.otp.send(phone="966501234567")["request_id"]
+ok    howto/otp.md: >>> check(request_id, "000000")
+ok    howto/otp.md: >>> check(request_id, "482913")
+ok    howto/otp.md: >>> try:
+file  howto/otp.md: signup.py
+ok    howto/otp.md: $ curl -s -c cookies -d phone=966501234567 http://127.0.0.1:5000/code
+ok    howto/otp.md: $ curl -s -b cookies -d code=111111 http://127.0.0.1:5000/check
+ok    howto/otp.md: $ curl -s -b cookies -d code=482913 http://127.0.0.1:5000/check
+
+12 examples run, 0 differ
+exit 0

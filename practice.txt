@@ -1,0 +1,7 @@
+run   practice.md: cp $TRY/../docs/examples/practice.py . -> 0
+ok    practice.md: >>> from arabybot import ArabyBot
+ok    practice.md: >>> client = ArabyBot(
+ok    practice.md: >>> client.whatsapp.me()["numbers"]
+
+3 examples run, 0 differ
+exit 0

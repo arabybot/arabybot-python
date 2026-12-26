@@ -1,0 +1,15 @@
+run   howto/errors.md: cp $TRY/../docs/examples/practice.py . -> 0
+ok    howto/errors.md: >>> from arabybot import ArabyBot, ArabyBotError
+ok    howto/errors.md: >>> client = ArabyBot(send_key="abk_practice", base_url="http://127.0.0.1:8090")
+ok    howto/errors.md: >>> try:
+ok    howto/errors.md: >>> problem.status, problem.code
+ok    howto/errors.md: >>> problem.message
+ok    howto/errors.md: >>> patient = ArabyBot(send_key="abk_practice", timeout=15, max_retries=4, max_retry_wait=120)
+ok    howto/errors.md: >>> strict = ArabyBot(send_key="abk_practice", max_retries=0)
+file  howto/errors.md: send_all.py
+ok    howto/errors.md: $ python send_all.py
+ok    howto/errors.md: $ ARABYBOT_URL=http://127.0.0.1:9 python send_all.py
+ok    howto/errors.md: >>> problem
+
+10 examples run, 0 differ
+exit 0

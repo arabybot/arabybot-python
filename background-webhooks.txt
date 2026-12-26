@@ -1,0 +1,18 @@
+ * Serving Flask app 'orders_flask'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+[33mPress CTRL+C to quit[0m
+order.created 1042 new
+127.0.0.1 - - [26/Dec/2026 07:22:07] "POST /arabybot/orders HTTP/1.1" 200 -
+127.0.0.1 - - [26/Dec/2026 07:22:07] "[31m[1mPOST /arabybot/orders HTTP/1.1[0m" 401 -
+order.created 1042
+127.0.0.1 - - [26/Dec/2026 07:22:10] "POST /arabybot/orders HTTP/1.1" 200 9
+INFO:     Started server process [3082]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8002 (Press CTRL+C to quit)
+order.created 1042
+INFO:     127.0.0.1:39676 - "POST /arabybot/orders HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39678 - "POST /arabybot/orders HTTP/1.1" 401 Unauthorized
+127.0.0.1 - - [26/Dec/2026 07:22:14] "POST /arabybot/orders HTTP/1.1" 401 56

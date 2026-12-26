@@ -1,0 +1,14 @@
+Practising on http://127.0.0.1:8090
+GET /store_api/v1/store 200 
+GET /store_api/v1/orders 200 
+GET /store_api/v1/orders 200 
+POST /store_api/v1/orders/1042/status 200 {"status": "shipped", "note": "Handed to the courier"}
+POST /store_api/v1/orders/1042/tracking 200 {"carrier": "Aramex", "number": "3456789012", "url": "https://track.example.com/3456789012"}
+POST /store_api/v1/orders/1041/status 409 {"status": "delivered"}
+POST /store_api/v1/products/89/stock 200 {"stock": 35}
+POST /store_api/v1/products/89/stock 200 {"delta": -2}
+GET /store_api/v1/products 200 
+POST /store_api/v1/products/88/stock 200 {"stock": 10, "variant_id": 301}
+POST /store_api/v1/products/89/price 200 {"price": 99, "compare_at_price": 120}
+GET /store_api/v1/products 200 
+POST /store_api/v1/products/88/stock 200 {"stock": 4, "variant_id": 301}

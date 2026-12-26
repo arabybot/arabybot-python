@@ -1,0 +1,18 @@
+Practising on http://127.0.0.1:8090
+POST /wa_otp_api/send 200 {"phone": "966501234567", "lang": "en"}
+POST /wa_otp_api/verify 200 {"request_id": "5f1c2b9e-8a41-4c7a-9d0e-000000000001", "code": "482913"}
+POST /wa_otp_api/send 200 {"phone": "966501234567"}
+POST /wa_otp_api/verify 401 {"request_id": "5f1c2b9e-8a41-4c7a-9d0e-000000000002", "code": "000000"}
+POST /wa_otp_api/verify 200 {"request_id": "5f1c2b9e-8a41-4c7a-9d0e-000000000002", "code": "482913"}
+POST /wa_otp_api/resend 429 {"request_id": "5f1c2b9e-8a41-4c7a-9d0e-000000000002"}
+ * Serving Flask app 'signup'
+ * Debug mode: off
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+[33mPress CTRL+C to quit[0m
+POST /wa_otp_api/send 200 {"phone": "966501234567"}
+127.0.0.1 - - [26/Dec/2026 07:21:57] "POST /code HTTP/1.1" 200 -
+POST /wa_otp_api/verify 401 {"request_id": "5f1c2b9e-8a41-4c7a-9d0e-000000000003", "code": "111111"}
+127.0.0.1 - - [26/Dec/2026 07:21:57] "[31m[1mPOST /check HTTP/1.1[0m" 401 -
+POST /wa_otp_api/verify 200 {"request_id": "5f1c2b9e-8a41-4c7a-9d0e-000000000003", "code": "482913"}
+127.0.0.1 - - [26/Dec/2026 07:21:57] "POST /check HTTP/1.1" 200 -

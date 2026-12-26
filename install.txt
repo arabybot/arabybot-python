@@ -1,0 +1,10 @@
+ok    install.md: pip install arabybot
+ok    install.md: >>> from arabybot import ArabyBot
+ok    install.md: >>> ArabyBot().whatsapp.me()
+      :Traceback (most recent call last):
+      :  ...
+      :arabybot.errors.ArabyBotError: No WhatsApp send key: pass send_key (abk_…) or set ARABYBOT_SEND_KEY.
+ok    install.md: >>> clients = {name: ArabyBot(send_key=key) for name, key in {"riyadh": "abk_one", "cairo": "abk_two"}.items()}
+
+4 examples run, 0 differ
+exit 0

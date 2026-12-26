@@ -1,0 +1,23 @@
+run   howto/store.md: cp $TRY/../docs/examples/practice.py . -> 0
+ok    howto/store.md: >>> from arabybot import ArabyBot, ArabyBotError
+ok    howto/store.md: >>> client = ArabyBot(store_key="abst_practice", base_url="http://127.0.0.1:8090")
+ok    howto/store.md: >>> client.store.info()["name"]
+ok    howto/store.md: >>> for order in client.store.each_order():
+ok    howto/store.md: >>> [order["number"] for order in client.store.each_order(status="new")]
+ok    howto/store.md: >>> order = client.store.update_order_status("1042", "shipped", note="Handed to the courier")["order"]
+ok    howto/store.md: >>> order["status"]
+ok    howto/store.md: >>> order = client.store.add_tracking(
+ok    howto/store.md: >>> try:
+ok    howto/store.md: >>> client.store.update_stock(89, stock=35)["product"]["stock"]
+ok    howto/store.md: >>> client.store.update_stock(89, delta=-2)["product"]["stock"]
+ok    howto/store.md: >>> shirt = next(product for product in client.store.each_product() if product["id"] == 88)
+ok    howto/store.md: >>> [(variant["id"], variant["option1"], variant["stock"]) for variant in shirt["variants"]]
+ok    howto/store.md: >>> client.store.update_stock(88, stock=10, variant_id=301)["product"]["stock"]
+ok    howto/store.md: >>> product = client.store.update_price(89, 99, compare_at_price=120)["product"]
+ok    howto/store.md: >>> product["price"], product["compare_at_price"]
+file  howto/store.md: stock.csv
+file  howto/store.md: stock.py
+ok    howto/store.md: $ python stock.py stock.csv
+
+17 examples run, 0 differ
+exit 0
