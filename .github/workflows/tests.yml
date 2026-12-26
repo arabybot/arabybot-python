@@ -11,8 +11,11 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v5
-      - uses: vlang/setup-v@v1.7
-        with: { stable: true }
+      - name: Install V
+        run: |
+          curl -fsSLo "$RUNNER_TEMP/v.zip" https://github.com/vlang/v/releases/latest/download/v_linux.zip
+          unzip -q "$RUNNER_TEMP/v.zip" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/v" >> "$GITHUB_PATH"
       - name: Try
         shell: bash
         run: |
@@ -44,7 +47,8 @@ jobs:
           timeout -k 5 90 v run /tmp/speed.v > ../out/speed.txt 2>&1
           true
       - name: Report
+        if: always()
         run: |
-          cd ../out && echo "$GITHUB_SHA" > sha && git init -q -b ab-v-report && git add -A
+          mkdir -p ../out && cd ../out && echo "$GITHUB_SHA" > sha && git init -q -b ab-v-report && git add -A
           git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" ab-v-report
