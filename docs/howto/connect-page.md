@@ -90,7 +90,8 @@ def connect(request):
     form = DomainForm(request.POST or None)
     if form.is_valid():
         # The same domain typed twice stays one row, with the same proof.
-        domain, created = ShopDomain.objects.get_or_create(shop=request.user.shop, name=form.cleaned_data["name"])
+        name = form.cleaned_data["name"]
+        domain, created = ShopDomain.objects.get_or_create(shop=request.user.shop, name=name)
         ask_the_dns(request, domain)
         return redirect("domain", domain.pk)
     return render(request, "shops/connect.html", {"form": form})
@@ -98,7 +99,7 @@ def connect(request):
 
 @login_required
 def domain(request, pk):
-    # Looked up under the shop of the visitor, so nobody can open the domain of another customer.
+    # Only among the domains of this visitor's shop.
     domain = get_object_or_404(ShopDomain, pk=pk, shop=request.user.shop)
     if request.method == "POST":
         ask_the_dns(request, domain)

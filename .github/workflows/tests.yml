@@ -22,6 +22,7 @@ jobs:
           pip install -q -r docs/requirements.txt . playwright 2>&1 | tail -3
           playwright install --with-deps chromium > /dev/null 2>&1
           (caddy version; pip list 2>/dev/null | grep -i "django\|sphinx\|myst\|furo") > ../out/versions.txt 2>&1
+          sudo ss -ltnp > ../out/ports.txt
           python .trial/csrf.py > ../out/csrf.txt 2>&1
           python .trial/try_docs.py docs /tmp/t0/work tutorial.md > ../out/tutorial.txt 2>&1; echo "exit $?" >> ../out/tutorial.txt
           python .trial/try_docs.py docs /tmp/t1/work install.md ownership.md howto/connect-page.md howto/testing.md howto/emails.md howto/customer-pages.md howto/caddy.md howto/admin.md > ../out/howto.txt 2>&1; echo "exit $?" >> ../out/howto.txt

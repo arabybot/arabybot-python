@@ -242,7 +242,7 @@ class Page:
                 out += block
             elif info in ("console", "{code-block} console"):
                 out += self.console(block)
-            elif info in ("shell", "{code-block} shell"):
+            elif info in ("shell", "{code-block} shell") and not caption:
                 self.shown_only("\n".join(block))
                 out += block
             elif info.startswith("{literalinclude}"):
