@@ -1,0 +1,34 @@
+{
+  "listTemplates": {
+    "schema": {
+      "method": "GET",
+      "host": "app.arabybot.com",
+      "path": "/api/v1/templates",
+      "headers": { "X-Api-Key": "<%= iparam.send_key %>", "Accept": "application/json" }
+    }
+  },
+  "sendTemplate": {
+    "schema": {
+      "method": "POST",
+      "host": "app.arabybot.com",
+      "path": "/api/v1/messages/template",
+      "headers": { "X-Api-Key": "<%= iparam.send_key %>", "Accept": "application/json", "Content-Type": "application/json" }
+    }
+  },
+  "sendText": {
+    "schema": {
+      "method": "POST",
+      "host": "app.arabybot.com",
+      "path": "/api/v1/messages/text",
+      "headers": { "X-Api-Key": "<%= iparam.send_key %>", "Accept": "application/json", "Content-Type": "application/json" }
+    }
+  },
+  "readMessage": {
+    "schema": {
+      "method": "GET",
+      "host": "app.arabybot.com",
+      "path": "/api/v1/messages/<%= context.id %>",
+      "headers": { "X-Api-Key": "<%= iparam.send_key %>", "Accept": "application/json" }
+    }
+  }
+}

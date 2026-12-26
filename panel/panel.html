@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArabyBot WhatsApp</title>
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<main id="app" aria-busy="true">
+  <div id="note" class="note" role="status" hidden></div>
+
+  <form id="form" hidden novalidate>
+    <div class="modes" role="radiogroup" id="modes">
+      <label><input type="radio" name="mode" value="template" checked><span data-t="mode.template"></span></label>
+      <label><input type="radio" name="mode" value="text"><span data-t="mode.text"></span></label>
+    </div>
+
+    <label class="field"><span data-t="phone"></span>
+      <input id="phone" type="tel" dir="ltr" inputmode="tel" autocomplete="off" required>
+    </label>
+
+    <div id="part-template">
+      <label class="field"><span data-t="template"></span>
+        <select id="template"></select>
+      </label>
+      <div id="values"></div>
+      <p class="label" data-t="preview"></p>
+      <div id="bubble" class="bubble" dir="auto"></div>
+    </div>
+
+    <div id="part-text" hidden>
+      <label class="field"><span data-t="text"></span>
+        <textarea id="text" rows="5" maxlength="4096" dir="auto"></textarea>
+      </label>
+      <p class="hint" data-t="text.rule"></p>
+    </div>
+
+    <button id="send" type="submit"><span data-t="send"></span></button>
+  </form>
+
+  <section id="setup" hidden>
+    <h1 data-t="setup.title"></h1>
+    <p data-t="setup.lead"></p>
+    <ol>
+      <li data-t="setup.create"></li>
+      <li id="setup-paste"></li>
+      <li data-t="setup.back"></li>
+    </ol>
+    <a id="setup-help" target="_blank" rel="noopener" data-t="setup.help"></a>
+  </section>
+
+  <section id="sent" hidden>
+    <p class="label" data-t="sent.title"></p>
+    <ol id="list"></ol>
+  </section>
+</main>
+<script src="@SDK@"></script>
+<script src="strings.js"></script>
+<script src="desk.js"></script>
+<script src="panel.js"></script>
+</body>
+</html>

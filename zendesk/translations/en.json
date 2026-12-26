@@ -1,0 +1,15 @@
+{
+  "app": {
+    "name": "ArabyBot WhatsApp",
+    "short_description": "Send WhatsApp messages and approved templates from the ticket",
+    "long_description": "### Send WhatsApp from the ticket you are answering\n\nArabyBot WhatsApp adds a panel beside every ticket. The agent sees the customer's number and name, picks a template that WhatsApp has already approved, fills in its values, reads the message as the customer will see it, and sends it. The panel then shows whether it was delivered and read.\n\n* Approved templates of your own WhatsApp Business number, with their values filled in from the ticket\n* Free text for a customer who wrote to you in the last 24 hours\n* Delivered and read marks in the same panel\n* English, Arabic and French, with a right-to-left layout for Arabic agents\n* A message is never sent twice when a connection drops and the agent presses Send again\n\n### What you need\n\nAn ArabyBot account with a WhatsApp Business number connected to it, on a plan that includes Developer tools. ArabyBot is a separate paid service: [see its plans](https://arabybot.com/pricing?lang=en).\n\n### Data\n\nWhen an agent presses Send, the phone number and the text written in the panel go from Zendesk to ArabyBot, which hands them to WhatsApp. The panel reads the requester's name and phone number and your language to fill in the form. It does not read the ticket's conversation and stores nothing in the browser. The send key is kept by Zendesk as a secure setting and never reaches the page. [Privacy policy](https://arabybot.com/privacy?lang=en).\n\n### About ArabyBot\n\nArabyBot is a business messaging platform from Cairo, founded in 2024, and a Meta Business Partner.",
+    "installation_instructions": "1. In your ArabyBot dashboard open **Developer tools** and create a send key. It starts with `abk_`. You can limit it to one WhatsApp number.\n2. Install this app and paste the key in **ArabyBot send key**.\n3. Open any ticket. The panel **ArabyBot WhatsApp** is in the apps on the side.\n\nIf the requester has a phone number in Zendesk it is filled in for you. Write it with its country code. The full guide is at [arabybot.com](https://arabybot.com/integrations/zendesk?lang=en).",
+    "title": "ArabyBot WhatsApp",
+    "parameters": {
+      "send_key": {
+        "label": "ArabyBot send key",
+        "helpText": "Starts with abk_. Create it in your ArabyBot dashboard under Developer tools."
+      }
+    }
+  }
+}

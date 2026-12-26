@@ -1,0 +1,13 @@
+{
+  "send_key": {
+    "display_name": "ArabyBot send key",
+    "description": "In ArabyBot, open Developer Tools and create a send key. It starts with abk_ and is shown once.",
+    "type": "text",
+    "required": true,
+    "secure": true,
+    "regex": {
+      "send-key": "^\\s*abk_[A-Za-z0-9]{20,}\\s*$",
+      "send-key-error": "This is not a send key. A send key starts with abk_ and is longer."
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "ArabyBot WhatsApp",
+  "author": {
+    "name": "ArabyBot",
+    "email": "support@arabybot.com",
+    "url": "https://arabybot.com/integrations/zendesk?lang=en"
+  },
+  "version": "1.0.0",
+  "frameworkVersion": "2.0",
+  "defaultLocale": "en",
+  "private": false,
+  "location": {
+    "support": {
+      "ticket_sidebar": {
+        "url": "assets/panel.html",
+        "flexible": true
+      }
+    }
+  },
+  "domainWhitelist": ["app.arabybot.com"],
+  "parameters": [
+    {
+      "name": "send_key",
+      "type": "text",
+      "required": true,
+      "secure": true,
+      "scopes": ["header"]
+    }
+  ]
+}

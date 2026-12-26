@@ -1,0 +1,13 @@
+{
+  "app": {
+    "name": "ArabyBot WhatsApp",
+    "short_description": "Envoyez messages WhatsApp et modèles approuvés depuis le ticket",
+    "title": "WhatsApp ArabyBot",
+    "parameters": {
+      "send_key": {
+        "label": "Clé d'envoi ArabyBot",
+        "helpText": "Elle commence par abk_. Créez-la dans votre tableau de bord ArabyBot, sous Outils pour développeurs."
+      }
+    }
+  }
+}
