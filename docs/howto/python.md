@@ -33,6 +33,7 @@ class Customer(models.Model):
 ```
 
 % run: python manage.py makemigrations people && python manage.py migrate
+% stop
 ```{code-block} text
 :caption: visits.csv
 
@@ -44,6 +45,7 @@ name,visits
 
 ```pycon
 >>> import csv
+>>> from arabic_search import normalize
 >>> from people.models import Customer
 >>> _ = Customer.objects.bulk_create(Customer(name=n) for n in ["أحمد علي", "فاطمة الزهراء"])
 >>> known = {normalize(customer.name): customer for customer in Customer.objects.all()}

@@ -15,11 +15,14 @@ one sign. Those are signs of their own in Unicode, from U+FB50 to U+FDFF and fro
 
 ```pycon
 >>> from arabic_search import normalize
->>> normalize("\ufe8e\ufee0\ufeeb\ufe8d")
+>>> normalize("\ufe8d\ufeeb\ufefc")
 'اهلا'
 >>> normalize("\ufdf2")
 'الله'
 ```
+
+Some of these programs also store a line from its end to its beginning. The order of the letters is not changed here, so such a text has
+to be repaired before it is saved.
 
 ## 2. Marks are left out
 

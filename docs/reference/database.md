@@ -31,7 +31,7 @@ database in the test of this page:
 
 % run: bash $TRY/dump_restore.sh
 
-Reversing the migration drops the function. PostgreSQL refuses this as long as an index or a constraint uses it.
+PostgreSQL refuses to drop the function as long as an index or a constraint uses it.
 
 The rules of the function and of `normalize` in Python are the same. Both are tested with the same 1,588 texts.
 

@@ -83,6 +83,8 @@ class Page:
         self.ran += 1
         self.failed += not good
         print(("ok    " if good else "DIFF  ") + self.name + ": " + what.split("\n")[0][:150])
+        if good and "..." in shown:
+            print("\n".join("      :" + l for l in real.split("\n")))
         if not good:
             print("   shown:\n" + "\n".join("      |" + l for l in shown.split("\n")))
             print("   real:\n" + "\n".join("      |" + l for l in real.split("\n")))

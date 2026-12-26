@@ -83,7 +83,7 @@ migration creates, so it has to come first. Django does not know that by itself:
 ```{literalinclude} ../examples/0002_one_spelling.py
 :language: python
 :caption: catalog/migrations/0002_one_spelling.py
-:lines: 6-
+:lines: 3-
 :emphasize-lines: 8
 ```
 

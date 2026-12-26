@@ -37,7 +37,7 @@ run `migrate` again. `TrigramExtension()` can stay in the migration, because it 
 
 ## `Bilateral transformations on nested querysets are not implemented.`
 
-`name__arabic__in` was given a queryset. [Annotate both sides](reference/lookup.md#what-it-does-not-do), or turn the queryset into a list.
+`name__arabic__in` was given a queryset. [Use `Exists`](reference/lookup.md#what-it-does-not-do), or turn the queryset into a list.
 
 ## `django-arabic-search works on PostgreSQL and SQLite.`
 

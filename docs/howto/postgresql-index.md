@@ -52,7 +52,7 @@ Run `makemigrations`, then open the new file and add two things that Django cann
 :language: python
 :caption: people/migrations/0001_initial.py
 :lines: 3-
-:emphasize-lines: 11, 15
+:emphasize-lines: 3, 12, 16
 ```
 
 ```console
@@ -81,7 +81,7 @@ operation then finds it there.
 >>> _ = Person.objects.bulk_create(Person(name=f"{names[i % 4]} {i}") for i in range(200_000))
 >>> _ = Person.objects.create(name="أُسامة إبراهيم")
 >>> from django.db import connection
->>> connection.cursor().execute("VACUUM ANALYZE people_person")
+>>> _ = connection.cursor().execute("VACUUM ANALYZE people_person")
 >>> search = Person.objects.filter(name__arabic__contains="اسامه")
 >>> search.count()
 1
@@ -116,7 +116,9 @@ The index is written each time a name changes, and it takes room on the disk:
 
 ```pycon
 >>> with connection.cursor() as cursor:
-...     cursor.execute("SELECT pg_size_pretty(pg_relation_size('people_person')), pg_size_pretty(pg_relation_size('person_name_arabic'))")
-...     print("table %s, index %s" % cursor.fetchone())
-...
+...     for name in ("people_person", "person_name_arabic"):
+...         _ = cursor.execute("SELECT pg_size_pretty(pg_relation_size(%s))", [name])
+...         print(name, cursor.fetchone()[0])
+people_person 12 MB
+person_name_arabic 9816 kB
 ```

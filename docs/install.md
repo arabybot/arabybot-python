@@ -39,11 +39,14 @@ Customer.objects.filter(name__arabic__contains="احمد")
 
 ## Remove it
 
-Take the indexes and constraints that use `Arabic(...)` out of your models first and migrate, so that nothing needs the function any
-more. Then:
+If no migration of yours names `arabic_search`, take the lookups out of your code, run `python manage.py migrate arabic_search zero`, and
+take the app out of `INSTALLED_APPS`.
 
-```shell
-python manage.py migrate arabic_search zero
-```
+:::{warning}
+If you followed the pages about [an index](howto/postgresql-index.md) or [a constraint](howto/unique.md), one of your own migrations
+depends on `arabic_search`. Then `migrate arabic_search zero` reverses that migration too, and if it was the one that created a table, the
+table goes with its rows. `python manage.py migrate arabic_search zero --plan` shows what would happen without doing it.
+:::
 
-and take `arabic_search` out of `INSTALLED_APPS`.
+In that case take the index or the constraint out of your model, run `makemigrations` and `migrate`, and leave the app installed. It does
+nothing on its own.

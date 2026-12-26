@@ -74,15 +74,23 @@ See [names that may exist once](../howto/unique.md) for a constraint and [an ind
 
 `regex` and `iregex`
 : The pattern is changed like every other text, and small letters mean something else in a pattern: `\D`, everything but digits, becomes
-  `\d`, digits. Use `annotate(plain=Arabic("name")).filter(plain__regex=...)`, which leaves the pattern alone.
+  `\d`, digits. Call the database's function yourself, and the pattern stays as you wrote it:
+
+```pycon
+>>> from django.db.models import Func, TextField
+>>> plain = Func("name", function="django_arabic_normalize", output_field=TextField())
+>>> [p.name for p in Person.objects.annotate(plain=plain).filter(plain__regex=r"^امل\s*$")]
+['أمل']
+```
 
 A query inside `__in`
 : `name__arabic__in=Other.objects.values("name")` ends with the message
-  `Bilateral transformations on nested querysets are not implemented`. Annotate both sides instead:
+  `Bilateral transformations on nested querysets are not implemented`. `Exists` does the same work:
 
 ```pycon
->>> cards = Person.objects.annotate(plain=Arabic("name_on_card")).values("plain")
->>> [p.name for p in Person.objects.annotate(plain=Arabic("name")).filter(plain__in=cards)]
+>>> from django.db.models import Exists, OuterRef
+>>> cards = Person.objects.filter(name_on_card__arabic=OuterRef("name"))
+>>> [p.name for p in Person.objects.filter(Exists(cards))]
 ['هبة الله']
 ```
 

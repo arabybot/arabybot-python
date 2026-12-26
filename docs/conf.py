@@ -23,6 +23,7 @@ release = tomllib.loads((Path(__file__).parent.parent / "pyproject.toml").read_t
 
 extensions = ["myst_parser", "sphinx.ext.autodoc", "sphinx.ext.intersphinx"]
 myst_heading_anchors = 3
+myst_enable_extensions = ["colon_fence", "deflist"]
 exclude_patterns = ["_build"]
 nitpicky = True
 nitpick_ignore = [("py:class", "django.db.models.expressions.Transform")]
@@ -31,6 +32,8 @@ intersphinx_mapping = {"python": ("https://docs.python.org/3", None)}
 
 html_theme = "furo"
 html_title = "django-arabic-search"
+linkcheck_ignore = [r"http://127\.0\.0\.1"]
+
 html_baseurl = os.environ.get("READTHEDOCS_CANONICAL_URL", "")
 html_show_sourcelink = False
 html_theme_options = {
