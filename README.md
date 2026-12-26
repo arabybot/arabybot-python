@@ -33,7 +33,7 @@ This is the flow in the picture. The collection `domains` has a field `domain` w
 | `domains` | Read Data | `domains`, query `{ "limit": -1 }` |
 | `expiry` | Domain expiry | domain names `{{ $last }}`, field `domain`, 30 days |
 | `is_due` | Condition | `{ "$last": { "due": { "_eq": true } } }` |
-| `tell` | Send Email | body `{{ expiry.message }}` |
+| `tell` | Send Email | type *Markdown*, body `{{ expiry.message }}` |
 
 ![The options of the operation](https://raw.githubusercontent.com/arabyhost/directus-extension-domain-expiry/main/docs/options.png)
 

@@ -35,10 +35,11 @@ function arCount(n) {
   return last >= 3 && last <= 10 ? `${n} أيام` : last >= 11 ? `${n} يومًا` : `${n} يوم`;
 }
 
-/** What needs a look, the nearest date first, then the names without an answer, one on each line. */
+/** What needs a look, the nearest date first, then the names without an answer. The two spaces keep each on its own line in Markdown. */
 export function message(domains, before, language) {
   const words = language === 'ar' ? AR : EN;
   const lines = [...domains.filter(d => d.due), ...domains.filter(d => !d.due && d.status !== 'ok')].map(d => words[d.status](d));
   if (domains.length === 1 && !lines.length) lines.push(words.ok(domains[0]));
-  return (lines.length ? lines : [words.nothing(before)]).join('\n');
+  // An Arabic line that starts with a Latin name still runs from right to left with this mark.
+  return (lines.length ? lines : [words.nothing(before)]).map(line => (words === AR ? `\u200f${line}` : line)).join('  \n');
 }

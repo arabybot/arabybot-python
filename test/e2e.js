@@ -43,7 +43,7 @@ assert.match(JSON.stringify(await log(story.id)), /"due":true/);
 console.log('Every step passed.');
 
 const picture = await flow('Domains that expire soon', 'schedule', { cron: '0 7 * * *' }, steps(30).map(step => (step.key === 'tell'
-  ? { ...step, type: 'mail', options: { to: ['team@example.com'], subject: 'Domain names that need a look', type: 'wysiwyg', body: '{{ expiry.message }}' } }
+  ? { ...step, type: 'mail', options: { to: ['team@example.com'], subject: 'Domain names that need a look', type: 'markdown', body: '{{ expiry.message }}' } }
   : step)));
 await pictures(version, [
   { name: 'flow', language: 'en-US', flow: picture.id, height: 760 },

@@ -69,7 +69,7 @@ test('today, expired, and a domain in trouble', async () => {
   const status = Object.fromEntries(domains.map(d => [d.domain, d.status]));
   assert.deepEqual(status, { 'late.com': 'expired', 'today.com': 'expires_soon', 'held.com': 'on_hold', 'back.com': 'redemption', 'gone.com': 'pending_delete' });
   assert.ok(domains.every(d => d.due));
-  assert.match(message, /^late\.com expired on .*\ntoday\.com expires on .*, today /);
+  assert.match(message, /^late\.com expired on .*\. {2}\ntoday\.com expires on .*, today /);
 });
 
 test('a name under a public ending is read as its domain, once', async () => {
@@ -83,7 +83,7 @@ test('names in other alphabets keep their letters', async () => {
   answers['https://rdap.test/shabaka/domain/xn--mgbh0fb.xn--ngbc5azd'] = domain(10);
   const { domains, message } = await run({ domains: 'مثال.شبكة', language: 'ar' });
   assert.equal(domains[0].domain, 'مثال.شبكة');
-  assert.equal(message, `مثال.شبكة ينتهي في ${in_(10).slice(0, 10)}، بعد 10 أيام (المسجل: Example Registrar, Inc).`);
+  assert.equal(message, `\u200fمثال.شبكة ينتهي في ${in_(10).slice(0, 10)}، بعد 10 أيام (المسجل: Example Registrar, Inc).`);
 });
 
 test('registries without a date, names nobody has, and endings that do not exist', async () => {
