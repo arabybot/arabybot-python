@@ -132,6 +132,15 @@ export const Dialog: Story = {
     ),
 };
 
+/** The page itself is Arabic, as in the real application. */
+export const WholePage: Story = {
+  beforeEach: () => {
+    Object.assign(document.documentElement, { lang: 'ar', dir: 'rtl' });
+    return () => Object.assign(document.documentElement, { lang: 'en', dir: '' });
+  },
+  render: () => <p style={{ width: 300, fontFamily: PLEX, fontSize: 18, lineHeight: 1.8 }}>هل تريد إلغاء الطلب?</p>,
+};
+
 /** Texts that look like one of the problems and are not. Nothing may be reported here. */
 export const NothingWrong: Story = {
   render: () => (

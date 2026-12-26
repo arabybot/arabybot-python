@@ -36,7 +36,8 @@ function loadProbe(document: Document): Promise<CanvasRenderingContext2D | null>
     await face.load();
     document.fonts.add(face);
     return document.createElement('canvas').getContext('2d');
-  })();
+    // A Storybook whose security policy allows no fonts in data: addresses does without this rule.
+  })().catch(() => null);
   return probe;
 }
 

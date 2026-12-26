@@ -98,6 +98,14 @@ test('rows open and close, outlines go away and come back, and an outline leads 
   await expect(page.locator('[data-rule="punctuation"] li').first()).toBeVisible();
 });
 
+test('on a right-to-left page the outline lies on its element', async ({ page }) => {
+  await openStory(page, 'rules--whole-page');
+  await expect(outlines(page)).toHaveCount(1);
+  expect(await rules(page)).toEqual(['punctuation']);
+  const [text, outline] = await Promise.all([story(page).locator('#storybook-root p').boundingBox(), outlines(page).boundingBox()]);
+  expect(Math.abs(text!.x - outline!.x)).toBeLessThan(2);
+});
+
 test('"Check again" sees what changed since the story rendered', async ({ page }) => {
   await openStory(page, 'rules--italic');
   await expect(page.locator('[data-rule="italic"]')).toBeVisible();

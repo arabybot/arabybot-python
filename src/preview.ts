@@ -2,7 +2,7 @@ import { addons } from 'storybook/preview-api';
 import type { ProjectAnnotations, Renderer } from 'storybook/internal/types';
 
 import { inspect } from './check.ts';
-import { EVENTS, PARAM_KEY } from './constants.ts';
+import { ADDON_ID, EVENTS, PARAM_KEY } from './constants.ts';
 import type { ArabicTextParameters, Result } from './types.ts';
 
 /** The story, and what it put elsewhere on the page: dialogs, menus and tooltips that open in the body. */
@@ -12,6 +12,19 @@ function rootsOf(canvas: Element): Element[] {
     (e) => !e.contains(canvas) && !e.matches('script, style, link, [id^="storybook-"], [class^="sb-"], [id^="vite-"], vite-error-overlay'),
   );
   return [canvas, ...elsewhere];
+}
+
+/**
+ * Storybook 11.1 places its outlines and their menu by `left`, and the browser's own style for them says `right: 0`.
+ * On a right-to-left page the second one wins, and every outline lands at the right edge.
+ */
+function keepOutlinesInPlace(document: Document): void {
+  const id = `${ADDON_ID}/outlines`;
+  if (document.getElementById(id)) return;
+  const style = document.createElement('style');
+  style.id = id;
+  style.textContent = '#storybook-highlights-root > [popover] { right: auto !important; }';
+  document.head.append(style);
 }
 
 let last: { storyId: string; canvas: Element; parameters: ArabicTextParameters } | undefined;
@@ -37,6 +50,7 @@ const preview: ProjectAnnotations<Renderer> = {
     if (!listening) {
       listening = true;
       addons.getChannel().on(EVENTS.CHECK, check);
+      keepOutlinesInPlace(document);
     }
     await check();
   },

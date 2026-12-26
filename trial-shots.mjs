@@ -30,13 +30,16 @@ for (const theme of ['light', 'dark']) {
       require0.writeFileSync(`${out}/menu.html`, await p.frameLocator('#storybook-preview-iframe').locator('#storybook-highlights-menu').innerHTML());
     });
     await go('rules--nothing-wrong', 'nothing', null);
-    await page.setViewportSize({ width: 1440, height: 760 });
-    await page.goto(`${base}/?path=/story/example-order-card--translated-only&addonPanel=storybook-addon-arabic-text/panel`);
-    await page.waitForTimeout(1500);
-    await page.keyboard.press('Alt+D');
-    await page.waitForTimeout(900);
-    await page.screenshot({ path: `${out}/right-${theme}.png` });
+    await go('rules--whole-page', 'page', null);
   }
+  await page.setViewportSize({ width: 1440, height: 720 });
+  await page.goto(`${base}/?theme=${theme}&path=/story/example-order-card--translated-only&addonPanel=storybook-addon-arabic-text/panel`);
+  await page.waitForTimeout(1500);
+  await page.keyboard.press('Alt+D');
+  for (const r of ['direction', 'punctuation']) await page.locator(`[data-rule="${r}"] button`).first().click();
+  await page.mouse.move(700, 600);
+  await page.waitForTimeout(900);
+  await page.screenshot({ path: `${out}/right-${theme}.png` });
   await page.close();
 }
 await b.close();

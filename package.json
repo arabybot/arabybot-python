@@ -79,7 +79,6 @@
       "vue",
       "svelte",
       "preact",
-      "web-components",
       "html"
     ],
     "unsupportedFrameworks": [
