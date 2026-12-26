@@ -14,9 +14,9 @@ server {
     root /pages; charset utf-8;
 }
 N
-docker run -d --name g -p 443:443 -p 443:443/udp -v $PWD/w:/w:ro -v $PWD/pages:/pages:ro -v $PWD/w/nginx.conf:/etc/nginx/conf.d/default.conf:ro nginx:latest; sleep 3; docker logs g 2>&1 | tail -2
+docker run -d --name guide -p 443:443 -p 443:443/udp -v $PWD/w:/w:ro -v $PWD/pages:/pages:ro -v $PWD/w/nginx.conf:/etc/nginx/conf.d/default.conf:ro nginx:latest; sleep 3; docker logs guide 2>&1 | tail -2
 SPKI=$(openssl x509 -in w/cert.pem -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | base64)
-timeout 240 node check.mjs "$SPKI"; docker rm -f g
+timeout 240 node check.mjs "$SPKI"; docker rm -f guide
 echo '$ docker run --rm fedora curl ... arabyhost.com'; docker run --rm fedora curl -sS -o /dev/null -w '%{http_version}\n' --http3-only https://arabyhost.com/ 2>/dev/null; echo "exit $?"
 echo '$ the same on a site of ours without a CDN'; docker run --rm fedora curl -sS -m 20 -o /dev/null -w '%{http_version}\n' --http3-only https://arabicode.com/; echo "exit $?"
 docker run --rm nginx:latest sh -c 'nginx -V 2>&1 | grep -o http_v3_module'

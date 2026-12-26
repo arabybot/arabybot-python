@@ -991,7 +991,12 @@ addEventListener('DOMContentLoaded',function(){
 .ls-code button{position:absolute;top:8px;right:8px;min-height:32px;padding:4px 14px;border:0;border-radius:9px;background:#3a3159;color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .gd-body .ls-shot{margin:24px 0}.ls-row{border-top:1px solid var(--line,rgba(20,16,40,.16));padding:14px 0 8px}.gd-body .ls-row p{display:flex;justify-content:space-between;gap:12px;margin:0!important;font-size:15.5px}.gd-body .ls-row img{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;border:0;border-radius:0;box-shadow:none}
 .ls-shot figcaption{margin-top:8px;font-size:15px;line-height:1.7;opacity:.85}
-@media(min-width:761px){.gd-tbl th,.gd-tbl td{padding-inline:12px}}
+.ls-tbl{width:100%;margin:22px 0;border-collapse:collapse;font-size:16px;line-height:1.6}.ls-tbl caption{caption-side:bottom;padding-top:10px;font-size:15px;opacity:.85;text-align:start}
+.ls-tbl th,.ls-tbl td{padding:10px 8px;text-align:start;border-bottom:1px solid var(--line,rgba(20,16,40,.16));vertical-align:baseline}.ls-tbl thead th{font-size:14.5px;border-bottom-width:2px}.ls-tbl td{font-variant-numeric:tabular-nums}
+/* three narrow columns fit a phone, so this table does not become cards there (assets/cx/cx-page.js stacks every table) */
+html.cx table.ls-tbl.cx-stack{display:table!important;width:100%!important}html.cx table.ls-tbl.cx-stack thead{display:table-header-group!important}html.cx table.ls-tbl.cx-stack tbody{display:table-row-group!important}
+html.cx table.ls-tbl.cx-stack thead tr:first-child,html.cx table.ls-tbl.cx-stack tbody tr:nth-child(n){display:table-row!important;background:none!important;border:0!important}
+html.cx table.ls-tbl.cx-stack tr:nth-child(n)>:nth-child(n){display:table-cell!important;padding:10px 6px!important;border-bottom:1px solid var(--line,rgba(20,16,40,.16))!important;font-size:15.5px!important}html.cx table.ls-tbl.cx-stack tr:nth-child(n)>:nth-child(n)::before{content:none!important}
 @media(max-width:560px){.ls-box{padding:16px}.ls-tabs button{padding:8px 13px}}
 </style>
 <article class="gd-wrap">
@@ -1026,7 +1031,7 @@ addEventListener('DOMContentLoaded',function(){
         <p class="ls-w" id="ls-sim" aria-hidden="true"></p>
       </div>
       <p class="ls-m" id="ls-latin" hidden>الحروف اللاتينية منفصلة أصلًا، فتتباعد في كل المتصفحات بلا ضرر.</p>
-      <p class="ls-v" id="ls-v" role="status" data-good="متصفحك يحفظ اتصال الحروف: لا يزيد إلا ما بين الكلمتين." data-bad="متصفحك يفكك الكلمة: يضع مسافة بعد كل حرف."></p>
+      <p class="ls-v" id="ls-v" role="status" data-good="متصفحك يحفظ اتصال الحروف: لا يتغير إلا ما بين الكلمتين." data-bad="متصفحك يفكك الكلمة: يضع مسافة بعد كل حرف." data-over="متصفحك يركب الحروف بعضها فوق بعض: يأخذ مسافة من بعد كل حرف." data-zero="عند 0 ترسم كل المتصفحات الكلمة سليمة."></p>
     </div>
     <p>جرّب القيم السالبة أيضًا. <code dir="ltr" class="ls-i">-0.05em</code> تشدّ العنوان الإنجليزي، لكنها في سفاري تركب الحروف العربية بعضها فوق بعض.</p>
 
@@ -1036,7 +1041,21 @@ addEventListener('DOMContentLoaded',function(){
 
     <h2 id="browsers">ماذا يفعل كل متصفح؟</h2>
     <p>فتحنا صفحة واحدة في كل إصدار، وقسنا عرض كلمة «العربية» قبل التباعد وبعده. فيها 7 حروف، فإذا زاد العرض 7 مرات فقد وُضعت مسافة بعد كل حرف.</p>
-    <div class="gd-tblwrap"><div class="gd-tblscroll"><table class="gd-tbl"><caption class="sr-only">مع letter-spacing: 10px يزيد عرض الكلمة المفككة 70 بكسل</caption><thead><tr><th>المتصفح</th><th>المسافات المضافة</th><th>الكلمة</th></tr></thead><tbody><tr><td>كروم 137</td><td>7</td><td><span class="ls-n">مفككة</span></td></tr><tr><td>كروم 138</td><td>0</td><td><span class="ls-y">متصلة</span></td></tr><tr><td>كروم 159، الحالي</td><td>0</td><td><span class="ls-y">متصلة</span></td></tr><tr><td>فايرفوكس 147</td><td>7</td><td><span class="ls-n">مفككة</span></td></tr><tr><td>فايرفوكس 148</td><td>0</td><td><span class="ls-y">متصلة</span></td></tr><tr><td>فايرفوكس 162، الحالي</td><td>0</td><td><span class="ls-y">متصلة</span></td></tr><tr><td>سفاري 27.2 على ماك</td><td>7</td><td><span class="ls-n">مفككة</span></td></tr><tr><td>سفاري 26.5 في محاكي الآيفون</td><td>7</td><td><span class="ls-n">مفككة</span></td></tr></tbody></table></div></div>    <figure class="ls-shot">
+    <table class="ls-tbl">
+      <caption>مع letter-spacing: 10px تزيد الكلمة المفككة 70 بكسل</caption>
+      <thead><tr><th scope="col">المتصفح</th><th scope="col">مسافات مضافة</th><th scope="col">الكلمة</th></tr></thead>
+      <tbody>
+            <tr><th scope="row">كروم 137</th><td>7</td><td><span class="ls-n">مفككة</span></td></tr>
+            <tr><th scope="row">كروم 138</th><td>0</td><td><span class="ls-y">متصلة</span></td></tr>
+            <tr><th scope="row">كروم 159، الحالي</th><td>0</td><td><span class="ls-y">متصلة</span></td></tr>
+            <tr><th scope="row">فايرفوكس 147</th><td>7</td><td><span class="ls-n">مفككة</span></td></tr>
+            <tr><th scope="row">فايرفوكس 148</th><td>0</td><td><span class="ls-y">متصلة</span></td></tr>
+            <tr><th scope="row">فايرفوكس 162، الحالي</th><td>0</td><td><span class="ls-y">متصلة</span></td></tr>
+            <tr><th scope="row">سفاري 27.2 على ماك</th><td>7</td><td><span class="ls-n">مفككة</span></td></tr>
+            <tr><th scope="row">سفاري 26.5، محاكي الآيفون</th><td>7</td><td><span class="ls-n">مفككة</span></td></tr>
+            </tbody>
+    </table>
+    <figure class="ls-shot">
             <div class="ls-row"><p><b>كروم 159</b> <span class="ls-y">متصلة</span></p><img src="/assets/img/reports/letter-spacing-chrome.webp?v=" width="1280" height="260" loading="lazy" decoding="async" alt="مرحبا بالعالم بالعربية ومنتجاتنا بالأردية: الحروف متصلة"></div>
             <div class="ls-row"><p><b>فايرفوكس 162</b> <span class="ls-y">متصلة</span></p><img src="/assets/img/reports/letter-spacing-firefox.webp?v=" width="1280" height="260" loading="lazy" decoding="async" alt="مرحبا بالعالم بالعربية ومنتجاتنا بالأردية: الحروف متصلة"></div>
             <div class="ls-row"><p><b>محرك سفاري، WebKit 27.2</b> <span class="ls-n">مفككة</span></p><img src="/assets/img/reports/letter-spacing-webkit.webp?v=" width="1280" height="260" loading="lazy" decoding="async" alt="مرحبا بالعالم بالعربية ومنتجاتنا بالأردية: بين الحروف فراغات"></div>
@@ -1136,7 +1155,6 @@ npx playwright screenshot --browser=webkit https://example.com/ar/ page.png</pre
   }
   // one joined word, no space in it: does it grow?
   var breaks = width('محمد', 'ar', 0.5) - width('محمد', 'ar', 0) > 3;
-  verdict.textContent = verdict.getAttribute(breaks ? 'data-bad' : 'data-good'); verdict.className = 'ls-v ' + (breaks ? 'is-no' : 'is-ok');
   other.textContent = other.getAttribute(breaks ? 'data-good' : 'data-bad');
 
   var lang = 'ar';
@@ -1147,6 +1165,8 @@ npx playwright screenshot --browser=webkit https://example.com/ar/ page.png</pre
     now.textContent = text; now.style.setProperty('letter-spacing', em + 'em', 'important');
     if (breaks || !rtl) { sim.textContent = ''; words(sim, text, rtl ? em : 0, rtl); } else { broken(sim, text, em); }
     size.textContent = size.getAttribute(Math.abs(d) < 0.5 ? 'data-same' : d > 0 ? 'data-more' : 'data-less').replace('{d}', Math.abs(d).toFixed(0));
+    var state = !em ? 'zero' : breaks ? (em > 0 ? 'bad' : 'over') : 'good';
+    verdict.textContent = verdict.getAttribute('data-' + state); verdict.className = 'ls-v ' + (state === 'bad' || state === 'over' ? 'is-no' : 'is-ok'); verdict.hidden = !rtl;
     $('ls-two').hidden = !rtl; $('ls-latin').hidden = rtl;
   }
   // the rule kept: only the gaps between words move
