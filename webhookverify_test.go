@@ -344,7 +344,7 @@ func TestInCaddy(t *testing.T) {
 func TestAdapt(t *testing.T) {
 	caddytest.AssertAdapt(t, `example.com {
 	webhook_verify /webhook/whatsapp* meta {
-		secret       {env.META_APP_SECRET} {env.META_APP_SECRET_BEFORE}
+		secret {env.META_APP_SECRET} {env.META_APP_SECRET_BEFORE}
 		verify_token {env.META_VERIFY_TOKEN}
 		max_size     1MiB
 		max_age      2m

@@ -7,7 +7,7 @@ Anyone who learns the address of a webhook can send it messages that never exist
 ```caddyfile
 example.com {
 	webhook_verify /webhook/whatsapp* meta {
-		secret       {env.META_APP_SECRET}
+		secret {env.META_APP_SECRET}
 		verify_token {env.META_VERIFY_TOKEN}
 	}
 	reverse_proxy app:3000

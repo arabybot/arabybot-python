@@ -21,7 +21,7 @@ func parseCaddyfile(h httpcaddyfile.Helper) (caddyhttp.MiddlewareHandler, error)
 // UnmarshalCaddyfile reads the directive:
 //
 //	webhook_verify [<matcher>] [meta|github|arabybot] {
-//		secret       <keys...>
+//		secret <keys...>
 //		verify_token <token>
 //		max_size     <size>
 //		max_age      <duration>
