@@ -1,0 +1,68 @@
+Please ensure that the following are addressed for quick review process:
+⚠ app/desk.js::29: 'client' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/desk.js::34: 'open' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/desk.js::37: Expected rejection to be handled.
+⚠ app/desk.js::39: 'open' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/panel.js::14: 'text' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/panel.js::97: 'pending' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/panel.js::101: Function 'send' has a complexity of 8. Maximum allowed is 7.
+⚠ app/panel.js::120: 'missing' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/panel.js::126: 'missing' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/panel.js::140: 'pending' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/panel.js::157: Function has a complexity of 9. Maximum allowed is 7.
+⚠ app/panel.js::199: 'templates' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/panel.js::199: Function has a complexity of 8. Maximum allowed is 7.
+⚠ app/panel.js::227: 'T' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/panel.js::227: 'ticket' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/panel.js::244: 'ticket' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/panel.js::244: 'pending' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/panel.js::244: 'sent' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/panel.js::255: 'T' declared and assigned in different scopes. Possible asynchronous race condition.
+
+FDK Unit Test Runner
+Found 1 script(s) in manifest.json:
+
+  1. fdk-unit-test: vitest run --coverage
+
+Running unit tests using npm
+Total scripts: 1
+
+[1/1] Executing: fdk-unit-test
+
+> fdk-unit-test
+> vitest run --coverage
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/runner/work/arabybot-python/app[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+ [32m✓[39m tests/app.test.js [2m([22m[2m11 tests[22m[2m)[22m[32m 126[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+[2m   Start at [22m 03:14:26
+[2m   Duration [22m 599ms[2m (transform 30ms, setup 0ms, import 27ms, tests 126ms, environment 270ms)[22m
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+------------|---------|----------|---------|---------|-------------------
+File        | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+------------|---------|----------|---------|---------|-------------------
+All files   |   96.97 |    81.21 |   95.23 |    99.5 |                   
+ desk.js    |   97.22 |    76.92 |   88.23 |     100 | 13-32             
+ panel.js   |   96.93 |    82.01 |   97.82 |   99.42 | 223               
+ strings.js |     100 |      100 |     100 |     100 |                   
+------------|---------|----------|---------|---------|-------------------
+
+All unit tests completed successfully!
+
+
+=== Unit Test Coverage Summary ===
+
+=============================== Coverage summary ===============================
+Statements   : 96.97% ( 289/298 )
+Branches     : 81.21% ( 134/165 )
+Functions    : 95.23% ( 60/63 )
+Lines        : 99.5% ( 200/201 )
+================================================================================
+
+Please find the detailed coverage report at /home/runner/work/arabybot-python/app/coverage/unit/index.html

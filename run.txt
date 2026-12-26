@@ -1,0 +1,42 @@
+Please ensure that the following are addressed for quick review process:
+⚠ app/desk.js::29: 'client' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/desk.js::34: 'open' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/desk.js::37: Expected rejection to be handled.
+⚠ app/desk.js::39: 'open' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/panel.js::14: 'text' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/panel.js::97: 'pending' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/panel.js::101: Function 'send' has a complexity of 8. Maximum allowed is 7.
+⚠ app/panel.js::120: 'missing' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/panel.js::126: 'missing' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/panel.js::140: 'pending' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/panel.js::157: Function has a complexity of 9. Maximum allowed is 7.
+⚠ app/panel.js::199: 'templates' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/panel.js::199: Function has a complexity of 8. Maximum allowed is 7.
+⚠ app/panel.js::227: 'T' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/panel.js::227: 'ticket' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/panel.js::244: 'ticket' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/panel.js::244: 'pending' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/panel.js::244: 'sent' declared and assigned in different scopes. Possible asynchronous race condition.
+⚠ app/panel.js::255: 'T' declared and assigned in different scopes. Possible asynchronous race condition.
+
+Starting local testing server at http://*:10001/    
+Append 'dev=true' to your current host URL to start testing    
+     
+e.g:     
+  https://domain.freshdesk.com/a/tickets/1?dev=true
+
+Quit the server with Control-C.
+
+To test the installation page, visit - http://localhost:10001/custom_configs
+
+=== Local Simulation Coverage Summary ===
+
+=============================== Coverage summary ===============================
+Statements   : 94.63% ( 282/298 )
+Branches     : 79.39% ( 131/165 )
+Functions    : 92.06% ( 58/63 )
+Lines        : 97.51% ( 196/201 )
+================================================================================
+
+Please find the detailed coverage report at /home/runner/work/arabybot-python/app/coverage/index.html
+exit 0

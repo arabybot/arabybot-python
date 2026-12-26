@@ -1,0 +1,41 @@
+.:
+total 464
+drwxr-xr-x 10 runner runner   4096 Dec 26 03:14 .
+drwxr-xr-x  5 runner runner   4096 Dec 26 03:14 ..
+drwxr-xr-x  3 runner runner   4096 Dec 26 03:14 .fdk
+-rw-r--r--  1 runner runner 340110 Dec 26 03:14 .report.json
+-rw-r--r--  1 runner runner   1121 Dec 26 03:14 README.md
+drwxr-xr-x  2 runner runner   4096 Dec 26 03:14 app
+drwxr-xr-x  2 runner runner   4096 Dec 26 03:14 config
+drwxr-xr-x  3 runner runner   4096 Dec 26 03:14 coverage
+drwxr-xr-x  2 runner runner   4096 Dec 26 03:14 dist
+drwxr-xr-x  2 runner runner   4096 Dec 26 03:14 log
+-rw-r--r--  1 runner runner    495 Dec 26 03:14 manifest.json
+drwxr-xr-x 89 runner runner   4096 Dec 26 03:14 node_modules
+-rw-r--r--  1 runner runner  70520 Dec 26 03:14 package-lock.json
+-rw-r--r--  1 runner runner    260 Dec 26 03:14 package.json
+drwxr-xr-x  2 runner runner   4096 Dec 26 03:14 tests
+-rw-r--r--  1 runner runner    243 Dec 26 03:14 vitest.config.js
+
+coverage:
+total 148
+drwxr-xr-x  3 runner runner  4096 Dec 26 03:14 .
+drwxr-xr-x 10 runner runner  4096 Dec 26 03:14 ..
+-rw-r--r--  1 runner runner  5394 Dec 26 03:14 base.css
+-rw-r--r--  1 runner runner  2655 Dec 26 03:14 block-navigation.js
+-rw-r--r--  1 runner runner 11353 Dec 26 03:14 desk.js.html
+-rw-r--r--  1 runner runner   445 Dec 26 03:14 favicon.png
+-rw-r--r--  1 runner runner  5747 Dec 26 03:14 index.html
+-rw-r--r--  1 runner runner 40932 Dec 26 03:14 panel.js.html
+-rw-r--r--  1 runner runner   676 Dec 26 03:14 prettify.css
+-rw-r--r--  1 runner runner 17590 Dec 26 03:14 prettify.js
+-rw-r--r--  1 runner runner   138 Dec 26 03:14 sort-arrow-sprite.png
+-rw-r--r--  1 runner runner  6731 Dec 26 03:14 sorter.js
+-rw-r--r--  1 runner runner 22285 Dec 26 03:14 strings.js.html
+drwxr-xr-x  2 runner runner  4096 Dec 26 03:14 unit
+
+dist:
+total 36
+drwxr-xr-x  2 runner runner  4096 Dec 26 03:14 .
+drwxr-xr-x 10 runner runner  4096 Dec 26 03:14 ..
+-rw-r--r--  1 runner runner 26108 Dec 26 03:14 app.zip
