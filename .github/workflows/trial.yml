@@ -22,7 +22,7 @@ jobs:
           mkdir -p ../out
           name="php${{ matrix.php }}-$(echo "${{ matrix.versions }}${{ matrix.db }}" | tr -cd 'a-z0-9.')"
           rm -rf .github/workflows/trial.yml
-          bash .trial/run.sh > "../out/$name.txt" 2>&1; echo "exit $?" >> "../out/$name.txt"
+          bash .trial/run.sh > "../out/$name.txt" 2>&1 || echo "exit $?" >> "../out/$name.txt"
           mv ../out ./out-files; echo "NAME=$name" >> "$GITHUB_ENV"
       - uses: actions/upload-artifact@v4
         with: { name: "${{ env.NAME }}", path: out-files }
