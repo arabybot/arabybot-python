@@ -1,0 +1,44 @@
+name: Penpot trial
+on:
+  push:
+    branches: [penpot-trial]
+permissions:
+  contents: write
+jobs:
+  penpot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - name: Browser
+        run: mkdir -p /tmp/pw ../out && cd /tmp/pw && npm init -y >/dev/null && npm install playwright typescript @penpot/plugin-types > /dev/null 2>&1 && npx playwright install --with-deps chromium > ../pwi.txt 2>&1
+      - name: Penpot from its own compose file
+        run: |
+          set +e
+          mkdir -p /tmp/penpot && cd /tmp/penpot
+          curl -s -o docker-compose.yaml https://raw.githubusercontent.com/penpot/penpot/main/docker/images/docker-compose.yaml
+          export PENPOT_VERSION=2.20
+          docker compose -p penpot up -d > up.txt 2>&1
+          for i in $(seq 90); do curl -s -o /dev/null -f http://localhost:9001/ && curl -s -o /dev/null -w '%{http_code}' http://localhost:9001/readyz | grep -q 200 && break; sleep 2; done
+          docker compose -p penpot ps > ps.txt 2>&1
+          for i in $(seq 40); do docker compose -p penpot exec -T penpot-backend python3 manage.py create-profile -e designer@example.com -n Designer -p "sample-pass-1" --skip-tutorial --skip-walkthrough > profile.txt 2>&1 && break; sleep 3; done
+          cp up.txt ps.txt profile.txt $GITHUB_WORKSPACE/../out/
+          true
+      - name: Scenario
+        run: |
+          set +e
+          S=$(cut -d' ' -f1 SCENARIO)
+          cp -r harness/* /tmp/pw/
+          (node harness/serve.mjs > ../out/serve.txt 2>&1 &)
+          sleep 1
+          cd /tmp/pw && ROOT=$GITHUB_WORKSPACE OUT=$GITHUB_WORKSPACE/../out timeout 900 node $S.mjs > $GITHUB_WORKSPACE/../out/run.txt 2>&1
+          echo "exit $?" >> $GITHUB_WORKSPACE/../out/run.txt
+          true
+      - name: Report
+        if: always()
+        run: |
+          cd ../out && echo "$GITHUB_SHA" > sha && git init -q -b penpot-trial-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" penpot-trial-report
