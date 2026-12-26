@@ -1,0 +1,61 @@
+#joplin-plugin-content-root, #joplin-plugin-content { height: 100vh; }
+
+#arabic-search {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+  color: var(--joplin-color);
+  background: var(--joplin-background-color);
+}
+
+#arabic-search .top { display: flex; gap: 6px; padding: 10px 10px 0; }
+
+#arabic-search #typed {
+  flex: 1;
+  min-width: 0;
+  height: 32px;
+  padding: 0 8px;
+  box-sizing: border-box;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid var(--joplin-color-faded);
+  border-radius: 3px;
+}
+
+#arabic-search #close {
+  width: 32px;
+  height: 32px;
+  font-size: 20px;
+  line-height: 1;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+#arabic-search #status { margin: 0; padding: 8px 10px; line-height: 1.5; color: var(--joplin-color-faded); }
+
+#arabic-search #found { flex: 1; min-height: 0; margin: 0; padding: 0; overflow-y: auto; list-style: none; }
+
+#arabic-search #found button {
+  display: block;
+  width: 100%;
+  padding: 9px 10px;
+  font: inherit;
+  text-align: start;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--joplin-divider-color);
+  cursor: pointer;
+}
+
+#arabic-search button:hover, #arabic-search #found button:focus { background: var(--joplin-background-color-hover3, var(--joplin-selected-color)); }
+#arabic-search :focus-visible { outline: 2px solid var(--joplin-url-color); outline-offset: -2px; }
+#arabic-search .title, #arabic-search .line, #arabic-search .where { display: block; line-height: 1.6; overflow-wrap: anywhere; }
+#arabic-search .title { font-weight: bold; }
+#arabic-search .where { display: flex; justify-content: space-between; gap: 10px; color: var(--joplin-color-faded); }
+#arabic-search mark { color: var(--joplin-search-marker-color); background: var(--joplin-search-marker-background-color); border-radius: 2px; }

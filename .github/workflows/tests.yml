@@ -1,0 +1,41 @@
+name: trial
+on:
+  push:
+    branches: [infra-jpab]
+permissions:
+  contents: write
+jobs:
+  desktop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        joplin: ['3.7.27', '3.0.15']
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - run: |
+          mkdir -p report
+          curl -sSfL -o "$RUNNER_TEMP/Joplin.AppImage" "https://github.com/laurent22/joplin/releases/download/v${{ matrix.joplin }}/Joplin-${{ matrix.joplin }}.AppImage"
+          chmod +x "$RUNNER_TEMP/Joplin.AppImage"; cd "$RUNNER_TEMP"; ./Joplin.AppImage --appimage-extract > /dev/null; ls squashfs-root | head -40
+          sudo apt-get install -y -qq fonts-noto-core xvfb > /dev/null
+      - run: npm install --silent --no-audit --no-fund && npm run dist && npm test 2>&1 | tee report/unit.txt | tail -12
+      - run: |
+          set +e
+          xvfb-run -a -s "-screen 0 1280x800x24" node test/joplin.mjs "$RUNNER_TEMP/squashfs-root/AppRun" report > report/joplin.txt 2>&1
+          echo "${{ matrix.joplin }} exit $?" >> report/joplin.txt; cat report/joplin.txt; \cp publish/* report/
+      - uses: actions/upload-artifact@v5
+        with: { name: "r-${{ matrix.joplin }}", path: report }
+  report:
+    needs: desktop
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v5
+        with: { path: out }
+      - run: |
+          cd out; for d in r-*; do mv "$d" "${d#r-}"; done; cat */joplin.txt > sum.txt; echo "${{ github.sha }}" > sha
+          git init -q -b infra-jpab-report; git add -A; git -c user.name=t -c user.email=t@example.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" infra-jpab-report

@@ -1,0 +1,28 @@
+{
+	"manifest_version": 1,
+	"id": "com.arabybot.joplin.arabic-search",
+	"app_min_version": "3.0",
+	"version": "1.0.0",
+	"name": "Arabic Search",
+	"description": "Finds notes in Arabic however the word was typed: any spelling of hamza, teh marbuta and alef maksura, with or without vowel signs, in Franco (kahraba), or on the wrong keyboard language.",
+	"author": "ArabyBot",
+	"homepage_url": "https://arabybot.com/integrations/joplin",
+	"repository_url": "https://github.com/arabybot/joplin-plugin-arabic-search",
+	"keywords": [
+		"arabic",
+		"search",
+		"franco",
+		"arabizi",
+		"rtl"
+	],
+	"categories": [
+		"search"
+	],
+	"platforms": [
+		"desktop"
+	],
+	"screenshots": [],
+	"icons": {},
+	"_publish_hash": "sha256:4c6aed6215d69c5876e2a5319e621133d5f686e9bd5f67d9c70519fb7f1b2f2c",
+	"_publish_commit": ""
+}
