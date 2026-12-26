@@ -3,6 +3,7 @@ on: push
 permissions: {contents: write}
 jobs:
   port:
+    timeout-minutes: 40
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -27,10 +28,10 @@ jobs:
           { echo "macOS $(sw_vers -productVersion) $(sw_vers -buildVersion) $(uname -m)"; xcodebuild -version; port version; } > "$O/system.txt" 2>&1
           for p in $(cd tree && ls -d */* | cut -d/ -f2); do
             port lint --nitpick "$p" > "$O/$p.lint.txt" 2>&1
-            sudo port -N install "depof:$p" > "$O/$p.deps.txt" 2>&1; echo "exit $?" >> "$O/$p.deps.txt"
-            sudo port -vs install "$p" > "$O/$p.install.txt" 2>&1; echo "exit $?" >> "$O/$p.install.txt"
+            sudo port -N install "depof:$p" < /dev/null > "$O/$p.deps.txt" 2>&1; echo "exit $?" >> "$O/$p.deps.txt"
+            sudo port -N -vs install "$p" < /dev/null > "$O/$p.install.txt" 2>&1; echo "exit $?" >> "$O/$p.install.txt"
             port contents "$p" > "$O/$p.contents.txt" 2>&1
-            sudo port test "$p" > "$O/$p.test.txt" 2>&1; echo "exit $?" >> "$O/$p.test.txt"
+            sudo port -N test "$p" < /dev/null > "$O/$p.test.txt" 2>&1; echo "exit $?" >> "$O/$p.test.txt"
           done
           bash use.sh > "$O/use.txt" 2>&1; echo "exit $?" >> "$O/use.txt"
           true
