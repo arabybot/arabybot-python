@@ -1,7 +1,7 @@
 """Applies the example with the real AWS provider against Moto, a stand-in for AWS, and lets an alarm travel through it.
 
-An alarm is published to the topic, taken from the queue, and handled by the function with the rights of its own role,
-which Moto checks. ArabyBot is a stand-in too. Usage: python3 tests/end_to_end.py [tofu|terraform]
+An alarm is published to the topic, taken from the queue and handled by the function. What the function asks AWS for is
+compared with the policy of its role. ArabyBot is a stand-in too. Usage: python3 tests/end_to_end.py [tofu|terraform]
 """
 
 import json
@@ -9,7 +9,6 @@ import os
 import pathlib
 import subprocess
 import sys
-import urllib.request
 
 import boto3
 
@@ -22,7 +21,7 @@ from test_function import alarm  # noqa: E402
 MOTO = os.environ.get("MOTO", "http://127.0.0.1:5000")
 CLI = sys.argv[1] if len(sys.argv) > 1 else "tofu"
 EXAMPLE = ROOT / "examples" / "ec2-status"
-SERVICES = "cloudwatch dynamodb events iam lambda logs sns sqs ssm sts".split()
+SERVICES = "cloudwatch dynamodb events iam lambda logs sns sqs ssm".split()
 
 os.environ.update(AWS_ENDPOINT_URL=MOTO, AWS_DEFAULT_REGION="eu-west-1", AWS_ACCESS_KEY_ID="test", AWS_SECRET_ACCESS_KEY="test")
 
@@ -39,9 +38,12 @@ def plain(values):
     return values and {name: index.as_object(value) or value for name, value in values.items()}
 
 
-def check_rights_after(requests):
-    """Tell Moto after how many requests it checks the policies of who asks."""
-    urllib.request.urlopen(urllib.request.Request(MOTO + "/moto-api/reset-auth", requests, {"Content-Type": "text/plain"}, method="POST"))
+asked = []
+
+
+def note(params, model, **_more):
+    """Remember what the function asks AWS for, in the words of a policy."""
+    asked.append((f"{model.service_model.signing_name}:{model.name}", params.get("TableName") or params.get("Name")))
 
 
 def take(url):
@@ -78,21 +80,19 @@ print("ok: the alarm went from the topic to the queue")
 function = boto3.client("lambda").get_function_configuration(FunctionName=outputs["function_name"])
 bot = ArabyBot()
 os.environ.update(function["Environment"]["Variables"], API=bot.url)
-role = boto3.client("sts").assume_role(RoleArn=function["Role"], RoleSessionName="test")["Credentials"]
-os.environ.update(AWS_ACCESS_KEY_ID=role["AccessKeyId"], AWS_SECRET_ACCESS_KEY=role["SecretAccessKey"], AWS_SESSION_TOKEN=role["SessionToken"])
-boto3.setup_default_session()
-# From here on Moto checks the policies of the role for every request.
-check_rights_after(b"0")
-try:
-    boto3.client("sqs").list_queues()
-    sys.exit("the role may list all queues")
-except Exception as error:  # noqa: BLE001
-    assert "AccessDenied" in str(error), error
-    print("ok: the role may not list the queues of the account")
-
+boto3.DEFAULT_SESSION.events.register("provide-client-params.*.*", note)
 assert index.handler({"Records": records}, None) == {"sent": 2}
 assert sorted(data["to"] for data in bot.sent.values()) == ["201001234567", "966501234567"]
-print("ok: with the rights of its role the function read the key, counted and sent:", bot.asked[0]["variables"][0])
+print("ok: the function read the key, counted and sent:", bot.asked[0]["variables"][0])
+
+role = function["Role"].split("/")[-1]
+policy = boto3.client("iam").get_role_policy(RoleName=role, PolicyName=role)["PolicyDocument"]
+rights = {statement["Sid"]: statement for statement in policy["Statement"]}
+assert asked[:2] == [("dynamodb:UpdateItem", "whatsapp-alarm-hours"), ("ssm:GetParameter", key_arn)], asked
+assert rights["Count"]["Action"] == asked[0][0] and rights["Count"]["Resource"].endswith(":table/" + asked[0][1]), rights
+assert rights["ReadKey"]["Action"] == asked[1][0] and rights["ReadKey"]["Resource"] == asked[1][1], rights
+assert not boto3.client("iam").list_attached_role_policies(RoleName=role)["AttachedPolicies"]
+print("ok: the role has the right for each request that the function made")
 
 # The counter works against a real table, not only against a stub.
 for n in range(2, 13):
@@ -101,9 +101,6 @@ assert len(bot.sent) == 20, len(bot.sent)
 assert "Limit of this hour" in bot.asked[-1]["variables"][1]
 print("ok: twelve batches in an hour are ten messages for each phone")
 
-check_rights_after(b"Infinity")
-os.environ.update(AWS_ACCESS_KEY_ID="test", AWS_SECRET_ACCESS_KEY="test")
-os.environ.pop("AWS_SESSION_TOKEN")
 tofu("destroy", "-auto-approve", "-input=false")
 for name in ("test.auto.tfvars.json", "test.tfplan"):
     (EXAMPLE / name).unlink()

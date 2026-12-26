@@ -137,8 +137,8 @@ What is tested, on every push:
 
 - The function alone: 18 tests with a stand-in for ArabyBot and boto3's own stubs, which check each request against the shape of the AWS API.
 - The module: `tofu test` and `terraform test` with a mocked provider, wrong input included.
-- Both together: `tests/end_to_end.py` applies the example with the real AWS provider to [Moto](https://github.com/getmoto/moto), a stand-in for AWS. It looks for the key in the state, publishes alarms to the topic, takes them from the queue, and runs the function with nothing but the rights of its role.
+- Both together: `tests/end_to_end.py` applies the example with the real AWS provider to [Moto](https://github.com/getmoto/moto), a stand-in for AWS. It looks for the key in the state, publishes alarms to the topic, takes them from the queue, runs the function on them, and compares every request it makes to AWS with the policy of its role.
 
-What is not tested: the module was not applied to a real AWS account. Three things therefore rest on the documentation of AWS and not on a test: that CloudWatch publishes to the topic, that Lambda collects the messages for `group_seconds`, and that the failed ones come back three minutes later. Publish the test message above before you rely on it, and [open an issue](https://github.com/arabybot/terraform-aws-whatsapp-alarm/issues) if something differs.
+What is not tested: the module was not applied to a real AWS account. Four things therefore rest on the documentation of AWS and not on a test: that CloudWatch publishes to the topic, that Lambda collects the messages for `group_seconds`, that the failed ones come back three minutes later, and that IAM reads the policies the way we do. Publish the test message above before you rely on it, and [open an issue](https://github.com/arabybot/terraform-aws-whatsapp-alarm/issues) if something differs.
 
 Made by [ArabyBot](https://arabybot.com/developers?lang=en), WhatsApp for business teams. MIT licence. Not affiliated with Amazon Web Services or with WhatsApp.
