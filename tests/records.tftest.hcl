@@ -140,8 +140,8 @@ run "dkim_forms" {
   }
 
   assert {
-    condition     = join(" ", [for part in regexall("\"([^\"]*)\"", output.records["dkim/pem"].content) : length(part[0])]) == "255 88" && replace(output.records["dkim/pem"].content, "\" \"", "") == "\"v=DKIM1; k=rsa; p=${join("", [for i in range(80) : "Ab1+"])}QAB=\""
-    error_message = "The PEM key should be one key again, in strings of 255 and 88 bytes: ${output.records["dkim/pem"].content}"
+    condition     = join(" ", [for part in regexall("\"([^\"]*)\"", output.records["dkim/pem"].content) : length(part[0])]) == "255 87" && replace(output.records["dkim/pem"].content, "\" \"", "") == "\"v=DKIM1; k=rsa; p=${join("", [for i in range(80) : "Ab1+"])}QAB=\""
+    error_message = "The PEM key should be one key again, in strings of 255 and 87 bytes: ${output.records["dkim/pem"].content}"
   }
 }
 
