@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--head-->
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <script>
+      // Before the first paint, so that a dark page never flashes white.
+      ;(function () {
+        var saved
+        try {
+          saved = localStorage.getItem("theme")
+        } catch (e) {}
+        var dark = saved
+          ? saved === "dark"
+          : matchMedia("(prefers-color-scheme: dark)").matches
+        document.documentElement.classList.toggle("dark", dark)
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="app"><!--app--></div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

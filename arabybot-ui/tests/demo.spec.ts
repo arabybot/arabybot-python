@@ -30,9 +30,18 @@ for (const [lang, path] of Object.entries(PAGES)) {
         for (const narrow of [width, 360, 320]) {
           await page.setViewportSize({ width: narrow, height: 900 })
           const over = await page.evaluate(
-            () => document.documentElement.scrollWidth - document.documentElement.clientWidth
+            () =>
+              document.documentElement.scrollWidth > document.documentElement.clientWidth
+                ? [...document.querySelectorAll("body *")]
+                    .filter((one) => {
+                      const { left, right } = one.getBoundingClientRect()
+                      return right > innerWidth + 1 || left < -1
+                    })
+                    .slice(0, 5)
+                    .map((one) => `${one.tagName}.${one.getAttribute("class")}`)
+                : []
           )
-          expect(over, `${narrow} px`).toBeLessThanOrEqual(0)
+          expect(over, `${narrow} px`).toEqual([])
         }
         await page.setViewportSize({ width, height: 900 })
         const { violations } = await new AxeBuilder({ page }).analyze()

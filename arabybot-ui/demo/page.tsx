@@ -76,7 +76,7 @@ export function Page({ lang }: { lang: PageLang }) {
       </header>
 
       <main className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="grid gap-x-16 gap-y-10 pt-8 pb-14 sm:pt-14 lg:grid-cols-[1.45fr_1fr]">
+        <div className="grid grid-cols-1 gap-x-16 gap-y-10 pt-8 pb-14 sm:pt-14 lg:grid-cols-[1.45fr_1fr]">
           <div>
             <h1 className="max-w-[16ch] text-[2.75rem] leading-[1.04] font-extrabold text-balance sm:text-6xl">
               {t.title}
@@ -154,7 +154,7 @@ export function Page({ lang }: { lang: PageLang }) {
           </Stage>
         </Section>
 
-        <section className="grid gap-x-16 gap-y-8 border-t py-14 lg:grid-cols-[1fr_1.45fr]">
+        <section className="grid grid-cols-1 gap-x-16 gap-y-8 border-t py-14 lg:grid-cols-[1fr_1.45fr]">
           <div>
             <h2 className="text-3xl font-extrabold">{t.helpers.title}</h2>
             <p className="mt-2 max-w-[44ch] text-muted-foreground">
@@ -184,9 +184,9 @@ export function Page({ lang }: { lang: PageLang }) {
           </ul>
         </section>
 
-        <section className="grid gap-x-16 gap-y-8 border-t py-14 lg:grid-cols-[1fr_1.45fr]">
+        <section className="grid grid-cols-1 gap-x-16 gap-y-8 border-t py-14 lg:grid-cols-[1fr_1.45fr]">
           <h2 className="text-3xl font-extrabold">{t.start.title}</h2>
-          <div className="grid gap-6">
+          <div className="grid min-w-0 grid-cols-1 gap-6">
             <ol className="grid list-decimal gap-3 ps-6 marker:font-bold marker:text-muted-foreground">
               {t.start.steps.map((step) => (
                 <li key={step} className="max-w-[64ch] ps-1">
@@ -301,7 +301,7 @@ function Stage({
     // phone they are one above the other, with the reader's language first.
     <div
       dir="ltr"
-      className="grid overflow-hidden rounded-xl border bg-(--stage) md:grid-cols-2"
+      className="grid grid-cols-1 overflow-hidden rounded-xl border bg-(--stage) md:grid-cols-2"
     >
       <div
         dir="ltr"
@@ -367,7 +367,7 @@ function Direction({ dir }: { dir: "ltr" | "rtl" }) {
 function TemplateDemo({ panel }: { panel: PanelLang }) {
   const [kind, setKind] = React.useState<"fine" | "broken">("fine")
   return (
-    <div className="grid gap-5">
+    <div className="grid grid-cols-1 gap-5">
       <TemplatePreview
         key={kind}
         locale={panel}
@@ -393,7 +393,7 @@ function WindowDemo({ panel }: { panel: PanelLang }) {
   }, [])
   const base = opened ?? Date.parse(NOW)
   return (
-    <div className="grid gap-8">
+    <div className="grid grid-cols-1 gap-8">
       {[4.79, 22.62, 26].map((hours) => (
         <WindowCountdown
           key={hours}
@@ -414,7 +414,7 @@ function PhoneDemo({ panel }: { panel: PanelLang }) {
   const [round, setRound] = React.useState(0)
   const [value, setValue] = React.useState("+201001234567")
   return (
-    <div className="grid gap-5">
+    <div className="grid grid-cols-1 gap-5">
       <div className="grid gap-2">
         <label htmlFor={id} className="text-sm font-bold">
           {PANEL[panel].phone}
@@ -460,7 +460,7 @@ function OtpDemo({ panel }: { panel: PanelLang }) {
   const id = React.useId()
   const [code, setCode] = React.useState("4829")
   return (
-    <div className="grid gap-5">
+    <div className="grid grid-cols-1 gap-5">
       <div className="grid justify-items-start gap-2">
         <label htmlFor={id} className="text-sm font-bold">
           {PANEL[panel].code}
@@ -493,7 +493,7 @@ const pause = (ms: number) => new Promise((done) => setTimeout(done, ms))
 
 function VerifyDemo({ panel }: { panel: PanelLang }) {
   return (
-    <div className="grid gap-5">
+    <div className="grid grid-cols-1 gap-5">
       <VerifyPhone
         locale={panel}
         digits={panel === "ar" ? "arab" : "latn"}
@@ -519,7 +519,7 @@ function ButtonDemo({ panel }: { panel: PanelLang }) {
   }
   const shared = { locale: panel, onClick: stay } as const
   return (
-    <div className="grid gap-5">
+    <div className="grid grid-cols-1 gap-5">
       <div className="flex flex-wrap gap-2.5">
         <ChatButton {...link} {...shared} tone="channel" />
         <ChatButton {...shared} channel="messenger" to="your.page" tone="channel" />
