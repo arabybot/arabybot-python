@@ -43,6 +43,12 @@ for project in vite-radix-rtl vite-base vite-aria next-radix; do
   CONFIG=.; [ -f tsconfig.app.json ] && CONFIG=tsconfig.app.json
   if npx tsc --noEmit -p "$CONFIG" > "$OUT/$project-tsc.txt" 2>&1; then say "$project: types ok"; else say "$project: types FAILED"; FAILED=1; fi
   if npm run build > "$OUT/$project-build.txt" 2>&1; then say "$project: build ok"; else say "$project: build FAILED"; FAILED=1; fi
+  # PICTURES=1 also takes a picture of the page in the plain shadcn/ui theme.
+  if [ -n "${PICTURES:-}" ] && [ "$template" = vite ]; then
+    npx vite preview --port 4300 > /dev/null 2>&1 & PREVIEW=$!
+    (cd "$HERE" && npx playwright screenshot --wait-for-timeout 2500 --viewport-size 820,900 --full-page http://localhost:4300 "$OUT/$project.png" > /dev/null 2>&1)
+    kill $PREVIEW
+  fi
   if npx eslint . > "$OUT/$project-eslint.txt" 2>&1; then say "$project: eslint ok"; else say "$project: eslint has remarks"; fi
   git ls-files -o -c --exclude-standard | grep -E "components|lib/|hooks/" > "$OUT/$project-files.txt"
 done
