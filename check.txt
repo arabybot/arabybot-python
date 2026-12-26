@@ -1,0 +1,9 @@
+Installing MegaLinter 10.2.0.post0.dev20261226225452 in /home/runner/.megalinter/core/10.2.0.post0.dev20261226225452 ...
+https://raw.githubusercontent.com/arabyhost/dns-zone-check/9c43f8f968b7c6a7eb16f4b9f2359b2a79f2df79/mega-linter-plugin-dns-zone-check/dns-zone-check.megalinter-descriptor.yml: ok
+  [recommended] Native lock shipped next to the descriptor (`<name>.megalinter-native-lock.json`), for verified native installs
+  [recommended] DNS_ZONE_CHECK: Inline disable documentation URL (`linter_rules_inline_disable_url`)
+  [recommended] DNS_ZONE_CHECK: Ignore file documentation URL (`linter_rules_ignore_config_url`)
+  [recommended] DNS_ZONE_CHECK: Icon (`linter_icon_png_url`)
+  [recommended] DNS_ZONE_CHECK: IDE extensions (`ide`)
+  [recommended] DNS_ZONE_CHECK: Default configuration file (`config_file_name`)
+  [recommended] DNS_ZONE_CHECK: Test fixtures (`test_folder`)

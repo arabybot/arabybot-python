@@ -1,0 +1,32 @@
+check exit 0
+good exit 0
+bad exit 1 (1 is right)
+Installing MegaLinter 10.2.0.post0.dev20261226225452 in /home/runner/.megalinter/core/10.2.0.post0.dev20261226225452 ...
+https://raw.githubusercontent.com/arabyhost/dns-zone-check/9c43f8f968b7c6a7eb16f4b9f2359b2a79f2df79/mega-linter-plugin-dns-zone-check/dns-zone-check.megalinter-descriptor.yml: ok
+  [recommended] Native lock shipped next to the descriptor (`<name>.megalinter-native-lock.json`), for verified native installs
+  [recommended] DNS_ZONE_CHECK: Inline disable documentation URL (`linter_rules_inline_disable_url`)
+  [recommended] DNS_ZONE_CHECK: Ignore file documentation URL (`linter_rules_ignore_config_url`)
+  [recommended] DNS_ZONE_CHECK: Icon (`linter_icon_png_url`)
+  [recommended] DNS_ZONE_CHECK: IDE extensions (`ide`)
+  [recommended] DNS_ZONE_CHECK: Default configuration file (`config_file_name`)
+  [recommended] DNS_ZONE_CHECK: Test fixtures (`test_folder`)
+- Command: [dns-zone-check bad.zone good.zone]
+--Error detail:
+bad.zone:5:8: error: A name with a CNAME can have no other record, and this one also has A.
+
+
+
++----SUMMARY-+----------------+---------------+-------+-------+--------+------------+----------+--------------+
+| Descriptor | Linter         | Mode          | Files | Fixed | Errors | Max errors | Warnings | Elapsed time |
++------------+----------------+---------------+-------+-------+--------+------------+----------+--------------+
+| ❌ DNS      | dns-zone-check | list_of_files |     2 |       |      1 |            |        0 | 0.03s        |
++------------+----------------+---------------+-------+-------+--------+------------+----------+--------------+
+
+[34mYour project could benefit from a custom flavor, which would allow you to run only the linters you need, and thus improve runtime performances. (Skip this info by defining `FLAVOR_SUGGESTIONS: false`)
+[0m- Documentation: https://megalinter.io/10.2.0/custom-flavors/
+- Command: `npx mega-linter-runner@10.2.0 --custom-flavor-setup --custom-flavor-linters DNS_ZONE_CHECK`
+
+[Updated Sources Reporter] No source file has been formatted or fixed
+[31m❌ Error(s) have been found during linting[0m
+To disable linters or customize their checks, you can use a .mega-linter.yml file at the root of your repository
+More info at https://megalinter.io/10.2.0/configuration/

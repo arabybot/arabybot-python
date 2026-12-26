@@ -1,0 +1,181 @@
+Unable to find image 'ghcr.io/oxsecurity/megalinter-ci_light:v10' locally
+v10: Pulling from oxsecurity/megalinter-ci_light
+7b229517ed22: Pulling fs layer
+6e039175c5c5: Pulling fs layer
+495b68a3ca2a: Pulling fs layer
+49990e3af071: Pulling fs layer
+006a61d8b8da: Pulling fs layer
+21a73207b3c2: Pulling fs layer
+a36333f80af0: Pulling fs layer
+b76b94bf0a70: Pulling fs layer
+cbff79046abc: Pulling fs layer
+b8c8e17c3768: Pulling fs layer
+21bdb5978ae7: Pulling fs layer
+8de10edc72b8: Pulling fs layer
+42992db4c4d0: Pulling fs layer
+63bafd0df110: Pulling fs layer
+92853da33f55: Pulling fs layer
+d2ce99d3e150: Pulling fs layer
+10ae845d6179: Pulling fs layer
+895f90d405f6: Pulling fs layer
+1feeace090ef: Pulling fs layer
+1c360f5a8573: Pulling fs layer
+795c793ed831: Pulling fs layer
+9c57f125d6bd: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+c1f8aaf64080: Pulling fs layer
+5bb7d4972784: Pulling fs layer
+c8ba124cd0e5: Pulling fs layer
+7b671bb47574: Pulling fs layer
+ca39c87996c8: Pulling fs layer
+133de09091b7: Pulling fs layer
+98b6687b08de: Pulling fs layer
+5e6218a9294f: Pulling fs layer
+4f4fb700ef54: Already exists
+7b229517ed22: Download complete
+b8c8e17c3768: Download complete
+495b68a3ca2a: Download complete
+b76b94bf0a70: Download complete
+6e039175c5c5: Download complete
+7b229517ed22: Pull complete
+21bdb5978ae7: Download complete
+63bafd0df110: Download complete
+7b671bb47574: Download complete
+10ae845d6179: Download complete
+5bb7d4972784: Download complete
+a36333f80af0: Download complete
+9c57f125d6bd: Download complete
+ca39c87996c8: Download complete
+133de09091b7: Download complete
+92853da33f55: Download complete
+795c793ed831: Download complete
+5e6218a9294f: Download complete
+006a61d8b8da: Download complete
+1feeace090ef: Download complete
+c1f8aaf64080: Download complete
+b8c8e17c3768: Pull complete
+21a73207b3c2: Download complete
+42992db4c4d0: Download complete
+98b6687b08de: Download complete
+cbff79046abc: Download complete
+d2ce99d3e150: Download complete
+1c360f5a8573: Download complete
+49990e3af071: Download complete
+6e039175c5c5: Pull complete
+21a73207b3c2: Pull complete
+c1f8aaf64080: Pull complete
+cbff79046abc: Pull complete
+895f90d405f6: Download complete
+8de10edc72b8: Download complete
+c8ba124cd0e5: Download complete
+8de10edc72b8: Pull complete
+63bafd0df110: Pull complete
+92853da33f55: Pull complete
+1feeace090ef: Pull complete
+a36333f80af0: Pull complete
+006a61d8b8da: Pull complete
+42992db4c4d0: Pull complete
+d2ce99d3e150: Pull complete
+1c360f5a8573: Pull complete
+98b6687b08de: Pull complete
+5bb7d4972784: Pull complete
+5e6218a9294f: Pull complete
+49990e3af071: Pull complete
+c8ba124cd0e5: Pull complete
+b76b94bf0a70: Pull complete
+21bdb5978ae7: Pull complete
+895f90d405f6: Pull complete
+133de09091b7: Pull complete
+7b671bb47574: Pull complete
+10ae845d6179: Pull complete
+9c57f125d6bd: Pull complete
+ca39c87996c8: Pull complete
+795c793ed831: Pull complete
+4f4fb700ef54: Pull complete
+495b68a3ca2a: Pull complete
+Digest: sha256:c8a03e7c1aa68460ae7cf5f943447f5ccb51410f400d394b96e085e8d49e7cb8
+Status: Downloaded newer image for ghcr.io/oxsecurity/megalinter-ci_light:v10
+Setting git safe.directory DEFAULT_WORKSPACE: /tmp/lint ...
+Setting git safe.directory default: /github/workspace ...
+Setting git safe.directory to /tmp/lint ...
+[MegaLinter init] ONE-SHOT RUN
+[config] /tmp/lint/.mega-linter.yml + Environment variables
+
+    .:oool'                                  ,looo;                           
+    .xNXNXl                                 .dXNNXo.                          
+     lXXXX0c.                              'oKXXN0;                           
+     .oKNXNX0kxdddddddoc,.    .;lodddddddxk0XXXX0c                            
+      .:kKXXXXXXXXXXXXNXX0dllx0XXXXXXXXXXXXXXXKd,                             
+        .,cdkOOOOOOOO0KXXXXXXXXXXK0OOOOOOOkxo:'                               
+                      'ckKXNNNXkc'                                            
+              ':::::;.  .c0XX0l.  .;::::;.                                    
+              'xXXXXXx'   :kx:   ;OXXXXKd.                                    
+               .dKNNXXO;   ..   :0XXXXKl.                                     
+                .lKXXXX0:     .lKXXXX0:                                       
+                  :0XXXXKl.  .dXXXXXk,                                        
+                   ;kXXXXKd:cxXXXXXx'                                         
+                    'xXNXXXXXXXXXKo.                                          
+                     .oKXXXXNXXX0l.                                           
+                      .lKNNXNNXO:                                             
+                        ,looool'                                              
+
+==========================================================
+=============   MegaLinter, by OX.security   =============
+=========  https://ox.security?ref=megalinter  ===========
+==========================================================
+
+----------------------------------------------------------------------------------------------------
+------------------------------------ MegaLinter, by OX Security ------------------------------------
+----------------------------------------------------------------------------------------------------
+ - Image Creation Date: 2026-10-31T20:02:16Z
+ - Image Revision: f2fe8c1cba37091848df3e524066c8c23ef353ed
+ - Image Version: v10.2.0
+----------------------------------------------------------------------------------------------------
+The MegaLinter documentation can be found at:
+ - https://megalinter.io/10.2.0
+----------------------------------------------------------------------------------------------------
+MegaLinter initialization
+MegaLinter will analyze workspace [/tmp/lint]
+
+[Plugins] Loaded plugin descriptor /megalinter-descriptors/dns-zone-check.megalinter-descriptor.yml from https://raw.githubusercontent.com/arabyhost/dns-zone-check/9c43f8f968b7c6a7eb16f4b9f2359b2a79f2df79/mega-linter-plugin-dns-zone-check/dns-zone-check.megalinter-descriptor.yml
+[Plugins] Successful initialization of DNS plugins
+COFFEE_COFFEELINT has been disabled in MegaLinter for the following reason: CoffeeScript tooling is discontinued, and coffeelint can not honor EXCLUDED_DIRECTORIES (it has no exclusion option and only reads .coffeelintignore from its working directory). The linter will be removed in a future version
+GRAPHQL_GRAPHQL_SCHEMA_LINTER has been disabled in MegaLinter for the following reason: graphql-schema-linter is unmaintained (no release or commit since May 2022) and its peer dependency range pins graphql to ^15 or ^16, which blocks the whole GraphQL npm install from moving to graphql v17. Use GRAPHQL_BIOME to lint GraphQL files. The linter will be removed in a future version
+Skipped linters: ACTION_ACTIONLINT, ACTION_ZIZMOR, ANSIBLE_ANSIBLE_LINT, API_SPECTRAL, ARM_ARM_TTK, BASH_EXEC, BASH_SHELLCHECK, BASH_SHFMT, BICEP_BICEP_LINTER, CLOJURE_CLJSTYLE, CLOJURE_CLJ_KONDO, CLOUDFORMATION_CFN_LINT, COFFEE_COFFEELINT, COPYPASTE_JSCPD, CPP_CLANG_FORMAT, CPP_CPPCHECK, CPP_CPPLINT, CSHARP_CSHARPIER, CSHARP_DOTNET_FORMAT, CSHARP_ROSLYNATOR, CSS_BIOME, CSS_STYLELINT, C_CLANG_FORMAT, C_CPPCHECK, C_CPPLINT, DART_DARTANALYZER, DOCKERFILE_HADOLINT, EDITORCONFIG_EDITORCONFIG_CHECKER, ENV_DOTENV_LINTER, GHERKIN_GHERKIN_LINT, GO_GOLANGCI_LINT, GO_REVIVE, GRAPHQL_BIOME, GRAPHQL_GRAPHQL_SCHEMA_LINTER, GROOVY_NPM_GROOVY_LINT, HTML_DJLINT, HTML_HTMLHINT, JAVASCRIPT_BIOME, JAVASCRIPT_ES, JAVASCRIPT_PRETTIER, JAVASCRIPT_STANDARD, JAVA_CHECKSTYLE, JAVA_PMD, JSON_BIOME, JSON_JSONLINT, JSON_NPM_PACKAGE_JSON_LINT, JSON_PRETTIER, JSON_V8R, JSX_BIOME, JSX_ESLINT, KOTLIN_DETEKT, KOTLIN_KTLINT, KUBERNETES_HELM, KUBERNETES_KUBECONFORM, KUBERNETES_KUBESCAPE, LATEX_CHKTEX, LUA_LUACHECK, LUA_STYLUA, MARKDOWN_MARKDOWNLINT, MARKDOWN_MARKDOWN_TABLE_FORMATTER, MARKDOWN_RUMDL, PERL_PERLCRITIC, PHP_PHPCS, PHP_PHPCSFIXER, PHP_PHPLINT, PHP_PHPSTAN, PHP_PSALM, POWERSHELL_POWERSHELL, POWERSHELL_POWERSHELL_FORMATTER, PROTOBUF_PROTOLINT, PYTHON_BANDIT, PYTHON_BLACK, PYTHON_FLAKE8, PYTHON_ISORT, PYTHON_MYPY, PYTHON_NBQA_MYPY, PYTHON_PYLINT, PYTHON_PYRIGHT, PYTHON_RUFF, PYTHON_RUFF_FORMAT, RAKU_RAKU, REPOSITORY_BETTERLEAKS, REPOSITORY_CHECKOV, REPOSITORY_DEVSKIM, REPOSITORY_DUSTILOCK, REPOSITORY_GIT_DIFF, REPOSITORY_GRYPE, REPOSITORY_KINGFISHER, REPOSITORY_LS_LINT, REPOSITORY_OSV_SCANNER, REPOSITORY_SECRETLINT, REPOSITORY_SEMGREP, REPOSITORY_SYFT, REPOSITORY_TRIVY, REPOSITORY_TRIVY_SBOM, REPOSITORY_TRUFFLEHOG, ROBOTFRAMEWORK_ROBOCOP, RST_RSTCHECK, RST_RSTFMT, RST_RST_LINT, RUBY_RUBOCOP, RUST_CLIPPY, R_LINTR, SALESFORCE_CODE_ANALYZER_APEX, SALESFORCE_CODE_ANALYZER_APEXGURU, SALESFORCE_CODE_ANALYZER_AURA, SALESFORCE_CODE_ANALYZER_FLOW, SALESFORCE_CODE_ANALYZER_LWC, SCALA_SCALAFIX, SNAKEMAKE_LINT, SNAKEMAKE_SNAKEFMT, SPELL_CODESPELL, SPELL_CSPELL, SPELL_LYCHEE, SPELL_PROSELINT, SPELL_VALE, SQL_SQLFLUFF, SWIFT_SWIFTLINT, TEKTON_TEKTON_LINT, TERRAFORM_TERRAFORM_FMT, TERRAFORM_TERRAGRUNT, TERRAFORM_TFLINT, TERRAFORM_TOFU_FMT, TERRAFORM_TOFU_VALIDATE, TSX_BIOME, TSX_ESLINT, TYPESCRIPT_BIOME, TYPESCRIPT_ES, TYPESCRIPT_PRETTIER, TYPESCRIPT_STANDARD, VBDOTNET_DOTNET_FORMAT, XML_XMLLINT, YAML_PRETTIER, YAML_V8R, YAML_YAMLLINT
+[ApiReporter] Not enabled as API_REPORTER is not defined to true
+To receive reports as email, please set variable EMAIL_REPORTER_EMAIL
+
+MegaLinter now collects the files to analyse
+Listing all files in directory [/tmp/lint], then filter with:
+- File extensions: .db, .zone
+- File names (regex): db\..+, zone\..+
+- Excluding .gitignored files [0]: 
+Kept [1] files on [2] found files
+
++----MATCHING LINTERS---------+---------------------------+----------------+------------+
+| Descriptor | Linter         | Criteria                  | Matching files | Format/Fix |
++------------+----------------+---------------------------+----------------+------------+
+| DNS        | dns-zone-check | .zone|.db|db\..+|zone\..+ | 1              | no         |
++------------+----------------+---------------------------+----------------+------------+
+
+[32m✅ Linted [DNS] files with [dns-zone-check] successfully - (0.03s)[0m
+- Using [dns-zone-check v1.1.0] https://github.com/arabyhost/dns-zone-check
+- MegaLinter key: [DNS_ZONE_CHECK]
+- Rules config: identified by [dns-zone-check]
+- Number of files analyzed: [1]
+- CWD: [/tmp/lint]
+- Command: [dns-zone-check good.zone]
+
+
++----SUMMARY-+----------------+---------------+-------+-------+--------+------------+----------+--------------+
+| Descriptor | Linter         | Mode          | Files | Fixed | Errors | Max errors | Warnings | Elapsed time |
++------------+----------------+---------------+-------+-------+--------+------------+----------+--------------+
+| ✅ DNS      | dns-zone-check | list_of_files |     1 |       |      0 |            |        0 | 0.03s        |
++------------+----------------+---------------+-------+-------+--------+------------+----------+--------------+
+
+[34mYour project could benefit from a custom flavor, which would allow you to run only the linters you need, and thus improve runtime performances. (Skip this info by defining `FLAVOR_SUGGESTIONS: false`)
+[0m- Documentation: https://megalinter.io/10.2.0/custom-flavors/
+- Command: `npx mega-linter-runner@10.2.0 --custom-flavor-setup --custom-flavor-linters DNS_ZONE_CHECK`
+
+[Updated Sources Reporter] No source file has been formatted or fixed
+[32m✅ Successfully linted all files without errors[0m

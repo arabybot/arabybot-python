@@ -1,0 +1,3 @@
+check exit 0
+good exit 0
+bad exit 1 (1 is right)
