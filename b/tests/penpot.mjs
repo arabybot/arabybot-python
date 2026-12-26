@@ -29,7 +29,7 @@ await row("Arabic pasted").getByRole("button", { name: /^Change to/ }).click(); 
 await row("sentence set left").getByRole("button", { name: "Set right to left" }).click(); await row("sentence set left").waitFor({ state: "detached", timeout: 30000 }); step("Arabic shapes and direction are corrected");
 await row("A stand-in name").getByRole("button", { name: "Ignore" }).click(); assert.ok(!(await titles()).includes("A stand-in name")); step("a finding is ignored");
 
-const t = await w.run(`${ROOT}/tests/tree/manifest.json`, "Layers"); await t.locator("#out", { hasText: "layers" }).waitFor();
+const t = await w.run(`${ROOT}/tests/tree/manifest.json`, "Test reader"); await t.locator("#out", { hasText: "layers" }).waitFor();
 const pages = JSON.parse(await t.locator("#out").textContent()); const all = pages.flatMap((p) => flat(p.layers));
 const by = (n) => all.filter((x) => x.name === n), year = new Date().getFullYear();
 assert.deepEqual(by("Copyright").map((x) => x.text), Array(3).fill(`© ${year} Nile Bakery`));

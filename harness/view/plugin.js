@@ -1,0 +1,1 @@
+penpot.ui.open("View", "index.html", { width: 240, height: 120 }); penpot.ui.onMessage((m) => { if (m.board) { const b = penpot.currentPage.root.children.find((s) => s.name === m.board); if (m.x !== undefined) { b.x = m.x; b.y = m.y; } } if (m.zoom) { penpot.viewport.zoom = m.zoom; penpot.viewport.center = m.center; } penpot.selection = []; });

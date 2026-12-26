@@ -1,0 +1,1 @@
+penpot.ui.open("Variant v3", "index.html", { width: 390, height: 680 });

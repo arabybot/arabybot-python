@@ -1,1 +1,1 @@
-{ "name": "Layers", "version": 2, "description": "Used by the tests: reads the layers back", "code": "plugin.js", "icon": "../../public/icon.png", "permissions": ["content:read"] }
+{ "name": "Test reader", "version": 2, "description": "Used by the tests: reads the page back", "code": "plugin.js", "icon": "../../public/icon.png", "permissions": ["content:read"] }

@@ -22,6 +22,7 @@ async function collect(scope, hidden) {
   const items = [];
   let seen = 0;
   for (const page of pages) {
+    /** @type {any[]} */
     const top = scope === "selection" ? penpot.selection : page.root.children;
     const stack = top.map((shape) => {
       let up = shape;
@@ -42,6 +43,7 @@ async function collect(scope, hidden) {
   say("items", { items, seen, scope, ignored });
 }
 
+/** @returns {Promise<any>} the layer, on its own page */
 async function find({ page, id }) {
   if (penpot.currentPage.id !== page) {
     const target = penpot.currentFile.pages.find((p) => p.id === page);

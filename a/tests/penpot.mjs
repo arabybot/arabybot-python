@@ -22,7 +22,7 @@ await f.locator("#lang").click();
 await f.locator("#body").fill("{{1}} is ready"); await f.locator("#checks li").first().waitFor();
 assert.ok((await f.locator("#checks").innerText()).length > 20); step("a variable at the start is reported");
 
-const t = await w.run(`${ROOT}/tests/tree/manifest.json`, "Layers"); await t.locator("#out", { hasText: "layers" }).waitFor();
+const t = await w.run(`${ROOT}/tests/tree/manifest.json`, "Test reader"); await t.locator("#out", { hasText: "layers" }).waitFor();
 const all = flat(JSON.parse(await t.locator("#out").textContent())[0].layers);
 const en = all.find((s) => s.name === "Message template: Order 10482"), ar = all.find((s) => s.name === "Message template: موعدك"), screen = all.find((s) => s.name === "Chat screen");
 assert.ok(en && ar && screen);

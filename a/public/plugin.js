@@ -30,6 +30,7 @@ function painter(order) {
   const font = findFont(order.font);
   const start = rtl ? "right" : "left";
 
+  /** @param {string} chars @param {string} name @param {Record<string, any>} [style] */
   const text = (chars, name, { size = 15, colour = c.ink, weight = "400", align = start, grow = "auto-height", line = 1.4 } = {}) => {
     const t = penpot.createText(chars);
     t.name = name;
@@ -204,7 +205,8 @@ async function place(order, oldId) {
     await settle();
     const to = old ? { x: old.x, y: old.y } : spot(made);
     if (old) {
-      if (old.parent) old.parent.insertChild(old.parentIndex, made);
+      const parent = /** @type {any} */ (old.parent);
+      if (parent) parent.insertChild(old.parentIndex, made);
       old.remove();
     }
     made.x = to.x;
