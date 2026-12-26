@@ -1,0 +1,21 @@
+Building macros...
+-- Creation of [webloglib] (Macros) --
+genlib: Processing file: %weblog_date.sci
+genlib: Processing file: %weblog_first.sci
+genlib: Processing file: %weblog_lines.sci
+genlib: Processing file: %weblog_span.sci
+genlib: Processing file: %weblog_time.sci
+genlib: Processing file: weblog_is_bot.sci
+genlib: Processing file: weblog_mask.sci
+genlib: Processing file: weblog_peak.sci
+genlib: Processing file: weblog_plot.sci
+genlib: Processing file: weblog_rate.sci
+genlib: Processing file: weblog_read.sci
+genlib: Processing file: weblog_top.sci
+genlib: Processing file: weblog_workers.sci
+Building help...
+
+Building the links file [inline] in /tmp/tmp.VHo6xv0OEy/weblog/inline/en_US.
+Generating loader.sce...
+Generating unloader.sce...
+Generating cleaner.sce...

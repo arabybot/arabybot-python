@@ -1,0 +1,18 @@
+Start Web Server Log
+	Load macros
+	Load help
+	Load demos
+1744 requests from 511 addresses, 28% of them from robots
+
+Pages that failed
+    88  /shop/
+     1  /cart/
+
+The busiest minute had 35 requests, 29 of them from
+  ExampleCrawler/1.0 (+https://example.com/crawler)
+
+That minute had 33 pages. With 0.8 s for a page it takes 4 PHP workers
+to keep the share of visitors who wait at 0.1%.
+104640 lines, 22 MB: 3.4 s
+counting: 0.1 s
+   2100.

@@ -1,0 +1,28 @@
+Building macros...
+-- Creation of [webloglib] (Macros) --
+genlib: Processing file: %weblog_date.sci
+genlib: Processing file: %weblog_first.sci
+genlib: Processing file: %weblog_lines.sci
+genlib: Processing file: %weblog_span.sci
+genlib: Processing file: %weblog_time.sci
+genlib: Processing file: weblog_is_bot.sci
+genlib: Processing file: weblog_mask.sci
+genlib: Processing file: weblog_peak.sci
+genlib: Processing file: weblog_plot.sci
+genlib: Processing file: weblog_rate.sci
+genlib: Processing file: weblog_read.sci
+genlib: Processing file: weblog_top.sci
+genlib: Processing file: weblog_workers.sci
+Building help...
+Start Web Server Log
+	Load macros
+	Load help
+	Load demos
+
+Building the links file [inline] in /tmp/tmp.0QEfwWEbu6/weblog/inline/en_US.
+
+Building the manual file [javaHelp] in /tmp/tmp.0QEfwWEbu6/weblog/help/en_US.
+
+Generating loader.sce...
+Generating unloader.sce...
+Generating cleaner.sce...

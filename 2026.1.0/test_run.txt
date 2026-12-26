@@ -1,0 +1,23 @@
+Start Web Server Log
+	Load macros
+	Load help
+	Load demos
+   TMPDIR = /tmp/SCI_TMP_3063_T4p48X
+
+ Module  001/001 - [/tmp/tmp.0QEfwWEbu6/weblog] : 
+
+   001/004 - [/tmp/tmp.0QEfwWEbu6/weblog] weblog_count .................. passed
+   002/004 - [/tmp/tmp.0QEfwWEbu6/weblog] weblog_read ................... passed
+   003/004 - [/tmp/tmp.0QEfwWEbu6/weblog] weblog_sample ................. passed
+   004/004 - [/tmp/tmp.0QEfwWEbu6/weblog] weblog_workers ................ passed
+
+
+   -----------------------------------------------------------------------------
+   Summary
+
+   tests              4 - 100 %
+   passed             4 - 100 %
+   failed             0 -   0 %
+   skipped            0
+   length             0.72 sec
+   -----------------------------------------------------------------------------
