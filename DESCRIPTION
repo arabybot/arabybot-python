@@ -1,0 +1,29 @@
+Toolbox: arabic_text
+Title: Arabic Text
+Summary: Match Arabic names whatever their spelling, clean phone numbers of 22 Arab countries
+Version: 1.0.0
+Author: ArabyBot
+Maintainer: ArabyBot <support@arabybot.com>
+Category: Data Handling
+Entity: ArabyBot
+WebSite: https://arabybot.com/?lang=en
+License: MIT
+ScilabVersion: >= 2026.0
+Depends:
+Date: 2026-12-26
+Description: Survey files and customer lists from Arab countries hold the same
+ person several times, because one name has many spellings and phone numbers are
+ written with Arabic or Latin digits, with spaces, with 0, 00 or +.
+ .
+ - arabic_normalize gives one spelling to every text of a matrix, for unique,
+   for grouping and for joining two files.
+ - arabic_contains and arabic_find search for a word whatever its spelling.
+ - arabic_strip_marks and arabic_digits clean a text and leave it readable.
+ - arab_phone reads mobile and landline numbers of the 22 Arab countries and
+   gives the international form, the country and the kind.
+ .
+ Written in Scilab only: nothing to compile, no other software, no connection.
+ .
+ names = ["أحمد علي"; "احمد على"; "أحْمَد  علي"; "منى"];
+ unique(arabic_normalize(names))   // two people, not four
+ arab_phone("٠١٠٠ ١٢٣ ٤٥٦٧", "EG") // +201001234567

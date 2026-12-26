@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="arabic_find" xml:lang="en">
+    <refnamediv>
+        <refname>arabic_find</refname>
+        <refpurpose>every place of a word in a text, whatever its spelling</refpurpose>
+    </refnamediv>
+    <refsynopsisdiv>
+        <title>Syntax</title>
+        <synopsis>found = arabic_find(text, word)
+[found, place] = arabic_find(text, word)
+[found, place] = arabic_find(text, word, keep_teh_marbuta)</synopsis>
+    </refsynopsisdiv>
+    <refsection>
+        <title>Arguments</title>
+        <variablelist>
+            <varlistentry>
+                <term>text</term>
+                <listitem>
+                    <para>a string</para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>word</term>
+                <listitem>
+                    <para>a string: a word, a part of one, or several words</para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>keep_teh_marbuta</term>
+                <listitem>
+                    <para>a boolean, <literal>%F</literal> by default. With <literal>%T</literal> the letter <literal>ة</literal> stays apart from <literal>ه</literal>.</para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>found</term>
+                <listitem>
+                    <para>a column of strings: what stands in the text, with its vowel signs; <literal>[]</literal> when the word is not there</para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>place</term>
+                <listitem>
+                    <para>a column of numbers: the number of the first character of each, as <literal>part</literal> counts them</para>
+                </listitem>
+            </varlistentry>
+        </variablelist>
+    </refsection>
+    <refsection>
+        <title>Description</title>
+        <para>The places go from left to right in the order of reading and do not overlap.</para>
+    </refsection>
+    <refsection>
+        <title>Examples</title>
+        <programlisting role="example"><![CDATA[[found, place] = arabic_find("وصل طلب أحْمَد أمس", "احمد")
+[found, place] = arabic_find("مدرسة ومدرسه", "مدرسة")]]></programlisting>
+    </refsection>
+    <refsection role="see also">
+        <title>See also</title>
+        <simplelist type="inline">
+            <member>
+                <link linkend="arabic_contains">arabic_contains</link>
+            </member>
+            <member>
+                <link linkend="arabic_normalize">arabic_normalize</link>
+            </member>
+        </simplelist>
+    </refsection>
+</refentry>

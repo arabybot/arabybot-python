@@ -1,0 +1,33 @@
+name: Scilab trial
+on:
+  push:
+    branches: [infra-sciab]
+permissions:
+  contents: write
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v5
+        id: cache
+        with: { path: ~/scilabs, key: scilab-2026.1.0-2027.0.0 }
+      - if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/scilabs
+          for v in 2026.1.0 2027.0.0; do curl -fsSL "https://www.scilab.org/download/$v/scilab-$v.bin.x86_64-linux-gnu.tar.xz" | tar xJ -C ~/scilabs; done
+      - run: |
+          set +e
+          sudo apt-get install -qq xvfb libxcursor1 libxi6 libxrandr2 libxxf86vm1 libgl1 libglu1-mesa > /dev/null 2>&1
+          sudo apt-get install -qq libtinfo5 > /dev/null 2>&1
+          for v in 2026.1.0 2027.0.0; do
+            mkdir -p ../out/$v
+            O=$(cd ../out/$v && pwd) SCILAB=$HOME/scilabs/scilab-$v/bin VERSION=$v bash trial/trial.sh > ../out/$v/trial.txt 2>&1
+          done
+          true
+      - name: Report
+        run: |
+          cd ../out && echo "$GITHUB_SHA" > sha && cat */sum.txt > sum.txt; git init -q -b infra-sciab-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-sciab-report

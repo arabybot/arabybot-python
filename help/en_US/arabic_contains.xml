@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="arabic_contains" xml:lang="en">
+    <refnamediv>
+        <refname>arabic_contains</refname>
+        <refpurpose>whether a word stands in a text, whatever its spelling</refpurpose>
+    </refnamediv>
+    <refsynopsisdiv>
+        <title>Syntax</title>
+        <synopsis>answer = arabic_contains(text, word)
+answer = arabic_contains(text, word, keep_teh_marbuta)</synopsis>
+    </refsynopsisdiv>
+    <refsection>
+        <title>Arguments</title>
+        <variablelist>
+            <varlistentry>
+                <term>text</term>
+                <listitem>
+                    <para>a matrix of strings</para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>word</term>
+                <listitem>
+                    <para>a string: a word, a part of one, or several words</para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>keep_teh_marbuta</term>
+                <listitem>
+                    <para>a boolean, <literal>%F</literal> by default. With <literal>%T</literal> the letter <literal>ة</literal> stays apart from <literal>ه</literal>.</para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>answer</term>
+                <listitem>
+                    <para>a matrix of booleans of the same size as <literal>text</literal></para>
+                </listitem>
+            </varlistentry>
+        </variablelist>
+    </refsection>
+    <refsection>
+        <title>Description</title>
+        <para>The search looks for a part of a text, so <literal>مدرسة</literal> is found in <literal>المدرسة</literal>. An empty word is found nowhere.</para>
+    </refsection>
+    <refsection>
+        <title>Examples</title>
+        <programlisting role="example"><![CDATA[cities = ["القاهرة"; "الإسكندرية"; "الاسكندريه"; "طنطا"];
+arabic_contains(cities, "اسكندرية") // F T T F
+cities(arabic_contains(cities, "اسكندرية"))]]></programlisting>
+    </refsection>
+    <refsection role="see also">
+        <title>See also</title>
+        <simplelist type="inline">
+            <member>
+                <link linkend="arabic_find">arabic_find</link>
+            </member>
+            <member>
+                <link linkend="arabic_normalize">arabic_normalize</link>
+            </member>
+        </simplelist>
+    </refsection>
+</refentry>
