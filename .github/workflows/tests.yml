@@ -1,0 +1,41 @@
+name: Documentation trial
+on:
+  push:
+    branches: [dc-domains]
+permissions:
+  contents: write
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.14" }
+      - name: Run what the pages show
+        run: |
+          mkdir -p ../out/files && echo "$GITHUB_SHA" > ../out/sha
+          export OUT=$(realpath ../out) TRY=$PWD/.trial SOURCE=$PWD
+          set +e
+          curl -sL https://github.com/caddyserver/caddy/releases/download/v2.11.9/caddy_2.11.9_linux_amd64.tar.gz | sudo tar xz -C /usr/local/bin caddy
+          python -m venv /tmp/venv && . /tmp/venv/bin/activate
+          pip install -q -r docs/requirements.txt . playwright 2>&1 | tail -3
+          playwright install --with-deps chromium > /dev/null 2>&1
+          (caddy version; pip list 2>/dev/null | grep -i "django\|sphinx\|myst\|furo") > ../out/versions.txt 2>&1
+          python .trial/csrf.py > ../out/csrf.txt 2>&1
+          python .trial/try_docs.py docs /tmp/t0/work tutorial.md > ../out/tutorial.txt 2>&1; echo "exit $?" >> ../out/tutorial.txt
+          python .trial/try_docs.py docs /tmp/t1/work install.md ownership.md howto/connect-page.md howto/testing.md howto/emails.md howto/customer-pages.md howto/caddy.md howto/admin.md > ../out/howto.txt 2>&1; echo "exit $?" >> ../out/howto.txt
+          python .trial/try_docs.py docs /tmp/t2/work reference/model.md reference/problems.md reference/commands.md > ../out/reference.txt 2>&1; echo "exit $?" >> ../out/reference.txt
+          for t in t0 t1 t2; do cp -r /tmp/$t/real ../out/real-$t; done
+          [ -f docs/images/admin.png ] || { mkdir -p docs/images; cp ../out/files/admin.png docs/images/; }
+          sphinx-build -W --keep-going -b html docs ../html > ../out/build.txt 2>&1; echo "exit $?" >> ../out/build.txt
+          sphinx-build -W --keep-going -b linkcheck docs ../links > ../out/links.txt 2>&1; echo "exit $?" >> ../out/links.txt
+          (cd .. && python -m http.server 8100 -d html > /dev/null 2>&1 &)
+          sleep 2
+          python .trial/shots.py ../out index.html tutorial.html ownership.html howto/connect-page.html howto/admin.html reference/settings.html reference/problems.html reference/model.html reference/commands.html > ../out/shots.txt 2>&1
+          true
+      - name: Report
+        run: |
+          cd ../out && git init -q -b dc-domains-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" dc-domains-report
