@@ -1,0 +1,141 @@
+---
+# Copyright (c) 2026, ArabyHost <support@arabyhost.com>
+# GNU General Public License v3.0+ (see LICENSE or https://www.gnu.org/licenses/gpl-3.0.txt)
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+- name: Pack two versions of a site
+  ansible.builtin.shell: |
+    set -e
+    mkdir -p one/css two
+    echo new > one/index.html
+    echo 'a {}' > one/css/site.css
+    tar -czf one.tar.gz -C one .
+    touch -d '2 hours ago' one/index.html
+    tar -czf one-again.tar.gz -C one index.html css
+    echo newer > two/index.html
+    python3 -c "import shutil; shutil.make_archive('two', 'zip', 'two')"
+    tar -czPf bad.tar.gz one/../two/index.html
+    head -c 100 one.tar.gz > cut.tar.gz
+  args:
+    chdir: "{{ remote_tmp_dir }}/work"
+  changed_when: true
+
+- name: Deploy in check mode
+  arabyhost.cpanel.deploy_files: &one
+    src: "{{ remote_tmp_dir }}/work/one.tar.gz"
+  check_mode: true
+  register: dry
+
+- name: Look at the account
+  ansible.builtin.command: ls -A {{ remote_tmp_dir }}/home
+  register: home
+  changed_when: false
+
+- name: Deploy
+  arabyhost.cpanel.deploy_files: *one
+  register: first
+
+- name: Deploy the same files, packed at another time
+  arabyhost.cpanel.deploy_files:
+    src: "{{ remote_tmp_dir }}/work/one-again.tar.gz"
+  register: second
+
+- name: Look at the site
+  ansible.builtin.shell: |
+    cd {{ remote_tmp_dir }}/home
+    cat public_html/index.html public_html/css/site.css public_html/upload.txt
+    tar -xzOf {{ first.backup_file }} public_html/index.html
+    ls -A .ansible-cpanel | wc -l
+    stat -c %a .ansible-cpanel
+  register: site
+  changed_when: false
+
+- name: Check the answers
+  ansible.builtin.assert:
+    that:
+      - dry is changed and home.stdout_lines == ['public_html']
+      - first is changed and first.files == 2
+      - second is not changed and second.checksum == first.checksum and second.backup_file is not defined
+      # the new page, the old upload, the old page in the copy; the folder holds the note and the copy
+      - site.stdout_lines == ['new', 'a {}', 'keep', 'old', '2', '700']
+
+- name: Deploy a zip, and keep one copy
+  arabyhost.cpanel.deploy_files:
+    src: "{{ remote_tmp_dir }}/work/two.zip"
+    keep_backups: 1
+  register: third
+
+- name: Deploy the first version again although nothing asks for a copy
+  arabyhost.cpanel.deploy_files:
+    src: "{{ remote_tmp_dir }}/work/one.tar.gz"
+    backup: false
+  register: fourth
+
+- name: And once more by force, into a new folder too
+  arabyhost.cpanel.deploy_files:
+    src: "{{ remote_tmp_dir }}/work/one.tar.gz"
+    dest: "{{ item }}"
+    force: true
+    backup: false
+  loop: [public_html, sites/shop]
+  register: forced
+
+- name: Look at the account
+  ansible.builtin.shell: |
+    cd {{ remote_tmp_dir }}/home
+    cat sites/shop/index.html
+    ls .ansible-cpanel | grep -c tar.gz
+    ls .ansible-cpanel | grep -c upload || true
+  register: home
+  changed_when: false
+
+- name: Check the answers
+  ansible.builtin.assert:
+    that:
+      - third is changed and third.files == 1 and third.backup_file is defined
+      - fourth is changed and fourth.backup_file is not defined
+      - forced.results | map(attribute='changed') == [true, true]
+      - home.stdout_lines == ['new', '1', '0']
+
+- name: What is refused
+  arabyhost.cpanel.deploy_files:
+    src: "{{ remote_tmp_dir }}/work/{{ item.src }}"
+    dest: "{{ item.dest | default('public_html') }}"
+  register: refused
+  failed_when: refused is not failed or item.says not in refused.msg
+  loop:
+    - {src: missing.tar.gz, says: There is no archive}
+    - {src: one/index.html, says: must end in .tar.gz}
+    - {src: bad.tar.gz, says: leads out of the folder}
+    - {src: cut.tar.gz, says: cannot be used}
+    - {src: one.tar.gz, dest: ../other, says: a folder inside the home}
+    - {src: one.tar.gz, dest: /, says: a folder inside the home}
+
+- name: Put a folder where a file belongs, so that tar complains while cPanel says all is well
+  ansible.builtin.file:
+    path: "{{ remote_tmp_dir }}/home/sites/locked/index.html/full"
+    state: directory
+    mode: "0755"
+
+- name: Deploy over a folder that has the name of a file
+  arabyhost.cpanel.deploy_files: &locked
+    src: "{{ remote_tmp_dir }}/work/one.tar.gz"
+    dest: sites/locked
+  register: broken
+  ignore_errors: true
+
+- name: Clear the way
+  ansible.builtin.file:
+    path: "{{ remote_tmp_dir }}/home/sites/locked/index.html"
+    state: absent
+
+- name: The next run does not believe that the work is done
+  arabyhost.cpanel.deploy_files: *locked
+  register: repaired
+
+- name: Check the answers
+  ansible.builtin.assert:
+    that:
+      - broken is failed
+      - "'annot ' in broken.msg"
+      - repaired is changed

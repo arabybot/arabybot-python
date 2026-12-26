@@ -1,0 +1,7 @@
+---
+requires_ansible: '>=2.18.0'
+action_groups:
+  cpanel:
+    - deploy_files
+    - dns_record
+    - ssl_info

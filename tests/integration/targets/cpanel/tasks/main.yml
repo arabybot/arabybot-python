@@ -1,0 +1,54 @@
+---
+# Copyright (c) 2026, ArabyHost <support@arabyhost.com>
+# GNU General Public License v3.0+ (see LICENSE or https://www.gnu.org/licenses/gpl-3.0.txt)
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+- name: Make a home with a website in it
+  ansible.builtin.shell: |
+    set -e
+    mkdir -p home/public_html work/one work/two
+    echo old > home/public_html/index.html
+    echo keep > home/public_html/upload.txt
+    openssl req -x509 -newkey rsa:2048 -nodes -days 2 -keyout key.pem -out cert.pem \
+      -subj /CN=localhost -addext subjectAltName=DNS:localhost
+  args:
+    chdir: "{{ remote_tmp_dir }}"
+    creates: "{{ remote_tmp_dir }}/cert.pem"
+
+- name: Copy the stand-in
+  ansible.builtin.copy:
+    src: standin.py
+    dest: "{{ remote_tmp_dir }}/standin.py"
+    mode: "0644"
+
+- name: Start the stand-in
+  ansible.builtin.command: "{{ ansible_python_interpreter | default('python3') }} standin.py 28083 home cert.pem key.pem"
+  args:
+    chdir: "{{ remote_tmp_dir }}"
+  async: 600
+  poll: 0
+  changed_when: true
+
+- name: Wait for it
+  ansible.builtin.wait_for:
+    host: localhost
+    port: 28083
+
+- name: Ask it about everything
+  environment:
+    SSL_CERT_FILE: "{{ remote_tmp_dir }}/cert.pem"
+  module_defaults:
+    group/arabyhost.cpanel.cpanel:
+      host: localhost
+      port: 28083
+      username: demo
+      api_token: TESTTOKEN
+  block:
+    - name: The account
+      ansible.builtin.include_tasks: account.yml
+    - name: The zone
+      ansible.builtin.include_tasks: dns_record.yml
+    - name: The certificates
+      ansible.builtin.include_tasks: ssl_info.yml
+    - name: The files
+      ansible.builtin.include_tasks: deploy_files.yml

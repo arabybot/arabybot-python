@@ -1,0 +1,25 @@
+---
+# Copyright (c) 2026, ArabyHost <support@arabyhost.com>
+# GNU General Public License v3.0+ (see LICENSE or https://www.gnu.org/licenses/gpl-3.0.txt)
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+- name: All certificates
+  arabyhost.cpanel.ssl_info:
+  register: all
+
+- name: Those that need a look
+  arabyhost.cpanel.ssl_info:
+    expiring_within: 14
+  register: soon
+
+- name: Check the answers
+  ansible.builtin.assert:
+    that:
+      - all is not changed
+      - all.certificates | map(attribute='name') == ['old.example.com', 'shop.example.com', 'example.com']
+      - all.certificates | map(attribute='days_left') == [-3, 5, 60]
+      - all.certificates[0].self_signed and not all.certificates[0].autossl
+      - all.certificates[2].issuer == "Let's Encrypt"
+      - all.certificates[2].domains == ['example.com', 'www.example.com']
+      - all.certificates[2].not_after is match('^20[0-9-]+T[0-9:]+Z$')
+      - soon.certificates | map(attribute='name') == ['old.example.com', 'shop.example.com']

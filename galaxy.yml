@@ -1,0 +1,25 @@
+namespace: arabyhost
+name: cpanel
+version: 1.0.0
+readme: README.md
+authors:
+  - ArabyHost <support@arabyhost.com>
+description: DNS records, certificate checks and file deployment on any cPanel hosting account, with an API token
+license:
+  - GPL-3.0-or-later
+tags:
+  - cpanel
+  - dns
+  - ssl
+  - hosting
+  - deployment
+  - web
+dependencies: {}
+repository: https://github.com/arabyhost/ansible-collection-cpanel
+documentation: https://github.com/arabyhost/ansible-collection-cpanel#readme
+homepage: https://arabyhost.com/en/guides/deploy-from-github/
+issues: https://github.com/arabyhost/ansible-collection-cpanel/issues
+build_ignore:
+  - .github
+  - .gitignore
+  - '*.tar.gz'

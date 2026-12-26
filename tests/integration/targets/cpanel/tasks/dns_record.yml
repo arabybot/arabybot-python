@@ -1,0 +1,168 @@
+---
+# Copyright (c) 2026, ArabyHost <support@arabyhost.com>
+# GNU General Public License v3.0+ (see LICENSE or https://www.gnu.org/licenses/gpl-3.0.txt)
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+- name: Add a record in check mode
+  arabyhost.cpanel.dns_record: &shop
+    zone: example.com
+    name: shop
+    type: A
+    value: 203.0.113.10
+  check_mode: true
+  diff: true
+  register: dry
+
+- name: Add it
+  arabyhost.cpanel.dns_record: *shop
+  register: added
+
+- name: Add it again
+  arabyhost.cpanel.dns_record: *shop
+  register: again
+
+- name: Check the answers
+  ansible.builtin.assert:
+    that:
+      - dry is changed and added is changed and again is not changed
+      - dry.diff.before == ''
+      - "dry.diff.after == 'shop.example.com. 14400 A 203.0.113.10\n'"
+      - added.record == {'name': 'shop.example.com', 'type': 'A', 'values': [{'value': '203.0.113.10', 'ttl': 14400}]}
+
+- name: A second address beside the first
+  arabyhost.cpanel.dns_record:
+    zone: example.com
+    name: shop.example.com
+    type: A
+    value: 203.0.113.11
+  register: beside
+
+- name: One address instead of both, with another lifetime
+  arabyhost.cpanel.dns_record: &only
+    zone: example.com
+    name: shop
+    type: A
+    value: 203.0.113.12
+    ttl: 300
+    exclusive: true
+  register: only
+
+- name: Again
+  arabyhost.cpanel.dns_record: *only
+  register: only_again
+
+- name: Check the answers
+  ansible.builtin.assert:
+    that:
+      - beside.record['values'] | map(attribute='value') == ['203.0.113.10', '203.0.113.11']
+      - "'visitors are spread over all of them' in beside.warnings[0]"
+      - only is changed and only_again is not changed
+      - only.record['values'] == [{'value': '203.0.113.12', 'ttl': 300}]
+
+- name: Move the www address, which cPanel stores in its short form
+  arabyhost.cpanel.dns_record:
+    zone: example.com
+    name: www
+    type: CNAME
+    value: Shops.Example.net
+  register: www
+
+- name: Mail goes to Google
+  arabyhost.cpanel.dns_record:
+    zone: example.com
+    type: MX
+    value: 1 smtp.google.com
+    exclusive: true
+  register: mail
+
+- name: Who may issue certificates
+  arabyhost.cpanel.dns_record: &caa
+    zone: example.com
+    type: CAA
+    value: 0 issue "letsencrypt.org"
+  register: caa
+
+- name: Again
+  arabyhost.cpanel.dns_record: *caa
+  register: caa_again
+
+- name: A key that is longer than one string
+  arabyhost.cpanel.dns_record: &key
+    zone: example.com
+    name: google._domainkey
+    type: TXT
+    value: "v=DKIM1; k=rsa; p={{ 'Ab1+' * 98 }}"
+  register: key
+
+- name: Again
+  arabyhost.cpanel.dns_record: *key
+  register: key_again
+
+- name: The key of cPanel, which is there in two strings
+  arabyhost.cpanel.dns_record:
+    zone: example.com
+    name: default._domainkey
+    type: TXT
+    value: v=DKIM1; k=rsa; p=AAAABBBB
+  register: there
+
+- name: Check the answers
+  ansible.builtin.assert:
+    that:
+      - www.record['values'] == [{'value': 'shops.example.net.', 'ttl': 14400}]
+      - mail.record['values'] == [{'value': '1 smtp.google.com.', 'ttl': 14400}]
+      - caa is changed and caa_again is not changed
+      - key is changed and key_again is not changed
+      - there is not changed
+
+- name: Another text record leaves the SPF record alone
+  arabyhost.cpanel.dns_record:
+    zone: example.com
+    type: TXT
+    value: google-site-verification=abc123
+  register: verification
+
+- name: Remove it
+  arabyhost.cpanel.dns_record: &gone
+    zone: example.com
+    type: TXT
+    value: google-site-verification=abc123
+    state: absent
+  register: gone
+
+- name: Again
+  arabyhost.cpanel.dns_record: *gone
+  register: gone_again
+
+- name: Remove everything under a name
+  arabyhost.cpanel.dns_record:
+    zone: example.com
+    name: shop
+    type: A
+    state: absent
+  register: shop
+
+- name: Check the answers
+  ansible.builtin.assert:
+    that:
+      - verification.record['values'] | map(attribute='value') == ['v=spf1 +a +mx ~all', 'google-site-verification=abc123']
+      - gone is changed and gone_again is not changed
+      - gone.record['values'] | map(attribute='value') == ['v=spf1 +a +mx ~all']
+      - shop is changed and shop.record['values'] == []
+
+- name: What is refused
+  arabyhost.cpanel.dns_record:
+    zone: "{{ item.zone | default('example.com') }}"
+    type: "{{ item.type }}"
+    value: "{{ item.value | default(omit) }}"
+  register: refused
+  failed_when: refused is not failed or item.says not in refused.msg
+  loop:
+    - {type: A, value: 203.0.113.300, says: does not appear to be an IPv4 or IPv6 address}
+    - {type: A, value: '2001:db8::1', says: this address belongs in an AAAA record}
+    - {type: MX, value: mail.example.com, says: should look like 10 mail.example.net}
+    - {type: CNAME, value: 'https://example.net', says: is not a complete host name}
+    - {type: CNAME, value: [a.example.net, b.example.net], says: only one CNAME}
+    - {type: TXT, value: '"quoted"', says: without quotes}
+    - {type: A, says: 'state is present but all of the following are missing: value'}
+    - {type: A, value: 203.0.113.1, zone: example.org, says: You do not have access to the zone}

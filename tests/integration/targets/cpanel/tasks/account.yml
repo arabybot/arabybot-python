@@ -1,0 +1,37 @@
+---
+# Copyright (c) 2026, ArabyHost <support@arabyhost.com>
+# GNU General Public License v3.0+ (see LICENSE or https://www.gnu.org/licenses/gpl-3.0.txt)
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+- name: A wrong token
+  arabyhost.cpanel.ssl_info:
+    api_token: WRONG
+  register: result
+  ignore_errors: true
+
+- name: It says so
+  ansible.builtin.assert:
+    that:
+      - result is failed
+      - "'cPanel refused the username or the API token' in result.msg"
+
+- name: A certificate that nobody trusts
+  arabyhost.cpanel.ssl_info:
+  environment:
+    SSL_CERT_FILE: /dev/null
+  register: result
+  ignore_errors: true
+
+- name: The token does not go there
+  ansible.builtin.assert:
+    that:
+      - result is failed
+      - "'no answer from https://localhost:28083' in result.msg"
+
+- name: The token from the environment, without the check of the certificate
+  arabyhost.cpanel.ssl_info:
+    api_token: "{{ omit }}"
+    validate_certs: false
+  environment:
+    CPANEL_API_TOKEN: TESTTOKEN
+    SSL_CERT_FILE: /dev/null
