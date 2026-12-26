@@ -1,0 +1,47 @@
+name: Tests
+on: push
+permissions: {contents: write}
+jobs:
+  port:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix: {os: [macos-15, macos-26]}
+    steps:
+      - uses: actions/checkout@v6
+      - name: MacPorts
+        run: |
+          case $(sw_vers -productVersion | cut -d. -f1) in 15) N=15-Sequoia;; 26) N=26-Tahoe;; esac
+          curl -sL -o mp.pkg "https://github.com/macports/macports-base/releases/download/v2.12.7/MacPorts-2.12.7-$N.pkg"
+          sudo installer -pkg mp.pkg -target /
+          mkdir -p "$HOME/ports" && cp -r tree/* "$HOME/ports/" && chmod -R a+rX "$HOME/ports" && sudo chmod a+rx "$HOME"
+          sudo sed -i '' "1s#^#file://$HOME/ports [nosync]\n#" /opt/local/etc/macports/sources.conf
+          (cd "$HOME/ports" && /opt/local/bin/portindex)
+          sudo /opt/local/bin/port -q sync || sudo /opt/local/bin/port -q selfupdate || true
+      - name: Lint, install, use
+        run: |
+          set +e
+          export PATH=/opt/local/bin:/opt/local/sbin:$PATH
+          mkdir -p out; O=$PWD/out
+          { echo "macOS $(sw_vers -productVersion) $(sw_vers -buildVersion) $(uname -m)"; xcodebuild -version; port version; } > "$O/system.txt" 2>&1
+          for p in $(cd tree && ls -d */* | cut -d/ -f2); do
+            port lint --nitpick "$p" > "$O/$p.lint.txt" 2>&1
+            sudo port -vst install "$p" > "$O/$p.install.txt" 2>&1; echo "exit $?" >> "$O/$p.install.txt"
+            port contents "$p" > "$O/$p.contents.txt" 2>&1
+            sudo port test "$p" > "$O/$p.test.txt" 2>&1; echo "exit $?" >> "$O/$p.test.txt"
+          done
+          bash use.sh > "$O/use.txt" 2>&1; echo "exit $?" >> "$O/use.txt"
+          true
+      - uses: actions/upload-artifact@v4
+        with: {name: "${{ matrix.os }}", path: out}
+  report:
+    needs: port
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: out}
+      - run: |
+          cd out && echo "$GITHUB_SHA" > sha && git init -q -b mp-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" mp-report
