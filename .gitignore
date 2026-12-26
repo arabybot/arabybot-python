@@ -6,3 +6,4 @@
 *.tfvars.json
 builds/
 __pycache__/
+*.tfplan

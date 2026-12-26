@@ -34,6 +34,11 @@ def tofu(*arguments, codes=(0,)):
     return done.stdout
 
 
+def plain(values):
+    """Read the JSON inside the attributes of a resource, so that spaces do not count."""
+    return values and {name: index.as_object(value) or value for name, value in values.items()}
+
+
 def take(url):
     return [{"messageId": m["MessageId"], "body": m["Body"]}
             for m in boto3.client("sqs").receive_message(QueueUrl=url, MaxNumberOfMessages=10).get("Messages", [])]
@@ -46,8 +51,14 @@ instance = "i-0123456789abcdef0"
 (EXAMPLE / "test.auto.tfvars.json").write_text(json.dumps({"phones": ["201001234567", "966501234567"], "key_arn": key_arn, "instance_id": instance}))
 
 tofu("init", "-input=false")
-print(tofu("apply", "-auto-approve", "-input=false").strip().splitlines()[-6:])
-tofu("plan", "-detailed-exitcode", "-input=false")  # ends with 2 when it wants changes
+tofu("apply", "-auto-approve", "-input=false")
+print("ok: applied")
+tofu("plan", "-input=false", "-out=test.tfplan")
+for change in json.loads(tofu("show", "-json", "test.tfplan"))["resource_changes"]:
+    before, after = plain(change["change"]["before"]), plain(change["change"]["after"])
+    # What Moto gives back has other spaces in the JSON of the redrive policy, and what depends on that queue is unknown.
+    wanted = {name: value for name, value in (after or {}).items() if (before or {}).get(name) != value}
+    assert change["mode"] == "data" or not wanted, (change["address"], wanted)
 print("ok: a second plan has no changes")
 assert KEY not in (EXAMPLE / "terraform.tfstate").read_text(), "the send key is in the state"
 print("ok: the send key is not in the state")
@@ -89,5 +100,6 @@ urllib.request.urlopen(urllib.request.Request(MOTO + "/moto-api/reset-auth", b"I
 os.environ.update(AWS_ACCESS_KEY_ID="test", AWS_SECRET_ACCESS_KEY="test")
 os.environ.pop("AWS_SESSION_TOKEN")
 tofu("destroy", "-auto-approve", "-input=false")
-(EXAMPLE / "test.auto.tfvars.json").unlink()
+for name in ("test.auto.tfvars.json", "test.tfplan"):
+    (EXAMPLE / name).unlink()
 print("ok: destroyed")
