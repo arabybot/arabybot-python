@@ -2,14 +2,14 @@
 
 python3Packages.buildPythonApplication rec {
   pname = "dns-zone-check";
-  version = "1.0.4";
+  version = "1.1.0";
   pyproject = true;
 
   src = fetchFromGitHub {
     owner = "arabyhost";
     repo = "dns-zone-check";
     rev = version;
-    hash = "sha256-alhRp//otlWWj4QHk17sjvU/NzHtZ36m91OovVluTOM=";
+    hash = "sha256-gW14wFWE7NhdVbEPZqwkeH5miYopTzibEwgQQM6TJ7g=";
   };
 
   build-system = [ python3Packages.setuptools ];
