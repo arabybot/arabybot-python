@@ -1,0 +1,12 @@
+import { garble } from "./ah/src/fix.ts";
+import { mkdirSync, writeFileSync } from "node:fs";
+const s = (t) => garble(t, "win1252"), x = (t) => garble(t, "win1256");
+mkdirSync("vault/قديم", { recursive: true });
+writeFileSync("vault/Franco.md", "# Notes\n\nezayak ya sa7by, `npm install` kwayes?\n\n```js\nlet ana = 1;\n\n```\n\n");
+writeFileSync("vault/اجتماع.md", `# ${s("محضر اجتماع المبيعات")}\n\n- ${s("تسليم العرض يوم الخميس")}\n- [x] ${x("مراجعة الأسعار الجديدة")}\n- ${s("السلام عليكم")} \`${s("السلام")}\`\n\n| ${s("الاسم")} | 5 |\n| --- | --- |\n`);
+writeFileSync(`vault/${s("خطة السنة")}.md`, "نص سليم في ملف اسمه تالف\n");
+writeFileSync("vault/قديم/كتاب.md", "ﻢﻜﺑ ﺎﺒﺣﺮﻣ\nplain line\n");
+writeFileSync("vault/Links.md", `See [[${s("خطة السنة")}]].\n`);
+writeFileSync("vault/Good.md", "نص عربي سليم. déjà vu, Übergröße, señor.\n");
+writeFileSync("vault/Paste.md", "\n");
+for (let i = 0; i < 300; i++) writeFileSync(`vault/قديم/note ${i}.md`, `ملاحظة رقم ${i}\n\nSome text.\n`);

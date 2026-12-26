@@ -1,0 +1,10 @@
+{
+  "id": "arabic-text-repair",
+  "name": "Arabic Text Repair",
+  "version": "1.0.0",
+  "minAppVersion": "1.8.7",
+  "description": "Repair Arabic that turned into symbols or came out backwards from a PDF: on paste, in the text you select, or in every note at once. Works offline.",
+  "author": "ArabyHost",
+  "authorUrl": "https://arabyhost.com",
+  "isDesktopOnly": false
+}

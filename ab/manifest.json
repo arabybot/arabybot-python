@@ -1,0 +1,10 @@
+{
+  "id": "franco-to-arabic",
+  "name": "Franco to Arabic",
+  "version": "1.0.0",
+  "minAppVersion": "1.8.7",
+  "description": "Turn Arabic typed in Latin letters and digits (Franco, Arabizi) into Arabic script, as you type or in the text you select. Works offline.",
+  "author": "ArabyBot",
+  "authorUrl": "https://arabybot.com",
+  "isDesktopOnly": false
+}

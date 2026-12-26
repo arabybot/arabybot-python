@@ -1,0 +1,25 @@
+{
+  "name": "obsidian-franco-to-arabic",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Turns Arabic typed in Latin letters into Arabic script in your notes, offline.",
+  "homepage": "https://arabybot.com/tools/franco-to-arabic?lang=en",
+  "repository": { "type": "git", "url": "git+https://github.com/arabybot/obsidian-franco-to-arabic.git" },
+  "license": "MIT",
+  "author": "ArabyBot <support@arabybot.com> (https://arabybot.com)",
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && node build.mjs",
+    "lint": "eslint src",
+    "test": "node --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.25.0",
+    "eslint": "^9.30.0",
+    "eslint-plugin-obsidianmd": "latest",
+    "obsidian": "latest",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.35.0"
+  }
+}

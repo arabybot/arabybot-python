@@ -1,0 +1,25 @@
+{
+  "name": "obsidian-arabic-text-repair",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Repairs Arabic that turned into symbols or came out backwards from a PDF, inside Obsidian.",
+  "homepage": "https://arabyhost.com/en/tools/fix-arabic-text/",
+  "repository": { "type": "git", "url": "git+https://github.com/arabyhost/obsidian-arabic-text-repair.git" },
+  "license": "MIT",
+  "author": "ArabyHost <support@arabyhost.com> (https://arabyhost.com)",
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && node build.mjs",
+    "lint": "eslint src",
+    "test": "node --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.25.0",
+    "eslint": "^9.30.0",
+    "eslint-plugin-obsidianmd": "latest",
+    "obsidian": "latest",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.35.0"
+  }
+}

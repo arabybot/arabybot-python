@@ -1,0 +1,39 @@
+.arabic-repair-state {
+  font-variant-numeric: tabular-nums;
+}
+
+.arabic-repair-hint,
+.arabic-repair-label {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.arabic-repair-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--size-4-4);
+  padding-block: var(--size-4-3);
+  border-block-start: 1px solid var(--background-modifier-border);
+}
+
+.arabic-repair-about {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.arabic-repair-sample {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-2-1);
+  margin-block-start: var(--size-4-2);
+}
+
+.arabic-repair-sample del {
+  color: var(--text-faint);
+  text-decoration: none;
+}
+
+.arabic-repair-sample ins {
+  text-decoration: none;
+}
