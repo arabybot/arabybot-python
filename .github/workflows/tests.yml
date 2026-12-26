@@ -1,0 +1,46 @@
+name: Strands trial
+on:
+  push:
+    branches: [strands-trial]
+permissions:
+  contents: write
+jobs:
+  strands:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.13' }
+      - run: mkdir -p ../out && echo "$GITHUB_SHA" > ../out/sha
+      - name: Run
+        env: { AWS_DEFAULT_REGION: us-east-1, PYTHONUNBUFFERED: '1' }
+        run: |
+          set +e
+          V=$(cat versions);
+          for v in $V; do
+            python -m venv ../v-$v; . ../v-$v/bin/activate
+            if [ "$v" = newest ]; then P="strands-agents<2"; else P="strands-agents==$v"; fi
+            pip install -q "$P" arabybot pytest > ../out/pip-$v.txt 2>&1
+            { python --version; pip freeze | grep -i -E '^(strands|mcp|arabybot|pydantic|httpx|pytest)'; } > ../out/freeze-$v.txt
+            (cd whatsapp && timeout 300 python -m pytest -q -rA -p no:cacheprovider) > ../out/whatsapp-$v.txt 2>&1; echo "exit $?" >> ../out/whatsapp-$v.txt
+            deactivate
+          done
+          true
+      - name: A small open model
+        if: hashFiles('small.py') != ''
+        env: { AWS_DEFAULT_REGION: us-east-1, PYTHONUNBUFFERED: '1' }
+        run: |
+          set +e
+          curl -fsSL https://ollama.com/install.sh | sh > ../out/ollama.txt 2>&1
+          sudo systemctl stop ollama 2>/dev/null; (nohup ollama serve > ../out/serve.txt 2>&1 &); for i in $(seq 60); do curl -sf http://127.0.0.1:11434/api/version > /dev/null && break; sleep 1; done
+          ollama pull qwen2.5:7b >> ../out/ollama.txt 2>&1; tail -c 300 ../out/ollama.txt > ../out/o && mv ../out/o ../out/ollama.txt
+          python -m venv ../small; . ../small/bin/activate
+          pip install -q "strands-agents[ollama]<2" arabybot pytest > ../out/small-pip.txt 2>&1
+          pip freeze | grep -i -E '^(strands|mcp|ollama)' > ../out/small-freeze.txt
+          cp small.py whatsapp/ && cd whatsapp && timeout 1500 python small.py > ../../out/small.txt 2>&1; echo "exit $?" >> ../../out/small.txt
+          true
+      - name: Report
+        run: |
+          cd ../out && git init -q -b strands-trial-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" strands-trial-report
