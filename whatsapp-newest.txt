@@ -1,0 +1,63 @@
+.......................                                                  [100%]
+==================================== PASSES ====================================
+________________________ test_only_a_plain_yes_sends[n] ________________________
+----------------------------- Captured stdout call -----------------------------
+
+To 966501234567:
+Hello Sara, your order 1042 is on its way.
+________________________ test_only_a_plain_yes_sends[] _________________________
+----------------------------- Captured stdout call -----------------------------
+
+To 966501234567:
+Hello Sara, your order 1042 is on its way.
+_____________________ test_only_a_plain_yes_sends[not yet] _____________________
+----------------------------- Captured stdout call -----------------------------
+
+To 966501234567:
+Hello Sara, your order 1042 is on its way.
+___________________ test_only_a_plain_yes_sends[yes please] ____________________
+----------------------------- Captured stdout call -----------------------------
+
+To 966501234567:
+Hello Sara, your order 1042 is on its way.
+______________________ test_the_model_can_correct_itself _______________________
+----------------------------- Captured stdout call -----------------------------
+
+To 966501234567:
+Hello Sara, your order 1042 is on its way.
+______________ test_arabybots_refusal_reaches_the_model_in_words _______________
+----------------------------- Captured stdout call -----------------------------
+
+To 966501234567:
+Hello Sara, your order 1042 is on its way.
+____________________ test_a_lost_answer_does_not_send_twice ____________________
+----------------------------- Captured stdout call -----------------------------
+
+To 966501234567:
+Hello Sara, your order 1042 is on its way.
+=========================== short test summary info ============================
+PASSED test_whatsapp_tools.py::test_the_agent_reads_the_templates_asks_a_person_and_sends_once
+PASSED test_whatsapp_tools.py::test_nothing_leaves_before_the_answer
+PASSED test_whatsapp_tools.py::test_only_a_plain_yes_sends[n]
+PASSED test_whatsapp_tools.py::test_only_a_plain_yes_sends[]
+PASSED test_whatsapp_tools.py::test_only_a_plain_yes_sends[not yet]
+PASSED test_whatsapp_tools.py::test_only_a_plain_yes_sends[yes please]
+PASSED test_whatsapp_tools.py::test_a_number_outside_the_list_is_refused_without_a_question
+PASSED test_whatsapp_tools.py::test_the_model_can_correct_itself
+PASSED test_whatsapp_tools.py::test_arabybots_refusal_reaches_the_model_in_words
+PASSED test_whatsapp_tools.py::test_a_lost_answer_does_not_send_twice
+PASSED test_whatsapp_tools.py::test_a_yes_does_not_cover_another_text
+PASSED test_whatsapp_tools.py::test_the_tool_called_without_the_agent_sends_nothing
+PASSED test_whatsapp_tools.py::test_numbers_as_people_type_them[966501234567]
+PASSED test_whatsapp_tools.py::test_numbers_as_people_type_them[+966 50 123 4567]
+PASSED test_whatsapp_tools.py::test_numbers_as_people_type_them[00966-50-123-4567]
+PASSED test_whatsapp_tools.py::test_numbers_as_people_type_them[(966) 501234567]
+PASSED test_whatsapp_tools.py::test_numbers_as_people_type_them[\u0669\u0666\u0666\u0665\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667]
+PASSED test_whatsapp_tools.py::test_numbers_without_a_country_code_are_refused[0501234567]
+PASSED test_whatsapp_tools.py::test_numbers_without_a_country_code_are_refused[12345]
+PASSED test_whatsapp_tools.py::test_numbers_without_a_country_code_are_refused[]
+PASSED test_whatsapp_tools.py::test_numbers_without_a_country_code_are_refused[Sara]
+PASSED test_whatsapp_tools.py::test_numbers_without_a_country_code_are_refused[9665012345678901]
+PASSED test_whatsapp_tools.py::test_the_preview_puts_each_value_in_its_place
+23 passed in 6.87s
+exit 0
