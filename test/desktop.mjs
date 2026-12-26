@@ -35,7 +35,7 @@ export async function start({ app, jpl, id, settings = {}, port = 9333 }) {
     const pages = () => browser.contexts().flatMap(one => one.pages());
     const main = await until('the main window', () => pages().find(one => /\/index\.html/.test(one.url())));
     const plugin = await until('the plugin', () => pages().find(one => one.url().includes(`pluginId=${encodeURIComponent(id)}`)));
-    await until('the plugin to run', () => plugin.evaluate(() => typeof joplin === 'object'));
+    await until('the plugin to run', () => plugin.evaluate(() => typeof joplin !== 'undefined'));
     const stop = async () => {
       await browser.close().catch(() => {});
       child.kill();
@@ -52,7 +52,7 @@ export async function start({ app, jpl, id, settings = {}, port = 9333 }) {
     };
   } catch (error) {
     child.kill('SIGKILL');
-    error.message += `\n${output.slice(-3000)}`;
+    error.message += `\n${output.split('\n').filter(line => !line.includes('dbus')).join('\n').slice(-3000)}`;
     throw error;
   }
 }

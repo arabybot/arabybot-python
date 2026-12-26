@@ -20,8 +20,9 @@ const NOTES = [
 ];
 
 const run = async (name, locale, body) => {
-  const joplin = await start({ app, jpl, id, settings: { locale, theme: 1, 'windowContentZoomFactor': 100 } });
+  let joplin;
   try {
+    joplin = await start({ app, jpl, id, settings: { locale, theme: 1 } });
     const folders = {};
     for (const [folder, title, text] of NOTES) {
       folders[folder] ??= (await joplin.post(['folders'], { title: folder })).id;
@@ -32,12 +33,12 @@ const run = async (name, locale, body) => {
     assert.deepEqual(errors, []);
     console.log(`ok ${name}`);
   } catch (error) {
-    await joplin.main.screenshot({ path: path.join(pictures, `failed-${name}.png`) }).catch(() => {});
-    fs.writeFileSync(path.join(pictures, `failed-${name}.log`), joplin.log());
+    if (joplin) await joplin.main.screenshot({ path: path.join(pictures, `failed-${name}.png`) }).catch(() => {});
+    if (joplin) fs.writeFileSync(path.join(pictures, `failed-${name}.log`), joplin.log());
     console.log(`not ok ${name}: ${error.stack}`);
     process.exitCode = 1;
   } finally {
-    await joplin.stop();
+    if (joplin) await joplin.stop();
   }
 };
 
