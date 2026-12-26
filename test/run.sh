@@ -3,11 +3,11 @@
 set -u
 cd "$(dirname "$0")"
 db=(-e WORDPRESS_DB_HOST=127.0.0.1 -e WORDPRESS_DB_USER=root -e WORDPRESS_DB_PASSWORD=test-only -e WORDPRESS_DB_NAME=wordpress)
-docker run -d --name db --network host -e MARIADB_ROOT_PASSWORD=test-only -e MARIADB_DATABASE=wordpress mariadb:11.4 > /dev/null
+docker run -q -d --name db --network host -e MARIADB_ROOT_PASSWORD=test-only -e MARIADB_DATABASE=wordpress mariadb:11.4 > /dev/null
 sudo mkdir -p /srv/wordpress
-docker run -d --name wp --network host "${db[@]}" -v /srv/wordpress:/var/www/html wordpress:php8.4-fpm > /dev/null
+docker run -q -d --name wp --network host "${db[@]}" -v /srv/wordpress:/var/www/html wordpress:php8.4-fpm > /dev/null
 for _ in $(seq 40); do
-	docker run --rm --network host --user 33:33 -v /srv/wordpress:/var/www/html "${db[@]}" wordpress:cli wp core install \
+	docker run -q --rm --network host --user 33:33 -v /srv/wordpress:/var/www/html "${db[@]}" wordpress:cli wp core install \
 		--url=http://127.0.0.1:8000 --title="Guard test" --admin_user=sara --admin_password=right-password-1 \
 		--admin_email=sara@example.com --skip-email && break
 	sleep 3
