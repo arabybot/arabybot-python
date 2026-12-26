@@ -91,3 +91,23 @@ def test_what_tar_prints(output, broken):
 def test_two_folders_never_share_their_notes():
     names = {deploy_files.Deployment(None, dest).name for dest in ("a/b", "a_b", "a b")}
     assert len(names) == 3
+
+
+def test_a_copy_never_overwrites_another(monkeypatch):
+    class Account:
+        copies = []
+
+        def uapi(self, _module, _function, **options):
+            return [{"file": name} for name in (self.copies if options["dir"] == deploy_files.PARKING else ["index.html"])]
+
+        def fileman(self, _function, **options):
+            assert options["destfiles"].split("/")[-1] not in self.copies
+            self.copies.append(options["destfiles"].split("/")[-1])
+            return ""
+
+    now = [0]
+    monkeypatch.setattr(deploy_files.time, "gmtime", lambda: deploy_files.time.struct_time((2026, 12, 26, 14, 3, now[0], 5, 360, 0)))
+    monkeypatch.setattr(deploy_files.time, "sleep", lambda seconds: now.__setitem__(0, now[0] + seconds))
+    deployment = deploy_files.Deployment(Account(), "public_html")
+    assert deployment.copy().endswith("-20261226-140300.tar.gz")
+    assert deployment.copy().endswith("-20261226-140301.tar.gz")

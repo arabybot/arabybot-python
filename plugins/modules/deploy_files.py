@@ -225,7 +225,11 @@ class Deployment:
         """Pack the folder as it is. Return the archive, or None when there was nothing to keep."""
         if not self.listing(self.dest):
             return None
-        name = "{0}-{1}.tar.gz".format(self.name, time.strftime("%Y%m%d-%H%M%S", time.gmtime()))
+        while True:
+            name = "{0}-{1}.tar.gz".format(self.name, time.strftime("%Y%m%d-%H%M%S", time.gmtime()))
+            if name not in (self.listing(PARKING) or []):
+                break
+            time.sleep(1)  # a run in the same second made this one, and it must not be overwritten
         output = self.cpanel.fileman("fileop", op="compress", sourcefiles=self.dest, destfiles=f"/{PARKING}/{name}", metadata="tar.gz", doubledecode=0)
         broken = BROKEN.search(output)
         if broken or name not in (self.listing(PARKING) or []):
