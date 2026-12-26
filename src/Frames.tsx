@@ -136,8 +136,7 @@ export const Frames = ({ children }: PropsWithChildren) => {
           <Side aria-label={LABELS[second]}>
             <Label>{LABELS[second]}</Label>
             <Stage>
-              {/* A new element for each address: changing src would add a step to the Back button. */}
-              <SecondFrame key={previewHref} src={previewHref} title={`${LABELS[second]} preview`} size={size} />
+              <SecondFrame src={previewHref} title={`${LABELS[second]} preview`} size={size} />
             </Stage>
           </Side>
         )}
@@ -148,10 +147,18 @@ export const Frames = ({ children }: PropsWithChildren) => {
 
 const SecondFrame = ({ src, title, size }: { src: string; title: string; size: FrameSize | null }) => {
   const ref = useRef<HTMLIFrameElement>(null);
+  const [first] = useState(src);
+  const current = useRef(src);
+  useEffect(() => {
+    if (current.current === src) return;
+    current.current = src;
+    // A new value of the src attribute would add a step to the Back button.
+    ref.current?.contentWindow?.location.replace(new URL(src, document.baseURI).href);
+  }, [src]);
   return (
     <Frame
       ref={ref}
-      src={src}
+      src={first}
       title={title}
       data-addon={ADDON_ID}
       // Storybook's own mark for a preview that it shows without listening to it.

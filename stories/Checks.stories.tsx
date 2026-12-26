@@ -117,6 +117,7 @@ export const NothingWrong: Story = {
       </pre>
       <Box>
         <Icon name="ok-turned chevron-right" d="m9 18 6-6-6-6" />
+        <Icon name="absolute left-3 text-left" d="M4 4h16v16H4z" />
         <Icon name="play" filled d="M8 5v14l11-7z" />
         <Icon filled d="M8 5v14l11-7z" />
         <Icon d="m18 15-6-6-6 6" />

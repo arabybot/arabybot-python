@@ -141,13 +141,13 @@ function collectIcons(elements: Element[]): Icon[] {
     if (!isSvg && element.localName !== 'img' && !(element.localName === 'i' || /(?:^|[-_ ])icons?(?:$|[-_ ])/.test(element.getAttribute('class') ?? ''))) continue;
     if (!isSvg && element.querySelector('svg, img')) continue;
     const own = [
-      element.getAttribute('class'),
       element.id,
       ...['data-icon', 'data-testid', 'data-lucide', 'aria-label', 'title', 'alt'].map((a) => element.getAttribute(a)),
       element.getAttribute('src')?.startsWith('data:') ? '' : element.getAttribute('src')?.split(/[?#]/)[0]!.split('/').pop(),
       ...[...element.querySelectorAll('title, use')].map((e) => e.textContent || e.getAttribute('href')?.split('#').pop() || ''),
     ].filter((label): label is string => !!label);
-    const named = own.flatMap((label) => label.split(/\s+/).length > 4 ? label.split(/\s+/) : [label]).find(namesDirection);
+    const classes = [...element.classList];
+    const named = classes.find((name) => namesDirection(name, true)) ?? own.find((label) => namesDirection(label));
     if (named) {
       icons.push({ element, name: nameOf(element), why: `named “${named.slice(0, 40)}”` });
       continue;
@@ -158,7 +158,7 @@ function collectIcons(elements: Element[]): Icon[] {
       icons.push({ element, name: nameOf(element), why: `in a button named “${label.slice(0, 40)}”` });
       continue;
     }
-    if (isSvg && !own.some((l) => /play|volume|speaker/i.test(l))) {
+    if (isSvg && ![...own, ...classes].some((l) => /play|volume|speaker/i.test(l))) {
       const points = outlineOf(element as SVGSVGElement);
       if (pointsSideways(points) && !isSolidTriangle(element as SVGSVGElement, points)) {
         icons.push({ element, name: nameOf(element), why: 'drawn as an arrow' });

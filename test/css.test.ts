@@ -52,6 +52,8 @@ test('Tailwind classes', () => {
 
 test('names of icons that turn around', () => {
   for (const name of ['lucide-chevron-right', 'ArrowBackIcon', 'fa-angle-left', 'reply', 'icon-next', 'right', 'KeyboardArrowRight', 'arrow_forward']) assert.equal(namesDirection(name), true, name);
+  for (const name of ['left-3', 'text-right', 'icon-left']) assert.equal(namesDirection(name, true), false, `class ${name}`);
+  for (const name of ['anticon-arrow-right', 'back']) assert.equal(namesDirection(name, true), true, `class ${name}`);
   for (const name of ['chevron-down', 'arrow-up', 'play', 'fast-forward', 'arrow-left-right', 'align-left', 'sidebar-left-panel', 'background', 'copyright', 'bold']) assert.equal(namesDirection(name), false, name);
 });
 

@@ -36,7 +36,7 @@ const Group = styled.section(({ theme }) => ({
   padding: '14px 15px 18px',
   borderBottom: `1px solid ${theme.appBorderColor}`,
   h3: { margin: 0, fontSize: theme.typography.size.s2, fontWeight: theme.typography.weight.bold },
-  '& > p': { maxWidth: '80ch', margin: '2px 0 10px', color: theme.textMutedColor },
+  '& > p': { maxWidth: '110ch', margin: '2px 0 10px', color: theme.textMutedColor },
   '& > p code': { fontFamily: theme.typography.fonts.mono, fontSize: theme.typography.size.s1, color: theme.color.defaultText },
 }));
 
@@ -79,7 +79,7 @@ const RowButton = styled.button(({ theme }) => ({
 const GROUPS: Record<Kind, { title: string; about: ReactNode }> = {
   css: {
     title: 'CSS that names a side',
-    about: 'These rules hold an element on one side in both directions. What stands after the arrow follows the text.',
+    about: 'These rules hold an element on one side in both directions. Write what follows the arrow instead.',
   },
   icon: {
     title: 'Icons that keep pointing the same way',

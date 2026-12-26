@@ -77,7 +77,7 @@ test('icons that point along the text', async ({ page }) => {
   await openStory(page, 'checks--icons');
   const icons = await rows(page, 'icon');
   expect(icons).toHaveLength(5);
-  expect(icons.join('\n')).toContain('named “lucide lucide-arrow-left”');
+  expect(icons.join('\n')).toContain('named “lucide-arrow-left”');
   expect(icons.join('\n')).toContain('in a button named “Next page”');
   expect(icons.filter((i) => i.includes('drawn as an arrow'))).toHaveLength(2);
   expect(icons.join('\n')).toContain('the character → in its text');

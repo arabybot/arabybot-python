@@ -18,7 +18,6 @@ const isSecondFrame = ((): boolean => {
 const NOTHING: Findings = { css: [], icon: [], overflow: [], position: [], unreadable: [] };
 
 let last: { storyId: string; canvas: Element; parameters: RtlSideBySideParameters } | undefined;
-let listening = false;
 
 function check(): void {
   if (!last) return;
@@ -45,24 +44,35 @@ function keepOutlinesInPlace(document: Document): void {
   document.head.append(style);
 }
 
-function listen(): void {
-  if (listening) return;
-  listening = true;
+/** The outlines for the second frame. Storybook talks to one frame, so the panel sends them straight to this one. */
+let outlined: { selectors: string[] } | undefined;
+
+function outline(): void {
   const channel = addons.getChannel();
-  if (!isSecondFrame) {
-    channel.on(EVENTS.CHECK, check);
+  if (!outlined) {
+    channel.emit(REMOVE_HIGHLIGHT, HIGHLIGHT_ID);
     return;
   }
-  // Storybook talks to one frame. The panel sends the outlines for this one straight to it.
+  channel.emit(HIGHLIGHT, outlined);
+  channel.emit(SCROLL_INTO_VIEW, outlined.selectors[0]);
+}
+
+let rendered = false;
+if (isSecondFrame) {
   window.addEventListener('message', ({ source, origin, data }) => {
     if (source !== window.parent || origin !== location.origin || data?.type !== HIGHLIGHT_ID) return;
-    if (!data.highlight) {
-      channel.emit(REMOVE_HIGHLIGHT, HIGHLIGHT_ID);
-      return;
-    }
-    channel.emit(HIGHLIGHT, data.highlight);
-    channel.emit(SCROLL_INTO_VIEW, data.highlight.selectors[0]);
+    outlined = data.highlight;
+    if (rendered) outline();
   });
+}
+
+/** Once, when the first story is there. */
+function start(): void {
+  if (rendered) return;
+  rendered = true;
+  keepOutlinesInPlace(document);
+  if (!isSecondFrame) addons.getChannel().on(EVENTS.CHECK, check);
+  else if (outlined) outline();
 }
 
 const preview: ProjectAnnotations<Renderer> = {
@@ -76,8 +86,7 @@ const preview: ProjectAnnotations<Renderer> = {
   /** Runs after every render, also after a control was changed, and after the play function. */
   afterEach: ({ id, canvasElement, parameters, viewMode }) => {
     if (viewMode !== 'story') return;
-    listen();
-    keepOutlinesInPlace(document);
+    start();
     if (isSecondFrame) return;
     last = { storyId: id, canvas: canvasElement as unknown as Element, parameters: parameters[PARAM_KEY] ?? {} };
     check();

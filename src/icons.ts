@@ -13,14 +13,17 @@ const wordsOf = (label: string): string[] =>
     .split(/[^a-z]+/)
     .filter((word) => word && word !== 'icon' && word !== 'svg');
 
-/** True for the name of an icon that should be turned around, such as `lucide-chevron-right`, `ArrowBackIcon` or `Next page`. */
-export function namesDirection(label: string): boolean {
+/**
+ * True for the name of an icon that should be turned around, such as `lucide-chevron-right`, `ArrowBackIcon` or `Next page`.
+ * A class name such as `left-3` or `icon-left` says where the icon stands and not what it shows.
+ */
+export function namesDirection(label: string, isClass = false): boolean {
   const words = new Set(wordsOf(label));
   if ([...words].some((word) => NEVER.has(word)) || (words.has('left') && words.has('right'))) return false;
   const side = words.has('left') || words.has('right');
   if (side && [...words].some((word) => POINTERS.has(word))) return true;
   if ([...words].some((word) => ALONG.has(word))) return true;
-  return side && words.size <= 2;
+  return side && !isClass && words.size <= 2;
 }
 
 type Point = [number, number];

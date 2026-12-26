@@ -22,9 +22,18 @@ for (const theme of ['light', 'dark']) {
     await go('checks--overflow', 'overflow', null);
     await go('checks--nothing-wrong', 'nothing', null);
     await go('example-message--left-and-right', 'mobile', null, '&globals=viewport.value:mobile1');
-    await page.setViewportSize({ width: 1500, height: 760 });
-    await go('example-message--left-and-right', 'right', async (p) => { await p.keyboard.press('Alt+D'); await p.waitForTimeout(1200); });
   }
+  await page.setViewportSize({ width: 1440, height: 860 });
+  await go('example-message--left-and-right', 'panel', async (p) => {
+    // A lower preview and a higher panel, for the readme.
+    const bar = p.getByRole('separator').last();
+    const box = await bar.boundingBox().catch(() => null);
+    console.log('separator', JSON.stringify(box));
+    if (box) { await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2); await p.mouse.down(); await p.mouse.move(box.x + box.width / 2, 330, { steps: 8 }); await p.mouse.up(); }
+    await p.locator('[data-kind="css"] button').filter({ hasText: '.unread' }).first().click();
+    await p.mouse.move(700, 250);
+    await p.waitForTimeout(5000);
+  });
   await page.close();
 }
 await b.close();
