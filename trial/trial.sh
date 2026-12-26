@@ -7,7 +7,7 @@ run() { # <name> <settings folder> <script file>
   timeout 900 xvfb-run -a -s "-screen 0 1280x900x24" $SCILAB/${CLI:-scilab-adv-cli} -scihome $2 -nb -quit -f "$3" > "$O/$1.txt" 2>&1 < /dev/null; s "$1" $?
 }
 wrap() { # <file> <code>: exit 1 with the message when the code fails
-  printf 'mode(-1); lines(0);\nif execstr("%s", "errcatch") <> 0 then disp(lasterror()); exit(1); end\nexit(0)\n' "$(echo "$2" | sed 's/"/""/g')" > "$1"
+  printf 'mode(-1); lines(0);\nif execstr("%s", "errcatch") <> 0 then [m,n,l,f] = lasterror(); disp(m); disp([string(l), f]); exit(1); end\nexit(0)\n' "$(echo "$2" | sed 's/"/""/g')" > "$1"
 }
 git archive HEAD 2>/dev/null | tar x -C $WORK; cd $WORK; /bin/rm -rf .github trial-out; mkdir -p t; mv trial t/trial
 mkdir $N; for f in *; do case $f in t|$N) ;; *) mv "$f" $N/;; esac; done
