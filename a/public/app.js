@@ -94,6 +94,9 @@ function drawChecks() {
 
 function status(text, kind = "") { if ($("status").textContent !== text) $("status").textContent = text; $("status").className = kind; }
 
+/** The strip that offers to edit a message that is selected on the canvas */
+function drawFound() { $("found").hidden = !selected || selected.id === editing; }
+
 function refresh() {
   $("headerField").hidden = radio("headerKind") !== "text";
   $("senderPair").hidden = radio("as") !== "screen";
@@ -102,7 +105,7 @@ function refresh() {
   drawChecks();
   $("place").textContent = say(editing ? "update" : "insert");
   $("another").hidden = !editing;
-  $("found").hidden = !selected || selected.id === editing;
+  drawFound();
   $("place").disabled = $("another").disabled = !$("body").value.trim();
 }
 
@@ -171,7 +174,7 @@ addEventListener("message", (e) => {
   if (e.source !== parent) return;
   const m = e.data ?? {};
   if (m.type === "theme") document.documentElement.dataset.theme = m.theme;
-  if (m.type === "selected") { selected = m.message; refresh(); }
+  if (m.type === "selected") { selected = m.message; drawFound(); }
   if (m.type === "placed") { editing = m.id; selected = { id: m.id, draft: m.draft }; refresh(); status(say(m.updated ? "updated" : "placed") + (m.missingFont ? ` ${say("noFont", { font: m.missingFont })}` : ""), "good"); }
   if (m.type === "failed") status(say("failed", { why: m.why }), "fix");
 });

@@ -28,7 +28,7 @@ export async function newFile(s, name = "Sample") {
 }
 export async function shot(s, name) { await s.page.screenshot({ path: `${OUT}/${name}.png` }); }
 export async function install(s, manifest, name) {
-  const p = s.page;
+  const p = s.page; await close(s);
   await p.mouse.click(180, 20); await p.waitForTimeout(200);
   await p.keyboard.press("Control+Alt+P"); await p.waitForTimeout(1200);
   const box = p.getByPlaceholder(/plugin/i).first(); await box.fill(manifest);
@@ -45,3 +45,4 @@ export async function open(s, name) {
 }
 export const frame = (s, part) => s.page.frames().find((f) => f.url().includes(part));
 export const save = (name, data) => writeFileSync(`${OUT}/${name}`, typeof data === "string" ? data : JSON.stringify(data, null, 1));
+export async function close(s) { const b = s.page.locator("plugin-modal button").first(); if (await b.count()) await b.click(); await s.page.waitForTimeout(400); }

@@ -33,7 +33,7 @@ jobs:
           cp -r harness/* /tmp/pw/
           (node harness/serve.mjs > ../out/serve.txt 2>&1 &)
           sleep 1
-          cd /tmp/pw && ROOT=$GITHUB_WORKSPACE OUT=$GITHUB_WORKSPACE/../out timeout 900 node $S.mjs > $GITHUB_WORKSPACE/../out/run.txt 2>&1
+          cd /tmp/pw; export ROOT=$GITHUB_WORKSPACE OUT=$GITHUB_WORKSPACE/../out; for x in ${S//+/ }; do echo "=== $x"; timeout 420 node $x.mjs; done > $GITHUB_WORKSPACE/../out/run.txt 2>&1
           echo "exit $?" >> $GITHUB_WORKSPACE/../out/run.txt
           true
       - name: Report

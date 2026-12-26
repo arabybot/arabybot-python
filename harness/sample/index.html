@@ -1,0 +1,1 @@
+<!doctype html><meta charset="utf-8"><body><p id=o>probe</p><script>document.getElementById("o").textContent=location.href;parent.postMessage({hello:location.href},"*");addEventListener("message",e=>{document.getElementById("o").textContent+=JSON.stringify(e.data)})</script>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Placeholder and Link Check</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="app.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<form id="form" autocomplete="off">
+  <div class="top">
+    <select id="scope"><option value="page" data-t="page"></option><option value="selection" data-t="selection"></option><option value="file" data-t="file"></option></select>
+    <button type="submit" class="primary" id="go"></button>
+    <button type="button" class="ghost" id="lang" lang="ar"></button>
+  </div>
+  <label class="tick"><input type="checkbox" id="hidden"><span data-t="hidden"></span></label>
+</form>
+
+<div id="summary" role="status"><strong id="score"></strong> <span id="read"></span></div>
+
+<div class="tabs" role="tablist" id="tabs">
+  <button type="button" role="tab" id="tab-findings" aria-controls="panel-findings" aria-selected="true"></button>
+  <button type="button" role="tab" id="tab-domains" aria-controls="panel-domains" aria-selected="false" tabindex="-1"></button>
+</div>
+
+<main>
+  <div role="tabpanel" id="panel-findings" aria-labelledby="tab-findings">
+    <div class="chips" id="chips"></div>
+    <ul id="list"></ul>
+    <p class="hint" id="none"></p>
+    <p class="hint" id="dropped"><span></span> <button type="button" class="text" id="restore" data-t="restore"></button></p>
+  </div>
+  <div role="tabpanel" id="panel-domains" aria-labelledby="tab-domains" hidden>
+    <p class="hint" id="dIntro"></p>
+    <ul id="domains"></ul>
+    <div id="askBox"><button type="button" id="ask"></button><p class="hint" data-t="askNote"></p></div>
+  </div>
+</main>
+
+<footer>
+  <p id="note" role="status"></p>
+  <div class="foot"><a href="https://arabyhost.com/en/" target="_blank" rel="noopener" id="made" data-t="made"></a><button type="button" class="ghost" id="copy" data-t="copy"></button></div>
+</footer>
+</body>
+</html>

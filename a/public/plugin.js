@@ -158,7 +158,7 @@ function painter(order) {
     const high = Math.max(SCREEN.height, Math.ceil(SCREEN.top + m.height + 24 + SCREEN.foot));
     s.resize(SCREEN.width, high);
     const write = board("Write here", SCREEN.width - 24, 44, c.bubble, { radius: 22 });
-    flow(write, rtl ? "row-reverse" : "row", { x: 16, high: "fix", align: "center" });
+    flow(write, "row", { x: 16, high: "fix", align: "center", justify: rtl ? "end" : "start" });
     put(write, text(order.words.write, "Label", { size: 14, colour: c.soft, grow: "auto-width" }), false);
     at(write, 12, high - 56);
     return s;

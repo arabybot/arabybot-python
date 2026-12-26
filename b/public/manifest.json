@@ -1,0 +1,8 @@
+{
+  "name": "Placeholder and Link Check",
+  "description": "Finds what should not go live: leftover placeholder text, broken or example links and emails, two spellings of one domain, old years, and Arabic pasted with broken letters.",
+  "version": 2,
+  "code": "plugin.js",
+  "icon": "icon.png",
+  "permissions": ["content:read", "content:write"]
+}
