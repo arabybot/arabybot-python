@@ -1,0 +1,26 @@
+name: Tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  v:
+    name: Latest release of V
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install V
+        run: |
+          curl -fsSLo "$RUNNER_TEMP/v.zip" https://github.com/vlang/v/releases/latest/download/v_linux.zip
+          unzip -q "$RUNNER_TEMP/v.zip" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/v" >> "$GITHUB_PATH"
+      - name: Test
+        run: |
+          mkdir -p ~/.vmodules/arabybot
+          ln -s "$PWD" ~/.vmodules/arabybot/arabictext
+          v fmt -verify .
+          v test .
+          v check-md README.md
+          v run examples/readme.v
