@@ -4,6 +4,8 @@ Shows each story left to right and right to left at the same time, and lists wha
 
 ![One story in both directions, with the CSS that kept its place listed below](assets/panel-light.png)
 
+It follows Storybook's [dark theme](assets/panel-dark.png) too.
+
 Changing the direction shows you a mirrored page. It does not tell you what should have moved and did not. This addon lays the story out both ways, compares the two, and names the rule, the icon or the box, with the property to use instead.
 
 ## Install
