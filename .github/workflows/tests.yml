@@ -1,0 +1,33 @@
+name: Directus trial
+on:
+  push:
+    branches: [directus-wa]
+permissions:
+  contents: write
+jobs:
+  directus:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - name: Build, check, run in Directus
+        run: |
+          set +e
+          O=$PWD/../out; mkdir -p $O; echo "$GITHUB_SHA" > $O/sha
+          npm install --no-audit --no-fund > $O/install.txt 2>&1
+          cp package-lock.json $O/
+          npm test > $O/unit.txt 2>&1
+          npm run build > $O/build.txt 2>&1
+          npm run validate > $O/validate.txt 2>&1
+          npm pack --dry-run > $O/pack.txt 2>&1
+          cp -r dist $O/dist
+          npm install --no-save playwright >> $O/install.txt 2>&1; npx playwright install --with-deps chromium >> $O/install.txt 2>&1
+          for v in 10.10.0 11 latest; do timeout 400 node test/e2e.js $v > $O/e2e-$v.txt 2>&1; echo "exit $?" >> $O/e2e-$v.txt; docker logs directus > $O/directus-$v.txt 2>&1; done
+          cp -r shots $O/shots
+          true
+      - name: Report
+        run: |
+          cd ../out && git init -q -b directus-wa-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" directus-wa-report
