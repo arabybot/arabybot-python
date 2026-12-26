@@ -1,6 +1,6 @@
 // The panel: reads the form, checks it with rules.js and hands plugin.js a finished drawing order.
 import { LIMIT, check, direction, nextVariable, styled, fill, variables } from "./rules.js";
-import { STARTS, WORDS } from "./words.js";
+import { SENDER, STARTS, WORDS } from "./words.js";
 
 const $ = (id) => document.getElementById(id);
 const form = $("form");
@@ -122,10 +122,13 @@ function speak() {
   const at = $("start").value;
   $("start").replaceChildren(...Object.keys(STARTS[lang]).map((k) => el("option", { value: k, textContent: say(`s_${k}`) })));
   $("start").value = at || "order";
-  if (!senderTouched) $("sender").value = say("senderDefault");
+  if (!senderTouched) $("sender").value = sender();
   drawButtons();
   refresh();
 }
+
+/** Who writes, when nobody has typed a name: it fits the text that was started from. */
+function sender() { return SENDER[lang][$("start").value] ?? say("senderDefault"); }
 
 /** The drawing order: finished texts with the places of their styles. plugin.js only draws. */
 function order(d) {
@@ -134,7 +137,7 @@ function order(d) {
   const title = d.headerKind === "text" && d.header.trim() ? fill(d.header.trim(), d.samples.h, real) : null;
   const body = styled(d.body.replace(/\r/g, "").trim(), d.samples.b, real);
   return {
-    dir, look: d.look, as: d.as, font: d.font, sender: d.sender.trim() || say("senderDefault"),
+    dir, look: d.look, as: d.as, font: d.font, sender: d.sender.trim() || sender(),
     name: (title?.text || body.text.split("\n")[0]).slice(0, 40),
     picture: d.headerKind === "image", header: title, body, footer: d.footer.trim(),
     buttons: d.buttons.map((b) => ({ type: b.type, label: b.label.trim() || "…" })),
@@ -154,7 +157,7 @@ function wrap(mark) {
 form.addEventListener("input", (e) => { if (e.target === $("sender")) senderTouched = true; if (e.target !== $("start")) refresh(); });
 form.addEventListener("submit", (e) => { e.preventDefault(); if (!$("place").disabled) send(editing ? "update" : "insert", { id: editing, order: order(draft()) }); });
 $("another").onclick = () => send("insert", { order: order(draft()) });
-$("start").onchange = () => { editing = null; put({ ...draft(), ...STARTS[lang][$("start").value], start: $("start").value }); };
+$("start").onchange = () => { editing = null; put({ ...draft(), sender: senderTouched ? $("sender").value : sender(), ...STARTS[lang][$("start").value] }); };
 $("addVar").onclick = () => { const t = $("body"); t.setRangeText(nextVariable(t.value), t.selectionStart, t.selectionEnd, "end"); t.focus(); refresh(); };
 for (const b of document.querySelectorAll("[data-mark]")) b.onclick = () => wrap(b.dataset.mark);
 $("addButton").onclick = () => { buttons.push({ type: buttons.at(-1)?.type ?? "url", label: "" }); drawButtons(); refresh(); $(`button-${buttons.length - 1}`).focus(); };

@@ -106,6 +106,9 @@ export const WORDS = {
   },
 };
 
+/** The name over the chat when the starting text is not a shop's */
+export const SENDER = { en: { visit: "Nile Dental Clinic" }, ar: { visit: "عيادة النيل للأسنان" } };
+
 const T = (headerKind, header, body, footer, buttons, h, b) => ({ headerKind, header, body, footer, buttons: buttons.map(([type, label]) => ({ type, label })), samples: { h, b } });
 export const STARTS = {
   en: {

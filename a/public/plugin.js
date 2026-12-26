@@ -168,11 +168,12 @@ function painter(order) {
 }
 
 /** What the user sees of the canvas while this panel covers its right side, in canvas units. */
+const TOOLS = 90; // Penpot lays its tool bar over the top of the canvas
 function sight() {
   const { bounds: v, zoom } = penpot.viewport;
   const wide = v.width * zoom;
   const covered = wide > 760 ? 360 : 0;
-  return { x: v.x, y: v.y, width: v.width - covered / zoom, height: v.height, shift: covered / 2, wide: wide - covered, high: v.height * zoom };
+  return { x: v.x, y: v.y + TOOLS / zoom, width: v.width - covered / zoom, height: v.height - TOOLS / zoom, shift: covered / 2, wide: wide - covered, high: v.height * zoom - TOOLS };
 }
 
 /** Beside what is selected, or in the middle of what the user sees. */
@@ -190,9 +191,9 @@ function spot(made) {
 function show(made) {
   const v = sight();
   if (made.x >= v.x && made.y >= v.y && made.x + made.width <= v.x + v.width && made.y + made.height <= v.y + v.height) return;
-  const zoom = Math.min(1, (v.high - 160) / made.height, (v.wide - 60) / made.width);
+  const zoom = Math.min(1, (v.high - 60) / made.height, (v.wide - 60) / made.width);
   penpot.viewport.zoom = zoom;
-  penpot.viewport.center = { x: made.x + made.width / 2 + v.shift / zoom, y: made.y + made.height / 2 };
+  penpot.viewport.center = { x: made.x + made.width / 2 + v.shift / zoom, y: made.y + made.height / 2 - TOOLS / 2 / zoom };
 }
 
 async function place(order, oldId) {
