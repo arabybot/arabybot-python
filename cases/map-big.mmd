@@ -1,0 +1,257 @@
+%% https://arabyhost.com/en/tools/dns-map/
+flowchart LR
+    n1["big.example"]:::zone
+    n2["ns1.big.example"]:::name
+    n3["h0.big.example"]:::name
+    n4(["203.0.113.0"]):::ip
+    n5["h1.big.example"]:::name
+    n6(["203.0.113.1"]):::ip
+    n7["h2.big.example"]:::name
+    n8(["203.0.113.2"]):::ip
+    n9["h3.big.example"]:::name
+    n10(["203.0.113.3"]):::ip
+    n11["h4.big.example"]:::name
+    n12(["203.0.113.4"]):::ip
+    n13["h5.big.example"]:::name
+    n14(["203.0.113.5"]):::ip
+    n15["h6.big.example"]:::name
+    n16(["203.0.113.6"]):::ip
+    n17["h7.big.example"]:::name
+    n18(["203.0.113.7"]):::ip
+    n19["h8.big.example"]:::name
+    n20(["203.0.113.8"]):::ip
+    n21["h9.big.example"]:::name
+    n22["h10.big.example"]:::name
+    n23["h11.big.example"]:::name
+    n24["h12.big.example"]:::name
+    n25["h13.big.example"]:::name
+    n26["h14.big.example"]:::name
+    n27["h15.big.example"]:::name
+    n28["h16.big.example"]:::name
+    n29["h17.big.example"]:::name
+    n30["h18.big.example"]:::name
+    n31["h19.big.example"]:::name
+    n32["h20.big.example"]:::name
+    n33["h21.big.example"]:::name
+    n34["h22.big.example"]:::name
+    n35["h23.big.example"]:::name
+    n36["h24.big.example"]:::name
+    n37["h25.big.example"]:::name
+    n38["h26.big.example"]:::name
+    n39["h27.big.example"]:::name
+    n40["h28.big.example"]:::name
+    n41["h29.big.example"]:::name
+    n42["h30.big.example"]:::name
+    n43["h31.big.example"]:::name
+    n44["h32.big.example"]:::name
+    n45["h33.big.example"]:::name
+    n46["h34.big.example"]:::name
+    n47["h35.big.example"]:::name
+    n48["h36.big.example"]:::name
+    n49["h37.big.example"]:::name
+    n50["h38.big.example"]:::name
+    n51["h39.big.example"]:::name
+    n52["h40.big.example"]:::name
+    n53["h41.big.example"]:::name
+    n54["h42.big.example"]:::name
+    n55["h43.big.example"]:::name
+    n56["h44.big.example"]:::name
+    n57["h45.big.example"]:::name
+    n58["h46.big.example"]:::name
+    n59["h47.big.example"]:::name
+    n60["h48.big.example"]:::name
+    n61["h49.big.example"]:::name
+    n62["h50.big.example"]:::name
+    n63["h51.big.example"]:::name
+    n64["h52.big.example"]:::name
+    n65["h53.big.example"]:::name
+    n66["h54.big.example"]:::name
+    n67["h55.big.example"]:::name
+    n68["h56.big.example"]:::name
+    n69["h57.big.example"]:::name
+    n70["h58.big.example"]:::name
+    n71["h59.big.example"]:::name
+    n72["h60.big.example"]:::name
+    n73["h61.big.example"]:::name
+    n74["h62.big.example"]:::name
+    n75["h63.big.example"]:::name
+    n76["h64.big.example"]:::name
+    n77["h65.big.example"]:::name
+    n78["h66.big.example"]:::name
+    n79["h67.big.example"]:::name
+    n80["h68.big.example"]:::name
+    n81["h69.big.example"]:::name
+    n82["h70.big.example"]:::name
+    n83["h71.big.example"]:::name
+    n84["h72.big.example"]:::name
+    n85["h73.big.example"]:::name
+    n86["h74.big.example"]:::name
+    n87["h75.big.example"]:::name
+    n88["h76.big.example"]:::name
+    n89["h77.big.example"]:::name
+    n90["h78.big.example"]:::name
+    n91["h79.big.example"]:::name
+    n92["h80.big.example"]:::name
+    n93["h81.big.example"]:::name
+    n94["h82.big.example"]:::name
+    n95["h83.big.example"]:::name
+    n96["h84.big.example"]:::name
+    n97["h85.big.example"]:::name
+    n98["h86.big.example"]:::name
+    n99["h87.big.example"]:::name
+    n100["h88.big.example"]:::name
+    n101["h89.big.example"]:::name
+    n102["h90.big.example"]:::name
+    n103["h91.big.example"]:::name
+    n104["h92.big.example"]:::name
+    n105["h93.big.example"]:::name
+    n106["h94.big.example"]:::name
+    n107["h95.big.example"]:::name
+    n108["h96.big.example"]:::name
+    n109["h97.big.example"]:::name
+    n110["h98.big.example"]:::name
+    n111["h99.big.example"]:::name
+    n112["h100.big.example"]:::name
+    n113["h101.big.example"]:::name
+    n114["h102.big.example"]:::name
+    n115["h103.big.example"]:::name
+    n116["h104.big.example"]:::name
+    n117["h105.big.example"]:::name
+    n118["h106.big.example"]:::name
+    n119["h107.big.example"]:::name
+    n120["h108.big.example"]:::name
+    n121["h109.big.example"]:::name
+    n122["h110.big.example"]:::name
+    n123["h111.big.example"]:::name
+    n124["h112.big.example"]:::name
+    n125["h113.big.example"]:::name
+    n126["h114.big.example"]:::name
+    n127["h115.big.example"]:::name
+    n128["h116.big.example"]:::name
+    n129["h117.big.example"]:::name
+    n130["h118.big.example"]:::name
+    n1 -->|"NS"| n2
+    n3 -->|"A"| n4
+    n5 -->|"A"| n6
+    n7 -->|"A"| n8
+    n9 -->|"A"| n10
+    n11 -->|"A"| n12
+    n13 -->|"A"| n14
+    n15 -->|"A"| n16
+    n17 -->|"A"| n18
+    n19 -->|"A"| n20
+    n21 -->|"A"| n4
+    n22 -->|"A"| n6
+    n23 -->|"A"| n8
+    n24 -->|"A"| n10
+    n25 -->|"A"| n12
+    n26 -->|"A"| n14
+    n27 -->|"A"| n16
+    n28 -->|"A"| n18
+    n29 -->|"A"| n20
+    n30 -->|"A"| n4
+    n31 -->|"A"| n6
+    n32 -->|"A"| n8
+    n33 -->|"A"| n10
+    n34 -->|"A"| n12
+    n35 -->|"A"| n14
+    n36 -->|"A"| n16
+    n37 -->|"A"| n18
+    n38 -->|"A"| n20
+    n39 -->|"A"| n4
+    n40 -->|"A"| n6
+    n41 -->|"A"| n8
+    n42 -->|"A"| n10
+    n43 -->|"A"| n12
+    n44 -->|"A"| n14
+    n45 -->|"A"| n16
+    n46 -->|"A"| n18
+    n47 -->|"A"| n20
+    n48 -->|"A"| n4
+    n49 -->|"A"| n6
+    n50 -->|"A"| n8
+    n51 -->|"A"| n10
+    n52 -->|"A"| n12
+    n53 -->|"A"| n14
+    n54 -->|"A"| n16
+    n55 -->|"A"| n18
+    n56 -->|"A"| n20
+    n57 -->|"A"| n4
+    n58 -->|"A"| n6
+    n59 -->|"A"| n8
+    n60 -->|"A"| n10
+    n61 -->|"A"| n12
+    n62 -->|"A"| n14
+    n63 -->|"A"| n16
+    n64 -->|"A"| n18
+    n65 -->|"A"| n20
+    n66 -->|"A"| n4
+    n67 -->|"A"| n6
+    n68 -->|"A"| n8
+    n69 -->|"A"| n10
+    n70 -->|"A"| n12
+    n71 -->|"A"| n14
+    n72 -->|"A"| n16
+    n73 -->|"A"| n18
+    n74 -->|"A"| n20
+    n75 -->|"A"| n4
+    n76 -->|"A"| n6
+    n77 -->|"A"| n8
+    n78 -->|"A"| n10
+    n79 -->|"A"| n12
+    n80 -->|"A"| n14
+    n81 -->|"A"| n16
+    n82 -->|"A"| n18
+    n83 -->|"A"| n20
+    n84 -->|"A"| n4
+    n85 -->|"A"| n6
+    n86 -->|"A"| n8
+    n87 -->|"A"| n10
+    n88 -->|"A"| n12
+    n89 -->|"A"| n14
+    n90 -->|"A"| n16
+    n91 -->|"A"| n18
+    n92 -->|"A"| n20
+    n93 -->|"A"| n4
+    n94 -->|"A"| n6
+    n95 -->|"A"| n8
+    n96 -->|"A"| n10
+    n97 -->|"A"| n12
+    n98 -->|"A"| n14
+    n99 -->|"A"| n16
+    n100 -->|"A"| n18
+    n101 -->|"A"| n20
+    n102 -->|"A"| n4
+    n103 -->|"A"| n6
+    n104 -->|"A"| n8
+    n105 -->|"A"| n10
+    n106 -->|"A"| n12
+    n107 -->|"A"| n14
+    n108 -->|"A"| n16
+    n109 -->|"A"| n18
+    n110 -->|"A"| n20
+    n111 -->|"A"| n4
+    n112 -->|"A"| n6
+    n113 -->|"A"| n8
+    n114 -->|"A"| n10
+    n115 -->|"A"| n12
+    n116 -->|"A"| n14
+    n117 -->|"A"| n16
+    n118 -->|"A"| n18
+    n119 -->|"A"| n20
+    n120 -->|"A"| n4
+    n121 -->|"A"| n6
+    n122 -->|"A"| n8
+    n123 -->|"A"| n10
+    n124 -->|"A"| n12
+    n125 -->|"A"| n14
+    n126 -->|"A"| n16
+    n127 -->|"A"| n18
+    n128 -->|"A"| n20
+    n129 -->|"A"| n4
+    n130 -->|"A"| n6
+    classDef zone fill:#062c30,stroke:#062c30,color:#ffffff
+    classDef name fill:#ffffff,stroke:#0e4a50,color:#062c30
+    classDef ip fill:#dff6ee,stroke:#4aa88f,color:#063b32
+    linkStyle 0 stroke:#566066,color:#566066
+    linkStyle 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,118,119 stroke:#0b7a55,color:#0b7a55

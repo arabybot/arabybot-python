@@ -1,0 +1,25 @@
+// https://arabyhost.com/en/tools/dns-map/
+digraph dns {
+    rankdir=LR
+    node [style="filled,rounded", fontname="Courier New", fontsize=11]
+    edge [fontname="Courier New", fontsize=10]
+    n1 [label="xn--mgbh0fb.example", shape=box, fillcolor="#062c30", color="#062c30", fontcolor="#ffffff"]
+    n2 [label="null MX", shape=hexagon, fillcolor="#fff7ec", color="#c99a55", fontcolor="#5a3200", style="filled"]
+    n3 [label="SPF -all", shape=hexagon, fillcolor="#fff7ec", color="#c99a55", fontcolor="#5a3200", style="filled"]
+    n4 [label="a.xn--mgbh0fb.example", shape=box, fillcolor="#ffffff", color="#0e4a50", fontcolor="#062c30"]
+    n5 [label="b.xn--mgbh0fb.example", shape=box, fillcolor="#ffffff", color="#0e4a50", fontcolor="#062c30"]
+    n7 [label="sip.example.net", shape=box, fillcolor="#eef3f3", color="#8fa5a7", fontcolor="#1d3a3d"]
+    n8 [label="s1.domainkey.u1234567.wl.sendgrid.example.net", shape=box, fillcolor="#eef3f3", color="#8fa5a7", fontcolor="#1d3a3d"]
+    n9 [label="www.xn--mgbh0fb.example", shape=box, fillcolor="#ffffff", color="#0e4a50", fontcolor="#062c30"]
+    n10 [label="something-very-long-indeed-0123456789.acme-validation.example.net", shape=box, fillcolor="#eef3f3", color="#8fa5a7", fontcolor="#1d3a3d"]
+    n11 [label="<b>x</b>.xn--mgbh0fb.example", shape=box, fillcolor="#ffffff", color="#0e4a50", fontcolor="#062c30"]
+    n12 [label="203.0.113.1", shape=oval, fillcolor="#dff6ee", color="#4aa88f", fontcolor="#063b32", style="filled"]
+    n1 -> n2 [label="MX 0", color="#1d5bbf", fontcolor="#1d5bbf"]
+    n1 -> n3 [label="TXT", color="#a04a00", fontcolor="#a04a00"]
+    n4 -> n5 [label="CNAME", color="#0b7a55", fontcolor="#0b7a55"]
+    n5 -> n4 [label="CNAME", color="#0b7a55", fontcolor="#0b7a55"]
+    n1 -> n7 [label="_sip 5060", color="#7b3fa3", fontcolor="#7b3fa3"]
+    n1 -> n8 [label="DKIM s1", color="#a04a00", fontcolor="#a04a00"]
+    n9 -> n10 [label="_acme-challenge CNAME", color="#7b3fa3", fontcolor="#7b3fa3"]
+    n11 -> n12 [label="A", color="#0b7a55", fontcolor="#0b7a55"]
+}

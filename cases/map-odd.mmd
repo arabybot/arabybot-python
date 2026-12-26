@@ -1,0 +1,30 @@
+%% https://arabyhost.com/en/tools/dns-map/
+flowchart LR
+    n1["xn--mgbh0fb.example"]:::zone
+    n2{{"null MX"}}:::note
+    n3{{"SPF -all"}}:::note
+    n4["a.xn--mgbh0fb.example"]:::name
+    n5["b.xn--mgbh0fb.example"]:::name
+    n7("sip.example.net"):::host
+    n8("s1.domainkey.u1234567.wl.sendgrid.example.net"):::host
+    n9["www.xn--mgbh0fb.example"]:::name
+    n10("something-very-long-indeed-0123456789.acme-validation.example.net"):::host
+    n11["#60;b#62;x#60;/b#62;.xn--mgbh0fb.example"]:::name
+    n12(["203.0.113.1"]):::ip
+    n1 -->|"MX 0"| n2
+    n1 -->|"TXT"| n3
+    n4 -->|"CNAME"| n5
+    n5 -->|"CNAME"| n4
+    n1 -->|"#95;sip 5060"| n7
+    n1 -->|"DKIM s1"| n8
+    n9 -->|"#95;acme-challenge CNAME"| n10
+    n11 -->|"A"| n12
+    classDef zone fill:#062c30,stroke:#062c30,color:#ffffff
+    classDef note fill:#fff7ec,stroke:#c99a55,color:#5a3200
+    classDef name fill:#ffffff,stroke:#0e4a50,color:#062c30
+    classDef host fill:#eef3f3,stroke:#8fa5a7,color:#1d3a3d
+    classDef ip fill:#dff6ee,stroke:#4aa88f,color:#063b32
+    linkStyle 0 stroke:#1d5bbf,color:#1d5bbf
+    linkStyle 1,5 stroke:#a04a00,color:#a04a00
+    linkStyle 2,3,7 stroke:#0b7a55,color:#0b7a55
+    linkStyle 4,6 stroke:#7b3fa3,color:#7b3fa3

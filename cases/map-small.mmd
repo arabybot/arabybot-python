@@ -1,0 +1,39 @@
+%% https://arabyhost.com/en/tools/dns-map/
+flowchart LR
+    n1["example.com"]:::zone
+    n2("ns1.example.net"):::host
+    n3("ns2.example.net"):::host
+    n4(["203.0.113.10"]):::ip
+    n5["www.example.com"]:::name
+    n6["shop.example.com"]:::name
+    n7("shops.example.net"):::host
+    n8["mail.example.com"]:::name
+    n9(["203.0.113.25"]):::ip
+    n10{{"SPF -all"}}:::note
+    n11("#95;spf.example.net"):::host
+    n12{{"DMARC p=reject"}}:::note
+    n13{{"DKIM"}}:::note
+    n14("letsencrypt.org"):::host
+    n1 -->|"NS"| n2
+    n1 -->|"NS"| n3
+    n1 -->|"A"| n4
+    n5 -->|"CNAME"| n1
+    n6 -->|"CNAME"| n7
+    n1 -->|"MX 10"| n8
+    n8 -->|"A"| n9
+    n1 -->|"TXT"| n10
+    n10 -->|"include"| n11
+    n10 -->|"ip4"| n9
+    n1 -->|"TXT"| n12
+    n1 -->|"TXT key1"| n13
+    n1 -->|"CAA issue"| n14
+    classDef zone fill:#062c30,stroke:#062c30,color:#ffffff
+    classDef host fill:#eef3f3,stroke:#8fa5a7,color:#1d3a3d
+    classDef ip fill:#dff6ee,stroke:#4aa88f,color:#063b32
+    classDef name fill:#ffffff,stroke:#0e4a50,color:#062c30
+    classDef note fill:#fff7ec,stroke:#c99a55,color:#5a3200
+    linkStyle 0,1 stroke:#566066,color:#566066
+    linkStyle 2,3,4 stroke:#0b7a55,color:#0b7a55
+    linkStyle 5,6 stroke:#1d5bbf,color:#1d5bbf
+    linkStyle 7,8,9,10,11 stroke:#a04a00,color:#a04a00
+    linkStyle 12 stroke:#7b3fa3,color:#7b3fa3

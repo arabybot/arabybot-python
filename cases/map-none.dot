@@ -1,0 +1,12 @@
+// https://arabyhost.com/en/tools/dns-map/
+digraph dns {
+    rankdir=LR
+    node [style="filled,rounded", fontname="Courier New", fontsize=11]
+    edge [fontname="Courier New", fontsize=10]
+    n1 [label="@", shape=box, fillcolor="#062c30", color="#062c30", fontcolor="#ffffff"]
+    n2 [label="www", shape=box, fillcolor="#ffffff", color="#0e4a50", fontcolor="#062c30"]
+    n3 [label="192.0.2.4", shape=oval, fillcolor="#dff6ee", color="#4aa88f", fontcolor="#063b32", style="filled"]
+    n4 [label="mx.other.example", shape=box, fillcolor="#eef3f3", color="#8fa5a7", fontcolor="#1d3a3d"]
+    n2 -> n3 [label="A", color="#0b7a55", fontcolor="#0b7a55"]
+    n1 -> n4 [label="MX 5", color="#1d5bbf", fontcolor="#1d5bbf"]
+}

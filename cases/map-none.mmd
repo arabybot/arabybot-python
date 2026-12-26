@@ -1,0 +1,14 @@
+%% https://arabyhost.com/en/tools/dns-map/
+flowchart LR
+    n1["@"]:::zone
+    n2["www"]:::name
+    n3(["192.0.2.4"]):::ip
+    n4("mx.other.example"):::host
+    n2 -->|"A"| n3
+    n1 -->|"MX 5"| n4
+    classDef zone fill:#062c30,stroke:#062c30,color:#ffffff
+    classDef name fill:#ffffff,stroke:#0e4a50,color:#062c30
+    classDef ip fill:#dff6ee,stroke:#4aa88f,color:#063b32
+    classDef host fill:#eef3f3,stroke:#8fa5a7,color:#1d3a3d
+    linkStyle 0 stroke:#0b7a55,color:#0b7a55
+    linkStyle 1 stroke:#1d5bbf,color:#1d5bbf
