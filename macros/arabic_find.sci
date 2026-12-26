@@ -14,6 +14,9 @@ function [found, place] = arabic_find(text, word, keep_teh_marbuta)
     end
     hits = find(folded(1:$ - n + 1) == wanted(1));
     for i = 2:n
+        if isempty(hits) then
+            return
+        end
         hits = hits(folded(hits + i - 1) == wanted(i));
     end
     marks = %arabic_marks();

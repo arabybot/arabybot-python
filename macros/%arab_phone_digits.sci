@@ -33,10 +33,10 @@ function [digits, international] = %arab_phone_digits(written)
 
     // Two numbers in one cell: which of them is meant?
     digit = codes >= 48 & codes <= 57;
-    between = strindex(line, " - ") + 1;
+    between = strindex(line, " - ");
     cut = codes == 47 | codes == 92 | codes == 44 | codes == 59 | codes == 124 | codes == 10; // / \ , ; | and line end
     if ~isempty(between) then
-        cut(between) = %T;
+        cut(between + 1) = %T;
     end
     piece = cumsum([0, bool2s(cut(1:$ - 1))]) + 1;
     if ~or(digit) | sum(members(1:piece($), piece(digit)) > 6) > 1 then
