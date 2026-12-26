@@ -25,8 +25,8 @@ def tell(client, order):
 
 
 class FakeApi:
-    def __init__(self, status=200, **answer):
-        self.answer = status, {}, json.dumps(answer).encode()
+    def __init__(self, http_status=200, /, **answer):
+        self.answer = http_status, {}, json.dumps(answer).encode()
         self.requests = []
 
     def __call__(self, method, url, headers, body, timeout):
