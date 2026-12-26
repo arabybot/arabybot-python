@@ -1,0 +1,28 @@
+arabybot.com index 200 application/json; charset=UTF-8
+arabybot: namespace added
+arabybot/phone-input ok
+arabybot/otp-input ok
+arabybot/chat-thread ok
+arabybot/template-preview ok
+arabybot/window-countdown ok
+arabybot/chat-button ok
+arabybot/verify-phone ok
+arabybot/arabic-text ok
+arabybot/arab-phone ok
+arabybot/message-text ok
+arabybot/whatsapp-template ok
+arabybot/chat-link ok
+arabyhost.com index 200 application/json
+arabyhost: namespace added
+arabyhost/domain-search ok
+arabyhost/dns-records-table ok
+arabyhost/domain-expiry-badge ok
+arabyhost/usage-meter ok
+arabyhost/plan-comparison ok
+arabyhost/code-block ok
+arabyhost/copy-button ok
+arabyhost/domain-panel ok
+arabyhost/domain-name ok
+arabyhost/dns-zone ok
+types ok
+build ok
