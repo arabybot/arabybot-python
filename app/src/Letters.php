@@ -77,7 +77,7 @@ class Letters
             if (is_array($text)) {
                 $body .= '<table role="presentation" cellpadding="0" cellspacing="0" dir="ltr" style="margin:0 0 16px;background:#f7f7f7;border-radius:8px">';
                 foreach ($text as $record) {
-                    $body .= '<tr>'.implode('', array_map(static fn (string $part): string => '<td style="padding:8px 12px;font-family:Consolas,Menlo,monospace;font-size:14px;color:#303030;word-break:break-all">'.$e($part).'</td>', $record)).'</tr>';
+                    $body .= '<tr>'.implode('', array_map(static fn (string $part): string => '<td style="padding:8px 12px;font-family:Consolas,Menlo,monospace;font-size:14px;color:#303030;word-break:break-all;text-align:left">'.$e($part).'</td>', $record)).'</tr>';
                 }
                 $body .= '</table>';
 

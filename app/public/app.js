@@ -119,7 +119,7 @@
     if (state.domains.length === 0) return null;
     if (done.length === 0) return h('s-section', { heading: ui.none_yet }, h('s-spinner', { accessibilityLabel: ui.checking }));
     const level = worst(done);
-    if (RANK[level] < 3) return h('s-section', { heading: ui.all_good }, h('s-paragraph', {}, ui.all_good_text));
+    if (RANK[level] < 3) return h('s-section', { accessibilityLabel: ui.all_good }, h('s-stack', { direction: 'inline', gap: 'base', alignItems: 'center' }, h('s-icon', { type: 'check-circle', tone: 'success' }), h('s-stack', { gap: 'small-400' }, h('s-heading', {}, ui.all_good), h('s-text', { color: 'subdued' }, ui.all_good_text))));
     const list = done.filter((one) => RANK[one.result.level] >= 3).sort((a, b) => RANK[b.result.level] - RANK[a.result.level]);
     return h(
       's-section',
@@ -176,9 +176,11 @@
       ),
     );
 
+  /* One box and one button. The report opens at once, with nothing else to set up. */
   const adder = () => {
-    const field = h('s-text-field', { label: ui.add_label, name: 'domain', placeholder: 'example.com', autocomplete: 'off', details: ui.add_text });
-    const button = h('s-button', { variant: 'secondary' }, ui.add_button);
+    const first = state.domains.length === 0;
+    const field = h('s-text-field', { label: ui.add_label, name: 'domain', placeholder: 'example.com', autocomplete: 'off', details: first ? undefined : ui.add_text });
+    const button = h('s-button', { variant: first ? 'primary' : 'secondary' }, ui.add_button);
     const add = async () => {
       field.removeAttribute('error');
       if (!field.value || !field.value.trim()) return field.setAttribute('error', ui.bad_name);
@@ -187,7 +189,7 @@
         const data = await call('add', { name: field.value });
         field.value = '';
         take(data);
-        draw();
+        await go('/domain?name=' + encodeURIComponent(data.name));
         look(data.name);
       } catch (error) {
         button.removeAttribute('loading');
@@ -196,13 +198,36 @@
     };
     button.addEventListener('click', add);
     field.addEventListener('keydown', (event) => event.key === 'Enter' && add());
-    return h('s-section', { heading: state.domains.length ? ui.add : ui.add_first }, h('s-stack', { gap: 'base' }, field, h('s-stack', { direction: 'inline' }, button)));
+    return h('s-section', { heading: first ? ui.first : ui.add }, h('s-stack', { gap: 'base' }, first && h('s-paragraph', {}, ui.first_text), field, h('s-stack', { direction: 'inline' }, button)));
   };
+
+  /** What a check looks at, for somebody who has not seen one yet. */
+  const parts = () =>
+    h(
+      's-section',
+      { heading: ui.parts },
+      h(
+        's-query-container',
+        {},
+        h(
+          's-grid',
+          { gridTemplateColumns: '@container (inline-size > 460px) 1fr 1fr, 1fr', gap: 'large' },
+          [
+            ['calendar', ui.registration, ui.part_registration],
+            ['store', ui.store, ui.part_store],
+            ['lock', ui.certificate, ui.part_certificate],
+            ['email', ui.mail, ui.part_mail],
+          ].map(([icon, title, text]) =>
+            h('s-grid', { gridTemplateColumns: 'auto 1fr', gap: 'small', alignItems: 'start' }, h('s-icon', { type: icon }), h('s-stack', { gap: 'small-400' }, h('s-text', { type: 'strong' }, title), h('s-text', { color: 'subdued' }, text))),
+          ),
+        ),
+      ),
+    );
 
   const alertsCard = () => {
     const { on, email, confirmed } = state.alerts;
     if (!on) {
-      return h('s-section', { slot: 'aside', heading: ui.alerts_off }, h('s-stack', { gap: 'base' }, h('s-paragraph', {}, ui.alerts_off_text), h('s-stack', { direction: 'inline' }, h('s-button', { href: '/settings', variant: 'primary' }, ui.setup))));
+      return h('s-section', { slot: 'aside', heading: ui.alerts_off }, h('s-stack', { gap: 'base' }, h('s-paragraph', {}, ui.alerts_off_text), h('s-stack', { direction: 'inline' }, h('s-button', { href: '/settings', variant: state.domains.length ? 'primary' : 'secondary' }, ui.setup))));
     }
     return h(
       's-section',
@@ -216,15 +241,12 @@
 
   const home = () => {
     const none = state.domains.length === 0;
-    return h(
-      's-page',
-      { heading: ui.title },
-      none ? h('s-section', {}, h('s-empty-state', { heading: ui.empty }, h('s-icon', { slot: 'graphic', type: 'globe' }), h('s-text', { slot: 'subheading' }, ui.empty_text), h('s-button', { slot: 'secondary-actions', href: 'shopify://admin/settings/domains', target: '_top' }, ui.open_domains))) : [summary(), table()],
-      adder(),
-      alertsCard(),
-      helpCard(),
-    );
+    return h('s-page', { heading: ui.title }, none ? [adder(), parts()] : [summary(), table(), adder()], alertsCard(), none && storeCard(), helpCard());
   };
+
+  /** A store on its myshopify.com address: the domain it connects later appears by itself. */
+  const storeCard = () =>
+    h('s-section', { slot: 'aside', heading: ui.empty }, h('s-stack', { gap: 'base' }, h('s-paragraph', {}, ui.empty_text), h('s-stack', { direction: 'inline' }, h('s-button', { href: 'shopify://admin/settings/domains', target: '_top' }, ui.open_domains))));
 
   const copy = async (text) => {
     try {

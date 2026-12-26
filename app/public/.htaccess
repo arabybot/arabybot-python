@@ -11,3 +11,6 @@ RewriteRule ^ index.php [L]
     Header set Cache-Control "public, max-age=31536000, immutable"
     Header set X-Content-Type-Options "nosniff"
 </FilesMatch>
+# Which pages may show the app in a frame is said by index.php for each shop. A server-wide X-Frame-Options would contradict it.
+Header unset X-Frame-Options
+Header always unset X-Frame-Options
