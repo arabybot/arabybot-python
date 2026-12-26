@@ -1,0 +1,65 @@
+---
+# MegaLinter plugin: WhatsApp message template files.
+#
+#   PLUGINS:
+#     - https://raw.githubusercontent.com/arabybot/whatsapp-template-lint/v1.0.0/mega-linter-plugin-whatsapp-template/whatsapp-template.megalinter-descriptor.yml
+#
+# With a release tag in the address, the rules change only when you change the address.
+descriptor_id: WHATSAPP
+descriptor_label: WhatsApp
+descriptor_type: format
+descriptor_flavors:
+  - all_flavors
+file_extensions:
+  - ".json"
+file_contains_regex:
+  - '"components"\s*:\s*\['
+linters:
+  - linter_name: whatsapp-template-lint
+    name: WHATSAPP_TEMPLATE_LINT
+    linter_text: |
+      **whatsapp-template-lint** checks WhatsApp message template files against the rules Meta publishes for them: lengths, variables and their samples, buttons and their order, names, languages and categories.
+
+      It runs offline, needs no access token and sends nothing. A JSON file with `components` that is not a message template is left alone.
+    linter_url: https://github.com/arabybot/whatsapp-template-lint
+    linter_repo: https://github.com/arabybot/whatsapp-template-lint
+    linter_rules_url: https://github.com/arabybot/whatsapp-template-lint#rules
+    linter_rules_configuration_url: https://github.com/arabybot/whatsapp-template-lint#use
+    linter_spdx_license: MIT
+    linter_speed: 5
+    cli_lint_mode: list_of_files
+    supported_cli_lint_modes:
+      - file
+      - list_of_files
+    cli_help_arg_name: "--help"
+    cli_version_arg_name: "--version"
+    cli_lint_errors_count: regex_number
+    cli_lint_errors_regex: "templates? in [0-9]+ files?: ([0-9]+) errors?"
+    cli_lint_warnings_count: regex_number
+    cli_lint_warnings_regex: "templates? in [0-9]+ files?: [0-9]+ errors?, ([0-9]+) warnings?"
+    can_output_sarif: true
+    cli_sarif_args:
+      - "--format"
+      - "sarif"
+    examples:
+      - "whatsapp-template-lint templates/order_on_the_way.json"
+      - "whatsapp-template-lint --disable desktop,script templates/order_on_the_way.json templates/welcome.json"
+    native_install:
+      method: pip
+      packages:
+        - whatsapp-template-lint==1.0.0
+      requires:
+        - runtime: python
+          version: ">=3.8"
+      platforms:
+        - linux/amd64
+        - linux/arm64
+        - darwin/amd64
+        - darwin/arm64
+        - windows/amd64
+    install:
+      dockerfile:
+        - |-
+          RUN python3 -m venv /venvs/whatsapp-template-lint && \
+              /venvs/whatsapp-template-lint/bin/pip install --no-cache-dir "whatsapp-template-lint==1.0.0" && \
+              ln -sf /venvs/whatsapp-template-lint/bin/whatsapp-template-lint /usr/local/bin/whatsapp-template-lint

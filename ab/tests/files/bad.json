@@ -1,0 +1,32 @@
+{
+  "data": [
+    {
+      "name": "Summer-Sale",
+      "language": "en-US",
+      "category": "PROMOTION",
+      "components": [
+        { "type": "HEADER", "format": "TEXT", "text": "*Sale* for {{1}} and {{2}}" },
+        {
+          "type": "BODY",
+          "text": "{{1}}, use {{3}} at bit.ly/sale before {{name}}",
+          "example": { "body_text": [["Sara"]] }
+        },
+        { "type": "FOOTER", "text": "Reply STOP to {{1}}" },
+        {
+          "type": "BUTTONS",
+          "buttons": [
+            { "type": "QUICK_REPLY", "text": "Yes" },
+            { "type": "URL", "text": "Open the shop and see every offer of the summer", "url": "https://example.com/{{1}}/sale" },
+            { "type": "QUICK_REPLY", "text": "yes" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "welcome",
+      "language": "ar",
+      "category": "MARKETING",
+      "components": [{ "type": "FOOTER", "text": "" }]
+    }
+  ]
+}

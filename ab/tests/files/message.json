@@ -1,0 +1,10 @@
+{
+  "messaging_product": "whatsapp",
+  "to": "15550000000",
+  "type": "template",
+  "template": {
+    "name": "order_on_the_way",
+    "language": { "code": "ar" },
+    "components": [{ "type": "body", "parameters": [{ "type": "text", "text": "سارة" }] }]
+  }
+}

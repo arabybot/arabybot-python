@@ -1,0 +1,28 @@
+name: MegaLinter plugins trial
+on:
+  push:
+    branches: [infra-ml]
+permissions:
+  contents: write
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: '3.13'}
+      - name: Both plugins
+        run: |
+          set +e
+          O=$PWD/../out; mkdir -p $O; O=$(cd $O && pwd); H=$PWD
+          git clone -q --depth 1 https://github.com/oxsecurity/megalinter.git ../ml; (cd ../ml && pip install -q . ) > $O/pip.txt 2>&1
+          python audit.py ../ml ab/mega-linter-plugin-whatsapp-template/whatsapp-template.megalinter-descriptor.yml ah/mega-linter-plugin-dns-zone-check/dns-zone-check.megalinter-descriptor.yml > $O/audit.txt 2>&1
+          for b in ab ah; do bash $b/tests/megalinter.sh > $O/$b.txt 2>&1; echo "$b plain exit $?" >> $O/steps.txt; SARIF=true bash $b/tests/megalinter.sh > $O/$b-sarif.txt 2>&1; echo "$b sarif exit $?" >> $O/steps.txt; done
+          (cd ab && pip install -q build && python -m build && pip install -q dist/*.whl && whatsapp-template-lint --version && whatsapp-template-lint tests/files) > $O/build.txt 2>&1
+          true
+      - name: Report
+        run: |
+          cd ../out && echo "$GITHUB_SHA" > sha && cat steps.txt > sum.txt; tail -4 ab.txt ah.txt ab-sarif.txt ah-sarif.txt >> sum.txt; git init -q -b infra-ml-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-ml-report

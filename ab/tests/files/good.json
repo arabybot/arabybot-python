@@ -1,0 +1,31 @@
+{
+  "name": "order_on_the_way",
+  "language": "ar",
+  "category": "UTILITY",
+  "parameter_format": "named",
+  "components": [
+    {
+      "type": "HEADER",
+      "format": "TEXT",
+      "text": "طلبك في الطريق"
+    },
+    {
+      "type": "BODY",
+      "text": "أهلًا {{first_name}}، طلبك رقم {{order_number}} خرج مع المندوب، وهيوصلك النهارده قبل الساعة ٩ مساءً.",
+      "example": {
+        "body_text_named_params": [
+          { "param_name": "first_name", "example": "سارة" },
+          { "param_name": "order_number", "example": "1048" }
+        ]
+      }
+    },
+    { "type": "FOOTER", "text": "متجر المثال" },
+    {
+      "type": "BUTTONS",
+      "buttons": [
+        { "type": "URL", "text": "تابع الطلب", "url": "https://example.com/orders/{{1}}", "example": ["https://example.com/orders/1048"] },
+        { "type": "PHONE_NUMBER", "text": "كلّم المندوب", "phone_number": "+201000000000" }
+      ]
+    }
+  ]
+}

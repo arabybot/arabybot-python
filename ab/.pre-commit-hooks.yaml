@@ -1,0 +1,6 @@
+- id: whatsapp-template-lint
+  name: WhatsApp message templates
+  description: Checks WhatsApp message template files against Meta's published rules, offline.
+  entry: whatsapp-template-lint
+  language: python
+  types: [json]
