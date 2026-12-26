@@ -1,0 +1,9 @@
+npm ci exit 0
+before archera
+arabybot test:providers exit 0
+arabybot docs:generate exit 0
+arabybot prettier exit 0
+before archera
+arabyhost test:providers exit 0
+arabyhost docs:generate exit 0
+arabyhost prettier exit 0

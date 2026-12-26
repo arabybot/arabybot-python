@@ -1,0 +1,447 @@
+
+> @nangohq/nango@0.72.10 test:providers
+> npx tsx scripts/validation/providers/validate.ts
+
+🕵️‍♂️ Validate providers.yaml
+strict mode: missing type "object" for keyword "required" at "#/patternProperties/%5E%5Ba-z0-9-%5D%2B%24/properties/additional_steps" (strictTypes)
+strict mode: missing type "object" for keyword "additionalProperties" at "#/patternProperties/%5E%5Ba-z0-9-%5D%2B%24/properties/additional_steps" (strictTypes)
+strict mode: missing type "object" for keyword "properties" at "#/patternProperties/%5E%5Ba-z0-9-%5D%2B%24/properties/additional_steps" (strictTypes)
+loaded schema.json /home/runner/work/arabybot-python/work/src/scripts/validation/providers/schema.json
+loaded providers.yaml /home/runner/work/arabybot-python/work/src/packages/providers/providers.yaml 1794097
+parsed providers [
+  '0codekit',
+  '1password-events',
+  '1password-scim',
+  '1password-users',
+  '2chat',
+  '3cx',
+  '3dexperience',
+  '7shifts',
+  '8x8',
+  'absorb-lms',
+  'abuseipdb',
+  'abyssale',
+  'accelo',
+  'accuweather',
+  'active-campaign',
+  'activepieces',
+  'activetrail',
+  'acuity-scheduling',
+  'acumatica',
+  'adafruit-io',
+  'addepar',
+  'addepar-basic',
+  'addressfinder',
+  'addresszen',
+  'adobe',
+  'adobe-analytics',
+  'adobe-umapi',
+  'adobe-workfront',
+  'adobe-commerce',
+  'adoxx-cc',
+  'adp',
+  'adp-lyric',
+  'adp-run',
+  'adp-workforce-now',
+  'adp-workforce-now-next-gen',
+  'adrapid',
+  'adtraction',
+  'adyen',
+  'adyntel',
+  'aeroleads',
+  'affinda',
+  'agent-mail',
+  'agentcard',
+  'agentsverify',
+  'agenty',
+  'aggregate-mcp',
+  'agility-cms',
+  'aha',
+  'ahrefs',
+  'affinity',
+  'affinity-v2',
+  'agencyzoom',
+  'agentline',
+  'agile-crm',
+  'agiled',
+  'agentql',
+  'agiloft',
+  'agiloft-cc',
+  'ai-ml-api',
+  'aimfox',
+  'aimfox-oauth',
+  'aimtell',
+  'aircall',
+  'aircall-basic',
+  'airparser',
+  'airtable',
+  'airtable-mcp',
+  'airtable-pat',
+  'airtop',
+  'aivoov',
+  'alchemy',
+  'alpha-vantage',
+  'ambient-weather',
+  'anchor-browser',
+  'api-sports',
+  'api2pdf',
+  'apiko',
+  'apilio',
+  'apple-maps',
+  'arabyhost',
+  'archera',
+  'arcmira',
+  'are-na',
+  'argo-cd',
+  'ascora',
+  'asin',
+  'assetfeed',
+  'astalty',
+  'astica-ai',
+  'atlassian-mcp',
+  'augment-code',
+  'autobound',
+  'autodesk',
+  'autom',
+  'autosana',
+  'autotask',
+  'autumn',
+  'algodocs',
+  'algolia',
+  'all-images-ai',
+  ... 1767 more items
+]
+validating...
+✅ JSON schema valid
+Checking values...
+warning 3dexperience does not have "proxy" > "verification" set
+warning addepar-basic does not have "proxy" > "verification" set
+warning adobe-umapi "credentials" are not defined for OAUTH2_CC auth mode
+warning adobe-commerce does not have "proxy" > "verification" set
+warning adoxx-cc "credentials" are not defined for OAUTH2_CC auth mode
+warning aeroleads does not have "proxy" > "verification" set
+warning airtable-pat does not have "proxy" > "verification" set
+warning alpha-vantage does not have "proxy" > "verification" set
+warning api-sports does not have "proxy" > "verification" set
+warning argo-cd does not have "proxy" > "verification" set
+warning ascora does not have "proxy" > "verification" set
+warning assetfeed does not have "proxy" > "verification" set
+warning astica-ai does not have "proxy" > "verification" set
+warning alttextlab does not have "proxy" > "verification" set
+warning a-leads does not have "proxy" > "verification" set
+warning anrok does not have "proxy" > "verification" set
+warning anvil does not have "proxy" > "verification" set
+warning apify does not have "proxy" > "verification" set
+warning apollo does not have "proxy" > "verification" set
+warning apple-calendar does not have "proxy" > "verification" set
+warning appveyor does not have "proxy" > "verification" set
+warning appstle-subscriptions does not have "proxy" > "verification" set
+warning atlas-so does not have "proxy" > "verification" set
+warning atlassian-admin does not have "proxy" > "verification" set
+warning atlassian-service-account-api-token does not have "proxy" > "verification" set
+warning auth0-cc "credentials" are not defined for OAUTH2_CC auth mode
+warning axiom does not have "proxy" > "verification" set
+warning aws-iam does not have "proxy" > "verification" set
+warning aws-inspector2 does not have "proxy" > "verification" set
+warning aws-multi-service does not have "proxy" > "verification" set
+warning axiscare does not have "proxy" > "verification" set
+warning azure-devops does not have "proxy" > "verification" set
+warning bannerbear does not have "proxy" > "verification" set
+warning baselinker does not have "proxy" > "verification" set
+warning baserow does not have "proxy" > "verification" set
+warning batchdata does not have "proxy" > "verification" set
+warning beach-day does not have "proxy" > "verification" set
+warning benzinga does not have "proxy" > "verification" set
+warning bitdefender does not have "proxy" > "verification" set
+warning blackbaud-basic does not have "proxy" > "verification" set
+warning bird does not have "proxy" > "verification" set
+warning bolt-iot does not have "proxy" > "verification" set
+warning booking-com does not have "proxy" > "verification" set
+warning bookingmood does not have "proxy" > "verification" set
+warning braze does not have "proxy" > "verification" set
+warning brex-api-key does not have "proxy" > "verification" set
+warning brightcrowd "credentials" are not defined for OAUTH2_CC auth mode
+warning bubble does not have "proxy" > "verification" set
+warning buddy-punch does not have "proxy" > "verification" set
+warning builtwith does not have "proxy" > "verification" set
+warning bundle does not have "proxy" > "verification" set
+warning campaign-cleaner does not have "proxy" > "verification" set
+warning cdw does not have "proxy" > "verification" set
+warning census-bureau does not have "proxy" > "verification" set
+warning ceramic does not have "proxy" > "verification" set
+warning cerby does not have "proxy" > "verification" set
+warning certn-partner "credentials" are not defined for OAUTH2_CC auth mode
+warning checkhq does not have "proxy" > "verification" set
+warning checkout-com "credentials" are not defined for OAUTH2_CC auth mode
+warning checkout-com-sandbox "credentials" are not defined for OAUTH2_CC auth mode
+warning circle-so does not have "proxy" > "verification" set
+warning claid-ai does not have "proxy" > "verification" set
+warning classmarker does not have "proxy" > "verification" set
+warning clientary does not have "proxy" > "verification" set
+warning cloudentity "credentials" are not defined for OAUTH2_CC auth mode
+warning cloudflare does not have "proxy" > "verification" set
+warning cohere does not have "proxy" > "verification" set
+warning college-football-data does not have "proxy" > "verification" set
+warning commercetools "credentials" are not defined for OAUTH2_CC auth mode
+warning contentdrips does not have "proxy" > "verification" set
+warning context does not have "proxy" > "verification" set
+warning corrently does not have "proxy" > "verification" set
+warning crowdstrike "credentials" are not defined for OAUTH2_CC auth mode
+warning connectwise-psa does not have "proxy" > "verification" set
+warning connectwise-psa-staging "credentials" > "username" is not defined
+warning connectwise-psa-staging "credentials" > "password" is not defined
+warning connectwise-psa-staging does not have "proxy" > "verification" set
+warning convertapi does not have "proxy" > "verification" set
+warning conveyor does not have "proxy" > "verification" set
+warning coupa-compass "credentials" are not defined for OAUTH2_CC auth mode
+warning crowterminal does not have "proxy" > "verification" set
+warning cryptolens does not have "proxy" > "verification" set
+warning customer-io does not have "proxy" > "verification" set
+warning data247 does not have "proxy" > "verification" set
+warning databricks-account "credentials" are not defined for OAUTH2_CC auth mode
+warning databricks-workspace "credentials" are not defined for OAUTH2_CC auth mode
+warning deepl does not have "proxy" > "verification" set
+warning demodesk does not have "proxy" > "verification" set
+warning dialpad-wfm does not have "proxy" > "verification" set
+warning didit does not have "proxy" > "verification" set
+warning dify does not have "proxy" > "verification" set
+warning discourse does not have "proxy" > "verification" set
+warning cronly does not have "proxy" > "verification" set
+warning document360 does not have "proxy" > "verification" set
+warning documentero does not have "proxy" > "verification" set
+warning docupost does not have "proxy" > "verification" set
+warning drata does not have "proxy" > "verification" set
+warning cisco-duo-admin does not have "proxy" > "verification" set
+warning dynatrace does not have "proxy" > "verification" set
+warning emarsys-oauth "credentials" are not defined for OAUTH2_CC auth mode
+warning easypost does not have "proxy" > "verification" set
+warning e-conomic does not have "proxy" > "verification" set
+warning ecologi does not have "proxy" > "verification" set
+warning elastic-email does not have "proxy" > "verification" set
+warning elevio does not have "proxy" > "verification" set
+warning enforcedflow does not have "proxy" > "verification" set
+warning enginemailer does not have "proxy" > "verification" set
+warning entrata "credentials" > "username" is not defined
+warning entrata "credentials" > "password" is not defined
+warning entrata does not have "proxy" > "verification" set
+warning epost-klara does not have "proxy" > "verification" set
+warning etermin does not have "proxy" > "verification" set
+warning eventzilla does not have "proxy" > "verification" set
+warning everflow does not have "proxy" > "verification" set
+warning eversign does not have "proxy" > "verification" set
+warning exa does not have "proxy" > "verification" set
+warning expensify does not have "proxy" > "verification" set
+warning extensiv does not have "proxy" > "verification" set
+warning faceup does not have "proxy" > "verification" set
+warning fern does not have "proxy" > "verification" set
+warning filestack does not have "proxy" > "verification" set
+warning filetopdf-dev does not have "proxy" > "verification" set
+warning financial-datasets does not have "proxy" > "verification" set
+warning flotiq does not have "proxy" > "verification" set
+warning fraudlabs-pro does not have "proxy" > "verification" set
+warning fiix does not have "proxy" > "verification" set
+warning findymail does not have "proxy" > "verification" set
+warning firefish "credentials" are not defined for OAUTH2_CC auth mode
+warning fiserv "credentials" are not defined for OAUTH2_CC auth mode
+warning freshteam does not have "proxy" > "verification" set
+warning gainsight-cc "credentials" are not defined for OAUTH2_CC auth mode
+warning gebruder-weiss "credentials" are not defined for OAUTH2_CC auth mode
+warning genderapi-io does not have "proxy" > "verification" set
+warning geokeo does not have "proxy" > "verification" set
+warning gerrit "credentials" > "username" is not defined
+warning gerrit "credentials" > "password" is not defined
+warning grammarly "credentials" are not defined for OAUTH2_CC auth mode
+warning gong does not have "proxy" > "verification" set
+warning glean does not have "proxy" > "verification" set
+warning google-maps does not have "proxy" > "verification" set
+warning gorgias-basic does not have "proxy" > "verification" set
+warning haileyhr does not have "proxy" > "verification" set
+warning haus does not have "proxy" > "verification" set
+warning hex does not have "proxy" > "verification" set
+warning heyzine does not have "proxy" > "verification" set
+warning holded-v2 does not have "proxy" > "verification" set
+warning hookdeck does not have "proxy" > "verification" set
+warning html-css-to-image does not have "proxy" > "verification" set
+warning humaans-io does not have "proxy" > "verification" set
+warning ideal-postcodes does not have "proxy" > "verification" set
+warning ilert does not have "proxy" > "verification" set
+warning imgix does not have "proxy" > "verification" set
+warning impact does not have "proxy" > "verification" set
+warning instantly does not have "proxy" > "verification" set
+warning ids-fulfillment does not have "proxy" > "verification" set
+warning ironclad-cc "credentials" are not defined for OAUTH2_CC auth mode
+warning jamf "credentials" are not defined for OAUTH2_CC auth mode
+warning jamie does not have "proxy" > "verification" set
+warning jinko does not have "proxy" > "verification" set
+warning jira-data-center-api-key does not have "proxy" > "verification" set
+warning jira-data-center-basic does not have "proxy" > "verification" set
+warning jotform does not have "proxy" > "verification" set
+warning kaggle does not have "proxy" > "verification" set
+warning kandji does not have "proxy" > "verification" set
+warning kickbox does not have "proxy" > "verification" set
+warning kintone-api-key does not have "proxy" > "verification" set
+warning konnektive does not have "proxy" > "verification" set
+warning knowbe4 does not have "proxy" > "verification" set
+warning klicktipp does not have "proxy" > "verification" set
+warning kustomer does not have "proxy" > "verification" set
+warning lagrowthmachine does not have "proxy" > "verification" set
+warning landbot does not have "proxy" > "verification" set
+warning lastpass does not have "proxy" > "verification" set
+warning lattice does not have "proxy" > "verification" set
+warning lessonly does not have "proxy" > "verification" set
+warning lever-basic does not have "proxy" > "verification" set
+warning lever-basic-sandbox does not have "proxy" > "verification" set
+warning linkup-mcp does not have "proxy" > "verification" set
+warning livesession does not have "proxy" > "verification" set
+warning loop-returns does not have "proxy" > "verification" set
+warning lumos does not have "proxy" > "verification" set
+warning mailboxlayer does not have "proxy" > "verification" set
+warning mailboxvalidator does not have "proxy" > "verification" set
+warning mailgun "credentials" > "username" is not defined
+warning mailgun "credentials" > "password" is not defined
+warning mailtrap does not have "proxy" > "verification" set
+warning marketo "credentials" are not defined for OAUTH2_CC auth mode
+warning malwarebytes "credentials" are not defined for OAUTH2_CC auth mode
+warning medallia "credentials" are not defined for OAUTH2_CC auth mode
+warning microsoft-exchange-online-cc "credentials" are not defined for OAUTH2_CC auth mode
+warning microsoft-oauth2-cc "credentials" are not defined for OAUTH2_CC auth mode
+warning microsoft-business-central "credentials" are not defined for OAUTH2_CC auth mode
+warning microsoft-clarity does not have "proxy" > "verification" set
+warning microsoft-dynamics-365-finance-and-operations-cc "credentials" are not defined for OAUTH2_CC auth mode
+warning microsoft-defender-cc "credentials" are not defined for OAUTH2_CC auth mode
+warning minimax does not have "proxy" > "verification" set
+warning mixpanel does not have "proxy" > "verification" set
+warning mimecast "credentials" are not defined for OAUTH2_CC auth mode
+warning missive does not have "proxy" > "verification" set
+warning moosend does not have "proxy" > "verification" set
+warning n8n does not have "proxy" > "verification" set
+warning namsor does not have "proxy" > "verification" set
+warning namely-pat does not have "proxy" > "verification" set
+warning netlicensing does not have "proxy" > "verification" set
+warning neverbounce does not have "proxy" > "verification" set
+warning new-relic does not have "proxy" > "verification" set
+warning new-relic-ingest does not have "proxy" > "verification" set
+warning next-cloud-ocs "credentials" > "username" is not defined
+warning next-cloud-ocs "credentials" > "password" is not defined
+warning next-cloud-ocs does not have "proxy" > "verification" set
+warning ngrok does not have "proxy" > "verification" set
+warning nocodb does not have "proxy" > "verification" set
+warning ocr-space does not have "proxy" > "verification" set
+warning odoo-api-key does not have "proxy" > "verification" set
+warning onlogist does not have "proxy" > "verification" set
+warning onelogin "credentials" are not defined for OAUTH2_CC auth mode
+warning optimoroute does not have "proxy" > "verification" set
+warning omnisend does not have "proxy" > "verification" set
+warning oracle-hcm does not have "proxy" > "verification" set
+warning oracle-cloud-identity "credentials" are not defined for OAUTH2_CC auth mode
+warning ory "credentials" are not defined for OAUTH2_CC auth mode
+warning paddle does not have "proxy" > "verification" set
+warning parsio-io does not have "proxy" > "verification" set
+warning paycom does not have "proxy" > "verification" set
+warning paylocity-nextgen "credentials" are not defined for OAUTH2_CC auth mode
+warning paylocity "credentials" are not defined for OAUTH2_CC auth mode
+warning pax8 "credentials" are not defined for OAUTH2_CC auth mode
+warning pdf-munk does not have "proxy" > "verification" set
+warning pdf-vector does not have "proxy" > "verification" set
+warning peopledatalabs does not have "proxy" > "verification" set
+warning perplexity does not have "proxy" > "verification" set
+warning personio "credentials" are not defined for OAUTH2_CC auth mode
+warning personio-v2 "credentials" are not defined for OAUTH2_CC auth mode
+warning phrase does not have "proxy" > "verification" set
+warning pigment does not have "proxy" > "verification" set
+warning pingboard "credentials" are not defined for OAUTH2_CC auth mode
+warning pingone-cc "credentials" are not defined for OAUTH2_CC auth mode
+warning pipedream-oauth2-cc "credentials" are not defined for OAUTH2_CC auth mode
+warning push-by-techulus does not have "proxy" > "verification" set
+warning pushinator does not have "proxy" > "verification" set
+warning pushpay-chms-v1 does not have "proxy" > "verification" set
+warning podscribe does not have "proxy" > "verification" set
+warning posthog does not have "proxy" > "verification" set
+warning posthog-capture does not have "proxy" > "verification" set
+warning prive does not have "proxy" > "verification" set
+warning private-api-bearer does not have "proxy" > "verification" set
+warning private-api-basic does not have "proxy" > "verification" set
+warning private-api-generic does not have "proxy" > "verification" set
+warning quickbase does not have "proxy" > "verification" set
+warning qualia does not have "proxy" > "verification" set
+warning rapidapi does not have "proxy" > "verification" set
+warning recharge does not have "proxy" > "verification" set
+warning render-mcp does not have "proxy" > "verification" set
+warning redo does not have "proxy" > "verification" set
+warning retell-ai does not have "proxy" > "verification" set
+warning ringover does not have "proxy" > "verification" set
+warning rippling does not have "proxy" > "verification" set
+warning rocketreach does not have "proxy" > "verification" set
+warning rudderstack does not have "proxy" > "verification" set
+warning runpod does not have "proxy" > "verification" set
+warning screenshot-api does not have "proxy" > "verification" set
+warning sage-member does not have "proxy" > "verification" set
+warning sap-ariba "credentials" are not defined for OAUTH2_CC auth mode
+warning salesforce-cc "credentials" are not defined for OAUTH2_CC auth mode
+warning sap-concur "credentials" are not defined for OAUTH2_CC auth mode
+warning sap-odata-oauth2-cc "credentials" are not defined for OAUTH2_CC auth mode
+warning sap-odata-basic "credentials" > "username" is not defined
+warning sap-odata-basic "credentials" > "password" is not defined
+warning sap-odata-basic does not have "proxy" > "verification" set
+warning scavio does not have "proxy" > "verification" set
+warning scrapedo does not have "proxy" > "verification" set
+warning sendgrid does not have "proxy" > "verification" set
+warning sentry does not have "proxy" > "verification" set
+warning serpapi does not have "proxy" > "verification" set
+warning sedna "credentials" are not defined for OAUTH2_CC auth mode
+warning sedna-basic "credentials" > "username" is not defined
+warning sedna-basic "credentials" > "password" is not defined
+warning sedna-basic does not have "proxy" > "verification" set
+warning shapelessai does not have "proxy" > "verification" set
+warning shopmy does not have "proxy" > "verification" set
+warning short-menu does not have "proxy" > "verification" set
+warning shortpixel does not have "proxy" > "verification" set
+warning skio does not have "proxy" > "verification" set
+warning sharepoint-online-oauth2-cc "credentials" are not defined for OAUTH2_CC auth mode
+warning shopline does not have "proxy" > "verification" set
+warning slab does not have "proxy" > "verification" set
+warning socialtap does not have "proxy" > "verification" set
+warning sophos-central "credentials" are not defined for OAUTH2_CC auth mode
+warning specstream does not have "proxy" > "verification" set
+warning spotify-oauth2-cc "credentials" are not defined for OAUTH2_CC auth mode
+warning stackby does not have "proxy" > "verification" set
+warning statamic does not have "proxy" > "verification" set
+warning statuspal does not have "proxy" > "verification" set
+warning stay-ai does not have "proxy" > "verification" set
+warning store-leads does not have "proxy" > "verification" set
+warning stormglass does not have "proxy" > "verification" set
+warning stripe-api-key does not have "proxy" > "verification" set
+warning supabase does not have "proxy" > "verification" set
+warning superfiliate does not have "proxy" > "verification" set
+warning surecontact does not have "proxy" > "verification" set
+warning symplr-ctm does not have "proxy" > "verification" set
+warning taggun does not have "proxy" > "verification" set
+warning tapclicks "credentials" are not defined for OAUTH2_CC auth mode
+warning tinypng does not have "proxy" > "verification" set
+warning tldv does not have "proxy" > "verification" set
+warning trigger-dev does not have "proxy" > "verification" set
+warning twitter-oauth2-cc "credentials" are not defined for OAUTH2_CC auth mode
+warning ukg-pro does not have "proxy" > "verification" set
+warning ukg-ready "credentials" are not defined for OAUTH2_CC auth mode
+warning vimeo-basic "credentials" > "username" is not defined
+warning vimeo-basic "credentials" > "password" is not defined
+warning vanta "credentials" are not defined for OAUTH2_CC auth mode
+warning vantage-apparel does not have "proxy" > "verification" set
+warning vtex does not have "proxy" > "verification" set
+warning viewpoint-vista does not have "proxy" > "verification" set
+warning wandb does not have "proxy" > "verification" set
+warning wejam does not have "proxy" > "verification" set
+warning winston-ai does not have "proxy" > "verification" set
+warning workable does not have "proxy" > "verification" set
+warning workday does not have "proxy" > "verification" set
+warning workday-adaptive-planning-basic does not have "proxy" > "verification" set
+warning workato does not have "proxy" > "verification" set
+warning xendit does not have "proxy" > "verification" set
+warning xero-oauth2-cc "credentials" are not defined for OAUTH2_CC auth mode
+warning zerobounce does not have "proxy" > "verification" set
+warning zip does not have "proxy" > "verification" set
+warning zoominfo "credentials" are not defined for OAUTH2_CC auth mode
+warning snipe-it does not have "proxy" > "verification" set
+warning zuora "credentials" are not defined for OAUTH2_CC auth mode
+warning zyte does not have "proxy" > "verification" set
+✅ All providers are valid

@@ -1,0 +1,10 @@
+
+> @nangohq/nango@0.72.10 docs:generate
+> tsx scripts/docs-gen-snippets.ts && npm run docs:generate:llms
+
+
+> @nangohq/nango@0.72.10 docs:generate:llms
+> tsx scripts/docs-generate-managed-apps.ts && tsx scripts/docs-generate-llms.ts
+
+Generated the list of 100 APIs with a Nango-managed OAuth app in docs/snippets/generated/managed-oauth-apps.mdx
+Generated docs/llms.txt and docs/llms-full.txt

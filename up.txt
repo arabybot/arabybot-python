@@ -1,0 +1,346 @@
+time="2026-12-26T22:42:03Z" level=warning msg="/home/runner/work/arabybot-python/work/src/docker-compose.yaml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Image postgres:16.0-alpine Pulling 
+ Image nangohq/nango-server:hosted Pulling 
+ Image redis:7.2.4 Pulling 
+ a76610da9493 Pulling fs layer 0B
+ 0825557d1d79 Pulling fs layer 0B
+ 08f88a020ab2 Pulling fs layer 0B
+ 9fb583cfce91 Pulling fs layer 0B
+ d51cb52c4b72 Pulling fs layer 0B
+ a21ec2d15b08 Pulling fs layer 0B
+ 3a21b1da1e87 Pulling fs layer 0B
+ 0e39545b4c4e Pulling fs layer 0B
+ 4f533ded4139 Pulling fs layer 0B
+ 7ce50b0b0e2c Pulling fs layer 0B
+ 96526aa774ef Pulling fs layer 0B
+ 5ffd2ee5788f Pulling fs layer 0B
+ 0e49271aa953 Pulling fs layer 0B
+ 0f0a5d4e112f Pulling fs layer 0B
+ f337d2132cfb Pulling fs layer 0B
+ d8ca9e62b9f8 Pulling fs layer 0B
+ 0ce1c0abfd65 Pulling fs layer 0B
+ 0f0a5d4e112f Download complete 0B
+ d05f3a965cb3 Pulling fs layer 0B
+ 09f376ebb190 Pulling fs layer 0B
+ b14e0d774d3d Pulling fs layer 0B
+ 4f4fb700ef54 Pulling fs layer 0B
+ f89f5b53601e Pulling fs layer 0B
+ 17bfefd8913f Pulling fs layer 0B
+ 45d9097e8d82 Pulling fs layer 0B
+ e8f49d7b64bc Pulling fs layer 0B
+ 7ce50b0b0e2c Download complete 0B
+ a76610da9493 Download complete 0B
+ 5ffd2ee5788f Download complete 0B
+ 4f4fb700ef54 Already exists 0B
+ d8ca9e62b9f8 Download complete 0B
+ 0825557d1d79 Download complete 0B
+ 08f88a020ab2 Download complete 0B
+ 0ce1c0abfd65 Downloading 2.097MB
+ 0e49271aa953 Download complete 0B
+ a21ec2d15b08 Download complete 0B
+ 3a21b1da1e87 Downloading 7.34MB
+ f337d2132cfb Download complete 0B
+ d05f3a965cb3 Download complete 0B
+ 25fc5053a6ec Download complete 0B
+ 0ce1c0abfd65 Downloading 13.63MB
+ 0e39545b4c4e Downloading 2.097MB
+ 4f533ded4139 Downloading 4.194MB
+ 8e29ff7f3f20 Download complete 0B
+ 96526aa774ef Download complete 0B
+ 9fb583cfce91 Download complete 0B
+ 3a21b1da1e87 Downloading 19.92MB
+ d51cb52c4b72 Downloading 2.097MB
+ 96526aa774ef Extracting 1B
+ 4f533ded4139 Downloading 11.53MB
+ 3a21b1da1e87 Downloading 26.21MB
+ b581713a8c21 Download complete 0B
+ 0ce1c0abfd65 Downloading 20.97MB
+ d51cb52c4b72 Download complete 0B
+ 0e39545b4c4e Downloading 9.437MB
+ 6e1f58c612c3 Download complete 0B
+ f89f5b53601e Download complete 0B
+ 17bfefd8913f Download complete 0B
+ 45d9097e8d82 Download complete 0B
+ 96526aa774ef Extracting 1B
+ 0ce1c0abfd65 Downloading 31.46MB
+ 3a21b1da1e87 Downloading 35.65MB
+ 0e39545b4c4e Downloading 19.92MB
+ 4f533ded4139 Downloading 20.97MB
+ 09f376ebb190 Downloading 3.146MB
+ b14e0d774d3d Download complete 0B
+ e8f49d7b64bc Downloading 4.194MB
+ 0e49271aa953 Pull complete 0B
+ f337d2132cfb Pull complete 0B
+ 96526aa774ef Pull complete 0B
+ 0ce1c0abfd65 Downloading 41.94MB
+ 09f376ebb190 Downloading 12.58MB
+ e8f49d7b64bc Downloading 12.58MB
+ 3a21b1da1e87 Downloading 46.14MB
+ 0e39545b4c4e Downloading 29.36MB
+ 4f533ded4139 Download complete 0B
+ 4f533ded4139 Extracting 1B
+ 0ce1c0abfd65 Downloading 57.67MB
+ 3a21b1da1e87 Download complete 0B
+ 0e39545b4c4e Downloading 41.94MB
+ e8f49d7b64bc Download complete 0B
+ 09f376ebb190 Downloading 26.21MB
+ 4f533ded4139 Extracting 1B
+ 0ce1c0abfd65 Downloading 71.3MB
+ 0e39545b4c4e Downloading 57.67MB
+ 09f376ebb190 Download complete 0B
+ 09f376ebb190 Extracting 1B
+ 4f533ded4139 Extracting 1B
+ 0e39545b4c4e Downloading 72.35MB
+ 0ce1c0abfd65 Downloading 87.03MB
+ 4f533ded4139 Extracting 1B
+ 09f376ebb190 Extracting 1B
+ 0ce1c0abfd65 Download complete 0B
+ 0e39545b4c4e Downloading 91.23MB
+ 0ce1c0abfd65 Extracting 1B
+ 4f533ded4139 Extracting 1B
+ 09f376ebb190 Extracting 1B
+ 0e39545b4c4e Downloading 107MB
+ 4f533ded4139 Extracting 1B
+ 0ce1c0abfd65 Extracting 1B
+ 09f376ebb190 Extracting 1B
+ 0e39545b4c4e Downloading 124.3MB
+ 0ce1c0abfd65 Extracting 1B
+ 09f376ebb190 Extracting 1B
+ 4f533ded4139 Extracting 1B
+ 0e39545b4c4e Download complete 0B
+ 0ce1c0abfd65 Extracting 1B
+ 09f376ebb190 Extracting 1B
+ 4f533ded4139 Extracting 1B
+ 0ce1c0abfd65 Extracting 1B
+ 09f376ebb190 Extracting 1B
+ 4f533ded4139 Extracting 1B
+ 0ce1c0abfd65 Extracting 1B
+ 4f533ded4139 Extracting 1B
+ 09f376ebb190 Extracting 1B
+ 0ce1c0abfd65 Extracting 1B
+ 4f533ded4139 Extracting 2B
+ 09f376ebb190 Extracting 1B
+ 0ce1c0abfd65 Extracting 1B
+ 09f376ebb190 Extracting 1B
+ 4f533ded4139 Extracting 2B
+ 0ce1c0abfd65 Extracting 1B
+ 09f376ebb190 Extracting 1B
+ 4f533ded4139 Extracting 2B
+ 0ce1c0abfd65 Extracting 1B
+ 4f533ded4139 Extracting 2B
+ 09f376ebb190 Extracting 2B
+ 0ce1c0abfd65 Extracting 2B
+ 09f376ebb190 Extracting 2B
+ 4f533ded4139 Extracting 2B
+ a76610da9493 Pull complete 0B
+ 0ce1c0abfd65 Extracting 2B
+ 4f533ded4139 Pull complete 0B
+ 3a21b1da1e87 Extracting 1B
+ 09f376ebb190 Extracting 2B
+ f89f5b53601e Pull complete 0B
+ 0ce1c0abfd65 Extracting 2B
+ 45d9097e8d82 Pull complete 0B
+ b14e0d774d3d Pull complete 0B
+ 3a21b1da1e87 Extracting 1B
+ e8f49d7b64bc Extracting 1B
+ 09f376ebb190 Pull complete 0B
+ e8f49d7b64bc Extracting 1B
+ 0ce1c0abfd65 Extracting 2B
+ 3a21b1da1e87 Extracting 1B
+ e8f49d7b64bc Extracting 1B
+ 0ce1c0abfd65 Extracting 2B
+ 3a21b1da1e87 Extracting 1B
+ e8f49d7b64bc Extracting 1B
+ 0ce1c0abfd65 Extracting 2B
+ 3a21b1da1e87 Extracting 1B
+ 4f4fb700ef54 Pull complete 0B
+ d05f3a965cb3 Pull complete 0B
+ 17bfefd8913f Pull complete 0B
+ e8f49d7b64bc Pull complete 0B
+ 0ce1c0abfd65 Extracting 2B
+ 3a21b1da1e87 Extracting 1B
+ Image redis:7.2.4 Pulled 
+ 0ce1c0abfd65 Extracting 2B
+ 3a21b1da1e87 Extracting 1B
+ 0ce1c0abfd65 Extracting 2B
+ 3a21b1da1e87 Extracting 1B
+ 0ce1c0abfd65 Extracting 2B
+ 3a21b1da1e87 Extracting 1B
+ 3a21b1da1e87 Extracting 1B
+ 0ce1c0abfd65 Extracting 2B
+ 0ce1c0abfd65 Extracting 3B
+ 3a21b1da1e87 Extracting 1B
+ 0ce1c0abfd65 Extracting 3B
+ 3a21b1da1e87 Extracting 2B
+ 5ffd2ee5788f Pull complete 0B
+ 0ce1c0abfd65 Pull complete 0B
+ 3a21b1da1e87 Extracting 2B
+ 0f0a5d4e112f Pull complete 0B
+ 7ce50b0b0e2c Pull complete 0B
+ d8ca9e62b9f8 Pull complete 0B
+ Image postgres:16.0-alpine Pulled 
+ 3a21b1da1e87 Extracting 2B
+ 3a21b1da1e87 Extracting 2B
+ 08f88a020ab2 Pull complete 0B
+ 9fb583cfce91 Pull complete 0B
+ d51cb52c4b72 Extracting 1B
+ 3a21b1da1e87 Pull complete 0B
+ a21ec2d15b08 Pull complete 0B
+ d51cb52c4b72 Pull complete 0B
+ 0e39545b4c4e Extracting 1B
+ 0e39545b4c4e Extracting 1B
+ 0e39545b4c4e Extracting 1B
+ 0e39545b4c4e Extracting 1B
+ 0e39545b4c4e Extracting 1B
+ 0e39545b4c4e Extracting 1B
+ 0e39545b4c4e Extracting 1B
+ 0e39545b4c4e Extracting 1B
+ 0e39545b4c4e Extracting 1B
+ 0e39545b4c4e Extracting 1B
+ 0e39545b4c4e Extracting 1B
+ 0e39545b4c4e Extracting 2B
+ 0e39545b4c4e Extracting 2B
+ 0e39545b4c4e Extracting 2B
+ 0e39545b4c4e Extracting 2B
+ 0e39545b4c4e Extracting 2B
+ 0e39545b4c4e Extracting 2B
+ 0e39545b4c4e Extracting 2B
+ 0e39545b4c4e Extracting 2B
+ 0e39545b4c4e Extracting 2B
+ 0e39545b4c4e Extracting 2B
+ 0e39545b4c4e Extracting 3B
+ 0e39545b4c4e Extracting 3B
+ 0e39545b4c4e Extracting 3B
+ 0e39545b4c4e Extracting 3B
+ 0e39545b4c4e Extracting 3B
+ 0e39545b4c4e Extracting 3B
+ 0e39545b4c4e Extracting 3B
+ 0e39545b4c4e Extracting 3B
+ 0e39545b4c4e Extracting 3B
+ 0e39545b4c4e Extracting 3B
+ 0e39545b4c4e Extracting 4B
+ 0e39545b4c4e Extracting 4B
+ 0e39545b4c4e Extracting 4B
+ 0e39545b4c4e Extracting 4B
+ 0e39545b4c4e Extracting 4B
+ 0e39545b4c4e Extracting 4B
+ 0e39545b4c4e Extracting 4B
+ 0e39545b4c4e Extracting 4B
+ 0e39545b4c4e Extracting 4B
+ 0e39545b4c4e Extracting 4B
+ 0e39545b4c4e Extracting 5B
+ 0e39545b4c4e Extracting 5B
+ 0e39545b4c4e Extracting 5B
+ 0e39545b4c4e Extracting 5B
+ 0e39545b4c4e Extracting 5B
+ 0e39545b4c4e Extracting 5B
+ 0e39545b4c4e Extracting 5B
+ 0e39545b4c4e Extracting 5B
+ 0e39545b4c4e Extracting 5B
+ 0e39545b4c4e Extracting 5B
+ 0e39545b4c4e Extracting 6B
+ 0e39545b4c4e Extracting 6B
+ 0e39545b4c4e Extracting 6B
+ 0e39545b4c4e Extracting 6B
+ 0e39545b4c4e Extracting 6B
+ 0e39545b4c4e Extracting 6B
+ 0e39545b4c4e Extracting 6B
+ 0e39545b4c4e Extracting 6B
+ 0e39545b4c4e Extracting 6B
+ 0e39545b4c4e Extracting 6B
+ 0e39545b4c4e Extracting 7B
+ 0e39545b4c4e Extracting 7B
+ 0e39545b4c4e Extracting 7B
+ 0e39545b4c4e Extracting 7B
+ 0e39545b4c4e Extracting 7B
+ 0e39545b4c4e Extracting 7B
+ 0e39545b4c4e Extracting 7B
+ 0e39545b4c4e Extracting 7B
+ 0e39545b4c4e Extracting 7B
+ 0e39545b4c4e Extracting 7B
+ 0e39545b4c4e Extracting 8B
+ 0e39545b4c4e Extracting 8B
+ 0e39545b4c4e Extracting 8B
+ 0e39545b4c4e Extracting 8B
+ 0e39545b4c4e Extracting 8B
+ 0e39545b4c4e Extracting 8B
+ 0e39545b4c4e Extracting 8B
+ 0e39545b4c4e Extracting 8B
+ 0e39545b4c4e Extracting 8B
+ 0e39545b4c4e Extracting 8B
+ 0e39545b4c4e Extracting 9B
+ 0e39545b4c4e Extracting 9B
+ 0e39545b4c4e Extracting 9B
+ 0e39545b4c4e Extracting 9B
+ 0e39545b4c4e Extracting 9B
+ 0e39545b4c4e Extracting 9B
+ 0e39545b4c4e Extracting 9B
+ 0e39545b4c4e Extracting 9B
+ 0e39545b4c4e Extracting 9B
+ 0e39545b4c4e Extracting 9B
+ 0e39545b4c4e Extracting 10B
+ 0e39545b4c4e Extracting 10B
+ 0e39545b4c4e Extracting 10B
+ 0e39545b4c4e Extracting 10B
+ 0e39545b4c4e Extracting 10B
+ 0e39545b4c4e Extracting 10B
+ 0e39545b4c4e Extracting 10B
+ 0e39545b4c4e Extracting 10B
+ 0e39545b4c4e Extracting 10B
+ 0e39545b4c4e Extracting 10B
+ 0e39545b4c4e Extracting 11B
+ 0e39545b4c4e Extracting 11B
+ 0e39545b4c4e Extracting 11B
+ 0e39545b4c4e Extracting 11B
+ 0e39545b4c4e Extracting 11B
+ 0e39545b4c4e Extracting 11B
+ 0e39545b4c4e Extracting 11B
+ 0e39545b4c4e Extracting 11B
+ 0e39545b4c4e Extracting 11B
+ 0e39545b4c4e Extracting 11B
+ 0e39545b4c4e Extracting 12B
+ 0e39545b4c4e Extracting 12B
+ 0e39545b4c4e Extracting 12B
+ 0e39545b4c4e Extracting 12B
+ 0e39545b4c4e Extracting 12B
+ 0e39545b4c4e Extracting 12B
+ 0e39545b4c4e Extracting 12B
+ 0e39545b4c4e Extracting 12B
+ 0e39545b4c4e Extracting 12B
+ 0e39545b4c4e Extracting 12B
+ 0e39545b4c4e Extracting 13B
+ 0e39545b4c4e Extracting 13B
+ 0e39545b4c4e Extracting 13B
+ 0e39545b4c4e Extracting 13B
+ 0e39545b4c4e Extracting 13B
+ 0e39545b4c4e Extracting 13B
+ 0e39545b4c4e Extracting 13B
+ 0e39545b4c4e Extracting 13B
+ 0e39545b4c4e Extracting 13B
+ 0e39545b4c4e Extracting 13B
+ 0e39545b4c4e Extracting 14B
+ 0e39545b4c4e Extracting 14B
+ 0e39545b4c4e Extracting 14B
+ 0e39545b4c4e Pull complete 0B
+ 0825557d1d79 Pull complete 0B
+ Image nangohq/nango-server:hosted Pulled 
+ Network src_nango Creating 
+ Network src_nango Created 
+ Container nango-redis Creating 
+ Container nango-db Creating 
+ Container nango-db Created 
+ Container nango-server Creating 
+ Container nango-redis Created 
+ Container nango-server Created 
+ Container nango-db Starting 
+ Container nango-redis Starting 
+ Container nango-redis Started 
+ Container nango-db Started 
+ Container nango-server Starting 
+ Container nango-server Started 
+time="2026-12-26T22:42:43Z" level=warning msg="/home/runner/work/arabybot-python/work/src/docker-compose.yaml: the attribute `version` is obsolete, it will be ignored, please remove it to avoid potential confusion"
+ Container nango-db Running 
+ Container nango-server Recreate 
+ Container nango-server Recreated 
+ Container nango-server Starting 
+ Container nango-server Started 

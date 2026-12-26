@@ -1,0 +1,40 @@
+nango-server  | [35m22:42:59.937[39m [34minfo[39m [2m(keystore) [22m[keystore] nothing to do 
+nango-server  | [35m22:42:59.937[39m [31mwarning[39m [2m(logs) [22mLogs storage is disabled, skipping 
+nango-server  | [35m22:42:59.938[39m [34minfo[39m [2m(records) [22m[records] migration 
+nango-server  | [35m22:42:59.960[39m [34minfo[39m [2m(records) [22m[records] nothing to do 
+nango-server  | [35m22:42:59.960[39m [34minfo[39m [2m(fleet) [22m[fleet - nango_runners] migration 
+nango-server  | [35m22:42:59.984[39m [34minfo[39m [2m(fleet) [22m[fleet - nango_runners] nothing to do 
+nango-server  | [35m22:42:59.984[39m [34minfo[39m [2m(Server.Tasks) [22m[scheduler] migration 
+nango-server  | [35m22:43:00.006[39m [34minfo[39m [2m(Server.Tasks) [22m[scheduler] nothing to do 
+nango-server  | [35m22:43:00.237[39m [34minfo[39m [2m(cron.lambdaKeepWarm) [22mLambda keep-warm cron skipped - lambda keep-warm not enabled 
+nango-server  | [35m22:43:00.237[39m [34minfo[39m [2m(Server.Tasks) [22mStarting Monitor... 
+nango-server  | [35m22:43:00.238[39m [34minfo[39m [2m(Server.Tasks) [22mStarting Scheduling... 
+nango-server  | [35m22:43:00.238[39m [34minfo[39m [2m(Server.Tasks) [22mStarting Cleanup... 
+nango-server  | [35m22:43:00.242[39m [34minfo[39m [2m(FeatureFlags) [22mUsing noop feature-flags provider 
+nango-server  | [35m22:43:00.255[39m [34minfo[39m [2m(Server) [22m✅ Nango Server with version 0.72.10 is listening on port 3003. OAuth callback URL: http://localhost:3003/oauth/callback 
+nango-server  | [35m22:43:00.255[39m [34minfo[39m [2m(Server) [22mRole-based authorization: disabled 
+nango-server  | [35m22:43:00.255[39m [34minfo[39m [2m(Server) [22m
+nango-server  |    |     |     |     |     |     |     |
+nango-server  |    |     |     |     |     |     |     |
+nango-server  |    |     |     |     |     |     |     |  
+nango-server  |  \ | / \ | / \ | / \ | / \ | / \ | / \ | /
+nango-server  |   \|/   \|/   \|/   \|/   \|/   \|/   \|/
+nango-server  | ------------------------------------------
+nango-server  | Launch Nango at http://localhost:3003
+nango-server  | ------------------------------------------
+nango-server  |   /|\   /|\   /|\   /|\   /|\   /|\   /|\
+nango-server  |  / | \ / | \ / | \ / | \ / | \ / | \ / | \
+nango-server  |    |     |     |     |     |     |     |
+nango-server  |    |     |     |     |     |     |     |
+nango-server  |    |     |     |     |     |     |     | 
+nango-server  | [35m22:43:03.234[39m [34minfo[39m [2m(logs) [22m[debug] operation({"message":"Connection created","id":"1798324983233_GVKAxe7p","operation":{"type":"auth","action":"create_connection"},"state":"running","source":"internal","level":"info","type":"operation","accountId":0,"accoun
+nango-server  | [35m22:43:04.009[39m [34minfo[39m [2m(logs) [22m[debug] operation({"message":"Proxy","id":"1798324984008_dKWtVmHn","operation":{"type":"proxy","action":"call"},"state":"running","source":"internal","level":"info","type":"operation","accountId":0,"accountName":"My Organization",
+nango-server  | [35m22:43:04.219[39m [34minfo[39m [2m(logs) [22m[debug] operation({"message":"Proxy","id":"1798324984219_bmcYBVf4","operation":{"type":"proxy","action":"call"},"state":"running","source":"internal","level":"info","type":"operation","accountId":0,"accountName":"My Organization",
+nango-server  | [35m22:43:04.423[39m [34minfo[39m [2m(logs) [22m[debug] operation({"message":"Proxy","id":"1798324984422_JX68WnnD","operation":{"type":"proxy","action":"call"},"state":"running","source":"internal","level":"info","type":"operation","accountId":0,"accountName":"My Organization",
+nango-server  | [35m22:43:04.624[39m [34minfo[39m [2m(logs) [22m[debug] operation({"message":"Proxy","id":"1798324984624_XBgLgzg3","operation":{"type":"proxy","action":"call"},"state":"running","source":"internal","level":"info","type":"operation","accountId":0,"accountName":"My Organization",
+nango-server  | [35m22:43:04.829[39m [34minfo[39m [2m(logs) [22m[debug] operation({"message":"Connection created","id":"1798324984829_VL8NWH8t","operation":{"type":"auth","action":"create_connection"},"state":"running","source":"internal","level":"info","type":"operation","accountId":0,"accoun
+nango-server  | [35m22:43:05.230[39m [34minfo[39m [2m(logs) [22m[debug] operation({"message":"Connection created","id":"1798324985230_H9NNedNz","operation":{"type":"auth","action":"create_connection"},"state":"running","source":"internal","level":"info","type":"operation","accountId":0,"accoun
+nango-server  | [35m22:43:05.737[39m [34minfo[39m [2m(logs) [22m[debug] operation({"message":"Connection created","id":"1798324985737_8hDB7BXA","operation":{"type":"auth","action":"create_connection"},"state":"running","source":"internal","level":"info","type":"operation","accountId":0,"accoun
+nango-server  | [35m22:43:05.956[39m [34minfo[39m [2m(logs) [22m[debug] operation({"message":"Proxy","id":"1798324985955_MpqLgAFX","operation":{"type":"proxy","action":"call"},"state":"running","source":"internal","level":"info","type":"operation","accountId":0,"accountName":"My Organization",
+nango-server  | [35m22:43:05.977[39m [34minfo[39m [2m(logs) [22m[debug] operation({"message":"Connection created","id":"1798324985976_MxCV4JJU","operation":{"type":"auth","action":"create_connection"},"state":"running","source":"internal","level":"info","type":"operation","accountId":0,"accoun
+nango-server  | [35m22:43:06.065[39m [34minfo[39m [2m(logs) [22m[debug] operation({"message":"Connection created","id":"1798324986065_ePhq6UMP","operation":{"type":"auth","action":"create_connection"},"state":"running","source":"internal","level":"info","type":"operation","accountId":0,"accoun

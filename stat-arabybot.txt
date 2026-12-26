@@ -1,0 +1,10 @@
+ docs/api-integrations/arabybot.mdx                 | 87 ++++++++++++++++++++++
+ docs/api-integrations/arabybot/connect.mdx         | 34 +++++++++
+ docs/docs.json                                     |  1 +
+ docs/llms-full.txt                                 |  1 +
+ docs/llms.txt                                      |  2 +-
+ .../generated/arabybot/PreBuiltTooling.mdx         | 40 ++++++++++
+ .../generated/arabybot/PreBuiltUseCases.mdx        |  3 +
+ packages/providers/providers.yaml                  | 27 +++++++
+ .../public/images/template-logos/arabybot.svg      |  1 +
+ 9 files changed, 195 insertions(+), 1 deletion(-)

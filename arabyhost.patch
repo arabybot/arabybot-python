@@ -1,0 +1,271 @@
+diff --git a/docs/api-integrations/arabyhost.mdx b/docs/api-integrations/arabyhost.mdx
+new file mode 100644
+index 00000000..0d8b7395
+--- /dev/null
++++ b/docs/api-integrations/arabyhost.mdx
+@@ -0,0 +1,87 @@
++---
++title: 'ArabyHost'
++sidebarTitle: 'ArabyHost'
++description: 'Integrate your application with the ArabyHost API'
++---
++
++## 🚀 Quickstart
++
++Connect to ArabyHost with Nango and see data flow in 2 minutes.
++
++<Steps>
++    <Step id="create-integration" title="Create the integration">
++    In Nango ([free signup](https://app.nango.dev)), go to **Integrations** -> _Configure New Integration_ -> _ArabyHost_.
++    </Step>
++    <Step id="authorize-arabyhost" title="Authorize ArabyHost">
++    Go to **Connections** -> _Add Test Connection_ -> _Authorize_, then enter your ArabyHost API key. To try it without an account, use ArabyHost's public test key `ahdp_test`. Later, you'll let your users do the same directly from your app.
++    </Step>
++    <Step id="call-arabyhost-api" title="Call the ArabyHost API">
++    Let's make your first request to the ArabyHost API to list the domain names in the account. Replace the placeholders below with your [Environment API key](/reference/backend/http-api/api-keys), integration ID, and connection ID:
++    <Tabs>
++        <Tab title="cURL">
++
++            ```bash
++            curl "https://api.nango.dev/proxy/domains" \
++              -H "Authorization: Bearer <NANGO-API-KEY>" \
++              -H "Provider-Config-Key: <INTEGRATION-ID>" \
++              -H "Connection-Id: <CONNECTION-ID>"
++            ```
++
++        </Tab>
++
++        <Tab title="Node">
++
++        Install Nango's backend SDK with `npm i @nangohq/node`. Then run:
++
++        ```typescript
++        import { Nango } from '@nangohq/node';
++
++        const nango = new Nango({ apiKey: '<NANGO-API-KEY>' });
++
++        const res = await nango.get({
++            endpoint: '/domains',
++            providerConfigKey: '<INTEGRATION-ID>',
++            connectionId: '<CONNECTION-ID>'
++        });
++
++        console.log(res.data);
++        ```
++        </Tab>
++    </Tabs>
++
++    Or fetch credentials with the [Node SDK](/reference/backend/backend-sdk/node#get-a-connection-with-credentials) or [API](/reference/backend/http-api/connections/get).
++
++    ✅ You're connected! Check the **Logs** tab in Nango to inspect requests.
++    </Step>
++
++    <Step id="implement-in-app" title="Implement Nango in your app">
++        Follow our [quickstart](/getting-started/quickstart) to integrate Nango in your app.
++    </Step>
++</Steps>
++
++## 📚 ArabyHost integration guides
++
++- [How do I link my account?](/api-integrations/arabyhost/connect)  
++Create an ArabyHost Domain API key and connect it in the Connect UI.
++
++Official docs: [ArabyHost domain reseller API documentation](https://arabyhost.com/en/domain-reseller/docs/) and [OpenAPI file](https://arabyhost.com/openapi/domain-reseller.json)
++
++## API gotchas
++
++- The public test key `ahdp_test` answers every endpoint with sample data. It never registers or charges anything, and it keeps your changes for a day.
++- With a real key, `POST /domains`, `POST /domains/transfer` and `POST /domains/{name}/renew` are paid orders, charged to the reseller's prepaid balance. Read the price from `GET /domains/check` or `GET /prices` first.
++- Give every paid order a `request_id` in the body, such as an invoice number. Sending the same call again with the same `request_id` returns the first order instead of placing a second one.
++- A `202` answer means that the order is still being worked on. Follow it with `GET /orders/{order}`.
++- Every successful answer is wrapped in `data`, and lists also have `meta`. Every error is `{"error": {"code", "message"}}`. Messages are in English, or in Arabic with `Accept-Language: ar`, so build your logic on `error.code`.
++- A key can be restricted to the IP addresses of a server. If a request fails with `403` and `ip_not_allowed`, remove the restriction or allow Nango's addresses.
++- National extensions such as `.eg` and `.sa` are not sold.
++
++## 🧩 Pre-built syncs & tools for ArabyHost
++
++Explore Nango-provided tools in your dashboard. Extend and customize them to fit your needs.
++
++import PreBuiltUseCases from "/snippets/generated/arabyhost/PreBuiltUseCases.mdx"
++
++<PreBuiltUseCases />
++
++---
+diff --git a/docs/api-integrations/arabyhost/connect.mdx b/docs/api-integrations/arabyhost/connect.mdx
+new file mode 100644
+index 00000000..aba0966a
+--- /dev/null
++++ b/docs/api-integrations/arabyhost/connect.mdx
+@@ -0,0 +1,35 @@
++---
++title: 'ArabyHost - How do I link my account?'
++sidebarTitle: 'ArabyHost'
++---
++
++## Overview
++
++To authenticate with ArabyHost, you need:
++
++1. **API Key** — a key from the Domain API page of your ArabyHost panel. It starts with `ahdp_`.
++
++This guide will show you how to create it.
++
++### Prerequisites
++
++- An ArabyHost account with access to the Domain API. If you don't have one, [request a reseller account](https://arabyhost.com/en/domain-reseller/). Requests are reviewed within a working day.
++- To try the connection without an account, skip to step 2 and enter the public test key `ahdp_test`.
++
++### Step 1: Create an API key
++
++1. Sign in to the [ArabyHost panel](https://panel.arabyhost.com/).
++2. Open **Domain API**.
++3. Create a key and confirm your password when asked.
++4. If you restrict the key to IP addresses, allow the addresses your Nango instance calls from.
++5. Copy the key right away. It is shown once.
++
++### Step 2: Enter your API key in the Connect UI
++
++1. Open the form where you need to authenticate with ArabyHost.
++2. Enter your API key in the **API Key** field.
++3. Submit the form, and you should be successfully authenticated.
++
++<img src="/api-integrations/arabyhost/form.png" alt="ArabyHost Connect UI form with the API Key field" style={{maxWidth: "450px" }}/>
++
++You are now connected to ArabyHost.
+diff --git a/docs/docs.json b/docs/docs.json
+index 544cd546..2fe8e0d1 100644
+--- a/docs/docs.json
++++ b/docs/docs.json
+@@ -891,6 +891,7 @@
+               "api-integrations/appointo",
+               "api-integrations/appveyor",
+               "api-integrations/appstle-subscriptions",
++              "api-integrations/arabyhost",
+               "api-integrations/archera",
+               "api-integrations/arcmira",
+               "api-integrations/arcsite",
+diff --git a/docs/llms-full.txt b/docs/llms-full.txt
+index 32859ed5..91883fb3 100644
+--- a/docs/llms-full.txt
++++ b/docs/llms-full.txt
+@@ -16093,6 +16093,7 @@ Use these slugs to construct provider-specific docs URLs only when needed.
+ | `appointo` | Appointo | API_KEY | [docs](https://nango.dev/docs/api-integrations/appointo.md) | [connect](https://nango.dev/docs/api-integrations/appointo/connect.md) |  | productivity |
+ | `appstle-subscriptions` | Appstle Subscriptions | API_KEY | [docs](https://nango.dev/docs/api-integrations/appstle-subscriptions.md) | [connect](https://nango.dev/docs/api-integrations/appstle-subscriptions/connect.md) |  | productivity |
+ | `appveyor` | AppVeyor | API_KEY | [docs](https://nango.dev/docs/api-integrations/appveyor.md) | [connect](https://nango.dev/docs/api-integrations/appveyor/connect.md) |  | dev-tools |
++| `arabyhost` | ArabyHost | API_KEY | [docs](https://nango.dev/docs/api-integrations/arabyhost.md) | [connect](https://nango.dev/docs/api-integrations/arabyhost/connect.md) |  | other |
+ | `archera` | Archera | API_KEY | [docs](https://nango.dev/docs/api-integrations/archera.md) | [connect](https://nango.dev/docs/api-integrations/archera/connect.md) |  | analytics |
+ | `arcmira` | Arcmira | API_KEY | [docs](https://nango.dev/docs/api-integrations/arcmira.md) | [connect](https://nango.dev/docs/api-integrations/arcmira/connect.md) |  | search |
+ | `arcsite` | ArcSite | API_KEY | [docs](https://nango.dev/docs/api-integrations/arcsite.md) | [connect](https://nango.dev/docs/api-integrations/arcsite/connect.md) |  | design, productivity |
+diff --git a/docs/llms.txt b/docs/llms.txt
+index 8a8145ed..e4b8d1ef 100644
+--- a/docs/llms.txt
++++ b/docs/llms.txt
+@@ -154,7 +154,7 @@ Nango's docs per API: replace `{slug}` with its slug from the API catalog:
+ 
+ ## APIs and integrations
+ 
+-- [API catalog](https://nango.dev/api-integrations.md): 1866 APIs with their slugs, auth modes, categories, tool and sync counts, and whether they have a Nango-managed OAuth app.
++- [API catalog](https://nango.dev/api-integrations.md): 1867 APIs with their slugs, auth modes, categories, tool and sync counts, and whether they have a Nango-managed OAuth app.
+ - Provider-specific pages are intentionally not expanded here so core Nango guides remain easy for agents to find.
+ 
+ ## Resources
+diff --git a/docs/snippets/generated/arabyhost/PreBuiltTooling.mdx b/docs/snippets/generated/arabyhost/PreBuiltTooling.mdx
+new file mode 100644
+index 00000000..9d88b89f
+--- /dev/null
++++ b/docs/snippets/generated/arabyhost/PreBuiltTooling.mdx
+@@ -0,0 +1,40 @@
++## Pre-built tooling
++<AccordionGroup>
++<Accordion title="✅ Authorization">
++| Tools | Status |
++| - | - |
++| Pre-built authorization (API Key) | ✅ |
++| Pre-built authorization UI | ✅ |
++| Custom authorization UI | ✅ |
++| End-user authorization guide | ✅ |
++| Expired credentials detection | ✅ |
++</Accordion>
++<Accordion title="✅ Read & write data">
++| Tools | Status |
++| - | - |
++| Pre-built integrations | 🚫 (time to contribute: &lt;48h) |
++| API unification | ✅ |
++| 2-way sync | ✅ |
++| Webhooks from Nango on data modifications | ✅ |
++| Real-time webhooks from 3rd-party API | 🚫 (time to contribute: &lt;48h) |
++| Proxy requests | ✅ |
++</Accordion>
++<Accordion title="✅ Observability & data quality">
++| Tools | Status |
++| - | - |
++| HTTP request logging | ✅ |
++| End-to-end type safety | ✅ |
++| Data runtime validation | ✅ |
++| OpenTelemetry export | ✅ |
++| Slack alerts on errors | ✅ |
++| Integration status API | ✅ |
++</Accordion>
++<Accordion title="✅ Customization">
++| Tools | Status |
++| - | - |
++| Create or customize use-cases | ✅ |
++| Pre-configured pagination | 🚫 (time to contribute: &lt;48h) |
++| Pre-configured rate-limit handling | 🚫 (time to contribute: &lt;48h) |
++| Per-customer configurations | ✅ |
++</Accordion>
++</AccordionGroup>
+\ No newline at end of file
+diff --git a/docs/snippets/generated/arabyhost/PreBuiltUseCases.mdx b/docs/snippets/generated/arabyhost/PreBuiltUseCases.mdx
+new file mode 100644
+index 00000000..015597b6
+--- /dev/null
++++ b/docs/snippets/generated/arabyhost/PreBuiltUseCases.mdx
+@@ -0,0 +1,3 @@
++_No pre-built syncs or tools available yet._
++
++<Tip>Not seeing the integration you need? [Build your own](/guides/platform/functions/functions-guide) independently.</Tip>
+\ No newline at end of file
+diff --git a/packages/providers/providers.yaml b/packages/providers/providers.yaml
+index bdd48271..aff060c4 100644
+--- a/packages/providers/providers.yaml
++++ b/packages/providers/providers.yaml
+@@ -2284,6 +2284,30 @@ apple-maps:
+             pattern: '^[A-Za-z0-9]{10}$'
+             doc_section: '#step-3-find-your-team-id'
+ 
++arabyhost:
++    display_name: ArabyHost
++    categories:
++        - other
++    auth_mode: API_KEY
++    proxy:
++        base_url: https://panel.arabyhost.com/api/partner/v1
++        headers:
++            authorization: Bearer ${apiKey}
++        verification:
++            method: GET
++            endpoints:
++                - /account
++    docs: https://nango.dev/docs/api-integrations/arabyhost
++    docs_connect: https://nango.dev/docs/api-integrations/arabyhost/connect
++    credentials:
++        apiKey:
++            type: string
++            title: API Key
++            description: Your ArabyHost Domain API key, or the public test key ahdp_test.
++            pattern: '^ahdp_(test|[A-Za-z0-9]{48})$'
++            example: ahdp_Qm7x****************************************Rk2d
++            doc_section: '#step-1-create-an-api-key'
++
+ archera:
+     display_name: Archera
+     categories:
+diff --git a/packages/webapp/public/images/template-logos/arabyhost.svg b/packages/webapp/public/images/template-logos/arabyhost.svg
+new file mode 100644
+index 00000000..2e525f16
+--- /dev/null
++++ b/packages/webapp/public/images/template-logos/arabyhost.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="ArabyHost."><path fill="#062B30" fill-rule="evenodd" transform="translate(0 0) scale(1)" d="M100 0 H412 Q512 0 512 100 V412 Q512 512 412 512 H100 Q0 512 0 412 V100 Q0 0 100 0 Z"/><path fill="#FFFFFF" fill-rule="evenodd" transform="translate(76.81 60.97) scale(1.98)" d="M0 13 Q0 0 13 0 H34 Q47 0 47 13 V57 H134 V13 Q134 0 147 0 H168 Q181 0 181 13 V184 Q181 197 168 197 H147 Q134 197 134 184 V140 H47 V184 Q47 197 34 197 H13 Q0 197 0 184 Z M48 91 H133 Q139 91 139 97 V98 Q139 104 133 104 H48 Q42 104 42 98 V97 Q42 91 48 91 Z"/><path fill="#79E3CC" fill-rule="evenodd" transform="translate(76.81 60.97) scale(1.98)" d="M136 122 C136 128.07513225 131.07513225 133 125 133 C118.92486775 133 114 128.07513225 114 122 C114 115.92486775 118.92486775 111 125 111 C131.07513225 111 136 115.92486775 136 122 Z"/></svg>
+\ No newline at end of file

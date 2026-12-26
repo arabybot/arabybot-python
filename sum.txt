@@ -1,0 +1,34 @@
+npm ci exit 0
+before archera
+arabybot test:providers exit 0
+arabybot docs:generate exit 0
+arabybot prettier exit 0
+before archera
+arabyhost test:providers exit 0
+arabyhost docs:generate exit 0
+arabyhost prettier exit 0
+{"result":"ok"}key length 36
+logo in /app/nango/packages/webapp/dist/images/template-logos
+logo in /app/nango/packages/webapp/dist/images/template-logos
+logo HTTP 200
+== arabyhost
+{"data":{"display_name":"ArabyHost","categories":["other"],"auth_mode":"API_KEY","proxy":{"base_url":"https://panel.arabyhost.com/api/partner/v1","headers":{"authorization":"Bearer ${apiKey}"},"verification":{"method":"GET","endpoints":["/account"]}},"docs":"https://nango.dev/docs/api-integrations/arabyhost","docs_connect":"https://nango.dev/docs/api-integrations/arabyhost/connect","credentials":{"apiKey":{"type":"string","title":"API Key","description":"Your ArabyHost Domain API key, or the public test key ahdp_test.","pattern":"^ahdp_(test|[A-Za-z0-9]{48})$","example":"ahdp_Qm7x****************************************Rk2d","doc_section":"#step-1-create-an-api-key"}},"name":"arabyhost","logo_url":"http://localhost:3003/images/template-logos/arabyhost.svg"}}
+
+{"data":{"unique_key":"arabyhost","provider":"arabyhost","display_name":"ArabyHost","logo":"http://localhost:3003/images/template-logos/arabyhost.svg","auth_mode":"API_KEY","forward_webhooks":true,"missing_fields":[],"created_at":"2026-12-26T22:43:03.165Z","updated_at":"2026-12-26T22:43:03.165Z"}}
+
+== arabybot
+{"data":{"display_name":"ArabyBot","categories":["communication"],"auth_mode":"API_KEY","proxy":{"base_url":"https://app.arabybot.com","headers":{"authorization":"Bearer ${apiKey}"},"retry":{"after":["retry-after"]},"verification":{"method":"GET","endpoints":["/api/v1/me"]}},"docs":"https://nango.dev/docs/api-integrations/arabybot","docs_connect":"https://nango.dev/docs/api-integrations/arabybot/connect","credentials":{"apiKey":{"type":"string","title":"API Key","description":"Your ArabyBot send key.","pattern":"^abk_[a-f0-9]{48}$","example":"abk_7c1f****************************************e29b","doc_section":"#step-1-create-an-api-key"}},"name":"arabybot","logo_url":"http://localhost:3003/images/template-logos/arabybot.svg"}}
+
+{"data":{"unique_key":"arabybot","provider":"arabybot","display_name":"ArabyBot","logo":"http://localhost:3003/images/template-logos/arabybot.svg","auth_mode":"API_KEY","forward_webhooks":true,"missing_fields":[],"created_at":"2026-12-26T22:43:03.200Z","updated_at":"2026-12-26T22:43:03.200Z"}}
+
+-- ah-right: {"connectionId":"cc26e339-d7c5-437a-88fa-6acc771be4e2","providerConfigKey":"arabyhost"} HTTP 200
+proxy account:  account","currency":"USD","balance":"500.00","pricing":{"markup_percent":0,"markup_fixed_per_year":"0.00","usd_rate":null},"daily_limit":null,"spent_today":"0.00","defaults":{"mode":"nameservers","nameservers":["ns1.example.com","ns2.example.com"]}}} HTTP 200
+proxy domains: xample.org","status":"expired","expires_at":"2026-12-18","registered_at":"2025-12-26T22:43:03+00:00","nameservers":["ns1.example.com","ns2.example.com"],"dns":null,"locked":true,"privacy":true}],"meta":{"page":1,"per_page":50,"total":3,"last_page":1}} HTTP 200
+proxy prices: 40.00","transfer":"40.00","min_years":1,"max_years":10},{"tld":"me","register":"15.00","renew":"15.00","transfer":"15.00","min_years":1,"max_years":10},{"tld":"xyz","register":"10.00","renew":"10.00","transfer":"10.00","min_years":1,"max_years":10}]}} HTTP 200
+proxy domains/check?domain=example.com: {"data":[{"domain":"example.com","available":false,"reason":"taken"}]} HTTP 200
+-- ah-wrong: {"error":{"code":"connection_test_failed","message":"The given credentials were found to be invalid. Please check the credentials and try again."}} HTTP 400
+-- ab-wrong: {"error":{"code":"connection_test_failed","message":"The given credentials were found to be invalid. Please check the credentials and try again."}} HTTP 400
+import without a check: {"error":{"code":"connection_test_failed","message":"The given credentials were found to be invalid. Please check the credentials and try again."}} HTTP 400
+proxy /api/v1/me with a made-up key: {"error":{"code":"server_error","message":"Failed to get connection"}} HTTP 400
+arabyhost Connect ArabyHost | Enter the details from your ArabyHost account | API Key | Your ArabyHost Domain API key, or the public test key ahdp_test. | Connect | Need help? | View docs | Secured by
+arabybot Connect ArabyBot | Enter the details from your ArabyBot account | API Key | Your ArabyBot send key. | Connect | Need help? | View docs | Secured by
