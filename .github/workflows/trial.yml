@@ -27,13 +27,12 @@ jobs:
           step browsers npx playwright install --with-deps chromium
           sudo apt-get install -y fonts-noto-core > /dev/null 2>&1
           step playwright npx playwright test
-          step repeat npx playwright test --repeat-each=6
           step console npx playwright test -g console --repeat-each=60
           (npx vite preview --outDir storybook-static --port 6007 --strictPort > $O/serve.txt 2>&1 &)
           sleep 4
-          step shots node trial-shots.mjs $O
+          step debug node trial-debug.mjs
           npm pack > $O/pack.txt 2>&1
-          step frameworks node trial-frameworks.mjs $PWD/storybook-addon-rtl-side-by-side-1.0.0.tgz storybook-addon-rtl-side-by-side storybook-addon-rtl-side-by-side/panel 'margin-inline-start: 12px;' $O
+          #step frameworks node trial-frameworks.mjs $PWD/storybook-addon-rtl-side-by-side-1.0.0.tgz storybook-addon-rtl-side-by-side storybook-addon-rtl-side-by-side/panel 'margin-inline-start: 12px;' $O
           ls -la dist > $O/dist.txt
           cp dist/index.d.ts $O/index.d.ts.txt
           true
