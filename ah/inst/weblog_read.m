@@ -43,8 +43,8 @@ function visits = weblog_read (file)
           '"(?<request>(?:[^"\\]|\\.)*)" (?<status>\d{3}) (?<bytes>\d+|-)', ...
           '(?: "(?<referer>(?:[^"\\]|\\.)*)" "(?<agent>(?:[^"\\]|\\.)*)")?'];
   names = regexp (lines, form, "names", "once");
-  good = cellfun (@(s) isstruct (s) && isfield (s, "address") ...
-                       && ! isempty (s.address), names);
+  good = cellfun (@(s) isstruct (s) && numel (s) == 1 ...
+                       && isfield (s, "address") && ! isempty (s.address), names);
   names = names(good);
   get = @(field) cellfun (@(s) one_text (s, field), names, "UniformOutput", false);
 
