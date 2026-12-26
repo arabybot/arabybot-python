@@ -1,0 +1,21 @@
+.order-card {
+  box-sizing: border-box;
+  width: 340px;
+  padding: 20px 22px 22px;
+  border: 1px solid #dcdfe4;
+  border-radius: 10px;
+  background: #fff;
+  color: #1d2430;
+  font-family: Inter, sans-serif;
+  font-size: 15px;
+}
+.order-card .eyebrow { margin: 0 0 6px; color: #0a6b5a; font-size: 13px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; }
+.order-card h3 { margin: 0 0 10px; font-size: 22px; font-weight: 700; line-height: 1; }
+.order-card .note { margin: 0 0 16px; line-height: 1.35; text-align: justify; }
+.order-card button { height: 22px; padding: 0 14px; overflow: hidden; border: 0; border-radius: 6px; background: #0a6b5a; color: #fff; font: 600 15px/22px Inter, sans-serif; }
+
+.order-card.arabic { font-family: Inter, 'IBM Plex Sans Arabic', sans-serif; }
+.order-card.arabic .eyebrow { letter-spacing: 0; text-transform: none; }
+.order-card.arabic h3 { line-height: 1.5; }
+.order-card.arabic .note { line-height: 1.8; text-align: start; }
+.order-card.arabic button { height: auto; padding: 6px 14px; font: 600 15px/1.6 Inter, 'IBM Plex Sans Arabic', sans-serif; }
