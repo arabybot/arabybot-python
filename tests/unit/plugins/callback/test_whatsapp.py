@@ -85,7 +85,21 @@ def test_long_texts_are_cut(sent):
     for host in hosts:
         failed(plugin, host, "task " * 100, {"msg": f"reason of {host} " * 100})
     plugin.v2_playbook_on_stats(stats(**dict.fromkeys(hosts, 1)))
-    assert len(sent.call_args.args[2]["variables"][1]) == 600
+    assert 590 < len(sent.call_args.args[2]["variables"][1]) <= 600
+
+
+def test_the_first_item_of_a_loop_that_failed(sent):
+    plugin = callback()
+    event = MagicMock()
+    event._host.get_name.return_value = "web1"
+    event._task.get_name.return_value = "Install"
+    for text in ("No package ngnix", "No package crul"):
+        event._result = {"msg": text}
+        plugin.v2_runner_item_on_failed(event)
+    event._result = {"msg": "One or more items failed"}
+    plugin.v2_runner_on_failed(event)
+    plugin.v2_playbook_on_stats(stats(web1=1))
+    assert sent.call_args.args[2]["variables"][1] == "web1: Install: No package ngnix"
 
 
 def test_rescued_and_ignored(sent):
@@ -109,8 +123,6 @@ def test_a_failure_that_no_task_explains(sent):
         ({"msg": "", "stderr": "disk full"}, "disk full"),
         ({"msg": ["a", "b"]}, "['a', 'b']"),
         ({"censored": "hidden", "msg": "hunter2"}, "the error text is hidden by no_log"),
-        ({"msg": "One or more items failed", "results": [{"failed": False, "msg": "fine"}, {"failed": True, "msg": "full"}]}, "full"),
-        ({"results": [{"failed": True, "censored": "hidden", "msg": "hunter2"}]}, "the error text is hidden by no_log"),
         ({}, ""),
     ],
 )

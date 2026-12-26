@@ -147,6 +147,7 @@ class CallbackModule(CallbackBase):
         super().__init__(display=display)
         self.playbook = "playbook"
         self.stopped = {}  # by host, the last task that failed there and its reason
+        self.items = {}  # by host and task, why the first item of a loop failed
         self.key = None
 
     def set_options(self, task_keys=None, var_options=None, direct=None):
@@ -177,9 +178,15 @@ class CallbackModule(CallbackBase):
     def v2_playbook_on_start(self, playbook):
         self.playbook = os.path.basename(playbook._file_name)
 
+    def v2_runner_item_on_failed(self, result):
+        # At the end of the loop the result only says that some items failed.
+        self.items.setdefault((result._host.get_name(), result._task._uuid), self.reason(result._result))
+
     def v2_runner_on_failed(self, result, ignore_errors=False):
+        host, task = result._host.get_name(), result._task
+        reason = self.items.pop((host, task._uuid), None) or self.reason(result._result)
         if not ignore_errors:
-            self.stopped[result._host.get_name()] = (result._task.get_name(), self.reason(result._result))
+            self.stopped[host] = (task.get_name(), reason)
 
     def v2_runner_on_unreachable(self, result):
         self.stopped[result._host.get_name()] = ("", "unreachable")
@@ -201,13 +208,9 @@ class CallbackModule(CallbackBase):
         self.send(one_line(title, TITLE), one_line(details, DETAILS))
 
     def reason(self, result):
-        """Return the error text of a task. In a loop, the one of the first item that failed."""
+        """Return the error text of a task or of an item."""
         if not self.get_option("reason"):
             return ""
-        for item in result.get("results") or []:
-            if isinstance(item, dict) and item.get("failed"):
-                result = item
-                break
         if "censored" in result:
             return "the error text is hidden by no_log"
         return one_line(result.get("msg") or result.get("stderr") or "", 200)
