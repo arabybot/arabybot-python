@@ -1,29 +1,29 @@
 // One day of an invented shop. Something went wrong in the afternoon: what was it?
 function demo_shop()
-    log = weblog_read(get_absolute_file_path("shop.dem.sce") + "access.log");
-    bot = weblog_is_bot(log.agent);
+    visits = weblog_read(get_absolute_file_path("shop.dem.sce") + "access.log");
+    bot = weblog_is_bot(visits.agent);
     mprintf("%d requests from %d addresses, %.0f%% of them from robots\n", ..
-        size(log.time, 1), size(unique(log.address), 1), 100 * sum(bot) / size(bot, 1));
+        size(visits.time, 1), size(unique(visits.address), 1), 100 * sum(bot) / size(bot, 1));
 
-    failed = log.status >= 500;
-    [paths, hits] = weblog_top(log.path(failed), 5);
+    failed = visits.status >= 500;
+    [paths, hits] = weblog_top(visits.path(failed), 5);
     mprintf("\nPages that failed\n");
     mprintf("%6d  %s\n", hits, paths);
 
-    [most, start] = weblog_peak(log.time, 60);
-    then_asked = log.time >= start & log.time < start + 60;
-    [agents, hits] = weblog_top(log.agent(then_asked), 1);
+    [most, start] = weblog_peak(visits.time, 60);
+    then_asked = visits.time >= start & visits.time < start + 60;
+    [agents, hits] = weblog_top(visits.agent(then_asked), 1);
     mprintf("\nThe busiest minute had %d requests, %d of them from\n  %s\n", most, hits, agents);
 
     // Pages are made by PHP, files are not. Say that a page takes 0.8 seconds.
-    page = is_page(log.path);
-    most = weblog_peak(log.time(page), 60);
+    page = is_page(visits.path);
+    most = weblog_peak(visits.time(page), 60);
     [workers, waits] = weblog_workers(most / 60, 0.8);
     mprintf("\nThat minute had %d pages. With 0.8 s for a page it takes %d PHP workers\n", most, workers);
     mprintf("to keep the share of visitors who wait at %.1f%%.\n", 100 * waits);
 
     scf();
-    weblog_plot(log, 1800);
+    weblog_plot(visits, 1800);
 endfunction
 
 function page = is_page(paths)

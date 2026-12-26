@@ -39,10 +39,10 @@
     </refsection>
     <refsection>
         <title>Examples</title>
-        <programlisting role="example"><![CDATA[log = weblog_read("access.log");
-[pages, hits] = weblog_top(log.path, 10);
+        <programlisting role="example"><![CDATA[visits = weblog_read("access.log");
+[pages, hits] = weblog_top(visits.path, 10);
 mprintf("%6d  %s\n", hits, pages);
-weblog_plot(log)]]></programlisting>
+weblog_plot(visits)]]></programlisting>
     </refsection>
     <refsection role="see also">
         <title>See also</title>

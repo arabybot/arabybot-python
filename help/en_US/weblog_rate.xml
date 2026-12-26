@@ -15,7 +15,7 @@
             <varlistentry>
                 <term>time</term>
                 <listitem>
-                    <para>a column of numbers: <literal>log.time</literal></para>
+                    <para>a column of numbers: <literal>visits.time</literal></para>
                 </listitem>
             </varlistentry>
             <varlistentry>
@@ -44,8 +44,8 @@
     </refsection>
     <refsection>
         <title>Examples</title>
-        <programlisting role="example"><![CDATA[log = weblog_read("access.log");
-[start, hits] = weblog_rate(log.time, 3600);
+        <programlisting role="example"><![CDATA[visits = weblog_read("access.log");
+[start, hits] = weblog_rate(visits.time, 3600);
 bar(hits)]]></programlisting>
     </refsection>
     <refsection role="see also">

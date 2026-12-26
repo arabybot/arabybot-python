@@ -6,14 +6,14 @@
     </refnamediv>
     <refsynopsisdiv>
         <title>Syntax</title>
-        <synopsis>weblog_plot(log)
-weblog_plot(log, step)</synopsis>
+        <synopsis>weblog_plot(visits)
+weblog_plot(visits, step)</synopsis>
     </refsynopsisdiv>
     <refsection>
         <title>Arguments</title>
         <variablelist>
             <varlistentry>
-                <term>log</term>
+                <term>visits</term>
                 <listitem>
                     <para>the structure that <literal>weblog_read</literal> gives</para>
                 </listitem>
@@ -32,9 +32,9 @@ weblog_plot(log, step)</synopsis>
     </refsection>
     <refsection>
         <title>Examples</title>
-        <programlisting role="example"><![CDATA[log = weblog_read("access.log");
+        <programlisting role="example"><![CDATA[visits = weblog_read("access.log");
 scf();
-weblog_plot(log, 1800)]]></programlisting>
+weblog_plot(visits, 1800)]]></programlisting>
     </refsection>
     <refsection role="see also">
         <title>See also</title>

@@ -53,14 +53,14 @@
     </refsection>
     <refsection>
         <title>Description</title>
-        <para>With <literal>log.bytes</literal> as the weight, <literal>total</literal> tells which pages take the bandwidth.</para>
+        <para>With <literal>visits.bytes</literal> as the weight, <literal>total</literal> tells which pages take the bandwidth.</para>
     </refsection>
     <refsection>
         <title>Examples</title>
-        <programlisting role="example"><![CDATA[log = weblog_read("access.log");
-[pages, hits] = weblog_top(log.path, 10)
-[lost, hits] = weblog_top(log.path(log.status == 404), 10) // links that lead nowhere
-[pages, hits, sent] = weblog_top(log.path, %inf, log.bytes);
+        <programlisting role="example"><![CDATA[visits = weblog_read("access.log");
+[pages, hits] = weblog_top(visits.path, 10)
+[lost, hits] = weblog_top(visits.path(visits.status == 404), 10) // links that lead nowhere
+[pages, hits, sent] = weblog_top(visits.path, %inf, visits.bytes);
 [sent, k] = gsort(sent);
 pages(k(1:5)) // the five that send the most]]></programlisting>
     </refsection>

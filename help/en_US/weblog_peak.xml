@@ -15,7 +15,7 @@
             <varlistentry>
                 <term>time</term>
                 <listitem>
-                    <para>a column of numbers: <literal>log.time</literal></para>
+                    <para>a column of numbers: <literal>visits.time</literal></para>
                 </listitem>
             </varlistentry>
             <varlistentry>
@@ -44,10 +44,10 @@
     </refsection>
     <refsection>
         <title>Examples</title>
-        <programlisting role="example"><![CDATA[log = weblog_read("access.log");
-[most, start] = weblog_peak(log.time, 60)
-busy = log.time >= start & log.time < start + 60;
-[agents, hits] = weblog_top(log.agent(busy), 3) // who was it?]]></programlisting>
+        <programlisting role="example"><![CDATA[visits = weblog_read("access.log");
+[most, start] = weblog_peak(visits.time, 60)
+busy = visits.time >= start & visits.time < start + 60;
+[agents, hits] = weblog_top(visits.agent(busy), 3) // who was it?]]></programlisting>
     </refsection>
     <refsection role="see also">
         <title>See also</title>

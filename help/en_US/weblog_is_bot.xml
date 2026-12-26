@@ -14,7 +14,7 @@
             <varlistentry>
                 <term>agent</term>
                 <listitem>
-                    <para>a matrix of strings: <literal>log.agent</literal></para>
+                    <para>a matrix of strings: <literal>visits.agent</literal></para>
                 </listitem>
             </varlistentry>
             <varlistentry>
@@ -27,13 +27,13 @@
     </refsection>
     <refsection>
         <title>Description</title>
-        <para>Search engines, monitors and programs such as curl put their name into the agent, and the function looks for such names. A robot that pretends to be a browser is not found this way: look at <literal>weblog_top(log.address)</literal> as well.</para>
+        <para>Search engines, monitors and programs such as curl put their name into the agent, and the function looks for such names. A robot that pretends to be a browser is not found this way: look at <literal>weblog_top(visits.address)</literal> as well.</para>
     </refsection>
     <refsection>
         <title>Examples</title>
-        <programlisting role="example"><![CDATA[log = weblog_read("access.log");
-bot = weblog_is_bot(log.agent);
-[pages, hits] = weblog_top(log.path(~bot), 10) // what people read]]></programlisting>
+        <programlisting role="example"><![CDATA[visits = weblog_read("access.log");
+bot = weblog_is_bot(visits.agent);
+[pages, hits] = weblog_top(visits.path(~bot), 10) // what people read]]></programlisting>
     </refsection>
     <refsection role="see also">
         <title>See also</title>

@@ -6,7 +6,7 @@
     </refnamediv>
     <refsynopsisdiv>
         <title>Syntax</title>
-        <synopsis>log = weblog_read(file_name)</synopsis>
+        <synopsis>visits = weblog_read(file_name)</synopsis>
     </refsynopsisdiv>
     <refsection>
         <title>Arguments</title>
@@ -18,7 +18,7 @@
                 </listitem>
             </varlistentry>
             <varlistentry>
-                <term>log</term>
+                <term>visits</term>
                 <listitem>
                     <para>a structure with one column for each part of a line, and one row for each request:</para>
                 </listitem>
@@ -54,14 +54,14 @@
             </listitem>
         </itemizedlist>
         <para>These are the default formats of Apache, Nginx and LiteSpeed. Anything after them on a line, for example the time that the answer took, is left out. A request that is not one, as robots send them, has its text in <literal>path</literal> and an empty <literal>method</literal>.</para>
-        <para><literal>datenum(1970, 1, 1) + log.time / 86400</literal> gives the numbers that <literal>datevec</literal> and <literal>datestr</literal> understand.</para>
+        <para><literal>datenum(1970, 1, 1) + visits.time / 86400</literal> gives the numbers that <literal>datevec</literal> and <literal>datestr</literal> understand.</para>
     </refsection>
     <refsection>
         <title>Examples</title>
-        <programlisting role="example"><![CDATA[log = weblog_read("access.log");
-sum(log.bytes) / 1e9                      // gigabytes sent
-size(unique(log.address), 1)              // addresses
-log.path(log.status == 404)               // what was not found]]></programlisting>
+        <programlisting role="example"><![CDATA[visits = weblog_read("access.log");
+sum(visits.bytes) / 1e9                      // gigabytes sent
+size(unique(visits.address), 1)              // addresses
+visits.path(visits.status == 404)               // what was not found]]></programlisting>
     </refsection>
     <refsection role="see also">
         <title>See also</title>

@@ -1,4 +1,4 @@
-function log = weblog_read(file_name)
+function visits = weblog_read(file_name)
     // Reads an access log in the Common or the Combined Log Format, one column for each part of a line
     if type(file_name) <> 10 | size(file_name, "*") <> 1 then
         error(msprintf(gettext("%s: Wrong type for input argument #%d: string expected.\n"), "weblog_read", 1));
@@ -42,20 +42,20 @@ function log = weblog_read(file_name)
     mclose(fd);
 
     if isempty(number) then
-        log = struct("address", [], "user", [], "time", [], "method", [], "path", [], "query", [], "status", [], ..
+        visits = struct("address", [], "user", [], "time", [], "method", [], "path", [], "query", [], "status", [], ..
             "bytes", [], "referer", [], "agent", [], "skipped", skipped);
         return
     end
-    log = struct();
-    log.address = text(:, 1);
-    log.user = text(:, 2);
-    log.time = number(:, 1);
-    log.method = text(:, 3);
-    log.path = text(:, 4);
-    log.query = text(:, 5);
-    log.status = number(:, 2);
-    log.bytes = number(:, 3);
-    log.referer = text(:, 6);
-    log.agent = text(:, 7);
-    log.skipped = skipped;
+    visits = struct();
+    visits.address = text(:, 1);
+    visits.user = text(:, 2);
+    visits.time = number(:, 1);
+    visits.method = text(:, 3);
+    visits.path = text(:, 4);
+    visits.query = text(:, 5);
+    visits.status = number(:, 2);
+    visits.bytes = number(:, 3);
+    visits.referer = text(:, 6);
+    visits.agent = text(:, 7);
+    visits.skipped = skipped;
 endfunction

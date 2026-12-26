@@ -4,11 +4,11 @@ Web Server Log for Scilab
 Reads the access log of Apache, Nginx or LiteSpeed into columns, and answers the
 first questions of whoever runs a site.
 
-    --> log = weblog_read("access.log");
-    --> [pages, hits] = weblog_top(log.path, 10)
-    --> [most, start] = weblog_peak(log.time, 60) // the busiest minute
+    --> visits = weblog_read("access.log");
+    --> [pages, hits] = weblog_top(visits.path, 10)
+    --> [most, start] = weblog_peak(visits.time, 60) // the busiest minute
     --> weblog_workers(most / 60, 0.8)            // PHP workers for it
-    --> weblog_plot(log)
+    --> weblog_plot(visits)
 
 Install        --> atomsInstall("weblog")
 Read more      --> help weblog

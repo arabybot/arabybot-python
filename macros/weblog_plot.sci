@@ -1,14 +1,14 @@
-function weblog_plot(log, step)
+function weblog_plot(visits, step)
     // Draws the requests of each interval, one line for each kind of answer
     if argn(2) < 2 then
-        span = max(log.time) - min(log.time);
+        span = max(visits.time) - min(visits.time);
         steps = [1, 10, 60, 600, 3600, 86400];
         step = steps(min(find(span ./ steps <= 200)));
         if isempty(step) then
             step = 86400;
         end
     end
-    start = weblog_rate(log.time, step);
+    start = weblog_rate(visits.time, step);
     kinds = [200, 300, 400, 500];
     names = ["2xx answered", "3xx moved", "4xx refused or not found", "5xx failed"];
     colors = [42 120 214; 138 138 133; 237 161 0; 208 59 59];
@@ -18,12 +18,12 @@ function weblog_plot(log, step)
     top = 0;
     hours = (start - start(1)) / 3600;
     for i = 1:4
-        these = log.status >= kinds(i) & log.status < kinds(i) + 100;
+        these = visits.status >= kinds(i) & visits.status < kinds(i) + 100;
         if ~or(these) then
             continue
         end
         hits = zeros(start);
-        [when, n] = weblog_rate(log.time(these), step);
+        [when, n] = weblog_rate(visits.time(these), step);
         hits((when - start(1)) / step + 1) = n;
         plot(hours, hits);
         line = gce().children;

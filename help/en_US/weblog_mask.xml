@@ -14,7 +14,7 @@
             <varlistentry>
                 <term>address</term>
                 <listitem>
-                    <para>a matrix of strings: <literal>log.address</literal></para>
+                    <para>a matrix of strings: <literal>visits.address</literal></para>
                 </listitem>
             </varlistentry>
             <varlistentry>
