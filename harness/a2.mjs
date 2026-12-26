@@ -17,15 +17,18 @@ log("tab order", way.join(" > ")); await p.keyboard.press("Enter"); await p.wait
 await f.locator("#body").fill("{{1}} your order {{3}} and {2} are ready bit.ly/abc"); await f.locator("#footer").fill("Reply to {{4}}"); await f.locator("#header").fill("*Order* " + "x".repeat(60));
 await f.locator("#addButton").click(); await f.locator("#button-2").fill("This label is a good deal longer than forty characters"); await f.locator('input[name=show][value=vars]').check({ force: true });
 await p.waitForTimeout(400); log("checks", JSON.stringify(await f.locator("#checks li").allInnerTexts())); await status("faults"); await f.locator("#checksTitle").scrollIntoViewIfNeeded(); await shot(s, "a2-4-faults");
-await f.locator("#start").selectOption("visit"); await p.waitForTimeout(300); await f.locator("#another").isVisible() && await f.locator("#another").click(); await p.waitForTimeout(6000); await status("second, with {{1}}"); await shot(s, "a2-5-vars");
+await f.locator("#start").selectOption("visit"); await p.waitForTimeout(300); await f.locator("#place").click(); await p.waitForTimeout(6000); await status("second, with {{1}}"); await shot(s, "a2-5-vars");
 // one undo takes one message away
-await close(s); await p.mouse.click(700, 930); await p.waitForTimeout(300); await p.keyboard.press("Control+z"); await p.waitForTimeout(2500); await shot(s, "a2-6-undone");
-log("left after one undo", JSON.stringify((await p.locator("[class*=element-list-body], [class*=layer-row]").allInnerTexts()).filter((t) => /Message|Chat/.test(t)).slice(0, 6)));
+await close(s); await p.mouse.click(700, 930); await p.waitForTimeout(300);
+const names = async () => (await p.getByTestId("left-sidebar").getByText(/^Message template: /).allInnerTexts());
+for (let i = 0; i < 6; i++) { log("after", i, "undo:", JSON.stringify(await names())); if ((await names()).length < 2) break; await p.keyboard.press("Control+z"); await p.waitForTimeout(2000); }
+await shot(s, "a2-6-undone");
 await p.waitForTimeout(3000); await p.reload(); await p.waitForTimeout(9000);
-await open(s, "Chat Message Templates"); f = get(); await p.getByText("Message template: Order 10482").first().click(); await p.waitForTimeout(1200);
+await open(s, "Chat Message Templates"); f = get(); await p.getByTestId("left-sidebar").getByText("Message template: Order 10482").first().click(); await p.waitForTimeout(1200);
 log("offered again", await f.locator("#found").isVisible(), await f.locator("#found").innerText()); await shot(s, "a2-7-found"); await f.locator("#load").click(); await p.waitForTimeout(500);
 log("read back", JSON.stringify([await f.locator("#header").inputValue(), await f.locator("#body").inputValue(), await f.locator("#footer").inputValue()]));
 await f.locator("#header").fill("Your order {{1}}"); await f.locator("#place").click(); await p.waitForTimeout(6000); await status("updated"); await shot(s, "a2-8-updated");
+await close(s); await p.mouse.click(700, 930); for (let i = 0; i < 6; i++) { log("update, after", i, "undo:", JSON.stringify(await names())); if ((await names())[0]?.includes("Order 10482") && !(await names())[0].includes("Your")) break; await p.keyboard.press("Control+z"); await p.waitForTimeout(2000); }
 await install(s, "http://localhost:4400/harness/tree/manifest.json", "tree"); await open(s, "Tree"); await p.waitForTimeout(3000);
 await s.browser.close();
 // is the white block below the window a trait of the headless browser?
