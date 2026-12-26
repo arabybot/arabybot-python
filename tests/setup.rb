@@ -14,6 +14,7 @@ admin.save!
 manager = Role.create!(name: 'Trial manager', issues_visibility: 'all',
                        permissions: %i[view_issues add_issues edit_issues add_issue_notes set_notes_private view_private_notes])
 reporter = Role.create!(name: 'Trial reporter', issues_visibility: 'all', permissions: %i[view_issues add_issues add_issue_notes])
+[manager, reporter].each {|role| role.copy_workflow_rules(Role.find_by!(name: 'Manager'))}
 website = Project.create!(name: 'Website', identifier: 'website', enabled_module_names: %w[issue_tracking], trackers: Tracker.all)
 
 { 'sara' => ['fr', reporter], 'omar' => ['ar', manager], 'nour' => ['en', manager] }.each do |login, (language, role)|

@@ -23,14 +23,14 @@ module RedmineWhatsappNotifications
 
     def issue_added(issue)
       about(issue)
-      what_happened([l(:text_issue_added, id: "##{issue.id}", author: issue.author)], issue.description, link(issue))
+      what_happened(l(:text_issue_added, id: "##{issue.id}", author: issue.author), [], issue.description, link(issue))
     end
 
     def issue_updated(journal)
       issue = journal.journalized
       changes = IssuesController.helpers.details_to_strings(journal.visible_details, true)
       about(issue)
-      what_happened([l(:text_issue_updated, id: "##{issue.id}", author: journal.user), *changes],
+      what_happened(l(:text_issue_updated, id: "##{issue.id}", author: journal.user), changes,
                     journal.notes, link(issue, anchor: "change-#{journal.id}"))
     end
 
@@ -47,8 +47,9 @@ module RedmineWhatsappNotifications
       @title = line("#{issue.project}: #{issue.tracker} ##{issue.id} #{issue.subject}", 200)
     end
 
-    def what_happened(changes, words, link)
-      text = line(changes.join('; '), 250)
+    # "Issue #7 has been updated by Nour: Status changed from New to Resolved; % Done changed from 0 to 100"
+    def what_happened(sentence, changes, words, link)
+      text = line([sentence.delete_suffix('.'), changes.join('; ').presence].compact.join(': '), 250)
       text += " \"#{line(words, 300)}\"" if words.present?
       @details = "#{text} #{link}"
     end

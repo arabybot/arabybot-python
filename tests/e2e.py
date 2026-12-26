@@ -238,7 +238,7 @@ nour.api("PUT", f"/issues/{issue}.json", {"issue": {"status_id": 2, "notes": "Lo
 new = sent(least=2)
 admin_message = [m for m in new if m["to"] == "201001234567"]
 check("an update says who, what changed and the words, on one line",
-      len(new) == 3 and admin_message and admin_message[0]["variables"][1].startswith(f"Issue #{issue} has been updated by Nour Trial.; Status changed from New to In Progress")
+      len(new) == 3 and admin_message and admin_message[0]["variables"][1].startswith(f"Issue #{issue} has been updated by Nour Trial: Status changed from New to In Progress; % Done changed from 0 to 40 ")
       and '"Looking at it now"' in admin_message[0]["variables"][1] and f"{link}#change-" in admin_message[0]["variables"][1]
       and not any("\n" in v for m in new for v in m["variables"]), new)
 
