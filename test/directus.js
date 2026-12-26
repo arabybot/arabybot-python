@@ -19,7 +19,7 @@ export async function start(version, name, docker = []) {
   run('tar', 'xzf', join(work, readdirSync(work).find(file => file.endsWith('.tgz'))), '-C', join(work, 'extension'), '--strip-components=1');
   try { run('docker', 'rm', '-f', 'directus'); } catch {}
   run('docker', 'run', '-d', '--name', 'directus', '-p', '8055:8055', '-v', `${join(work, 'extension')}:/directus/extensions/${name}`,
-    '-e', 'SECRET=only-for-this-test-only-for-this-test', '-e', `ADMIN_EMAIL=${ADMIN.email}`, '-e', `ADMIN_PASSWORD=${ADMIN.password}`,
+    '-e', 'KEY=test', '-e', 'SECRET=only-for-this-test-only-for-this-test', '-e', `ADMIN_EMAIL=${ADMIN.email}`, '-e', `ADMIN_PASSWORD=${ADMIN.password}`,
     '-e', 'DB_CLIENT=sqlite3', '-e', 'DB_FILENAME=/directus/database/data.db', '-e', `PUBLIC_URL=${URL_}`, ...docker, `directus/directus:${version}`);
   for (let left = 90; ; left--) {
     if (await fetch(`${URL_}/server/ping`).then(answer => answer.ok, () => false)) break;
@@ -53,7 +53,10 @@ export async function flow(name, trigger, options, steps) {
 /** Runs one operation in a flow of its own and gives what the flow has after it. */
 export async function once(type, options, body = {}) {
   const { id } = await flow('Test', 'webhook', { method: 'POST', async: false, return: '$last' }, [{ key: 'step', type, options, x: 20, y: 1 }]);
-  return api('POST', `/flows/trigger/${id}`, body);
+  const result = await api('POST', `/flows/trigger/${id}`, body);
+  // Directus 12 without a licence key holds a few flows only.
+  await api('DELETE', `/flows/${id}`);
+  return result;
 }
 
 /** The newest entry of a flow's log. */
@@ -74,14 +77,17 @@ export async function pictures(version, shots) {
   await page.fill('input[type=password]', ADMIN.password);
   await page.keyboard.press('Enter');
   await page.waitForURL(url => !url.pathname.endsWith('/login'));
-  for (const { name, language, flow: id, step, height = 900, before } of shots) {
+  for (const { name, language, flow: id, step, height = 900 } of shots) {
     await api('PATCH', '/users/me', { language, text_direction: language.startsWith('ar') ? 'rtl' : 'ltr' });
-    await page.setViewportSize({ width: 1280, height });
+    await page.setViewportSize({ width: step ? 1280 : 1720, height });
     await page.goto(`${URL_}/admin/${version.startsWith('12') ? '' : 'settings/'}flows/${id}${step ? `/${step}` : ''}`);
     await page.waitForLoadState('networkidle');
+    // Directus 11 asks for the project's owner here, and Directus 12 for a licence key.
+    const later = page.getByRole('button', { name: /^(Skip|Remind Later)$/ });
+    if (await later.waitFor({ timeout: 3000 }).then(() => true, () => false)) await later.click();
     await wait(1500);
-    if (before) await before(page);
-    await page.screenshot({ path: join(ROOT, 'shots', `${name}-${version}.png`) });
+    const area = step ? page.locator('.v-drawer').last() : page.locator('body');
+    await area.screenshot({ path: join(ROOT, 'shots', `${name}-${version}.png`) });
   }
   await browser.close();
 }

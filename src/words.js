@@ -12,18 +12,21 @@ const EN = {
   language_note: 'The result has a `message` to send by email or chat.',
 };
 
+// Keeps the order of what is between the braces in a sentence that runs from right to left.
+const code = text => `\u2066\`${text}\`\u2069`;
+
 const AR = {
   code: 'ar',
   name: 'انتهاء النطاقات',
   description: 'يقرأ تاريخ انتهاء أسماء النطاقات من سجلاتها',
   domains: 'أسماء النطاقات',
-  domains_note: 'اسم واحد أو أكثر: كل اسم في سطر، أو بينها فواصل. الروابط تصلح أيضًا. من خطوة سابقة: `{{ $trigger.payload.website }}`، أو `{{ $last }}` لعناصر خطوة قراءة البيانات.',
+  domains_note: `اسم واحد أو أكثر: كل اسم في سطر، أو بينها فواصل. الروابط تصلح أيضًا. من خطوة سابقة: ${code('{{ $trigger.payload.website }}')}، أو ${code('{{ $last }}')} لعناصر خطوة قراءة البيانات.`,
   field: 'الحقل الذي فيه الاسم',
   field_note: 'فقط حين تأتي الأسماء من خطوة قراءة البيانات: حقل المجموعة الذي يحمل اسم النطاق.',
   days: 'التنبيه قبل (أيام)',
-  days_note: 'النطاق الذي بقي له هذا العدد من الأيام أو أقل يجعل `due` صحيحًا.',
+  days_note: `النطاق الذي بقي له هذا العدد من الأيام أو أقل يجعل ${code('due')} صحيحًا.`,
   language: 'لغة الرسالة',
-  language_note: 'في النتيجة نص جاهز باسم `message` ترسله بالبريد أو المحادثة.',
+  language_note: `في النتيجة نص جاهز باسم ${code('message')} ترسله بالبريد أو المحادثة.`,
 };
 
 /** The words in the language of the Data Studio. */

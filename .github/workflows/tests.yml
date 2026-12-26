@@ -23,7 +23,7 @@ jobs:
           npm pack --dry-run > $O/pack.txt 2>&1
           cp -r dist $O/dist
           npm install --no-save playwright >> $O/install.txt 2>&1; npx playwright install --with-deps chromium >> $O/install.txt 2>&1
-          for v in 10.10.0 11 latest; do timeout 400 node test/e2e.js $v > $O/e2e-$v.txt 2>&1; echo "exit $?" >> $O/e2e-$v.txt; docker logs directus > $O/directus-$v.txt 2>&1; done
+          for v in 10.13.1 11 latest; do timeout 400 node test/e2e.js $v > $O/e2e-$v.txt 2>&1; echo "exit $?" >> $O/e2e-$v.txt; docker logs directus > $O/directus-$v.txt 2>&1; done
           cp -r shots $O/shots
           true
       - name: Report

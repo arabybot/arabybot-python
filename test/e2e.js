@@ -30,10 +30,10 @@ const field = (name, more = {}) => ({ field: name, type: 'string', meta: { inter
 await api('POST', '/collections', { collection: 'domains', meta: { icon: 'language' }, schema: {}, fields: [field('id', { type: 'integer', meta: { hidden: true }, schema: { is_primary_key: true, has_auto_increment: true } }), field('domain'), field('owner')] });
 await api('POST', '/items/domains', [{ domain: 'example.com', owner: 'Web team' }, { domain: 'iana.org', owner: 'Omar' }]);
 const steps = days => [
-  { key: 'domains', name: 'Our domains', type: 'item-read', options: { collection: 'domains', permissions: '$full', query: { limit: -1 } }, x: 21, y: 1, resolve: 'expiry' },
-  { key: 'expiry', name: 'When do they expire?', type: TYPE, options: { domains: '{{ $last }}', field: 'domain', days, language: 'en' }, x: 41, y: 1, resolve: 'is_due' },
-  { key: 'is_due', name: 'Does one need a look?', type: 'condition', options: { filter: { $last: { due: { _eq: true } } } }, x: 61, y: 1, resolve: 'tell' },
-  { key: 'tell', name: 'Tell the team', type: 'log', options: { message: 'Domains: {{ expiry.message }}' }, x: 81, y: 1 },
+  { key: 'domains', name: 'Our domains', type: 'item-read', options: { collection: 'domains', permissions: '$full', query: { limit: -1 } }, x: 20, y: 1, resolve: 'expiry' },
+  { key: 'expiry', name: 'When do they expire?', type: TYPE, options: { domains: '{{ $last }}', field: 'domain', days, language: 'en' }, x: 39, y: 1, resolve: 'is_due' },
+  { key: 'is_due', name: 'Does one need a look?', type: 'condition', options: { filter: { $last: { due: { _eq: true } } } }, x: 20, y: 18, resolve: 'tell' },
+  { key: 'tell', name: 'Tell the team', type: 'log', options: { message: 'Domains: {{ expiry.message }}' }, x: 39, y: 18 },
 ];
 const story = await flow('Domains that expire soon', 'webhook', { method: 'POST', async: false, return: 'expiry' }, steps(3660));
 const result = await api('POST', `/flows/trigger/${story.id}`, {});
@@ -46,7 +46,7 @@ const picture = await flow('Domains that expire soon', 'schedule', { cron: '0 7 
   ? { ...step, type: 'mail', options: { to: ['team@example.com'], subject: 'Domain names that need a look', type: 'wysiwyg', body: '{{ expiry.message }}' } }
   : step)));
 await pictures(version, [
-  { name: 'flow', language: 'en-US', flow: picture.id, height: 700 },
+  { name: 'flow', language: 'en-US', flow: picture.id, height: 760 },
   { name: 'options', language: 'en-US', flow: picture.id, step: picture.steps.expiry, height: 1100 },
   { name: 'options-ar', language: 'ar-SA', flow: picture.id, step: picture.steps.expiry, height: 1100 },
   { name: 'new', language: 'en-US', flow: picture.id, step: '+', height: 1000 },
