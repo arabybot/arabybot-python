@@ -1,0 +1,41 @@
++ composer --version
+Composer version 2.11.4 2026-12-09 16:36:26
+PHP version 8.2.37 (/usr/bin/php8.2)
+Run the "diagnose" command to get more detailed diagnostics output.
++ composer validate --strict
+./composer.json is valid
++ composer update --no-interaction --no-progress --prefer-stable --prefer-lowest --no-security-blocking
++ grep -i 'yiisoft/yii2 \|problem\|error\|phpunit/phpunit '
+  - Locking phpunit/phpunit (11.5.0)
+  - Locking yiisoft/yii2 (2.0.45)
+  - Downloading phpunit/phpunit (11.5.0)
+  - Downloading yiisoft/yii2 (2.0.45)
+  - Installing phpunit/phpunit (11.5.0): Extracting archive
+  - Installing yiisoft/yii2 (2.0.45): Extracting archive
++ '[' -n '--prefer-lowest --no-security-blocking' ']'
++ vendor/bin/phpunit
+PHPUnit 11.5.0 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.2.37
+Configuration: /home/runner/work/arabybot-python/arabybot-python/phpunit.xml.dist
+
+...........................                                       27 / 27 (100%)
+
+Time: 00:00.508, Memory: 18.00 MB
+
+OK (27 tests, 159 assertions)
++ echo 'PHPUNIT 0'
+PHPUNIT 0
++ '[' -n '--prefer-lowest --no-security-blocking' ']'
++ composer show yiisoft/yii2
++ grep versions
+versions : * 2.0.45
++ php .trial/readme.php README.md
+README block 1 is PHP
+README block 2 is PHP
+README block 3 is PHP
+README block 4 is PHP
+README block 5 is PHP
+README block 6 is PHP
+README block 7 is PHP
+exit 0
