@@ -189,6 +189,10 @@ ArabyBot(timeout=15, max_retries=3, max_retry_wait=30, app_info="my-shop/2.1")
 
 `timeout` is in seconds. The `http` option takes any callable `(method, url, headers, body, timeout) -> (status, headers, body_bytes)` in place of the built-in urllib client, for tests or for your own HTTP stack.
 
+## AI agents
+
+- Strands Agents: [`examples/strands-agents`](https://github.com/arabybot/arabybot-python/tree/main/examples/strands-agents), two tools that list your approved templates and send one after a person says yes. The guide: https://arabybot.com/integrations/strands-agents?lang=en
+
 ## Other languages
 
 - Node.js: [`@arabybot/sdk`](https://www.npmjs.com/package/@arabybot/sdk) ([source](https://github.com/arabybot/arabybot-node))
