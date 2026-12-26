@@ -20,12 +20,13 @@ jobs:
       PGUSER: postgres
       PGPASSWORD: postgres
       PGDATABASE: shop
-      POSTGRES: ${{ job.services.postgresql.id }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
         with: { python-version: "3.14" }
       - name: Run what the pages show
+        env:
+          POSTGRES: ${{ job.services.postgresql.id }}
         run: |
           mkdir -p ../out && echo "$GITHUB_SHA" > ../out/sha
           export OUT=$(realpath ../out) TRY=$PWD/.trial

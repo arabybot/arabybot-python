@@ -65,7 +65,8 @@ The same class is an expression, for indexes, constraints, `annotate()` and `ord
 ['اماني', 'أمل', 'إيمان', 'بسمة']
 ```
 
-The first list was sorted by the numbers of the signs, where `أ` and `إ` come before `ا`. The second one is in the order of a phone book.
+This is SQLite, which sorts by the numbers of the signs, and there `أ` and `إ` come before `ا`. The second list is in the order of a phone
+book. PostgreSQL sorts by the collation of the database, so there the first list depends on how the database was created.
 
 See [names that may exist once](../howto/unique.md) for a constraint and [an index on PostgreSQL](../howto/postgresql-index.md).
 
