@@ -1,7 +1,7 @@
 /* The panel inside Freshdesk: Freshworks' server makes every call and puts the send key in. This page never has it. */
 (function () {
   'use strict';
-  var client = null, open = null;
+  let client = null, open = null;
 
   // the four calls the panel makes, each a template in config/requests.json
   function template(method, path) {
@@ -16,7 +16,7 @@
   // a person's own number comes before the office number
   function ticket() {
     return Promise.all([read('ticket'), read('requester')]).then(function (all) {
-      var person = all[1];
+      const person = all[1];
       return { id: String(all[0].display_id || all[0].id || ''), phone: String(person.mobile || person.phone || ''), name: String(person.name || '') };
     });
   }
@@ -29,7 +29,7 @@
         client = given;
         return Promise.all([read('loggedInUser'), ticket()]);
       }).then(function (all) {
-        var user = all[0], short = String((user.contact || user).language || 'en').slice(0, 2).toLowerCase();
+        const user = all[0], short = String((user.contact || user).language || 'en').slice(0, 2).toLowerCase();
         window.Desk.locale = ['ar', 'fr'].indexOf(short) >= 0 ? short : 'en';
         open = all[1];
         // the same page stays open when the agent goes on to the next ticket
@@ -44,7 +44,7 @@
       });
     },
     call: function (method, path, message) {
-      var which = template(method, path), given = { context: which[1] };
+      const which = template(method, path), given = { context: which[1] };
       if (message) { given.body = JSON.stringify(message); }
       return client.request.invokeTemplate(which[0], given).then(function (answer) {
         return JSON.parse(answer.response);

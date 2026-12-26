@@ -14,14 +14,7 @@ jobs:
       - run: python3 build.py && npm install --no-save playwright && npx playwright install --with-deps chromium
       - name: The panel's own tests
         run: node tests/panel.mjs > ../panel.txt 2>&1 || true
-      - name: Freshworks' tool, on the Node.js it asks for
-        run: |
-          mkdir -p ../out && echo "$GITHUB_SHA" > ../out/sha
-          NODE24=$(which node)
-          echo "NODE24=$NODE24" >> "$GITHUB_ENV"
-      - uses: actions/setup-node@v5
-        with: { node-version: 18.20.8 }
-      - run: npm install -g https://cdn.freshdev.io/fdk/latest.tgz > ../out/install.txt 2>&1 || true
+      - run: mkdir -p ../out && echo "$GITHUB_SHA" > ../out/sha && npm install -g https://cdn.freshdev.io/fdk/v10.1.10.tgz > ../out/install.txt 2>&1 || true
       - name: Validate, run, test through it, pack
         run: |
           set +e
@@ -30,11 +23,11 @@ jobs:
           cp -r dist/freshdesk ../app && cd ../app
           fdk version > ../out/version.txt 2>&1 < /dev/null
           fdk validate > ../out/validate.txt 2>&1 < /dev/null
-          (fdk run > ../out/run.txt 2>&1 < /dev/null; echo "exit $?" >> ../out/run.txt) &
+          (tail -f /dev/null | fdk run > ../out/run.txt 2>&1; echo "exit $?" >> ../out/run.txt) &
           for i in $(seq 60); do curl -s -o /dev/null http://localhost:10001/iframe/agent/panel.html && break; sleep 2; done
-          (cd "$HERE" && FDK=http://localhost:10001/iframe/agent "$NODE24" tests/panel.mjs) > ../out/through.txt 2>&1
+          (cd "$HERE" && FDK=http://localhost:10001/iframe/agent node tests/panel.mjs) > ../out/through.txt 2>&1
           sleep 3
-          pkill -INT -f "fdk run"
+          pkill -INT -f "bin/fdk run"
           sleep 8
           fdk pack > ../out/pack.txt 2>&1 < /dev/null
           cp dist/*.zip ../out/ 2>/dev/null

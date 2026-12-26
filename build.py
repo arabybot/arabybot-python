@@ -18,7 +18,7 @@ def panel(desk):
     """The panel's files, the same for every help desk but for the SDK and the adapter."""
     read = lambda name: (HERE / name).read_bytes()
     page = (HERE / 'panel/panel.html').read_text(encoding='utf-8').replace('@SDK@', SDK[desk])
-    strings = 'var STRINGS = ' + json.dumps(TEXTS, ensure_ascii=False, indent=1) + ';\n'
+    strings = 'const STRINGS = ' + json.dumps(TEXTS, ensure_ascii=False, indent=1) + ';\n'
     return {
         'panel.html': page.encode(),
         'panel.css': read('panel/panel.css'),

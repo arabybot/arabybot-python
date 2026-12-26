@@ -6,17 +6,17 @@
 (function () {
   'use strict';
 
-  var $ = function (id) { return document.getElementById(id); };
-  var T = {}, templates = [], ticket = { id: '', phone: '', name: '' }, sent = [];
+  const $ = function (id) { return document.getElementById(id); };
+  let T = {}, templates = [], ticket = { id: '', phone: '', name: '' }, sent = [];
 
   function t(key, values) {
-    var text = T[key] || key;
+    let text = T[key] || key;
     Object.keys(values || {}).forEach(function (name) { text = text.split('{' + name + '}').join(values[name]); });
     return text;
   }
 
   function note(text, kind) {
-    var box = $('note');
+    const box = $('note');
     box.textContent = text;
     box.className = 'note' + (kind ? ' ' + kind : '');
     box.hidden = !text;
@@ -31,7 +31,8 @@
 
   // {{1}}, {{2}}… or {{name}}, each once and in the order of the text
   function variables(body) {
-    var names = [], found, rule = /\{\{\s*([A-Za-z0-9_]+)\s*\}\}/g;
+    const names = [], rule = /\{\{\s*([A-Za-z0-9_]+)\s*\}\}/g;
+    let found;
     while ((found = rule.exec(body || ''))) { if (names.indexOf(found[1]) < 0) { names.push(found[1]); } }
     return names.every(function (n) { return /^\d+$/.test(n); }) ? names.sort(function (a, b) { return a - b; }) : names;
   }
@@ -39,12 +40,12 @@
   function current() { return templates[Number($('template').value)] || null; }
 
   function draw() {
-    var template = current(), box = $('values'), kept = {};
+    const template = current(), box = $('values'), kept = {};
     if (!template) { return; }
     Array.prototype.forEach.call(box.querySelectorAll('input'), function (i) { kept[i.name] = i.value; });
     box.textContent = '';
     variables(template.body).forEach(function (name, index) {
-      var label = document.createElement('label'), caption = document.createElement('span'), input = document.createElement('input');
+      const label = document.createElement('label'), caption = document.createElement('span'), input = document.createElement('input');
       label.className = 'field';
       caption.textContent = t('value', { name: '\u2066{{' + name + '}}\u2069' });
       input.name = name; input.type = 'text'; input.dir = 'auto'; input.required = true; input.maxLength = 1024;
@@ -53,12 +54,12 @@
       label.appendChild(caption); label.appendChild(input); box.appendChild(label);
     });
     if (template.header) { box.insertBefore(field('header', t('header.' + template.header)), box.firstChild); }
-    for (var i = 0; i < template.buttons; i++) { box.appendChild(field('button', t('button'))); }
+    for (let i = 0; i < template.buttons; i++) { box.appendChild(field('button', t('button'))); }
     preview();
   }
 
   function field(name, text) {
-    var label = document.createElement('label'), caption = document.createElement('span'), input = document.createElement('input');
+    const label = document.createElement('label'), caption = document.createElement('span'), input = document.createElement('input');
     label.className = 'field'; caption.textContent = text;
     input.dataset.part = name; input.type = 'text'; input.dir = 'auto'; input.required = true;
     label.appendChild(caption); label.appendChild(input);
@@ -66,14 +67,14 @@
   }
 
   function preview() {
-    var template = current(), bubble = $('bubble'), values = {};
+    const template = current(), bubble = $('bubble'), values = {};
     Array.prototype.forEach.call($('values').querySelectorAll('input[name]'), function (i) { values[i.name] = i.value.trim(); });
     bubble.textContent = '';
     String(template.body || '').split(/(\{\{\s*[A-Za-z0-9_]+\s*\}\})/).forEach(function (piece) {
-      var name = (/^\{\{\s*([A-Za-z0-9_]+)\s*\}\}$/.exec(piece) || [])[1];
+      const name = (/^\{\{\s*([A-Za-z0-9_]+)\s*\}\}$/.exec(piece) || [])[1];
       if (!name) { bubble.appendChild(document.createTextNode(piece)); return; }
       if (values[name]) { bubble.appendChild(document.createTextNode(values[name])); return; }
-      var gap = document.createElement('b');
+      const gap = document.createElement('b');
       gap.textContent = '{{' + name + '}}';
       bubble.appendChild(gap);
     });
@@ -83,23 +84,24 @@
   function mode() { return document.querySelector('input[name=mode]:checked').value; }
 
   function show() {
-    var text = mode() === 'text';
+    const text = mode() === 'text';
     $('part-template').hidden = text;
     $('part-text').hidden = !text;
     note('');
   }
 
   // one id for one click: if the answer is lost and the agent presses again, ArabyBot sends nothing twice
-  var pending = null;
+  let pending = null;
   function reference(message) {
-    var key = JSON.stringify(message);
+    const key = JSON.stringify(message);
     if (!pending || pending.key !== key) { pending = { key: key, id: 'desk-' + ticket.id + '-' + Date.now().toString(36) }; }
     return pending.id;
   }
 
   function send(event) {
     event.preventDefault();
-    var phone = $('phone').value.replace(/[^\d+]/g, ''), message = { to: phone }, missing = null;
+    const phone = $('phone').value.replace(/[^\d+]/g, ''), message = { to: phone };
+    let missing = null;
     if (phone.replace(/\D/g, '').length < 8) {
       $('phone').setAttribute('aria-invalid', 'true');
       note(t('error.phone'), 'bad'); $('phone').focus();
@@ -110,17 +112,17 @@
       message.text = $('text').value.trim();
       if (!message.text) { missing = $('text'); }
     } else {
-      var template = current(), named = {}, inOrder = [];
+      const template = current(), named = {}, inOrder = [];
       message.template = template.name;
       message.language = template.language;
       Array.prototype.forEach.call($('values').querySelectorAll('input[name]'), function (i) {
-        var value = i.value.trim();
+        const value = i.value.trim();
         if (!value) { i.setAttribute('aria-invalid', 'true'); missing = missing || i; }
         inOrder.push(value); named[i.name] = value;
       });
       if (inOrder.length) { message.variables = Object.keys(named).every(function (n) { return /^\d+$/.test(n); }) ? inOrder : named; }
       Array.prototype.forEach.call($('values').querySelectorAll('[data-part]'), function (i) {
-        var value = i.value.trim();
+        const value = i.value.trim();
         if (!value) { i.setAttribute('aria-invalid', 'true'); missing = missing || i; }
         if (i.dataset.part === 'header') { message.header = value; } else { (message.buttons = message.buttons || []).push(value); }
       });
@@ -128,7 +130,7 @@
     if (missing) { note(t('error.empty'), 'bad'); missing.focus(); return; }
 
     message.reference = reference(message);
-    var from = ticket.id;
+    const from = ticket.id;
     $('send').disabled = true;
     note(t('sending'));
     Desk.call('POST', message.text ? '/messages/text' : '/messages/template', message).then(function (body) {
@@ -149,11 +151,11 @@
 
   // delivered and read come a little later: asked four times, further apart each time, then left alone
   function follow(id, turn) {
-    var waits = [4, 10, 30, 90];
+    const waits = [4, 10, 30, 90];
     if (turn >= waits.length) { return; }
     setTimeout(function () {
       Desk.call('GET', '/messages/' + id).then(function (body) {
-        var row = sent.filter(function (s) { return s.id === id; })[0];
+        const row = sent.filter(function (s) { return s.id === id; })[0];
         if (body && body.success && row) {
           row.status = body.status;
           if (body.status === 'failed' && body.error) { note(body.error.message || t('error.unknown'), 'bad'); }
@@ -165,10 +167,10 @@
   }
 
   function drawSent() {
-    var box = $('list');
+    const box = $('list');
     box.textContent = '';
     sent.slice(0, 5).forEach(function (item) {
-      var li = document.createElement('li'), name = document.createElement('span'), state = document.createElement('span');
+      const li = document.createElement('li'), name = document.createElement('span'), state = document.createElement('span');
       name.textContent = item.label; name.dir = 'auto';
       state.textContent = t('state.' + item.status); state.className = 'state ' + item.status;
       li.appendChild(name); li.appendChild(state); box.appendChild(li);
@@ -195,17 +197,17 @@
       // `example` shows what a template needs. A map, cards, a countdown or an appointment are not filled in from a ticket,
       // and a sign-in code is written by a program, never by an agent.
       templates = (body.templates || []).filter(function (x) {
-        var needs = x.example || {};
+        const needs = x.example || {};
         return x.status === 'APPROVED' && x.category !== 'AUTHENTICATION' && !needs.cards && !needs.booking && !needs.offer_ends && !(needs.header && needs.header.latitude);
       }).map(function (x) {
-        var needs = x.example || {}, link = needs.header;
+        const needs = x.example || {}, link = needs.header;
         x.header = link ? (/^https?:/.test(typeof link === 'string' ? link : link.link || '') ? 'file' : 'text') : '';
         x.buttons = (needs.buttons || []).length;
         return x;
       });
-      var select = $('template');
+      const select = $('template');
       templates.forEach(function (x, i) {
-        var option = document.createElement('option');
+        const option = document.createElement('option');
         option.value = String(i); option.textContent = x.name + ' (' + x.language + ')';
         select.appendChild(option);
       });
