@@ -70,7 +70,15 @@ done
 
 It checks what you are about to commit, which can differ from the file on your disk.
 
-% run: git init -q . && git add zones && ! sh hooks/pre-commit.sh > /dev/null
+% run: git init -q . && mkdir -p .git/hooks && cp hooks/pre-commit.sh .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit && git config user.name you && git config user.email you@example.com
+```console
+$ git add zones/example.com.zone
+$ git commit -m "New mail server"
+-:9:22: error: The dot at the end is missing, so DNS reads mail.example.com.example.com.
+...
+in zones/example.com.zone
+```
+
 ## With warnings as errors
 
 A warning does not change how the command ends. To stop on warnings as well, ask whether it said anything:
@@ -82,5 +90,26 @@ not clean
 
 ## Then ask your name server
 
-This check looks for things that are wrong in meaning. A name server has its own check of the form, such as `named-checkzone` of BIND. Use both: BIND does
-not mind a forgotten dot, because the name is correct, only not the one you meant.
+A name server has a check of its own, such as `named-checkzone` of BIND. It knows the form of every record type, and it does not read what a text record says:
+
+```{code-block} none
+:caption: zones/mail-only.zone
+
+$ORIGIN example.com.
+$TTL 3600
+@  IN SOA ns1.example.net. hostmaster.example.com. 7 7200 3600 1209600 3600
+@  IN NS  ns1.example.net.
+@  IN NS  ns2.example.net.
+@  IN TXT "v=spf1 mx ~all"
+@  IN TXT "v=spf1 include:news.example.net ~all"
+```
+
+```console
+$ named-checkzone example.com zones/mail-only.zone
+zone example.com/IN: loaded serial 7
+OK
+$ dns-zone-check zones/mail-only.zone
+zones/mail-only.zone:7:1: error: There may be only one SPF record for a name. With two, receivers use neither.
+```
+
+So use both.

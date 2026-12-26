@@ -57,9 +57,9 @@ There are no options and no configuration file. `python -m dnszone` is the same 
 These are named tuples:
 
 ```{fields}
-Problem: start and end are positions in the text. level is "error", "warning" or "note". fix is a Fix, or None.
-Fix: What to put in place of the text from start to end. label is the text for a button. old is what stands there now.
-Record: name is the full name. data is a list of Token. ttl is in seconds, or None. owner and kind are the tokens of the name and the type. comment is the comment at the end of the line. origin is what the names in the data belong to, and owner_origin the same for the name itself.
-Token: text is without quotation marks, and quoted says whether there were any.
-Zone: records, the problems in their form, and the name of the zone.
+Problem: `start` and `end` are positions in the text. `level` is `error`, `warning` or `note`. `fix` is a `Fix`, or `None`.
+Fix: `new` belongs in place of the text from `start` to `end`, where `old` stands now. `label` is a text for a button.
+Record: `name` is the full name, and `data` a list of `Token`. `ttl` is in seconds, or `None`. `owner` and `kind` are the tokens of the name and the type. `comment` is the comment at the end of the line. `origin` is what the names in the data belong to, and `owner_origin` the same for the name itself.
+Token: `text` is without quotation marks, and `quoted` says whether there were any.
+Zone: `records` and `problems` are lists, and `origin` is the name of the zone.
 ```

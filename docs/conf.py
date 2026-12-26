@@ -26,6 +26,8 @@ release = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["
 
 extensions = ["myst_parser"]
 myst_heading_anchors = 3
+# xn-- would become a dash
+smartquotes = False
 myst_enable_extensions = ["colon_fence", "deflist"]
 exclude_patterns = ["_build"]
 highlight_language = "none"

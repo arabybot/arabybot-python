@@ -11,8 +11,8 @@ dns-zone-check /var/named/example.com.db
 
 ## From Cloudflare
 
-In the dashboard, open the domain, then *DNS* and *Records*. *Import and Export* has a link that downloads the zone as a text file. Its comments and the
-lines that Cloudflare adds do no harm.
+In the dashboard, open the domain, then *DNS* and *Records*. *Import and Export* has a link that downloads the zone as a text file. The comments in it are
+ignored.
 
 ## From BIND, NSD, Knot and PowerDNS
 
@@ -30,7 +30,7 @@ A name server can send a whole zone to somebody who has permission. This is call
 % run: bash $TRY/named.sh
 ```console
 $ dig @127.0.0.1 -p 5300 example.com AXFR | dns-zone-check -
--:7:22: error: There may be only one SPF record for a name. With two, receivers use neither.
+-:11:1: error: There may be only one SPF record for a name. With two, receivers use neither.
 ```
 
 Most name servers refuse this to strangers. You then see nothing, because `dig` prints only a comment, and an empty answer has no mistakes in it. Look at
