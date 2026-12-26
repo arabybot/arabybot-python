@@ -34,6 +34,16 @@ jobs:
             export ANSIBLE_COLLECTIONS_PATH=$PWD/../../..
             for m in plugins/modules/*.py; do ansible-doc $NS.$NAME.$(basename $m .py); done > $O/doc.txt 2>&1
             [ -d plugins/callback ] && ansible-doc -t callback $NS.$NAME.$(basename $(ls plugins/callback/*.py | grep -v __init__ | head -1) .py) >> $O/doc.txt 2>&1
+            R=/tmp/readme; mkdir -p $R; mkdir -p /tmp/c && ansible-galaxy collection install -p /tmp/c $O/$NS-$NAME-*.tar.gz > /dev/null 2>&1
+            block() { awk -v first="# $1" '/^```/ {on = 0} last ~ /^```[a-z]+$/ && $0 == first {on = 1} on {print} {last = $0}' README.md > $R/$1; }
+            block site.yml; cp tests/integration/targets/cpanel/files/standin.py $R/
+            ( cd $R; mkdir -p home/public_html dist/css; echo old > home/public_html/index.html; echo new > dist/index.html; echo 'a {}' > dist/css/site.css
+              openssl req -x509 -newkey rsa:2048 -nodes -days 2 -keyout key.pem -out cert.pem -subj /CN=server.example.net -addext subjectAltName=DNS:server.example.net > /dev/null 2>&1
+              echo '127.0.0.1 server.example.net' | sudo tee -a /etc/hosts > /dev/null
+              python standin.py 2083 home cert.pem key.pem & sleep 2
+              export SSL_CERT_FILE=$R/cert.pem CPANEL_API_TOKEN=TESTTOKEN ANSIBLE_COLLECTIONS_PATH=/tmp/c
+              for o in "--check --diff" "--diff" ""; do echo "\$ ansible-playbook site.yml $o"; ansible-playbook site.yml $o; echo "exit $?"; done
+              find home -type f; kill %1 ) > $O/readme.txt 2>&1; s readme $?
             python -m venv /tmp/gi && /tmp/gi/bin/pip install -q galaxy-importer ansible-lint > $O/pip-importer.txt 2>&1
             /tmp/gi/bin/ansible-lint --version > $O/lint.txt 2>&1; PATH=/tmp/gi/bin:$PATH ansible-lint --profile production --offline >> $O/lint.txt 2>&1; s ansible-lint $?
             PATH=/tmp/gi/bin:$PATH /tmp/gi/bin/python -m galaxy_importer.main $O/$NS-$NAME-*.tar.gz > $O/importer.txt 2>&1; s galaxy-importer $?

@@ -165,8 +165,10 @@ class Handler(BaseHTTPRequestHandler):
                 row["output"] = run(os.path.dirname(source), "tar", "-czvf", inside(form["destfiles"]), "--", os.path.basename(source))
             elif operation == "extract":
                 source, target = inside(form["sourcefiles"]), inside(form["destfiles"])
-                command = ("unzip", "-o") if source.endswith(".zip") else ("tar", "-xvzf")
-                row["output"] = run(target, *command, source)
+                if source.endswith(".zip"):
+                    row["output"] = run(target, sys.executable, "-m", "zipfile", "-e", source, target)
+                else:
+                    row["output"] = run(target, "tar", "-xvzf", source)
             elif operation == "unlink":
                 os.unlink(inside(form["sourcefiles"]))
         except FileExistsError:
