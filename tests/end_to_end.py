@@ -39,6 +39,11 @@ def plain(values):
     return values and {name: index.as_object(value) or value for name, value in values.items()}
 
 
+def check_rights_after(requests):
+    """Tell Moto after how many requests it checks the policies of who asks."""
+    urllib.request.urlopen(urllib.request.Request(MOTO + "/moto-api/reset-auth", requests, {"Content-Type": "text/plain"}, method="POST"))
+
+
 def take(url):
     return [{"messageId": m["MessageId"], "body": m["Body"]}
             for m in boto3.client("sqs").receive_message(QueueUrl=url, MaxNumberOfMessages=10).get("Messages", [])]
@@ -77,7 +82,7 @@ role = boto3.client("sts").assume_role(RoleArn=function["Role"], RoleSessionName
 os.environ.update(AWS_ACCESS_KEY_ID=role["AccessKeyId"], AWS_SECRET_ACCESS_KEY=role["SecretAccessKey"], AWS_SESSION_TOKEN=role["SessionToken"])
 boto3.setup_default_session()
 # From here on Moto checks the policies of the role for every request.
-urllib.request.urlopen(urllib.request.Request(MOTO + "/moto-api/reset-auth", b"0", method="POST"))
+check_rights_after(b"0")
 try:
     boto3.client("sqs").list_queues()
     sys.exit("the role may list all queues")
@@ -96,7 +101,7 @@ assert len(bot.sent) == 20, len(bot.sent)
 assert "Limit of this hour" in bot.asked[-1]["variables"][1]
 print("ok: twelve batches in an hour are ten messages for each phone")
 
-urllib.request.urlopen(urllib.request.Request(MOTO + "/moto-api/reset-auth", b"Infinity", method="POST"))
+check_rights_after(b"Infinity")
 os.environ.update(AWS_ACCESS_KEY_ID="test", AWS_SECRET_ACCESS_KEY="test")
 os.environ.pop("AWS_SESSION_TOKEN")
 tofu("destroy", "-auto-approve", "-input=false")
