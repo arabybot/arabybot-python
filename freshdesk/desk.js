@@ -50,7 +50,7 @@
         return JSON.parse(answer.response);
       }, function (refused) {
         // ArabyBot's refusals are JSON with a reason; anything else is the way there
-        try { return JSON.parse(refused.response); } catch (e) { throw refused; }
+        try { return JSON.parse(refused.response); } catch { throw refused; }
       });
     },
     onTicket: function () { /* the panel puts its own here */ },

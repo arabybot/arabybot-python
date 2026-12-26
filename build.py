@@ -18,7 +18,7 @@ def panel(desk):
     """The panel's files, the same for every help desk but for the SDK and the adapter."""
     read = lambda name: (HERE / name).read_bytes()
     page = (HERE / 'panel/panel.html').read_text(encoding='utf-8').replace('@SDK@', SDK[desk])
-    strings = 'const STRINGS = ' + json.dumps(TEXTS, ensure_ascii=False, indent=1) + ';\n'
+    strings = 'window.STRINGS = ' + json.dumps(TEXTS, ensure_ascii=False, indent=1) + ';\n'
     return {
         'panel.html': page.encode(),
         'panel.css': read('panel/panel.css'),
@@ -52,7 +52,7 @@ def zendesk():
 
 
 def freshdesk():
-    files = {name: (HERE / 'freshdesk' / name).read_bytes() for name in ('manifest.json', 'README.md', 'config/requests.json', 'config/iparams.json')}
+    files = {name: (HERE / 'freshdesk' / name).read_bytes() for name in ('manifest.json', 'README.md', 'package.json', 'vitest.config.js', 'tests/app.test.js', 'config/requests.json', 'config/iparams.json')}
     files.update({'app/' + name: data for name, data in panel('freshdesk').items()})
     files['app/icon.svg'] = (HERE / 'art/freshdesk-icon.svg').read_bytes()
     return files

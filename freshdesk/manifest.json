@@ -18,6 +18,9 @@
       }
     }
   },
+  "scripts": {
+    "fdk-unit-test": "vitest run --coverage"
+  },
   "engines": {
     "node": "24.11.0",
     "fdk": "10.1.10"
