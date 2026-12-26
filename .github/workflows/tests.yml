@@ -19,9 +19,9 @@ jobs:
           for b in ab ah; do
             python -m venv /tmp/$b; . /tmp/$b/bin/activate
             pip install -q -r $b/docs/requirements.txt ./$b > $O/pip-$b.txt 2>&1
-            sphinx-build -W --keep-going -b dirhtml $b/docs $O/html/$b > $O/build-$b.txt 2>&1; echo "$b build exit $?" >> $O/steps.txt
+            sphinx-build -W --keep-going -d /tmp/trees-$b -b dirhtml $b/docs $O/html/$b > $O/build-$b.txt 2>&1; echo "$b build exit $?" >> $O/steps.txt
             sphinx-build -W --keep-going -b linkcheck $b/docs ../links-$b > $O/links-$b.txt 2>&1; echo "$b links exit $?" >> $O/steps.txt
-            grep -E "broken|redirect" $O/links-$b.txt | cut -c1-200 >> $O/steps.txt
+            grep -E "broken" $O/links-$b.txt | cut -c1-200 >> $O/steps.txt
             deactivate
           done
           python tidy.py $O/html >> $O/steps.txt 2>&1

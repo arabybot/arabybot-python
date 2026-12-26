@@ -55,6 +55,22 @@ $ dns-zone-check zones/*.zone | sed -E 's/^([^:]+):([0-9]+):([0-9]+): (error|war
 ::error file=zones/example.com.zone,line=9,col=22::The dot at the end is missing, so DNS reads mail.example.com.example.com.
 ```
 
+GitHub can also keep the mistakes under *Security › Code scanning*, and show there which ones are new. For that it reads a SARIF report:
+
+% skip: runs only on GitHub
+```yaml
+permissions:
+  contents: read
+  security-events: write
+steps:
+  - uses: actions/checkout@v7
+  - run: pipx run dns-zone-check --format sarif zones/*.zone > zones.sarif
+    continue-on-error: true
+  - uses: github/codeql-action/upload-sarif@v4
+    with:
+      sarif_file: zones.sarif
+```
+
 ## In MegaLinter
 
 [MegaLinter](https://megalinter.io/) runs many checkers over a repository and writes one report. This plugin adds the zones to it. Name it in
@@ -103,6 +119,20 @@ $ git commit -m "New mail server"
 -:9:22: error: The dot at the end is missing, so DNS reads mail.example.com.example.com.
 ...
 in zones/example.com.zone
+```
+
+### With pre-commit
+
+[pre-commit](https://pre-commit.com/) installs such checks for everybody who works on a repository. In `.pre-commit-config.yaml`:
+
+% skip: tried in the tests of the repository
+```yaml
+repos:
+  - repo: https://github.com/arabyhost/dns-zone-check
+    rev: 1.1.0
+    hooks:
+      - id: dns-zone-check
+        files: ^zones/        # without this line: every file that ends with .zone
 ```
 
 ## With warnings as errors

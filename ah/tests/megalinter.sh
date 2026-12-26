@@ -1,11 +1,15 @@
 #!/bin/bash
-# Runs the plugin in MegaLinter's own image, on one good zone and one bad zone.
+# Runs the plugin in MegaLinter's own image, with the package built from this checkout, on one good zone and one bad zone.
 set -eu
 image=${1:-ghcr.io/oxsecurity/megalinter-ci_light:v10}
 here=$(cd "$(dirname "$0")/.." && pwd)
 work=$(mktemp -d)
+pip wheel -q --no-deps -w "$work/pkg" "$here"
+wheel=$(basename "$work"/pkg/*.whl)
 mkdir -p "$work/zones" "$work/mega-linter-plugin-dns-zone-check"
-cp "$here"/mega-linter-plugin-dns-zone-check/*.yml "$work/mega-linter-plugin-dns-zone-check/"
+name=mega-linter-plugin-dns-zone-check/dns-zone-check.megalinter-descriptor.yml
+sed "s#\"dns-zone-check==[0-9.]*\"#/tmp/lint/pkg/$wheel#" "$here/$name" > "$work/$name"
+grep -q "/tmp/lint/pkg/$wheel" "$work/$name"
 cp "$here/tests/good.zone" "$work/zones/good.zone"
 printf '$TTL 3600\n@ IN SOA ns1.example.com. admin.example.com. (1 7200 3600 1209600 3600)\n@ IN NS ns1.example.com.\n@ IN NS ns2.example.com.\nwww IN CNAME example.com.\nwww IN A 192.0.2.1\n' > "$work/zones/db.example.com"
 printf 'SQLite format 3\000\001\002\377\376' > "$work/zones/cache.db"
