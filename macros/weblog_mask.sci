@@ -8,6 +8,6 @@ function masked = weblog_mask(address)
     masked = strsubst(address, "/\.\d+$/", ".0", "r");
     for i = six
         groups = strsplit(strsubst(address(i), "/::.*$/", "", "r"), ":");
-        masked(i) = strcat(groups(1:min(3, $)), ":") + "::";
+        masked(i) = strcat(groups(1:min(3, size(groups, "*"))), ":") + "::";
     end
 endfunction

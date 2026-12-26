@@ -42,8 +42,9 @@ function log = weblog_read(file_name)
     mclose(fd);
 
     if isempty(number) then
-        text = emptystr(0, 7);
-        number = zeros(0, 3);
+        log = struct("address", [], "user", [], "time", [], "method", [], "path", [], "query", [], "status", [], ..
+            "bytes", [], "referer", [], "agent", [], "skipped", skipped);
+        return
     end
     log = struct();
     log.address = text(:, 1);

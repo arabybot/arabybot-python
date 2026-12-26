@@ -47,7 +47,7 @@ assert_checkequal(log.agent, [""; ""; "A \""quoted\"" agent"; "ends with a backs
 
 // An empty file, a missing one, a wrong name
 log = read_lines("");
-assert_checkequal(size(log.time), [0 1]);
+assert_checkequal(list(log.time, log.path), list([], []));
 assert_checkequal(log.skipped, 0);
 assert_checktrue(execstr("weblog_read(""/no/such/file"")", "errcatch") <> 0);
 assert_checktrue(execstr("weblog_read(3)", "errcatch") <> 0);
