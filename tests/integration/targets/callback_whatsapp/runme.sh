@@ -6,6 +6,10 @@
 # Runs playbooks with the callback, and reads what it asked the stand-in for ArabyBot to send.
 set -eux
 
+# ansible-test --color would put colour codes between the words of a warning
+unset ANSIBLE_FORCE_COLOR
+export ANSIBLE_NOCOLOR=1
+
 calls="${OUTPUT_DIR}/calls"
 log="${OUTPUT_DIR}/log"
 python standin.py 28084 "${calls}" &
