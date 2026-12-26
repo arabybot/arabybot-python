@@ -1,0 +1,10 @@
+--->  Upgrading already installed dependencies of dns-zone-check
+--->  Computing dependencies for dns-zone-check
+--->  Fetching distfiles for dns-zone-check
+--->  Verifying checksums for dns-zone-check
+--->  Extracting dns-zone-check
+--->  Configuring dns-zone-check
+--->  Building dns-zone-check
+--->  Staging dns-zone-check into destroot
+--->  Testing dns-zone-check
+exit 0

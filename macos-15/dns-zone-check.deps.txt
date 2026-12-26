@@ -1,0 +1,130 @@
+--->  Computing dependencies for py314-build
+--->  Dependencies to be installed: py314-packaging py314-pyproject_hooks python314 bzip2 expat gettext-runtime libedit libffi mpdecimal ncurses openssl sqlite3 xz zlib zstd python_select-314 python3_select-314 libiconv openssl3 lz4 python_select python3_select
+--->  Fetching archive for bzip2
+--->  Installing bzip2 @1.0.8_1
+--->  Activating bzip2 @1.0.8_1
+--->  Cleaning bzip2
+--->  Fetching archive for expat
+--->  Installing expat @2.11.0_0
+--->  Activating expat @2.11.0_0
+--->  Cleaning expat
+--->  Fetching archive for libffi
+--->  Installing libffi @3.6.0_0
+--->  Activating libffi @3.6.0_0
+--->  Cleaning libffi
+--->  Fetching archive for mpdecimal
+--->  Installing mpdecimal @4.0.1_0
+--->  Activating mpdecimal @4.0.1_0
+--->  Cleaning mpdecimal
+--->  Fetching archive for ncurses
+--->  Installing ncurses @6.6_0
+--->  Activating ncurses @6.6_0
+--->  Cleaning ncurses
+--->  Fetching archive for libedit
+--->  Installing libedit @20260512-3.1_0
+--->  Activating libedit @20260512-3.1_0
+--->  Cleaning libedit
+--->  Fetching archive for zlib
+--->  Installing zlib @1.4_0
+--->  Activating zlib @1.4_0
+--->  Cleaning zlib
+--->  Fetching archive for sqlite3
+--->  Installing sqlite3 @3.55.0_0
+--->  Activating sqlite3 @3.55.0_0
+--->  Cleaning sqlite3
+--->  Fetching archive for libiconv
+--->  Installing libiconv @1.19_0
+--->  Activating libiconv @1.19_0
+--->  Cleaning libiconv
+--->  Fetching archive for gettext-runtime
+--->  Installing gettext-runtime @1.0_0
+--->  Activating gettext-runtime @1.0_0
+--->  Cleaning gettext-runtime
+--->  Fetching archive for xz
+--->  Installing xz @5.8.5_0
+--->  Activating xz @5.8.5_0
+--->  Cleaning xz
+--->  Fetching archive for openssl3
+--->  Installing openssl3 @3.6.5_1
+--->  Activating openssl3 @3.6.5_1
+--->  Cleaning openssl3
+--->  Fetching archive for openssl
+--->  Installing openssl @3_33
+--->  Activating openssl @3_33
+--->  Cleaning openssl
+--->  Fetching archive for lz4
+--->  Installing lz4 @1.11.1_0
+--->  Activating lz4 @1.11.1_0
+--->  Cleaning lz4
+--->  Fetching archive for zstd
+--->  Installing zstd @1.6.0_0
+--->  Activating zstd @1.6.0_0
+--->  Cleaning zstd
+--->  Fetching archive for python_select
+--->  Installing python_select @0.3_10
+--->  Activating python_select @0.3_10
+--->  Cleaning python_select
+--->  Fetching archive for python_select-314
+--->  Installing python_select-314 @0.3_1
+--->  Activating python_select-314 @0.3_1
+--->  Cleaning python_select-314
+--->  Fetching archive for python3_select
+--->  Installing python3_select @0.1_0
+--->  Activating python3_select @0.1_0
+--->  Cleaning python3_select
+--->  Fetching archive for python3_select-314
+--->  Installing python3_select-314 @0.1_1
+--->  Activating python3_select-314 @0.1_1
+--->  Cleaning python3_select-314
+--->  Fetching archive for python314
+--->  Installing python314 @3.14.11_0+lto+optimizations
+--->  Activating python314 @3.14.11_0+lto+optimizations
+--->  Cleaning python314
+--->  Fetching archive for py314-packaging
+--->  Installing py314-packaging @26.4_0
+--->  Activating py314-packaging @26.4_0
+--->  Cleaning py314-packaging
+--->  Fetching archive for py314-pyproject_hooks
+--->  Installing py314-pyproject_hooks @1.3.3_0
+--->  Activating py314-pyproject_hooks @1.3.3_0
+--->  Cleaning py314-pyproject_hooks
+--->  Fetching archive for py314-build
+--->  Installing py314-build @1.6.0_0
+--->  Activating py314-build @1.6.0_0
+--->  Cleaning py314-build
+--->  Upgrading already installed dependencies of py314-installer
+--->  Computing dependencies for py314-installer
+--->  Fetching archive for py314-installer
+Attempting to fetch https://packages.macports.org/py314-installer/py314-installer-1.1.0_0.darwin_any.noarch.tbz2
+Attempting to fetch https://packages.macports.org/py314-installer/py314-installer-1.1.0_0.darwin_any.noarch.tbz2.sig
+--->  Installing py314-installer @1.1.0_0
+--->  Activating py314-installer @1.1.0_0
+--->  Cleaning py314-installer
+--->  Upgrading already installed dependencies of py314-setuptools
+--->  Computing dependencies for py314-setuptools
+--->  Fetching archive for py314-setuptools
+Attempting to fetch https://packages.macports.org/py314-setuptools/py314-setuptools-84.2.1_0.darwin_any.noarch.tbz2
+Attempting to fetch https://packages.macports.org/py314-setuptools/py314-setuptools-84.2.1_0.darwin_any.noarch.tbz2.sig
+--->  Installing py314-setuptools @84.2.1_0
+--->  Activating py314-setuptools @84.2.1_0
+--->  Cleaning py314-setuptools
+--->  Upgrading already installed dependencies of py314-wheel
+--->  Computing dependencies for py314-wheel
+--->  Fetching archive for py314-wheel
+Attempting to fetch https://packages.macports.org/py314-wheel/py314-wheel-0.48.0_0.darwin_any.noarch.tbz2.sig
+--->  Installing py314-wheel @0.48.0_0
+--->  Activating py314-wheel @0.48.0_0
+--->  Cleaning py314-wheel
+--->  Computing dependencies for python314
+--->  Cleaning python314
+--->  Updating database of binaries
+--->  Scanning binaries for linking errors
+--->  No broken files found.
+--->  No broken ports found.
+--->  Some of the ports you installed have notes:
+  python314 has the following notes:
+To make this the default Python or Python 3 (i.e., the version run by the 'python' or 'python3' commands), run one or both of:
+
+    sudo port select --set python python314
+    sudo port select --set python3 python314
+exit 0

@@ -1,0 +1,10 @@
+Port franco-arabic @1.1.0_0 contains:
+  /opt/local/bin/franco-arabic
+  /opt/local/lib/node_modules/@arabybot/franco-arabic/LICENSE
+  /opt/local/lib/node_modules/@arabybot/franco-arabic/NOTICE
+  /opt/local/lib/node_modules/@arabybot/franco-arabic/README.md
+  /opt/local/lib/node_modules/@arabybot/franco-arabic/cli.js
+  /opt/local/lib/node_modules/@arabybot/franco-arabic/franco.js
+  /opt/local/lib/node_modules/@arabybot/franco-arabic/index.js
+  /opt/local/lib/node_modules/@arabybot/franco-arabic/package.json
+  /opt/local/lib/node_modules/@arabybot/franco-arabic/words.txt

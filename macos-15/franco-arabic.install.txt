@@ -1,0 +1,226 @@
+--->  Upgrading already installed dependencies of franco-arabic
+--->  Computing dependencies for franco-arabic.
+--->  Fetching distfiles for franco-arabic
+Attempting to fetch https://registry.npmjs.org/@arabybot/franco-arabic/-/franco-arabic-1.1.0.tgz
+--->  Verifying checksums for franco-arabic
+--->  Checksumming franco-arabic-1.1.0.tgz
+--->  Extracting franco-arabic
+--->  Configuring franco-arabic
+--->  Building franco-arabic
+--->  Staging franco-arabic into destroot
+./usr missing (created)
+. missing (directory not created: File exists)
+./Applications missing (created)
+./Developer missing (created)
+./Library missing (created)
+. changed
+	gid expected 80 found 0 modified
+./bin missing (created)
+./etc missing (created)
+./include missing (created)
+./lib missing (created)
+./lib/pkgconfig missing (created)
+./libexec missing (created)
+./sbin missing (created)
+./share missing (created)
+./share/doc missing (created)
+./share/info missing (created)
+./share/man missing (created)
+./share/man/cat1 missing (created)
+./share/man/cat2 missing (created)
+./share/man/cat3 missing (created)
+./share/man/cat4 missing (created)
+./share/man/cat5 missing (created)
+./share/man/cat6 missing (created)
+./share/man/cat7 missing (created)
+./share/man/cat8 missing (created)
+./share/man/cat9 missing (created)
+./share/man/catl missing (created)
+./share/man/catn missing (created)
+./share/man/man1 missing (created)
+./share/man/man2 missing (created)
+./share/man/man3 missing (created)
+./share/man/man4 missing (created)
+./share/man/man5 missing (created)
+./share/man/man6 missing (created)
+./share/man/man7 missing (created)
+./share/man/man8 missing (created)
+./share/man/man9 missing (created)
+./share/man/manl missing (created)
+./share/man/mann missing (created)
+./share/nls missing (created)
+./share/nls/C missing (created)
+./share/nls/af_ZA.ISO8859-1 missing (created)
+./share/nls/af_ZA.ISO8859-15 missing (created)
+./share/nls/bg_BG.CP1251 missing (created)
+./share/nls/cs_CZ.ISO8859-2 missing (created)
+./share/nls/da_DK.ISO8859-1 missing (created)
+./share/nls/da_DK.ISO8859-15 missing (created)
+./share/nls/de_AT.ISO8859-1 missing (created)
+./share/nls/de_AT.ISO8859-15 missing (created)
+./share/nls/de_CH.ISO8859-1 missing (created)
+./share/nls/de_CH.ISO8859-15 missing (created)
+./share/nls/de_DE.ISO8859-1 missing (created)
+./share/nls/de_DE.ISO8859-15 missing (created)
+./share/nls/el_GR.ISO8859-7 missing (created)
+./share/nls/en_AU.ISO8859-1 missing (created)
+./share/nls/en_AU.ISO8859-15 missing (created)
+./share/nls/en_AU.US-ASCII missing (created)
+./share/nls/en_CA.ISO8859-1 missing (created)
+./share/nls/en_CA.ISO8859-15 missing (created)
+./share/nls/en_CA.US-ASCII missing (created)
+./share/nls/en_GB.ISO8859-1 missing (created)
+./share/nls/en_GB.ISO8859-15 missing (created)
+./share/nls/en_GB.US-ASCII missing (created)
+./share/nls/en_NZ.ISO8859-1 missing (created)
+./share/nls/en_NZ.ISO8859-15 missing (created)
+./share/nls/en_NZ.US-ASCII missing (created)
+./share/nls/en_US.ISO8859-1 missing (created)
+./share/nls/en_US.ISO8859-15 missing (created)
+./share/nls/es_ES.ISO8859-1 missing (created)
+./share/nls/es_ES.ISO8859-15 missing (created)
+./share/nls/et_EE.ISO8859-15 missing (created)
+./share/nls/fi_FI.ISO8859-1 missing (created)
+./share/nls/fi_FI.ISO8859-15 missing (created)
+./share/nls/fr_BE.ISO8859-1 missing (created)
+./share/nls/fr_BE.ISO8859-15 missing (created)
+./share/nls/fr_CA.ISO8859-1 missing (created)
+./share/nls/fr_CA.ISO8859-15 missing (created)
+./share/nls/fr_CH.ISO8859-1 missing (created)
+./share/nls/fr_CH.ISO8859-15 missing (created)
+./share/nls/fr_FR.ISO8859-1 missing (created)
+./share/nls/fr_FR.ISO8859-15 missing (created)
+./share/nls/hi_IN.ISCII-DEV missing (created)
+./share/nls/hr_HR.ISO8859-2 missing (created)
+./share/nls/hu_HU.ISO8859-2 missing (created)
+./share/nls/is_IS.ISO8859-1 missing (created)
+./share/nls/is_IS.ISO8859-15 missing (created)
+./share/nls/it_CH.ISO8859-1 missing (created)
+./share/nls/it_CH.ISO8859-15 missing (created)
+./share/nls/it_IT.ISO8859-1 missing (created)
+./share/nls/it_IT.ISO8859-15 missing (created)
+./share/nls/ja_JP.SJIS missing (created)
+./share/nls/ja_JP.eucJP missing (created)
+./share/nls/ko_KR.eucKR missing (created)
+./share/nls/la_LN.ISO8859-1 missing (created)
+./share/nls/la_LN.ISO8859-15 missing (created)
+./share/nls/la_LN.ISO8859-2 missing (created)
+./share/nls/la_LN.ISO8859-4 missing (created)
+./share/nls/la_LN.US-ASCII missing (created)
+./share/nls/lt_LT.ISO8859-4 missing (created)
+./share/nls/nl_BE.ISO8859-1 missing (created)
+./share/nls/nl_BE.ISO8859-15 missing (created)
+./share/nls/nl_NL.ISO8859-1 missing (created)
+./share/nls/nl_NL.ISO8859-15 missing (created)
+./share/nls/no_NO.ISO8859-1 missing (created)
+./share/nls/no_NO.ISO8859-15 missing (created)
+./share/nls/pl_PL.ISO8859-2 missing (created)
+./share/nls/pt_BR.ISO8859-1 missing (created)
+./share/nls/pt_PT.ISO8859-1 missing (created)
+./share/nls/pt_PT.ISO8859-15 missing (created)
+./share/nls/ro_RO.ISO8859-2 missing (created)
+./share/nls/ru_RU.CP866 missing (created)
+./share/nls/ru_RU.ISO8859-5 missing (created)
+./share/nls/ru_RU.KOI8-R missing (created)
+./share/nls/sk_SK.ISO8859-2 missing (created)
+./share/nls/sl_SI.ISO8859-2 missing (created)
+./share/nls/sv_SE.ISO8859-1 missing (created)
+./share/nls/sv_SE.ISO8859-15 missing (created)
+./share/nls/tr_TR.ISO8859-9 missing (created)
+./share/nls/uk_UA.ISO8859-5 missing (created)
+./share/nls/uk_UA.KOI8-U missing (created)
+./share/nls/zh_CN.eucCN missing (created)
+./share/nls/zh_TW.Big5 missing (created)
+./share/skel missing (created)
+./var missing (created)
+./var/cache missing (created)
+./var/db missing (created)
+./var/log missing (created)
+./var/run missing (created)
+./var/spool missing (created)
+./www missing (created)
+npm verbose cli /opt/local/bin/node /opt/local/bin/npm
+npm info using npm@10.9.10
+npm info using node@v22.23.4
+npm silly config load:file:/opt/local/lib/node_modules/npm/npmrc
+npm silly config load:file:/opt/local/var/macports/build/franco-arabic-4a825d9d/work/.home/.npmrc
+npm silly config load:file:/opt/local/var/macports/build/franco-arabic-4a825d9d/work/destroot/opt/local/etc/npmrc
+npm verbose title npm install /opt/local/var/macports/distfiles/franco-arabic/franco-arabic-1.1.0.tgz
+npm verbose argv "install" "--loglevel" "silly" "--global" "--prefix" "/opt/local/var/macports/build/franco-arabic-4a825d9d/work/destroot/opt/local" "/opt/local/var/macports/distfiles/franco-arabic/franco-arabic-1.1.0.tgz"
+npm verbose logfile logs-max:10 dir:/opt/local/var/macports/build/franco-arabic-4a825d9d/work/.home/.npm/_logs/2026-12-26T04_29_28_963Z-
+npm verbose logfile /opt/local/var/macports/build/franco-arabic-4a825d9d/work/.home/.npm/_logs/2026-12-26T04_29_28_963Z-debug-0.log
+npm silly packumentCache heap:2197815296 maxSize:549453824 maxEntrySize:274726912
+npm silly logfile done cleaning log files
+npm silly idealTree buildDeps
+npm silly fetch manifest @arabybot/franco-arabic@file:../../../../../../../distfiles/franco-arabic/franco-arabic-1.1.0.tgz
+npm silly placeDep ROOT @arabybot/franco-arabic@1.1.0 OK for:  want: file:../../../../../../../distfiles/franco-arabic/franco-arabic-1.1.0.tgz
+npm http fetch GET 200 https://registry.npmjs.org/npm 126ms
+npm silly reify moves {}
+npm http cache @arabybot/franco-arabic@file:/opt/local/var/macports/distfiles/franco-arabic/franco-arabic-1.1.0.tgz 0ms (cache hit)
+npm silly ADD node_modules/@arabybot/franco-arabic
+
+added 1 package in 740ms
+npm verbose cwd /opt/local/var/macports/build/franco-arabic-4a825d9d/work
+npm verbose os Darwin 24.6.0
+npm verbose node v22.23.4
+npm verbose npm  v10.9.10
+npm notice
+npm notice New major version of npm available! 10.9.10 -> 12.2.3
+npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+npm notice To update run: npm install -g npm@12.2.3
+npm notice
+npm verbose exit 0
+npm info ok
+--->  Installing franco-arabic @1.1.0_0
+Executing:  cd "/opt/local/var/macports/build/franco-arabic-4a825d9d/work/destroot" && /usr/bin/tar -cvf - . | /usr/bin/bsdtar -C /opt/local/var/macports/software/franco-arabic/franco-arabic-1.1.0_0.any_any.noarch -xvp --hfsCompression -f - 
+a .
+a ./+STATE
+a ./+PORTFILE
+a ./+CONTENTS
+a ./+DESC
+a ./+COMMENT
+a ./opt
+a ./opt/local
+a ./opt/local/bin
+a ./opt/local/lib
+a ./opt/local/lib/node_modules
+a ./opt/local/lib/node_modules/@arabybotx ./
+a ./opt/local/lib/node_modules/@arabybot/franco-arabic
+a ./opt/local/lib/node_modules/@arabybot/franco-arabic/franco.js
+a ./opt/local/lib/node_modules/@arabybot/franco-arabic/LICENSE
+a ./opt/local/lib/node_modules/@arabybot/franco-arabic/index.js
+a ./opt/local/lib/node_modules/@arabybot/franco-arabic/NOTICE
+a ./opt/local/lib/node_modules/@arabybot/franco-arabic/README.md
+a ./opt/local/lib/node_modules/@arabybot/franco-arabic/package.json
+a ./opt/local/lib/node_modules/@arabybot/franco-arabic/cli.js
+a ./opt/local/lib/node_modules/@arabybot/franco-arabic/words.txt
+x ./+STATE
+x ./+PORTFILE
+x ./+CONTENTS
+x ./+DESC
+x ./+COMMENT
+x ./opt/
+x ./opt/local/
+x ./opt/local/bin/
+x ./opt/local/lib/
+x ./opt/local/lib/node_modules/
+x ./opt/local/lib/node_modules/@arabybot/
+x ./opt/local/lib/node_modules/@arabybot/franco-arabic/
+x ./opt/local/lib/node_modules/@arabybot/franco-arabic/franco.js
+x ./opt/local/lib/node_modules/@arabybot/franco-arabic/LICENSE
+x ./opt/local/lib/node_modules/@arabybot/franco-arabic/index.js
+x ./opt/local/lib/node_modules/@arabybot/franco-arabic/NOTICE
+x ./opt/local/lib/node_modules/@arabybot/franco-arabic/README.md
+x ./opt/local/lib/node_modules/@arabybot/franco-arabic/package.json
+x ./opt/local/lib/node_modules/@arabybot/franco-arabic/cli.js
+x ./opt/local/lib/node_modules/@arabybot/franco-arabic/words.txt
+a ./opt/local/bin/franco-arabic
+
+x ./opt/local/bin/franco-arabic
+--->  Activating franco-arabic @1.1.0_0
+--->  Cleaning franco-arabic
+--->  Removing work directory for franco-arabic
+--->  Scanning binaries for linking errors
+--->  No broken files found.
+--->  No broken ports found.
+exit 0

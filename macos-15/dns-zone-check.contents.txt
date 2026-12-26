@@ -1,0 +1,24 @@
+Port dns-zone-check @1.0.3_0 contains:
+  /opt/local/Library/Frameworks/Python.framework/Versions/3.14/bin/dns-zone-check
+  /opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dns_zone_check-1.0.3.dist-info/METADATA
+  /opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dns_zone_check-1.0.3.dist-info/RECORD
+  /opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dns_zone_check-1.0.3.dist-info/WHEEL
+  /opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dns_zone_check-1.0.3.dist-info/entry_points.txt
+  /opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dns_zone_check-1.0.3.dist-info/licenses/LICENSE
+  /opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dns_zone_check-1.0.3.dist-info/top_level.txt
+  /opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/__init__.py
+  /opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/__main__.py
+  /opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/__pycache__/__init__.cpython-314.opt-1.pyc
+  /opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/__pycache__/__init__.cpython-314.pyc
+  /opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/__pycache__/__main__.cpython-314.opt-1.pyc
+  /opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/__pycache__/__main__.cpython-314.pyc
+  /opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/__pycache__/checks.cpython-314.opt-1.pyc
+  /opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/__pycache__/checks.cpython-314.pyc
+  /opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/__pycache__/mail.cpython-314.opt-1.pyc
+  /opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/__pycache__/mail.cpython-314.pyc
+  /opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/__pycache__/parser.cpython-314.opt-1.pyc
+  /opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/__pycache__/parser.cpython-314.pyc
+  /opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/checks.py
+  /opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/mail.py
+  /opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/parser.py
+  /opt/local/bin/dns-zone-check

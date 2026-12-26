@@ -1,0 +1,304 @@
+--->  Upgrading already installed dependencies of dns-zone-check
+--->  Computing dependencies for dns-zone-check.
+--->  Fetching distfiles for dns-zone-check
+Attempting to fetch https://distfiles.macports.org/dns-zone-check/dns_zone_check-1.0.3.tar.gz
+Attempting to fetch http://mirror.fcix.net/macports/distfiles/dns-zone-check/dns_zone_check-1.0.3.tar.gz
+Attempting to fetch https://files.pythonhosted.org/packages/source/d/dns_zone_check/dns_zone_check-1.0.3.tar.gz
+--->  Verifying checksums for dns-zone-check
+--->  Checksumming dns_zone_check-1.0.3.tar.gz
+--->  Extracting dns-zone-check
+--->  Extracting dns_zone_check-1.0.3.tar.gz
+Executing:  cd "/opt/local/var/macports/build/dns-zone-check-19d97dbd/work" && /usr/bin/gzip -dc '/opt/local/var/macports/distfiles/dns-zone-check/dns_zone_check-1.0.3.tar.gz' | /usr/bin/tar -xf - 
+--->  Configuring dns-zone-check
+--->  Building dns-zone-check
+Executing:  cd "/opt/local/var/macports/build/dns-zone-check-19d97dbd/work/dns_zone_check-1.0.3" && /opt/local/Library/Frameworks/Python.framework/Versions/3.14/bin/python3.14 -m build --no-isolation --wheel --outdir /opt/local/var/macports/build/dns-zone-check-19d97dbd/work 
+* Getting build dependencies for wheel...
+running egg_info
+writing dns_zone_check.egg-info/PKG-INFO
+writing dependency_links to dns_zone_check.egg-info/dependency_links.txt
+writing entry points to dns_zone_check.egg-info/entry_points.txt
+writing top-level names to dns_zone_check.egg-info/top_level.txt
+reading manifest file 'dns_zone_check.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'dns_zone_check.egg-info/SOURCES.txt'
+* Building wheel...
+running bdist_wheel
+running build
+running build_py
+creating build/lib/dnszone
+copying dnszone/mail.py -> build/lib/dnszone
+copying dnszone/checks.py -> build/lib/dnszone
+copying dnszone/__init__.py -> build/lib/dnszone
+copying dnszone/parser.py -> build/lib/dnszone
+copying dnszone/__main__.py -> build/lib/dnszone
+running egg_info
+writing dns_zone_check.egg-info/PKG-INFO
+writing dependency_links to dns_zone_check.egg-info/dependency_links.txt
+writing entry points to dns_zone_check.egg-info/entry_points.txt
+writing top-level names to dns_zone_check.egg-info/top_level.txt
+reading manifest file 'dns_zone_check.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'dns_zone_check.egg-info/SOURCES.txt'
+installing to build/bdist.macosx-15.0-arm64/wheel
+running install
+running install_lib
+creating build/bdist.macosx-15.0-arm64/wheel
+creating build/bdist.macosx-15.0-arm64/wheel/dnszone
+copying build/lib/dnszone/mail.py -> build/bdist.macosx-15.0-arm64/wheel/./dnszone
+copying build/lib/dnszone/checks.py -> build/bdist.macosx-15.0-arm64/wheel/./dnszone
+copying build/lib/dnszone/__init__.py -> build/bdist.macosx-15.0-arm64/wheel/./dnszone
+copying build/lib/dnszone/parser.py -> build/bdist.macosx-15.0-arm64/wheel/./dnszone
+copying build/lib/dnszone/__main__.py -> build/bdist.macosx-15.0-arm64/wheel/./dnszone
+running install_egg_info
+Copying dns_zone_check.egg-info to build/bdist.macosx-15.0-arm64/wheel/./dns_zone_check-1.0.3-py3.14.egg-info
+running install_scripts
+creating build/bdist.macosx-15.0-arm64/wheel/dns_zone_check-1.0.3.dist-info/WHEEL
+creating '/opt/local/var/macports/build/dns-zone-check-19d97dbd/work/.tmp-8gm_hp7k/dns_zone_check-1.0.3-py3-none-any.whl' and adding 'build/bdist.macosx-15.0-arm64/wheel' to it
+adding 'dns_zone_check-1.0.3.dist-info/licenses/LICENSE'
+adding 'dnszone/__init__.py'
+adding 'dnszone/__main__.py'
+adding 'dnszone/checks.py'
+adding 'dnszone/mail.py'
+adding 'dnszone/parser.py'
+adding 'dns_zone_check-1.0.3.dist-info/METADATA'
+adding 'dns_zone_check-1.0.3.dist-info/WHEEL'
+adding 'dns_zone_check-1.0.3.dist-info/entry_points.txt'
+adding 'dns_zone_check-1.0.3.dist-info/top_level.txt'
+adding 'dns_zone_check-1.0.3.dist-info/RECORD'
+removing build/bdist.macosx-15.0-arm64/wheel
+Successfully built dns_zone_check-1.0.3-py3-none-any.whl
+--->  Staging dns-zone-check into destroot
+./usr missing (created)
+. missing (directory not created: File exists)
+./Applications missing (created)
+./Developer missing (created)
+./Library missing (created)
+. changed
+	gid expected 80 found 0 modified
+./bin missing (created)
+./etc missing (created)
+./include missing (created)
+./lib missing (created)
+./lib/pkgconfig missing (created)
+./libexec missing (created)
+./sbin missing (created)
+./share missing (created)
+./share/doc missing (created)
+./share/info missing (created)
+./share/man missing (created)
+./share/man/cat1 missing (created)
+./share/man/cat2 missing (created)
+./share/man/cat3 missing (created)
+./share/man/cat4 missing (created)
+./share/man/cat5 missing (created)
+./share/man/cat6 missing (created)
+./share/man/cat7 missing (created)
+./share/man/cat8 missing (created)
+./share/man/cat9 missing (created)
+./share/man/catl missing (created)
+./share/man/catn missing (created)
+./share/man/man1 missing (created)
+./share/man/man2 missing (created)
+./share/man/man3 missing (created)
+./share/man/man4 missing (created)
+./share/man/man5 missing (created)
+./share/man/man6 missing (created)
+./share/man/man7 missing (created)
+./share/man/man8 missing (created)
+./share/man/man9 missing (created)
+./share/man/manl missing (created)
+./share/man/mann missing (created)
+./share/nls missing (created)
+./share/nls/C missing (created)
+./share/nls/af_ZA.ISO8859-1 missing (created)
+./share/nls/af_ZA.ISO8859-15 missing (created)
+./share/nls/bg_BG.CP1251 missing (created)
+./share/nls/cs_CZ.ISO8859-2 missing (created)
+./share/nls/da_DK.ISO8859-1 missing (created)
+./share/nls/da_DK.ISO8859-15 missing (created)
+./share/nls/de_AT.ISO8859-1 missing (created)
+./share/nls/de_AT.ISO8859-15 missing (created)
+./share/nls/de_CH.ISO8859-1 missing (created)
+./share/nls/de_CH.ISO8859-15 missing (created)
+./share/nls/de_DE.ISO8859-1 missing (created)
+./share/nls/de_DE.ISO8859-15 missing (created)
+./share/nls/el_GR.ISO8859-7 missing (created)
+./share/nls/en_AU.ISO8859-1 missing (created)
+./share/nls/en_AU.ISO8859-15 missing (created)
+./share/nls/en_AU.US-ASCII missing (created)
+./share/nls/en_CA.ISO8859-1 missing (created)
+./share/nls/en_CA.ISO8859-15 missing (created)
+./share/nls/en_CA.US-ASCII missing (created)
+./share/nls/en_GB.ISO8859-1 missing (created)
+./share/nls/en_GB.ISO8859-15 missing (created)
+./share/nls/en_GB.US-ASCII missing (created)
+./share/nls/en_NZ.ISO8859-1 missing (created)
+./share/nls/en_NZ.ISO8859-15 missing (created)
+./share/nls/en_NZ.US-ASCII missing (created)
+./share/nls/en_US.ISO8859-1 missing (created)
+./share/nls/en_US.ISO8859-15 missing (created)
+./share/nls/es_ES.ISO8859-1 missing (created)
+./share/nls/es_ES.ISO8859-15 missing (created)
+./share/nls/et_EE.ISO8859-15 missing (created)
+./share/nls/fi_FI.ISO8859-1 missing (created)
+./share/nls/fi_FI.ISO8859-15 missing (created)
+./share/nls/fr_BE.ISO8859-1 missing (created)
+./share/nls/fr_BE.ISO8859-15 missing (created)
+./share/nls/fr_CA.ISO8859-1 missing (created)
+./share/nls/fr_CA.ISO8859-15 missing (created)
+./share/nls/fr_CH.ISO8859-1 missing (created)
+./share/nls/fr_CH.ISO8859-15 missing (created)
+./share/nls/fr_FR.ISO8859-1 missing (created)
+./share/nls/fr_FR.ISO8859-15 missing (created)
+./share/nls/hi_IN.ISCII-DEV missing (created)
+./share/nls/hr_HR.ISO8859-2 missing (created)
+./share/nls/hu_HU.ISO8859-2 missing (created)
+./share/nls/is_IS.ISO8859-1 missing (created)
+./share/nls/is_IS.ISO8859-15 missing (created)
+./share/nls/it_CH.ISO8859-1 missing (created)
+./share/nls/it_CH.ISO8859-15 missing (created)
+./share/nls/it_IT.ISO8859-1 missing (created)
+./share/nls/it_IT.ISO8859-15 missing (created)
+./share/nls/ja_JP.SJIS missing (created)
+./share/nls/ja_JP.eucJP missing (created)
+./share/nls/ko_KR.eucKR missing (created)
+./share/nls/la_LN.ISO8859-1 missing (created)
+./share/nls/la_LN.ISO8859-15 missing (created)
+./share/nls/la_LN.ISO8859-2 missing (created)
+./share/nls/la_LN.ISO8859-4 missing (created)
+./share/nls/la_LN.US-ASCII missing (created)
+./share/nls/lt_LT.ISO8859-4 missing (created)
+./share/nls/nl_BE.ISO8859-1 missing (created)
+./share/nls/nl_BE.ISO8859-15 missing (created)
+./share/nls/nl_NL.ISO8859-1 missing (created)
+./share/nls/nl_NL.ISO8859-15 missing (created)
+./share/nls/no_NO.ISO8859-1 missing (created)
+./share/nls/no_NO.ISO8859-15 missing (created)
+./share/nls/pl_PL.ISO8859-2 missing (created)
+./share/nls/pt_BR.ISO8859-1 missing (created)
+./share/nls/pt_PT.ISO8859-1 missing (created)
+./share/nls/pt_PT.ISO8859-15 missing (created)
+./share/nls/ro_RO.ISO8859-2 missing (created)
+./share/nls/ru_RU.CP866 missing (created)
+./share/nls/ru_RU.ISO8859-5 missing (created)
+./share/nls/ru_RU.KOI8-R missing (created)
+./share/nls/sk_SK.ISO8859-2 missing (created)
+./share/nls/sl_SI.ISO8859-2 missing (created)
+./share/nls/sv_SE.ISO8859-1 missing (created)
+./share/nls/sv_SE.ISO8859-15 missing (created)
+./share/nls/tr_TR.ISO8859-9 missing (created)
+./share/nls/uk_UA.ISO8859-5 missing (created)
+./share/nls/uk_UA.KOI8-U missing (created)
+./share/nls/zh_CN.eucCN missing (created)
+./share/nls/zh_TW.Big5 missing (created)
+./share/skel missing (created)
+./var missing (created)
+./var/cache missing (created)
+./var/db missing (created)
+./var/log missing (created)
+./var/run missing (created)
+./var/spool missing (created)
+./www missing (created)
+xinstall: mkdir /opt/local/var/macports/build/dns-zone-check-19d97dbd/work/destroot/opt/local/share/doc/dns-zone-check
+xinstall: mkdir /opt/local/var/macports/build/dns-zone-check-19d97dbd/work/destroot/opt/local/share/doc/dns-zone-check/examples
+Executing:  cd "/opt/local/var/macports/build/dns-zone-check-19d97dbd/work/dns_zone_check-1.0.3" && /opt/local/Library/Frameworks/Python.framework/Versions/3.14/bin/python3.14 -m installer /opt/local/var/macports/build/dns-zone-check-19d97dbd/work/dns_zone_check-1.0.3-py3-none-any.whl --destdir /opt/local/var/macports/build/dns-zone-check-19d97dbd/work/destroot 
+--->  Installing dns-zone-check @1.0.3_0
+Executing:  cd "/opt/local/var/macports/build/dns-zone-check-19d97dbd/work/destroot" && /usr/bin/tar -cvf - . | /usr/bin/bsdtar -C /opt/local/var/macports/software/dns-zone-check/dns-zone-check-1.0.3_0.darwin_any.noarch -xvp --hfsCompression -f - 
+a .
+a ./+STATE
+a ./+PORTFILE
+a ./+CONTENTS
+a ./+DESC
+a ./+COMMENT
+a ./opt
+x ./a ./opt/local
+a ./opt/local/bin
+a ./opt/local/Library
+a ./opt/local/Library/Frameworks
+a ./opt/local/Library/Frameworks/Python.framework
+a ./opt/local/Library/Frameworks/Python.framework/Versions
+a ./opt/local/Library/Frameworks/Python.framework/Versions/3.14
+a ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/bin
+a ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib
+a ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14
+a ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages
+a ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone
+
+a ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dns_zone_check-1.0.3.dist-info
+x ./+STATEa ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dns_zone_check-1.0.3.dist-info/RECORD
+a ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dns_zone_check-1.0.3.dist-info/licenses
+a ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dns_zone_check-1.0.3.dist-info/WHEEL
+a ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dns_zone_check-1.0.3.dist-info/entry_points.txt
+a ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dns_zone_check-1.0.3.dist-info/top_level.txt
+a ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dns_zone_check-1.0.3.dist-info/METADATA
+a ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dns_zone_check-1.0.3.dist-info/licenses/LICENSE
+a ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/mail.py
+a ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/checks.py
+a ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/__init__.py
+a ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/__pycache__
+a ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/parser.py
+a ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/__main__.py
+a ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/__pycache__/checks.cpython-314.opt-1.pyc
+x ./+PORTFILE
+x ./+CONTENTS
+x ./+DESC
+x ./+COMMENT
+x ./opt/
+x ./opt/local/
+x ./opt/local/bin/
+x ./opt/local/Library/
+x ./opt/local/Library/Frameworks/
+x ./opt/local/Library/Frameworks/Python.framework/
+x ./opt/local/Library/Frameworks/Python.framework/Versions/
+x ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/
+x ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/bin/
+x ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/
+x ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/
+x ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/
+x ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/
+x ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dns_zone_check-1.0.3.dist-info/
+x ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dns_zone_check-1.0.3.dist-info/RECORD
+x ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dns_zone_check-1.0.3.dist-info/licenses/
+x ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dns_zone_check-1.0.3.dist-info/WHEEL
+x ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dns_zone_check-1.0.3.dist-info/entry_points.txt
+a ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/__pycache__/__init__.cpython-314.opt-1.pyc
+x ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dns_zone_check-1.0.3.dist-info/top_level.txt
+x ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dns_zone_check-1.0.3.dist-info/METADATA
+a ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/__pycache__/mail.cpython-314.opt-1.pyc
+x ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dns_zone_check-1.0.3.dist-info/licenses/LICENSE
+x ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/mail.py
+x ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/checks.py
+a ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/__pycache__/__main__.cpython-314.opt-1.pyc
+a ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/__pycache__/checks.cpython-314.pyc
+x ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/__init__.py
+x ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/__pycache__/
+x ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/parser.py
+x ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/__main__.py
+x ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/__pycache__/checks.cpython-314.opt-1.pyc
+a ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/__pycache__/__init__.cpython-314.pyc
+a ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/__pycache__/__main__.cpython-314.pyc
+a ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/__pycache__/parser.cpython-314.opt-1.pyc
+a ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/__pycache__/parser.cpython-314.pyc
+x ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/__pycache__/__init__.cpython-314.opt-1.pyc
+x ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/__pycache__/mail.cpython-314.opt-1.pyc
+a ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/__pycache__/mail.cpython-314.pyc
+a ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/bin/dns-zone-check
+
+x ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/__pycache__/__main__.cpython-314.opt-1.pyca ./opt/local/bin/dns-zone-check
+
+x ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/__pycache__/checks.cpython-314.pyc
+x ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/__pycache__/__init__.cpython-314.pyc
+x ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/__pycache__/__main__.cpython-314.pyc
+x ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/__pycache__/parser.cpython-314.opt-1.pyc
+x ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/__pycache__/parser.cpython-314.pyc
+x ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/lib/python3.14/site-packages/dnszone/__pycache__/mail.cpython-314.pyc
+x ./opt/local/Library/Frameworks/Python.framework/Versions/3.14/bin/dns-zone-check
+x ./opt/local/bin/dns-zone-check
+--->  Activating dns-zone-check @1.0.3_0
+--->  Cleaning dns-zone-check
+--->  Removing work directory for dns-zone-check
+--->  Updating database of binaries
+--->  Scanning binaries for linking errors
+--->  No broken files found.
+--->  No broken ports found.
+exit 0

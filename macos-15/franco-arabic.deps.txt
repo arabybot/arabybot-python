@@ -1,0 +1,33 @@
+--->  Upgrading already installed dependencies of nodejs22
+--->  Computing dependencies for nodejs22
+--->  Dependencies to be installed: icu
+--->  Fetching archive for icu
+Attempting to fetch https://packages.macports.org/icu/icu-78.3_1.darwin_24.arm64.tbz2
+Attempting to fetch https://packages.macports.org/icu/icu-78.3_1.darwin_24.arm64.tbz2.sig
+--->  Installing icu @78.3_1
+--->  Activating icu @78.3_1
+--->  Cleaning icu
+--->  Fetching archive for nodejs22
+--->  Installing nodejs22 @22.23.4_0
+--->  Activating nodejs22 @22.23.4_0
+--->  Cleaning nodejs22
+--->  Upgrading already installed dependencies of npm10
+--->  Computing dependencies for npm10
+--->  Fetching archive for npm10
+Attempting to fetch https://packages.macports.org/npm10/npm10-10.9.10_0.any_any.noarch.tbz2
+Attempting to fetch https://packages.macports.org/npm10/npm10-10.9.10_0.any_any.noarch.tbz2.sig
+--->  Installing npm10 @10.9.10_0
+--->  Activating npm10 @10.9.10_0
+--->  Cleaning npm10
+--->  Updating database of binaries
+--->  Scanning binaries for linking errors
+--->  No broken files found.
+--->  No broken ports found.
+--->  Some of the ports you installed have notes:
+  nodejs22 has the following notes:
+nodejs22 does not contain npm but it can be installed as a separate port. Pick from the choices listed by running:
+
+port search --name --glob 'npm*'
+  npm10 has the following notes:
+It is not recommended to install packages globally. But if you do so please be aware that they won't get cleaned up when you deactivate or uninstall npm10. Globally installed packages will remain in /opt/local/lib/node_modules/ until you manually delete them.
+exit 0

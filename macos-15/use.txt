@@ -1,0 +1,25 @@
++ franco-arabic 'ana 3ayez a3raf el se3r'
+أنا عايز أعرف السعر
++ franco-arabic
++ echo 'ezayak 3amel eh'
+إزيك عامل إيه
++ franco-arabic --help
+franco-arabic [--options] "text in Franco Arabic"
+cat file.txt | franco-arabic [--options]
++ printf '$TTL 3600\n@ IN SOA ns1.example.com. admin.example.com. (1 7200 3600 1209600 3600)\n@ IN NS ns1.example.com.\n@ IN NS ns2.example.com.\nwww IN CNAME example.com.\nwww IN A 192.0.2.1\n'
++ dns-zone-check bad.zone
+bad.zone:5:8: error: A name with a CNAME can have no other record, and this one also has A.
++ echo 'code 1'
+code 1
++ dns-zone-check -
+-:5:8: error: A name with a CNAME can have no other record, and this one also has A.
++ echo 'code 1'
+code 1
++ dns-zone-check --help
+Checks DNS zone files.
+
+  dns-zone-check example.com.zone          name one file or several
+  dig @ns1.example.com example.com AXFR | dns-zone-check -
+
+Each line of the answer is file:line:column: level: what is wrong. It leaves with 1 when there is an error.
+exit 0
