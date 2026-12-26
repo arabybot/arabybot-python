@@ -64,24 +64,8 @@ jobs:
       - uses: actions/upload-artifact@v5
         if: always()
         with: { name: servers, path: out }
-  mac:
-    runs-on: macos-latest
-    timeout-minutes: 22
-    steps:
-      - uses: actions/checkout@v5
-      - run: |
-          mkdir -p out; (python3 -m http.server 8099 > /dev/null 2>&1 &)
-          sudo safaridriver --enable; (safaridriver -p 4444 > out/driver.txt 2>&1 &); sleep 3
-          node safari.mjs safari '{"browserName":"safari"}' || true
-          (brew install curl > /dev/null 2>&1; $(brew --prefix curl)/bin/curl --version) > out/brew.txt 2>&1 || true
-          U=$(xcrun simctl list devices available | grep -E '^ +iPhone 17 ' | tail -1 | grep -oE '[0-9A-F-]{36}'); xcrun simctl boot "$U"; xcrun simctl bootstatus "$U" -b | tail -2 > out/phone.txt
-          for i in 1 2 3 4; do xcrun simctl openurl "$U" http://localhost:8099/ls.html && break; sleep 20; done >> out/phone.txt 2>&1
-          sleep 25; xcrun simctl io "$U" screenshot out/ls-iphone.png >> out/phone.txt 2>&1; sips -Z 1400 out/ls-iphone.png >> out/phone.txt 2>&1 || true
-      - uses: actions/upload-artifact@v5
-        if: always()
-        with: { name: mac, path: out }
   report:
-    needs: [letters, misc, servers, mac]
+    needs: [letters, misc, servers]
     if: always()
     runs-on: ubuntu-latest
     steps:
