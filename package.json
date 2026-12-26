@@ -1,0 +1,19 @@
+{
+  "name": "joplin-plugin-domain-expiry",
+  "version": "1.0.0",
+  "description": "Joplin plugin that keeps a to-do for each of your domains, due some days before the domain expires.",
+  "keywords": ["joplin-plugin", "joplin", "domain", "expiry", "rdap", "whois"],
+  "homepage": "https://arabyhost.com/en/open-source/",
+  "repository": { "type": "git", "url": "git+https://github.com/arabyhost/joplin-plugin-domain-expiry.git" },
+  "bugs": "https://github.com/arabyhost/joplin-plugin-domain-expiry/issues",
+  "license": "MIT",
+  "author": "ArabyHost <support@arabyhost.com> (https://arabyhost.com/en/)",
+  "files": ["publish"],
+  "scripts": {
+    "dist": "node tools/build.js",
+    "prepack": "npm run dist",
+    "test": "node --test test/unit.test.js",
+    "test:joplin": "node test/joplin.mjs"
+  },
+  "devDependencies": { "playwright-core": "^1.57.0" }
+}
