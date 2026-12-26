@@ -21,6 +21,15 @@ jobs:
       - uses: actions/checkout@v4
       - run: python -m unittest discover -v tests
 
+  megalinter:
+    name: In MegaLinter
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash tests/megalinter.sh
+        env:
+          SARIF: "true"
+
   editor:
     name: In Sublime Text on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}

@@ -24,6 +24,9 @@ run() {
 run bad
 test "$code" = 1
 grep -rq "A name with a CNAME" "$work/megalinter-reports" "$work/bad.log"
+if [ "${SARIF:-false}" = true ]; then
+  python3 "$here/tests/sarif.py" "$work/megalinter-reports/megalinter-report.sarif"
+fi
 sudo rm -rf "$work/megalinter-reports" "$work/zones/db.example.com"
 run good
 test "$code" = 0

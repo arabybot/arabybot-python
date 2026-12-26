@@ -25,6 +25,7 @@ classifiers = [
 
 [project.urls]
 Homepage = "https://arabyhost.com/en/tools/zone-file-checker/"
+Documentation = "https://arabyhost.com/docs/dns-zone-check/"
 Source = "https://github.com/arabyhost/dns-zone-check"
 Issues = "https://github.com/arabyhost/dns-zone-check/issues"
 
