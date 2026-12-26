@@ -1,0 +1,94 @@
+package webhookverify // import "github.com/arabybot/caddy-webhook-verify"
+
+Package webhookverify checks the signature of a webhook before Caddy passes the
+request on to the application.
+
+TYPES
+
+type WebhookVerify struct {
+	// Who sends the webhook: `meta` (the default), `github` or `arabybot`.
+	Provider string `json:"provider,omitempty"`
+
+	// The keys a signature may be made with. For Meta this is the App Secret,
+	// for GitHub the secret of the webhook. Two keys let you change one
+	// without losing messages. Placeholders such as `{env.META_APP_SECRET}`
+	// and `{file./run/secrets/meta_app_secret}` are read when the
+	// configuration is loaded.
+	Secrets []string `json:"secrets,omitempty"`
+
+	// The token you typed in Meta's settings next to the address. With it the
+	// module answers Meta's confirmation request itself. Without it your
+	// application answers. Placeholders are allowed.
+	VerifyToken string `json:"verify_token,omitempty"`
+
+	// The largest body in bytes. The default is 3 MiB, for `github` 25 MiB.
+	MaxSize int64 `json:"max_size,omitempty"`
+
+	// How old a request may be, for senders that sign the time (`arabybot`).
+	// The default is 5 minutes.
+	MaxAge caddy.Duration `json:"max_age,omitempty"`
+
+	// Lets every request pass and writes to the log what would have been
+	// refused. A request that passed only because of this has no
+	// `X-Webhook-Verified`.
+	ReportOnly bool `json:"report_only,omitempty"`
+
+	// Has unexported fields.
+}
+    WebhookVerify checks that a webhook really came from its sender before
+    the request reaches your application. It knows the webhooks of WhatsApp,
+    Messenger, Instagram and every other Meta app, of GitHub, and of ArabyBot
+    stores.
+
+    Without this check, anyone who learns the address of a webhook can send it
+    messages that never existed. The module compares the HMAC-SHA256 signature
+    in the request with one it makes from the exact bytes of the body and your
+    secret, in constant time. A request without a signature, with a wrong one or
+    with a changed body gets the status 401 and goes no further. A body over the
+    size limit gets 413. For Meta it also answers the GET request that confirms
+    the address (`hub.challenge`).
+
+    Requests that pass carry the header `X-Webhook-Verified` with the name of
+    the sender. The same header from outside is removed.
+
+    In the Caddyfile:
+
+        example.com {
+        	webhook_verify /webhook/whatsapp* meta {
+        		secret {env.META_APP_SECRET}
+        		verify_token {env.META_VERIFY_TOKEN}
+        	}
+        	reverse_proxy app:3000
+        }
+
+    The subdirectives are `secret` (one or more keys, so a key can be changed
+    without losing messages), `verify_token`, `max_size`, `max_age` and
+    `report_only`, which refuses nothing and writes to the log what would have
+    been refused.
+
+    How messages, statuses and signatures of the WhatsApp API fit together:
+    https://arabybot.com/guides/whatsapp-api-webhooks-developers?lang=en
+
+func (WebhookVerify) CaddyModule() caddy.ModuleInfo
+    CaddyModule returns the Caddy module information.
+
+func (v *WebhookVerify) Provision(ctx caddy.Context) error
+    Provision reads the keys. A key that is missing or empty is an error,
+    so a mistake in the configuration never opens the route.
+
+func (v *WebhookVerify) ServeHTTP(w http.ResponseWriter, r *http.Request, next caddyhttp.Handler) error
+
+func (v *WebhookVerify) UnmarshalCaddyfile(d *caddyfile.Dispenser) error
+    UnmarshalCaddyfile reads the directive:
+
+        webhook_verify [<matcher>] [meta|github|arabybot] {
+        	secret <keys...>
+        	verify_token <token>
+        	max_size     <size>
+        	max_age      <duration>
+        	report_only
+        }
+
+func (v *WebhookVerify) Validate() error
+    Validate refuses settings that would check nothing.
+

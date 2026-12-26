@@ -1,0 +1,712 @@
+=== RUN   TestSignature
+=== RUN   TestSignature/meta,_right
+=== RUN   TestSignature/meta,_right,_capital_letters
+=== RUN   TestSignature/meta,_other_key
+2026-12-26T07:06:27.574Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "the signature is wrong", "method": "POST", "path": "/webhook", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:205
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestSignature.func1
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:108
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+=== RUN   TestSignature/meta,_other_body
+2026-12-26T07:06:27.576Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "the signature is wrong", "method": "POST", "path": "/webhook", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:205
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestSignature.func1
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:108
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+=== RUN   TestSignature/meta,_no_prefix
+2026-12-26T07:06:27.577Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "the signature is not readable", "method": "POST", "path": "/webhook", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:205
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestSignature.func1
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:108
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+=== RUN   TestSignature/meta,_cut_short
+2026-12-26T07:06:27.578Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "the signature is not readable", "method": "POST", "path": "/webhook", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:205
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestSignature.func1
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:108
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+=== RUN   TestSignature/meta,_only_the_prefix
+2026-12-26T07:06:27.580Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "the signature is wrong", "method": "POST", "path": "/webhook", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:205
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestSignature.func1
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:108
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+=== RUN   TestSignature/meta,_not_hex
+2026-12-26T07:06:27.581Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "the signature is not readable", "method": "POST", "path": "/webhook", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:205
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestSignature.func1
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:108
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+=== RUN   TestSignature/meta,_missing
+2026-12-26T07:06:27.583Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "the signature is missing", "method": "POST", "path": "/webhook", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:205
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestSignature.func1
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:108
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+=== RUN   TestSignature/github,_right
+=== RUN   TestSignature/github,_right,_capital_letters
+=== RUN   TestSignature/github,_other_key
+2026-12-26T07:06:27.587Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "the signature is wrong", "method": "POST", "path": "/webhook", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:205
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestSignature.func1
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:108
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+=== RUN   TestSignature/github,_other_body
+2026-12-26T07:06:27.588Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "the signature is wrong", "method": "POST", "path": "/webhook", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:205
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestSignature.func1
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:108
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+=== RUN   TestSignature/github,_no_prefix
+2026-12-26T07:06:27.589Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "the signature is not readable", "method": "POST", "path": "/webhook", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:205
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestSignature.func1
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:108
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+=== RUN   TestSignature/github,_cut_short
+2026-12-26T07:06:27.591Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "the signature is not readable", "method": "POST", "path": "/webhook", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:205
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestSignature.func1
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:108
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+=== RUN   TestSignature/github,_only_the_prefix
+2026-12-26T07:06:27.592Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "the signature is wrong", "method": "POST", "path": "/webhook", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:205
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestSignature.func1
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:108
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+=== RUN   TestSignature/github,_not_hex
+2026-12-26T07:06:27.593Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "the signature is not readable", "method": "POST", "path": "/webhook", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:205
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestSignature.func1
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:108
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+=== RUN   TestSignature/github,_missing
+2026-12-26T07:06:27.594Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "the signature is missing", "method": "POST", "path": "/webhook", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:205
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestSignature.func1
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:108
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+--- PASS: TestSignature (0.03s)
+    --- PASS: TestSignature/meta,_right (0.00s)
+    --- PASS: TestSignature/meta,_right,_capital_letters (0.00s)
+    --- PASS: TestSignature/meta,_other_key (0.00s)
+    --- PASS: TestSignature/meta,_other_body (0.00s)
+    --- PASS: TestSignature/meta,_no_prefix (0.00s)
+    --- PASS: TestSignature/meta,_cut_short (0.00s)
+    --- PASS: TestSignature/meta,_only_the_prefix (0.00s)
+    --- PASS: TestSignature/meta,_not_hex (0.00s)
+    --- PASS: TestSignature/meta,_missing (0.00s)
+    --- PASS: TestSignature/github,_right (0.00s)
+    --- PASS: TestSignature/github,_right,_capital_letters (0.00s)
+    --- PASS: TestSignature/github,_other_key (0.00s)
+    --- PASS: TestSignature/github,_other_body (0.00s)
+    --- PASS: TestSignature/github,_no_prefix (0.00s)
+    --- PASS: TestSignature/github,_cut_short (0.00s)
+    --- PASS: TestSignature/github,_only_the_prefix (0.00s)
+    --- PASS: TestSignature/github,_not_hex (0.00s)
+    --- PASS: TestSignature/github,_missing (0.00s)
+=== RUN   TestSecondKeyWhileChanging
+--- PASS: TestSecondKeyWhileChanging (0.00s)
+=== RUN   TestConfirmation
+2026-12-26T07:06:27.597Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "not a confirmation request", "method": "GET", "path": "/webhook", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).confirm
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:216
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:193
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestConfirmation
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:149
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+2026-12-26T07:06:27.597Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "the verify token is different", "method": "GET", "path": "/webhook", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).confirm
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:221
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:193
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestConfirmation
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:149
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+2026-12-26T07:06:27.597Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "the verify token is different", "method": "GET", "path": "/webhook", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).confirm
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:221
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:193
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestConfirmation
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:149
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+2026-12-26T07:06:27.597Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "not a confirmation request", "method": "GET", "path": "/webhook", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).confirm
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:216
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:193
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestConfirmation
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:149
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+--- PASS: TestConfirmation (0.00s)
+=== RUN   TestSignedTime
+=== RUN   TestSignedTime/fresh
+=== RUN   TestSignedTime/clock_a_little_ahead
+=== RUN   TestSignedTime/old
+2026-12-26T07:06:27.602Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "the request is too old", "method": "POST", "path": "/webhook", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:205
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestSignedTime.func2
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:187
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+=== RUN   TestSignedTime/far_ahead
+2026-12-26T07:06:27.603Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "the request is too old", "method": "POST", "path": "/webhook", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:205
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestSignedTime.func2
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:187
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+=== RUN   TestSignedTime/absurd
+2026-12-26T07:06:27.604Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "the request is too old", "method": "POST", "path": "/webhook", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:205
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestSignedTime.func2
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:187
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+=== RUN   TestSignedTime/new_time_on_an_old_signature
+2026-12-26T07:06:27.605Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "the signature is wrong", "method": "POST", "path": "/webhook", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:205
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestSignedTime.func2
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:187
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+=== RUN   TestSignedTime/time_not_signed
+2026-12-26T07:06:27.606Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "the signature is wrong", "method": "POST", "path": "/webhook", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:205
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestSignedTime.func2
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:187
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+=== RUN   TestSignedTime/no_time
+2026-12-26T07:06:27.607Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "the timestamp is missing", "method": "POST", "path": "/webhook", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:205
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestSignedTime.func2
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:187
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+--- PASS: TestSignedTime (0.01s)
+    --- PASS: TestSignedTime/fresh (0.00s)
+    --- PASS: TestSignedTime/clock_a_little_ahead (0.00s)
+    --- PASS: TestSignedTime/old (0.00s)
+    --- PASS: TestSignedTime/far_ahead (0.00s)
+    --- PASS: TestSignedTime/absurd (0.00s)
+    --- PASS: TestSignedTime/new_time_on_an_old_signature (0.00s)
+    --- PASS: TestSignedTime/time_not_signed (0.00s)
+    --- PASS: TestSignedTime/no_time (0.00s)
+=== RUN   TestOtherMethods
+2026-12-26T07:06:27.609Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "only POST is accepted", "method": "HEAD", "path": "/", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:196
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestOtherMethods
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:206
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+2026-12-26T07:06:27.609Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "only POST is accepted", "method": "PUT", "path": "/", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:196
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestOtherMethods
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:206
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+2026-12-26T07:06:27.609Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "only POST is accepted", "method": "DELETE", "path": "/", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:196
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestOtherMethods
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:206
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+2026-12-26T07:06:27.609Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "only POST is accepted", "method": "OPTIONS", "path": "/", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:196
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestOtherMethods
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:206
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+2026-12-26T07:06:27.610Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "only POST is accepted", "method": "HEAD", "path": "/", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:196
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestOtherMethods
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:206
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+2026-12-26T07:06:27.610Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "only POST is accepted", "method": "PUT", "path": "/", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:196
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestOtherMethods
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:206
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+2026-12-26T07:06:27.610Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "only POST is accepted", "method": "DELETE", "path": "/", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:196
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestOtherMethods
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:206
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+2026-12-26T07:06:27.610Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "only POST is accepted", "method": "OPTIONS", "path": "/", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:196
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestOtherMethods
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:206
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+2026-12-26T07:06:27.610Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "only POST is accepted", "method": "GET", "path": "/", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:196
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestOtherMethods
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:206
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+2026-12-26T07:06:27.611Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "only POST is accepted", "method": "HEAD", "path": "/", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:196
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestOtherMethods
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:206
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+2026-12-26T07:06:27.611Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "only POST is accepted", "method": "PUT", "path": "/", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:196
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestOtherMethods
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:206
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+2026-12-26T07:06:27.611Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "only POST is accepted", "method": "DELETE", "path": "/", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:196
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestOtherMethods
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:206
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+2026-12-26T07:06:27.611Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "only POST is accepted", "method": "OPTIONS", "path": "/", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:196
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestOtherMethods
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:206
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+2026-12-26T07:06:27.611Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "only POST is accepted", "method": "GET", "path": "/", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:196
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestOtherMethods
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:206
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+--- PASS: TestOtherMethods (0.00s)
+=== RUN   TestLargeBody
+2026-12-26T07:06:27.613Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "the body is too large", "method": "POST", "path": "/webhook", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:205
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestLargeBody
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:223
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+2026-12-26T07:06:27.613Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "the body is too large", "method": "POST", "path": "/webhook", "client_ip": "", "report_only": false}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:205
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestLargeBody
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:229
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+--- PASS: TestLargeBody (0.00s)
+=== RUN   TestReportOnly
+2026-12-26T07:06:27.614Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "the signature is missing", "method": "POST", "path": "/webhook", "client_ip": "", "report_only": true}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:205
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestReportOnly
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:236
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+2026-12-26T07:06:27.614Z	WARN	arabybot-python/webhookverify.go:293	webhook refused	{"reason": "the body is too large", "method": "POST", "path": "/webhook", "client_ip": "", "report_only": true}
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).refuse
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:293
+github.com/arabybot/caddy-webhook-verify.(*WebhookVerify).ServeHTTP
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify.go:205
+github.com/arabybot/caddy-webhook-verify.send
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:69
+github.com/arabybot/caddy-webhook-verify.TestReportOnly
+	/home/runner/work/arabybot-python/arabybot-python/webhookverify_test.go:242
+testing.tRunner
+	/opt/hostedtoolcache/go/1.27.5/x64/src/testing/testing.go:2195
+--- PASS: TestReportOnly (0.00s)
+=== RUN   TestKeysFromElsewhere
+--- PASS: TestKeysFromElsewhere (0.00s)
+=== RUN   TestMistakes
+=== RUN   TestMistakes/webhook_verify_{__secret_{env.NOT_SET_ANYWHERE}_}
+{"level":"info","ts":1798268787.619371,"msg":"maxprocs: Leaving GOMAXPROCS=4: CPU quota undefined"}
+{"level":"info","ts":1798268787.6193929,"msg":"GOMEMLIMIT is updated","GOMEMLIMIT":14817031372,"previous":9223372036854775807}
+{"level":"info","ts":1798268787.619404,"msg":"using config from file","file":"/tmp/2139529720"}
+{"level":"info","ts":1798268787.6194148,"msg":"adapted config to JSON","adapter":"caddyfile"}
+{"level":"info","ts":1798268787.6200519,"logger":"admin","msg":"admin endpoint started","address":"localhost:2999","enforce_origin":false,"origins":["//localhost:2999","//[::1]:2999","//127.0.0.1:2999"]}
+{"level":"info","ts":1798268787.6202047,"msg":"autosaved config (load with --resume flag)","file":"/home/runner/.config/caddy/autosave.json"}
+{"level":"info","ts":1798268787.620218,"msg":"serving initial configuration"}
+{"level":"info","ts":1798268788.6182806,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"44092","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268788.6188009,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"44092","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268788.6192942,"logger":"admin.api","msg":"received request","method":"POST","host":"localhost:2999","uri":"/load","remote_ip":"127.0.0.1","remote_port":"44092","headers":{"User-Agent":["Go-http-client/1.1"],"Content-Length":["173"],"Content-Type":["text/caddyfile"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268788.6331146,"logger":"admin","msg":"admin endpoint started","address":"localhost:2999","enforce_origin":false,"origins":["//localhost:2999","//[::1]:2999","//127.0.0.1:2999"]}
+{"level":"info","ts":1798268788.6334426,"logger":"tls.cache.maintenance","msg":"started background certificate maintenance","cache":"0xc0007ba700"}
+{"level":"warn","ts":1798268788.6334944,"logger":"http.auto_https","msg":"server is listening only on the HTTP port, so no automatic HTTPS will be applied to this server","server_name":"srv0","http_port":9080}
+{"level":"info","ts":1798268788.633795,"logger":"http","msg":"servers shutting down; grace period initiated","duration":0.000000001}
+{"level":"info","ts":1798268788.6339226,"logger":"tls.cache.maintenance","msg":"stopped background certificate maintenance","cache":"0xc0007ba700"}
+{"level":"error","ts":1798268788.6340232,"logger":"admin.api","msg":"request error","error":"loading config: loading new config: loading http app module: provision http: server srv0: setting up route handlers: route 0: loading handler modules: position 0: loading module 'subroute': provision http.handlers.subroute: setting up subroutes: route 0: loading handler modules: position 0: loading module 'webhook_verify': provision http.handlers.webhook_verify: secret 1: evaluated placeholder {env.NOT_SET_ANYWHERE} is empty","status_code":400}
+{"level":"info","ts":1798268788.6342895,"msg":"caddytest: config load time took 15.189358ms"}
+{"level":"info","ts":1798268788.6343374,"logger":"admin","msg":"stopped previous server","address":"localhost:2999"}
+=== RUN   TestMistakes/webhook_verify_{__secret_{file./does/not/exist}_}
+{"level":"info","ts":1798268788.6350799,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"44104","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268788.635444,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"44104","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268788.6358743,"logger":"admin.api","msg":"received request","method":"POST","host":"localhost:2999","uri":"/load","remote_ip":"127.0.0.1","remote_port":"44104","headers":{"User-Agent":["Go-http-client/1.1"],"Content-Length":["173"],"Content-Type":["text/caddyfile"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268788.6402118,"logger":"admin","msg":"admin endpoint started","address":"localhost:2999","enforce_origin":false,"origins":["//localhost:2999","//[::1]:2999","//127.0.0.1:2999"]}
+{"level":"warn","ts":1798268788.6405046,"logger":"http.auto_https","msg":"server is listening only on the HTTP port, so no automatic HTTPS will be applied to this server","server_name":"srv0","http_port":9080}
+{"level":"info","ts":1798268788.6405222,"logger":"tls.cache.maintenance","msg":"started background certificate maintenance","cache":"0xc0001a0000"}
+{"level":"error","ts":1798268788.6407435,"msg":"placeholder: failed to read file","file":"/does/not/exist","working_dir":"/home/runner/work/arabybot-python/arabybot-python","error":"open /does/not/exist: no such file or directory"}
+{"level":"info","ts":1798268788.6408222,"logger":"http","msg":"servers shutting down; grace period initiated","duration":0.000000001}
+{"level":"info","ts":1798268788.6409001,"logger":"tls.cache.maintenance","msg":"stopped background certificate maintenance","cache":"0xc0001a0000"}
+{"level":"error","ts":1798268788.640961,"logger":"admin.api","msg":"request error","error":"loading config: loading new config: loading http app module: provision http: server srv0: setting up route handlers: route 0: loading handler modules: position 0: loading module 'subroute': provision http.handlers.subroute: setting up subroutes: route 0: loading handler modules: position 0: loading module 'webhook_verify': provision http.handlers.webhook_verify: secret 1: evaluated placeholder {file./does/not/exist} is empty","status_code":400}
+{"level":"info","ts":1798268788.6411552,"msg":"caddytest: config load time took 5.45734ms"}
+=== RUN   TestMistakes/webhook_verify_{__secret_}
+{"level":"info","ts":1798268788.6414194,"logger":"admin","msg":"stopped previous server","address":"localhost:2999"}
+{"level":"info","ts":1798268788.6419377,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"44112","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268788.6423583,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"44112","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268788.6428125,"logger":"admin.api","msg":"received request","method":"POST","host":"localhost:2999","uri":"/load","remote_ip":"127.0.0.1","remote_port":"44112","headers":{"User-Agent":["Go-http-client/1.1"],"Content-Length":["150"],"Content-Type":["text/caddyfile"],"Accept-Encoding":["gzip"]}}
+{"level":"error","ts":1798268788.643312,"logger":"admin.api","msg":"request error","error":"adapting config using caddyfile adapter: parsing caddyfile tokens for 'webhook_verify': wrong argument count or unexpected line ending after 'secret', at Caddyfile:10","status_code":400}
+{"level":"info","ts":1798268788.6434734,"msg":"caddytest: config load time took 852.584µs"}
+=== RUN   TestMistakes/webhook_verify_{__secret_x__max_size_many_}
+{"level":"info","ts":1798268788.6437924,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"44112","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268788.64411,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"44112","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268788.6445165,"logger":"admin.api","msg":"received request","method":"POST","host":"localhost:2999","uri":"/load","remote_ip":"127.0.0.1","remote_port":"44112","headers":{"Content-Type":["text/caddyfile"],"Accept-Encoding":["gzip"],"User-Agent":["Go-http-client/1.1"],"Content-Length":["167"]}}
+{"level":"error","ts":1798268788.6449199,"logger":"admin.api","msg":"request error","error":"adapting config using caddyfile adapter: parsing caddyfile tokens for 'webhook_verify': max_size must be a size such as 3MiB, not \"many\", at Caddyfile:11","status_code":400}
+{"level":"info","ts":1798268788.6450849,"msg":"caddytest: config load time took 735.281µs"}
+=== RUN   TestMistakes/webhook_verify_{__secret_x__max_size_0_}
+{"level":"info","ts":1798268788.6453488,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"44112","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268788.645662,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"44112","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268788.645977,"logger":"admin.api","msg":"received request","method":"POST","host":"localhost:2999","uri":"/load","remote_ip":"127.0.0.1","remote_port":"44112","headers":{"User-Agent":["Go-http-client/1.1"],"Content-Length":["164"],"Content-Type":["text/caddyfile"],"Accept-Encoding":["gzip"]}}
+{"level":"error","ts":1798268788.6464355,"logger":"admin.api","msg":"request error","error":"adapting config using caddyfile adapter: parsing caddyfile tokens for 'webhook_verify': max_size must be a size such as 3MiB, not \"0\", at Caddyfile:11","status_code":400}
+{"level":"info","ts":1798268788.6465914,"msg":"caddytest: config load time took 741.181µs"}
+=== RUN   TestMistakes/webhook_verify
+{"level":"info","ts":1798268788.6469088,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"44112","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268788.6472373,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"44112","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268788.6476104,"logger":"admin.api","msg":"received request","method":"POST","host":"localhost:2999","uri":"/load","remote_ip":"127.0.0.1","remote_port":"44112","headers":{"Accept-Encoding":["gzip"],"User-Agent":["Go-http-client/1.1"],"Content-Length":["138"],"Content-Type":["text/caddyfile"]}}
+{"level":"info","ts":1798268788.6517181,"logger":"admin","msg":"admin endpoint started","address":"localhost:2999","enforce_origin":false,"origins":["//localhost:2999","//[::1]:2999","//127.0.0.1:2999"]}
+{"level":"warn","ts":1798268788.652047,"logger":"http.auto_https","msg":"server is listening only on the HTTP port, so no automatic HTTPS will be applied to this server","server_name":"srv0","http_port":9080}
+{"level":"info","ts":1798268788.6520796,"logger":"tls.cache.maintenance","msg":"started background certificate maintenance","cache":"0xc0001a0600"}
+{"level":"info","ts":1798268788.6523113,"logger":"http","msg":"servers shutting down; grace period initiated","duration":0.000000001}
+{"level":"info","ts":1798268788.6524172,"logger":"tls.cache.maintenance","msg":"stopped background certificate maintenance","cache":"0xc0001a0600"}
+{"level":"error","ts":1798268788.6525095,"logger":"admin.api","msg":"request error","error":"loading config: loading new config: loading http app module: provision http: server srv0: setting up route handlers: route 0: loading handler modules: position 0: loading module 'subroute': provision http.handlers.subroute: setting up subroutes: route 0: loading handler modules: position 0: loading module 'webhook_verify': http.handlers.webhook_verify: invalid configuration: no secret to check signatures with","status_code":400}
+{"level":"info","ts":1798268788.6526966,"msg":"caddytest: config load time took 5.230412ms"}
+=== RUN   TestMistakes/webhook_verify_stripe_{__secret_x_}
+{"level":"info","ts":1798268788.6530025,"logger":"admin","msg":"stopped previous server","address":"localhost:2999"}
+{"level":"info","ts":1798268788.6534307,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"44118","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268788.6537902,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"44118","headers":{"Accept-Encoding":["gzip"],"User-Agent":["Go-http-client/1.1"]}}
+{"level":"info","ts":1798268788.654224,"logger":"admin.api","msg":"received request","method":"POST","host":"localhost:2999","uri":"/load","remote_ip":"127.0.0.1","remote_port":"44118","headers":{"User-Agent":["Go-http-client/1.1"],"Content-Length":["159"],"Content-Type":["text/caddyfile"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268788.6578481,"logger":"admin","msg":"admin endpoint started","address":"localhost:2999","enforce_origin":false,"origins":["//localhost:2999","//[::1]:2999","//127.0.0.1:2999"]}
+{"level":"warn","ts":1798268788.658147,"logger":"http.auto_https","msg":"server is listening only on the HTTP port, so no automatic HTTPS will be applied to this server","server_name":"srv0","http_port":9080}
+{"level":"info","ts":1798268788.6581712,"logger":"tls.cache.maintenance","msg":"started background certificate maintenance","cache":"0xc000724800"}
+{"level":"info","ts":1798268788.658429,"logger":"http","msg":"servers shutting down; grace period initiated","duration":0.000000001}
+{"level":"info","ts":1798268788.6585104,"logger":"tls.cache.maintenance","msg":"stopped background certificate maintenance","cache":"0xc000724800"}
+{"level":"error","ts":1798268788.658594,"logger":"admin.api","msg":"request error","error":"loading config: loading new config: loading http app module: provision http: server srv0: setting up route handlers: route 0: loading handler modules: position 0: loading module 'subroute': provision http.handlers.subroute: setting up subroutes: route 0: loading handler modules: position 0: loading module 'webhook_verify': provision http.handlers.webhook_verify: provider must be meta, github or arabybot, not \"stripe\"","status_code":400}
+{"level":"info","ts":1798268788.6587722,"msg":"caddytest: config load time took 4.731038ms"}
+=== RUN   TestMistakes/webhook_verify_{__secret_{nothing.known}_}
+{"level":"info","ts":1798268788.6591458,"logger":"admin","msg":"stopped previous server","address":"localhost:2999"}
+{"level":"info","ts":1798268788.6594334,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"44126","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268788.6597834,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"44126","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268788.6601906,"logger":"admin.api","msg":"received request","method":"POST","host":"localhost:2999","uri":"/load","remote_ip":"127.0.0.1","remote_port":"44126","headers":{"User-Agent":["Go-http-client/1.1"],"Content-Length":["166"],"Content-Type":["text/caddyfile"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268788.6644962,"logger":"admin","msg":"admin endpoint started","address":"localhost:2999","enforce_origin":false,"origins":["//127.0.0.1:2999","//localhost:2999","//[::1]:2999"]}
+{"level":"info","ts":1798268788.6647048,"logger":"tls.cache.maintenance","msg":"started background certificate maintenance","cache":"0xc000725200"}
+{"level":"warn","ts":1798268788.6647549,"logger":"http.auto_https","msg":"server is listening only on the HTTP port, so no automatic HTTPS will be applied to this server","server_name":"srv0","http_port":9080}
+{"level":"info","ts":1798268788.6649942,"logger":"http","msg":"servers shutting down; grace period initiated","duration":0.000000001}
+{"level":"info","ts":1798268788.6650882,"logger":"tls.cache.maintenance","msg":"stopped background certificate maintenance","cache":"0xc000725200"}
+{"level":"error","ts":1798268788.6651924,"logger":"admin.api","msg":"request error","error":"loading config: loading new config: loading http app module: provision http: server srv0: setting up route handlers: route 0: loading handler modules: position 0: loading module 'subroute': provision http.handlers.subroute: setting up subroutes: route 0: loading handler modules: position 0: loading module 'webhook_verify': provision http.handlers.webhook_verify: secret 1: unrecognized placeholder {nothing.known}","status_code":400}
+{"level":"info","ts":1798268788.6653728,"msg":"caddytest: config load time took 5.344654ms"}
+=== RUN   TestMistakes/webhook_verify_github_{__secret_x__verify_token_y_}
+{"level":"info","ts":1798268788.6658025,"logger":"admin","msg":"stopped previous server","address":"localhost:2999"}
+{"level":"info","ts":1798268788.6660314,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"44140","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268788.666371,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"44140","headers":{"Accept-Encoding":["gzip"],"User-Agent":["Go-http-client/1.1"]}}
+{"level":"info","ts":1798268788.6667812,"logger":"admin.api","msg":"received request","method":"POST","host":"localhost:2999","uri":"/load","remote_ip":"127.0.0.1","remote_port":"44140","headers":{"User-Agent":["Go-http-client/1.1"],"Content-Length":["175"],"Content-Type":["text/caddyfile"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268788.6702876,"logger":"admin","msg":"admin endpoint started","address":"localhost:2999","enforce_origin":false,"origins":["//localhost:2999","//[::1]:2999","//127.0.0.1:2999"]}
+{"level":"info","ts":1798268788.6705098,"logger":"tls.cache.maintenance","msg":"started background certificate maintenance","cache":"0xc00086cc80"}
+{"level":"warn","ts":1798268788.6705537,"logger":"http.auto_https","msg":"server is listening only on the HTTP port, so no automatic HTTPS will be applied to this server","server_name":"srv0","http_port":9080}
+{"level":"info","ts":1798268788.6708715,"logger":"http","msg":"servers shutting down; grace period initiated","duration":0.000000001}
+{"level":"info","ts":1798268788.6709428,"logger":"tls.cache.maintenance","msg":"stopped background certificate maintenance","cache":"0xc00086cc80"}
+{"level":"error","ts":1798268788.6710205,"logger":"admin.api","msg":"request error","error":"loading config: loading new config: loading http app module: provision http: server srv0: setting up route handlers: route 0: loading handler modules: position 0: loading module 'subroute': provision http.handlers.subroute: setting up subroutes: route 0: loading handler modules: position 0: loading module 'webhook_verify': http.handlers.webhook_verify: invalid configuration: verify_token is only for meta, not for github","status_code":400}
+{"level":"info","ts":1798268788.6712065,"msg":"caddytest: config load time took 4.599328ms"}
+=== RUN   TestMistakes/webhook_verify_{__secret_x__verify_token_{env.NOT_SET}_}
+{"level":"info","ts":1798268788.6715152,"logger":"admin","msg":"stopped previous server","address":"localhost:2999"}
+{"level":"info","ts":1798268788.6718152,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"44144","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268788.6721783,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"44144","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268788.6725578,"logger":"admin.api","msg":"received request","method":"POST","host":"localhost:2999","uri":"/load","remote_ip":"127.0.0.1","remote_port":"44144","headers":{"Content-Type":["text/caddyfile"],"Accept-Encoding":["gzip"],"User-Agent":["Go-http-client/1.1"],"Content-Length":["180"]}}
+{"level":"info","ts":1798268788.6768963,"logger":"admin","msg":"admin endpoint started","address":"localhost:2999","enforce_origin":false,"origins":["//127.0.0.1:2999","//localhost:2999","//[::1]:2999"]}
+{"level":"info","ts":1798268788.6771405,"logger":"tls.cache.maintenance","msg":"started background certificate maintenance","cache":"0xc00086d200"}
+{"level":"warn","ts":1798268788.6771865,"logger":"http.auto_https","msg":"server is listening only on the HTTP port, so no automatic HTTPS will be applied to this server","server_name":"srv0","http_port":9080}
+{"level":"info","ts":1798268788.6774876,"logger":"http","msg":"servers shutting down; grace period initiated","duration":0.000000001}
+{"level":"info","ts":1798268788.6775703,"logger":"tls.cache.maintenance","msg":"stopped background certificate maintenance","cache":"0xc00086d200"}
+{"level":"error","ts":1798268788.6776364,"logger":"admin.api","msg":"request error","error":"loading config: loading new config: loading http app module: provision http: server srv0: setting up route handlers: route 0: loading handler modules: position 0: loading module 'subroute': provision http.handlers.subroute: setting up subroutes: route 0: loading handler modules: position 0: loading module 'webhook_verify': provision http.handlers.webhook_verify: verify_token: evaluated placeholder {env.NOT_SET} is empty","status_code":400}
+{"level":"info","ts":1798268788.6777935,"msg":"caddytest: config load time took 5.404161ms"}
+=== RUN   TestMistakes/webhook_verify_{__secret_x__max_age_soon_}
+{"level":"info","ts":1798268788.6782002,"logger":"admin","msg":"stopped previous server","address":"localhost:2999"}
+{"level":"info","ts":1798268788.6784298,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"44150","headers":{"Accept-Encoding":["gzip"],"User-Agent":["Go-http-client/1.1"]}}
+{"level":"info","ts":1798268788.678754,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"44150","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268788.6791353,"logger":"admin.api","msg":"received request","method":"POST","host":"localhost:2999","uri":"/load","remote_ip":"127.0.0.1","remote_port":"44150","headers":{"Content-Type":["text/caddyfile"],"Accept-Encoding":["gzip"],"User-Agent":["Go-http-client/1.1"],"Content-Length":["166"]}}
+{"level":"error","ts":1798268788.6795716,"logger":"admin.api","msg":"request error","error":"adapting config using caddyfile adapter: parsing caddyfile tokens for 'webhook_verify': max_age must be a time such as 5m, not \"soon\", at Caddyfile:11","status_code":400}
+{"level":"info","ts":1798268788.6797233,"msg":"caddytest: config load time took 743.094µs"}
+=== RUN   TestMistakes/webhook_verify_{__secret_x__reportonly_}
+{"level":"info","ts":1798268788.6800108,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"44150","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268788.6803355,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"44150","headers":{"Accept-Encoding":["gzip"],"User-Agent":["Go-http-client/1.1"]}}
+{"level":"info","ts":1798268788.6807125,"logger":"admin.api","msg":"received request","method":"POST","host":"localhost:2999","uri":"/load","remote_ip":"127.0.0.1","remote_port":"44150","headers":{"User-Agent":["Go-http-client/1.1"],"Content-Length":["164"],"Content-Type":["text/caddyfile"],"Accept-Encoding":["gzip"]}}
+{"level":"error","ts":1798268788.681165,"logger":"admin.api","msg":"request error","error":"adapting config using caddyfile adapter: parsing caddyfile tokens for 'webhook_verify': webhook_verify does not know \"reportonly\", at Caddyfile:11","status_code":400}
+{"level":"info","ts":1798268788.681311,"msg":"caddytest: config load time took 768.54µs"}
+=== RUN   TestMistakes/webhook_verify_meta_github_{__secret_x_}
+{"level":"info","ts":1798268788.6815724,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"44150","headers":{"Accept-Encoding":["gzip"],"User-Agent":["Go-http-client/1.1"]}}
+{"level":"info","ts":1798268788.681856,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"44150","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268788.6822016,"logger":"admin.api","msg":"received request","method":"POST","host":"localhost:2999","uri":"/load","remote_ip":"127.0.0.1","remote_port":"44150","headers":{"User-Agent":["Go-http-client/1.1"],"Content-Length":["164"],"Content-Type":["text/caddyfile"],"Accept-Encoding":["gzip"]}}
+{"level":"error","ts":1798268788.6826158,"logger":"admin.api","msg":"request error","error":"adapting config using caddyfile adapter: parsing caddyfile tokens for 'webhook_verify': wrong argument count or unexpected line ending after 'github', at Caddyfile:9","status_code":400}
+{"level":"info","ts":1798268788.682777,"msg":"caddytest: config load time took 722.21µs"}
+--- PASS: TestMistakes (1.07s)
+    --- PASS: TestMistakes/webhook_verify_{__secret_{env.NOT_SET_ANYWHERE}_} (1.02s)
+    --- PASS: TestMistakes/webhook_verify_{__secret_{file./does/not/exist}_} (0.01s)
+    --- PASS: TestMistakes/webhook_verify_{__secret_} (0.00s)
+    --- PASS: TestMistakes/webhook_verify_{__secret_x__max_size_many_} (0.00s)
+    --- PASS: TestMistakes/webhook_verify_{__secret_x__max_size_0_} (0.00s)
+    --- PASS: TestMistakes/webhook_verify (0.01s)
+    --- PASS: TestMistakes/webhook_verify_stripe_{__secret_x_} (0.01s)
+    --- PASS: TestMistakes/webhook_verify_{__secret_{nothing.known}_} (0.01s)
+    --- PASS: TestMistakes/webhook_verify_github_{__secret_x__verify_token_y_} (0.01s)
+    --- PASS: TestMistakes/webhook_verify_{__secret_x__verify_token_{env.NOT_SET}_} (0.01s)
+    --- PASS: TestMistakes/webhook_verify_{__secret_x__max_age_soon_} (0.00s)
+    --- PASS: TestMistakes/webhook_verify_{__secret_x__reportonly_} (0.00s)
+    --- PASS: TestMistakes/webhook_verify_meta_github_{__secret_x_} (0.00s)
+=== RUN   TestInCaddy
+{"level":"info","ts":1798268788.6832275,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"44150","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268788.6835396,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"44150","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268788.683904,"logger":"admin.api","msg":"received request","method":"POST","host":"localhost:2999","uri":"/load","remote_ip":"127.0.0.1","remote_port":"44150","headers":{"Content-Type":["text/caddyfile"],"Accept-Encoding":["gzip"],"User-Agent":["Go-http-client/1.1"],"Content-Length":["411"]}}
+{"level":"info","ts":1798268788.6903737,"logger":"admin","msg":"admin endpoint started","address":"localhost:2999","enforce_origin":false,"origins":["//[::1]:2999","//127.0.0.1:2999","//localhost:2999"]}
+{"level":"info","ts":1798268788.6906967,"logger":"tls.cache.maintenance","msg":"started background certificate maintenance","cache":"0xc0000e7b00"}
+{"level":"warn","ts":1798268788.6907268,"logger":"http.auto_https","msg":"server is listening only on the HTTP port, so no automatic HTTPS will be applied to this server","server_name":"srv0","http_port":9080}
+{"level":"warn","ts":1798268788.6918302,"logger":"http","msg":"HTTP/2 skipped because it requires TLS","network":"tcp","addr":":9080"}
+{"level":"warn","ts":1798268788.69185,"logger":"http","msg":"HTTP/3 skipped because it requires TLS","network":"tcp","addr":":9080"}
+{"level":"info","ts":1798268788.6918626,"logger":"http.log","msg":"server running","name":"srv0","protocols":["h1","h2","h3"]}
+{"level":"info","ts":1798268788.6918986,"logger":"pki.ca.local","msg":"root certificate trust store installation disabled; unconfigured clients may show warnings","path":"storage:pki/authorities/local/root.crt"}
+{"level":"info","ts":1798268788.692024,"msg":"autosaved config (load with --resume flag)","file":"/home/runner/.config/caddy/autosave.json"}
+{"level":"info","ts":1798268788.6920705,"logger":"admin.api","msg":"load complete"}
+{"level":"info","ts":1798268788.6922631,"msg":"caddytest: config load time took 8.495451ms"}
+{"level":"info","ts":1798268788.6924498,"logger":"tls","msg":"cleaning storage unit","storage":"FileStorage:/home/runner/.local/share/caddy"}
+{"level":"info","ts":1798268788.6928134,"logger":"tls","msg":"finished cleaning storage units"}
+{"level":"info","ts":1798268788.6941745,"logger":"admin","msg":"stopped previous server","address":"localhost:2999"}
+{"level":"info","ts":1798268788.695873,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"44166","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268788.6968377,"msg":"caddytest: redirecting the dialer from localhost:9080 to 127.0.0.1:9080"}
+{"level":"warn","ts":1798268788.6987922,"logger":"http.handlers.webhook_verify","msg":"webhook refused","reason":"the signature is wrong","method":"POST","path":"/webhook/whatsapp","client_ip":"127.0.0.1","report_only":false}
+{"level":"warn","ts":1798268788.6991992,"logger":"http.handlers.webhook_verify","msg":"webhook refused","reason":"the signature is missing","method":"POST","path":"/webhook/whatsapp/","client_ip":"127.0.0.1","report_only":false}
+{"level":"warn","ts":1798268788.699559,"logger":"http.handlers.webhook_verify","msg":"webhook refused","reason":"the signature is missing","method":"POST","path":"//webhook//WhatsApp","client_ip":"127.0.0.1","report_only":false}
+{"level":"warn","ts":1798268788.699858,"logger":"http.handlers.webhook_verify","msg":"webhook refused","reason":"only POST is accepted","method":"PUT","path":"/webhook/whatsapp","client_ip":"127.0.0.1","report_only":false}
+{"level":"warn","ts":1798268788.7004385,"logger":"http.handlers.webhook_verify","msg":"webhook refused","reason":"the verify token is different","method":"GET","path":"/webhook/whatsapp","client_ip":"127.0.0.1","report_only":false}
+--- PASS: TestInCaddy (0.02s)
+=== RUN   TestAdapt
+    webhookverify_test.go:345: warning: Caddyfile:5: : Caddyfile input is not formatted; run 'caddy fmt --overwrite' to fix inconsistencies
+--- PASS: TestAdapt (0.00s)
+PASS
+ok  	github.com/arabybot/caddy-webhook-verify	2.239s
+exit 0

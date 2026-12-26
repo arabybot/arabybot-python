@@ -1,0 +1,40 @@
+ok    signed: the application got it, verified: meta [200]
+ok    no signature:  [401]
+ok    a slash at the end:  [401]
+ok    changed body:  [401]
+ok    a made-up mark:  [401]
+ok    4 MB:  [413]
+ok    confirmation: 1158201444 [200]
+ok    wrong token:  [403]
+"logger":"http.handlers.webhook_verify","msg":"webhook refused","reason":"the signature is missing","method":"POST","path":"/webhook/whatsapp","client_ip":"127.0.0.1","report_only":false}
+"logger":"http.handlers.webhook_verify","msg":"webhook refused","reason":"the signature is missing","method":"POST","path":"/webhook/whatsapp/","client_ip":"127.0.0.1","report_only":false}
+"logger":"http.handlers.webhook_verify","msg":"webhook refused","reason":"the signature is wrong","method":"POST","path":"/webhook/whatsapp","client_ip":"127.0.0.1","report_only":false}
+ok    no key: {"level":"error","ts":1798268838.6483963,"msg":"loading http app module: provision http: server srv0: setting up route handlers: route 0: loading handler modules: position 0: loading module 'webhook_verify': provision http.handlers.webhook_verify: secret 1: evaluated placeholder {env.META_APP_SECRET} is empty"}
+exit 0
+ok   caddyfile 0 
+ok   dockerfile 1 
+ok     it has the module 
+ok   caddyfile 2 
+ok   json 3 
+readme 0
+the application got it, verified: 
+{"level":"warn","ts":1798268908.5820756,"logger":"http.handlers.webhook_verify","msg":"webhook refused","reason":"the signature is wrong","method":"POST","path":"/webhook/whatsapp","client_ip":"127.0.0.1","report_only":true}
+  {
+  	admin off
+  	auto_https off
+  }
+  
+  :8000 {
+  	webhook_verify /webhook/whatsapp* meta {
+  		secret {env.META_APP_SECRET}
+  		verify_token {env.META_VERIFY_TOKEN}
+  	}
+  	reverse_proxy 127.0.0.1:8001
+  }
+  
+  # Stands in for your application: it says what reached it.
+  :8001 {
+  	respond "the application got it, verified: {header.X-Webhook-Verified}"
+  }
+  
+exit 0
