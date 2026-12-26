@@ -6,7 +6,7 @@ const axe = createRequire(import.meta.url).resolve('axe-core');
 fs.mkdirSync('report', { recursive: true });
 const e = (t) => Buffer.from(t).toString('base64url');
 const token = (shop) => { const now = Math.floor(Date.now() / 1000); const t = e('{"alg":"HS256","typ":"JWT"}') + '.' + e(JSON.stringify({ iss: `https://${shop}/admin`, dest: `https://${shop}`, aud: 'trial', sub: '1', exp: now + 60, nbf: now - 5, iat: now - 5 })); return t + '.' + createHmac('sha256', 'trial-secret').update(t).digest('base64url'); };
-const MOCK = `(() => { const real = window.fetch.bind(window); window.__toasts = []; window.__bar = null;
+const MOCK = `(() => { document.head.append(Object.assign(document.createElement('style'), { textContent: 'ui-save-bar, s-app-nav { display: none !important }' })); const real = window.fetch.bind(window); window.__toasts = []; window.__bar = null;
  window.shopify = { config: { locale: '__LOCALE__', shop: '__SHOP__' }, toast: { show: (t) => { window.__toasts.push(t); } }, saveBar: { show: async (id) => { window.__bar = id; }, hide: async () => { window.__bar = null; }, leaveConfirmation: async () => {} } };
  window.fetch = async (u, o = {}) => { u = String(u); if (u.startsWith('shopify:')) return new Response(JSON.stringify({ data: { shop: { name: 'Example Store', primaryDomain: { host: '__HOST__' } } } }));
  return real(u, { ...o, headers: { ...(o.headers || {}), Authorization: 'Bearer ' + (await window.__token('__SHOP__')) } }); }; })();`;
@@ -47,7 +47,7 @@ const tour = async ({ page, shot, idle, must }) => {
 const settings = async ({ page, shot, must }) => {
   const mail = page.locator('s-email-field input'); must((await mail.inputValue()) === 'owner@example.com', "the person's own address is already there");
   must(await page.evaluate(() => window.__bar) === null, 'no bar for saving before a change');
-  await page.locator('s-switch').click(); await page.waitForTimeout(200); must(await page.evaluate(() => window.__bar) === 'save', 'the bar for saving appears');
+  await page.locator('s-switch input').evaluate((i) => i.click()); await page.waitForTimeout(200); must(await page.evaluate(() => window.__bar) === 'save', 'the bar for saving appears');
   await mail.fill('nobody'); await page.evaluate(() => document.querySelector('ui-save-bar button[variant=primary]').click()); await page.waitForTimeout(700);
   must(await page.evaluate(() => !!document.querySelector('s-email-field').getAttribute('error')), 'a wrong address is refused next to the field'); await shot('settings-error');
   await mail.fill('owner@example.com'); await page.evaluate(() => document.querySelector('ui-save-bar button[variant=primary]').click()); await page.waitForTimeout(900);

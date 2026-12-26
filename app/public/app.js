@@ -120,7 +120,7 @@
     if (done.length === 0) return h('s-section', { heading: ui.none_yet }, h('s-spinner', { accessibilityLabel: ui.checking }));
     const level = worst(done);
     if (RANK[level] < 3) return h('s-section', { heading: ui.all_good }, h('s-paragraph', {}, ui.all_good_text));
-    const list = done.filter((one) => RANK[one.result.level] >= 3);
+    const list = done.filter((one) => RANK[one.result.level] >= 3).sort((a, b) => RANK[b.result.level] - RANK[a.result.level]);
     return h(
       's-section',
       { heading: level === 'bad' ? ui.some_bad : ui.some_warn },
@@ -185,6 +185,7 @@
       button.setAttribute('loading', '');
       try {
         const data = await call('add', { name: field.value });
+        field.value = '';
         take(data);
         draw();
         look(data.name);
@@ -272,7 +273,7 @@
     return h('s-stack', { gap: 'base' }, field, h('s-stack', { direction: 'inline' }, button));
   };
 
-  const when = (seconds) => new Intl.DateTimeFormat(state.language === 'ar' ? 'ar-EG-u-nu-latn' : state.language, { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(seconds * 1000));
+  const when = (seconds) => new Intl.DateTimeFormat({ ar: 'ar-EG-u-nu-latn', en: 'en-GB', fr: 'fr' }[state.language], { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(seconds * 1000));
 
   const domain = (one) => {
     const busy = looking.has(one.name);
@@ -328,7 +329,7 @@
     const before = { language: state.chosen || 'auto', on: state.alerts.on, email: state.alerts.email || suggest };
     const language = h(
       's-select',
-      { label: ui.language, name: 'language', details: ui.language_text, value: before.language },
+      { label: ui.language, labelAccessibilityVisibility: 'exclusive', name: 'language', details: ui.language_text, value: before.language },
       h('s-option', { value: 'auto' }, ui.language_admin),
       h('s-option', { value: 'en' }, 'English'),
       h('s-option', { value: 'ar' }, 'العربية'),
@@ -337,8 +338,8 @@
     const on = h('s-switch', { label: ui.alerts_on, name: 'alerts', details: ui.alerts_text, checked: before.on });
     const email = h('s-email-field', { label: ui.alerts_to, name: 'email', value: before.email, autocomplete: 'email' });
     const note = state.alerts.on && !state.alerts.confirmed;
-    const save = h('button', { variant: 'primary' });
-    const discard = h('button');
+    const save = h('button', { variant: 'primary' }, ui.save);
+    const discard = h('button', {}, ui.discard);
     const bar = h('ui-save-bar', { id: 'save' }, save, discard);
     const now = () => ({ language: language.value, on: Boolean(on.checked), email: (email.value || '').trim() });
     const changed = () => {

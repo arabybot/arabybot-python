@@ -59,6 +59,7 @@ return [
         'retry' => 'Try again',
         'bad_date' => 'Choose the end date shown by the company you bought the domain from',
         'settings' => 'Settings', 'language' => 'Language', 'language_text' => 'Used in the app and in its messages.', 'language_admin' => 'Same as Shopify admin', 'other' => 'Not connected to this store', 'step_1' => 'Watch your domain', 'step_2' => 'Turn on email alerts', 'setup' => 'Set up alerts', 'alerts_off' => 'Email alerts are off', 'alerts_off_text' => 'Turn them on to hear about an end date or a problem without opening the app.', 'alerts_wait' => 'Waiting for the button in our message to {email}', 'alerts_go' => 'Alerts go to {email}', 'send_again' => 'Send the message again', 'preview' => 'What an alert looks like', 'found_n' => '{n} to look at', 'none_yet' => 'Checking your domain',
+        'save' => 'Save', 'discard' => 'Discard',
         'title' => 'Domain Watch', 'domains' => 'Domains', 'domain' => 'Domain', 'state' => 'State', 'ends' => 'Registration ends', 'certificate' => 'Certificate', 'email' => 'Email', 'details' => 'Details',
         'ok' => 'Good', 'info' => 'Note', 'unknown' => 'No answer yet', 'warn' => 'Look at this', 'bad' => 'Fix now', 'checking' => 'Checking', 'not_published' => 'Not published', 'days_left' => 'Time left: {left}',
         'all_good' => 'Your domains are fine', 'all_good_text' => 'Nothing needs your attention today.', 'some_bad' => 'Something needs fixing', 'some_warn' => 'Something to look at', 'open' => 'Open {name}',
