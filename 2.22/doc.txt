@@ -1,0 +1,140 @@
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/ansible/_internal/_ssh/_ssh_agent.py:17: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+[WARNING]: arabybot.notify.* was not found
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/ansible/_internal/_ssh/_ssh_agent.py:17: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+> CALLBACK [1marabybot.notify.whatsapp[0m (/home/runner/work/arabybot-python/arabybot-python/ansible_collections/arabybot/notify/plugins/callback/whatsapp.py)
+
+  When a playbook ends and a host failed or could not be reached,
+  every phone gets one message. It names the playbook, the hosts, the
+  task that stopped them and the reason. A hundred failed hosts are
+  still one message.
+  Errors that the playbook ignored or rescued are no failure, and a
+  run in check mode sends nothing.
+  The message goes out from your own WhatsApp Business number, through
+  ArabyBot, with a template that Meta approved.
+  A message that cannot be sent is a warning. It never changes how the
+  playbook ends.
+
+[1mOPTIONS[0m (red indicates it is required):
+
+   api_key  The send key of the ArabyBot account. It begins with
+            `abk_'.
+            Required if `api_key_file' is not set.
+        set_via:
+          env:
+          - name: ARABYBOT_KEY
+          ini:
+          - key: api_key
+            section: callback_arabybot_whatsapp
+        default: null
+        type: str
+
+   api_key_file  A file that holds the send key and nothing else.
+                 Better than `api_key' when `ansible.cfg' is in a
+                 repository.
+        set_via:
+          env:
+          - name: ARABYBOT_KEY_FILE
+          ini:
+          - key: api_key_file
+            section: callback_arabybot_whatsapp
+        default: null
+        type: path
+
+   api_url  Address of the API. Only a test needs another one.
+        set_via:
+          env:
+          - name: ARABYBOT_API_URL
+          ini:
+          - key: api_url
+            section: callback_arabybot_whatsapp
+        default: https://app.arabybot.com/api/v1/messages/template
+        type: str
+
+   language  Language of the template, such as `en' or `ar'.
+        set_via:
+          env:
+          - name: ARABYBOT_LANGUAGE
+          ini:
+          - key: language
+            section: callback_arabybot_whatsapp
+        default: en
+        type: str
+
+   [1mphones[0m  Who gets the message. Phone numbers with their country
+           codes, digits only, such as `201001234567'.
+        set_via:
+          env:
+          - name: ARABYBOT_PHONES
+          ini:
+          - key: phones
+            section: callback_arabybot_whatsapp
+        elements: str
+        type: list
+
+   reason  Whether the message holds the error text of the task.
+           Switch it off when your error texts may hold secrets.
+           The text of a task with `no_log' is never sent.
+        set_via:
+          env:
+          - name: ARABYBOT_REASON
+          ini:
+          - key: reason
+            section: callback_arabybot_whatsapp
+        default: true
+        type: bool
+
+   send_on  When to send. `always' also tells about the runs that went
+            well.
+        set_via:
+          env:
+          - name: ARABYBOT_SEND_ON
+          ini:
+          - key: send_on
+            section: callback_arabybot_whatsapp
+        choices: [failure, always]
+        default: failure
+        type: str
+
+   sender  The number to send from, when the account has more than
+           one.
+        set_via:
+          env:
+          - name: ARABYBOT_SENDER
+          ini:
+          - key: sender
+            section: callback_arabybot_whatsapp
+        default: null
+        type: str
+
+   [1mtemplate[0m  Name of the approved template.
+        set_via:
+          env:
+          - name: ARABYBOT_TEMPLATE
+          ini:
+          - key: template
+            section: callback_arabybot_whatsapp
+        type: str
+
+[1mREQUIREMENTS:[0m  An ArabyBot account with a connected number and a
+        send key., An approved template whose text has
+        two variables, the headline and the details.
+
+
+[1mAUTHOR[0m: ArabyBot (@arabybot) <support@arabybot.com>
+
+[1mNAME[0m: whatsapp
+
+[1mTYPE[0m: notification
+
+[1mEXAMPLES:[0m
+ansible.cfg: |
+  [defaults]
+  callbacks_enabled = arabybot.notify.whatsapp
+
+  [callback_arabybot_whatsapp]
+  api_key_file = ~/.arabybot.key
+  phones = 201001234567, 966501234567
+  template = server_alert
+

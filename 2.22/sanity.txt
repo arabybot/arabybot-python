@@ -1,0 +1,129 @@
+v2.22-9: Pulling from ansible/default-test-container
+0247773c9999: Pulling fs layer
+f2ecb0082c03: Pulling fs layer
+021669f77693: Pulling fs layer
+28aab20c677c: Pulling fs layer
+7d0f95db4f0c: Pulling fs layer
+864b54e7c251: Pulling fs layer
+cd8a9ed52588: Pulling fs layer
+7c44b880b11b: Pulling fs layer
+8e57b91732c8: Pulling fs layer
+30bdf30023c6: Pulling fs layer
+1222218bcec9: Pulling fs layer
+de313672a012: Pulling fs layer
+65da7531be24: Pulling fs layer
+d78fb97dfe4a: Pulling fs layer
+4744aa6a171e: Pulling fs layer
+f55cfdc8e579: Pulling fs layer
+46432d13aee1: Pulling fs layer
+cd549610a5dc: Pulling fs layer
+b10d9cb539ad: Pulling fs layer
+b38686886074: Pulling fs layer
+f6b6b4d0b595: Pulling fs layer
+30bdf30023c6: Download complete
+f55cfdc8e579: Download complete
+f6b6b4d0b595: Download complete
+021669f77693: Download complete
+28aab20c677c: Download complete
+8e57b91732c8: Download complete
+65da7531be24: Download complete
+1222218bcec9: Download complete
+de313672a012: Download complete
+7c44b880b11b: Download complete
+46432d13aee1: Download complete
+b38686886074: Download complete
+864b54e7c251: Download complete
+d78fb97dfe4a: Download complete
+cd8a9ed52588: Download complete
+f2ecb0082c03: Download complete
+0247773c9999: Download complete
+cd549610a5dc: Download complete
+b10d9cb539ad: Download complete
+021669f77693: Pull complete
+28aab20c677c: Pull complete
+f2ecb0082c03: Pull complete
+7d0f95db4f0c: Download complete
+4744aa6a171e: Download complete
+65da7531be24: Pull complete
+1222218bcec9: Pull complete
+864b54e7c251: Pull complete
+7d0f95db4f0c: Pull complete
+7c44b880b11b: Pull complete
+4744aa6a171e: Pull complete
+f6b6b4d0b595: Pull complete
+46432d13aee1: Pull complete
+b10d9cb539ad: Pull complete
+30bdf30023c6: Pull complete
+f55cfdc8e579: Pull complete
+8e57b91732c8: Pull complete
+de313672a012: Pull complete
+d78fb97dfe4a: Pull complete
+cd8a9ed52588: Pull complete
+b38686886074: Pull complete
+cd549610a5dc: Pull complete
+0247773c9999: Pull complete
+Digest: sha256:9fabb237384a4faca9dc6bdf3647a224eacf318768986677118a506b4b35f1d6
+Status: Downloaded newer image for quay.io/ansible/default-test-container:v2.22-9
+quay.io/ansible/default-test-container:v2.22-9
+3.6.0: Pulling from ansible/ansible-test-utility-container
+7aa3467e83db: Pulling fs layer
+f98470dd7d77: Pulling fs layer
+610f5065cf69: Pulling fs layer
+3216201a049d: Pulling fs layer
+3216201a049d: Download complete
+7aa3467e83db: Download complete
+610f5065cf69: Download complete
+f98470dd7d77: Download complete
+7aa3467e83db: Pull complete
+610f5065cf69: Pull complete
+f98470dd7d77: Pull complete
+3216201a049d: Pull complete
+Digest: sha256:35be34242c3029a3cf95edaffa71433d35fb00b6fd2ec6870ecc4a297153a247
+Status: Downloaded newer image for quay.io/ansible/ansible-test-utility-container:3.6.0
+quay.io/ansible/ansible-test-utility-container:3.6.0
+Starting new "ansible-test-controller-BdfU1k7R" container.
+Adding "ansible-test-controller-BdfU1k7R" to container database.
+Bootstrapping Python 3.9 at: /usr/bin/python3.9
+Bootstrapping Python 3.10 at: /usr/bin/python3.10
+Bootstrapping Python 3.11 at: /usr/bin/python3.11
+Bootstrapping Python 3.12 at: /usr/bin/python3.12
+Bootstrapping Python 3.13 at: /usr/bin/python3.13
+Bootstrapping Python 3.14 at: /usr/bin/python3.14
+Bootstrapping Python 3.15 at: /usr/bin/python3.15
+Detected PowerShell 7.6 at: /usr/local/bin/pwsh7.6
+Running sanity test "action-plugin-docs"
+Running sanity test "ansible-doc"
+Running sanity test "changelog"
+Running sanity test "compile" on Python 3.9
+Running sanity test "compile" on Python 3.10
+Running sanity test "compile" on Python 3.11
+Running sanity test "compile" on Python 3.12
+Running sanity test "compile" on Python 3.13
+Running sanity test "compile" on Python 3.14
+Running sanity test "compile" on Python 3.15
+Running sanity test "empty-init"
+Running sanity test "ignores"
+Running sanity test "import" on Python 3.9
+Running sanity test "import" on Python 3.10
+Running sanity test "import" on Python 3.11
+Running sanity test "import" on Python 3.12
+Running sanity test "import" on Python 3.13
+Running sanity test "import" on Python 3.14
+Running sanity test "import" on Python 3.15
+Running sanity test "line-endings"
+Running sanity test "no-assert"
+Running sanity test "no-get-exception"
+Running sanity test "no-illegal-filenames"
+Running sanity test "no-smart-quotes"
+Running sanity test "pep8"
+Running sanity test "pslint"
+Running sanity test "pylint"
+Running sanity test "replace-urlopen"
+Running sanity test "runtime-metadata"
+Running sanity test "shebang"
+Running sanity test "shellcheck"
+Running sanity test "symlinks"
+Running sanity test "use-argspec-type-path"
+Running sanity test "use-compat-six"
+Running sanity test "validate-modules"
+Running sanity test "yamllint"

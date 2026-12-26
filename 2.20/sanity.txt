@@ -1,0 +1,117 @@
+v2.20-4: Pulling from ansible/default-test-container
+a1660085a9e0: Pulling fs layer
+90104dfb5e89: Pulling fs layer
+716b3d7b9cc0: Pulling fs layer
+3d57365facf1: Pulling fs layer
+4d42f79398cc: Pulling fs layer
+e7fea7d6228c: Pulling fs layer
+b0d38ae5b627: Pulling fs layer
+548e1b6a710a: Pulling fs layer
+446aec08dffe: Pulling fs layer
+dc07ed36731a: Pulling fs layer
+4d1dd07107bc: Pulling fs layer
+129b0918e330: Pulling fs layer
+221cdfc9d998: Pulling fs layer
+00da5ffe1fe7: Pulling fs layer
+3bc8ecfadfd5: Pulling fs layer
+a2e86d54cd61: Pulling fs layer
+5010f8109696: Pulling fs layer
+82717b1232a6: Pulling fs layer
+c547a488a755: Pulling fs layer
+95700e14ef13: Pulling fs layer
+716b3d7b9cc0: Download complete
+3d57365facf1: Download complete
+4d1dd07107bc: Download complete
+129b0918e330: Download complete
+e7fea7d6228c: Download complete
+b0d38ae5b627: Download complete
+82717b1232a6: Download complete
+c547a488a755: Download complete
+a2e86d54cd61: Download complete
+95700e14ef13: Download complete
+446aec08dffe: Download complete
+5010f8109696: Download complete
+4d42f79398cc: Download complete
+3bc8ecfadfd5: Download complete
+90104dfb5e89: Download complete
+dc07ed36731a: Download complete
+548e1b6a710a: Download complete
+3bc8ecfadfd5: Pull complete
+00da5ffe1fe7: Download complete
+a1660085a9e0: Download complete
+221cdfc9d998: Download complete
+c547a488a755: Pull complete
+221cdfc9d998: Pull complete
+4d1dd07107bc: Pull complete
+95700e14ef13: Pull complete
+5010f8109696: Pull complete
+a1660085a9e0: Pull complete
+129b0918e330: Pull complete
+00da5ffe1fe7: Pull complete
+82717b1232a6: Pull complete
+a2e86d54cd61: Pull complete
+716b3d7b9cc0: Pull complete
+3d57365facf1: Pull complete
+4d42f79398cc: Pull complete
+dc07ed36731a: Pull complete
+e7fea7d6228c: Pull complete
+b0d38ae5b627: Pull complete
+548e1b6a710a: Pull complete
+446aec08dffe: Pull complete
+90104dfb5e89: Pull complete
+Digest: sha256:ba675b64d0d30dab9547969c0fe6138daa0abfea13c4f77676df3c306dedf36e
+Status: Downloaded newer image for quay.io/ansible/default-test-container:v2.20-4
+quay.io/ansible/default-test-container:v2.20-4
+3.4.0: Pulling from ansible/ansible-test-utility-container
+7a91d6a56d66: Pulling fs layer
+cd75ec01201a: Pulling fs layer
+6d9f9eb5168c: Pulling fs layer
+9824c27679d3: Pulling fs layer
+6d9f9eb5168c: Download complete
+cd75ec01201a: Download complete
+9824c27679d3: Download complete
+7a91d6a56d66: Download complete
+6d9f9eb5168c: Pull complete
+cd75ec01201a: Pull complete
+9824c27679d3: Pull complete
+7a91d6a56d66: Pull complete
+Digest: sha256:4a9ef3edc01771bf6753d599bd7a87f416179c4fd3023389b1a123f95f243d93
+Status: Downloaded newer image for quay.io/ansible/ansible-test-utility-container:3.4.0
+quay.io/ansible/ansible-test-utility-container:3.4.0
+Starting new "ansible-test-controller-oomqPFxX" container.
+Adding "ansible-test-controller-oomqPFxX" to container database.
+Bootstrapping Python 3.14 at: /usr/bin/python3.14
+Running sanity test "action-plugin-docs"
+Running sanity test "ansible-doc"
+Running sanity test "changelog"
+Running sanity test "compile" on Python 3.9
+Running sanity test "compile" on Python 3.10
+Running sanity test "compile" on Python 3.11
+Running sanity test "compile" on Python 3.12
+Running sanity test "compile" on Python 3.13
+Running sanity test "compile" on Python 3.14
+Running sanity test "empty-init"
+Running sanity test "ignores"
+Running sanity test "import" on Python 3.9
+Running sanity test "import" on Python 3.10
+Running sanity test "import" on Python 3.11
+Running sanity test "import" on Python 3.12
+Running sanity test "import" on Python 3.13
+Running sanity test "import" on Python 3.14
+Running sanity test "line-endings"
+Running sanity test "no-assert"
+Running sanity test "no-get-exception"
+Running sanity test "no-illegal-filenames"
+Running sanity test "no-smart-quotes"
+Running sanity test "pep8"
+Running sanity test "pslint"
+Running sanity test "pylint"
+Running sanity test "replace-urlopen"
+Running sanity test "runtime-metadata"
+Running sanity test "shebang"
+Running sanity test "shellcheck"
+Running sanity test "symlinks"
+Running sanity test "use-argspec-type-path"
+Running sanity test "use-compat-six"
+Running sanity test "validate-modules"
+Running sanity test "yamllint"

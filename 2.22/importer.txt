@@ -1,0 +1,10 @@
+Importing with galaxy-importer 0.4.45
+Getting doc strings via ansible-doc
+Finding content inside collection
+Loading callback whatsapp
+Loading module_utils api
+Loading role whatsapp
+Linting collection via ansible-lint 26.11.1...
+...ansible-lint run complete
+Collection loading complete
+Importer processing completed successfully

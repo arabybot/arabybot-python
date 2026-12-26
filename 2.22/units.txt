@@ -1,0 +1,137 @@
+Starting new "ansible-test-controller-4U4FhDRH" container.
+Adding "ansible-test-controller-4U4FhDRH" to container database.
+Bootstrapping Python 3.9 at: /usr/bin/python3.9
+Bootstrapping Python 3.10 at: /usr/bin/python3.10
+Bootstrapping Python 3.11 at: /usr/bin/python3.11
+Bootstrapping Python 3.12 at: /usr/bin/python3.12
+Bootstrapping Python 3.13 at: /usr/bin/python3.13
+Bootstrapping Python 3.14 at: /usr/bin/python3.14
+Bootstrapping Python 3.15 at: /usr/bin/python3.15
+Detected PowerShell 7.6 at: /usr/local/bin/pwsh7.6
+Installing requirements for Python 3.9
+Installing requirements for Python 3.10
+Installing requirements for Python 3.11
+Installing requirements for Python 3.12
+Installing requirements for Python 3.13
+Installing requirements for Python 3.14
+Installing requirements for Python 3.15
+Unit test module_utils with Python 3.9
+============================= test session starts ==============================
+platform linux -- Python 3.9.25, pytest-8.4.2, pluggy-1.6.0
+rootdir: /root/ansible_collections/arabybot/notify
+configfile: ../../../ansible/test/lib/ansible_test/_data/pytest/config/default.ini
+plugins: mock-3.15.1, xdist-3.8.0
+created: 4/4 workers
+4 workers [13 items]
+
+.............                                                            [100%]
+- generated xml file: /root/ansible_collections/arabybot/notify/tests/output/junit/python3.9-module_utils-units.xml -
+============================== 13 passed in 0.62s ==============================
+Unit test module_utils with Python 3.10
+============================= test session starts ==============================
+platform linux -- Python 3.10.22, pytest-9.2.0, pluggy-1.7.0
+rootdir: /root/ansible_collections/arabybot/notify
+configfile: ../../../ansible/test/lib/ansible_test/_data/pytest/config/default.ini
+plugins: xdist-3.8.0, mock-3.17.0
+created: 4/4 workers
+4 workers [13 items]
+
+.............                                                            [100%]
+- generated xml file: /root/ansible_collections/arabybot/notify/tests/output/junit/python3.10-module_utils-units.xml -
+============================== 13 passed in 0.63s ==============================
+Unit test module_utils with Python 3.11
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /root/ansible_collections/arabybot/notify
+configfile: ../../../ansible/test/lib/ansible_test/_data/pytest/config/default.ini
+plugins: xdist-3.8.0, mock-3.17.0
+created: 4/4 workers
+4 workers [13 items]
+
+.............                                                            [100%]
+- generated xml file: /root/ansible_collections/arabybot/notify/tests/output/junit/python3.11-module_utils-units.xml -
+============================== 13 passed in 0.61s ==============================
+Unit test module_utils with Python 3.12
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0
+rootdir: /root/ansible_collections/arabybot/notify
+configfile: ../../../ansible/test/lib/ansible_test/_data/pytest/config/default.ini
+plugins: xdist-3.8.0, mock-3.17.0
+created: 4/4 workers
+4 workers [13 items]
+
+.............                                                            [100%]
+- generated xml file: /root/ansible_collections/arabybot/notify/tests/output/junit/python3.12-module_utils-units.xml -
+============================== 13 passed in 0.62s ==============================
+Unit test module_utils with Python 3.13
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /root/ansible_collections/arabybot/notify
+configfile: ../../../ansible/test/lib/ansible_test/_data/pytest/config/default.ini
+plugins: xdist-3.8.0, mock-3.17.0
+created: 4/4 workers
+4 workers [13 items]
+
+.............                                                            [100%]
+- generated xml file: /root/ansible_collections/arabybot/notify/tests/output/junit/python3.13-module_utils-units.xml -
+============================== 13 passed in 0.67s ==============================
+Unit test controller with Python 3.13
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: /root/ansible_collections/arabybot/notify
+configfile: ../../../ansible/test/lib/ansible_test/_data/pytest/config/default.ini
+plugins: xdist-3.8.0, mock-3.17.0
+created: 4/4 workers
+4 workers [20 items]
+
+....................                                                     [100%]
+- generated xml file: /root/ansible_collections/arabybot/notify/tests/output/junit/python3.13-controller-units.xml -
+============================== 20 passed in 1.01s ==============================
+Unit test module_utils with Python 3.14
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0
+rootdir: /root/ansible_collections/arabybot/notify
+configfile: ../../../ansible/test/lib/ansible_test/_data/pytest/config/default.ini
+plugins: xdist-3.8.0, mock-3.17.0
+created: 4/4 workers
+4 workers [13 items]
+
+.............                                                            [100%]
+- generated xml file: /root/ansible_collections/arabybot/notify/tests/output/junit/python3.14-module_utils-units.xml -
+============================== 13 passed in 0.70s ==============================
+Unit test controller with Python 3.14
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.2.0, pluggy-1.7.0
+rootdir: /root/ansible_collections/arabybot/notify
+configfile: ../../../ansible/test/lib/ansible_test/_data/pytest/config/default.ini
+plugins: xdist-3.8.0, mock-3.17.0
+created: 4/4 workers
+4 workers [20 items]
+
+....................                                                     [100%]
+- generated xml file: /root/ansible_collections/arabybot/notify/tests/output/junit/python3.14-controller-units.xml -
+============================== 20 passed in 1.05s ==============================
+Unit test module_utils with Python 3.15
+============================= test session starts ==============================
+platform linux -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0
+rootdir: /root/ansible_collections/arabybot/notify
+configfile: ../../../ansible/test/lib/ansible_test/_data/pytest/config/default.ini
+plugins: xdist-3.8.0, mock-3.17.0
+created: 4/4 workers
+4 workers [13 items]
+
+.............                                                            [100%]
+- generated xml file: /root/ansible_collections/arabybot/notify/tests/output/junit/python3.15-module_utils-units.xml -
+============================== 13 passed in 0.72s ==============================
+Unit test controller with Python 3.15
+============================= test session starts ==============================
+platform linux -- Python 3.15.2, pytest-9.2.0, pluggy-1.7.0
+rootdir: /root/ansible_collections/arabybot/notify
+configfile: ../../../ansible/test/lib/ansible_test/_data/pytest/config/default.ini
+plugins: xdist-3.8.0, mock-3.17.0
+created: 4/4 workers
+4 workers [20 items]
+
+....................                                                     [100%]
+- generated xml file: /root/ansible_collections/arabybot/notify/tests/output/junit/python3.15-controller-units.xml -
+============================== 20 passed in 1.13s ==============================

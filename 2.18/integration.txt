@@ -1,0 +1,519 @@
+WARNING: Unable to determine context for the following test targets, they will be run on the target host: role_whatsapp
+Starting new "ansible-test-controller-B4XFy7NX" container.
+Adding "ansible-test-controller-B4XFy7NX" to container database.
+Bootstrapping Python 3.13 at: /usr/bin/python3.13
+WARNING: Unable to determine context for the following test targets, they will be run on the target host: role_whatsapp
+Installing requirements for Python 3.13 (controller)
+Running callback_whatsapp integration test script
++ unset ANSIBLE_FORCE_COLOR
++ export ANSIBLE_NOCOLOR=1
++ ANSIBLE_NOCOLOR=1
++ calls=/root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/calls
++ log=/root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/log
++ trap 'kill $!' EXIT
++ sleep 2
++ python standin.py 28084 /root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/calls
++ export ANSIBLE_CALLBACKS_ENABLED=arabybot.notify.whatsapp
++ ANSIBLE_CALLBACKS_ENABLED=arabybot.notify.whatsapp
++ export ARABYBOT_API_URL=http://127.0.0.1:28084/
++ ARABYBOT_API_URL=http://127.0.0.1:28084/
++ export ARABYBOT_KEY=abk_test
++ ARABYBOT_KEY=abk_test
++ export ARABYBOT_PHONES=201001234567,966501234567
++ ARABYBOT_PHONES=201001234567,966501234567
++ export ARABYBOT_TEMPLATE=server_alert
++ ARABYBOT_TEMPLATE=server_alert
++ run 4 fails.yml
++ expected=4
++ shift
++ code=0
++ :
++ ansible-playbook -i inventory.yml fails.yml
++ code=4
++ cat /root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/log
+
+PLAY [Five web servers and a database that is not there] ***********************
+
+TASK [Reach everything] ********************************************************
+ok: [web1]
+ok: [web5]
+fatal: [db1]: UNREACHABLE! => {"changed": false, "msg": "Failed to connect to the host via ssh: ssh: connect to host 127.0.0.1 port 9: Connection refused", "unreachable": true}
+ok: [web3]
+ok: [web2]
+ok: [web4]
+
+TASK [Ignored] *****************************************************************
+fatal: [web1]: FAILED! => {"changed": false, "msg": "ignored"}
+...ignoring
+fatal: [web2]: FAILED! => {"changed": false, "msg": "ignored"}
+...ignoring
+fatal: [web3]: FAILED! => {"changed": false, "msg": "ignored"}
+...ignoring
+fatal: [web4]: FAILED! => {"changed": false, "msg": "ignored"}
+...ignoring
+fatal: [web5]: FAILED! => {"changed": false, "msg": "ignored"}
+...ignoring
+
+TASK [Fail and be rescued] *****************************************************
+fatal: [web1]: FAILED! => {"changed": false, "msg": "rescued"}
+fatal: [web2]: FAILED! => {"changed": false, "msg": "rescued"}
+fatal: [web3]: FAILED! => {"changed": false, "msg": "rescued"}
+fatal: [web4]: FAILED! => {"changed": false, "msg": "rescued"}
+fatal: [web5]: FAILED! => {"changed": false, "msg": "rescued"}
+
+TASK [Carry on] ****************************************************************
+ok: [web1] => {
+    "msg": "fine"
+}
+ok: [web2] => {
+    "msg": "fine"
+}
+ok: [web3] => {
+    "msg": "fine"
+}
+ok: [web4] => {
+    "msg": "fine"
+}
+ok: [web5] => {
+    "msg": "fine"
+}
+
+TASK [Restart nginx] ***********************************************************
+fatal: [web1]: FAILED! => {"changed": false, "msg": "Unable to start service nginx:\n\n    the port 80 is taken"}
+fatal: [web2]: FAILED! => {"changed": false, "msg": "Unable to start service nginx:\n\n    the port 80 is taken"}
+fatal: [web3]: FAILED! => {"changed": false, "msg": "Unable to start service nginx:\n\n    the port 80 is taken"}
+fatal: [web4]: FAILED! => {"changed": false, "msg": "Unable to start service nginx:\n\n    the port 80 is taken"}
+skipping: [web5]
+
+PLAY RECAP *********************************************************************
+db1                        : ok=0    changed=0    unreachable=1    failed=0    skipped=0    rescued=0    ignored=0   
+web1                       : ok=3    changed=0    unreachable=0    failed=1    skipped=0    rescued=1    ignored=1   
+web2                       : ok=3    changed=0    unreachable=0    failed=1    skipped=0    rescued=1    ignored=1   
+web3                       : ok=3    changed=0    unreachable=0    failed=1    skipped=0    rescued=1    ignored=1   
+web4                       : ok=3    changed=0    unreachable=0    failed=1    skipped=0    rescued=1    ignored=1   
+web5                       : ok=3    changed=0    unreachable=0    failed=0    skipped=1    rescued=1    ignored=1   
+
++ test 4 = 4
++ tr -s '\n ' ' '
++ python check.py /root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/calls 'fails.yml failed on 5 of 6 hosts' 'web1, web2, web3 and 1 more: Restart nginx: Unable to start service nginx: the port 80 is taken; db1: unreachable'
++ grep -q 'WhatsApp message' /root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/log.flat
++ run 2 secret.yml
++ expected=2
++ shift
++ code=0
++ :
++ ansible-playbook -i inventory.yml secret.yml
++ code=2
++ cat /root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/log
+
+PLAY [A task whose error text is a secret] *************************************
+
+TASK [Create the user] *********************************************************
+fatal: [web1]: FAILED! => {"censored": "the output has been hidden due to the fact that 'no_log: true' was specified for this result", "changed": false}
+
+PLAY RECAP *********************************************************************
+web1                       : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+
++ test 2 = 2
++ tr -s '\n ' ' '
++ python check.py /root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/calls 'secret.yml failed on 1 of 1 host' 'web1: Create the user: the error text is hidden by no_log'
++ run 2 loop.yml
++ expected=2
++ shift
++ code=0
++ :
++ ansible-playbook -i inventory.yml loop.yml
++ code=2
++ cat /root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/log
+
+PLAY [A loop] ******************************************************************
+
+TASK [Install the packages] ****************************************************
+skipping: [web1] => (item=git) 
+failed: [web1] (item=ngnix) => {"ansible_loop_var": "item", "changed": false, "item": "ngnix", "msg": "No package ngnix available"}
+skipping: [web1] => (item=curl) 
+
+PLAY RECAP *********************************************************************
+web1                       : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+
++ test 2 = 2
++ tr -s '\n ' ' '
++ python check.py /root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/calls 'loop.yml failed on 1 of 1 host' 'web1: Install the packages: No package ngnix available'
++ export ARABYBOT_REASON=false
++ ARABYBOT_REASON=false
++ run 2 loop.yml
++ expected=2
++ shift
++ code=0
++ :
++ ansible-playbook -i inventory.yml loop.yml
++ code=2
++ cat /root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/log
+
+PLAY [A loop] ******************************************************************
+
+TASK [Install the packages] ****************************************************
+skipping: [web1] => (item=git) 
+failed: [web1] (item=ngnix) => {"ansible_loop_var": "item", "changed": false, "item": "ngnix", "msg": "No package ngnix available"}
+skipping: [web1] => (item=curl) 
+
+PLAY RECAP *********************************************************************
+web1                       : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+
++ test 2 = 2
++ tr -s '\n ' ' '
++ python check.py /root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/calls 'loop.yml failed on 1 of 1 host' 'web1: Install the packages'
++ unset ARABYBOT_REASON
++ run 0 works.yml
++ expected=0
++ shift
++ code=0
++ :
++ ansible-playbook -i inventory.yml works.yml
++ cat /root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/log
+
+PLAY [A run that goes well] ****************************************************
+
+TASK [Fail and be rescued] *****************************************************
+fatal: [web1]: FAILED! => {"changed": false, "msg": "rescued"}
+fatal: [web5]: FAILED! => {"changed": false, "msg": "rescued"}
+
+TASK [Change something] ********************************************************
+changed: [web1] => {
+    "msg": "fine"
+}
+changed: [web5] => {
+    "msg": "fine"
+}
+
+PLAY RECAP *********************************************************************
+web1                       : ok=1    changed=1    unreachable=0    failed=0    skipped=0    rescued=1    ignored=0   
+web5                       : ok=1    changed=1    unreachable=0    failed=0    skipped=0    rescued=1    ignored=0   
+
++ test 0 = 0
++ tr -s '\n ' ' '
++ test '!' -s /root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/calls
++ export ARABYBOT_SEND_ON=always
++ ARABYBOT_SEND_ON=always
++ run 0 works.yml
++ expected=0
++ shift
++ code=0
++ :
++ ansible-playbook -i inventory.yml works.yml
++ cat /root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/log
+
+PLAY [A run that goes well] ****************************************************
+
+TASK [Fail and be rescued] *****************************************************
+fatal: [web1]: FAILED! => {"changed": false, "msg": "rescued"}
+fatal: [web5]: FAILED! => {"changed": false, "msg": "rescued"}
+
+TASK [Change something] ********************************************************
+changed: [web1] => {
+    "msg": "fine"
+}
+changed: [web5] => {
+    "msg": "fine"
+}
+
+PLAY RECAP *********************************************************************
+web1                       : ok=1    changed=1    unreachable=0    failed=0    skipped=0    rescued=1    ignored=0   
+web5                       : ok=1    changed=1    unreachable=0    failed=0    skipped=0    rescued=1    ignored=0   
+
++ test 0 = 0
++ tr -s '\n ' ' '
++ python check.py /root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/calls 'works.yml finished on 2 hosts' '2 tasks changed something'
++ unset ARABYBOT_SEND_ON
++ run 2 secret.yml --check
++ expected=2
++ shift
++ code=0
++ :
++ ansible-playbook -i inventory.yml secret.yml --check
++ code=2
++ cat /root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/log
+
+PLAY [A task whose error text is a secret] *************************************
+
+TASK [Create the user] *********************************************************
+fatal: [web1]: FAILED! => {"censored": "the output has been hidden due to the fact that 'no_log: true' was specified for this result", "changed": false}
+
+PLAY RECAP *********************************************************************
+web1                       : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+
++ test 2 = 2
++ tr -s '\n ' ' '
++ test '!' -s /root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/calls
++ export ARABYBOT_KEY=abk_wrong
++ ARABYBOT_KEY=abk_wrong
++ run 2 secret.yml
++ expected=2
++ shift
++ code=0
++ :
++ ansible-playbook -i inventory.yml secret.yml
++ code=2
++ cat /root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/log
+
+PLAY [A task whose error text is a secret] *************************************
+
+TASK [Create the user] *********************************************************
+[WARNING]: The WhatsApp message to 2010...567 was not sent: INVALID_KEY: The
+API key is not valid.
+[WARNING]: The WhatsApp message to 9665...567 was not sent: INVALID_KEY: The
+API key is not valid.
+fatal: [web1]: FAILED! => {"censored": "the output has been hidden due to the fact that 'no_log: true' was specified for this result", "changed": false}
+
+PLAY RECAP *********************************************************************
+web1                       : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+
++ test 2 = 2
++ tr -s '\n ' ' '
++ grep -q 'The WhatsApp message to 2010...567 was not sent: INVALID_KEY: The API key is not valid.' /root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/log.flat
++ grep -q abk_wrong /root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/log
++ export ARABYBOT_KEY=abk_test
++ ARABYBOT_KEY=abk_test
++ export ARABYBOT_TEMPLATE=busy
++ ARABYBOT_TEMPLATE=busy
++ export ARABYBOT_PHONES=201001234567
++ ARABYBOT_PHONES=201001234567
++ run 2 secret.yml
++ expected=2
++ shift
++ code=0
++ :
++ ansible-playbook -i inventory.yml secret.yml
++ code=2
++ cat /root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/log
+
+PLAY [A task whose error text is a secret] *************************************
+
+TASK [Create the user] *********************************************************
+fatal: [web1]: FAILED! => {"censored": "the output has been hidden due to the fact that 'no_log: true' was specified for this result", "changed": false}
+
+PLAY RECAP *********************************************************************
+web1                       : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+
++ test 2 = 2
++ tr -s '\n ' ' '
+++ grep -c '"answered": 503' /root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/calls
++ test 1 = 1
+++ grep -c '"answered": 200' /root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/calls
++ test 1 = 1
++ export ARABYBOT_TEMPLATE=server_alert
++ ARABYBOT_TEMPLATE=server_alert
++ export ARABYBOT_PHONES=01001234567
++ ARABYBOT_PHONES=01001234567
++ run 2 secret.yml
++ expected=2
++ shift
++ code=0
++ :
++ ansible-playbook -i inventory.yml secret.yml
++ code=2
++ cat /root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/log
+[WARNING]: No WhatsApp message will be sent: 01001234567 is not a phone number
+in digits that begins with its country code, such as 201001234567.
+
+PLAY [A task whose error text is a secret] *************************************
+
+TASK [Create the user] *********************************************************
+fatal: [web1]: FAILED! => {"censored": "the output has been hidden due to the fact that 'no_log: true' was specified for this result", "changed": false}
+
+PLAY RECAP *********************************************************************
+web1                       : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+
++ test 2 = 2
++ tr -s '\n ' ' '
++ grep -q 'No WhatsApp message will be sent: 01001234567 is not a phone number' /root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/log.flat
++ test '!' -s /root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/calls
++ unset ARABYBOT_KEY ARABYBOT_PHONES ARABYBOT_TEMPLATE
++ printf 'abk_test\n'
++ cat
++ export ANSIBLE_CONFIG=/root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/ansible.cfg
++ ANSIBLE_CONFIG=/root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/ansible.cfg
++ run 2 secret.yml
++ expected=2
++ shift
++ code=0
++ :
++ ansible-playbook -i inventory.yml secret.yml
++ code=2
++ cat /root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/log
+
+PLAY [A task whose error text is a secret] *************************************
+
+TASK [Create the user] *********************************************************
+fatal: [web1]: FAILED! => {"censored": "the output has been hidden due to the fact that 'no_log: true' was specified for this result", "changed": false}
+
+PLAY RECAP *********************************************************************
+web1                       : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+
++ test 2 = 2
++ tr -s '\n ' ' '
+++ wc -l
++ test 1 = 1
++ grep '"language": "ar"' /root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/calls
++ grep -q '"from": "201112223334"'
++ rm /root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/key
++ run 2 secret.yml
++ expected=2
++ shift
++ code=0
++ :
++ ansible-playbook -i inventory.yml secret.yml
++ code=2
++ cat /root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/log
+[WARNING]: No WhatsApp message will be sent: the key file cannot be read:
+[Errno 2] No such file or directory:
+'/root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/key'.
+
+PLAY [A task whose error text is a secret] *************************************
+
+TASK [Create the user] *********************************************************
+fatal: [web1]: FAILED! => {"censored": "the output has been hidden due to the fact that 'no_log: true' was specified for this result", "changed": false}
+
+PLAY RECAP *********************************************************************
+web1                       : ok=0    changed=0    unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+
++ test 2 = 2
++ tr -s '\n ' ' '
++ grep -q 'No WhatsApp message will be sent: the key file cannot be read' /root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/log.flat
++ kill 93
+Running role_whatsapp integration test script
++ unset ANSIBLE_FORCE_COLOR
++ export ANSIBLE_NOCOLOR=1
++ ANSIBLE_NOCOLOR=1
++ export CALLS=/root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/calls
++ CALLS=/root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/calls
++ log=/root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/log
++ trap 'kill $!' EXIT
++ sleep 2
++ python ../callback_whatsapp/standin.py 28085 /root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/calls
++ :
++ ansible-playbook -i web1,web2,web3 test.yml --check
+
+PLAY [Three hosts, one message for each phone] *********************************
+
+TASK [Send] ********************************************************************
+included: arabybot.notify.whatsapp for web1, web2, web3
+
+TASK [arabybot.notify.whatsapp : Validating arguments against arg spec 'main' - Send an approved WhatsApp template to every phone in a list, once for the play] ***
+ok: [web1]
+ok: [web2]
+ok: [web3]
+
+TASK [arabybot.notify.whatsapp : Give this message a name] *********************
+ok: [web1]
+
+TASK [arabybot.notify.whatsapp : Send the template to every phone] *************
+skipping: [web1] => (item=None) 
+skipping: [web1] => (item=None) 
+skipping: [web1]
+
+TASK [arabybot.notify.whatsapp : Remember what became of each message] *********
+skipping: [web1] => (item=None) 
+skipping: [web1] => (item=None) 
+skipping: [web1]
+
+TASK [arabybot.notify.whatsapp : Say why a message was not sent] ***************
+skipping: [web1]
+
+TASK [Check what was sent] *****************************************************
+skipping: [web1]
+skipping: [web2]
+skipping: [web3]
+
+TASK [Send with a reference, twice] ********************************************
+included: arabybot.notify.whatsapp for web1, web2, web3 => (item=1)
+included: arabybot.notify.whatsapp for web1, web2, web3 => (item=2)
+
+TASK [arabybot.notify.whatsapp : Validating arguments against arg spec 'main' - Send an approved WhatsApp template to every phone in a list, once for the play] ***
+ok: [web1]
+ok: [web2]
+ok: [web3]
+
+TASK [arabybot.notify.whatsapp : Give this message a name] *********************
+ok: [web1]
+
+TASK [arabybot.notify.whatsapp : Send the template to every phone] *************
+skipping: [web1] => (item=None) 
+skipping: [web1]
+
+TASK [arabybot.notify.whatsapp : Remember what became of each message] *********
+skipping: [web1] => (item=None) 
+skipping: [web1]
+
+TASK [arabybot.notify.whatsapp : Say why a message was not sent] ***************
+skipping: [web1]
+
+TASK [arabybot.notify.whatsapp : Validating arguments against arg spec 'main' - Send an approved WhatsApp template to every phone in a list, once for the play] ***
+ok: [web1]
+ok: [web2]
+ok: [web3]
+
+TASK [arabybot.notify.whatsapp : Give this message a name] *********************
+ok: [web1]
+
+TASK [arabybot.notify.whatsapp : Send the template to every phone] *************
+skipping: [web1] => (item=None) 
+skipping: [web1]
+
+TASK [arabybot.notify.whatsapp : Remember what became of each message] *********
+skipping: [web1] => (item=None) 
+skipping: [web1]
+
+TASK [arabybot.notify.whatsapp : Say why a message was not sent] ***************
+skipping: [web1]
+
+TASK [Send while the API is busy] **********************************************
+included: arabybot.notify.whatsapp for web1, web2, web3
+
+TASK [arabybot.notify.whatsapp : Validating arguments against arg spec 'main' - Send an approved WhatsApp template to every phone in a list, once for the play] ***
+ok: [web1]
+ok: [web2]
+ok: [web3]
+
+TASK [arabybot.notify.whatsapp : Give this message a name] *********************
+ok: [web1]
+
+TASK [arabybot.notify.whatsapp : Send the template to every phone] *************
+skipping: [web1] => (item=None) 
+skipping: [web1]
+
+TASK [arabybot.notify.whatsapp : Remember what became of each message] *********
+skipping: [web1] => (item=None) 
+skipping: [web1]
+
+TASK [arabybot.notify.whatsapp : Say why a message was not sent] ***************
+skipping: [web1]
+
+TASK [Send it] *****************************************************************
+skipping: [web1]
+skipping: [web2]
+skipping: [web3]
+
+TASK [Remember that nothing failed] ********************************************
+skipping: [web1]
+skipping: [web2]
+skipping: [web3]
+
+TASK [Two for all, two with the reference, two while busy, two that were refused] ***
+skipping: [web1]
+skipping: [web2]
+skipping: [web3]
+
+PLAY RECAP *********************************************************************
+web1                       : ok=12   changed=0    unreachable=0    failed=0    skipped=16   rescued=0    ignored=0   
+web2                       : ok=8    changed=0    unreachable=0    failed=0    skipped=4    rescued=0    ignored=0   
+web3                       : ok=8    changed=0    unreachable=0    failed=0    skipped=4    rescued=0    ignored=0   
+
++ test '!' -s /root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/calls
++ ansible-playbook -i web1,web2,web3 test.yml -vvv
++ grep -q abk_test /root/ansible_collections/arabybot/notify/tests/output/.tmp/output_dir/log
++ kill 339
+WARNING: Reviewing previous 1 warning(s):
+WARNING: Unable to determine context for the following test targets, they will be run on the target host: role_whatsapp
+WARNING: Reviewing previous 1 warning(s):
+WARNING: Unable to determine context for the following test targets, they will be run on the target host: role_whatsapp
