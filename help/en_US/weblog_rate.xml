@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="weblog_rate" xml:lang="en">
+    <refnamediv>
+        <refname>weblog_rate</refname>
+        <refpurpose>requests in every interval</refpurpose>
+    </refnamediv>
+    <refsynopsisdiv>
+        <title>Syntax</title>
+        <synopsis>start = weblog_rate(time)
+[start, hits] = weblog_rate(time, step)</synopsis>
+    </refsynopsisdiv>
+    <refsection>
+        <title>Arguments</title>
+        <variablelist>
+            <varlistentry>
+                <term>time</term>
+                <listitem>
+                    <para>a column of numbers: <literal>log.time</literal></para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>step</term>
+                <listitem>
+                    <para>the length of an interval in seconds, 3600 by default</para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>start</term>
+                <listitem>
+                    <para>a column: the second at which each interval begins</para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>hits</term>
+                <listitem>
+                    <para>a column: the requests in it, also 0</para>
+                </listitem>
+            </varlistentry>
+        </variablelist>
+    </refsection>
+    <refsection>
+        <title>Description</title>
+        <para>The intervals begin at multiples of <literal>step</literal>, so with 3600 they are the hours of the clock in UTC.</para>
+    </refsection>
+    <refsection>
+        <title>Examples</title>
+        <programlisting role="example"><![CDATA[log = weblog_read("access.log");
+[start, hits] = weblog_rate(log.time, 3600);
+bar(hits)]]></programlisting>
+    </refsection>
+    <refsection role="see also">
+        <title>See also</title>
+        <simplelist type="inline">
+            <member>
+                <link linkend="weblog_peak">weblog_peak</link>
+            </member>
+            <member>
+                <link linkend="weblog_plot">weblog_plot</link>
+            </member>
+        </simplelist>
+    </refsection>
+</refentry>

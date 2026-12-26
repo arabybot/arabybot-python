@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="weblog_peak" xml:lang="en">
+    <refnamediv>
+        <refname>weblog_peak</refname>
+        <refpurpose>the busiest moment</refpurpose>
+    </refnamediv>
+    <refsynopsisdiv>
+        <title>Syntax</title>
+        <synopsis>most = weblog_peak(time)
+[most, start] = weblog_peak(time, width)</synopsis>
+    </refsynopsisdiv>
+    <refsection>
+        <title>Arguments</title>
+        <variablelist>
+            <varlistentry>
+                <term>time</term>
+                <listitem>
+                    <para>a column of numbers: <literal>log.time</literal></para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>width</term>
+                <listitem>
+                    <para>the length of the moment in seconds, 60 by default</para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>most</term>
+                <listitem>
+                    <para>the largest number of requests in any <literal>width</literal> seconds</para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>start</term>
+                <listitem>
+                    <para>the second at which they begin</para>
+                </listitem>
+            </varlistentry>
+        </variablelist>
+    </refsection>
+    <refsection>
+        <title>Description</title>
+        <para>The moment can begin at any second. Counting by the minutes of the clock would cut a peak in two and show half of it.</para>
+    </refsection>
+    <refsection>
+        <title>Examples</title>
+        <programlisting role="example"><![CDATA[log = weblog_read("access.log");
+[most, start] = weblog_peak(log.time, 60)
+busy = log.time >= start & log.time < start + 60;
+[agents, hits] = weblog_top(log.agent(busy), 3) // who was it?]]></programlisting>
+    </refsection>
+    <refsection role="see also">
+        <title>See also</title>
+        <simplelist type="inline">
+            <member>
+                <link linkend="weblog_rate">weblog_rate</link>
+            </member>
+            <member>
+                <link linkend="weblog_workers">weblog_workers</link>
+            </member>
+        </simplelist>
+    </refsection>
+</refentry>

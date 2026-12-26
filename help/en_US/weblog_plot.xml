@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="weblog_plot" xml:lang="en">
+    <refnamediv>
+        <refname>weblog_plot</refname>
+        <refpurpose>draws the traffic by status</refpurpose>
+    </refnamediv>
+    <refsynopsisdiv>
+        <title>Syntax</title>
+        <synopsis>weblog_plot(log)
+weblog_plot(log, step)</synopsis>
+    </refsynopsisdiv>
+    <refsection>
+        <title>Arguments</title>
+        <variablelist>
+            <varlistentry>
+                <term>log</term>
+                <listitem>
+                    <para>the structure that <literal>weblog_read</literal> gives</para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>step</term>
+                <listitem>
+                    <para>the length of an interval in seconds; without it one that gives at most 200 points</para>
+                </listitem>
+            </varlistentry>
+        </variablelist>
+    </refsection>
+    <refsection>
+        <title>Description</title>
+        <para>One line for each kind of answer: answered (2xx), moved (3xx), refused or not found (4xx), failed (5xx). Kinds that do not occur are left out. The drawing goes into the current axes.</para>
+    </refsection>
+    <refsection>
+        <title>Examples</title>
+        <programlisting role="example"><![CDATA[log = weblog_read("access.log");
+scf();
+weblog_plot(log, 1800)]]></programlisting>
+    </refsection>
+    <refsection role="see also">
+        <title>See also</title>
+        <simplelist type="inline">
+            <member>
+                <link linkend="weblog_rate">weblog_rate</link>
+            </member>
+            <member>
+                <link linkend="weblog_read">weblog_read</link>
+            </member>
+        </simplelist>
+    </refsection>
+</refentry>

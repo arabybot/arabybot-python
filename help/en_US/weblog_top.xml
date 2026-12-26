@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="weblog_top" xml:lang="en">
+    <refnamediv>
+        <refname>weblog_top</refname>
+        <refpurpose>the most frequent values of a column</refpurpose>
+    </refnamediv>
+    <refsynopsisdiv>
+        <title>Syntax</title>
+        <synopsis>values = weblog_top(column)
+[values, hits] = weblog_top(column, n)
+[values, hits, total] = weblog_top(column, n, weight)</synopsis>
+    </refsynopsisdiv>
+    <refsection>
+        <title>Arguments</title>
+        <variablelist>
+            <varlistentry>
+                <term>column</term>
+                <listitem>
+                    <para>a column of strings or numbers</para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>n</term>
+                <listitem>
+                    <para>how many values, all of them by default</para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>weight</term>
+                <listitem>
+                    <para>a column of numbers of the same size</para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>values</term>
+                <listitem>
+                    <para>a column: the values, the most frequent first</para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>hits</term>
+                <listitem>
+                    <para>a column of numbers: how often each occurs</para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>total</term>
+                <listitem>
+                    <para>a column of numbers: the sum of <literal>weight</literal> for each value</para>
+                </listitem>
+            </varlistentry>
+        </variablelist>
+    </refsection>
+    <refsection>
+        <title>Description</title>
+        <para>With <literal>log.bytes</literal> as the weight, <literal>total</literal> tells which pages take the bandwidth.</para>
+    </refsection>
+    <refsection>
+        <title>Examples</title>
+        <programlisting role="example"><![CDATA[log = weblog_read("access.log");
+[pages, hits] = weblog_top(log.path, 10)
+[lost, hits] = weblog_top(log.path(log.status == 404), 10) // links that lead nowhere
+[pages, hits, sent] = weblog_top(log.path, %inf, log.bytes);
+[sent, k] = gsort(sent);
+pages(k(1:5)) // the five that send the most]]></programlisting>
+    </refsection>
+    <refsection role="see also">
+        <title>See also</title>
+        <simplelist type="inline">
+            <member>
+                <link linkend="weblog_read">weblog_read</link>
+            </member>
+            <member>
+                <link linkend="weblog_rate">weblog_rate</link>
+            </member>
+        </simplelist>
+    </refsection>
+</refentry>

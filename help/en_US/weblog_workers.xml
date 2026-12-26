@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="weblog_workers" xml:lang="en">
+    <refnamediv>
+        <refname>weblog_workers</refname>
+        <refpurpose>the number of workers that keeps waiting rare</refpurpose>
+    </refnamediv>
+    <refsynopsisdiv>
+        <title>Syntax</title>
+        <synopsis>workers = weblog_workers(rate, service)
+[workers, waits, delay] = weblog_workers(rate, service, share)</synopsis>
+    </refsynopsisdiv>
+    <refsection>
+        <title>Arguments</title>
+        <variablelist>
+            <varlistentry>
+                <term>rate</term>
+                <listitem>
+                    <para>requests a second that need a worker</para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>service</term>
+                <listitem>
+                    <para>seconds that a worker needs for one of them, on average</para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>share</term>
+                <listitem>
+                    <para>the share of requests that may wait, 0.01 by default</para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>workers</term>
+                <listitem>
+                    <para>the smallest number of workers that is enough</para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>waits</term>
+                <listitem>
+                    <para>the share of requests that will wait with that number</para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>delay</term>
+                <listitem>
+                    <para>the mean time that a request waits, in seconds, over all requests</para>
+                </listitem>
+            </varlistentry>
+        </variablelist>
+    </refsection>
+    <refsection>
+        <title>Description</title>
+        <para>A PHP worker serves one request at a time. When all are busy, the next request waits, and visitors see a slow page or an error. The function uses the Erlang C formula, which call centres use for the same question: requests come independently of each other, and the time that one takes varies around its mean as an exponential distribution does.</para>
+        <para>Count only the requests that PHP answers. Pictures, style sheets and pages from a cache need no worker. Real traffic comes in bursts more than the formula says, so take the rate of a short peak, not the mean of a day.</para>
+    </refsection>
+    <refsection>
+        <title>Examples</title>
+        <programlisting role="example"><![CDATA[// 300 pages in the busiest minute, 0.6 seconds for each
+[workers, waits] = weblog_workers(300 / 60, 0.6)
+
+// What a faster page is worth
+for service = [1.2, 0.6, 0.3]
+    mprintf("%.1f s: %d workers\n", service, weblog_workers(300 / 60, service));
+end]]></programlisting>
+    </refsection>
+    <refsection role="see also">
+        <title>See also</title>
+        <simplelist type="inline">
+            <member>
+                <link linkend="weblog_peak">weblog_peak</link>
+            </member>
+        </simplelist>
+    </refsection>
+</refentry>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="weblog_is_bot" xml:lang="en">
+    <refnamediv>
+        <refname>weblog_is_bot</refname>
+        <refpurpose>robots that say so</refpurpose>
+    </refnamediv>
+    <refsynopsisdiv>
+        <title>Syntax</title>
+        <synopsis>answer = weblog_is_bot(agent)</synopsis>
+    </refsynopsisdiv>
+    <refsection>
+        <title>Arguments</title>
+        <variablelist>
+            <varlistentry>
+                <term>agent</term>
+                <listitem>
+                    <para>a matrix of strings: <literal>log.agent</literal></para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>answer</term>
+                <listitem>
+                    <para>a matrix of booleans of the same size</para>
+                </listitem>
+            </varlistentry>
+        </variablelist>
+    </refsection>
+    <refsection>
+        <title>Description</title>
+        <para>Search engines, monitors and programs such as curl put their name into the agent, and the function looks for such names. A robot that pretends to be a browser is not found this way: look at <literal>weblog_top(log.address)</literal> as well.</para>
+    </refsection>
+    <refsection>
+        <title>Examples</title>
+        <programlisting role="example"><![CDATA[log = weblog_read("access.log");
+bot = weblog_is_bot(log.agent);
+[pages, hits] = weblog_top(log.path(~bot), 10) // what people read]]></programlisting>
+    </refsection>
+    <refsection role="see also">
+        <title>See also</title>
+        <simplelist type="inline">
+            <member>
+                <link linkend="weblog_top">weblog_top</link>
+            </member>
+            <member>
+                <link linkend="weblog_peak">weblog_peak</link>
+            </member>
+        </simplelist>
+    </refsection>
+</refentry>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="weblog_read" xml:lang="en">
+    <refnamediv>
+        <refname>weblog_read</refname>
+        <refpurpose>reads an access log into columns</refpurpose>
+    </refnamediv>
+    <refsynopsisdiv>
+        <title>Syntax</title>
+        <synopsis>log = weblog_read(file_name)</synopsis>
+    </refsynopsisdiv>
+    <refsection>
+        <title>Arguments</title>
+        <variablelist>
+            <varlistentry>
+                <term>file_name</term>
+                <listitem>
+                    <para>a string: a file in the Common or the Combined Log Format</para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>log</term>
+                <listitem>
+                    <para>a structure with one column for each part of a line, and one row for each request:</para>
+                </listitem>
+            </varlistentry>
+        </variablelist>
+    </refsection>
+    <refsection>
+        <title>Description</title>
+        <itemizedlist>
+            <listitem>
+                <para><literal>address</literal>: who asked, an IP address or a name</para>
+            </listitem>
+            <listitem>
+                <para><literal>user</literal>: the name of a user who signed in at the server, usually <literal>""</literal></para>
+            </listitem>
+            <listitem>
+                <para><literal>time</literal>: seconds since 1 January 1970, UTC; the time zone of the file is taken into account</para>
+            </listitem>
+            <listitem>
+                <para><literal>method</literal>, <literal>path</literal>, <literal>query</literal>: <literal>GET</literal>, <literal>/search</literal> and <literal>q=shirt</literal> of <literal>GET /search?q=shirt HTTP/2.0</literal></para>
+            </listitem>
+            <listitem>
+                <para><literal>status</literal>: 200, 404 and so on</para>
+            </listitem>
+            <listitem>
+                <para><literal>bytes</literal>: the size of the answer, 0 where the file has <literal>-</literal></para>
+            </listitem>
+            <listitem>
+                <para><literal>referer</literal>, <literal>agent</literal>: the page before and the program that asked; <literal>""</literal> in the Common format</para>
+            </listitem>
+            <listitem>
+                <para><literal>skipped</literal>: one number, the lines that are not in one of the two formats</para>
+            </listitem>
+        </itemizedlist>
+        <para>These are the default formats of Apache, Nginx and LiteSpeed. Anything after them on a line, for example the time that the answer took, is left out. A request that is not one, as robots send them, has its text in <literal>path</literal> and an empty <literal>method</literal>.</para>
+        <para><literal>datenum(1970, 1, 1) + log.time / 86400</literal> gives the numbers that <literal>datevec</literal> and <literal>datestr</literal> understand.</para>
+    </refsection>
+    <refsection>
+        <title>Examples</title>
+        <programlisting role="example"><![CDATA[log = weblog_read("access.log");
+sum(log.bytes) / 1e9                      // gigabytes sent
+size(unique(log.address), 1)              // addresses
+log.path(log.status == 404)               // what was not found]]></programlisting>
+    </refsection>
+    <refsection role="see also">
+        <title>See also</title>
+        <simplelist type="inline">
+            <member>
+                <link linkend="weblog_top">weblog_top</link>
+            </member>
+            <member>
+                <link linkend="weblog_rate">weblog_rate</link>
+            </member>
+            <member>
+                <link linkend="weblog_plot">weblog_plot</link>
+            </member>
+        </simplelist>
+    </refsection>
+</refentry>

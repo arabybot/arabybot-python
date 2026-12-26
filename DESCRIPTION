@@ -1,0 +1,31 @@
+Toolbox: weblog
+Title: Web Server Log
+Summary: Read access logs of Apache, Nginx and LiteSpeed, find peaks, size PHP workers
+Version: 1.0.0
+Author: ArabyHost
+Maintainer: ArabyHost <support@arabyhost.com>
+Category: Data Handling
+Entity: ArabyHost
+WebSite: https://arabyhost.com/en/
+License: MIT
+ScilabVersion: >= 2026.0
+Depends: 
+Date: 2026-12-26
+Description: Every web server writes one line for each request. This toolbox reads
+ such a file into columns that Scilab can calculate with, and answers the first
+ questions of whoever runs a site: which pages, which errors, when is the peak,
+ how much of it is robots, and how many PHP workers does that peak need.
+ .
+ - weblog_read reads the Common and the Combined Log Format, which Apache, Nginx
+   and LiteSpeed write.
+ - weblog_top counts pages, addresses, status codes or any other column.
+ - weblog_rate and weblog_peak count requests over time.
+ - weblog_workers gives the number of workers that keeps waiting rare (Erlang C).
+ - weblog_is_bot finds robots that say so, weblog_mask hides the end of addresses.
+ - weblog_plot draws the traffic by status.
+ .
+ Written in Scilab only: nothing to compile, no other software, no connection.
+ .
+ log = weblog_read("access.log");
+ [pages, hits] = weblog_top(log.path, 10)
+ most = weblog_peak(log.time, 60) // the busiest minute

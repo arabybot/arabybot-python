@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="weblog" xml:lang="en">
+    <refnamediv>
+        <refname>weblog</refname>
+        <refpurpose>reading the access log of a web server</refpurpose>
+    </refnamediv>
+    <refsynopsisdiv>
+        <title>Syntax</title>
+        <synopsis>atomsInstall("weblog")</synopsis>
+    </refsynopsisdiv>
+    <refsection>
+        <title>Description</title>
+        <para>Apache, Nginx and LiteSpeed write one line for each request. These functions read such a file into columns and answer the first questions of whoever runs a site.</para>
+        <itemizedlist>
+            <listitem>
+                <para><literal>weblog_read</literal>: the file as columns</para>
+            </listitem>
+            <listitem>
+                <para><literal>weblog_top</literal>: the most frequent pages, addresses, status codes</para>
+            </listitem>
+            <listitem>
+                <para><literal>weblog_rate</literal>, <literal>weblog_peak</literal>: requests over time, and the busiest moment</para>
+            </listitem>
+            <listitem>
+                <para><literal>weblog_workers</literal>: how many PHP workers a peak needs</para>
+            </listitem>
+            <listitem>
+                <para><literal>weblog_is_bot</literal>: robots that say so</para>
+            </listitem>
+            <listitem>
+                <para><literal>weblog_mask</literal>: addresses without their end, for a report</para>
+            </listitem>
+            <listitem>
+                <para><literal>weblog_plot</literal>: the traffic by status</para>
+            </listitem>
+        </itemizedlist>
+        <para>They are written in Scilab only and need no connection.</para>
+        <para>The toolbox is made by ArabyHost, a web host from Cairo: https://arabyhost.com/en/</para>
+    </refsection>
+    <refsection>
+        <title>Examples</title>
+        <programlisting role="example"><![CDATA[log = weblog_read("access.log");
+[pages, hits] = weblog_top(log.path, 10);
+mprintf("%6d  %s\n", hits, pages);
+weblog_plot(log)]]></programlisting>
+    </refsection>
+    <refsection role="see also">
+        <title>See also</title>
+        <simplelist type="inline">
+            <member>
+                <link linkend="weblog_read">weblog_read</link>
+            </member>
+            <member>
+                <link linkend="weblog_top">weblog_top</link>
+            </member>
+            <member>
+                <link linkend="weblog_workers">weblog_workers</link>
+            </member>
+        </simplelist>
+    </refsection>
+</refentry>

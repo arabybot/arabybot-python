@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="weblog_mask" xml:lang="en">
+    <refnamediv>
+        <refname>weblog_mask</refname>
+        <refpurpose>hides the end of addresses</refpurpose>
+    </refnamediv>
+    <refsynopsisdiv>
+        <title>Syntax</title>
+        <synopsis>masked = weblog_mask(address)</synopsis>
+    </refsynopsisdiv>
+    <refsection>
+        <title>Arguments</title>
+        <variablelist>
+            <varlistentry>
+                <term>address</term>
+                <listitem>
+                    <para>a matrix of strings: <literal>log.address</literal></para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>masked</term>
+                <listitem>
+                    <para>a matrix of strings of the same size</para>
+                </listitem>
+            </varlistentry>
+        </variablelist>
+    </refsection>
+    <refsection>
+        <title>Description</title>
+        <para>The last number of an IPv4 address becomes 0, and of an IPv6 address the first three groups stay. Use it before you share a table: in many countries the full address of a visitor is personal data.</para>
+    </refsection>
+    <refsection>
+        <title>Examples</title>
+        <programlisting role="example"><![CDATA[weblog_mask(["192.0.2.77", "2001:db8:1:2::9"]) // 192.0.2.0  2001:db8:1::]]></programlisting>
+    </refsection>
+    <refsection role="see also">
+        <title>See also</title>
+        <simplelist type="inline">
+            <member>
+                <link linkend="weblog_read">weblog_read</link>
+            </member>
+        </simplelist>
+    </refsection>
+</refentry>
