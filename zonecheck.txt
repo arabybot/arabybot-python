@@ -1,0 +1,4 @@
+/home/runner/work/arabybot-python/arabybot-python/../out/google-workspace.zone:4:13: warning: One name server is not enough: when it is down, the domain is down.
+/home/runner/work/arabybot-python/arabybot-python/../out/parked-domains.zone:4:13: warning: One name server is not enough: when it is down, the domain is down.
+/home/runner/work/arabybot-python/arabybot-python/../out/parked-domains.zone:10:1: error: Receivers look for DMARC at _dmarc.example.net._report._dmarc.example.com, not here.
+/home/runner/work/arabybot-python/arabybot-python/../out/parked-domains.zone:11:1: error: Receivers look for DMARC at _dmarc.example.org._report._dmarc.example.com, not here.

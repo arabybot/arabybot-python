@@ -1,0 +1,9 @@
+OpenTofu v1.13.13
+on linux_amd64
+Terraform v1.17.3
+on linux_amd64
+
+TFLint version 0.66.0
++ ruleset.terraform (0.17.0-bundled)
+9.20.24-1ubuntu0.5-Ubuntu
+Python 3.14.4

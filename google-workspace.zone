@@ -1,0 +1,14 @@
+$TTL 300
+$ORIGIN .
+example.com SOA ns.example.com. a.example.com. 1 7200 3600 1209600 300
+example.com NS ns.example.com.
+ns.example.com A 192.0.2.53
+mail.example.com A 192.0.2.25
+_dmarc.example.com TXT "v=DMARC1; p=none; rua=mailto:dmarc@example.com"
+_mta-sts.example.com TXT "v=STSv1; id=e3c954d4082d93b34410a2386dd61429"
+_smtp._tls.example.com TXT "v=TLSRPTv1; rua=mailto:tls@example.com"
+brevo1._domainkey.example.com CNAME b1.example-com.dkim.brevo.com.
+brevo2._domainkey.example.com CNAME b2.example-com.dkim.brevo.com.
+example.com MX 1 smtp.google.com.
+example.com TXT "v=spf1 include:_spf.google.com include:spf.brevo.com mx ~all"
+google._domainkey.example.com TXT "v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAzyQcH3U4UWqvlpXW9qzUvzqr/1q1m7k/Wl0wrLsfCxxCN3Ul1iHLMS9pcao6wqVg1UzhhbRQyCN24u1KXfGpudMwOyGm8QyD/4UEhnGprFEEf/ZK6zjqg03YILX7Hjr0xeX3pK7ZsAw4rnHlPVTNwOBiPHuadyKM+uDdSah23bIIopguKDvJ/I/LGwObekTUq" "CETm4oxG3sCpnpjEx6872C1guHPNy+nkfE16ltpmUrqcHQAThHouYxuuE1xIqxAJ1qamXnyhuxPARMmYNXzwK7+97pVPOVU1XaaV/fxMU2h3tBKro5ai1bqP8jaLihfv6o/J5ES/fYxRmPhvTyM0wIDAQAB"

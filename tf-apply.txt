@@ -1,0 +1,75 @@
+Success! The configuration is valid.
+
+module.mail_dns.cloudflare_dns_record.mail["spf"]: Creating...
+module.mail_dns.cloudflare_dns_record.mail["dkim/google"]: Creating...
+module.mail_dns.cloudflare_dns_record.mail["dkim/brevo2"]: Creating...
+module.mail_dns.cloudflare_dns_record.mail["tls-rpt"]: Creating...
+module.mail_dns.cloudflare_dns_record.mail["dkim/brevo1"]: Creating...
+module.mail_dns.cloudflare_dns_record.mail["dmarc"]: Creating...
+module.mail_dns.cloudflare_dns_record.mail["mx/smtp.google.com"]: Creating...
+module.mail_dns.cloudflare_dns_record.mail["mta-sts"]: Creation complete after 0s [id=8a8858c6fb2d40309379dd8a61cf87f7]
+module.mail_dns.cloudflare_dns_record.mail["spf"]: Creation complete after 0s [id=6945e529ea594ab0b5749a495c43a0f6]
+module.mail_dns.cloudflare_dns_record.mail["dkim/google"]: Creation complete after 0s [id=19c35a14070640b5843401bd1970740d]
+module.mail_dns.cloudflare_dns_record.mail["tls-rpt"]: Creation complete after 1s [id=75ee0cb7c070472d9f14bd689b6759e9]
+module.mail_dns.cloudflare_dns_record.mail["dkim/brevo2"]: Creation complete after 1s [id=d327d85b23134261bfb19a4910692f61]
+module.mail_dns.cloudflare_dns_record.mail["mx/smtp.google.com"]: Creation complete after 1s [id=053a5e4b6e094531891102ae7049dfd7]
+module.mail_dns.cloudflare_dns_record.mail["dmarc"]: Creation complete after 1s [id=1d5801078bd14a058e5f4878441cbdbc]
+module.mail_dns.cloudflare_dns_record.mail["dkim/brevo1"]: Creation complete after 2s [id=eaacb0bdb1a942b28e683bcba8e455a1]
+
+Apply complete! Resources: 8 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+mta_sts_policy = <<EOT
+version: STSv1
+mode: testing
+mx: smtp.google.com
+max_age: 604800
+
+EOT
+mta_sts_url = "https://mta-sts.example.com/.well-known/mta-sts.txt"
+spf = "\"v=spf1 include:_spf.google.com include:spf.brevo.com mx ~all\""
+spf_lookups = 3
+ok: google-workspace applied, 8 records
+ok: google-workspace, a second plan has no changes
+zone example.com/IN: loaded serial 1
+OK
+Plan: 0 to add, 1 to change, 0 to destroy.
+ok: google-workspace destroyed, 0 records
+Success! The configuration is valid.
+
+
+Plan: 13 to add, 0 to change, 0 to destroy.
+module.main.cloudflare_dns_record.mail["dmarc-reports/example.org"]: Creating...
+module.parked["example.org"].cloudflare_dns_record.mail["spf"]: Creating...
+module.main.cloudflare_dns_record.mail["spf"]: Creating...
+module.parked["example.net"].cloudflare_dns_record.mail["mx/null"]: Creating...
+module.main.cloudflare_dns_record.mail["mx/mail.example.com"]: Creating...
+module.parked["example.net"].cloudflare_dns_record.mail["spf"]: Creating...
+module.parked["example.org"].cloudflare_dns_record.mail["dkim/*"]: Creating...
+module.parked["example.org"].cloudflare_dns_record.mail["mx/null"]: Creating...
+module.parked["example.org"].cloudflare_dns_record.mail["dmarc"]: Creating...
+module.parked["example.net"].cloudflare_dns_record.mail["dmarc"]: Creating...
+module.main.cloudflare_dns_record.mail["dmarc-reports/example.org"]: Creation complete after 0s [id=3550984de41e475b8bc5603d40098d47]
+module.parked["example.net"].cloudflare_dns_record.mail["dkim/*"]: Creating...
+module.parked["example.net"].cloudflare_dns_record.mail["dmarc"]: Creation complete after 0s [id=c02710d3b6684e14b231e67c3003456f]
+module.main.cloudflare_dns_record.mail["dmarc-reports/example.net"]: Creating...
+module.parked["example.net"].cloudflare_dns_record.mail["spf"]: Creation complete after 1s [id=8a88b4a255ba4d7bbd1ec85360fc3f89]
+module.main.cloudflare_dns_record.mail["dmarc"]: Creating...
+module.parked["example.org"].cloudflare_dns_record.mail["dkim/*"]: Creation complete after 1s [id=988cfc32a520492588c054bd77126565]
+module.main.cloudflare_dns_record.mail["spf"]: Creation complete after 1s [id=dfd3864396914e49ac68aa2cf088a166]
+module.parked["example.org"].cloudflare_dns_record.mail["dmarc"]: Creation complete after 1s [id=d3a8a0b967ca48f79d8903f0c6aebcc8]
+module.parked["example.org"].cloudflare_dns_record.mail["spf"]: Creation complete after 2s [id=a3238e9e57254a98a7e76acee97a4443]
+module.main.cloudflare_dns_record.mail["mx/mail.example.com"]: Creation complete after 2s [id=6aca297573414d2c9b550b14ff513166]
+module.parked["example.net"].cloudflare_dns_record.mail["mx/null"]: Creation complete after 2s [id=2353698f770a4084a8c2cb7fb2c0ff0c]
+module.parked["example.org"].cloudflare_dns_record.mail["mx/null"]: Creation complete after 2s [id=059cd2587fb44d1989349016e808c581]
+module.parked["example.net"].cloudflare_dns_record.mail["dkim/*"]: Creation complete after 3s [id=06416f62dd8d42e7822041f463aac789]
+module.main.cloudflare_dns_record.mail["dmarc-reports/example.net"]: Creation complete after 3s [id=72f1e3b44c0c40fd80249f718ae62646]
+module.main.cloudflare_dns_record.mail["dmarc"]: Creation complete after 2s [id=41fee32b3d4242ff9abadb7de8dcf4e9]
+
+Apply complete! Resources: 13 added, 0 changed, 0 destroyed.
+ok: parked-domains applied, 13 records
+ok: parked-domains, a second plan has no changes
+zone example.com/IN: loaded serial 1
+OK
+ok: parked-domains destroyed, 0 records

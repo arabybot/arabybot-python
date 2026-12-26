@@ -1,0 +1,11 @@
+$TTL 300
+$ORIGIN .
+example.com SOA ns.example.com. a.example.com. 1 7200 3600 1209600 300
+example.com NS ns.example.com.
+ns.example.com A 192.0.2.53
+mail.example.com A 192.0.2.25
+_dmarc.example.com TXT "v=DMARC1; p=none; rua=mailto:dmarc@example.com"
+example.com MX 10 mail.example.com.
+example.com TXT "v=spf1 mx -all"
+example.net._report._dmarc.example.com TXT "v=DMARC1"
+example.org._report._dmarc.example.com TXT "v=DMARC1"

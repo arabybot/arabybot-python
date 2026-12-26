@@ -1,0 +1,36 @@
+tests/records.tftest.hcl... pass
+  run "the_default_is_harmless"... pass
+  run "mx"... pass
+  run "spf_records_become_one"... pass
+  run "spf_split_by_a_dns_tool"... pass
+  run "spf_ten_lookups_pass"... pass
+  run "spf_eleven_lookups_are_refused"... pass
+  run "long_spf_is_split"... pass
+  run "dkim_forms"... pass
+  run "dmarc_in_full"... pass
+  run "without_dmarc"... pass
+  run "mta_sts_and_tls_reports"... pass
+  run "a_domain_without_mail"... pass
+tests/refusals.tftest.hcl... pass
+  run "zone_name_instead_of_id"... pass
+  run "domain_with_scheme"... pass
+  run "mx_with_address"... pass
+  run "mx_with_wrong_priority"... pass
+  run "spf_without_version"... pass
+  run "spf_with_redirect"... pass
+  run "spf_with_a_space_after_the_colon"... pass
+  run "spf_with_a_name_in_ip4"... pass
+  run "spf_with_an_impossible_address"... pass
+  run "spf_open_to_everybody"... pass
+  run "dkim_selector_with_domain"... pass
+  run "dkim_cut_in_the_middle"... pass
+  run "dkim_with_a_lost_character"... pass
+  run "dkim_private_key"... pass
+  run "dkim_selector_twice"... pass
+  run "dmarc_with_unknown_policy"... pass
+  run "dmarc_with_mailto"... pass
+  run "mta_sts_without_mx"... pass
+  run "no_mail_with_mail_servers"... pass
+  run "ttl_too_short"... pass
+
+Success! 32 passed, 0 failed.
