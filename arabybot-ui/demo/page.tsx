@@ -194,7 +194,7 @@ export function Page({ lang }: { lang: PageLang }) {
                 </li>
               ))}
             </ol>
-            <Code>{`npx shadcn@latest registry add @arabybot=${HOME}/r/{name}.json\nnpx shadcn@latest add @arabybot/phone-input @arabybot/otp-input`}</Code>
+            <Code wrap>{`npx shadcn@latest registry add @arabybot=${HOME}/r/{name}.json\nnpx shadcn@latest add @arabybot/phone-input @arabybot/otp-input`}</Code>
           </div>
         </section>
 
@@ -579,7 +579,8 @@ function TryButton({
   )
 }
 
-function Code({ children }: { children: string }) {
+/** `wrap` is for commands: a cut command looks whole, so it goes on to a second, indented line. */
+function Code({ children, wrap }: { children: string; wrap?: boolean }) {
   const t = useText()
   return (
     <div
@@ -591,7 +592,16 @@ function Code({ children }: { children: string }) {
         aria-label={t.code}
         className="min-w-0 flex-1 overflow-x-auto rounded-xl p-5 outline-none focus-visible:ring-3"
       >
-        {children}
+        {wrap
+          ? children.split("\n").map((line) => (
+              <span
+                key={line}
+                className="mt-2 block ps-6 -indent-6 [overflow-wrap:anywhere] whitespace-pre-wrap first:mt-0"
+              >
+                {line}
+              </span>
+            ))
+          : children}
       </pre>
       <CopyIconButton
         value={children}
