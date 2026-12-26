@@ -193,6 +193,10 @@ ArabyBot(timeout=15, max_retries=3, max_retry_wait=30, app_info="my-shop/2.1")
 
 - Strands Agents: [`examples/strands-agents`](https://github.com/arabybot/arabybot-python/tree/main/examples/strands-agents), two tools that list your approved templates and send one after a person says yes. The guide: https://arabybot.com/integrations/strands-agents?lang=en
 
+## Mail to WhatsApp
+
+[`postfix`](https://github.com/arabybot/arabybot-python/tree/main/postfix) holds a delivery agent for Postfix: mail for an address on your server goes out as a WhatsApp message, for cron, storage boxes, printers and everything else that can only send email. One file that does not need this package. The guide: https://arabybot.com/integrations/postfix?lang=en
+
 ## Other languages
 
 - Node.js: [`@arabybot/sdk`](https://www.npmjs.com/package/@arabybot/sdk) ([source](https://github.com/arabybot/arabybot-node))
