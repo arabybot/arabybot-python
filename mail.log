@@ -1,0 +1,142 @@
+2026-12-26T11:33:53.022240+00:00 runnervmee2he postfix/postfix-script[2557]: warning: not owned by root: /var/spool/postfix/etc/resolv.conf
+2026-12-26T11:33:53.072321+00:00 runnervmee2he postfix/master[2577]: daemon started -- version 3.10.6, configuration /etc/postfix
+2026-12-26T11:33:59.501224+00:00 runnervmee2he postfix/postfix-script[2740]: stopping the Postfix mail system
+2026-12-26T11:33:59.502267+00:00 runnervmee2he postfix/master[2577]: terminating on signal 15
+2026-12-26T11:33:59.688823+00:00 runnervmee2he postfix/postfix-script[2838]: warning: not owned by root: /var/spool/postfix/etc/resolv.conf
+2026-12-26T11:33:59.743893+00:00 runnervmee2he postfix/master[2858]: daemon started -- version 3.10.6, configuration /etc/postfix
+2026-12-26T11:34:01.904579+00:00 runnervmee2he postfix/postfix-script[2959]: warning: not owned by root: /var/spool/postfix/etc/resolv.conf
+2026-12-26T11:34:01.918956+00:00 runnervmee2he postfix/pickup[2859]: E04928256A3: uid=1001 from=<monitor@example.com>
+2026-12-26T11:34:01.922009+00:00 runnervmee2he postfix/cleanup[2973]: E04928256A3: message-id=<183141661@example.com>
+2026-12-26T11:34:01.922823+00:00 runnervmee2he postfix/qmgr[2860]: E04928256A3: from=<monitor@example.com>, size=451, nrcpt=1 (queue active)
+2026-12-26T11:34:01.923083+00:00 runnervmee2he postfix/pickup[2859]: E14AC8256A1: uid=1001 from=<monitor@example.com>
+2026-12-26T11:34:01.923270+00:00 runnervmee2he postfix/cleanup[2973]: E14AC8256A1: message-id=<1331720517@example.com>
+2026-12-26T11:34:01.923870+00:00 runnervmee2he postfix/qmgr[2860]: E14AC8256A1: from=<monitor@example.com>, size=495, nrcpt=1 (queue active)
+2026-12-26T11:34:01.927489+00:00 runnervmee2he postfix/pickup[2859]: E269F8256A6: uid=1001 from=<monitor@example.com>
+2026-12-26T11:34:01.927808+00:00 runnervmee2he postfix/cleanup[2973]: E269F8256A6: message-id=<180217662@example.com>
+2026-12-26T11:34:01.928562+00:00 runnervmee2he postfix/qmgr[2860]: E269F8256A6: from=<monitor@example.com>, size=381, nrcpt=1 (queue active)
+2026-12-26T11:34:01.936708+00:00 runnervmee2he postfix/pickup[2859]: E47B78256A7: uid=1001 from=<monitor@example.com>
+2026-12-26T11:34:01.936769+00:00 runnervmee2he postfix/cleanup[2973]: E47B78256A7: message-id=<45838366@example.com>
+2026-12-26T11:34:01.937055+00:00 runnervmee2he postfix/qmgr[2860]: E47B78256A7: from=<monitor@example.com>, size=378, nrcpt=1 (queue active)
+2026-12-26T11:34:01.945503+00:00 runnervmee2he postfix/pickup[2859]: E6BD98256A8: uid=1001 from=<monitor@example.com>
+2026-12-26T11:34:01.946458+00:00 runnervmee2he postfix/cleanup[2973]: E6BD98256A8: message-id=<2570828334@example.com>
+2026-12-26T11:34:01.946492+00:00 runnervmee2he postfix/qmgr[2860]: E6BD98256A8: from=<monitor@example.com>, size=391, nrcpt=1 (queue active)
+2026-12-26T11:34:01.954758+00:00 runnervmee2he postfix/pickup[2859]: E90E38256A9: uid=1001 from=<monitor@example.com>
+2026-12-26T11:34:01.954870+00:00 runnervmee2he postfix/cleanup[2973]: E90E38256A9: message-id=<1444812310@example.com>
+2026-12-26T11:34:01.955584+00:00 runnervmee2he postfix/qmgr[2860]: E90E38256A9: from=<monitor@example.com>, size=382, nrcpt=1 (queue active)
+2026-12-26T11:34:01.965486+00:00 runnervmee2he postfix/pickup[2859]: EBA268256AA: uid=1001 from=<monitor@example.com>
+2026-12-26T11:34:01.965563+00:00 runnervmee2he postfix/cleanup[2973]: EBA268256AA: message-id=<171093940@example.com>
+2026-12-26T11:34:01.966152+00:00 runnervmee2he postfix/qmgr[2860]: EBA268256AA: from=<monitor@example.com>, size=411, nrcpt=1 (queue active)
+2026-12-26T11:34:02.030675+00:00 runnervmee2he postfix/pipe[2980]: E04928256A3: to=<oncall@whatsapp.example.com>, relay=whatsapp, delay=0.12, delays=0.01/0/0/0.1, dsn=2.0.0, status=sent (delivered via whatsapp service (2010...567 sent))
+2026-12-26T11:34:02.030805+00:00 runnervmee2he postfix/qmgr[2860]: E04928256A3: removed
+2026-12-26T11:34:02.032964+00:00 runnervmee2he postfix/pipe[2982]: E14AC8256A1: to=<oncall@whatsapp.example.com>, relay=whatsapp, delay=0.11, delays=0/0/0/0.1, dsn=2.0.0, status=sent (delivered via whatsapp service (2010...567 sent))
+2026-12-26T11:34:02.033042+00:00 runnervmee2he postfix/qmgr[2860]: E14AC8256A1: removed
+2026-12-26T11:34:02.078351+00:00 runnervmee2he postfix/smtpd[3006]: connect from localhost[127.0.0.1]
+2026-12-26T11:34:02.082563+00:00 runnervmee2he postfix/pipe[2987]: E269F8256A6: to=<flaky@whatsapp.example.com>, relay=whatsapp, delay=0.16, delays=0/0.01/0/0.15, dsn=4.3.0, status=deferred (ArabyBot: server_error: Try again.)
+2026-12-26T11:34:02.082760+00:00 runnervmee2he postfix/smtpd[3006]: 142DA8256AF: client=localhost[127.0.0.1]
+2026-12-26T11:34:02.083110+00:00 runnervmee2he postfix/cleanup[2973]: 142DA8256AF: message-id=<order1042@example.com>
+2026-12-26T11:34:02.084674+00:00 runnervmee2he postfix/smtpd[3006]: disconnect from localhost[127.0.0.1] ehlo=1 mail=1 rcpt=1 data=1 quit=1 commands=5
+2026-12-26T11:34:02.084734+00:00 runnervmee2he postfix/qmgr[2860]: 142DA8256AF: from=<shop@example.com>, size=1003, nrcpt=1 (queue active)
+2026-12-26T11:34:02.107732+00:00 runnervmee2he postfix/pipe[2992]: E47B78256A7: to=<wrong@whatsapp.example.com>, relay=whatsapp, delay=0.17, delays=0/0.01/0/0.17, dsn=5.3.0, status=bounced (ArabyBot: template_not_found: No approved template has this name.)
+2026-12-26T11:34:02.108637+00:00 runnervmee2he postfix/cleanup[2973]: 1A6A88256B2: message-id=<20261226113402.1A6A88256B2@mx.example.com>
+2026-12-26T11:34:02.109249+00:00 runnervmee2he postfix/qmgr[2860]: 1A6A88256B2: from=<>, size=2348, nrcpt=1 (queue active)
+2026-12-26T11:34:02.109600+00:00 runnervmee2he postfix/pipe[2997]: E6BD98256A8: to=<pair@whatsapp.example.com>, relay=whatsapp, delay=0.17, delays=0/0.01/0/0.16, dsn=2.0.0, status=sent (delivered via whatsapp service (2010...567 sent; 2010...500 sent))
+2026-12-26T11:34:02.110024+00:00 runnervmee2he postfix/bounce[3017]: E47B78256A7: sender non-delivery notification: 1A6A88256B2
+2026-12-26T11:34:02.110088+00:00 runnervmee2he postfix/qmgr[2860]: E6BD98256A8: removed
+2026-12-26T11:34:02.110189+00:00 runnervmee2he postfix/qmgr[2860]: E47B78256A7: removed
+2026-12-26T11:34:02.112189+00:00 runnervmee2he postfix/pickup[2859]: 1B4368256A7: uid=1001 from=<monitor@example.com>
+2026-12-26T11:34:02.112423+00:00 runnervmee2he postfix/cleanup[2973]: 1B4368256A7: message-id=<255112500@example.com>
+2026-12-26T11:34:02.113378+00:00 runnervmee2he postfix/qmgr[2860]: 1B4368256A7: from=<monitor@example.com>, size=362, nrcpt=1 (queue active)
+2026-12-26T11:34:02.122230+00:00 runnervmee2he postfix/pickup[2859]: 1DC3B8256B1: uid=1001 from=<monitor@example.com>
+2026-12-26T11:34:02.122778+00:00 runnervmee2he postfix/cleanup[2973]: 1DC3B8256B1: message-id=<3154522607@example.com>
+2026-12-26T11:34:02.126461+00:00 runnervmee2he postfix/qmgr[2860]: 1DC3B8256B1: from=<monitor@example.com>, size=371, nrcpt=1 (queue active)
+2026-12-26T11:34:02.130166+00:00 runnervmee2he postfix/pickup[2859]: 1FC158256B4: uid=1001 from=<monitor@example.com>
+2026-12-26T11:34:02.130411+00:00 runnervmee2he postfix/cleanup[2973]: 1FC158256B4: message-id=<158206311@example.com>
+2026-12-26T11:34:02.131661+00:00 runnervmee2he postfix/qmgr[2860]: 1FC158256B4: from=<monitor@example.com>, size=366, nrcpt=1 (queue active)
+2026-12-26T11:34:02.136262+00:00 runnervmee2he postfix/pipe[2982]: EBA268256AA: to=<201112223334@whatsapp.example.com>, relay=whatsapp, delay=0.17, delays=0/0.07/0/0.1, dsn=5.1.1, status=bounced (nobody is listed under 201112223334)
+2026-12-26T11:34:02.137236+00:00 runnervmee2he postfix/cleanup[2973]: 216798256B5: message-id=<20261226113402.216798256B5@mx.example.com>
+2026-12-26T11:34:02.139617+00:00 runnervmee2he postfix/qmgr[2860]: 216798256B5: from=<>, size=2332, nrcpt=1 (queue active)
+2026-12-26T11:34:02.140012+00:00 runnervmee2he postfix/bounce[3021]: EBA268256AA: sender non-delivery notification: 216798256B5
+2026-12-26T11:34:02.140118+00:00 runnervmee2he postfix/qmgr[2860]: EBA268256AA: removed
+2026-12-26T11:34:02.144476+00:00 runnervmee2he postfix/pickup[2859]: 230E88256A8: uid=1001 from=<monitor@example.com>
+2026-12-26T11:34:02.144532+00:00 runnervmee2he postfix/cleanup[2973]: 230E88256A8: message-id=<2534723839@example.com>
+2026-12-26T11:34:02.146655+00:00 runnervmee2he postfix/qmgr[2860]: 230E88256A8: from=<monitor@example.com>, size=371, nrcpt=1 (queue active)
+2026-12-26T11:34:02.149733+00:00 runnervmee2he postfix/pickup[2859]: 2483A8256B6: uid=1001 from=<monitor@example.com>
+2026-12-26T11:34:02.150484+00:00 runnervmee2he postfix/smtp[3029]: 1B4368256A7: to=<ok@trial.example>, relay=127.0.0.1[127.0.0.1]:2525, delay=0.04, delays=0/0.04/0/0, dsn=2.0.0, status=sent (250 2.0.0 OK queued)
+2026-12-26T11:34:02.150560+00:00 runnervmee2he postfix/cleanup[2973]: 2483A8256B6: message-id=<31256989@example.com>
+2026-12-26T11:34:02.150600+00:00 runnervmee2he postfix/qmgr[2860]: 1B4368256A7: removed
+2026-12-26T11:34:02.150630+00:00 runnervmee2he postfix/pipe[2980]: E90E38256A9: to=<stranger@whatsapp.example.com>, relay=whatsapp, delay=0.2, delays=0/0.08/0/0.12, dsn=5.1.1, status=bounced (nobody is listed under stranger)
+2026-12-26T11:34:02.151221+00:00 runnervmee2he postfix/qmgr[2860]: 2483A8256B6: from=<monitor@example.com>, size=367, nrcpt=1 (queue active)
+2026-12-26T11:34:02.151915+00:00 runnervmee2he postfix/cleanup[2973]: 24FEB8256A7: message-id=<20261226113402.24FEB8256A7@mx.example.com>
+2026-12-26T11:34:02.153004+00:00 runnervmee2he postfix/qmgr[2860]: 24FEB8256A7: from=<>, size=2283, nrcpt=1 (queue active)
+2026-12-26T11:34:02.153593+00:00 runnervmee2he postfix/bounce[3021]: E90E38256A9: sender non-delivery notification: 24FEB8256A7
+2026-12-26T11:34:02.153942+00:00 runnervmee2he postfix/qmgr[2860]: E90E38256A9: removed
+2026-12-26T11:34:02.156316+00:00 runnervmee2he postfix/smtp[3029]: 1DC3B8256B1: to=<nobody@trial.example>, relay=127.0.0.1[127.0.0.1]:2525, delay=0.04, delays=0.01/0.03/0/0, dsn=5.1.1, status=bounced (host 127.0.0.1[127.0.0.1] said: 550 5.1.1 The email account that you tried to reach does not exist. (in reply to RCPT TO command))
+2026-12-26T11:34:02.157269+00:00 runnervmee2he postfix/pickup[2859]: 264898256B7: uid=1001 from=<monitor@example.com>
+2026-12-26T11:34:02.157794+00:00 runnervmee2he postfix/smtp[3029]: 1FC158256B4: to=<full@trial.example>, relay=127.0.0.1[127.0.0.1]:2525, conn_use=2, delay=0.03, delays=0/0.03/0/0, dsn=4.2.2, status=deferred (host 127.0.0.1[127.0.0.1] said: 452 4.2.2 The email account that you tried to reach is over quota (in reply to RCPT TO command))
+2026-12-26T11:34:02.158157+00:00 runnervmee2he postfix/cleanup[2973]: 264898256B7: message-id=<46904501@example.com>
+2026-12-26T11:34:02.158804+00:00 runnervmee2he postfix/qmgr[2860]: 264898256B7: from=<monitor@example.com>, size=367, nrcpt=1 (queue active)
+2026-12-26T11:34:02.160817+00:00 runnervmee2he postfix/cleanup[2973]: 272BC8256BB: message-id=<20261226113402.272BC8256BB@mx.example.com>
+2026-12-26T11:34:02.161462+00:00 runnervmee2he postfix/bounce[3021]: 1DC3B8256B1: sender non-delivery notification: 272BC8256BB
+2026-12-26T11:34:02.161656+00:00 runnervmee2he postfix/qmgr[2860]: 272BC8256BB: from=<>, size=2420, nrcpt=1 (queue active)
+2026-12-26T11:34:02.162023+00:00 runnervmee2he postfix/qmgr[2860]: 1DC3B8256B1: removed
+2026-12-26T11:34:02.165604+00:00 runnervmee2he postfix/pickup[2859]: 2855D8256AA: uid=1001 from=<monitor@example.com>
+2026-12-26T11:34:02.165657+00:00 runnervmee2he postfix/cleanup[2973]: 2855D8256AA: message-id=<1999713039@example.com>
+2026-12-26T11:34:02.166117+00:00 runnervmee2he postfix/qmgr[2860]: 2855D8256AA: from=<monitor@example.com>, size=367, nrcpt=1 (queue active)
+2026-12-26T11:34:02.171699+00:00 runnervmee2he postfix/smtp[3036]: 230E88256A8: to=<listed@trial.example>, relay=127.0.0.1[127.0.0.1]:2525, conn_use=3, delay=0.03, delays=0.01/0.02/0/0, dsn=5.7.1, status=bounced (host 127.0.0.1[127.0.0.1] said: 554 5.7.1 Service unavailable; Client host [203.0.113.7] blocked using zen.spamhaus.org; https://check.spamhaus.org/ (in reply to RCPT TO command))
+2026-12-26T11:34:02.171927+00:00 runnervmee2he postfix/cleanup[3041]: 298108256B1: message-id=<20261226113402.298108256B1@mx.example.com>
+2026-12-26T11:34:02.171959+00:00 runnervmee2he postfix/bounce[3021]: 230E88256A8: sender non-delivery notification: 298108256B1
+2026-12-26T11:34:02.171982+00:00 runnervmee2he postfix/qmgr[2860]: 298108256B1: from=<>, size=2518, nrcpt=1 (queue active)
+2026-12-26T11:34:02.172006+00:00 runnervmee2he postfix/smtp[3036]: 2483A8256B6: to=<relay@trial.example>, relay=127.0.0.1[127.0.0.1]:2525, conn_use=4, delay=0.02, delays=0/0.02/0/0, dsn=5.7.1, status=bounced (host 127.0.0.1[127.0.0.1] said: 554 5.7.1 Relay access denied (in reply to RCPT TO command))
+2026-12-26T11:34:02.172159+00:00 runnervmee2he postfix/qmgr[2860]: 230E88256A8: removed
+2026-12-26T11:34:02.172251+00:00 runnervmee2he postfix/pickup[2859]: 2A03D8256A9: uid=1001 from=<monitor@example.com>
+2026-12-26T11:34:02.172753+00:00 runnervmee2he postfix/cleanup[2973]: 2A03D8256A9: message-id=<2055824179@example.com>
+2026-12-26T11:34:02.173510+00:00 runnervmee2he postfix/qmgr[2860]: 2A03D8256A9: from=<monitor@example.com>, size=385, nrcpt=1 (queue active)
+2026-12-26T11:34:02.174012+00:00 runnervmee2he postfix/cleanup[3041]: 2A5358256A8: message-id=<20261226113402.2A5358256A8@mx.example.com>
+2026-12-26T11:34:02.174502+00:00 runnervmee2he postfix/qmgr[2860]: 2A5358256A8: from=<>, size=2327, nrcpt=1 (queue active)
+2026-12-26T11:34:02.174553+00:00 runnervmee2he postfix/bounce[3017]: 2483A8256B6: sender non-delivery notification: 2A5358256A8
+2026-12-26T11:34:02.174872+00:00 runnervmee2he postfix/qmgr[2860]: 2483A8256B6: removed
+2026-12-26T11:34:02.179454+00:00 runnervmee2he postfix/smtp[3036]: 24FEB8256A7: to=<monitor@example.com>, relay=none, delay=0.03, delays=0/0.02/0.01/0, dsn=5.1.0, status=bounced (Domain example.com does not accept mail (nullMX))
+2026-12-26T11:34:02.180467+00:00 runnervmee2he postfix/smtp[3022]: 1A6A88256B2: to=<monitor@example.com>, relay=none, delay=0.07, delays=0/0.02/0.05/0, dsn=5.1.0, status=bounced (Domain example.com does not accept mail (nullMX))
+2026-12-26T11:34:02.180561+00:00 runnervmee2he postfix/qmgr[2860]: 24FEB8256A7: removed
+2026-12-26T11:34:02.180743+00:00 runnervmee2he postfix/smtp[3029]: 216798256B5: to=<monitor@example.com>, relay=none, delay=0.04, delays=0/0.02/0.02/0, dsn=5.1.0, status=bounced (Domain example.com does not accept mail (nullMX))
+2026-12-26T11:34:02.181262+00:00 runnervmee2he postfix/smtp[3036]: 264898256B7: to=<group@trial.example>, relay=127.0.0.1[127.0.0.1]:2525, conn_use=5, delay=0.03, delays=0/0.02/0/0, dsn=5.7.133, status=bounced (host 127.0.0.1[127.0.0.1] said: 550 5.7.133 RESOLVER.RST.SenderNotAuthenticatedForGroup; authentication required (in reply to RCPT TO command))
+2026-12-26T11:34:02.181402+00:00 runnervmee2he postfix/qmgr[2860]: 1A6A88256B2: removed
+2026-12-26T11:34:02.181942+00:00 runnervmee2he postfix/smtp[3022]: 272BC8256BB: to=<monitor@example.com>, relay=none, delay=0.02, delays=0/0.02/0/0, dsn=5.1.0, status=bounced (Domain example.com does not accept mail (nullMX))
+2026-12-26T11:34:02.182041+00:00 runnervmee2he postfix/qmgr[2860]: 216798256B5: removed
+2026-12-26T11:34:02.182629+00:00 runnervmee2he postfix/smtp[3029]: 2855D8256AA: to=<grey@trial.example>, relay=127.0.0.1[127.0.0.1]:2525, delay=0.02, delays=0/0.01/0/0, dsn=4.2.0, status=deferred (host 127.0.0.1[127.0.0.1] said: 450 4.2.0 Greylisted, try again later (in reply to RCPT TO command))
+2026-12-26T11:34:02.182861+00:00 runnervmee2he postfix/cleanup[2973]: 2C88D8256B5: message-id=<20261226113402.2C88D8256B5@mx.example.com>
+2026-12-26T11:34:02.183174+00:00 runnervmee2he postfix/qmgr[2860]: 272BC8256BB: removed
+2026-12-26T11:34:02.183400+00:00 runnervmee2he postfix/bounce[3017]: 264898256B7: sender non-delivery notification: 2C88D8256B5
+2026-12-26T11:34:02.183561+00:00 runnervmee2he postfix/qmgr[2860]: 2C88D8256B5: from=<>, size=2441, nrcpt=1 (queue active)
+2026-12-26T11:34:02.183611+00:00 runnervmee2he postfix/smtp[3036]: 298108256B1: to=<monitor@example.com>, relay=none, delay=0.01, delays=0/0.01/0/0, dsn=5.1.0, status=bounced (Domain example.com does not accept mail (nullMX))
+2026-12-26T11:34:02.184568+00:00 runnervmee2he postfix/qmgr[2860]: 264898256B7: removed
+2026-12-26T11:34:02.184646+00:00 runnervmee2he postfix/smtp[3022]: 2A03D8256A9: to=<someone@no-such-domain-trial.invalid>, relay=none, delay=0.01, delays=0/0.01/0/0, dsn=5.4.4, status=bounced (Host or domain name not found. Name service error for name=no-such-domain-trial.invalid type=A: Host not found)
+2026-12-26T11:34:02.184896+00:00 runnervmee2he postfix/smtp[3047]: 2A5358256A8: to=<monitor@example.com>, relay=none, delay=0.01, delays=0/0.01/0/0, dsn=5.1.0, status=bounced (Domain example.com does not accept mail (nullMX))
+2026-12-26T11:34:02.184930+00:00 runnervmee2he postfix/qmgr[2860]: 298108256B1: removed
+2026-12-26T11:34:02.185327+00:00 runnervmee2he postfix/qmgr[2860]: 2A5358256A8: removed
+2026-12-26T11:34:02.185595+00:00 runnervmee2he postfix/cleanup[3041]: 2D2768256B1: message-id=<20261226113402.2D2768256B1@mx.example.com>
+2026-12-26T11:34:02.185679+00:00 runnervmee2he postfix/smtp[3029]: 2C88D8256B5: to=<monitor@example.com>, relay=none, delay=0, delays=0/0/0/0, dsn=5.1.0, status=bounced (Domain example.com does not accept mail (nullMX))
+2026-12-26T11:34:02.186033+00:00 runnervmee2he postfix/bounce[3021]: 2A03D8256A9: sender non-delivery notification: 2D2768256B1
+2026-12-26T11:34:02.186090+00:00 runnervmee2he postfix/qmgr[2860]: 2D2768256B1: from=<>, size=2478, nrcpt=1 (queue active)
+2026-12-26T11:34:02.186329+00:00 runnervmee2he postfix/qmgr[2860]: 2C88D8256B5: removed
+2026-12-26T11:34:02.186481+00:00 runnervmee2he postfix/qmgr[2860]: 2A03D8256A9: removed
+2026-12-26T11:34:02.187332+00:00 runnervmee2he postfix/smtp[3036]: 2D2768256B1: to=<monitor@example.com>, relay=none, delay=0, delays=0/0/0/0, dsn=5.1.0, status=bounced (Domain example.com does not accept mail (nullMX))
+2026-12-26T11:34:02.187829+00:00 runnervmee2he postfix/qmgr[2860]: 2D2768256B1: removed
+2026-12-26T11:34:02.198314+00:00 runnervmee2he postfix/pipe[2987]: 142DA8256AF: to=<oncall@whatsapp.example.com>, relay=whatsapp, delay=0.12, delays=0/0/0/0.11, dsn=2.0.0, status=sent (delivered via whatsapp service (2010...567 sent))
+2026-12-26T11:34:02.198538+00:00 runnervmee2he postfix/qmgr[2860]: 142DA8256AF: removed
+2026-12-26T11:34:07.184326+00:00 runnervmee2he postfix/qmgr[2860]: E269F8256A6: from=<monitor@example.com>, size=381, nrcpt=1 (queue active)
+2026-12-26T11:34:07.184722+00:00 runnervmee2he postfix/qmgr[2860]: 1FC158256B4: from=<monitor@example.com>, size=366, nrcpt=1 (queue active)
+2026-12-26T11:34:07.184983+00:00 runnervmee2he postfix/qmgr[2860]: 2855D8256AA: from=<monitor@example.com>, size=367, nrcpt=1 (queue active)
+2026-12-26T11:34:07.186696+00:00 runnervmee2he postfix/smtp[3047]: 2855D8256AA: to=<grey@trial.example>, relay=127.0.0.1[127.0.0.1]:2525, delay=5, delays=5/0/0/0, dsn=2.0.0, status=sent (250 2.0.0 OK queued)
+2026-12-26T11:34:07.186752+00:00 runnervmee2he postfix/qmgr[2860]: 2855D8256AA: removed
+2026-12-26T11:34:07.188163+00:00 runnervmee2he postfix/smtp[3022]: 1FC158256B4: to=<full@trial.example>, relay=127.0.0.1[127.0.0.1]:2525, delay=5.1, delays=5.1/0/0/0, dsn=4.2.2, status=deferred (host 127.0.0.1[127.0.0.1] said: 452 4.2.2 The email account that you tried to reach is over quota (in reply to RCPT TO command))
+2026-12-26T11:34:07.242681+00:00 runnervmee2he postfix/pipe[2992]: E269F8256A6: to=<flaky@whatsapp.example.com>, relay=whatsapp, delay=5.3, delays=5.3/0/0/0.06, dsn=2.0.0, status=sent (delivered via whatsapp service (2010...500 sent))
+2026-12-26T11:34:07.244373+00:00 runnervmee2he postfix/qmgr[2860]: E269F8256A6: removed
+2026-12-26T11:34:14.252086+00:00 runnervmee2he postfix/qmgr[2860]: 1FC158256B4: from=<monitor@example.com>, size=366, nrcpt=1 (queue active)
+2026-12-26T11:34:14.257516+00:00 runnervmee2he postfix/smtp[3029]: 1FC158256B4: to=<full@trial.example>, relay=127.0.0.1[127.0.0.1]:2525, delay=12, delays=12/0/0/0, dsn=4.2.2, status=deferred (host 127.0.0.1[127.0.0.1] said: 452 4.2.2 The email account that you tried to reach is over quota (in reply to RCPT TO command))
+2026-12-26T11:34:16.196160+00:00 runnervmee2he postfix/qmgr[2860]: 1FC158256B4: from=<monitor@example.com>, size=366, nrcpt=1 (queue active)
+2026-12-26T11:34:16.301618+00:00 runnervmee2he postfix/smtp[3036]: 1FC158256B4: to=<full@trial.example>, relay=127.0.0.1[127.0.0.1]:2525, delay=14, delays=14/0/0/0.1, dsn=4.2.2, status=deferred (host 127.0.0.1[127.0.0.1] said: 452 4.2.2 The email account that you tried to reach is over quota (in reply to RCPT TO command))
+2026-12-26T11:34:20.233380+00:00 runnervmee2he postfix/smtpd[3006]: connect from localhost[127.0.0.1]
+2026-12-26T11:34:20.237601+00:00 runnervmee2he postfix/smtpd[3006]: NOQUEUE: reject: RCPT from stranger.example[203.0.113.9]: 454 4.7.1 <oncall@whatsapp.example.com>: Relay access denied; from=<a@b.example> to=<oncall@whatsapp.example.com> proto=ESMTP helo=<runnervmee2he.3noxuo4kjxjener1ugoleszr4b.jx.internal.cloudapp.net>
+2026-12-26T11:34:20.237744+00:00 runnervmee2he postfix/smtpd[3006]: NOQUEUE: lost connection after RCPT from stranger.example[203.0.113.9]
+2026-12-26T11:34:20.237794+00:00 runnervmee2he postfix/smtpd[3006]: disconnect from stranger.example[203.0.113.9] ehlo=2 xclient=0/1 mail=1 rcpt=0/1 commands=3/5

@@ -1,0 +1,104 @@
+mail_version = 3.10.6
+Ran 11 tests in 2.596s
+
+OK
+postfix/postlog: warning: not owned by root: /var/spool/postfix/etc/resolv.conf
+check ok
+--- what ArabyBot got
+{"path": "/messages/template", "code": 200, "again": false, "to": "201001234567", "reference": "postfix-0319ad67857f69bdd1b6e5697569d6bf", "template": "server_alert", "language": "en", "variables": ["النسخة الاحتياطية فشلت", "النسخة الاحتياطية لم تكتمل الليلة."]}
+{"path": "/messages/template", "code": 200, "again": false, "to": "201001234567", "reference": "postfix-2510aaad3eb446eba85bebfe6fc9b568", "template": "server_alert", "language": "en", "variables": ["Disk almost full on web1", "The disk of web1 is at 93%.; Free space: 14 GB"]}
+{"path": "/messages/template", "code": 500, "again": false, "to": "201000000500", "reference": "postfix-fc0609edf5bb1281bdea7e4f3f0860ce", "template": "server_alert", "language": "en", "variables": ["Fails once", "then goes"]}
+{"path": "/messages/template", "code": 422, "again": false, "to": "201000000422", "reference": "postfix-29da7c1420143bd43f1e2810af412700", "template": "server_alert", "language": "en", "variables": ["Refused", "comes back"]}
+{"path": "/messages/template", "code": 200, "again": false, "to": "201001234567", "reference": "postfix-4dde4c45549c3c3bf7f2c971acb9b676", "template": "server_alert", "language": "en", "variables": ["For two", "one of them fails once"]}
+{"path": "/messages/template", "code": 200, "again": false, "to": "201000000500", "reference": "postfix-9444a6d3ee45b58f4f4d95c21dd0ea7c", "template": "server_alert", "language": "en", "variables": ["For two", "one of them fails once"]}
+{"path": "/messages/template", "code": 200, "again": false, "to": "201001234567", "reference": "postfix-f299c5d5e3f989ff02a6081db00cec5b", "template": "server_alert", "language": "en", "variables": ["New order 1042", "Order 1042; Total: 480 EGP & paid; Attached to the mail: invoice-1042.pdf"]}
+{"path": "/messages/template", "code": 200, "again": false, "to": "201000000500", "reference": "postfix-fc0609edf5bb1281bdea7e4f3f0860ce", "template": "server_alert", "language": "en", "variables": ["Fails once", "then goes"]}
+--- postfix log of the gateway
+postfix/pipe[2980]: E04928256A3: to=<oncall@whatsapp.example.com>, relay=whatsapp, delay=0.12, delays=0.01/0/0/0.1, dsn=2.0.0, status=sent (delivered via whatsapp service (2010...567 sent))
+postfix/pipe[2982]: E14AC8256A1: to=<oncall@whatsapp.example.com>, relay=whatsapp, delay=0.11, delays=0/0/0/0.1, dsn=2.0.0, status=sent (delivered via whatsapp service (2010...567 sent))
+postfix/pipe[2987]: E269F8256A6: to=<flaky@whatsapp.example.com>, relay=whatsapp, delay=0.16, delays=0/0.01/0/0.15, dsn=4.3.0, status=deferred (ArabyBot: server_error: Try again.)
+postfix/pipe[2992]: E47B78256A7: to=<wrong@whatsapp.example.com>, relay=whatsapp, delay=0.17, delays=0/0.01/0/0.17, dsn=5.3.0, status=bounced (ArabyBot: template_not_found: No approved template has this name.)
+postfix/pipe[2997]: E6BD98256A8: to=<pair@whatsapp.example.com>, relay=whatsapp, delay=0.17, delays=0/0.01/0/0.16, dsn=2.0.0, status=sent (delivered via whatsapp service (2010...567 sent; 2010...500 sent))
+postfix/pipe[2982]: EBA268256AA: to=<201112223334@whatsapp.example.com>, relay=whatsapp, delay=0.17, delays=0/0.07/0/0.1, dsn=5.1.1, status=bounced (nobody is listed under 201112223334)
+postfix/pipe[2980]: E90E38256A9: to=<stranger@whatsapp.example.com>, relay=whatsapp, delay=0.2, delays=0/0.08/0/0.12, dsn=5.1.1, status=bounced (nobody is listed under stranger)
+postfix/pipe[2987]: 142DA8256AF: to=<oncall@whatsapp.example.com>, relay=whatsapp, delay=0.12, delays=0/0/0/0.11, dsn=2.0.0, status=sent (delivered via whatsapp service (2010...567 sent))
+postfix/pipe[2992]: E269F8256A6: to=<flaky@whatsapp.example.com>, relay=whatsapp, delay=5.3, delays=5.3/0/0/0.06, dsn=2.0.0, status=sent (delivered via whatsapp service (2010...500 sent))
+--- a stranger from the Internet
+(220, b'mx.example.com ESMTP Postfix (Ubuntu)')
+(250, b'2.1.0 Ok')
+(454, b'4.7.1 <oncall@whatsapp.example.com>: Relay access denied')
+--- another machine may not send
+5.7.1 203.0.113.9 may not send to WhatsApp hereexit 77
+--- wrong key
+4.3.0 ArabyBot: invalid_key: The send key is not valid.exit 75
+--- readable key
+4.3.0 every user of this server can read /tmp/w.ini, and the send key is in it. Run: chmod 640 /tmp/w.iniexit 75
+--- postfix-why
+8 deliveries, from 2026-12-26 11:34 to 2026-12-26 11:34
+
+  arrived at once               1
+  arrived after waiting         1   (half of them within 5 s)
+  still being tried             1
+  refused for good              5
+
+Refused for good
+----------------
+    1  The address of your server is on a block list
+      To: trial.example 1
+      Do: The answer names the list. Stop what caused it first (a hacked account or form), then ask
+          that list for removal.
+      Said: 554 5.7.1 Service unavailable; Client host [203.0.113.7] blocked using zen.spamhaus.org;
+            https://check.spamhaus.org/
+
+    1  The domain does not receive mail
+      To: no-such-domain-trial.invalid 1
+      Do: Look for a typing mistake after the @. Otherwise take the address off your lists.
+      Said: Host or domain name not found. Name service error for name=no-such-domain-trial.invalid
+            type=A: Host not found
+
+    1  There is no mailbox with this name
+      To: trial.example 1
+      Do: Take these addresses off your lists. Many of them in a day hurt the name of your server.
+      Said: 550 5.1.1 The email account that you tried to reach does not exist.
+
+    1  The other server does not take mail for this address
+      To: trial.example 1
+      Do: Check the domain's MX record. If you send through a relay, it wants a user name and
+          password: smtp_sasl_auth_enable = yes.
+      Said: 554 5.7.1 Relay access denied
+
+    1  Only some senders may write to this address
+      To: trial.example 1
+      Do: It is a closed group. Its owner has to allow the sender.
+      Said: 550 5.7.133 RESOLVER.RST.SenderNotAuthenticatedForGroup; authentication required
+
+Still being tried
+-----------------
+    1  The recipient's mailbox is full
+      To: trial.example 1
+      Do: Nothing to do here. The mail arrives once there is room, or comes back when Postfix gives
+          up.
+      Said: 452 4.2.2 The email account that you tried to reach is over quota
+
+Why some arrived late
+---------------------
+    1  The other server asked yours to come back later
+      To: trial.example 1
+
+{'deliveries': 24, 'sent': 5, 'late': 2, 'trying': 1, 'refused': 16}
+{'refused': {'nodomain': 9, 'nouser': 3, 'blocklist': 1, 'relay': 1, 'restricted': 1, 'unknown': 1}, 'trying': {'full': 1}, 'late': {'greylist': 1, 'unknown': 1}}
+--- journal
+24 deliveries, from 2026-12-26 11:34 to 2026-12-26 11:34
+
+  arrived at once               5
+  arrived after waiting         2   (half of them within 5 s)
+  still being tried             1
+  refused for good             16
+
+Refused for good
+12
+total 40
+drwxr-xr-x 2 runner runner  4096 Dec 26 11:34 .
+drwxr-xr-x 6 runner runner  4096 Dec 26 11:33 ..
+-rw-r--r-- 1 root   root   21385 Dec 26 11:34 mail.log
+-rw-r--r-- 1 runner runner  7005 Dec 26 11:34 sum.txt
