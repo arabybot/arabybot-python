@@ -19,6 +19,6 @@ for f in tests/unit_tests/*.tst; do n=$(basename $f .tst); wrap ../t/$n.sce "exe
 wrap ../t/extra.sce 'exec("loader.sce", -1); exec("../t/trial/trial.sce", -1)'; run extra $WORK/h1 ../t/extra.sce
 wrap ../t/runner.sce 'exec("loader.sce", -1); r = test_run(pwd()); if ~r then error("test_run"); end'; run test_run $WORK/h1 ../t/runner.sce
 cd ..; zip -qr $O/$N-$V-bin-${VERSION%.*}.zip $N -x "$N/tests/cases*"
-wrap t/install.sce "atomsInstall(\"$O/$N-$V-bin-${VERSION%.*}.zip\"); disp(atomsGetInstalled())"; run install $WORK/h2 t/install.sce
+wrap t/install.sce "atomsInstall(\"$O/$N-$V-bin-${VERSION%.*}.zip\", \"user\"); disp(atomsGetInstalled())"; run install $WORK/h2 t/install.sce
 /bin/rm -rf $N.away; mv $N $N.away
 wrap t/after.sce "atomsLoad(\"$N\"); exec(\"$WORK/t/trial/after.sce\", -1)"; run after $WORK/h2 t/after.sce
