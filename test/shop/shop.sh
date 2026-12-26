@@ -1,0 +1,24 @@
+#!/bin/bash
+# shop.sh <plugin .tgz> <Medusa version> <report folder>: a real Medusa shop with the packed plugin, a purchase, a parcel and a cancellation
+set -e
+TGZ=$(realpath "$1"); V=$2; mkdir -p "$3"; OUT=$(realpath "$3"); HERE=$(cd "$(dirname "$0")"; pwd); W=$(mktemp -d)
+openssl req -x509 -newkey rsa:2048 -nodes -days 2 -subj /CN=app.arabybot.com -addext subjectAltName=DNS:app.arabybot.com -keyout $W/key.pem -out $W/cert.pem 2>/dev/null
+grep -q app.arabybot.com /etc/hosts || echo "127.0.0.1 app.arabybot.com" | sudo tee -a /etc/hosts > /dev/null
+sudo pkill -f arabybot.mjs || true; touch $W/calls; chmod 666 $W/calls
+sudo "$(command -v node)" $HERE/arabybot.mjs $W > $OUT/standin.txt 2>&1 &
+git clone -q --depth 1 https://github.com/medusajs/medusa-starter-default.git $W/shop; cd $W/shop
+OLD=$(node -p 'require("./package.json").dependencies["@medusajs/medusa"]'); sed -i "s#\"$OLD\"#\"$V\"#" package.json
+sed -i 's/"gb"/"eg"/g' src/scripts/seed.ts
+npm install --no-audit --no-fund --legacy-peer-deps > $OUT/npm.txt 2>&1; npm install --no-audit --no-fund --legacy-peer-deps "$TGZ" >> $OUT/npm.txt 2>&1
+cp $HERE/medusa-config.ts medusa-config.ts
+export DATABASE_URL="postgres://postgres:postgres@localhost:5432/shop_${V//./_}" ARABYBOT_SEND_KEY=abk_test NODE_EXTRA_CA_CERTS=$W/cert.pem
+psql -q "postgres://postgres:postgres@localhost:5432/postgres" -c "create database shop_${V//./_}"
+npx medusa db:migrate > $OUT/migrate.txt 2>&1; npm run seed > $OUT/seed.txt 2>&1
+npx medusa user -e admin@example.com -p supersecret > $OUT/user.txt 2>&1
+KEY=$(psql -At "$DATABASE_URL" -c "select token from api_key where type='publishable' limit 1")
+npx medusa develop > $OUT/server.txt 2>&1 & S=$!
+for i in $(seq 90); do curl -sf http://localhost:9000/health > /dev/null && break; sleep 1; done
+R=0; node $HERE/buy.mjs $W $KEY > $OUT/buy.txt 2>&1 || R=$?
+cp $W/calls $OUT/calls.txt; kill $S || true; sudo pkill -f arabybot.mjs || true; sleep 1; pkill -f "medusa develop" || true
+grep -iE "whatsapp|error" $OUT/server.txt | head -20 > $OUT/log.txt || true
+echo "Medusa $V: exit $R"; cat $OUT/buy.txt; echo "-- shop log"; cat $OUT/log.txt; exit $R
