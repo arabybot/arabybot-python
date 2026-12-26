@@ -45,7 +45,7 @@
     cd {{ remote_tmp_dir }}/home
     cat public_html/index.html public_html/css/site.css public_html/upload.txt
     tar -xzOf {{ first.backup_file }} public_html/index.html
-    ls -A .ansible-cpanel | wc -l
+    set -- $(ls -A .ansible-cpanel); echo $#
     stat -c %a .ansible-cpanel
   register: site
   changed_when: false
@@ -84,8 +84,8 @@
   ansible.builtin.shell: |
     cd {{ remote_tmp_dir }}/home
     cat sites/shop/index.html
-    ls .ansible-cpanel | grep -c tar.gz
-    ls .ansible-cpanel | grep -c upload || true
+    set -- $(ls -A .ansible-cpanel); echo $#
+    test -z "$(ls -d .ansible-cpanel/upload-* 2> /dev/null)" && echo clean
   register: home
   changed_when: false
 
@@ -95,7 +95,8 @@
       - third is changed and third.files == 1 and third.backup_file is defined
       - fourth is changed and fourth.backup_file is not defined
       - forced.results | map(attribute='changed') == [true, true]
-      - home.stdout_lines == ['new', '1', '0']
+      # two notes and the one copy; every upload is gone
+      - home.stdout_lines == ['new', '3', 'clean']
 
 - name: What is refused
   arabyhost.cpanel.deploy_files:

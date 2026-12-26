@@ -52,9 +52,9 @@ class Zone:
 
     def edit(self, form):
         if form.get("zone") != ZONE:
-            raise ValueError(f"You do not have access to the zone “{form.get('zone')}”.")
+            raise ValueError(f"You do not have access to the zone `{form.get('zone')}`.")
         if str(form.get("serial")) != str(self.serial):
-            raise ValueError(f"The given serial number ({form.get('serial')}) does not match the DNS zone’s serial number ({self.serial}).")
+            raise ValueError(f"The given serial number ({form.get('serial')}) does not match the zone's serial number ({self.serial}).")
         changes = {kind: [json.loads(v) for k, v in form.items() if re.fullmatch(kind + r"-\d+", k)] for kind in ("add", "edit", "remove")}
         if not any(changes.values()):
             raise ValueError("You must provide at least one change to the DNS zone.")
@@ -122,7 +122,7 @@ class Handler(BaseHTTPRequestHandler):
     def uapi(self, function, body):
         if function == "Fileman/upload_files":
             line = re.search(r"boundary=(\S+)", self.headers["Content-Type"]).group(1).encode()
-            _, folder, upload, _ = body.split(b"--" + line)
+            folder, upload = body.split(b"--" + line)[1:3]
             folder = folder.split(b"\r\n\r\n", 1)[1][:-2].decode()
             head, content = upload.split(b"\r\n\r\n", 1)
             name = re.search(rb'filename="([^"]+)"', head).group(1).decode()
@@ -132,7 +132,7 @@ class Handler(BaseHTTPRequestHandler):
         form = self.form(body)
         if function == "DNS/parse_zone":
             if form["zone"] != ZONE:
-                raise ValueError(f"You do not have access to the zone “{form['zone']}”.")
+                raise ValueError(f"You do not have access to the zone `{form['zone']}`.")
             return list(zone.rows())
         if function == "DNS/mass_edit_zone":
             return zone.edit(form)
@@ -141,7 +141,7 @@ class Handler(BaseHTTPRequestHandler):
         folder = inside(form["dir"])
         if function == "Fileman/list_files":
             if not os.path.isdir(folder):
-                raise ValueError(f"The directory “{folder}” does not exist.")
+                raise ValueError(f"The directory `{folder}` does not exist.")
             return [{"file": name, "type": "dir" if os.path.isdir(os.path.join(folder, name)) else "file"} for name in sorted(os.listdir(folder))]
         if function == "Fileman/get_file_content":
             with open(os.path.join(folder, form["file"]), encoding="utf-8") as handle:
@@ -150,7 +150,7 @@ class Handler(BaseHTTPRequestHandler):
             with open(os.path.join(folder, form["file"]), "w", encoding="utf-8") as handle:
                 handle.write(form["content"])
             return {"path": folder}
-        raise ValueError(f"The function “{function}” does not exist.")
+        raise ValueError(f"The function `{function}` does not exist.")
 
     @staticmethod
     def api2(form):

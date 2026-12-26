@@ -14,6 +14,8 @@ tags:
   - hosting
   - deployment
   - web
+  - networking
+  - tools
 dependencies: {}
 repository: https://github.com/arabyhost/ansible-collection-cpanel
 documentation: https://github.com/arabyhost/ansible-collection-cpanel#readme

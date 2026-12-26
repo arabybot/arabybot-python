@@ -131,10 +131,11 @@ EXAMPLES = r"""
 """
 
 RETURN = r"""
-record:
+records:
   description: The records of this name and type after the task.
   returned: success
-  type: dict
+  type: list
+  elements: dict
   contains:
     name:
       description: Full name of the record.
@@ -144,11 +145,14 @@ record:
       description: Type of the record.
       type: str
       sample: A
-    values:
-      description: The values with their time to live.
-      type: list
-      elements: dict
-      sample: [{"value": "203.0.113.10", "ttl": 14400}]
+    value:
+      description: The value, as it stands in a zone file.
+      type: str
+      sample: 203.0.113.10
+    ttl:
+      description: Time to live in seconds.
+      type: int
+      sample: 14400
 """
 
 import base64
@@ -356,11 +360,7 @@ def main():
 
     module.exit_json(
         changed=changed,
-        record={
-            "name": name.rstrip("."),
-            "type": record_type,
-            "values": [{"value": show(record_type, row["data"]), "ttl": row["ttl"]} for row in after],
-        },
+        records=[{"name": name.rstrip("."), "type": record_type, "value": show(record_type, row["data"]), "ttl": row["ttl"]} for row in after],
         diff={"before": lines(existing), "after": lines(after)},
     )
 

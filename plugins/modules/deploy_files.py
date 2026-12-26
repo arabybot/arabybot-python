@@ -208,9 +208,8 @@ class Deployment:
         return state if isinstance(state, dict) else {}
 
     def write_down(self, state):
-        self.cpanel.uapi(
-            "Fileman", "save_file_content", dir=PARKING, file=f"{self.name}.json", content=json.dumps(state), from_charset="UTF-8", to_charset="UTF-8", fallback=0
-        )
+        note, text = f"{self.name}.json", json.dumps(state)
+        self.cpanel.uapi("Fileman", "save_file_content", dir=PARKING, file=note, content=text, from_charset="UTF-8", to_charset="UTF-8", fallback=0)
 
     def make_folder(self, path, mode):
         parent = ""

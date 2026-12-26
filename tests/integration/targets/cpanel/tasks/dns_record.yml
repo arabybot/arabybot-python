@@ -27,7 +27,13 @@
       - dry is changed and added is changed and again is not changed
       - dry.diff.before == ''
       - "dry.diff.after == 'shop.example.com. 14400 A 203.0.113.10\n'"
-      - added.record == {'name': 'shop.example.com', 'type': 'A', 'values': [{'value': '203.0.113.10', 'ttl': 14400}]}
+      - added.records == [expected]
+  vars:
+    expected:
+      name: shop.example.com
+      type: A
+      value: 203.0.113.10
+      ttl: 14400
 
 - name: A second address beside the first
   arabyhost.cpanel.dns_record:
@@ -54,10 +60,10 @@
 - name: Check the answers
   ansible.builtin.assert:
     that:
-      - beside.record['values'] | map(attribute='value') == ['203.0.113.10', '203.0.113.11']
+      - beside.records | map(attribute='value') == ['203.0.113.10', '203.0.113.11']
       - "'visitors are spread over all of them' in beside.warnings[0]"
       - only is changed and only_again is not changed
-      - only.record['values'] == [{'value': '203.0.113.12', 'ttl': 300}]
+      - only.records | map(attribute='value') == ['203.0.113.12'] and only.records[0].ttl == 300
 
 - name: Move the www address, which cPanel stores in its short form
   arabyhost.cpanel.dns_record:
@@ -109,8 +115,8 @@
 - name: Check the answers
   ansible.builtin.assert:
     that:
-      - www.record['values'] == [{'value': 'shops.example.net.', 'ttl': 14400}]
-      - mail.record['values'] == [{'value': '1 smtp.google.com.', 'ttl': 14400}]
+      - www.records | map(attribute='value') == ['shops.example.net.'] and www.records[0].ttl == 14400
+      - mail.records | map(attribute='value') == ['1 smtp.google.com.'] and mail.records[0].ttl == 14400
       - caa is changed and caa_again is not changed
       - key is changed and key_again is not changed
       - there is not changed
@@ -145,10 +151,10 @@
 - name: Check the answers
   ansible.builtin.assert:
     that:
-      - verification.record['values'] | map(attribute='value') == ['v=spf1 +a +mx ~all', 'google-site-verification=abc123']
+      - verification.records | map(attribute='value') == ['v=spf1 +a +mx ~all', 'google-site-verification=abc123']
       - gone is changed and gone_again is not changed
-      - gone.record['values'] | map(attribute='value') == ['v=spf1 +a +mx ~all']
-      - shop is changed and shop.record['values'] == []
+      - gone.records | map(attribute='value') == ['v=spf1 +a +mx ~all']
+      - shop is changed and shop.records == []
 
 - name: What is refused
   arabyhost.cpanel.dns_record:
