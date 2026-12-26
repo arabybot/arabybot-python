@@ -11,10 +11,10 @@ module ArabicText
   #   mobile  mobile numbers
   #   other   landlines, toll-free, shared-cost and company numbers (premium-rate numbers are left out)
   #
-  # @api private
+  # @private
   Plan = Data.define(:code, :trunk, :any, :mobile, :other)
 
-  # @api private
+  # @private
   PLANS = {
     # Egypt
     "EG" => Plan.new(
