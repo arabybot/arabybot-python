@@ -1,0 +1,29 @@
+function arabic_textlib = startModule()
+    TOOLBOX_NAME = "arabic_text";
+    TOOLBOX_TITLE = "Arabic Text";
+
+    mprintf("Start " + TOOLBOX_TITLE + "\n");
+    if isdef("arabic_textlib") then
+        warning(TOOLBOX_TITLE + ": the library is already loaded");
+        return
+    end
+
+    root = fullpath(get_absolute_file_path("arabic_text.start") + "..");
+    mprintf("\tLoad macros\n");
+    arabic_textlib = lib(fullfile(root, "macros"));
+
+    if or(getscilabmode() == ["NW"; "STD"]) then
+        mprintf("\tLoad help\n");
+        jar = fullfile(root, "jar");
+        if isdir(jar) then
+            add_help_chapter(TOOLBOX_TITLE, jar, %F);
+        elseif isdir(fullfile(root, "help")) then
+            add_help_chapter(TOOLBOX_TITLE, root, %F);
+        end
+        mprintf("\tLoad demos\n");
+        add_demo(TOOLBOX_TITLE, fullfile(root, "demos", "arabic_text.dem.gateway.sce"));
+    end
+endfunction
+
+arabic_textlib = startModule();
+clear startModule;

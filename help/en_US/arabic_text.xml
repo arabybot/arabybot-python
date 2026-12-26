@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="arabic_text" xml:lang="en">
+    <refnamediv>
+        <refname>arabic_text</refname>
+        <refpurpose>matching Arabic names and phone numbers in data files</refpurpose>
+    </refnamediv>
+    <refsynopsisdiv>
+        <title>Syntax</title>
+        <synopsis>atomsInstall("arabic_text")</synopsis>
+    </refsynopsisdiv>
+    <refsection>
+        <title>Description</title>
+        <para>Files from Arab countries hold the same person several times. One name has many spellings (<literal>أحمد</literal>, <literal>احمد</literal>, <literal>أحْمَد</literal>), and one phone number is written <literal>0100 123 4567</literal>, <literal>٠١٠٠١٢٣٤٥٦٧</literal> or <literal>+20 100 123 4567</literal>. These functions give both one form.</para>
+        <itemizedlist>
+            <listitem>
+                <para><literal>arabic_normalize</literal>: one spelling, for <literal>unique</literal>, for grouping and for joining two files</para>
+            </listitem>
+            <listitem>
+                <para><literal>arabic_contains</literal>, <literal>arabic_find</literal>: search for a word whatever its spelling</para>
+            </listitem>
+            <listitem>
+                <para><literal>arabic_strip_marks</literal>, <literal>arabic_digits</literal>: clean a text that people will still read</para>
+            </listitem>
+            <listitem>
+                <para><literal>arab_phone</literal>: phone numbers of the 22 Arab countries in the international form</para>
+            </listitem>
+            <listitem>
+                <para><literal>arab_countries</literal>: the list of these countries</para>
+            </listitem>
+        </itemizedlist>
+        <para>All functions take a matrix of texts, but <literal>arabic_find</literal>, which searches one text. They are written in Scilab only and need no connection.</para>
+        <para>The toolbox is made by ArabyBot, a messaging platform from Cairo: https://arabybot.com</para>
+    </refsection>
+    <refsection>
+        <title>Examples</title>
+        <programlisting role="example"><![CDATA[names = ["أحمد علي"; "احمد على"; "أحْمَد  علي"; "منى حسن"];
+size(unique(names), "*")                   // 4
+size(unique(arabic_normalize(names)), "*") // 2]]></programlisting>
+    </refsection>
+    <refsection role="see also">
+        <title>See also</title>
+        <simplelist type="inline">
+            <member>
+                <link linkend="arabic_normalize">arabic_normalize</link>
+            </member>
+            <member>
+                <link linkend="arabic_find">arabic_find</link>
+            </member>
+            <member>
+                <link linkend="arab_phone">arab_phone</link>
+            </member>
+        </simplelist>
+    </refsection>
+</refentry>

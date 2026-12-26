@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="arabic_normalize" xml:lang="en">
+    <refnamediv>
+        <refname>arabic_normalize</refname>
+        <refpurpose>one spelling for Arabic texts</refpurpose>
+    </refnamediv>
+    <refsynopsisdiv>
+        <title>Syntax</title>
+        <synopsis>normalized = arabic_normalize(text)
+normalized = arabic_normalize(text, keep_teh_marbuta)</synopsis>
+    </refsynopsisdiv>
+    <refsection>
+        <title>Arguments</title>
+        <variablelist>
+            <varlistentry>
+                <term>text</term>
+                <listitem>
+                    <para>a matrix of strings</para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>keep_teh_marbuta</term>
+                <listitem>
+                    <para>a boolean, <literal>%F</literal> by default. With <literal>%T</literal> the letter <literal>ة</literal> stays apart from <literal>ه</literal>.</para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>normalized</term>
+                <listitem>
+                    <para>a matrix of strings of the same size</para>
+                </listitem>
+            </varlistentry>
+        </variablelist>
+    </refsection>
+    <refsection>
+        <title>Description</title>
+        <para>Gives the same result for every spelling of a word. Compare, group and join by it, but show the original: <literal>فاطمة</literal> comes back as <literal>فاطمه</literal>.</para>
+        <itemizedlist>
+            <listitem>
+                <para><literal>أ إ آ ٱ</literal> become <literal>ا</literal></para>
+            </listitem>
+            <listitem>
+                <para><literal>ى ئ</literal> and the Persian <literal>ی</literal> become <literal>ي</literal></para>
+            </listitem>
+            <listitem>
+                <para><literal>ؤ</literal> becomes <literal>و</literal></para>
+            </listitem>
+            <listitem>
+                <para><literal>ة</literal> becomes <literal>ه</literal>, or stays with <literal>keep_teh_marbuta</literal></para>
+            </listitem>
+            <listitem>
+                <para>the Persian and Urdu <literal>ک ہ</literal> become <literal>ك ه</literal></para>
+            </listitem>
+            <listitem>
+                <para>vowel signs, Quran marks, tatweel and marks of direction go away</para>
+            </listitem>
+            <listitem>
+                <para>joined shapes from old programs and PDF files become letters</para>
+            </listitem>
+            <listitem>
+                <para>Arabic and Persian digits become 0-9</para>
+            </listitem>
+            <listitem>
+                <para>several spaces become one, and spaces at both ends go away</para>
+            </listitem>
+        </itemizedlist>
+        <para>Latin letters stay as they are. The function knows nothing about grammar: a word and its plural stay two words.</para>
+    </refsection>
+    <refsection>
+        <title>Examples</title>
+        <programlisting role="example"><![CDATA[arabic_normalize("مُحَمَّـد  أَحْمَد")                  // محمد احمد
+arabic_normalize(["مدرسة", "مدرسه", "مَدْرَسَةٌ"]) // three times the same
+arabic_normalize("مدرسة", %T)                   // مدرسة
+
+// How often does each name occur?
+names = ["منى"; "مني"; "أحمد"; "مُنى"];
+[list_of_names, first] = unique(arabic_normalize(names));
+for i = 1:size(list_of_names, "*")
+    mprintf("%s: %d\n", names(first(i)), sum(arabic_normalize(names) == list_of_names(i)));
+end]]></programlisting>
+    </refsection>
+    <refsection role="see also">
+        <title>See also</title>
+        <simplelist type="inline">
+            <member>
+                <link linkend="arabic_contains">arabic_contains</link>
+            </member>
+            <member>
+                <link linkend="arabic_strip_marks">arabic_strip_marks</link>
+            </member>
+            <member>
+                <link linkend="arabic_digits">arabic_digits</link>
+            </member>
+        </simplelist>
+    </refsection>
+</refentry>

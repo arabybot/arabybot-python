@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="arabic_strip_marks" xml:lang="en">
+    <refnamediv>
+        <refname>arabic_strip_marks</refname>
+        <refpurpose>takes vowel signs and tatweel away</refpurpose>
+    </refnamediv>
+    <refsynopsisdiv>
+        <title>Syntax</title>
+        <synopsis>stripped = arabic_strip_marks(text)</synopsis>
+    </refsynopsisdiv>
+    <refsection>
+        <title>Arguments</title>
+        <variablelist>
+            <varlistentry>
+                <term>text</term>
+                <listitem>
+                    <para>a matrix of strings</para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>stripped</term>
+                <listitem>
+                    <para>a matrix of strings of the same size</para>
+                </listitem>
+            </varlistentry>
+        </variablelist>
+    </refsection>
+    <refsection>
+        <title>Description</title>
+        <para>Vowel signs, Quran marks and tatweel go away. The letters stay as they are, so the text can be shown to a reader.</para>
+    </refsection>
+    <refsection>
+        <title>Examples</title>
+        <programlisting role="example"><![CDATA[arabic_strip_marks("الـعَـرَبِيَّة") // العربية]]></programlisting>
+    </refsection>
+    <refsection role="see also">
+        <title>See also</title>
+        <simplelist type="inline">
+            <member>
+                <link linkend="arabic_normalize">arabic_normalize</link>
+            </member>
+            <member>
+                <link linkend="arabic_digits">arabic_digits</link>
+            </member>
+        </simplelist>
+    </refsection>
+</refentry>

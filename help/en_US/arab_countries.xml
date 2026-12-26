@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="arab_countries" xml:lang="en">
+    <refnamediv>
+        <refname>arab_countries</refname>
+        <refpurpose>the Arab countries whose phone numbers are known</refpurpose>
+    </refnamediv>
+    <refsynopsisdiv>
+        <title>Syntax</title>
+        <synopsis>countries = arab_countries()</synopsis>
+    </refsynopsisdiv>
+    <refsection>
+        <title>Arguments</title>
+        <variablelist>
+            <varlistentry>
+                <term>countries</term>
+                <listitem>
+                    <para>a matrix of strings with 22 rows: ISO code, name, code of the country</para>
+                </listitem>
+            </varlistentry>
+        </variablelist>
+    </refsection>
+    <refsection>
+        <title>Description</title>
+        <para>The ISO codes are those that <literal>arab_phone</literal> takes and gives.</para>
+    </refsection>
+    <refsection>
+        <title>Examples</title>
+        <programlisting role="example"><![CDATA[countries = arab_countries();
+countries(countries(:, 3) == "971", 2) // United Arab Emirates]]></programlisting>
+    </refsection>
+    <refsection role="see also">
+        <title>See also</title>
+        <simplelist type="inline">
+            <member>
+                <link linkend="arab_phone">arab_phone</link>
+            </member>
+        </simplelist>
+    </refsection>
+</refentry>

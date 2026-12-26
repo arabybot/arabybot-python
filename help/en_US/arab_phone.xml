@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<refentry xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svg="http://www.w3.org/2000/svg" xmlns:mml="http://www.w3.org/1998/Math/MathML" xmlns:db="http://docbook.org/ns/docbook" xmlns:scilab="http://www.scilab.org" xml:id="arab_phone" xml:lang="en">
+    <refnamediv>
+        <refname>arab_phone</refname>
+        <refpurpose>phone numbers of the Arab countries in the international form</refpurpose>
+    </refnamediv>
+    <refsynopsisdiv>
+        <title>Syntax</title>
+        <synopsis>e164 = arab_phone(written)
+e164 = arab_phone(written, home)
+[e164, country, kind] = arab_phone(written, home)</synopsis>
+    </refsynopsisdiv>
+    <refsection>
+        <title>Arguments</title>
+        <variablelist>
+            <varlistentry>
+                <term>written</term>
+                <listitem>
+                    <para>a matrix of strings: numbers as people write them</para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>home</term>
+                <listitem>
+                    <para>the ISO code of the country in which the numbers were written, <literal>"EG"</literal>: one for all, or a matrix of the same size as <literal>written</literal>. Without it only numbers that begin with + or 00 are understood.</para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>e164</term>
+                <listitem>
+                    <para>a matrix of strings: the international form, <literal>"+201001234567"</literal>, or <literal>""</literal> for a text that is not a number of these countries</para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>country</term>
+                <listitem>
+                    <para>a matrix of strings: the ISO code of the country of the number</para>
+                </listitem>
+            </varlistentry>
+            <varlistentry>
+                <term>kind</term>
+                <listitem>
+                    <para>a matrix of strings: <literal>"mobile"</literal>, <literal>"other"</literal> (landlines, toll-free and company numbers) or <literal>"either"</literal> where the plan gives the range to both, some of Tunisia and Bahrain</para>
+                </listitem>
+            </varlistentry>
+        </variablelist>
+    </refsection>
+    <refsection>
+        <title>Description</title>
+        <para>Reads Arabic digits, spaces, brackets and dashes, with 00, + or nothing before the code of the country, with the 0 dialled at home or without it. A cell with two numbers gives <literal>""</literal>, because nobody knows which one is meant.</para>
+        <para>A number that comes back fits the numbering plan of its country. That it is in use is something only the network knows.</para>
+        <para>The plans come from the metadata of Google's libphonenumber 9.0.46.</para>
+    </refsection>
+    <refsection>
+        <title>Examples</title>
+        <programlisting role="example"><![CDATA[arab_phone("٠١٠٠ ١٢٣ ٤٥٦٧", "EG") // +201001234567
+[e164, country, kind] = arab_phone(["050 123 4567"; "00201001234567"; "call later"], "SA")]]></programlisting>
+    </refsection>
+    <refsection role="see also">
+        <title>See also</title>
+        <simplelist type="inline">
+            <member>
+                <link linkend="arab_countries">arab_countries</link>
+            </member>
+            <member>
+                <link linkend="arabic_digits">arabic_digits</link>
+            </member>
+        </simplelist>
+    </refsection>
+</refentry>
