@@ -1,0 +1,18 @@
+name = "ArabicText"
+uuid = "e7c155d4-2858-44e9-86d7-7ef6f938c8d4"
+authors = ["ArabyBot <support@arabybot.com>"]
+version = "1.0.0"
+
+[deps]
+Unicode = "4ec0a83e-493e-50e2-b9ac-8f72acf5a8f5"
+
+[compat]
+Test = "1"
+Unicode = "1"
+julia = "1.10"
+
+[extras]
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[targets]
+test = ["Test"]

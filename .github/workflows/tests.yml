@@ -1,0 +1,52 @@
+name: ArabicText.jl trial
+on:
+  push:
+    branches: [ab-julia]
+permissions:
+  contents: write
+jobs:
+  julia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ["1.10", "1"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: julia-actions/setup-julia@v3
+        with: { version: "${{ matrix.version }}" }
+      - shell: bash
+        run: |
+          set +e
+          mkdir -p ../out
+          { julia --version; timeout -k 5 300 julia --project -e 'using Pkg; Pkg.test()'; echo "exit $?"; } > ../out/test-${{ matrix.version }}.txt 2>&1
+          cat > /tmp/more.jl <<'R'
+          using Pkg; Pkg.add(path=pwd())
+          using ArabicText
+          text = "وصل طلب أحْمَد أمس إلى المدرسة الثانوية بالقاهرة، رقم ١٢٣٤. " ^ 1000
+          normalize_arabic(text); findall(arabic"احمد", text); tryparse(ArabPhone, "٠١٠٠ ١٢٣ ٤٥٦٧"; country="EG")
+          @time normalize_arabic(text)
+          @time findall(arabic"احمد", text)
+          @time for _ in 1:10_000; tryparse(ArabPhone, "٠١٠٠ ١٢٣ ٤٥٦٧"; country="EG"); end
+          println(Test.detect_ambiguities(ArabicText))
+          for name in names(ArabicText); println(name, " documented: ", Base.Docs.hasdoc(ArabicText, name)); end
+          show(stdout, "text/plain", @doc ArabicWord)
+          show(stdout, "text/plain", @doc tryparse(ArabPhone, "x"))
+          R
+          sed -i '2i using Test' /tmp/more.jl
+          timeout -k 5 300 julia --color=no /tmp/more.jl > ../out/more-${{ matrix.version }}.txt 2>&1
+          true
+      - uses: actions/upload-artifact@v4
+        with: { name: "out-${{ matrix.version }}", path: /home/runner/work/arabybot-python/out }
+  report:
+    needs: julia
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v5
+        with: { path: out, merge-multiple: true }
+      - run: |
+          mkdir -p out && cd out && echo "$GITHUB_SHA" > sha && git init -q -b ab-julia-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" ab-julia-report
