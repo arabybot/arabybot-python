@@ -14,7 +14,8 @@ function [text, number, skipped] = %weblog_lines(bytes)
     bytes(bytes > 126) = 63; // servers write such bytes as \xHH; a raw one is no valid text
     ends = find(bytes == 10);
     rows = size(ends, "*");
-    row = cumsum([1, bool2s(bytes(1:$ - 1) == 10)]);
+    before = [10, bytes(1:$ - 1)];
+    row = cumsum(bool2s(before == 10));
 
     // address user [time] "request" status size "referer" "agent"
     k = find(bytes == 32);

@@ -45,7 +45,11 @@ assert_checkequal(log.method, ["POST"; ""; "GET"; "GET"; ""]);
 assert_checkequal(log.bytes, [0; 150; 5; 5; 0]);
 assert_checkequal(log.agent, [""; ""; "A \""quoted\"" agent"; "ends with a backslash \\"; ""]);
 
-// An empty file, a missing one, a wrong name
+// One line, one line end, an empty file, a missing one, a wrong name
+log = read_lines(combined);
+assert_checkequal(list(log.address, log.path, log.bytes, log.skipped), list("127.0.0.1", "/apache_pb.gif", 2326, 0));
+log = read_lines(["" ""]);
+assert_checkequal(list(log.time, log.skipped), list([], 0));
 log = read_lines("");
 assert_checkequal(list(log.time, log.path), list([], []));
 assert_checkequal(log.skipped, 0);
