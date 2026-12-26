@@ -1,0 +1,46 @@
+name: Mail DNS trial
+on:
+  push:
+    branches: [infra-mail]
+permissions:
+  contents: write
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: opentofu/setup-opentofu@v2
+        with: { tofu_version: latest, tofu_wrapper: false }
+      - uses: hashicorp/setup-terraform@v4
+        with: { terraform_version: latest, terraform_wrapper: false }
+      - uses: terraform-linters/setup-tflint@v6
+      - run: |
+          set +e
+          mkdir -p ../out; O=$PWD/../out; echo "$GITHUB_SHA" > $O/sha
+          sudo apt-get install -qq bind9-utils > /dev/null 2>&1
+          pip install -q dns-zone-check > /dev/null 2>&1
+          (tofu version; terraform version; tflint --version; named-checkzone -v; python3 --version) > $O/versions.txt 2>&1
+          tofu fmt -recursive -diff > $O/fmt.diff 2>&1
+          s() { echo "$1 exit $2" >> $O/sum.txt; }
+          tofu init -no-color > $O/init.txt 2>&1; s init $?
+          tofu validate -no-color > $O/validate.txt 2>&1; s validate $?
+          tofu test -no-color > $O/test.txt 2>&1; s test $?
+          ZONES=$O timeout 300 tests/apply.sh tofu > $O/apply.txt 2>&1; s apply $?
+          for z in $O/*.zone; do dns-zone-check $z >> $O/zonecheck.txt 2>&1; s "zonecheck $(basename $z)" $?; done
+          tflint --recursive --config "$PWD/.tflint.hcl" > $O/tflint.txt 2>&1; s tflint $?
+          cat .terraform.lock.hcl > $O/lock.txt
+          git clean -qfdx
+          terraform init -no-color > $O/tf-init.txt 2>&1; s tf-init $?
+          terraform test -no-color > $O/tf-test.txt 2>&1; s tf-test $?
+          ZONES=/tmp timeout 300 tests/apply.sh terraform > $O/tf-apply.txt 2>&1; s tf-apply $?
+          git clean -qfdx
+          curl -sL https://github.com/opentofu/opentofu/releases/download/v1.9.0/tofu_1.9.0_linux_amd64.tar.gz | tar xz -C /tmp tofu
+          /tmp/tofu init -no-color > $O/old-init.txt 2>&1; s old-init $?
+          /tmp/tofu test -no-color > $O/old-test.txt 2>&1; s old-test $?
+          ZONES=/tmp timeout 300 tests/apply.sh /tmp/tofu > $O/old-apply.txt 2>&1; s old-apply $?
+          true
+      - name: Report
+        run: |
+          cd ../out && git init -q -b infra-mail-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-mail-report
