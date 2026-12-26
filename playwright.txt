@@ -1,0 +1,26 @@
+
+Running 21 tests using 2 workers
+
+  ✓   1 test/panel.spec.ts:27:3 › rules--direction reports direction and nothing else (1.6s)
+  ✓   2 test/panel.spec.ts:27:3 › rules--font reports font and nothing else (1.7s)
+  ✓   3 test/panel.spec.ts:27:3 › rules--cut-text reports cut-text and nothing else (1.4s)
+  ✓   4 test/panel.spec.ts:27:3 › rules--tight-lines reports tight-lines and nothing else (1.4s)
+  ✓   5 test/panel.spec.ts:27:3 › rules--letter-spacing reports letter-spacing and nothing else (1.5s)
+  ✓   6 test/panel.spec.ts:27:3 › rules--language reports language and nothing else (1.4s)
+  ✓   7 test/panel.spec.ts:27:3 › rules--punctuation reports punctuation and nothing else (1.5s)
+  ✓   8 test/panel.spec.ts:27:3 › rules--digits reports digits and nothing else (1.4s)
+  ✓   9 test/panel.spec.ts:27:3 › rules--italic reports italic and nothing else (1.6s)
+  ✓  10 test/panel.spec.ts:27:3 › rules--case reports case and nothing else (1.7s)
+  ✓  12 test/panel.spec.ts:27:3 › rules--dialog reports punctuation and nothing else (1.5s)
+  ✓  11 test/panel.spec.ts:27:3 › rules--justify reports justify and nothing else (1.7s)
+  ✓  14 test/panel.spec.ts:45:1 › a story without Arabic says so (1.4s)
+  ✓  13 test/panel.spec.ts:38:1 › texts that only look like problems are left alone (1.6s)
+  ✓  15 test/panel.spec.ts:50:1 › parameters switch the check or one rule off (2.2s)
+  ✓  16 test/panel.spec.ts:59:1 › the card with replaced words has many problems, the card made for Arabic has none (2.4s)
+  ✓  17 test/panel.spec.ts:71:1 › a control that changes the story runs the check again (1.4s)
+  ✓  19 test/panel.spec.ts:101:1 › on a right-to-left page the outline lies on its element (1.0s)
+  ✓  20 test/panel.spec.ts:109:1 › "Check again" sees what changed since the story rendered (1.0s)
+  ✓  21 test/panel.spec.ts:117:1 › the panel writes nothing to the console (880ms)
+  ✓  18 test/panel.spec.ts:76:1 › rows open and close, outlines go away and come back, and an outline leads to its row (5.6s)
+
+  21 passed (20.4s)

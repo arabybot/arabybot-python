@@ -1,0 +1,49 @@
+import * as storybook_internal_csf from 'storybook/internal/csf';
+
+type RuleId = 'direction' | 'font' | 'cut-text' | 'tight-lines' | 'letter-spacing' | 'language' | 'punctuation' | 'digits' | 'italic' | 'case' | 'justify';
+type Level = 'error' | 'warning';
+/** One element that a rule found. */
+interface FoundElement {
+    /** A CSS selector that finds this element in the story, and no other. */
+    selector: string;
+    /** The element as a person would write it, such as `h3.title`. */
+    name: string;
+    /** The start of its text. */
+    text: string;
+    /** What was measured, such as `letter-spacing: 2px`. */
+    detail: string;
+    /** The text as it should be, when the rule can say so. */
+    suggestion?: string;
+}
+interface Finding {
+    rule: RuleId;
+    level: Level;
+    title: string;
+    why: string;
+    fix: string;
+    code: string;
+    elements: FoundElement[];
+}
+interface ArabicTextParameters {
+    /** Switches the check off and hides its panel, for a story, a component or the whole Storybook. */
+    disable?: boolean;
+    /** Switches single rules off: `{ digits: false }`. */
+    rules?: Partial<Record<RuleId, boolean>>;
+}
+
+/**
+ * Looks at every Arabic text inside an element and returns what is wrong with it, one entry per rule.
+ *
+ * In a play function: `expect(await checkArabicText(canvasElement)).toEqual([])`.
+ */
+declare function checkArabicText(root: Element, { rules }?: ArabicTextParameters): Promise<Finding[]>;
+
+interface ArabicTextTypes {
+    parameters: {
+        arabicText?: ArabicTextParameters;
+    };
+}
+declare const _default: () => storybook_internal_csf.PreviewAddon<ArabicTextTypes>;
+
+export { checkArabicText, _default as default };
+export type { ArabicTextParameters, ArabicTextTypes, Finding, FoundElement, Level, RuleId };

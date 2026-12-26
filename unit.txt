@@ -1,0 +1,19 @@
+
+> storybook-addon-arabic-text@1.0.0 test
+> node --test test/text.test.ts
+
+✔ Arabic letters are told from digits, marks and tatweel (1.559474ms)
+✔ the language of a mixed text (0.468576ms)
+✔ joined letters (0.812819ms)
+✔ punctuation is corrected beside Arabic only (0.924517ms)
+✔ two kinds of digits (1.181368ms)
+✔ font lists (0.288279ms)
+✔ letters and excerpts (14.537079ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 320.612655
