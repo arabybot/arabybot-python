@@ -52,7 +52,7 @@ function [text, number, skipped] = %weblog_lines(bytes)
     end
 
     good = quote(2, :) > 0;
-    empty_line = ends == [1, ends(1:$ - 1) + 1];
+    empty_line = ends == [0, ends(1:$ - 1)] + 1;
     skipped = sum(~good & ~empty_line);
     if ~or(good) then
         return
@@ -74,7 +74,7 @@ function [text, number, skipped] = %weblog_lines(bytes)
 
     text = emptystr(rows, 7);
     number = zeros(rows, 3);
-    starts = [1, ends(1:$ - 1) + 1];
+    starts = [0, ends(1:$ - 1)] + 1;
     for kind = 1:4
         select kind
         case 1 then
