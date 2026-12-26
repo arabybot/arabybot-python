@@ -166,6 +166,14 @@ function painter(order) {
   return { font, draw: async () => { const made = order.as === "screen" ? await screen() : message(); made.setPluginData("draft", order.draft); return made; } };
 }
 
+/** What the user sees of the canvas while this panel covers its right side, in canvas units. */
+function sight() {
+  const { bounds: v, zoom } = penpot.viewport;
+  const wide = v.width * zoom;
+  const covered = wide > 760 ? 360 : 0;
+  return { x: v.x, y: v.y, width: v.width - covered / zoom, height: v.height, shift: covered / 2, wide: wide - covered, high: v.height * zoom };
+}
+
 /** Beside what is selected, or in the middle of what the user sees. */
 function spot(made) {
   const picked = penpot.selection.filter((s) => s.id !== made.id);
@@ -173,8 +181,17 @@ function spot(made) {
     const right = Math.max(...picked.map((s) => s.bounds.x + s.bounds.width));
     return { x: Math.round(right + 40), y: Math.round(Math.min(...picked.map((s) => s.bounds.y))) };
   }
-  const { center } = penpot.viewport;
-  return { x: Math.round(center.x - made.width / 2), y: Math.round(center.y - made.height / 2) };
+  const v = sight();
+  return { x: Math.round(v.x + (v.width - made.width) / 2), y: Math.round(v.y + (v.height - made.height) / 2) };
+}
+
+/** Brings the new message into view when part of it stands outside. */
+function show(made) {
+  const v = sight();
+  if (made.x >= v.x && made.y >= v.y && made.x + made.width <= v.x + v.width && made.y + made.height <= v.y + v.height) return;
+  const zoom = Math.min(1, (v.high - 160) / made.height, (v.wide - 60) / made.width);
+  penpot.viewport.zoom = zoom;
+  penpot.viewport.center = { x: made.x + made.width / 2 + v.shift / zoom, y: made.y + made.height / 2 };
 }
 
 async function place(order, oldId) {
@@ -193,8 +210,7 @@ async function place(order, oldId) {
     made.x = to.x;
     made.y = to.y;
     penpot.selection = [made];
-    const v = penpot.viewport.bounds;
-    if (made.x < v.x || made.y < v.y || made.x + made.width > v.x + v.width || made.y + made.height > v.y + v.height) penpot.viewport.zoomIntoView([made]);
+    show(made);
     penpot.ui.sendMessage({ type: "placed", id: made.id, draft: order.draft, updated: Boolean(old), missingFont: font ? "" : order.font });
   } catch (e) {
     penpot.ui.sendMessage({ type: "failed", why: String((e && e.message) || e) });

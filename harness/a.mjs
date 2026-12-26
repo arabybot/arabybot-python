@@ -4,7 +4,7 @@ await newFile(s, "Chat screens");
 await install(s, "http://localhost:4400/a/public/manifest.json", "a");
 await open(s, "Chat Message Templates"); await p.waitForTimeout(1500);
 let f = frame(s, "/a/public/index.html"); log("frame", f?.url());
-await shot(s, "a1-open");
+await shot(s, "a1-open"); log("under", await p.evaluate(() => { const e = document.elementFromPoint(1100, 820); return e.tagName + " " + e.className + " " + (e.id || ""); }));
 const status = async (k) => log(k, "|", await f.locator("#status").textContent());
 await status("start");
 await f.locator("#place").click(); await p.waitForTimeout(6000); await status("placed");

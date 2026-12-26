@@ -14,7 +14,7 @@ export async function start({ theme = "default", lang } = {}) {
   };
   const me = await rpc("login-with-password", { email: "designer@example.com", password: "sample-pass-1" });
   log("login", JSON.stringify(me).slice(0, 700));
-  log("props", JSON.stringify(await rpc("update-profile-props", { props: { onboardingViewed: true, onboardingQuestionsAnswered: true, releaseNotesViewed: "9.99", viewedTutorial: true, viewedWalkthrough: true, v2InfoShown: true } })).slice(0, 200));
+  log("props", JSON.stringify(await rpc("update-profile-props", { props: { onboardingViewed: true, onboardingQuestionsAnswered: true, releaseNotesViewed: "9.99", v2InfoShown: true } })).slice(0, 200));
   if (theme) await rpc("update-profile", { fullname: "Designer", lang: "en", theme });
   return { browser, ctx, page, rpc, me };
 }
@@ -29,6 +29,7 @@ export async function newFile(s, name = "Sample") {
 export async function shot(s, name) { await s.page.screenshot({ path: `${OUT}/${name}.png` }); }
 export async function install(s, manifest, name) {
   const p = s.page;
+  await p.mouse.click(180, 20); await p.waitForTimeout(200);
   await p.keyboard.press("Control+Alt+P"); await p.waitForTimeout(1200);
   const box = p.getByPlaceholder(/plugin/i).first(); await box.fill(manifest);
   await p.getByRole("button", { name: /^install$/i }).first().click(); await p.waitForTimeout(2000);

@@ -129,10 +129,11 @@ function order(d) {
   const real = d.show === "samples";
   const dir = d.dir === "auto" ? direction([d.header, d.body, d.footer, ...d.buttons.map((b) => b.label)].join(" ")) : d.dir;
   const title = d.headerKind === "text" && d.header.trim() ? fill(d.header.trim(), d.samples.h, real) : null;
+  const body = styled(d.body.replace(/\r/g, "").trim(), d.samples.b, real);
   return {
     dir, look: d.look, as: d.as, font: d.font, sender: d.sender.trim() || say("senderDefault"),
-    name: (title?.text || d.body.trim().split("\n")[0]).slice(0, 40),
-    picture: d.headerKind === "image", header: title, body: styled(d.body.replace(/\r/g, "").trim(), d.samples.b, real), footer: d.footer.trim(),
+    name: (title?.text || body.text.split("\n")[0]).slice(0, 40),
+    picture: d.headerKind === "image", header: title, body, footer: d.footer.trim(),
     buttons: d.buttons.map((b) => ({ type: b.type, label: b.label.trim() || "…" })),
     words: dir === "rtl" ? { today: "اليوم", write: "اكتب رسالة", picture: "صورة", time: "10:24" } : { today: "Today", write: "Message", picture: "Picture", time: "10:24" },
     draft: JSON.stringify(d),
@@ -169,13 +170,13 @@ $("lang").onclick = () => {
 addEventListener("message", (e) => {
   if (e.source !== parent) return;
   const m = e.data ?? {};
-  if (m.type === "theme") document.body.dataset.theme = m.theme;
+  if (m.type === "theme") document.documentElement.dataset.theme = m.theme;
   if (m.type === "selected") { selected = m.message; refresh(); }
   if (m.type === "placed") { editing = m.id; selected = { id: m.id, draft: m.draft }; refresh(); status(say(m.updated ? "updated" : "placed") + (m.missingFont ? ` ${say("noFont", { font: m.missingFont })}` : ""), "good"); }
   if (m.type === "failed") status(say("failed", { why: m.why }), "fix");
 });
 
-document.body.dataset.theme = params.get("theme") === "light" ? "light" : "dark";
+document.documentElement.dataset.theme = params.get("theme") === "light" ? "light" : "dark";
 form.elements.headerKind.value = "text"; form.elements.as.value = "bubble"; form.elements.look.value = "light"; form.elements.show.value = "samples";
 speak();
 put({ ...draft(), ...STARTS[lang].order });
