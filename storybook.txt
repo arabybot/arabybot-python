@@ -1,0 +1,130 @@
+
+> storybook-addon-rtl-side-by-side@1.0.0 build-storybook
+> storybook build --quiet
+
+
+┌  Building storybook v11.1.0
+│
+◇  Cleaning outputDir: [36mstorybook-static[39m
+│
+◇  Loading presets
+│
+◇  Building manager..
+│
+●  Building open services..
+│
+●  Building preview..
+│  [43mVite[49m [36mvite v8.4.6 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 137 modules transformed.
+rendering chunks...
+computing gzip size...
+│  [43mVite[49m
+│  storybook-static/assets/inter-vietnamese-400-normal-PBrYdSpc.woff2
+│  4.17 kB
+│  storybook-static/assets/inter-vietnamese-600-normal-DhPue7GH.woff2
+│  4.28 kB
+│  storybook-static/assets/inter-greek-ext-400-normal-BXLQ5v5O.woff2
+│  4.41 kB
+│  storybook-static/assets/inter-greek-ext-600-normal-C9x8oh5b.woff2
+│  4.55 kB
+│  storybook-static/assets/ibm-plex-sans-arabic-latin-ext-400-normal-319YJ2Ly.woff2
+│  6.36 kB
+│  storybook-static/assets/ibm-plex-sans-arabic-latin-ext-600-normal-ClDsScCV.woff2
+│  6.37 kB
+│  storybook-static/assets/inter-greek-400-normal-C9VB9GF9.woff2
+│  6.99 kB
+│  storybook-static/assets/inter-cyrillic-400-normal-CKJ4Fcr6.woff2
+│  7.01 kB
+│  storybook-static/assets/inter-greek-600-normal-BraJs1rN.woff2
+│  7.15 kB
+│  storybook-static/assets/ibm-plex-sans-arabic-extra-400-normal-DUiIMp2E.woff2
+│  7.20 kB
+│  storybook-static/assets/inter-cyrillic-600-normal-DSpEoPnW.woff2
+│  7.30 kB
+│  storybook-static/assets/ibm-plex-sans-arabic-extra-600-normal-J54D_A4t.woff2
+│  7.44 kB
+│  storybook-static/assets/inter-cyrillic-ext-400-normal-c41mNr2U.woff2
+│  9.34 kB
+│  storybook-static/assets/inter-cyrillic-ext-600-normal-TMuQv6tk.woff2
+│  9.64 kB
+│  storybook-static/assets/ibm-plex-sans-arabic-latin-400-normal-BBG_2nX4.woff2
+│  18.55 kB
+│  storybook-static/iframe.html
+│  18.62 kB │ gzip:   5.24 kB
+│  storybook-static/assets/ibm-plex-sans-arabic-latin-600-normal-D_NW1riL.woff2
+│  19.82 kB
+│  storybook-static/assets/inter-latin-400-normal-Dz5hFgMn.woff2
+│  21.97 kB
+│  storybook-static/assets/inter-latin-600-normal-CjlSY3Bz.woff2
+│  22.60 kB
+│  storybook-static/assets/inter-latin-ext-400-normal-2QbBM3jS.woff2
+│  31.54 kB
+│  storybook-static/assets/inter-latin-ext-600-normal-DoBmAvbE.woff2
+│  32.73 kB
+│  storybook-static/assets/ibm-plex-sans-arabic-arabic-400-normal-DUqkFsRK.woff2
+│  38.72 kB
+│  storybook-static/assets/ibm-plex-sans-arabic-arabic-600-normal-COZ7JPaS.woff2
+│  41.51 kB
+│  storybook-static/assets/inter-extra-400-normal-DkHbNMcj.woff2
+│  43.56 kB
+│  storybook-static/assets/inter-extra-600-normal-CV3h6x6_.woff2
+│  45.34 kB
+│  storybook-static/assets/Message-DyQKNHJk.css
+│  1.60 kB │ gzip:   0.63 kB
+│  storybook-static/assets/Checks-BFhWj6NI.css
+│  1.75 kB │ gzip:   0.73 kB
+│  storybook-static/assets/iframe-Cm6y1FO3.css
+│  17.00 kB │ gzip:   5.41 kB
+│  storybook-static/assets/iframe-C1PizV8m.js
+│  0.04 kB │ gzip:   0.06 kB
+│  storybook-static/assets/react-B_tQUOgS.js
+│  0.09 kB │ gzip:   0.10 kB
+│  storybook-static/assets/emotion-BE6howcj.js
+│  0.11 kB │ gzip:   0.12 kB
+│  storybook-static/assets/components-Baz_ml4-.js
+│  0.16 kB │ gzip:   0.16 kB
+│  storybook-static/assets/formatter-DDGNYWYF--YIlkyNr.js
+│  0.29 kB │ gzip:   0.24 kB
+│  storybook-static/assets/react-dom-client-CF4ABZ4W-CPPHqD5a.js
+│  0.87 kB │ gzip:   0.53 kB
+│  storybook-static/assets/rolldown-runtime-Dxh6kD9_.js
+│  1.26 kB │ gzip:   0.69 kB
+│  storybook-static/assets/preload-helper-DjmV1yly.js
+│  1.82 kB │ gzip:   0.96 kB
+│  storybook-static/assets/Message.stories-Bc1xjvJR.js
+│  2.77 kB │ gzip:   1.31 kB
+│  storybook-static/assets/Checks.stories-Dc4owHTC.js
+│  8.56 kB │ gzip:   2.42 kB
+│  storybook-static/vite-inject-mocker-entry.js
+│  17.32 kB │ gzip:   6.06 kB
+│  storybook-static/assets/Color-A5JVQDUA-_PasEeMb.js
+│  30.23 kB │ gzip:  11.39 kB
+│  storybook-static/assets/syntaxhighlighter-7XTEVFTX-CeyHlT5X.js
+│  74.73 kB │ gzip:  26.92 kB
+│  storybook-static/assets/client-CW6Dy_vu.js
+│  209.37 kB │ gzip:  65.44 kB
+│  storybook-static/assets/DocsRenderer-VNB4F7I7-B7Z42TD7.js
+│  677.21 kB │ gzip: 217.35 kB
+│  storybook-static/assets/iframe-CJZtk3BV.js
+│  1,158.10 kB │ gzip: 336.58 kB
+│
+│
+▲  [43mVite[49m [33m[plugin builtin:vite-reporter]
+│  (!) Some chunks are larger than 500 kB after minification. Consider:
+│  - Using dynamic import() to code-split the application
+│  - Use build.rolldownOptions.output.codeSplitting to improve chunking:
+│  https://rolldown.rs/reference/OutputOptions.codeSplitting
+│  - Adjust chunk size limit for this warning via
+│  build.chunkSizeWarningLimit.[39m
+│  [43mVite[49m [32m✓ built in 766ms[39m
+│
+●  Storybook collects completely anonymous usage telemetry. We use it to
+│  shape Storybook's roadmap and prioritize features. You can learn more,
+│  including how to opt out, at https://storybook.js.org/telemetry
+│
+◇  Output directory:
+│  /home/runner/work/arabybot-python/arabybot-python/storybook-static
+│
+└  Storybook build completed successfully
+

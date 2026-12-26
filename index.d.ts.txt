@@ -1,0 +1,52 @@
+import * as storybook_internal_csf from 'storybook/internal/csf';
+
+type Direction = 'ltr' | 'rtl';
+type Kind = 'css' | 'icon' | 'overflow' | 'position';
+/** A declaration that names a side of the screen, on an element that did not mirror. */
+interface CssFinding {
+    /** The selector of the rule, or the element whose style attribute it is. */
+    where: string;
+    /** The file, when the browser knows it. */
+    source: string;
+    declared: string;
+    instead: string;
+    /** How many elements of the story it holds back. */
+    elements: string[];
+}
+interface ElementFinding {
+    name: string;
+    detail: string;
+    elements: string[];
+}
+interface Findings {
+    css: CssFinding[];
+    icon: ElementFinding[];
+    overflow: ElementFinding[];
+    position: ElementFinding[];
+    /** Stylesheets from other sites, which the browser does not let a page read. */
+    unreadable: string[];
+}
+interface RtlSideBySideParameters {
+    /** One frame and no check, for a story, a component or the whole Storybook. */
+    disable?: boolean;
+    /** Switches one kind of finding off: `{ css: false }`. */
+    rules?: Partial<Record<Kind, boolean>>;
+    /** Globals for the right-to-left frame only, such as `{ locale: 'ar' }` for a toolbar of your own. */
+    rtlGlobals?: Record<string, string | number | boolean>;
+}
+
+/** Compares the two directions of everything inside `root`. */
+declare function compareDirections(root: Element, rules?: Partial<Record<Kind, boolean>>): Findings;
+
+interface RtlSideBySideTypes {
+    parameters: {
+        rtlSideBySide?: RtlSideBySideParameters;
+    };
+    globals: {
+        direction?: 'ltr' | 'rtl';
+    };
+}
+declare const _default: () => storybook_internal_csf.PreviewAddon<RtlSideBySideTypes>;
+
+export { compareDirections, _default as default };
+export type { CssFinding, Direction, ElementFinding, Findings, Kind, RtlSideBySideParameters, RtlSideBySideTypes };
