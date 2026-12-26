@@ -5,3 +5,6 @@
 /tests export-ignore
 /unittesting.json export-ignore
 /snap export-ignore
+/.readthedocs.yaml export-ignore
+/mega-linter-plugin-dns-zone-check export-ignore
+/.pre-commit-hooks.yaml export-ignore
