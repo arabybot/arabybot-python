@@ -46,8 +46,32 @@ fs.copyFileSync(path.join(from, 'manifest.json'), path.join(dist, 'manifest.json
 fs.cpSync(path.join(from, 'panel'), path.join(dist, 'panel'), { recursive: true });
 fs.copyFileSync(path.join(root, 'LICENSE'), path.join(dist, 'LICENSE'));
 
+// The archive is written here, not by the system's tar, so that the same source gives the same file on every computer.
+function archive(folder) {
+  const parts = [];
+  for (const name of fs.readdirSync(folder, { recursive: true }).map(one => one.split(path.sep).join('/')).sort()) {
+    const file = path.join(folder, name);
+    if (!fs.statSync(file).isFile()) continue;
+    const content = fs.readFileSync(file);
+    const head = Buffer.alloc(512);
+    const octal = (number, digits) => number.toString(8).padStart(digits, '0') + '\0';
+    head.write(name, 0, 100, 'utf8');
+    head.write(octal(0o644, 7), 100);
+    head.write(octal(0, 7), 108); // no user and no group
+    head.write(octal(0, 7), 116);
+    head.write(octal(content.length, 11), 124);
+    head.write(octal(1767225600, 11), 136); // 1 January 2026
+    head.write('        ', 148);
+    head.write('0', 156);
+    head.write('ustar\0' + '00', 257);
+    head.write(octal(head.reduce((sum, byte) => sum + byte, 0), 6) + ' ', 148);
+    parts.push(head, content, Buffer.alloc((512 - (content.length % 512)) % 512));
+  }
+  return Buffer.concat([...parts, Buffer.alloc(1024)]);
+}
+
 const jpl = path.join(publish, manifest.id + '.jpl');
-execFileSync('tar', ['-cf', jpl, '-C', dist, 'index.js', 'manifest.json', 'panel', 'LICENSE']);
+fs.writeFileSync(jpl, archive(dist));
 manifest._publish_hash = 'sha256:' + crypto.createHash('sha256').update(fs.readFileSync(jpl)).digest('hex');
 let commit = '';
 try { commit = 'main:' + execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim(); } catch { /* not a repository */ }

@@ -20,10 +20,10 @@ const NOTES = [
   ['الشغل', 'Printing press', 'Ask Ahmed about the invoice before Sunday.\n\nالمطبعة: شارع الجمهورية'],
 ];
 
-const run = async (name, locale, body, theme = 1) => {
+const run = async (name, locale, body) => {
   let joplin;
   try {
-    joplin = await start({ app, jpl, id, language: locale, settings: { theme } });
+    joplin = await start({ app, jpl, id, language: locale });
     const folders = {};
     let open;
     for (const [folder, title, text] of NOTES) {
@@ -158,7 +158,6 @@ await run('many', 'en_GB', async joplin => {
   await joplin.main.locator('[title*="Arabic search"]').first().click();
   const frame = await panelOf(joplin);
   await search(frame, 'ملاحظه 2999', ['ملاحظة 2999']);
-  await joplin.main.screenshot({ path: path.join(pictures, 'dark.png') });
   console.log(`# 3,000 notes read and searched ${Date.now() - from} ms after the click`);
   from = Date.now();
   await frame.locator('#typed').fill('khota ta2rir');
@@ -171,4 +170,4 @@ await run('many', 'en_GB', async joplin => {
   from = Date.now();
   await until('the new notes to show', async () => (await titles(frame)).includes('ملاحظة 3399'));
   console.log(`# 400 new notes showed ${Date.now() - from} ms after the last one was written`);
-}, 2);
+});

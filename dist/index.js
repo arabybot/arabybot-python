@@ -13,6 +13,8 @@ const COMMAND = 'arabicSearch.toggle';
 const FIELDS = ['id', 'title', 'body', 'markup_language', 'updated_time', 'user_updated_time', 'is_conflict', 'deleted_time', 'encryption_applied'];
 const SHOWN = 50;
 const NOTE = 1; // Joplin's number for a note in its list of changes
+const MANY = 200; // after this many changes it is quicker to read all notes again
+const REFRESH = 3000;
 
 joplin.plugins.register({
   onStart: async () => {
@@ -26,7 +28,14 @@ joplin.plugins.register({
     const tell = message => joplin.views.panels.postMessage(panel, message);
     const reader = new Reader(count => tell({ type: 'status', text: fill(words.reading, count.toLocaleString('en')) }));
 
+    let opened = false; // the panel was asked for, and may not have been drawn yet
+
     joplin.views.panels.onMessage(panel, async message => {
+      if (message.type === 'ready') {
+        const focus = opened;
+        opened = false;
+        return { focus };
+      }
       if (message.type === 'search') {
         try {
           return await answer(message.typed, await reader.read(), words);
@@ -52,10 +61,21 @@ joplin.plugins.register({
       iconName: 'fas fa-search-plus',
       execute: async () => {
         if (await joplin.views.panels.visible(panel)) return joplin.views.panels.hide(panel);
+        opened = true;
         await joplin.views.panels.show(panel);
         await tell({ type: 'focus' });
       },
     });
+    // Notes that change while the panel is open, by hand or by a synchronization
+    setInterval(async () => {
+      try {
+        if (reader.cursor === null || reader.busy || !(await joplin.views.panels.visible(panel))) return;
+        const before = reader.cursor;
+        await reader.read();
+        if (reader.cursor !== before) tell({ type: 'changed' });
+      } catch { /* the next search says what is wrong */ }
+    }, REFRESH);
+
     await joplin.views.toolbarButtons.create('arabicSearch.button', COMMAND, 'noteToolbar');
     await joplin.views.menuItems.create('arabicSearch.menu', COMMAND, 'edit', { accelerator: 'CmdOrCtrl+Shift+A' });
   },
@@ -77,6 +97,7 @@ class Reader {
 
   async all() {
     const { cursor } = await joplin.data.get(['events']);
+    this.notes = new Notes();
     for (let page = 1, more = true; more; page++) {
       const answer = await joplin.data.get(['notes'], { fields: FIELDS, order_by: 'id', limit: 100, page });
       answer.items.forEach(note => this.take(note));
@@ -89,6 +110,7 @@ class Reader {
   async changes() {
     const changed = new Set();
     for (let more = true; more;) {
+      if (changed.size > MANY) return this.all();
       const answer = await joplin.data.get(['events'], { cursor: this.cursor });
       answer.items.filter(one => one.item_type === NOTE).forEach(one => changed.add(one.item_id));
       this.cursor = answer.cursor;

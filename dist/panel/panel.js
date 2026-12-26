@@ -77,15 +77,21 @@
     }
   });
 
+  const begin = () => {
+    window.focus();
+    at('typed').focus();
+    at('typed').select();
+    if (at('typed').value) search(); // the notes may have changed while the panel was closed
+    else webviewApi.postMessage({ type: 'search', typed: '' }); // reads the notes while the first word is being typed
+  };
+
   webviewApi.onMessage(event => {
     const message = event.message || event;
     if (message.type === 'status' && at('typed').value) at('status').textContent = message.text;
-    if (message.type === 'focus') {
-      window.focus();
-      at('typed').focus();
-      at('typed').select();
-      if (at('typed').value) search(); // the notes may have changed while the panel was closed
-      else webviewApi.postMessage({ type: 'search', typed: '' }); // reads the notes while the first word is being typed
-    }
+    if (message.type === 'focus') begin();
+    // Not while somebody is walking through the list
+    if (message.type === 'changed' && at('typed').value && !at('found').contains(document.activeElement)) search();
   });
+
+  webviewApi.postMessage({ type: 'ready' }).then(answer => { if (answer && answer.focus) begin(); });
 })();
