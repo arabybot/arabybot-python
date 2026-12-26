@@ -1,0 +1,145 @@
++ composer validate --strict
+./composer.json is valid
++ composer update --no-interaction --no-progress --with 'orchestra/testbench:^11.0'
++ grep -i 'laravel/framework \|problem\|error\|phpunit/phpunit \|testbench '
+  - Locking laravel/framework (v13.49.0)
+  - Locking orchestra/testbench (v11.5.1)
+  - Locking phpunit/phpunit (12.5.51)
+  - Locking symfony/error-handler (v7.4.27)
+  - Downloading symfony/error-handler (v7.4.27)
+  - Downloading laravel/framework (v13.49.0)
+  - Downloading phpunit/phpunit (12.5.51)
+  - Downloading orchestra/testbench (v11.5.1)
+  - Installing symfony/error-handler (v7.4.27): Extracting archive
+  - Installing laravel/framework (v13.49.0): Extracting archive
+  - Installing phpunit/phpunit (12.5.51): Extracting archive
+  - Installing orchestra/testbench (v11.5.1): Extracting archive
++ vendor/bin/phpunit --display-all-issues
+PHPUnit 12.5.51 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.38
+Configuration: /home/runner/work/arabybot-python/arabybot-python/phpunit.xml.dist
+
+....................................................              52 / 52 (100%)
+
+Time: 00:00.423, Memory: 46.50 MB
+
+[30;42mOK (52 tests, 10708 assertions)[0m
++ echo 'PHPUNIT 0'
+PHPUNIT 0
++ vendor/bin/phpstan analyse --no-progress --error-format=raw --memory-limit=1G
+Note: Using configuration file /home/runner/work/arabybot-python/arabybot-python/phpstan.neon.dist.
++ echo 'PHPSTAN 0'
+PHPSTAN 0
++ '[' -f README.md ']'
++ php .trial/readme.php README.md
+README block 1 is PHP
+README block 2 is PHP
+README block 3 is PHP
+README block 4 is PHP
+README block 5 is PHP
+README block 6 is PHP
+README block 7 is PHP
+README block 8 is PHP
++ '[' -f .trial/table.php ']'
++ php .trial/table.php
+| `0100 123 4567` | `+201001234567` |
+| `٠١٠٠١٢٣٤٥٦٧` | `+201001234567` |
+| `+20 (0)100 123 4567` | `+201001234567` |
+| `0020 100 1234567` | `+201001234567` |
+| `+966 50 123 4567` | `+966501234567` |
+| `02 2391 2345` | The phone must be a mobile number. |
+| `0100 123 456` | The phone is not a phone number of Egypt. Type it like 01001234567, or with its country code. |
+| no country given | Type the phone with its country code, such as +20 100 123 4567. |
++ '[' -f .trial/app.sh ']'
++ bash .trial/app.sh
+++ '[' 11 = 10 ']'
+++ echo 13
++ L=13
++ PKG=/home/runner/work/arabybot-python/arabybot-python
++ composer create-project -q --prefer-dist --no-interaction 'laravel/laravel:^13.0' /tmp/app
++ tail -5
++ cd /tmp/app
++ composer config repositories.p '{"type":"path","url":"/home/runner/work/arabybot-python/arabybot-python","options":{"symlink":false}}'
++ composer require --no-interaction --no-progress arabybot/laravel-whatsapp:@dev
++ grep -i 'arabybot\|error\|problem'
+Running composer update arabybot/laravel-whatsapp
+  - Locking arabybot/arabybot-php (1.0.0)
+  - Locking arabybot/laravel-whatsapp (dev-php-laravel-whatsapp ae68d8b)
+  - Installing arabybot/arabybot-php (1.0.0): Extracting archive
+  - Installing arabybot/laravel-whatsapp (dev-php-laravel-whatsapp ae68d8b): Mirroring from /home/runner/work/arabybot-python/arabybot-python
+  arabybot/arabybot-php [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
+  arabybot/laravel-whatsapp [90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m[90m.[39m [32;1mDONE[39;22m
++ php artisan --version
+Laravel Framework 13.49.0
++ cat
++ mkdir -p app/Notifications app/Models tests/Feature
++ cat
++ python3 - /home/runner/work/arabybot-python/arabybot-python/README.md
++ for f in app/Notifications/*.php app/Models/*.php routes/web.php tests/Feature/*.php
++ php -l app/Notifications/OrderShipped.php
+No syntax errors detected in app/Notifications/OrderShipped.php
++ for f in app/Notifications/*.php app/Models/*.php routes/web.php tests/Feature/*.php
++ php -l app/Models/Order.php
+No syntax errors detected in app/Models/Order.php
++ for f in app/Notifications/*.php app/Models/*.php routes/web.php tests/Feature/*.php
++ php -l app/Models/User.php
+No syntax errors detected in app/Models/User.php
++ for f in app/Notifications/*.php app/Models/*.php routes/web.php tests/Feature/*.php
++ php -l routes/web.php
+No syntax errors detected in routes/web.php
++ for f in app/Notifications/*.php app/Models/*.php routes/web.php tests/Feature/*.php
++ php -l tests/Feature/ExampleTest.php
+No syntax errors detected in tests/Feature/ExampleTest.php
++ for f in app/Notifications/*.php app/Models/*.php routes/web.php tests/Feature/*.php
++ php -l tests/Feature/ReadmeTest.php
+No syntax errors detected in tests/Feature/ReadmeTest.php
++ vendor/bin/phpunit
+PHPUnit 12.5.51 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.38
+Configuration: /tmp/app/phpunit.xml
+
+.....                                                               5 / 5 (100%)
+
+Time: 00:00.270, Memory: 40.50 MB
+
+[30;42mOK (5 tests, 9 assertions)[0m
++ echo 'APPTESTS 0'
+APPTESTS 0
++ php artisan route:list -v --path=hooks
+
+  POST       hooks/orders .......... ArabyBot\LaravelWhatsApp › ReceiveWebhook
+             ⇂ ArabyBot\LaravelWhatsApp\Http\VerifyWebhook:store,arabybot.webhook_secret
+
+                                                            Showing [1] routes
+
++ sed -i '/^Event::listen/,/^});/d; /return ..data;/!b' routes/web.php
++ php artisan config:cache
+
+   INFO  Configuration cached successfully.  
+
++ php artisan route:cache
+
+   INFO  Routes cached successfully.  
+
++ sleep 4
++ php artisan serve --port 8123
++ B='{"event":"order.created","order":{"number":"1042"}}'
+++ date +%s
++ T=1798267430
+++ printf %s '1798267430.{"event":"order.created","order":{"number":"1042"}}'
+++ sed 's/.* //'
+++ openssl dgst -sha256 -hmac whsec
++ S=93cd46ab22e8c2994e9e975632d9af4cd89587479625a0c176cd7baca568e396
++ curl -s -o /dev/null -w 'signed webhook: %{http_code}\n' -X POST -H 'X-ArabyBot-Timestamp: 1798267430' -H 'X-ArabyBot-Signature: sha256=93cd46ab22e8c2994e9e975632d9af4cd89587479625a0c176cd7baca568e396' -d '{"event":"order.created","order":{"number":"1042"}}' http://127.0.0.1:8123/hooks/orders
+signed webhook: 204
++ curl -s -o /dev/null -w 'unsigned webhook: %{http_code}\n' -X POST -d '{"event":"order.created","order":{"number":"1042"}}' http://127.0.0.1:8123/hooks/orders
+unsigned webhook: 400
++ curl -s -o /dev/null -w 'ordinary form without a token: %{http_code}\n' -X POST http://127.0.0.1:8123/orders/1042/ship
+ordinary form without a token: 419
++ curl -s 'http://127.0.0.1:8123/form?country=SA&phone=0100%20123%204567'
+{"country":"SA","phone":"+201001234567"}+ echo
+
++ kill %1
++ true
