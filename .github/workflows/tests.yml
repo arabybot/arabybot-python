@@ -19,12 +19,13 @@ jobs:
       - run: |
           mkdir -p report
           curl -sSfL -o "$RUNNER_TEMP/Joplin.AppImage" "https://github.com/laurent22/joplin/releases/download/v${{ matrix.joplin }}/Joplin-${{ matrix.joplin }}.AppImage"
-          chmod +x "$RUNNER_TEMP/Joplin.AppImage"; cd "$RUNNER_TEMP"; ./Joplin.AppImage --appimage-extract > /dev/null; ls squashfs-root | head -40
+          chmod +x "$RUNNER_TEMP/Joplin.AppImage"; cd "$RUNNER_TEMP"; ./Joplin.AppImage --appimage-extract > /dev/null; ls -la squashfs-root > "$GITHUB_WORKSPACE/report/files.txt"
           sudo apt-get install -y -qq fonts-noto-core xvfb > /dev/null
       - run: npm install --silent --no-audit --no-fund && npm run dist && npm test 2>&1 | tee report/unit.txt | tail -12
       - run: |
           set +e
-          xvfb-run -a -s "-screen 0 1280x800x24" node test/joplin.mjs "$RUNNER_TEMP/squashfs-root/@joplinapp-desktop" report > report/joplin.txt 2>&1
+          APP=$(find "$RUNNER_TEMP/squashfs-root" -maxdepth 4 -type f -size +50M -perm -u+x | head -1); echo "$APP" >> report/files.txt
+          xvfb-run -a -s "-screen 0 1280x800x24" node test/joplin.mjs "$APP" report > report/joplin.txt 2>&1
           echo "${{ matrix.joplin }} exit $?" >> report/joplin.txt; cat report/joplin.txt; \cp publish/* report/
       - uses: actions/upload-artifact@v5
         with: { name: "r-${{ matrix.joplin }}", path: report }
