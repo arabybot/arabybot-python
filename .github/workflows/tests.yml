@@ -1,0 +1,26 @@
+name: pywiki
+on:
+  push:
+    branches: [infra-pywiki]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, package-manager-cache: false }
+      - uses: astral-sh/setup-uv@v7
+      - run: sudo apt-get install -y -qq fonts-noto-core > /dev/null; npm install --silent --no-audit --no-fund playwright; npx playwright install --with-deps chromium-headless-shell > /dev/null 2>&1
+      - run: |
+          mkdir -p report; git clone -q --depth 1 https://github.com/psf/wiki.git w
+          cp -r new/python/. w/python/; cd w; git status --short; git diff --stat; git diff --check && echo "whitespace ok"
+          for s in i18n archive; do WIKI=python SECTION=$s uv run --quiet sphinx-build -q -b html . "$RUNNER_TEMP/out-$s" -j 4 --keep-going 2>&1 | grep -vE "^$" | tail -8; echo "$s exit ${PIPESTATUS[0]}"; done
+          mkdir -p "$RUNNER_TEMP/site"; cp -r "$RUNNER_TEMP/out-i18n/." "$RUNNER_TEMP/site/"; cp -r "$RUNNER_TEMP/out-archive/." "$RUNNER_TEMP/site/"
+      - run: |
+          (cd "$RUNNER_TEMP/site" && python3 -m http.server 8123 > /dev/null 2>&1 &) ; sleep 2; node shots.mjs || echo failed > report/shots.txt
+          cd report; cp shots.txt sum.txt; echo "${{ github.sha }}" > sha
+          git init -q -b infra-pywiki-report; git add -A; git -c user.name=t -c user.email=t@example.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" infra-pywiki-report
