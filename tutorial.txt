@@ -1,0 +1,58 @@
+ok    tutorial.md: python -m venv .venv
+run   tutorial.md: python -m pip uninstall -y -q django-customer-domains; python -m pip install -q $SOURCE -> 0
+ok    tutorial.md: django-admin startproject saas
+file  tutorial.md: shops/models.py
+file  tutorial.md: saas/settings.py, at the end
+ok    tutorial.md: $ python manage.py check
+ok    tutorial.md: $ python manage.py makemigrations shops
+ok    tutorial.md: $ python manage.py migrate
+      :Operations to perform:
+      :  Apply all migrations: admin, auth, contenttypes, sessions, shops
+      :Running migrations:
+      :  Applying contenttypes.0001_initial... OK
+      :  Applying auth.0001_initial... OK
+      :  Applying admin.0001_initial... OK
+      :  Applying admin.0002_logentry_remove_auto_add... OK
+      :  Applying admin.0003_logentry_add_action_flag_choices... OK
+      :  Applying contenttypes.0002_remove_content_type_name... OK
+      :  Applying auth.0002_alter_permission_name_max_length... OK
+      :  Applying auth.0003_alter_user_email_max_length... OK
+      :  Applying auth.0004_alter_user_username_opts... OK
+      :  Applying auth.0005_alter_user_last_login_null... OK
+      :  Applying auth.0006_require_contenttypes_0002... OK
+      :  Applying auth.0007_alter_validators_add_error_messages... OK
+      :  Applying auth.0008_alter_user_username_max_length... OK
+      :  Applying auth.0009_alter_user_last_name_max_length... OK
+      :  Applying auth.0010_alter_group_name_max_length... OK
+      :  Applying auth.0011_update_proxy_permissions... OK
+      :  Applying auth.0012_alter_user_first_name_max_length... OK
+      :  Applying sessions.0001_initial... OK
+      :  Applying shops.0001_initial... OK
+ok    tutorial.md: >>> from shops.models import Shop, ShopDomain
+ok    tutorial.md: >>> shop = Shop.objects.create(title="Sara's bookshop")
+ok    tutorial.md: >>> domain = ShopDomain(shop=shop, name="https://Shop.Example.com/cart")
+ok    tutorial.md: >>> domain.full_clean()
+ok    tutorial.md: >>> domain.save()
+ok    tutorial.md: >>> domain.name
+ok    tutorial.md: >>> domain.check_dns()
+ok    tutorial.md: >>> for message in domain.messages:
+ok    tutorial.md: >>> for record in domain.records:
+      :CNAME shop customers.yoursaas.example False
+      :TXT _verify.shop 134975ceeea0973b4446740221b0d7b1 False
+ok    tutorial.md: >>> def add(record):
+ok    tutorial.md: >>> add(domain.records[0])
+ok    tutorial.md: >>> domain.check_dns()
+ok    tutorial.md: >>> domain.messages
+ok    tutorial.md: >>> [record["ok"] for record in domain.records]
+ok    tutorial.md: >>> add(domain.records[1])
+ok    tutorial.md: $ python manage.py check_customer_domains
+file  tutorial.md: shops/views.py
+file  tutorial.md: saas/urls.py
+ok    tutorial.md: $ curl -s -H "Host: shop.example.com" http://127.0.0.1:8000/
+ok    tutorial.md: $ curl -s http://127.0.0.1:8000/
+ok    tutorial.md: $ curl -s -w " (%{http_code})" -H "Host: other.example.com" http://127.0.0.1:8000/
+ok    tutorial.md: $ curl -s -o /dev/null -w "%{http_code}\n" "http://127.0.0.1:8000/caddy/ask?domain=shop.example.com"
+ok    tutorial.md: $ curl -s -o /dev/null -w "%{http_code}\n" "http://127.0.0.1:8000/caddy/ask?domain=other.example.com"
+
+26 examples run, 0 differ
+exit 0

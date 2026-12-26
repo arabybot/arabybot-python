@@ -1,0 +1,27 @@
+run   reference/model.md: bash $TRY/tutorial_state.sh -> 0
+run   reference/model.md: python $TRY/connected.py -> 0
+ok    reference/model.md: >>> from shops.models import ShopDomain
+ok    reference/model.md: >>> ShopDomain.objects.filter(name="Shop.Example.com").count()
+ok    reference/model.md: >>> ShopDomain.objects.connected().first()
+ok    reference/model.md: >>> from customer_domains.names import BadName, clean_name, readable_name
+ok    reference/model.md: >>> clean_name(" https://Shop.Example.com:443/cart?x=1 ")
+ok    reference/model.md: >>> clean_name("متجر.com")
+ok    reference/model.md: >>> readable_name("xn--pgbep1f.com")
+ok    reference/model.md: >>> try:
+run   reference/commands.md: bash $TRY/tutorial_state.sh -> 0
+ok    reference/commands.md: $ python manage.py check_customer_domains --help | head -12
+      :usage: manage.py check_customer_domains [-h] [--waiting-days WAITING_DAYS] [--connected-hours CONNECTED_HOURS]
+      :                                        [--version] [-v {0,1,2,3}] [--settings SETTINGS] [--pythonpath PYTHONPATH]
+      :                                        [--traceback] [--no-color] [--force-color] [--skip-checks]
+      :
+      :Checks the domains that wait for their records and the connected ones. Run it every few minutes.
+      :
+      :options:
+      :  -h, --help            show this help message and exit
+      :  --waiting-days WAITING_DAYS
+      :                        Leave a domain alone after so many days (30).
+      :  --connected-hours CONNECTED_HOURS
+      :                        Look at a connected domain so often (24).
+
+9 examples run, 0 differ
+exit 0

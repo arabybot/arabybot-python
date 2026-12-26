@@ -1,0 +1,95 @@
+ok    install.md: pip install django-customer-domains
+run   install.md: python -m pip uninstall -y -q django-customer-domains; python -m pip install -q $SOURCE -> 0
+run   install.md: rm -rf shopsite && django-admin startproject shopsite && cd shopsite && python manage.py startapp shops && printf 'INSTA -> 0
+file  install.md: shops/models.py
+file  install.md: shopsite/settings.py, at the end
+ok    install.md: $ python manage.py check
+ok    install.md: $ python manage.py makemigrations
+run   ownership.md: bash $TRY/tutorial_state.sh -> 0
+ok    ownership.md: >>> from shops.models import Shop, ShopDomain
+ok    ownership.md: >>> sara, omar = Shop.objects.create(title="Sara"), Shop.objects.create(title="Omar")
+ok    ownership.md: >>> of_sara = ShopDomain.objects.create(shop=sara, name="shop.example.com")
+ok    ownership.md: >>> of_omar = ShopDomain.objects.create(shop=omar, name="shop.example.com")
+ok    ownership.md: >>> of_sara.proof == of_omar.proof
+ok    ownership.md: >>> ShopDomain.objects.serving("shop.example.com")
+ok    ownership.md: >>> def in_the_dns(*records):
+ok    ownership.md: >>> in_the_dns(f"_verify.shop.example.com TXT {of_sara.proof}")
+ok    ownership.md: >>> of_sara.check_dns(), of_omar.check_dns()
+ok    ownership.md: >>> of_omar.messages
+ok    ownership.md: >>> ShopDomain.objects.serving("shop.example.com").shop
+ok    ownership.md: >>> in_the_dns(f"_verify.shop.example.com TXT {of_omar.proof}")
+ok    ownership.md: >>> of_omar.check_dns()
+ok    ownership.md: >>> of_sara.refresh_from_db()
+ok    ownership.md: >>> of_sara.is_connected
+ok    ownership.md: >>> of_omar.name = "bank.example.com"
+ok    ownership.md: >>> of_omar.save()
+ok    ownership.md: >>> of_omar.is_connected
+ok    ownership.md: >>> ShopDomain.objects.serving("bank.example.com")
+ok    ownership.md: >>> ShopDomain.objects.serving("shop.example.com")
+ok    ownership.md: >>> domain = ShopDomain.objects.create(shop=omar, name="shop.example.com")
+ok    ownership.md: >>> in_the_dns(f"_verify.shop.example.com TXT {domain.proof}")
+ok    ownership.md: >>> domain.check_dns()
+ok    ownership.md: >>> open("records.txt", "w").close()
+ok    ownership.md: >>> domain.check_dns()
+ok    ownership.md: >>> domain.failing_since is not None, domain.messages
+run   howto/connect-page.md: bash $TRY/tutorial_state.sh -> 0
+file  howto/connect-page.md: shops/models.py
+ok    howto/connect-page.md: $ rm db.sqlite3 shops/migrations/0001_initial.py
+ok    howto/connect-page.md: $ python manage.py makemigrations shops
+run   howto/connect-page.md: python manage.py migrate > /dev/null -> 0
+file  howto/connect-page.md: shops/forms.py
+file  howto/connect-page.md: shops/views.py
+file  howto/connect-page.md: saas/urls.py
+file  howto/connect-page.md: shops/templates/shops/connect.html
+file  howto/connect-page.md: shops/templates/shops/domain.html
+file  howto/testing.md: shops/tests.py
+ok    howto/testing.md: $ python manage.py test
+      :Found 4 test(s).
+      :Creating test database for alias 'default'...
+      :System check identified no issues (0 silenced).
+      :....
+      :----------------------------------------------------------------------
+      :Ran 4 tests in 0.046s
+      :
+      :OK
+      :Destroying test database for alias 'default'...
+file  howto/emails.md: shops/receivers.py
+file  howto/emails.md: shops/apps.py
+file  howto/emails.md: shops/test_emails.py
+ok    howto/emails.md: $ python manage.py test shops.test_emails
+      :Found 1 test(s).
+      :Creating test database for alias 'default'...
+      :System check identified no issues (0 silenced).
+      :.
+      :----------------------------------------------------------------------
+      :Ran 1 test in 0.016s
+      :
+      :OK
+      :Destroying test database for alias 'default'...
+ok    howto/emails.md: >>> from django.utils import translation
+ok    howto/emails.md: >>> from shops.models import ShopDomain
+ok    howto/emails.md: >>> domain = ShopDomain(name="shop.example.com", problems=[{"code": "no_record"}])
+ok    howto/emails.md: >>> with translation.override("ar"):
+run   howto/customer-pages.md: bash $TRY/tutorial_state.sh -> 0
+run   howto/customer-pages.md: python $TRY/connected.py -> 0
+file  howto/customer-pages.md: shops/customer_urls.py
+run   howto/customer-pages.md: printf '\nCUSTOMER_DOMAINS["URLCONF"] = "shops.customer_urls"\n' >> saas/settings.py -> 0
+ok    howto/customer-pages.md: $ curl -s -H "Host: shop.example.com" http://127.0.0.1:8000/
+ok    howto/customer-pages.md: $ curl -s -o /dev/null -w "%{http_code}\n" -H "Host: shop.example.com" http://127.0.0.1:8000/admin/
+ok    howto/customer-pages.md: $ curl -s -o /dev/null -w "%{http_code}\n" http://127.0.0.1:8000/admin/
+run   howto/caddy.md: bash $TRY/tutorial_state.sh -> 0
+run   howto/caddy.md: python $TRY/connected.py -> 0
+file  howto/caddy.md: saas/urls.py
+run   howto/caddy.md: printf '\nCUSTOMER_DOMAINS["OWN"] = ["yoursaas.example", "localhost"]\n' >> saas/settings.py -> 0
+file  howto/caddy.md: Caddyfile
+run   howto/caddy.md: caddy adapt > /dev/null -> 0
+run   howto/caddy.md: sed -i '0,/^{/s//{\n\tlocal_certs\n\tskip_install_trust/' Caddyfile -> 0
+ok    howto/caddy.md: $ curl -sk --resolve shop.example.com:443:127.0.0.1 https://shop.example.com/
+ok    howto/caddy.md: $ curl -sk --resolve other.example.com:443:127.0.0.1 https://other.example.com/; echo "curl ended with $?"
+run   howto/admin.md: bash $TRY/tutorial_state.sh -> 0
+file  howto/admin.md: shops/admin.py
+run   howto/admin.md: python $TRY/three_domains.py -> 0
+run   howto/admin.md: python $TRY/shot_admin.py -> 0
+
+42 examples run, 0 differ
+exit 0

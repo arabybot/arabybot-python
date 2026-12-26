@@ -1,0 +1,18 @@
+Answering on http://127.0.0.1:8053 for example.com
+Performing system checks...
+
+System check identified no issues (0 silenced).
+December 26, 2026 - 07:21:00
+Django version 6.1.4, using settings 'saas.settings'
+Starting WSGI development server at http://127.0.0.1:8000/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/6.1/howto/deployment/
+[26/Dec/2026 07:21:03] "GET / HTTP/1.1" 200 27
+[26/Dec/2026 07:21:03] "GET / HTTP/1.1" 200 20
+Not Found: /
+[26/Dec/2026 07:21:03] "GET / HTTP/1.1" 404 14
+[26/Dec/2026 07:21:03] "GET /caddy/ask?domain=shop.example.com HTTP/1.1" 200 0
+Not Found: /caddy/ask
+[26/Dec/2026 07:21:03] "GET /caddy/ask?domain=other.example.com HTTP/1.1" 404 14
