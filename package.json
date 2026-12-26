@@ -1,0 +1,58 @@
+{
+  "name": "directus-extension-domain-expiry",
+  "version": "1.0.0",
+  "description": "Read when domain names expire, from their own registries, and warn in time from a Flow.",
+  "keywords": [
+    "directus",
+    "directus-extension",
+    "directus-extension-operation",
+    "flows",
+    "domain",
+    "domain-expiry",
+    "domain-monitoring",
+    "rdap",
+    "whois"
+  ],
+  "icon": "event_busy",
+  "homepage": "https://arabyhost.com/en/guides/domain-expiry-monitoring/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arabyhost/directus-extension-domain-expiry.git"
+  },
+  "bugs": "https://github.com/arabyhost/directus-extension-domain-expiry/issues",
+  "author": "ArabyHost <support@arabyhost.com> (https://arabyhost.com/en/)",
+  "license": "MIT",
+  "type": "module",
+  "files": ["dist"],
+  "directus:extension": {
+    "type": "operation",
+    "path": {
+      "app": "dist/app.js",
+      "api": "dist/api.js"
+    },
+    "source": {
+      "app": "src/app.js",
+      "api": "src/api.js"
+    },
+    "host": "^10.10.0 || ^11.0.0 || ^12.0.0",
+    "sandbox": {
+      "enabled": true,
+      "requestedScopes": {
+        "request": {
+          "methods": ["GET"],
+          "urls": ["https://*"]
+        },
+        "sleep": {}
+      }
+    }
+  },
+  "scripts": {
+    "build": "directus-extension build",
+    "validate": "directus-extension validate",
+    "test": "node --test test/*.test.js",
+    "e2e": "node test/e2e.js"
+  },
+  "devDependencies": {
+    "@directus/extensions-sdk": "^17.1.4"
+  }
+}
