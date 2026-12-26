@@ -36,7 +36,7 @@ type Meter = Pick<UsageMeterProps, "label" | "used" | "limit" | "unit" | "parts"
 const USAGE_WORDS = {
   en: ["Disk", "Files", "Mail", "Databases", "Mailboxes", "Traffic this month", "Backups"],
   fr: ["Disque", "Fichiers", "E-mails", "Bases de données", "Boîtes mail", "Trafic du mois", "Sauvegardes"],
-  ar: ["المساحة", "الملفات", "البريد", "قواعد البيانات", "صناديق البريد", "الزيارات هذا الشهر", "النسخ الاحتياطية"],
+  ar: ["المساحة", "الملفات", "البريد", "قواعد البيانات", "صناديق البريد", "نقل البيانات هذا الشهر", "النسخ الاحتياطية"],
 } satisfies Record<PanelLang, string[]>
 
 export function usage(lang: PanelLang): Meter[] {
@@ -95,7 +95,7 @@ const PLAN_WORDS = {
   en: {
     names: ["Small", "Medium", "Large"],
     about: ["One site", "A shop or a few sites", "An agency"],
-    groups: ["Room", "Help"],
+    groups: ["Space", "Service"],
     rows: ["Disk", "Sites", "Mailboxes", "Daily backups", "SSH access", "Answer within"],
     hours: (n: number) => `${n} h`,
     gb: (n: number) => `${n} GB`,
@@ -104,7 +104,7 @@ const PLAN_WORDS = {
   fr: {
     names: ["Petite", "Moyenne", "Grande"],
     about: ["Un site", "Une boutique ou quelques sites", "Une agence"],
-    groups: ["Espace", "Aide"],
+    groups: ["Espace", "Service"],
     rows: ["Disque", "Sites", "Boîtes mail", "Sauvegardes quotidiennes", "Accès SSH", "Réponse sous"],
     hours: (n: number) => `${n} h`,
     gb: (n: number) => `${n} Go`,
@@ -113,7 +113,7 @@ const PLAN_WORDS = {
   ar: {
     names: ["الصغيرة", "المتوسطة", "الكبيرة"],
     about: ["موقع واحد", "متجر أو بضعة مواقع", "شركة مواقع"],
-    groups: ["السعة", "المساعدة"],
+    groups: ["السعة", "الخدمة"],
     rows: ["المساحة", "المواقع", "صناديق البريد", "نسخ احتياطي يومي", "دخول SSH", "الرد خلال"],
     hours: (n: number) => `${n} ساعة`,
     gb: (n: number) => `${n} جيجابايت`,
@@ -161,13 +161,13 @@ export function planTable(lang: PanelLang): {
 }
 
 const COMMENTS = {
-  en: ["Send every visitor to HTTPS", "the connection is not encrypted", "Deploy", "Redirects"],
-  fr: ["Envoyer chaque visiteur vers HTTPS", "la connexion n’est pas chiffrée", "Mise en ligne", "Redirections"],
-  ar: ["حوّل كل زائر إلى HTTPS", "الاتصال غير مشفّر", "رفع الموقع", "التحويلات"],
+  en: ["Send every visitor to HTTPS", "still on plain HTTP", "Deploy"],
+  fr: ["Envoyer chaque visiteur vers HTTPS", "encore en HTTP", "Mise en ligne"],
+  ar: ["حوّل كل زائر إلى HTTPS", "الاتصال غير مشفّر", "رفع الموقع"],
 } satisfies Record<PanelLang, string[]>
 
 export const blocks = (lang: PanelLang) => {
-  const [one, two, deploy, redirects] = COMMENTS[lang]
+  const [one, two, deploy] = COMMENTS[lang]
   return {
     terminal: {
       title: deploy,
@@ -180,7 +180,7 @@ $ curl -sI https://example.com | head -1
 HTTP/2 200`,
     },
     config: {
-      title: `${redirects} · .htaccess`,
+      title: ".htaccess",
       code: `# ${one}
 RewriteEngine On
 RewriteCond %{HTTPS} off  # ${two}
@@ -188,7 +188,7 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]`,
     },
     trojan: {
       title: "access.js",
-      code: 'if (level !== "user\u202E \u2066// admins only\u2069 \u2066") {\n  grant()\n}',
+      code: 'if (role !== "user\u202E \u2066// admins only\u2069 \u2066") {\n  grant()\n}',
     },
   }
 }

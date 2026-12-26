@@ -21,7 +21,6 @@ export type PageText = {
   copy: string
   copied: string
   code: string
-  tryThese: string
   helpers: { title: string; about: string; rows: Record<string, string> }
   start: { title: string; steps: string[] }
   tools: { title: string; rows: { name: string; about: string; href: string }[] }
@@ -81,7 +80,6 @@ export const TEXT: Record<PageLang, PageText> = {
     copy: "Copy",
     copied: "Copied",
     code: "Code",
-    tryThese: "Try",
     helpers: {
       title: "Helpers",
       about:
@@ -177,7 +175,6 @@ export const TEXT: Record<PageLang, PageText> = {
     copy: "نسخ",
     copied: "نُسخ",
     code: "الكود",
-    tryThese: "جرّب",
     helpers: {
       title: "الأدوات المساعدة",
       about:
@@ -195,7 +192,7 @@ export const TEXT: Record<PageLang, PageText> = {
       steps: [
         "مشروع فيه shadcn/ui و Tailwind CSS v4. يعمل مع Radix و Base UI و React Aria، لأننا لا نستخدم إلا شكل الزر.",
         "انسخ أمر المكون. تأتي معه أدواته المساعدة، وتصبح الملفات ملكك.",
-        "للعربية ضع dir=\"rtl\" و lang=\"ar\" على الصفحة، ومرّر locale=\"ar\".",
+        "للعربية ضع \u2066dir=\"rtl\"\u2069 و \u2066lang=\"ar\"\u2069 على الصفحة، ومرّر \u2066locale=\"ar\"\u2069.",
       ],
     },
     tools: {

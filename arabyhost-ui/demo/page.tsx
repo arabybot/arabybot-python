@@ -319,7 +319,7 @@ function ZoneIndex() {
               >
                 {type}
               </span>
-              <span dir="auto" className="text-end text-sm">
+              <span dir="auto" className="text-right text-sm">
                 {title}
               </span>
             </a>

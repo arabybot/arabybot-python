@@ -209,7 +209,7 @@ function Head({ className, ...props }: React.ComponentProps<"th">) {
     <th
       scope="col"
       role="columnheader"
-      className={cn("h-9 pe-4 align-middle font-medium last:pe-0", className)}
+      className={cn("h-9 pe-4 text-start align-middle font-medium last:pe-0", className)}
       {...props}
     />
   )

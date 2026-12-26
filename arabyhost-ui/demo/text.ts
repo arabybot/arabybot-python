@@ -79,8 +79,8 @@ export const TEXT: Record<PageLang, PageText> = {
       },
     },
     helpers: {
-      title: "Helpers",
-      about: "Installed with the components that need them, or alone.",
+      title: "Small parts",
+      about: "They come with the components that need them, or alone.",
       rows: {
         "copy-button": "Copies a text and says so to screen readers",
         "domain-name": "Reads a typed domain, to punycode and back",
@@ -144,7 +144,7 @@ export const TEXT: Record<PageLang, PageText> = {
       "domain-search": {
         title: "البحث عن دومين",
         about:
-          "عليك دالة الفحص وعليه الباقي: الأسماء العربية مع صيغة xn--، والمسافات تصبح شرطات، ويقبل عنوانًا كاملًا ملصقًا، ويشرح لماذا لا يصلح الاسم دومينًا.",
+          "عليك دالة الفحص وعليه الباقي: الأسماء العربية مع صيغة \u2066xn--\u2069، والمسافات تصبح شرطات، ويقبل عنوانًا كاملًا ملصقًا، ويشرح لماذا لا يصلح الاسم دومينًا.",
         note: "الإجابات والأسعار هنا للعرض فقط.",
       },
       "dns-records-table": {
@@ -171,11 +171,11 @@ export const TEXT: Record<PageLang, PageText> = {
       "code-block": {
         title: "الكود والطرفية",
         about:
-          "التعليقات العربية لا تقلب الكود. وتنسخ الطرفية أوامرها دون علامة السطر. وأحرف الاتجاه المخفية، حيلة الثغرة CVE-2021-42574، تظهر في مكانها.",
+          "التعليقات العربية لا تقلب الكود. وتنسخ الطرفية أوامرها دون علامة السطر. وأحرف الاتجاه المخفية التي تُظهر الكود على غير حقيقته تظهر في مكانها.",
       },
     },
     helpers: {
-      title: "الأدوات المساعدة",
+      title: "قطع صغيرة",
       about: "تُثبّت مع المكونات التي تحتاجها، أو وحدها.",
       rows: {
         "copy-button": "ينسخ نصًا ويخبر قارئ الشاشة",
@@ -188,7 +188,7 @@ export const TEXT: Record<PageLang, PageText> = {
       steps: [
         "مشروع فيه shadcn/ui و Tailwind CSS v4. يعمل مع Radix و Base UI و React Aria، لأننا لا نستخدم إلا شكل الزر.",
         "انسخ أمر المكون. تأتي معه أدواته المساعدة، وتصبح الملفات ملكك.",
-        "للعربية ضع dir=\"rtl\" و lang=\"ar\" على الصفحة، ومرّر locale=\"ar\".",
+        "للعربية ضع \u2066dir=\"rtl\"\u2069 و \u2066lang=\"ar\"\u2069 على الصفحة، ومرّر \u2066locale=\"ar\"\u2069.",
       ],
     },
     tools: {
@@ -196,7 +196,7 @@ export const TEXT: Record<PageLang, PageText> = {
       rows: [
         {
           name: "الدومينات بالحروف العربية",
-          about: "ما الذي يعمل وما الذي لا يعمل، وما علاقة xn--",
+          about: "ما الذي يعمل وما الذي لا يعمل، وما علاقة \u2066xn--\u2069",
           href: "https://arabyhost.com/guides/arabic-script-domains/",
         },
         {

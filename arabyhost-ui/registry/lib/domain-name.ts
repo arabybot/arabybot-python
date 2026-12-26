@@ -117,8 +117,13 @@ export function decodeLabel(label: string): string {
     for (let weight = 1, step = 36; ; step += 36) {
       if (at >= input.length) return label
       const char = input.charCodeAt(at++)
-      const digit = char < 58 ? char - 22 : char - 97
-      if (digit < 0 || digit > 35) return label
+      const digit =
+        char >= 97 && char <= 122
+          ? char - 97
+          : char >= 48 && char <= 57
+            ? char - 22
+            : -1
+      if (digit < 0) return label
       index += digit * weight
       const threshold = Math.min(26, Math.max(1, step - bias))
       if (digit < threshold) break

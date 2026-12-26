@@ -1,0 +1,38 @@
+name: Test
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - run: npm install --no-audit --no-fund
+      - run: npm run types
+      - run: npm test
+      - run: npx shadcn registry validate registry.json
+      - name: The files in r/ are the ones the sources make
+        run: npm run registry && git diff --exit-code -- r
+      - run: npm run demo
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+        env: { SHOTS: shots }
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with: { name: pictures, path: shots }
+  install:
+    # Every item, added to new projects by the CLI from the address it has.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - run: npm install --no-audit --no-fund
+      - run: bash tests/install.sh arabybot.com out
+      - if: always()
+        run: cat out/install.txt

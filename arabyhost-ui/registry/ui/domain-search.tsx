@@ -318,7 +318,12 @@ function ResultRow({
         </span>
       ) : (
         <>
-          <span className="col-start-1 row-start-2 flex flex-wrap items-baseline gap-x-2 @md:col-start-2 @md:row-start-1 @md:justify-end">
+          <span
+            className={cn(
+              "col-start-1 row-start-2 flex flex-wrap items-baseline gap-x-2 @md:col-start-2 @md:row-start-1 @md:justify-end",
+              !(free && onChoose) && "@md:col-span-2"
+            )}
+          >
             <span
               className={cn(
                 "font-medium",

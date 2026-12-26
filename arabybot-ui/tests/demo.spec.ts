@@ -9,12 +9,13 @@ for (const [lang, path] of Object.entries(PAGES)) {
   for (const theme of ["light", "dark"] as const) {
     for (const [size, width] of Object.entries(WIDTHS)) {
       test(`${lang} ${theme} ${size}`, async ({ browser }) => {
-        const page = await browser.newPage({
+        const context = await browser.newContext({
           colorScheme: theme,
           viewport: { width, height: 900 },
           deviceScaleFactor: size === "phone" ? 2 : 1,
           reducedMotion: "reduce",
         })
+        const page = await context.newPage()
         const errors: string[] = []
         page.on("console", (one) => one.type() === "error" && errors.push(one.text()))
         page.on("pageerror", (one) => errors.push(String(one)))
@@ -22,7 +23,18 @@ for (const [lang, path] of Object.entries(PAGES)) {
         await page.waitForLoadState("networkidle")
         await page.evaluate(() => document.fonts.ready)
         await page.waitForTimeout(1500)
-        await page.screenshot({ path: `${SHOTS}/${lang}-${theme}-${size}.png`, fullPage: true })
+        const { height } = (await page.locator("body").boundingBox())!
+        if (size === "desktop") {
+          await page.screenshot({ path: `${SHOTS}/${lang}-${theme}-${size}.png`, fullPage: true })
+        }
+        // A phone page is very tall, so it is cut into pieces.
+        for (let y = 0; size === "phone" && y < height; y += 1500) {
+          await page.screenshot({
+            path: `${SHOTS}/${lang}-${theme}-${size}-${y / 1500}.png`,
+            clip: { x: 0, y, width, height: Math.min(1500, height - y) },
+            fullPage: true,
+          })
+        }
 
         expect(errors).toEqual([])
         expect(await page.locator("html").getAttribute("dir")).toBe(lang === "ar" ? "rtl" : "ltr")
