@@ -19,7 +19,7 @@ jobs:
           git clone -q --depth 1 https://github.com/oxsecurity/megalinter.git ../ml; (cd ../ml && pip install -q . ) > $O/pip.txt 2>&1
           python audit.py ../ml ab/mega-linter-plugin-whatsapp-template/whatsapp-template.megalinter-descriptor.yml ah/mega-linter-plugin-dns-zone-check/dns-zone-check.megalinter-descriptor.yml > $O/audit.txt 2>&1
           for b in ab ah; do bash $b/tests/megalinter.sh > $O/$b.txt 2>&1; echo "$b plain exit $?" >> $O/steps.txt; SARIF=true bash $b/tests/megalinter.sh > $O/$b-sarif.txt 2>&1; echo "$b sarif exit $?" >> $O/steps.txt; done
-          bash ah/tests/precommit.sh > $O/precommit.txt 2>&1; echo "ah pre-commit exit $?" >> $O/steps.txt
+          cp -r ah ../ahrepo; (cd ../ahrepo && git init -q . && git add -A && git -c user.name=t -c user.email=t@example.com commit -q -m t); bash ../ahrepo/tests/precommit.sh > $O/precommit.txt 2>&1; echo "ah pre-commit exit $?" >> $O/steps.txt
           (cd ah && for p in 3.8 3.14; do docker run --rm -v $PWD:/w -w /w python:$p python -m unittest discover tests 2>&1 | tail -4; done; true) > $O/units.txt 2>&1
           (cd ab && pip install -q build && python -m build && pip install -q dist/*.whl && whatsapp-template-lint --version && whatsapp-template-lint tests/files) > $O/build.txt 2>&1
           true

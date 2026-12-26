@@ -35,7 +35,7 @@ missing.zone: [Errno 2] No such file or directory: 'missing.zone'
 ended with 2
 ```
 
-`--format sarif` writes one report in [SARIF](https://sarifweb.azurewebsites.net/) for all files, with the line and column of each finding, for GitHub
+`--format sarif` writes one report in [SARIF](https://docs.oasis-open.org/sarif/sarif/v2.1.0/sarif-v2.1.0.html) for all files, with the line and column of each finding, for GitHub
 code scanning and other programs that read it. `--version` says the version, and `--help` shows examples. There is no configuration file.
 `python -m dnszone` is the same command.
 
