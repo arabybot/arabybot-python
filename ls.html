@@ -6,7 +6,7 @@ body{margin:24px;font:16px/1.4 system-ui,"Noto Sans",sans-serif;background:#fff;
 td,th{padding:4px 14px;text-align:start;border-bottom:1px solid #ddd;font-weight:400}th{font:13px system-ui;color:#555}
 </style>
 <h2 id="ua" style="font-size:16px"></h2>
-<table id="t"><tr><th>script<th>letter-spacing: 0<th>letter-spacing: 0.15em</table>
+<table id="t"><tr><th>script<th>letter-spacing: 0<th>letter-spacing: 0.15em<th>added</table>
 <div id="lab" style="position:absolute;top:0;left:0;visibility:hidden"></div>
 <script>
 const C=[
@@ -19,7 +19,7 @@ const lab=document.getElementById('lab');
 function mk(c,sp,where){const s=document.createElement('span');s.lang=c[1];s.className='w '+(c[3]||'');s.dir='auto';s.textContent=c[2];s.style.letterSpacing=sp;where.append(s);return s}
 function width(c,sp){lab.textContent='';return +mk(c,sp,lab).getBoundingClientRect().width.toFixed(2)}
 const T=document.getElementById('t');
-for(const c of C.slice(0,10)){const tr=T.insertRow();tr.insertCell().textContent=c[0];mk(c,'0',tr.insertCell());mk(c,'0.15em',tr.insertCell())}
+for(const c of C.slice(0,10)){const tr=T.insertRow();tr.insertCell().textContent=c[0];mk(c,'0',tr.insertCell());mk(c,'0.15em',tr.insertCell());tr.insertCell().textContent='+'+(width(c,'0.15em')-width(c,'0')).toFixed(1)+' px'}
 window.run=async()=>{await document.fonts.ready;const out={ua:navigator.userAgent,widths:{}};
 for(const c of C){const g=new Intl.Segmenter(c[1],{granularity:'grapheme'});const n=[...g.segment(c[2])].length;const a=width(c,'0'),b=width(c,'10px'),z=width(c,'0.01px'),m=width(c,'-2px');out.widths[c[0]]={text:c[2],clusters:n,normal:a,plus10:b,added:+(b-a).toFixed(2),gaps:+((b-a)/10).toFixed(2),tiny:+(z-a).toFixed(2),minus2:+(m-a).toFixed(2)}}
 // font used check
@@ -48,6 +48,6 @@ out.supportsLangList=CSS.supports('selector(:lang(ar,fa))');out.supportsDir=CSS.
 // find in page
 const p=document.createElement('p');p.textContent='كــــتاب';p.style.font='20px serif';document.body.append(p);const find=q=>{getSelection().removeAllRanges();try{return window.find(q,false,false,true)}catch(e){return String(e)}};out.find={plain_finds_stretched:find('كتاب'),stretched:find('كــــتاب')};p.remove();
 // justify: does any word get wider?
-lab.style.width='400px';lab.innerHTML='<p lang="ar" dir="rtl" style="text-align:justify;font:20px Noto Naskh Arabic,Geeza Pro;margin:0">'+'<span>بسيطة</span> كلمات كثيرة في سطر طويل حتى ينكسر السطر '.repeat(4)+'</p>';out.justify=[...lab.querySelectorAll('span')].map(s=>+s.getBoundingClientRect().width.toFixed(1));lab.style.width='';lab.textContent='';
+lab.style.width='400px';lab.innerHTML='<p lang="ar" dir="rtl" style="text-align:justify;font:20px Noto Naskh Arabic,Geeza Pro;margin:0">'+'<span>بسيطة</span> كلمات كثيرة في سطر طويل حتى ينكسر السطر '.repeat(4)+'</p>';out.justify=[...lab.querySelectorAll('span')].map(s=>+s.getBoundingClientRect().width.toFixed(1));lab.style.width='';lab.textContent='';getSelection().removeAllRanges();scrollTo(0,0);
 return out};
 </script>

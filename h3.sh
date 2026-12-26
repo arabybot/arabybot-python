@@ -6,15 +6,15 @@ say "curl --version (runner)"; curl --version | head -3
 for i in curlimages/curl:latest alpine:latest debian:stable ubuntu:latest fedora:latest; do
   echo; echo "== $i"
   case $i in
-    curlimages*) docker run --rm $i --version;;
-    alpine*) docker run --rm $i sh -c 'apk add -q curl >/dev/null 2>&1; . /etc/os-release; echo $PRETTY_NAME; curl --version';;
-    fedora*) docker run --rm $i sh -c '. /etc/os-release; echo $PRETTY_NAME; curl --version';;
-    *) docker run --rm $i sh -c 'apt-get -qq update >/dev/null 2>&1; apt-get -qq install -y curl >/dev/null 2>&1; . /etc/os-release; echo $PRETTY_NAME; curl --version';;
+    curlimages*) timeout 100 docker run --rm $i --version;;
+    alpine*) timeout 100 docker run --rm $i sh -c 'apk add -q curl >/dev/null 2>&1; . /etc/os-release; echo $PRETTY_NAME; curl --version';;
+    fedora*) timeout 200 docker run --rm $i sh -c '. /etc/os-release; echo $PRETTY_NAME; curl --version';;
+    *) timeout 200 docker run --rm $i sh -c 'apt-get -qq update >/dev/null 2>&1; apt-get -qq install -y curl >/dev/null 2>&1; . /etc/os-release; echo $PRETTY_NAME; curl --version';;
   esac 2>&1 | grep -E -i 'NAME|^curl|Features|Alpine|Debian|Ubuntu|Fedora'
 done
 } > $O/h3-curl-builds.txt 2>&1
 H3=$(grep -B4 HTTP3 $O/h3-curl-builds.txt | grep '^== ' | head -1 | cut -c4-)
-C="docker run --rm --network host -v $PWD/w:/w curlimages/curl:latest"
+C="timeout 60 docker run --rm --network host -v $PWD/w:/w curlimages/curl:latest"
 mkdir -p w; chmod 777 w
 {
 echo "curl with HTTP/3 found in: $H3"
@@ -49,7 +49,7 @@ echo "-- published TCP and UDP: -p 443:443 -p 443:443/udp"
 docker run -d --name n2 -p 443:443 -p 443:443/udp -v $PWD/w:/w:ro -v $PWD/w/nginx.conf:/etc/nginx/conf.d/default.conf:ro nginx:latest >/dev/null; sleep 3
 $C -sSk -m 8 --http3-only https://localhost/; echo "exit $?"; $C -sSk -m 8 -w '%{http_version} in %{time_total}\n' --http3 https://localhost/; ss -lun 'sport = :443'; docker port n2
 SPKI=$(openssl x509 -in w/cert.pem -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | base64)
-node local.mjs "$SPKI" ; docker rm -f n2 >/dev/null
+timeout 120 node local.mjs "$SPKI" ; docker rm -f n2 >/dev/null
 echo "-- the two listen lines without http2 on, without the header"
 sed '/http2 on/d; /Alt-Svc/d' w/nginx.conf > w/n3.conf; docker run -d --name n3 -p 443:443 -p 443:443/udp -v $PWD/w:/w:ro -v $PWD/w/n3.conf:/etc/nginx/conf.d/default.conf:ro nginx:latest >/dev/null; sleep 3; $C -sSkI -m 8 https://localhost/ | head -8;  $C -sSk -m 8 --http3-only https://localhost/; echo "exit $?"; docker rm -f n3 >/dev/null
 echo "-- TLS 1.2 only in the server"; sed 's/http2 on;/http2 on; ssl_protocols TLSv1.2;/' w/nginx.conf > w/n4.conf; docker run -d --name n4 -p 443:443 -p 443:443/udp -v $PWD/w:/w:ro -v $PWD/w/n4.conf:/etc/nginx/conf.d/default.conf:ro nginx:latest >/dev/null; sleep 3; docker logs n4 2>&1 | grep -v 'docker-entrypoint' | tail -4; $C -sSkI -m 8 https://localhost/ | head -3; $C -sSk -m 8 --http3-only https://localhost/; echo "exit $?"; docker rm -f n4 >/dev/null
@@ -68,6 +68,6 @@ sudo iptables -I OUTPUT -p udp --dport 443 -j DROP; sudo iptables -I DOCKER-USER
 say "--http3-only"; $C -sS -m 15 -o /dev/null -w '%{http_version} %{time_total}\n' --http3-only https://arabyhost.com/en/; echo "exit $?"
 for i in 1 2 3; do say "--http3 (falls back)"; $C -sS -m 20 -o /dev/null -w '%{http_version} connect %{time_connect} total %{time_total}\n' --http3 https://arabyhost.com/en/; done
 say "--http2"; $C -sS -m 20 -o /dev/null -w '%{http_version} connect %{time_connect} total %{time_total}\n' --http2 https://arabyhost.com/en/
-node h3.mjs blocked
+timeout 300 node h3.mjs blocked
 sudo iptables -D OUTPUT -p udp --dport 443 -j DROP; sudo iptables -D DOCKER-USER -p udp --dport 443 -j DROP
 } > $O/h3-blocked.txt 2>&1
