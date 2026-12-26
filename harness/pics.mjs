@@ -23,7 +23,12 @@ const A = "/a/public/index.html", B = "/b/public/index.html";
   await f.locator("#start").selectOption("offer"); await f.locator("#place").click(); await p.waitForTimeout(6000);
   await f.locator("#body").fill("{{1}}, our winter collection is here: *25% off* coats and shoes until {{3}}. See it at bit.ly/winter"); await f.locator("#button-0").fill("See the whole winter collection in our store"); await p.waitForTimeout(500);
   await f.locator("#checksTitle").evaluate((e) => e.scrollIntoView({ block: "start" })); await p.waitForTimeout(300); await shot(s, "pa3");
-  await p.keyboard.press("Control+z"); await f.locator("#lang").click(); await f.locator("#start").selectOption("offer"); await f.locator("input[name=look][value=dark]").check({ force: true }); await f.locator("#place").click(); await p.waitForTimeout(7000); await close(s); await p.mouse.click(360, 790);
+  await s.browser.close();
+}
+{ // the same offer in Arabic, dark, alone
+  const s = await start({ theme: "light", scale: 2, width: 1600, height: 850 }); const p = s.page; await newFile(s, "Winter offer");
+  await install(s, url("a/public"), "a"); await open(s, "Chat Message Templates"); const f = frame(s, A); await p.waitForTimeout(1000);
+  await f.locator("#lang").click(); await f.locator("#start").selectOption("offer"); await f.locator("input[name=look][value=dark]").check({ force: true }); await f.locator("#place").click(); await p.waitForTimeout(7000); await close(s); await p.mouse.click(360, 790);
   await install(s, url("harness/tree"), "t"); await open(s, "Tree"); await p.waitForTimeout(1500); await close(s);
   await view(s, { fit: 1.6 }); await shot(s, "pa3-close"); await s.browser.close();
 }

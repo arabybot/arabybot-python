@@ -19,7 +19,7 @@ await f.locator("#addButton").click(); await f.locator("#button-2").fill("This l
 await p.waitForTimeout(400); log("checks", JSON.stringify(await f.locator("#checks li").allInnerTexts())); await status("faults"); await f.locator("#checksTitle").scrollIntoViewIfNeeded(); await shot(s, "a2-4-faults");
 await f.locator("#start").selectOption("visit"); await p.waitForTimeout(300); await f.locator("#place").click(); await p.waitForTimeout(6000); await status("second, with {{1}}"); await shot(s, "a2-5-vars");
 // one undo takes one message away
-await close(s); await p.mouse.click(700, 930); await p.waitForTimeout(300);
+await close(s); await p.mouse.click(180, 20); await p.keyboard.press("Escape"); await p.keyboard.press("Escape"); await p.waitForTimeout(300);
 const names = async () => (await p.getByTestId("left-sidebar").getByText(/^Message template: /).allInnerTexts());
 for (let i = 0; i < 6; i++) { log("after", i, "undo:", JSON.stringify(await names())); if ((await names()).length < 2) break; await p.keyboard.press("Control+z"); await p.waitForTimeout(2000); }
 await shot(s, "a2-6-undone");
@@ -28,7 +28,7 @@ await open(s, "Chat Message Templates"); f = get(); await p.getByTestId("left-si
 log("offered again", await f.locator("#found").isVisible(), await f.locator("#found").innerText()); await shot(s, "a2-7-found"); await f.locator("#load").click(); await p.waitForTimeout(500);
 log("read back", JSON.stringify([await f.locator("#header").inputValue(), await f.locator("#body").inputValue(), await f.locator("#footer").inputValue()]));
 await f.locator("#header").fill("Your order {{1}}"); await f.locator("#place").click(); await p.waitForTimeout(6000); await status("updated"); await shot(s, "a2-8-updated");
-await close(s); await p.mouse.click(700, 930); for (let i = 0; i < 6; i++) { log("update, after", i, "undo:", JSON.stringify(await names())); if ((await names())[0]?.includes("Order 10482") && !(await names())[0].includes("Your")) break; await p.keyboard.press("Control+z"); await p.waitForTimeout(2000); }
+await close(s); await p.mouse.click(180, 20); await p.keyboard.press("Escape"); await p.keyboard.press("Escape"); for (let i = 0; i < 6; i++) { log("update, after", i, "undo:", JSON.stringify(await names())); if ((await names())[0]?.includes("Order 10482") && !(await names())[0].includes("Your")) break; await p.keyboard.press("Control+z"); await p.waitForTimeout(2000); }
 await install(s, "http://localhost:4400/harness/tree/manifest.json", "tree"); await open(s, "Tree"); await p.waitForTimeout(3000);
 await s.browser.close();
 // is the white block below the window a trait of the headless browser?

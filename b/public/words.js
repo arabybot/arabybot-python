@@ -15,7 +15,7 @@ export const WORDS = {
     failed: "Penpot answered: {why}", copy: "Copy as a list", copied: "The list is copied.",
     dIntro: "Every domain named in the design, in links and in emails.", dNone: "No web address or email in what was read.",
     ask: "See whether they exist", asking: "Asking…", askNote: "Your browser sends these names, and nothing else, to Google Public DNS.",
-    d_ok: "Exists and has a website address", d_missing: "Does not exist. A typo, or nobody has registered it yet", d_broken: "Exists, but its DNS does not answer", d_nosite: "Exists, but no website address is set", d_mail: "no mail server for the emails shown", d_example: "An example domain", d_error: "No answer from the DNS service. Try again",
+    d_ok: "Exists and has a website address", d_missing: "Does not exist: a typo, or not registered yet", d_broken: "Exists, but its DNS does not answer", d_nosite: "Exists, but no website address is set", d_mail: "no mail server for the emails shown", d_example: "An example domain", d_error: "No answer from the DNS service. Try again",
     inLayers: "in {n} layers", inLayer: "in 1 layer",
     made: "Made by ArabyHost", privacy: "The text of your design stays in your browser.",
     l_fix: "Fix", l_look: "Look",
