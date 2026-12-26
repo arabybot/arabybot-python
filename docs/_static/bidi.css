@@ -1,0 +1,2 @@
+/* An Arabic text in a line of code keeps its own direction, so what follows it stays in its place */
+.highlight .s, .highlight .s1, .highlight .s2 { unicode-bidi: isolate; }
