@@ -1,0 +1,38 @@
+28b2964768df6bb1bf8b6076547548958b7ef822622c33053c6412e1e832f4eb
+
+Redmine ['MAJOR', '=', '6', 'MINOR', '=', '1', 'TINY', '=', '7']
+ok   the trial's people and project are there 
+ok   the plugin is in the list, with a link to its settings 
+ok   the key field is a password field and the template has its default name 
+ok   no test button before there is a key 
+ok   the saved key is not shown again 
+ok   a test button once there is a key 
+ok   the test asks for a number first 
+ok   a number without its country code is pointed out 
+ok   a good number is not 
+ok   the test goes to the administrator's own number, with the key saved before 
+ok   only an administrator may send a test 
+ok   WhatsApp is off until a person turns it on 
+ok   a new issue reaches the two who asked, not its author and not the one who did not ask 
+ok   in French for Sara 
+ok   in Arabic for Omar 
+ok   an update says who, what changed and the words, on one line 
+ok   once it is somebody else's, Omar hears nothing 
+ok   unless he is mentioned 
+ok   a private note goes only to those who may read it 
+ok   long texts are cut to what a template takes 
+ok   the reminder task sends before it ends 
+ok   nothing is sent where Redmine itself is told to send nothing 
+ok   and it is sent otherwise 
+ok   a refusal leaves the work alone and gives its reason in the log 
+ok   and on the settings page 
+ok   so does a service that does not answer 
+ok   the log never holds the key or a whole number 
+ok   an administrator can write a person's number 
+ok   with Redmine's cipher key set, the key is encrypted in the database 
+ok   and still works, from the number chosen 
+ok   the key can be removed 
+ok   a key in configuration.yml hides the field 
+ok   and is the one used 
+all good on Redmine 6.1
+exit 0
