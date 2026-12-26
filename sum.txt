@@ -1,0 +1,59 @@
+version obsidian/1.16.2 New tab - vault - Obsidian 1.16.2
+ok   both add-ons run 
+ok   command franco-to-arabic:convert 
+ok   the line is converted and its code kept 
+ok   command franco-to-arabic:convert 
+ok   command franco-to-arabic:toggle-suggestions 
+ok   the notice says it is on 
+ok   a list opens 
+ok   typing gives Arabic 
+after Escape: أنا مش عارف، اعمل إيه؟ المكان بعيد meeting أوكي 
+ok   the second spelling with Enter 
+ok   an address stays as it is 
+ok   no list in an address 
+ok   no list in a code block 
+ok   command franco-to-arabic:convert 
+---
+title: my note
+---
+# الشغل
+
+- [ ] كلمت أحمد على ال PDF #work
+- [x] بعت الفاتورة [هنا](https://example.com/hena)
+
+عايز أجرب حاجة جديدة بكرة
+
+ok   command franco-to-arabic:toggle-suggestions 
+ok   a damaged text is repaired on paste 
+notice: Suggestions while typing are off. / Repaired the Arabic text you pasted.
+The letters had been read with the wrong table and showed as symbols.
+ok   other text is pasted as usual 
+ok   command arabic-text-repair:selection 
+ok   a line from a PDF 
+ok   undo brings it back 
+ok   command arabic-text-repair:note 
+ok   good text stays 
+ok   command arabic-text-repair:find 
+ok   the search finds the damaged notes 
+Obsidian asks about the links
+# محضر اجتماع المبيعات
+
+- تسليم العرض يوم الخميس
+- [x] مراجعة الأسعار الجديدة
+- السلام عليكم `Ø§Ù„Ø³Ù„Ø§Ù…`
+
+| الاسم | 5 |
+| --- | --- |
+
+ok   the note is repaired and its code kept 
+ok   the file has its name again 
+ok   the link follows it 
+windows 2
+windows 2
+Arabic names: Franco to Arabic: تحويل النص المحدد أو السطر إلى العربية | Arabic Text Repair: البحث عن العربي التالف في كل الملاحظات
+windows 2
+windows 2
+ok   command arabic-text-repair:find 
+ok   both run in the phone version 
+errors: none
+all passed
