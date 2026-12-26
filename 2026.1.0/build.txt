@@ -1,0 +1,34 @@
+Building macros...
+-- Creation of [arabic_textlib] (Macros) --
+genlib: Processing file: %arab_in_plan.sci
+genlib: Processing file: %arab_national.sci
+genlib: Processing file: %arab_phone_digits.sci
+genlib: Processing file: %arab_plans.sci
+genlib: Processing file: %arabic_change.sci
+genlib: Processing file: %arabic_codes.sci
+genlib: Processing file: %arabic_each.sci
+genlib: Processing file: %arabic_fold.sci
+genlib: Processing file: %arabic_invisible.sci
+genlib: Processing file: %arabic_marks.sci
+genlib: Processing file: %arabic_shapes.sci
+genlib: Processing file: %arabic_spaces.sci
+genlib: Processing file: %arabic_string.sci
+genlib: Processing file: %arabic_table.sci
+genlib: Processing file: arab_countries.sci
+genlib: Processing file: arab_phone.sci
+genlib: Processing file: arabic_contains.sci
+genlib: Processing file: arabic_digits.sci
+genlib: Processing file: arabic_find.sci
+genlib: Processing file: arabic_normalize.sci
+genlib: Processing file: arabic_strip_marks.sci
+Building help...
+at line    44 of function tbx_build_help        ( /home/runner/scilabs/scilab-2026.1.0/share/scilab/modules/modules_manager/macros/tbx_build_help.sci line 60 )
+at line     1 of executed file /home/runner/work/arabybot-python/arabybot-python/help/en_US/build_help.sce
+at line    13 of function tbx_builder           ( /home/runner/scilabs/scilab-2026.1.0/share/scilab/modules/modules_manager/macros/tbx_builder.sci line 26 )
+at line    49 of function tbx_builder_help_lang ( /home/runner/scilabs/scilab-2026.1.0/share/scilab/modules/modules_manager/macros/tbx_builder_help_lang.sci line 64 )
+at line     1 of executed file /home/runner/work/arabybot-python/arabybot-python/help/builder_help.sce
+at line    71 of function tbx_builder_help      ( /home/runner/scilabs/scilab-2026.1.0/share/scilab/modules/modules_manager/macros/tbx_builder_help.sci line 87 )
+at line     7 of function main_builder          ( /home/runner/work/arabybot-python/arabybot-python/builder.sce line 11 )
+at line    16 of executed file /home/runner/work/arabybot-python/arabybot-python/builder.sce
+
+tbx_build_help: documentation cannot be built in this scilab mode: NWNI.
