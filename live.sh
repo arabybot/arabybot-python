@@ -12,9 +12,9 @@ echo "key length ${#K}"
 export NANGO_ENCRYPTION_KEY=$(openssl rand -base64 32); docker compose up -d nango-server >> $O/up.txt 2>&1; sleep 8
 for i in $(seq 1 60); do curl -sf http://localhost:3003/health > /dev/null && break; sleep 3; done
 A="Authorization: Bearer $K"; J="Content-Type: application/json"; H=http://localhost:3003
-for p in arabyhost arabybot; do
+for p in arabyhost arabybot; do N=ArabyHost; [ $p = arabybot ] && N=ArabyBot
   echo "== $p"; curl -s "$H/providers/$p" -H "$A" | cut -c1-900; echo
-  curl -s -X POST $H/integrations -H "$A" -H "$J" -d "{\"unique_key\":\"$p\",\"provider\":\"$p\",\"display_name\":\"$p\"}" | cut -c1-300; echo
+  curl -s -X POST $H/integrations -H "$A" -H "$J" -d "{\"unique_key\":\"$p\",\"provider\":\"$p\",\"display_name\":\"$N\"}" | cut -c1-300; echo
 done
 conn() { # provider, api key, label
   S=$(curl -s -X POST $H/connect/sessions -H "$A" -H "$J" -d "{\"tags\":{\"end_user_id\":\"$3\"},\"allowed_integrations\":[\"$1\"]}"); T=$(echo "$S" | python3 -c "import json,sys;print(json.load(sys.stdin).get('data',{}).get('token',''))"); [ -n "$T" ] || echo "session: $S" | cut -c1-300
