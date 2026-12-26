@@ -1,0 +1,36 @@
+creating virtual environment...
+installing pre-commit...
+===============================================================================
+Using config:
+===============================================================================
+repos:
+-   repo: ../../home/runner/work/arabybot-python/ahrepo
+    rev: edfb7c25882752c7e897e499675bc2149f7654d0
+    hooks:
+    -   id: dns-zone-check
+===============================================================================
+[INFO] Initializing environment for ../../home/runner/work/arabybot-python/ahrepo.
+[INFO] Installing environment for ../../home/runner/work/arabybot-python/ahrepo.
+[INFO] Once installed this environment will be reused.
+[INFO] This may take a few minutes...
+DNS zone files...........................................................Passed
+===============================================================================
+Using config:
+===============================================================================
+repos:
+-   repo: ../../home/runner/work/arabybot-python/ahrepo
+    rev: edfb7c25882752c7e897e499675bc2149f7654d0
+    hooks:
+    -   id: dns-zone-check
+===============================================================================
+[INFO] Initializing environment for ../../home/runner/work/arabybot-python/ahrepo.
+[INFO] Installing environment for ../../home/runner/work/arabybot-python/ahrepo.
+[INFO] Once installed this environment will be reused.
+[INFO] This may take a few minutes...
+DNS zone files...........................................................Failed
+- hook id: dns-zone-check
+- exit code: 1
+
+bad.zone:5:8: error: A name with a CNAME can have no other record, and this one also has A.
+
+pre-commit: the good zone passes and the bad zone is refused

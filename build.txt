@@ -1,0 +1,126 @@
+* Creating isolated environment: venv+pip...
+* Installing packages in isolated environment:
+  - setuptools>=77
+* Getting build dependencies for sdist...
+running egg_info
+writing src/whatsapp_template_lint.egg-info/PKG-INFO
+writing dependency_links to src/whatsapp_template_lint.egg-info/dependency_links.txt
+writing entry points to src/whatsapp_template_lint.egg-info/entry_points.txt
+writing top-level names to src/whatsapp_template_lint.egg-info/top_level.txt
+reading manifest file 'src/whatsapp_template_lint.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'src/whatsapp_template_lint.egg-info/SOURCES.txt'
+* Installed build dependency versions:
+  - setuptools==84.2.1
+* Building sdist...
+running sdist
+running egg_info
+writing src/whatsapp_template_lint.egg-info/PKG-INFO
+writing dependency_links to src/whatsapp_template_lint.egg-info/dependency_links.txt
+writing entry points to src/whatsapp_template_lint.egg-info/entry_points.txt
+writing top-level names to src/whatsapp_template_lint.egg-info/top_level.txt
+reading manifest file 'src/whatsapp_template_lint.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'src/whatsapp_template_lint.egg-info/SOURCES.txt'
+running check
+creating whatsapp_template_lint-1.0.0
+creating whatsapp_template_lint-1.0.0/src/whatsapp_template_lint
+creating whatsapp_template_lint-1.0.0/src/whatsapp_template_lint.egg-info
+creating whatsapp_template_lint-1.0.0/tests
+copying files to whatsapp_template_lint-1.0.0...
+copying LICENSE -> whatsapp_template_lint-1.0.0
+copying README.md -> whatsapp_template_lint-1.0.0
+copying pyproject.toml -> whatsapp_template_lint-1.0.0
+copying src/whatsapp_template_lint/__init__.py -> whatsapp_template_lint-1.0.0/src/whatsapp_template_lint
+copying src/whatsapp_template_lint/__main__.py -> whatsapp_template_lint-1.0.0/src/whatsapp_template_lint
+copying src/whatsapp_template_lint/rules.py -> whatsapp_template_lint-1.0.0/src/whatsapp_template_lint
+copying src/whatsapp_template_lint/source.py -> whatsapp_template_lint-1.0.0/src/whatsapp_template_lint
+copying src/whatsapp_template_lint.egg-info/PKG-INFO -> whatsapp_template_lint-1.0.0/src/whatsapp_template_lint.egg-info
+copying src/whatsapp_template_lint.egg-info/SOURCES.txt -> whatsapp_template_lint-1.0.0/src/whatsapp_template_lint.egg-info
+copying src/whatsapp_template_lint.egg-info/dependency_links.txt -> whatsapp_template_lint-1.0.0/src/whatsapp_template_lint.egg-info
+copying src/whatsapp_template_lint.egg-info/entry_points.txt -> whatsapp_template_lint-1.0.0/src/whatsapp_template_lint.egg-info
+copying src/whatsapp_template_lint.egg-info/top_level.txt -> whatsapp_template_lint-1.0.0/src/whatsapp_template_lint.egg-info
+copying tests/test_lint.py -> whatsapp_template_lint-1.0.0/tests
+Writing whatsapp_template_lint-1.0.0/setup.cfg
+Creating tar archive
+removing 'whatsapp_template_lint-1.0.0' (and everything under it)
+* Building wheel from sdist
+* Creating isolated environment: venv+pip...
+* Installing packages in isolated environment:
+  - setuptools>=77
+* Getting build dependencies for wheel...
+running egg_info
+writing src/whatsapp_template_lint.egg-info/PKG-INFO
+writing dependency_links to src/whatsapp_template_lint.egg-info/dependency_links.txt
+writing entry points to src/whatsapp_template_lint.egg-info/entry_points.txt
+writing top-level names to src/whatsapp_template_lint.egg-info/top_level.txt
+reading manifest file 'src/whatsapp_template_lint.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'src/whatsapp_template_lint.egg-info/SOURCES.txt'
+* Installed build dependency versions:
+  - setuptools==84.2.1
+* Building wheel...
+running bdist_wheel
+running build
+running build_py
+creating build/lib/whatsapp_template_lint
+copying src/whatsapp_template_lint/__main__.py -> build/lib/whatsapp_template_lint
+copying src/whatsapp_template_lint/__init__.py -> build/lib/whatsapp_template_lint
+copying src/whatsapp_template_lint/source.py -> build/lib/whatsapp_template_lint
+copying src/whatsapp_template_lint/rules.py -> build/lib/whatsapp_template_lint
+running egg_info
+writing src/whatsapp_template_lint.egg-info/PKG-INFO
+writing dependency_links to src/whatsapp_template_lint.egg-info/dependency_links.txt
+writing entry points to src/whatsapp_template_lint.egg-info/entry_points.txt
+writing top-level names to src/whatsapp_template_lint.egg-info/top_level.txt
+reading manifest file 'src/whatsapp_template_lint.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'src/whatsapp_template_lint.egg-info/SOURCES.txt'
+installing to build/bdist.linux-x86_64/wheel
+running install
+running install_lib
+creating build/bdist.linux-x86_64/wheel
+creating build/bdist.linux-x86_64/wheel/whatsapp_template_lint
+copying build/lib/whatsapp_template_lint/__main__.py -> build/bdist.linux-x86_64/wheel/./whatsapp_template_lint
+copying build/lib/whatsapp_template_lint/__init__.py -> build/bdist.linux-x86_64/wheel/./whatsapp_template_lint
+copying build/lib/whatsapp_template_lint/source.py -> build/bdist.linux-x86_64/wheel/./whatsapp_template_lint
+copying build/lib/whatsapp_template_lint/rules.py -> build/bdist.linux-x86_64/wheel/./whatsapp_template_lint
+running install_egg_info
+Copying src/whatsapp_template_lint.egg-info to build/bdist.linux-x86_64/wheel/./whatsapp_template_lint-1.0.0-py3.13.egg-info
+running install_scripts
+creating build/bdist.linux-x86_64/wheel/whatsapp_template_lint-1.0.0.dist-info/WHEEL
+creating '/home/runner/work/arabybot-python/arabybot-python/ab/dist/.tmp-98f1r27j/whatsapp_template_lint-1.0.0-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+adding 'whatsapp_template_lint/__init__.py'
+adding 'whatsapp_template_lint/__main__.py'
+adding 'whatsapp_template_lint/rules.py'
+adding 'whatsapp_template_lint/source.py'
+adding 'whatsapp_template_lint-1.0.0.dist-info/licenses/LICENSE'
+adding 'whatsapp_template_lint-1.0.0.dist-info/METADATA'
+adding 'whatsapp_template_lint-1.0.0.dist-info/WHEEL'
+adding 'whatsapp_template_lint-1.0.0.dist-info/entry_points.txt'
+adding 'whatsapp_template_lint-1.0.0.dist-info/top_level.txt'
+adding 'whatsapp_template_lint-1.0.0.dist-info/RECORD'
+removing build/bdist.linux-x86_64/wheel
+Successfully built whatsapp_template_lint-1.0.0.tar.gz and whatsapp_template_lint-1.0.0-py3-none-any.whl
+whatsapp-template-lint 1.0.0
+tests/files/bad.json:4:15: error: Summer-Sale en-US: the name 'Summer-Sale' is not lowercase letters, digits and underscores (up to 512) [name]
+tests/files/bad.json:5:19: error: Summer-Sale en-US: the language 'en-US' is not a code Meta uses, write en_US [language]
+tests/files/bad.json:6:19: error: Summer-Sale en-US: 'PROMOTION' is not a category; use MARKETING, UTILITY, AUTHENTICATION [category]
+tests/files/bad.json:8:55: error: Summer-Sale en-US: the header has 2 variables; the limit is 1 [header-variables]
+tests/files/bad.json:8:55: error: Summer-Sale en-US: the header has a formatting mark, and it would be shown as it is [header-markdown]
+tests/files/bad.json:8:55: error: Summer-Sale en-US: header: no sample value for {{1}}, {{2}} [sample]
+tests/files/bad.json:11:19: error: Summer-Sale en-US: body: numbered and named variables in one text [variable-mix]
+tests/files/bad.json:11:19: error: Summer-Sale en-US: the body starts with {{1}} [variable-edge]
+tests/files/bad.json:11:19: error: Summer-Sale en-US: the body ends with {{name}} [variable-edge]
+tests/files/bad.json:11:19: warning: Summer-Sale en-US: the body has 3 variables and 4 words [variable-density]
+tests/files/bad.json:11:19: error: Summer-Sale en-US: body: no sample value for {{3}}, {{name}} [sample]
+tests/files/bad.json:11:19: warning: Summer-Sale en-US: the body has a shortened link [short-link]
+tests/files/bad.json:14:37: error: Summer-Sale en-US: the footer has a variable [footer-variables]
+tests/files/bad.json:15:9: error: Summer-Sale en-US: quick replies and other buttons are mixed [button-order]
+tests/files/bad.json:19:38: error: Summer-Sale en-US: button 2 has 47 characters; the limit is 40 [button-label]
+tests/files/bad.json:19:96: error: Summer-Sale en-US: button 2: a link takes one variable, at its end [button-url]
+tests/files/bad.json:19:96: error: Summer-Sale en-US: button 2: no sample value for {{1}} [sample]
+tests/files/bad.json:20:46: warning: Summer-Sale en-US: button 3 repeats the label 'yes' [button-twice]
+tests/files/bad.json:25:5: error: welcome ar: the template has no body [body-missing]
+tests/files/bad.json:29:22: error: welcome ar: the footer has 0 characters; the limit is 1 to 60 [footer-length]
+3 templates in 2 files: 17 errors, 3 warnings

@@ -1,0 +1,71 @@
+ab plain exit 0
+ab sarif exit 0
+ah plain exit 0
+ah sarif exit 0
+ah pre-commit exit 0
+----------------------------------------------------------------------
+Ran 43 tests in 0.560s
+
+OK (skipped=1)
+----------------------------------------------------------------------
+Ran 43 tests in 0.527s
+
+OK (skipped=1)
+==> ah-sarif.txt <==
+| ✅ DNS      | dns-zone-check | list_of_files |     1 |       |      0 |            |        0 | 0.08s        |
++------------+----------------+---------------+-------+-------+--------+------------+----------+--------------+
+
+[34mYour project could benefit from a custom flavor, which would allow you to run only the linters you need, and thus improve runtime performances. (Skip this info by defining `FLAVOR_SUGGESTIONS: false`)
+[0m- Documentation: https://megalinter.io/10.2.0/custom-flavors/
+- Command: `npx mega-linter-runner@10.2.0 --custom-flavor-setup --custom-flavor-linters DNS_ZONE_CHECK`
+
+Unable to find git repository to list updated files
+[Updated Sources Reporter] No source file has been formatted or fixed
+[32m✅ Successfully linted all files without errors[0m
+== good: exit 0
+MegaLinter: the bad zone fails the run and the good zone passes
+
+==> precommit.txt <==
+===============================================================================
+[INFO] Initializing environment for ../../home/runner/work/arabybot-python/ahrepo.
+[INFO] Installing environment for ../../home/runner/work/arabybot-python/ahrepo.
+[INFO] Once installed this environment will be reused.
+[INFO] This may take a few minutes...
+DNS zone files...........................................................Failed
+- hook id: dns-zone-check
+- exit code: 1
+
+bad.zone:5:8: error: A name with a CNAME can have no other record, and this one also has A.
+
+pre-commit: the good zone passes and the bad zone is refused
+==> ab.txt <==
+
+Unable to find git repository to list updated files
+[Updated Sources Reporter] No source file has been formatted or fixed
+[32m✅ Successfully linted all files without errors[0m
+== good: exit 0
+MegaLinter: the bad file fails the run and the good file passes
+
+==> ah.txt <==
+
+Unable to find git repository to list updated files
+[Updated Sources Reporter] No source file has been formatted or fixed
+[32m✅ Successfully linted all files without errors[0m
+== good: exit 0
+MegaLinter: the bad zone fails the run and the good zone passes
+
+==> ab-sarif.txt <==
+
+Unable to find git repository to list updated files
+[Updated Sources Reporter] No source file has been formatted or fixed
+[32m✅ Successfully linted all files without errors[0m
+== good: exit 0
+MegaLinter: the bad file fails the run and the good file passes
+
+==> ah-sarif.txt <==
+
+Unable to find git repository to list updated files
+[Updated Sources Reporter] No source file has been formatted or fixed
+[32m✅ Successfully linted all files without errors[0m
+== good: exit 0
+MegaLinter: the bad zone fails the run and the good zone passes

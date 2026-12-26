@@ -1,0 +1,72 @@
+ab/mega-linter-plugin-whatsapp-template/whatsapp-template.megalinter-descriptor.yml
+{
+ "errors": [],
+ "required_missing": [],
+ "linters": {
+  "WHATSAPP_TEMPLATE_LINT": {
+   "linter_name": "whatsapp-template-lint",
+   "linter_url": "https://github.com/arabybot/whatsapp-template-lint",
+   "native": {
+    "status": "ok",
+    "platforms": [
+     "darwin/amd64",
+     "darwin/arm64",
+     "linux/amd64",
+     "linux/arm64",
+     "windows/amd64"
+    ],
+    "unsupported": {},
+    "errors": []
+   },
+   "sarif": "native",
+   "lock": "none",
+   "required_missing": [],
+   "recommended_missing": [
+    "linter_rules_inline_disable_url",
+    "linter_rules_ignore_config_url",
+    "linter_icon_png_url",
+    "ide",
+    "config_file_name",
+    "test_folder"
+   ]
+  }
+ },
+ "descriptor_id": "WHATSAPP"
+}
+install findings: []
+ah/mega-linter-plugin-dns-zone-check/dns-zone-check.megalinter-descriptor.yml
+{
+ "errors": [],
+ "required_missing": [],
+ "linters": {
+  "DNS_ZONE_CHECK": {
+   "linter_name": "dns-zone-check",
+   "linter_url": "https://github.com/arabyhost/dns-zone-check",
+   "native": {
+    "status": "ok",
+    "platforms": [
+     "darwin/amd64",
+     "darwin/arm64",
+     "linux/amd64",
+     "linux/arm64",
+     "windows/amd64"
+    ],
+    "unsupported": {},
+    "errors": []
+   },
+   "sarif": "native",
+   "lock": "none",
+   "required_missing": [],
+   "recommended_missing": [
+    "linter_rules_inline_disable_url",
+    "linter_rules_ignore_config_url",
+    "linter_icon_png_url",
+    "ide",
+    "config_file_name",
+    "test_folder"
+   ]
+  }
+ },
+ "descriptor_id": "DNS"
+}
+install findings: []

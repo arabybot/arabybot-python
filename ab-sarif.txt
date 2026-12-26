@@ -1,0 +1,94 @@
+warning: Summer-Sale en-US: the body has 3 variables and 4 words
+
+error: Summer-Sale en-US: body: no sample value for {{3}}, {{name}}
+
+warning: Summer-Sale en-US: the body has a shortened link
+
+error: Summer-Sale en-US: the footer has a variable
+
+error: Summer-Sale en-US: quick replies and other buttons are mixed
+
+error: Summer-Sale en-US: button 2 has 47 characters; the limit is 40
+
+error: Summer-Sale en-US: button 2: a link takes one variable, at its end
+
+error: Summer-Sale en-US: button 2: no sample value for {{1}}
+
+warning: Summer-Sale en-US: button 3 repeats the label 'yes'
+
+error: welcome ar: the template has no body
+
+error: welcome ar: the footer has 0 characters; the limit is 1 to 60
+
+error: Expecting value
+
+warning: 3 warnings emitted
+error: 18 errors emitted
+
+
+[SARIF Reporter] Generated SARIF report: /tmp/lint/megalinter-reports/megalinter-report.sarif
+
++----SUMMARY-+------------------------+---------------+-------+-------+--------+------------+----------+--------------+
+| Descriptor | Linter                 | Mode          | Files | Fixed | Errors | Max errors | Warnings | Elapsed time |
++------------+------------------------+---------------+-------+-------+--------+------------+----------+--------------+
+| ❌ WHATSAPP | whatsapp-template-lint | list_of_files |     5 |       |     18 |            |        3 | 0.31s        |
++------------+------------------------+---------------+-------+-------+--------+------------+----------+--------------+
+
+[34mYour project could benefit from a custom flavor, which would allow you to run only the linters you need, and thus improve runtime performances. (Skip this info by defining `FLAVOR_SUGGESTIONS: false`)
+[0m- Documentation: https://megalinter.io/10.2.0/custom-flavors/
+- Command: `npx mega-linter-runner@10.2.0 --custom-flavor-setup --custom-flavor-linters WHATSAPP_TEMPLATE_LINT`
+
+Unable to find git repository to list updated files
+[Updated Sources Reporter] No source file has been formatted or fixed
+[31m❌ Error(s) have been found during linting[0m
+To disable linters or customize their checks, you can use a .mega-linter.yml file at the root of your repository
+More info at https://megalinter.io/10.2.0/configuration/
+== bad: exit 1
+grep: /tmp/tmp.yyfr34xMBC/megalinter-reports/sarif/WHATSAPP_TEMPLATE_LINT.sarif: Permission denied
+[Plugins] Loaded plugin descriptor /megalinter-descriptors/whatsapp-template.megalinter-descriptor.yml from file://mega-linter-plugin-whatsapp-template/whatsapp-template.megalinter-descriptor.yml
+[Plugins] Successful initialization of WHATSAPP plugins
+COFFEE_COFFEELINT has been disabled in MegaLinter for the following reason: CoffeeScript tooling is discontinued, and coffeelint can not honor EXCLUDED_DIRECTORIES (it has no exclusion option and only reads .coffeelintignore from its working directory). The linter will be removed in a future version
+GRAPHQL_GRAPHQL_SCHEMA_LINTER has been disabled in MegaLinter for the following reason: graphql-schema-linter is unmaintained (no release or commit since May 2022) and its peer dependency range pins graphql to ^15 or ^16, which blocks the whole GraphQL npm install from moving to graphql v17. Use GRAPHQL_BIOME to lint GraphQL files. The linter will be removed in a future version
+Skipped linters: ACTION_ACTIONLINT, ACTION_ZIZMOR, ANSIBLE_ANSIBLE_LINT, API_SPECTRAL, ARM_ARM_TTK, BASH_EXEC, BASH_SHELLCHECK, BASH_SHFMT, BICEP_BICEP_LINTER, CLOJURE_CLJSTYLE, CLOJURE_CLJ_KONDO, CLOUDFORMATION_CFN_LINT, COFFEE_COFFEELINT, COPYPASTE_JSCPD, CPP_CLANG_FORMAT, CPP_CPPCHECK, CPP_CPPLINT, CSHARP_CSHARPIER, CSHARP_DOTNET_FORMAT, CSHARP_ROSLYNATOR, CSS_BIOME, CSS_STYLELINT, C_CLANG_FORMAT, C_CPPCHECK, C_CPPLINT, DART_DARTANALYZER, DOCKERFILE_HADOLINT, EDITORCONFIG_EDITORCONFIG_CHECKER, ENV_DOTENV_LINTER, GHERKIN_GHERKIN_LINT, GO_GOLANGCI_LINT, GO_REVIVE, GRAPHQL_BIOME, GRAPHQL_GRAPHQL_SCHEMA_LINTER, GROOVY_NPM_GROOVY_LINT, HTML_DJLINT, HTML_HTMLHINT, JAVASCRIPT_BIOME, JAVASCRIPT_ES, JAVASCRIPT_PRETTIER, JAVASCRIPT_STANDARD, JAVA_CHECKSTYLE, JAVA_PMD, JSON_BIOME, JSON_JSONLINT, JSON_NPM_PACKAGE_JSON_LINT, JSON_PRETTIER, JSON_V8R, JSX_BIOME, JSX_ESLINT, KOTLIN_DETEKT, KOTLIN_KTLINT, KUBERNETES_HELM, KUBERNETES_KUBECONFORM, KUBERNETES_KUBESCAPE, LATEX_CHKTEX, LUA_LUACHECK, LUA_STYLUA, MARKDOWN_MARKDOWNLINT, MARKDOWN_MARKDOWN_TABLE_FORMATTER, MARKDOWN_RUMDL, PERL_PERLCRITIC, PHP_PHPCS, PHP_PHPCSFIXER, PHP_PHPLINT, PHP_PHPSTAN, PHP_PSALM, POWERSHELL_POWERSHELL, POWERSHELL_POWERSHELL_FORMATTER, PROTOBUF_PROTOLINT, PYTHON_BANDIT, PYTHON_BLACK, PYTHON_FLAKE8, PYTHON_ISORT, PYTHON_MYPY, PYTHON_NBQA_MYPY, PYTHON_PYLINT, PYTHON_PYRIGHT, PYTHON_RUFF, PYTHON_RUFF_FORMAT, RAKU_RAKU, REPOSITORY_BETTERLEAKS, REPOSITORY_CHECKOV, REPOSITORY_DEVSKIM, REPOSITORY_DUSTILOCK, REPOSITORY_GIT_DIFF, REPOSITORY_GRYPE, REPOSITORY_KINGFISHER, REPOSITORY_LS_LINT, REPOSITORY_OSV_SCANNER, REPOSITORY_SECRETLINT, REPOSITORY_SEMGREP, REPOSITORY_SYFT, REPOSITORY_TRIVY, REPOSITORY_TRIVY_SBOM, REPOSITORY_TRUFFLEHOG, ROBOTFRAMEWORK_ROBOCOP, RST_RSTCHECK, RST_RSTFMT, RST_RST_LINT, RUBY_RUBOCOP, RUST_CLIPPY, R_LINTR, SALESFORCE_CODE_ANALYZER_APEX, SALESFORCE_CODE_ANALYZER_APEXGURU, SALESFORCE_CODE_ANALYZER_AURA, SALESFORCE_CODE_ANALYZER_FLOW, SALESFORCE_CODE_ANALYZER_LWC, SCALA_SCALAFIX, SNAKEMAKE_LINT, SNAKEMAKE_SNAKEFMT, SPELL_CODESPELL, SPELL_CSPELL, SPELL_LYCHEE, SPELL_PROSELINT, SPELL_VALE, SQL_SQLFLUFF, SWIFT_SWIFTLINT, TEKTON_TEKTON_LINT, TERRAFORM_TERRAFORM_FMT, TERRAFORM_TERRAGRUNT, TERRAFORM_TFLINT, TERRAFORM_TOFU_FMT, TERRAFORM_TOFU_VALIDATE, TSX_BIOME, TSX_ESLINT, TYPESCRIPT_BIOME, TYPESCRIPT_ES, TYPESCRIPT_PRETTIER, TYPESCRIPT_STANDARD, VBDOTNET_DOTNET_FORMAT, XML_XMLLINT, YAML_PRETTIER, YAML_V8R, YAML_YAMLLINT
+[ApiReporter] Not enabled as API_REPORTER is not defined to true
+To receive reports as email, please set variable EMAIL_REPORTER_EMAIL
+
+MegaLinter now collects the files to analyse
+Listing all files in directory [/tmp/lint], then filter with:
+- File extensions: .json
+Unable to list git ignored files (/tmp/lint)
+Kept [3] files on [8] found files
+
++----MATCHING LINTERS-----------------+----------+----------------+------------+
+| Descriptor | Linter                 | Criteria | Matching files | Format/Fix |
++------------+------------------------+----------+----------------+------------+
+| WHATSAPP   | whatsapp-template-lint | .json    | 3              | no         |
++------------+------------------------+----------+----------------+------------+
+
+[SARIF Reporter] Generated WHATSAPP_TEMPLATE_LINT report: /tmp/lint/megalinter-reports/sarif/WHATSAPP_TEMPLATE_LINT.sarif
+sarif-fmt failed (return code 0) or returned no output; falling back to raw SARIF
+[32m✅ Linted [WHATSAPP] files with [whatsapp-template-lint] successfully - (0.13s)[0m
+- Using [whatsapp-template-lint v1.0.0] https://github.com/arabybot/whatsapp-template-lint
+- MegaLinter key: [WHATSAPP_TEMPLATE_LINT]
+- Rules config: identified by [whatsapp-template-lint]
+- Number of files analyzed: [3]
+- CWD: [/tmp/lint]
+- Command: [whatsapp-template-lint --format sarif templates/good.json templates/message.json templates/other.json]
+
+[SARIF Reporter] Generated SARIF report: /tmp/lint/megalinter-reports/megalinter-report.sarif
+
++----SUMMARY-+------------------------+---------------+-------+-------+--------+------------+----------+--------------+
+| Descriptor | Linter                 | Mode          | Files | Fixed | Errors | Max errors | Warnings | Elapsed time |
++------------+------------------------+---------------+-------+-------+--------+------------+----------+--------------+
+| ✅ WHATSAPP | whatsapp-template-lint | list_of_files |     3 |       |      0 |            |        0 | 0.13s        |
++------------+------------------------+---------------+-------+-------+--------+------------+----------+--------------+
+
+[34mYour project could benefit from a custom flavor, which would allow you to run only the linters you need, and thus improve runtime performances. (Skip this info by defining `FLAVOR_SUGGESTIONS: false`)
+[0m- Documentation: https://megalinter.io/10.2.0/custom-flavors/
+- Command: `npx mega-linter-runner@10.2.0 --custom-flavor-setup --custom-flavor-linters WHATSAPP_TEMPLATE_LINT`
+
+Unable to find git repository to list updated files
+[Updated Sources Reporter] No source file has been formatted or fixed
+[32m✅ Successfully linted all files without errors[0m
+== good: exit 0
+MegaLinter: the bad file fails the run and the good file passes
