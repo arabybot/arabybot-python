@@ -1,0 +1,33 @@
+julia version 1.13.5
+  Installing known registries into `~/.julia`
+       Added `General` registry to ~/.julia/registries
+    Updating `~/work/arabybot-python/arabybot-python/Project.toml`
+  [4ec0a83e] ~ Unicode ⇒ v1.11.0
+    Updating `~/work/arabybot-python/arabybot-python/Manifest.toml`
+  [4ec0a83e] ~ Unicode ⇒ v1.11.0
+     Testing ArabicText
+      Status `/tmp/jl_vvIU9w/Project.toml`
+  [e7c155d4] ArabicText v1.0.0 `~/work/arabybot-python/arabybot-python`
+  [8dfed614] Test v1.11.0
+  [4ec0a83e] Unicode v1.11.0
+      Status `/tmp/jl_vvIU9w/Manifest.toml`
+  [e7c155d4] ArabicText v1.0.0 `~/work/arabybot-python/arabybot-python`
+  [2a0f44e3] Base64 v1.11.0
+  [b77e0a4c] InteractiveUtils v1.11.0
+  [ac6e5ff7] JuliaSyntaxHighlighting v1.12.0
+  [56ddb016] Logging v1.11.0
+  [d6f4376e] Markdown v1.11.0
+  [9a3f8284] Random v1.11.0
+  [ea8e919c] SHA v1.0.0
+  [9e88b42a] Serialization v1.11.0
+  [f489334b] StyledStrings v1.11.0
+  [8dfed614] Test v1.11.0
+  [4ec0a83e] Unicode v1.11.0
+Precompiling for configuration --code-coverage=none --color=auto --warn-overwrite=yes --depwarn=yes --inline=yes --startup-file=no --track-allocation=none
+   0.6 s  ✓ ArabicText
+  1 dependency successfully precompiled in 1 seconds. 9 already precompiled.
+     Testing Running tests...
+Test Summary: | Pass  Total  Time
+ArabicText    | 3455   3455  3.4s
+     Testing ArabicText tests passed 
+exit 0

@@ -1,0 +1,26 @@
+     Cloning git-repo `/home/runner/work/arabybot-python/arabybot-python`
+    Updating git-repo `/home/runner/work/arabybot-python/arabybot-python`
+   Resolving package versions...
+    Updating `~/.julia/environments/v1.13/Project.toml`
+  [e7c155d4] + ArabicText v1.0.0 `/home/runner/work/arabybot-python/arabybot-python#ab-julia`
+    Updating `~/.julia/environments/v1.13/Manifest.toml`
+  [e7c155d4] + ArabicText v1.0.0 `/home/runner/work/arabybot-python/arabybot-python#ab-julia`
+  [4ec0a83e] + Unicode v1.11.0
+Precompiling packages...
+   0.6 s  ✓ ArabicText
+  1 dependency successfully precompiled in 1 seconds. 1 already precompiled.
+  0.003067 seconds (60.04 k allocations: 3.815 MiB)
+  0.003621 seconds (60.06 k allocations: 3.783 MiB)
+  0.015383 seconds (320.00 k allocations: 10.834 MiB)
+Tuple{Method, Method}[]
+@arabic_str documented: true
+ArabPhone documented: true
+ArabicText documented: true
+ArabicWord documented: true
+arabic_digits documented: true
+ascii_digits documented: true
+ismobile documented: true
+normalize_arabic documented: true
+persian_digits documented: true
+strip_marks documented: true
+Base.Docs.DocStr(svec("    ArabicWord(word; teh_marbuta=true)\n    arabic\"word\"\n\nA word to look for, whatever its spelling there. It is a pattern for `findfirst`, `findall` and `occursin`, as a `Regex`\nis. The word can also be a part of one, or several words.\n\nThe ranges are indices of the original text and hold the vowel signs that belong to the word, so `text[range]` is what\nstands there. `teh_marbuta=false` keeps `ة` apart from `ه`.\n\n```jldoctest\njulia> text = \"وصل طلب أحْمَد أمس\";\n\njulia> occursin(arabic\"احمد\", text)\ntrue\n\njulia> text[findfirst(arabic\"احمد\", text)]\n\"أحْمَد\"\n```\n"), nothing, Dict{Symbol, Any}(:typesig => Union{}, :module => ArabicText, :linenumber => 60, :binding => ArabicText.ArabicWord, :path => "/home/runner/.julia/packages/ArabicText/WDLMK/src/search.jl", :fields => Dict{Symbol, Any}()))Base.Docs.DocStr(svec("    tryparse(type, str; base)\n\nLike [`parse`](@ref), but returns either a value of the requested type,\nor [`nothing`](@ref) if the string does not contain a valid number.\n"), nothing, Dict{Symbol, Any}(:typesig => Union{Tuple{T}, Tuple{Type{T}, AbstractString}} where T<:Integer, :module => Base, :linenumber => 242, :binding => Base.tryparse, :path => "parse.jl"))
