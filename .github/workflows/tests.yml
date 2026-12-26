@@ -1,0 +1,52 @@
+name: WhatsApp alarm trial
+on:
+  push:
+    branches: [infra-aws]
+permissions:
+  contents: write
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: '3.13' }
+      - uses: opentofu/setup-opentofu@v2
+        with: { tofu_version: latest, tofu_wrapper: false }
+      - uses: hashicorp/setup-terraform@v4
+        with: { terraform_version: latest, terraform_wrapper: false }
+      - uses: terraform-linters/setup-tflint@v6
+      - env: { GITHUB_TOKEN: '${{ github.token }}' }
+        run: |
+          set +e
+          mkdir -p ../out; O=$PWD/../out; echo "$GITHUB_SHA" > $O/sha
+          s() { echo "$1 exit $2" >> $O/sum.txt; }
+          pip install -q boto3 'moto[server]' > $O/pip.txt 2>&1; s pip $?
+          (tofu version; terraform version; tflint --version; python --version; pip list 2>/dev/null | grep -i -E 'moto|boto') > $O/versions.txt 2>&1
+          python -m unittest discover -v tests > $O/unit.txt 2>&1; s unit $?
+          tofu fmt -recursive -diff > $O/fmt.diff 2>&1
+          tofu init -no-color > $O/init.txt 2>&1; s init $?
+          tofu validate -no-color > $O/validate.txt 2>&1; s validate $?
+          tofu test -no-color > $O/test.txt 2>&1; s test $?
+          cat .terraform.lock.hcl > $O/lock.txt
+          moto_server -p 5000 > $O/moto.log 2>&1 &
+          for i in $(seq 30); do curl -fs http://127.0.0.1:5000/moto-api/ > /dev/null && break; sleep 1; done
+          timeout 400 python tests/end_to_end.py tofu > $O/e2e.txt 2>&1; s e2e $?
+          tflint --init --config "$PWD/.tflint.hcl" > $O/tflint.txt 2>&1; tflint --recursive --config "$PWD/.tflint.hcl" >> $O/tflint.txt 2>&1; s tflint $?
+          tail -c 200000 $O/moto.log > $O/moto2.log; mv $O/moto2.log $O/moto.log
+          git clean -qfdx
+          terraform init -no-color > $O/tf-init.txt 2>&1; s tf-init $?
+          terraform test -no-color > $O/tf-test.txt 2>&1; s tf-test $?
+          git clean -qfdx
+          sed -i 's/">= 5.80, < 7.0"/"5.80.0"/' versions.tf examples/*/main.tf
+          curl -sL https://github.com/opentofu/opentofu/releases/download/v1.9.0/tofu_1.9.0_linux_amd64.tar.gz | tar xz -C /tmp tofu
+          /tmp/tofu init -no-color > $O/old-init.txt 2>&1; s old-init $?
+          /tmp/tofu test -no-color > $O/old-test.txt 2>&1; s old-test $?
+          curl -s -X POST http://127.0.0.1:5000/moto-api/reset > /dev/null
+          timeout 400 python tests/end_to_end.py /tmp/tofu > $O/old-e2e.txt 2>&1; s old-e2e $?
+          true
+      - name: Report
+        run: |
+          cd ../out && git init -q -b infra-aws-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-aws-report
