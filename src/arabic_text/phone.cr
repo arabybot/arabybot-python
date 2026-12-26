@@ -35,10 +35,10 @@ module ArabicText
   # or when it holds two numbers.
   #
   # ```
-  # ArabicText.phone("٠١٠٠ ١٢٣ ٤٥٦٧", "EG").to_s        # => "+201001234567"
-  # ArabicText.phone("00966 50 123 4567").try &.country # => "SA"
-  # ArabicText.phone("02 2391 2345", "EG").try &.mobile? # => false
-  # ArabicText.phone("0100 123 456", "EG")              # => nil
+  # ArabicText.phone("٠١٠٠ ١٢٣ ٤٥٦٧", "EG").to_s          # => "+201001234567"
+  # ArabicText.phone("00966 50 123 4567").try(&.country)  # => "SA"
+  # ArabicText.phone("02 2391 2345", "EG").try(&.mobile?) # => false
+  # ArabicText.phone("0100 123 456", "EG")                # => nil
   # ```
   def self.phone(written : String, country : String? = nil) : PhoneNumber?
     digits, international = phone_digits(written) || return

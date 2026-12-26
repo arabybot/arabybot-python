@@ -35,7 +35,7 @@ module ArabicText
   #
   # ```
   # text = "وصل طلب أحْمَد أمس"
-  # ArabicText.find(text, "احمد")                 # => 8..13
+  # ArabicText.find(text, "احمد")                # => 8..13
   # text[ArabicText.find(text, "احمد").not_nil!] # => "أحْمَد"
   # ```
   def self.find(text : String, word : String, *, teh_marbuta : Bool = true) : Range(Int32, Int32)?
@@ -48,14 +48,15 @@ module ArabicText
     wanted = normalize(word, teh_marbuta: teh_marbuta)
     return found if wanted.empty? || !normalize(text, teh_marbuta: teh_marbuta).includes?(wanted)
 
+    letters = wanted.chars
     signs = text.chars
     folded, places = fold(signs, teh_marbuta)
-    (0..folded.size - wanted.size).each do |at|
+    (0..folded.size - letters.size).each do |at|
       first = places[at]
       # One sign can hold several letters (ﷲ), so two finds can share it: the second is dropped.
       next if found.last?.try { |place| first <= place.end }
-      next unless wanted.each_with_index.all? { |letter, index| folded[at + index] == letter }
-      last = places[at + wanted.size - 1]
+      next unless letters.each_index.all? { |index| folded[at + index] == letters[index] }
+      last = places[at + letters.size - 1]
       while (after = signs[last + 1]?) && MARKS.matches?(after.to_s)
         last += 1
       end
