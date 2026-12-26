@@ -64,6 +64,7 @@ test('every kind of one-sided CSS is found, with what to write instead', async (
     'margin-left: 0.5rem; class ms-2 .ml-2',
     'text-align: left; class md:text-start .md\\:text-left',
     'margin-left: 30px; margin-inline-start: 30px; style of div',
+    ' in Checks.css',
   ]) {
     expect(css).toContain(line);
   }
@@ -87,7 +88,8 @@ test('content that is too wide', async ({ page }) => {
   const overflow = (await rows(page, 'overflow')).join('\n');
   expect(overflow).toMatch(/div\.box\.w-long its text is \d+px wider than its box/);
   expect(overflow).toMatch(/div\.w-wide the page scrolls sideways in both directions, by \d+px/);
-  expect(overflow).toMatch(/span\.chip .*right to left/);
+  expect(overflow).toMatch(/span\.chip \d+px are lost past the right edge, right to left/);
+  expect(overflow).not.toContain('w-badge its text');
 });
 
 test('what stays although no rule names a side', async ({ page }) => {
@@ -120,6 +122,11 @@ test('a row outlines its elements in both frames, and again removes the outline'
   await expect(row).toHaveAttribute('aria-pressed', 'true');
   const outlines = [first, second].map((frame) => frame(page).locator('#storybook-highlights-root [data-highlight-dimensions]'));
   for (const outline of outlines) await expect(outline).toHaveCount(1);
+  // Each outline lies on its element, also on the right-to-left page.
+  for (const frame of [first(page), second(page)]) {
+    const [avatar, outline] = await Promise.all([frame.locator('.avatar'), frame.locator('[data-highlight-dimensions]')].map((l) => l.boundingBox()));
+    expect(Math.abs(avatar!.x - outline!.x)).toBeLessThan(2);
+  }
   await row.click();
   for (const outline of outlines) await expect(outline).toHaveCount(0, { timeout: 8000 });
 });

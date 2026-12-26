@@ -47,7 +47,7 @@ export function pointsSideways(points: Point[]): boolean {
   const size = Math.hypot(width, height);
   if (width < size * 0.2 || height < size * 0.2) return false;
   if (difference(points, ([x, y]) => [x, top + bottom - y], size) > 0.03) return false;
-  if (difference(points, ([x, y]) => [left + right - x, y], size) < 0.05) return false;
+  if (difference(points, ([x, y]) => [left + right - x, y], size) < 0.03) return false;
   const middle = (top + bottom) / 2;
   const isTip = (edge: number): boolean =>
     points.every(([x, y]) => Math.abs(x - edge) > width * 0.05 || Math.abs(y - middle) < height * 0.1);
@@ -62,8 +62,8 @@ export function outlineOf(svg: SVGSVGElement): Point[] {
     // Icon sets add an invisible square to their paths, to fix the size.
     if (getComputedStyle(shape).fill === 'none' && getComputedStyle(shape).stroke === 'none') return [];
     const length = shape.getTotalLength();
-    return Array.from({ length: 33 }, (_, i): Point => {
-      const { x, y } = shape.getPointAtLength((length * i) / 32);
+    return Array.from({ length: 65 }, (_, i): Point => {
+      const { x, y } = shape.getPointAtLength((length * i) / 64);
       return [x, y];
     });
   });

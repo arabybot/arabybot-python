@@ -52,8 +52,10 @@ const PSEUDO = /::?(before|after|placeholder|marker|first-letter|first-line|sele
 
 function sourceOf(sheet: CSSStyleSheet | null): string {
   const owner = sheet?.ownerNode as HTMLElement | null | undefined;
-  const path = sheet?.href ?? owner?.getAttribute?.('data-vite-dev-id') ?? '';
-  return path.split('?')[0]!.split('/').pop() ?? '';
+  const path = (sheet?.href ?? owner?.getAttribute?.('data-vite-dev-id') ?? '').split('?')[0]!;
+  const file = path.split('/').pop()!;
+  // A built Storybook writes Card-DyQKNHJk.css for Card.css.
+  return path.includes('/assets/') ? file.replace(/-(?=[\w-]*[A-Z\d])[\w-]{8}(?=\.css$)/, '') : file;
 }
 
 /** Reads the rules that hold for the story now: media queries that do not match and unsupported blocks are left out. */
@@ -193,10 +195,30 @@ function measure(document: Document, elements: Element[], declarations: Declarat
     const chain = [element, ...outside(element, element).slice(0, 3)].filter((e) => root.contains(e));
     return chain.map((e) => ((s) => `${s.transform}|${s.scale}|${s.rotate}`)(view.getComputedStyle(e))).join('/') + (element.outerHTML.length < 5000 ? element.outerHTML : '');
   });
-  const spill = new Map(
-    elements.filter((e) => e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 0).map((e) => [e, e.scrollWidth - e.clientWidth]),
-  );
+  const spill = new Map<Element, number>();
+  for (const e of elements) {
+    if (e.clientWidth > 0 && e.scrollWidth > e.clientWidth + 1) spill.set(e, textBeyond(e, boxes.get(e)!));
+  }
   return { boxes, directions, values, transforms, width: document.documentElement.clientWidth, spill };
+}
+
+/** How far the element's own words reach out of its box. Words in a block inside it are the business of that block. */
+function textBeyond(element: Element, box: DOMRect): number {
+  const document = element.ownerDocument;
+  const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT, (node) =>
+    node.nodeType === Node.TEXT_NODE || /^(?:inline|contents)$/.test(document.defaultView!.getComputedStyle(node as Element).display)
+      ? NodeFilter.FILTER_ACCEPT
+      : NodeFilter.FILTER_REJECT,
+  );
+  const range = document.createRange();
+  let beyond = 0;
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (node.nodeType !== Node.TEXT_NODE || !node.nodeValue?.trim()) continue;
+    range.selectNodeContents(node);
+    const { left, right, width } = range.getBoundingClientRect();
+    if (width) beyond = Math.max(beyond, right - box.right, box.left - left);
+  }
+  return beyond;
 }
 
 /**
@@ -263,6 +285,12 @@ export function compareDirections(root: Element, rules: Partial<Record<Kind, boo
 
   // Declarations that kept an element on its side.
   const css = new Map<string, CssFinding>();
+  /** `left: 50%` with a transform, for one, puts a box in the middle in both directions. */
+  const standsMirrored = (e: Element): boolean => {
+    const parent = e.parentElement!;
+    const [p1, p2, b1, b2] = [ltr.boxes.get(parent), rtl.boxes.get(parent), ltr.boxes.get(e)!, rtl.boxes.get(e)!];
+    return !!p1 && !!p2 && Math.abs(b1.left - p1.left - (p2.right - b2.right)) <= NEAR && Math.abs(b1.width - b2.width) <= NEAR;
+  };
   const held = new Set<Element>();
   let at = 0;
   for (const declaration of declarations) {
@@ -273,7 +301,7 @@ export function compareDirections(root: Element, rules: Partial<Record<Kind, boo
       if (!turns(e)) return false;
       if (state) return physical.moves;
       const placed = /^(?:left|right|inset)/.test(physical.compare[0]![0]);
-      if (placed && a[0] === 'static') return false;
+      if (placed && (a[0] === 'static' || (!pseudo && standsMirrored(e)))) return false;
       if (pseudo && /before|after/.test(pseudo) && a[1] === 'none') return false;
       return !mirrored(declaration, a, b);
     });
@@ -339,10 +367,9 @@ function findOverflow(document: Document, elements: Element[], ltr: Measure, rtl
       if (l!.cut) parts.push(`${round(l!.cut)} are lost past the left edge, left to right`);
       if (r!.cut) parts.push(`${round(r!.cut)} are lost past the right edge, right to left`);
     }
-    const hasText = [...e.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && n.nodeValue?.trim());
     const [a, b] = [ltr.spill.get(e) ?? 0, rtl.spill.get(e) ?? 0];
-    if (!parts.length && hasText && (a || b) && view.getComputedStyle(e).overflowX === 'visible' && !view.getComputedStyle(e).display.startsWith('inline')) {
-      parts.push(`its text is ${round(Math.max(a, b))} wider than its box${a && b ? '' : a ? ', left to right' : ', right to left'}`);
+    if (!parts.length && Math.max(a, b) > NEAR && view.getComputedStyle(e).overflowX === 'visible' && !view.getComputedStyle(e).display.startsWith('inline')) {
+      parts.push(`its text is ${round(Math.max(a, b))} wider than its box${a > NEAR && b > NEAR ? '' : a > NEAR ? ', left to right' : ', right to left'}`);
     }
     if (parts.length) findings.push({ name: nameOf(e), detail: parts.join('; '), elements: [selectorOf(e)] });
   }

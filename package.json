@@ -14,7 +14,7 @@
     "logical-properties",
     "bidi"
   ],
-  "homepage": "https://arabyhost.com/en/guides/rtl-css-logical-properties/",
+  "homepage": "https://arabyhost.com/en/courses/accessible-arabic-websites/rtl-css/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/arabyhost/storybook-addon-rtl-side-by-side.git"

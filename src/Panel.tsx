@@ -69,6 +69,7 @@ const RowButton = styled.button(({ theme }) => ({
   small: { fontSize: 'inherit', color: theme.textMutedColor },
   del: { color: theme.fgColor.negative, textDecoration: 'none' },
   ins: { color: theme.fgColor.positive, textDecoration: 'none' },
+  'ins::before': { content: '"→ "', color: theme.textMutedColor },
   '@container (min-width: 700px)': {
     gridTemplateColumns: 'minmax(0, 5fr) minmax(0, 5fr) minmax(0, 4fr)',
     '&[data-columns="2"]': { gridTemplateColumns: 'minmax(0, 5fr) minmax(0, 9fr)' },
@@ -78,7 +79,7 @@ const RowButton = styled.button(({ theme }) => ({
 const GROUPS: Record<Kind, { title: string; about: ReactNode }> = {
   css: {
     title: 'CSS that names a side',
-    about: 'These rules keep an element on its left or right in both directions. The property in green follows the direction of the text.',
+    about: 'These rules hold an element on one side in both directions. What stands after the arrow follows the text.',
   },
   icon: {
     title: 'Icons that keep pointing the same way',
@@ -157,7 +158,7 @@ export const Panel = () => {
   return (
     <Page>
       <Bar>
-        <span>{plural(all.length, 'thing')} did not mirror. Press a row to see it in both frames.</span>
+        <span>{plural(all.length, 'finding')}. Press a row to see it in both frames.</span>
         {again}
       </Bar>
       {rows.css.length > 0 && (

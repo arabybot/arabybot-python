@@ -7,7 +7,7 @@ permissions:
 jobs:
   addon:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -30,7 +30,8 @@ jobs:
           (npx vite preview --outDir storybook-static --port 6007 --strictPort > $O/serve.txt 2>&1 &)
           sleep 4
           step shots node trial-shots.mjs $O
-          npm pack --dry-run > $O/pack.txt 2>&1
+          npm pack > $O/pack.txt 2>&1
+          step frameworks node trial-frameworks.mjs $PWD/storybook-addon-rtl-side-by-side-1.0.0.tgz storybook-addon-rtl-side-by-side storybook-addon-rtl-side-by-side/panel 'margin-inline-start: 12px;' $O
           ls -la dist > $O/dist.txt
           cp dist/index.d.ts $O/index.d.ts.txt
           true

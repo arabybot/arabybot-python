@@ -45,7 +45,7 @@ addons.register(ADDON_ID, (api) => {
   api.on(STORY_CHANGED, () => update({ result: null, selected: null }));
   api.on(EVENTS.RESULT, (result: Result) => update({ result, selected: null }));
 
-  addons.add(FRAMES_ID, { type: types.PREVIEW, id: FRAMES_ID, render: Frames });
+  addons.add(FRAMES_ID, { type: types.PREVIEW, render: Frames });
   addons.add(TOOL_ID, { type: types.TOOL, title: 'Side by side', match: ({ viewMode }) => viewMode === 'story', render: () => <Tool /> });
   addons.add(PANEL_ID, {
     type: types.PANEL,

@@ -13,7 +13,6 @@
 .t-justify { display: flex; justify-content: left; }
 .t-before::before { display: inline-block; width: 8px; height: 8px; margin-right: 6px; background: #1d4f91; content: ''; }
 .t-hover:hover { padding-left: 20px; }
-.t-nested { & .chip { margin-left: 7px; } @media (min-width: 1px) { padding-right: 33px; } @media (min-width: 9999px) { padding-left: 99px; } }
 .t-select { background: #fff linear-gradient(#1d4f91, #1d4f91) right 10px center / 10px 6px no-repeat; }
 .ml-2 { margin-left: 0.5rem; }
 .md\:text-left { text-align: left; }
@@ -34,7 +33,7 @@
 
 /* Overflow */
 .w-badge { position: relative; }
-.w-badge .chip { position: absolute; top: 0; right: -260px; width: 200px; }
+.w-badge .chip { position: absolute; top: 0; right: -60px; width: 120px; }
 .w-long { width: 120px; white-space: nowrap; }
 .w-wide { width: 3000px; height: 10px; background: #b9c7dc; }
 

@@ -66,15 +66,33 @@ const Frame = styled.iframe(({ theme }) => ({
   transformOrigin: 'top left',
 }));
 
-/** The size and the zoom of Storybook's own frame, so that the viewport tool counts for both. */
-function useFrameSize(active: boolean): { width: number; height: number; scale: number } | null {
-  const [size, setSize] = useState<{ width: number; height: number; scale: number } | null>(null);
+interface FrameSize {
+  width: number;
+  height: number;
+  scale: number;
+  /** The viewport tool leaves room around the frame. */
+  top: number;
+  left: number;
+}
+
+/** The size, the place and the zoom of Storybook's own frame, so that the viewport tool counts for both. */
+function useFrameSize(active: boolean): FrameSize | null {
+  const [size, setSize] = useState<FrameSize | null>(null);
   useEffect(() => {
     const frame = active ? document.getElementById('storybook-preview-iframe') : null;
     if (!frame) return undefined;
     const read = (): void => {
       const { offsetWidth: width, offsetHeight: height } = frame;
-      if (width) setSize({ width, height, scale: frame.getBoundingClientRect().width / width });
+      const stage = frame.closest('[data-stage]');
+      if (!width || !stage) return;
+      const [inner, outer] = [frame.getBoundingClientRect(), stage.getBoundingClientRect()];
+      setSize({
+        width,
+        height,
+        scale: inner.width / width,
+        top: Math.max(0, inner.top - outer.top + stage.scrollTop),
+        left: Math.max(0, inner.left - outer.left + stage.scrollLeft),
+      });
     };
     const observer = new ResizeObserver(read);
     observer.observe(frame);
@@ -112,7 +130,7 @@ export const Frames = ({ children }: PropsWithChildren) => {
       <Sides data-both={shown}>
         <Side aria-label={shown ? LABELS[first] : undefined}>
           {shown && <Label>{LABELS[first]}</Label>}
-          <Stage key="stage">{children}</Stage>
+          <Stage data-stage>{children}</Stage>
         </Side>
         {shown && (
           <Side aria-label={LABELS[second]}>
@@ -128,7 +146,7 @@ export const Frames = ({ children }: PropsWithChildren) => {
   );
 };
 
-const SecondFrame = ({ src, title, size }: { src: string; title: string; size: ReturnType<typeof useFrameSize> }) => {
+const SecondFrame = ({ src, title, size }: { src: string; title: string; size: FrameSize | null }) => {
   const ref = useRef<HTMLIFrameElement>(null);
   return (
     <Frame
@@ -138,7 +156,11 @@ const SecondFrame = ({ src, title, size }: { src: string; title: string; size: R
       data-addon={ADDON_ID}
       // Storybook's own mark for a preview that it shows without listening to it.
       data-is-storybook-thumbnail=""
-      style={size ? { width: size.width, height: size.height, transform: size.scale === 1 ? undefined : `scale(${size.scale})` } : { width: '100%', height: '100%' }}
+      style={
+        size
+          ? { width: size.width, height: size.height, marginTop: size.top, marginLeft: size.left, transform: size.scale === 1 ? undefined : `scale(${size.scale})` }
+          : { width: '100%', height: '100%' }
+      }
     />
   );
 };

@@ -56,10 +56,22 @@ test('names of icons that turn around', () => {
 });
 
 test('shapes that point sideways', () => {
-  const line = (...corners: [number, number][]): [number, number][] =>
-    corners.slice(1).flatMap(([x, y], i) => Array.from({ length: 12 }, (_, k): [number, number] => [corners[i]![0] + ((x - corners[i]![0]) * k) / 11, corners[i]![1] + ((y - corners[i]![1]) * k) / 11]));
+  /** Points at equal distances along a line, as a browser gives them for a path. */
+  const line = (...corners: [number, number][]): [number, number][] => {
+    const lengths = corners.slice(1).map(([x, y], i) => Math.hypot(x - corners[i]![0], y - corners[i]![1]));
+    const total = lengths.reduce((a, b) => a + b);
+    return Array.from({ length: 65 }, (_, k) => {
+      let rest = (total * k) / 64;
+      let i = 0;
+      while (i < lengths.length - 1 && rest > lengths[i]!) rest -= lengths[i++]!;
+      const [[x1, y1], [x2, y2]] = [corners[i]!, corners[i + 1]!];
+      return [x1 + ((x2 - x1) * rest) / lengths[i]!, y1 + ((y2 - y1) * rest) / lengths[i]!];
+    });
+  };
   assert.equal(pointsSideways(line([9, 18], [15, 12], [9, 6])), true);
   assert.equal(pointsSideways([...line([5, 12], [19, 12]), ...line([12, 5], [19, 12], [12, 19])]), true);
+  const material: [number, number][] = [[12, 4], [10.59, 5.41], [16.17, 11], [4, 11], [4, 13], [16.17, 13], [10.58, 18.59], [12, 20], [20, 12], [12, 4]];
+  assert.equal(pointsSideways(line(...material)), true, 'a filled arrow');
   assert.equal(pointsSideways(line([18, 15], [12, 9], [6, 15])), false, 'up');
   assert.equal(pointsSideways(line([20, 6], [9, 17], [4, 12])), false, 'check mark');
   assert.equal(pointsSideways([...line([5, 12], [19, 12]), ...line([12, 5], [12, 19])]), false, 'plus');

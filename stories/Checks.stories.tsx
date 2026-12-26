@@ -40,6 +40,8 @@ export const Css: Story = {
       </Box>
       <Box className="t-before">Before</Box>
       <Box className="t-hover">Hover</Box>
+      {/* Here and not in the file, because the build would flatten it. */}
+      <style>{`.t-nested { & .chip { margin-left: 7px; } @media (min-width: 1px) { padding-right: 33px; } @media (min-width: 9999px) { padding-left: 99px; } }`}</style>
       <Box className="t-nested">
         <Chip />
         Nested

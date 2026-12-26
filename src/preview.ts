@@ -32,6 +32,19 @@ function check(): void {
   addons.getChannel().emit(EVENTS.RESULT, result);
 }
 
+/**
+ * Storybook 11.1 places its outlines and their menu by `left`, and the browser's own style for them says `right: 0`.
+ * On a right-to-left page the second one wins, and every outline lands at the right edge.
+ */
+function keepOutlinesInPlace(document: Document): void {
+  const id = `${ADDON_ID}/outlines`;
+  if (document.getElementById(id)) return;
+  const style = document.createElement('style');
+  style.id = id;
+  style.textContent = '#storybook-highlights-root > [popover] { right: auto !important; }';
+  document.head.append(style);
+}
+
 function listen(): void {
   if (listening) return;
   listening = true;
@@ -64,6 +77,7 @@ const preview: ProjectAnnotations<Renderer> = {
   afterEach: ({ id, canvasElement, parameters, viewMode }) => {
     if (viewMode !== 'story') return;
     listen();
+    keepOutlinesInPlace(document);
     if (isSecondFrame) return;
     last = { storyId: id, canvas: canvasElement as unknown as Element, parameters: parameters[PARAM_KEY] ?? {} };
     check();
