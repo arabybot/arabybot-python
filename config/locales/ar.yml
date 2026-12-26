@@ -23,6 +23,7 @@ ar:
   button_whatsapp_test: "أرسل تجربة إلى رقمي"
   text_whatsapp_test_info: "احفظ أولًا. تذهب إلى الرقم المكتوب في حسابك."
   text_whatsapp_test: "هذه تجربة من Redmine لديك. ستصلك تحديثات بنود العمل بهذا الشكل. %{url}"
+  text_whatsapp_reminder: "بنود عمل مسندة إليك متأخرة أو يقترب موعدها: %{count}"
   notice_whatsapp_sent: "أُرسلت إلى ‎%{phone}."
   error_whatsapp_no_number: "اكتب رقم واتساب في «حسابي» أولًا، مع رمز الدولة."
   error_whatsapp_not_sent: "لم تُرسل: %{reason}"

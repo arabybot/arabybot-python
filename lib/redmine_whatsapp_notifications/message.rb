@@ -36,7 +36,7 @@ module RedmineWhatsappNotifications
 
     def reminder(ids, days)
       issues = Issue.where(id: ids).order(:due_date, :id).select(&:visible?)
-      @title = l(:mail_subject_reminder, count: issues.size, days: days)
+      @title = line(l(:text_whatsapp_reminder, count: issues.size, days: days), 200)
       names = issues.map {|issue| "#{issue.tracker} ##{issue.id} #{issue.subject.truncate(60)} (#{format_date(issue.due_date)})"}
       @details = "#{line(names.join('; '), 500)} #{url(:issues_url, set_filter: 1, assigned_to_id: 'me', sort: 'due_date:asc')}"
     end

@@ -264,6 +264,7 @@ sent(least=2)
 out = docker("exec", "rm", "bundle", "exec", "rake", "redmine:send_reminders", "days=7")
 new = sent(0.3)
 check("the reminder task sends before it ends", len(new) == 1 and new[0]["to"] == "201001112223" and f"#{issue} Fix the checkout" in new[0]["variables"][1]
+      and new[0]["variables"][0].endswith(": 1")
       and "https://redmine.example.com/issues?" in new[0]["variables"][1], [new, out[-1500:]])
 out = runner(f"issue = Issue.find({issue}); Mailer.with_synched_deliveries {{ Mailer.with_deliveries(false) {{ Mailer.deliver_issue_add(issue) }} }}; puts 'DONE'")
 check("nothing is sent where Redmine itself is told to send nothing", "DONE" in out and not sent(0.5), out)

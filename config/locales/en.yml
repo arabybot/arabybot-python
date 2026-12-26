@@ -23,6 +23,7 @@ en:
   button_whatsapp_test: "Send a test to my number"
   text_whatsapp_test_info: "Save first. It goes to the number in your own account."
   text_whatsapp_test: "This is a test from your Redmine. Issue updates will look like this. %{url}"
+  text_whatsapp_reminder: "Issues assigned to you that are late or due soon: %{count}"
   notice_whatsapp_sent: "Sent to %{phone}."
   error_whatsapp_no_number: "Write your WhatsApp number in My account first, with the country code."
   error_whatsapp_not_sent: "Not sent: %{reason}"

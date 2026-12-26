@@ -4,6 +4,7 @@ module RedmineWhatsappNotifications
   # Redmine decides who hears about an issue when it writes the emails, so the messages start from the same place.
   module MailerPatch
     MUTED = :whatsapp_notifications_muted
+    REMINDED = :whatsapp_notifications_reminded
 
     def deliver_issue_add(issue)
       super
@@ -23,9 +24,17 @@ module RedmineWhatsappNotifications
       end
     end
 
-    # The daily reminders, for one person.
+    # The daily task. Each person's reminder comes through here twice, when Redmine queues the email and when it
+    # writes it, so the people already told are kept for as long as the task runs.
+    def reminders(...)
+      Thread.current[REMINDED] = Set.new
+      super
+    ensure
+      Thread.current[REMINDED] = nil
+    end
+
     def reminder(user, issues, days)
-      whatsapp {Notifier.reminder(user, issues, days)}
+      whatsapp {Notifier.reminder(user, issues, days)} if Thread.current[REMINDED]&.add?(user.id)
       super
     end
 
