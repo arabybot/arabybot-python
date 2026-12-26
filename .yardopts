@@ -1,0 +1,8 @@
+--markup markdown
+--no-private
+--title "arabic_text"
+lib/**/*.rb
+-
+CHANGELOG.md
+LICENSE
+NOTICE

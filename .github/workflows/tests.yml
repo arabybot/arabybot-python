@@ -1,0 +1,69 @@
+name: arabic_text trial
+on:
+  push:
+    branches: [ab-ruby]
+permissions:
+  contents: write
+jobs:
+  ruby:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        ruby: ["3.2", "3.3", "3.4", "4.0"]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+          bundler-cache: true
+      - name: Test
+        shell: bash
+        run: |
+          mkdir -p out
+          { ruby -v; bundle exec rake; echo "exit $?"; } > out/test-${{ matrix.ruby }}.txt 2>&1 || true
+      - name: Gem, documentation, Rails example, speed
+        if: matrix.ruby == '3.4'
+        shell: bash
+        run: |
+          set +e
+          gem build arabic_text.gemspec > out/gem.txt 2>&1
+          gem install --local arabic_text-1.0.0.gem >> out/gem.txt 2>&1
+          (cd /tmp && ruby -e 'require "arabic_text"; puts ArabicText.phone("050 123 4567", :sa)') >> out/gem.txt 2>&1
+          gem install yard redcarpet > /dev/null 2>&1
+          yard doc > out/yard.txt 2>&1; yard stats --list-undoc >> out/yard.txt 2>&1
+          cp -r doc out/doc
+          gem install activerecord sqlite3 > out/rails.txt 2>&1
+          cat > /tmp/rails.rb <<'R'
+          require "active_record"
+          require "arabic_text"
+          ActiveRecord::Base.establish_connection(adapter: "sqlite3", database: ":memory:")
+          ActiveRecord::Schema.verbose = false
+          ActiveRecord::Schema.define { create_table(:customers) { |t| t.string :name; t.string :search_name } }
+          ApplicationRecord = Class.new(ActiveRecord::Base) { self.abstract_class = true }
+          eval File.read("README.md", encoding: "UTF-8")[/^```rb\n(.*?)^```/m, 1]
+          ["أحْمَد علي", "منى", "احمد على"].each { |name| Customer.create!(name: name) }
+          p Customer.named("أحمد").pluck(:name), Customer.named("100%").count
+          R
+          ruby /tmp/rails.rb >> out/rails.txt 2>&1
+          cat > /tmp/speed.rb <<'R'
+          require "arabic_text"; require "benchmark"
+          text = "وصل طلب أحْمَد أمس إلى المدرسة الثانوية بالقاهرة، رقم ١٢٣٤. " * 1000
+          puts "#{text.length} characters", Benchmark.realtime { ArabicText.normalize(text) }, Benchmark.realtime { p ArabicText.find_all(text, "احمد").size }
+          puts Benchmark.realtime { 10_000.times { ArabicText.phone("٠١٠٠ ١٢٣ ٤٥٦٧", "EG") } }
+          R
+          ruby /tmp/speed.rb > out/speed.txt 2>&1
+          true
+      - uses: actions/upload-artifact@v4
+        with: { name: "out-${{ matrix.ruby }}", path: out }
+  report:
+    needs: ruby
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v5
+        with: { path: out, merge-multiple: true }
+      - run: |
+          mkdir -p out && cd out && echo "$GITHUB_SHA" > sha && git init -q -b ab-ruby-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" ab-ruby-report
