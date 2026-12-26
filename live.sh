@@ -1,7 +1,7 @@
 #!/bin/bash
 # live.sh: starts Nango as its README says and connects both APIs through it. Only the public test key of ArabyHost and made-up keys are used.
 O=$1; cd src || exit 1
-export SERVER_PORT=3003 NANGO_PUBLIC_CONNECT_URL=http://localhost:3009 NANGO_SESSION_SIGNING_TOKEN=$(openssl rand -base64 32) NANGO_PASSWORD_RESET_SIGNING_TOKEN=$(openssl rand -base64 32)
+export SERVER_PORT=3003 NANGO_PUBLIC_CONNECT_URL=http://localhost:3009 NANGO_PUBLIC_SERVER_URL=http://localhost:3003 NANGO_SESSION_SIGNING_TOKEN=$(openssl rand -base64 32) NANGO_PASSWORD_RESET_SIGNING_TOKEN=$(openssl rand -base64 32)
 docker compose up -d nango-db nango-redis nango-server > $O/up.txt 2>&1
 for i in $(seq 1 60); do curl -sf http://localhost:3003/health > /dev/null && break; sleep 3; done; curl -s http://localhost:3003/health
 q() { docker exec nango-db psql -U nango -d nango -At -c "$1"; }
@@ -11,6 +11,7 @@ echo "key length ${#K}"
 # The second start has an encryption key, which the connection sessions need. Nango then encrypts the secret we read above.
 export NANGO_ENCRYPTION_KEY=$(openssl rand -base64 32); docker compose up -d nango-server >> $O/up.txt 2>&1; sleep 8
 for i in $(seq 1 60); do curl -sf http://localhost:3003/health > /dev/null && break; sleep 3; done
+for d in $(docker exec nango-server sh -c "find / -type d -name template-logos -not -path '/proc/*' 2>/dev/null"); do for p in arabyhost arabybot; do docker cp packages/webapp/public/images/template-logos/$p.svg nango-server:$d/ && echo "logo in $d"; done; done; curl -s -o /dev/null -w "logo HTTP %{http_code}\n" http://localhost:3003/images/template-logos/arabyhost.svg
 A="Authorization: Bearer $K"; J="Content-Type: application/json"; H=http://localhost:3003
 for p in arabyhost arabybot; do N=ArabyHost; [ $p = arabybot ] && N=ArabyBot
   echo "== $p"; curl -s "$H/providers/$p" -H "$A" | cut -c1-900; echo
