@@ -11,7 +11,7 @@ buildGoModule (finalAttrs: {
     hash = "sha256-yjO9baCBn19k7CZCiVuGuNxvLeH8+DGH5rYZ9JAWlgQ=";
   };
 
-  vendorHash = lib.fakeHash;
+  vendorHash = "sha256-grCjTKoTded0Sod7kxlJOcAdwhUQMdPEqs5fMALPklU=";
 
   meta = {
     description = "Prometheus exporter for cPanel hosting accounts";
