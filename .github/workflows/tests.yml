@@ -26,9 +26,11 @@ jobs:
             timeout 60 node old.mjs "${v/@/-}" "${v%@*}" "$p" >> ../out/old-install.txt 2>&1 || true
           done
           cp package.json ../out/; npm ls --depth 0 > ../out/npm.txt 2>&1 || true
+      - run: cp -r ../out out
+        if: always()
       - uses: actions/upload-artifact@v5
         if: always()
-        with: { name: letters, path: ../out }
+        with: { name: letters, path: out }
   misc:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -41,9 +43,11 @@ jobs:
           timeout 200 bash lint.sh < /dev/null || true
           npm install --no-save playwright > /dev/null 2>&1; npx playwright install --with-deps chromium firefox webkit > /dev/null 2>&1 || true
           timeout 400 node h3.mjs open || true
+      - run: cp -r ../out out
+        if: always()
       - uses: actions/upload-artifact@v5
         if: always()
-        with: { name: misc, path: ../out }
+        with: { name: misc, path: out }
   servers:
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -55,9 +59,11 @@ jobs:
           mkdir -p ../out; echo '{"private":true,"type":"module"}' > package.json
           npm install --no-save playwright > /dev/null 2>&1; npx playwright install --with-deps chromium firefox webkit > /dev/null 2>&1 || true
           timeout 1200 bash -x h3.sh < /dev/null 2> ../out/trace.txt || true
+      - run: cp -r ../out out
+        if: always()
       - uses: actions/upload-artifact@v5
         if: always()
-        with: { name: servers, path: ../out }
+        with: { name: servers, path: out }
   mac:
     runs-on: macos-latest
     timeout-minutes: 22

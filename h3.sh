@@ -52,6 +52,7 @@ SPKI=$(openssl x509 -in w/cert.pem -pubkey -noout | openssl pkey -pubin -outform
 timeout 120 node local.mjs "$SPKI" ; docker rm -f n2 >/dev/null
 echo "-- the two listen lines without http2 on, without the header"
 sed '/http2 on/d; /Alt-Svc/d' w/nginx.conf > w/n3.conf; docker run -d --name n3 -p 443:443 -p 443:443/udp -v $PWD/w:/w:ro -v $PWD/w/n3.conf:/etc/nginx/conf.d/default.conf:ro nginx:latest >/dev/null; sleep 3; $C -sSkI -m 8 https://localhost/ | head -8;  $C -sSk -m 8 --http3-only https://localhost/; echo "exit $?"; docker rm -f n3 >/dev/null
+echo "-- another add_header inside location"; sed 's/location \/ {/location \/ { add_header Cache-Control no-cache;/' w/nginx.conf > w/n5.conf; docker run -d --name n5 -p 443:443 -p 443:443/udp -v $PWD/w:/w:ro -v $PWD/w/n5.conf:/etc/nginx/conf.d/default.conf:ro nginx:latest >/dev/null; sleep 3; $C -sSkI -m 8 https://localhost/ | head -8; docker rm -f n5 >/dev/null
 echo "-- TLS 1.2 only in the server"; sed 's/http2 on;/http2 on; ssl_protocols TLSv1.2;/' w/nginx.conf > w/n4.conf; docker run -d --name n4 -p 443:443 -p 443:443/udp -v $PWD/w:/w:ro -v $PWD/w/n4.conf:/etc/nginx/conf.d/default.conf:ro nginx:latest >/dev/null; sleep 3; docker logs n4 2>&1 | grep -v 'docker-entrypoint' | tail -4; $C -sSkI -m 8 https://localhost/ | head -3; $C -sSk -m 8 --http3-only https://localhost/; echo "exit $?"; docker rm -f n4 >/dev/null
 echo; echo "== caddy"; docker run --rm caddy:latest caddy version
 printf 'localhost {\n  tls internal\n  respond "hello over {http.request.proto}"\n}\n' > w/Caddyfile
