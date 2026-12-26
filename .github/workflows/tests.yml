@@ -20,7 +20,7 @@ jobs:
           mkdir -p report
           curl -sSfL -o "$RUNNER_TEMP/Joplin.AppImage" "https://github.com/laurent22/joplin/releases/download/v${{ matrix.joplin }}/Joplin-${{ matrix.joplin }}.AppImage"
           chmod +x "$RUNNER_TEMP/Joplin.AppImage"; cd "$RUNNER_TEMP"; ./Joplin.AppImage --appimage-extract > /dev/null; ls -la squashfs-root > "$GITHUB_WORKSPACE/report/files.txt"
-          sudo apt-get install -y -qq fonts-noto-core xvfb > /dev/null
+          sudo apt-get install -y -qq fonts-noto-core xvfb xdotool > /dev/null
       - run: npm install --silent --no-audit --no-fund && npm run dist && npm test 2>&1 | tee report/unit.txt | tail -12
       - run: |
           set +e

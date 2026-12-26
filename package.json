@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Joplin plugin that keeps a to-do for each of your domains, due some days before the domain expires.",
   "keywords": ["joplin-plugin", "joplin", "domain", "expiry", "rdap", "whois"],
-  "homepage": "https://arabyhost.com/en/open-source/",
+  "homepage": "https://arabyhost.com/en/guides/domain-expiry-monitoring/",
   "repository": { "type": "git", "url": "git+https://github.com/arabyhost/joplin-plugin-domain-expiry.git" },
   "bugs": "https://github.com/arabyhost/joplin-plugin-domain-expiry/issues",
   "license": "MIT",

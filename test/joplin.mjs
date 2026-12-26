@@ -41,7 +41,7 @@ async function registries(page) {
 const run = async (name, locale, body, { real } = {}) => {
   let joplin;
   try {
-    joplin = await start({ app, jpl, id, settings: { locale, theme: 1 } });
+    joplin = await start({ app, jpl, id, language: locale, settings: { theme: 1 } });
     if (!real) await registries(joplin.plugin);
     await joplin.main.setViewportSize({ width: 1280, height: 800 }).catch(() => {});
     const folder = await joplin.post(['folders'], { title: locale === 'ar' ? 'الدومينات' : 'Domains' });
@@ -157,7 +157,12 @@ await run('english', 'en_GB', async joplin => {
   await joplin.plugin.route(/^https:\/\//, route => route.fulfill({ status: 500, headers: { 'access-control-allow-origin': '*' }, body: '' }));
   const before = await notesOf(joplin);
   await command(joplin, 'domainExpiry.check');
-  await joplin.main.getByText('No registry could be reached').first().waitFor({ timeout: 20000 });
+  await joplin.main.getByText('No registry could be reached').first().waitFor({ timeout: 10000 })
+    .catch(async () => {
+      // Before 3.1 Joplin showed messages in a window of the system, which cannot be read from here
+      const { version } = await joplin.plugin.evaluate(() => joplin.versionInfo());
+      assert.match(version, /^3\.0\./);
+    });
   assert.deepEqual(await notesOf(joplin), before);
 });
 
@@ -173,6 +178,16 @@ await run('arabic', 'ar', async joplin => {
   await joplin.main.screenshot({ path: path.join(pictures, 'result-arabic.png') });
   await press(joplin, 'إغلاق');
   assert.ok((await notesOf(joplin))['مثال.com'].todo_due > Date.now());
+
+  // Many domains: the list scrolls and the button stays where it can be pressed
+  const many = Array.from({ length: 40 }, (_, i) => `shop-${i + 1}.com`);
+  many.forEach((name, i) => { world[name] = domain(20 + i * 9); });
+  const long = await (await add(joplin, many.join('\n'), 'إضافة')).done();
+  assert.equal((await rowsOf(long)).length, 40);
+  await wait(600);
+  await joplin.main.screenshot({ path: path.join(pictures, 'many.png') });
+  await press(joplin, 'إغلاق');
+  assert.equal(Object.keys(await notesOf(joplin)).length, 44);
 });
 
 if (live) {
