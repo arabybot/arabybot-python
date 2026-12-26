@@ -1,0 +1,46 @@
+name: arabic_text.cr trial
+on:
+  push:
+    branches: [ab-crystal]
+permissions:
+  contents: write
+jobs:
+  crystal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        crystal: ["1.10", latest]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: crystal-lang/install-crystal@v1
+        with: { crystal: "${{ matrix.crystal }}" }
+      - shell: bash
+        run: |
+          set +e
+          O=/home/runner/work/arabybot-python/out; mkdir -p $O
+          { crystal version; timeout -k 5 400 crystal spec --no-color --error-on-warnings; echo "exit $?"; } > $O/test-${{ matrix.crystal }}.txt 2>&1
+          if [ "${{ matrix.crystal }}" = latest ]; then
+            shards version > $O/shard.txt 2>&1
+            crystal docs > $O/docs.txt 2>&1; cp docs/index.json $O/; cp docs/ArabicText.html docs/index.html $O/
+            mkdir -p /tmp/app/src; printf 'name: app\nversion: 0.1.0\ndependencies:\n  arabic_text:\n    path: %s\n' "$PWD" > /tmp/app/shard.yml
+            printf 'require "arabic_text"\nputs ArabicText.phone("050 123 4567", "SA")\ntext = "وصل طلب أحْمَد أمس إلى المدرسة الثانوية بالقاهرة، رقم ١٢٣٤. " * 1000\nputs Time.measure { ArabicText.normalize(text) }, Time.measure { p ArabicText.find_all(text, "احمد").size }, Time.measure { 10_000.times { ArabicText.phone("٠١٠٠ ١٢٣ ٤٥٦٧", "EG") } }\n' > /tmp/app/src/app.cr
+            (cd /tmp/app && shards install && crystal run --release src/app.cr) > $O/app.txt 2>&1
+            crystal tool format --check > $O/format.txt 2>&1; crystal tool format; git diff --stat >> $O/format.txt; git diff > $O/format.diff
+            tar cf $O/formatted.tar src spec
+          fi
+          true
+      - uses: actions/upload-artifact@v4
+        with: { name: "out-${{ matrix.crystal }}", path: /home/runner/work/arabybot-python/out }
+  report:
+    needs: crystal
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v5
+        with: { path: out, merge-multiple: true }
+      - run: |
+          mkdir -p out && cd out && echo "$GITHUB_SHA" > sha && git init -q -b ab-crystal-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" ab-crystal-report
