@@ -1,7 +1,7 @@
 #!/bin/bash
 # live.sh: starts Nango as its README says and connects both APIs through it. Only the public test key of ArabyHost and made-up keys are used.
 O=$1; cd src || exit 1
-export NANGO_SESSION_SIGNING_TOKEN=$(openssl rand -base64 32) NANGO_PASSWORD_RESET_SIGNING_TOKEN=$(openssl rand -base64 32)
+export SERVER_PORT=3003 NANGO_PUBLIC_CONNECT_URL=http://localhost:3009 NANGO_SESSION_SIGNING_TOKEN=$(openssl rand -base64 32) NANGO_PASSWORD_RESET_SIGNING_TOKEN=$(openssl rand -base64 32)
 docker compose up -d nango-db nango-redis nango-server > $O/up.txt 2>&1
 for i in $(seq 1 60); do curl -sf http://localhost:3003/health > /dev/null && break; sleep 3; done; curl -s http://localhost:3003/health
 q() { docker exec nango-db psql -U nango -d nango -At -c "$1"; }
