@@ -2,7 +2,7 @@
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
 
-const [folder, publishable] = process.argv.slice(2)
+const [folder, publishable, refused] = process.argv.slice(2)
 const shop = "http://localhost:9000"
 let admin
 const ask = async (path, body, method = body ? "POST" : "GET") => {
@@ -40,6 +40,18 @@ async function buy(phone, email = "mona@example.com") {
   return (await ask(`/admin/orders/${done.order.id}?fields=*items`)).order
 }
 
+const kept = async () => (await ask("/admin/notifications?limit=50&fields=id,to,channel,template,status,external_id,resource_id,trigger_type")).notifications.filter(one => one.channel === "whatsapp")
+
+if (refused) {
+  // The template is not on the account: the sale goes through, and Medusa keeps the message as failed.
+  const before = calls().length
+  const order = await buy("0100 123 4567")
+  assert.equal((await settle(before + 1)).status, 404)
+  assert.equal((await kept()).find(one => one.resource_id === order.id).status, "failure")
+  console.log("refused  : the order is placed, and its message is marked as failed")
+  process.exit()
+}
+
 const order = await buy("0100 123 4567")
 let last = await settle(1)
 assert.equal(last.url, "/api/v1/messages/template")
@@ -74,8 +86,7 @@ await buy("0100 123 4567", "quiet@example.com") // left out by "when"
 await settle(5)
 console.log("no number, and left out by when: nothing sent")
 
-const { notifications } = await ask("/admin/notifications?limit=50&fields=id,to,channel,template,status,external_id,resource_id,trigger_type")
-const ours = notifications.filter(one => one.channel === "whatsapp")
+const ours = await kept()
 assert.equal(ours.length, 5)
 assert.ok(ours.every(one => one.external_id?.startsWith("wamid.")), JSON.stringify(ours))
 console.log("Medusa keeps", ours.length, "notifications, e.g.", JSON.stringify(ours.find(one => one.resource_id === order.id)))
