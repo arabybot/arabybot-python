@@ -1,0 +1,21 @@
+ok    install.md: pip install dns-zone-check
+run   install.md: python -m pip install -q $SOURCE -> 0
+DIFF  install.md: $ dns-zone-check --help
+   shown:
+      |Checks DNS zone files.
+      |
+      |  dns-zone-check example.com.zone          name one file or several
+      |  dig @ns1.example.com example.com AXFR | dns-zone-check -
+      |
+      |Each line of the answer is file:line:column: level: what is wrong. It leaves with 1 when there is an error.
+   real:
+      |Checks DNS zone files.
+      |
+      |  dns-zone-check example.com.zone          name one file or several
+      |  dig @ns1.example.com example.com AXFR | dns-zone-check -
+      |  dns-zone-check --format sarif *.zone     a report for GitHub code scanning and other programs
+      |
+      |Each line of the answer is file:line:column: level: what is wrong. It leaves with 1 when there is an error.
+
+2 examples run, 1 differ
+exit 1

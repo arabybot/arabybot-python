@@ -1,0 +1,13 @@
+run   howto/export.md: bash $TRY/named.sh -> 0
+ok    howto/export.md: $ dig @127.0.0.1 -p 5300 example.com AXFR | dns-zone-check -
+ok    howto/export.md: $ dig @127.0.0.1 -p 5300 example.org AXFR
+      :
+      :; <<>> DiG 9.20.24-1ubuntu0.5-Ubuntu <<>> @127.0.0.1 -p 5300 example.org AXFR
+      :; (1 server found)
+      :;; global options: +cmd
+      :; Transfer failed.
+file  howto/export.md: part.zone
+ok    howto/export.md: $ dns-zone-check part.zone
+
+3 examples run, 0 differ
+exit 0
