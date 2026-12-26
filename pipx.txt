@@ -1,0 +1,11 @@
+⚠️  dns-zone-check is already on your PATH and installed at
+    /tmp/venv/bin/dns-zone-check. Downloading and running anyway.
+creating virtual environment...
+installing dns-zone-check...
+::error file=zones/example.com.zone,line=9,col=22::The dot at the end is missing, so DNS reads mail.example.com.example.com.
+::error file=zones/example.com.zone,line=11,col=1::There may be only one SPF record for a name. With two, receivers use neither.
+::error file=zones/example.com.zone,line=12,col=27::Without quotation marks a semicolon starts a comment. DNS sees nothing after “v=DMARC1”.
+::error file=zones/example.com.zone,line=14,col=19::“203.0.113.300” is not an IPv4 address.
+::error file=zones/example.com.zone,line=15,col=13::A name with a CNAME can have no other record, and this one also has A.
+::error file=zones/mail-only.zone,line=7,col=1::There may be only one SPF record for a name. With two, receivers use neither.
+exit 1

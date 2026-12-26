@@ -1,0 +1,6 @@
+ok    install.md: pip install dns-zone-check
+run   install.md: python -m pip install -q $SOURCE -> 0
+ok    install.md: $ dns-zone-check --help
+
+2 examples run, 0 differ
+exit 0

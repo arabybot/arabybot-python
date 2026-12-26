@@ -1,0 +1,12 @@
+ok    tutorial.md: $ dns-zone-check example.zone
+line  tutorial.md: 9
+line  tutorial.md: 10
+line  tutorial.md: 11
+ok    tutorial.md: $ dns-zone-check example.zone
+line  tutorial.md: 13
+line  tutorial.md: 14
+ok    tutorial.md: $ dns-zone-check example.zone; echo "ended with $?"
+ok    tutorial.md: dns-zone-check example.zone && echo "publish it"
+
+4 examples run, 0 differ
+exit 0

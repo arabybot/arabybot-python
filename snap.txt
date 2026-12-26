@@ -1,0 +1,13 @@
+2026-12-26T07:23:50Z INFO Waiting for automatic snapd restart...
+2026-12-26T07:23:51Z INFO Waiting for automatic snapd restart...
+2026-12-26T07:23:52Z INFO Waiting for automatic snapd restart...
+2026-12-26T07:23:53Z INFO Waiting for automatic snapd restart...
+dns-zone-check 1.0.3 from ArabyHost installed
+/home/runner/z/example.zone:9:22: error: The dot at the end is missing, so DNS reads mail.example.com.example.com.
+/home/runner/z/example.zone:11:1: error: There may be only one SPF record for a name. With two, receivers use neither.
+/home/runner/z/example.zone:12:27: error: Without quotation marks a semicolon starts a comment. DNS sees nothing after “v=DMARC1”.
+/home/runner/z/example.zone:14:19: error: “203.0.113.300” is not an IPv4 address.
+/home/runner/z/example.zone:15:13: error: A name with a CNAME can have no other record, and this one also has A.
+-:9:22: error: The dot at the end is missing, so DNS reads mail.example.com.example.com.
+-:11:1: error: There may be only one SPF record for a name. With two, receivers use neither.
+docs/example.zone:15:13: error: A name with a CNAME can have no other record, and this one also has A.

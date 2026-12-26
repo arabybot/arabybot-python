@@ -1,0 +1,17 @@
+ok    howto/python.md: >>> from dnszone import check
+ok    howto/python.md: >>> text = """$ORIGIN example.com.
+ok    howto/python.md: >>> for problem in check(text):
+ok    howto/python.md: >>> problem = check(text)[0]
+ok    howto/python.md: >>> text[problem.start:problem.end]
+ok    howto/python.md: >>> text.count("\n", 0, problem.start) + 1    # the line
+ok    howto/python.md: >>> problem.fix.label, problem.fix.old, problem.fix.new
+ok    howto/python.md: >>> def repaired(text):
+ok    howto/python.md: >>> print(repaired(text), end="")
+ok    howto/python.md: >>> [problem.message for problem in check('_dmarc IN TXT "v=DMARC1"', origin="example.com")]
+ok    howto/python.md: >>> from dnszone import parse
+ok    howto/python.md: >>> zone = parse(text)
+ok    howto/python.md: >>> zone.origin
+ok    howto/python.md: >>> for record in zone.records:
+
+14 examples run, 0 differ
+exit 0

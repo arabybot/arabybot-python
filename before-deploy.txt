@@ -1,0 +1,22 @@
+run   howto/before-deploy.md: mkdir -p zones && cp $TRY/../docs/example.zone zones/example.com.zone -> 0
+file  howto/before-deploy.md: publish.sh
+ok    howto/before-deploy.md: $ sh publish.sh > /dev/null; echo "ended with $?"
+ok    howto/before-deploy.md: $ dns-zone-check zones/*.zone | sed -E 's/^([^:]+):([0-9]+):([0-9]+): (error|warning): /::\4 file=\1,line=\2,col=\3::/' | head -1
+file  howto/before-deploy.md: .git/hooks/pre-commit
+run   howto/before-deploy.md: git init -q . && git config user.name you && git config user.email you@example.com -> 0
+ok    howto/before-deploy.md: $ chmod +x .git/hooks/pre-commit
+ok    howto/before-deploy.md: $ git add zones/example.com.zone
+ok    howto/before-deploy.md: $ git commit -m "New mail server"
+      :-:9:22: error: The dot at the end is missing, so DNS reads mail.example.com.example.com.
+      :-:11:1: error: There may be only one SPF record for a name. With two, receivers use neither.
+      :-:12:27: error: Without quotation marks a semicolon starts a comment. DNS sees nothing after “v=DMARC1”.
+      :-:14:19: error: “203.0.113.300” is not an IPv4 address.
+      :-:15:13: error: A name with a CNAME can have no other record, and this one also has A.
+      :in zones/example.com.zone
+ok    howto/before-deploy.md: $ test -z "$(dns-zone-check zones/*.zone)" || echo "not clean"
+file  howto/before-deploy.md: zones/mail-only.zone
+ok    howto/before-deploy.md: $ named-checkzone example.com zones/mail-only.zone
+ok    howto/before-deploy.md: $ dns-zone-check zones/mail-only.zone
+
+8 examples run, 0 differ
+exit 0

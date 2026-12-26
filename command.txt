@@ -1,0 +1,4 @@
+ok    reference/command.md: $ dns-zone-check missing.zone; echo "ended with $?"
+
+1 examples run, 0 differ
+exit 0
