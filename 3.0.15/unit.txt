@@ -1,0 +1,25 @@
+
+> joplin-plugin-domain-expiry@1.0.0 test
+> node --test test/unit.test.js
+
+✔ a domain out of whatever was pasted (6.542789ms)
+✔ the first check fills the note and sets the day (300.839426ms)
+✔ the words that are already in the note stay (0.422662ms)
+✔ a renewal moves the day and opens the to-do again (0.640976ms)
+✔ lines that were rewritten or taken out (1.405215ms)
+✔ trouble comes to the top of the list tomorrow, once (0.844866ms)
+✔ another number of days (0.336245ms)
+✔ no date, no day; no answer, no change (0.152008ms)
+✔ the day passes the end without a change in the note (0.260159ms)
+✔ days (0.199402ms)
+✔ a registrar cannot format the note (0.236128ms)
+✔ the registry (0.631914ms)
+✔ both languages have the same words (0.069736ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 382.498253

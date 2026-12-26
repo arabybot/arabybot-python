@@ -1,0 +1,28 @@
+total 271572
+drwxr-xr-x 5 runner runner      4096 Dec 26 10:15 .
+drwxr-xr-x 5 runner runner      4096 Dec 26 10:15 ..
+lrwxrwxrwx 1 runner runner        49 Dec 26 10:15 .DirIcon -> usr/share/icons/hicolor/1024x1024/apps/joplin.png
+-rwxr-xr-x 1 runner runner      3481 Dec 20 10:03 AppRun
+-rw-r--r-- 1 runner runner      1096 Dec 20 10:03 LICENSE.electron.txt
+-rw-r--r-- 1 runner runner  20008860 Dec 20 10:03 LICENSES.chromium.html
+-rw-r--r-- 1 runner runner       227 Dec 20 10:03 appimagekit-joplin.desktop
+-rwxr-xr-x 1 runner runner     15232 Dec 20 10:03 chrome-sandbox
+-rw-r--r-- 1 runner runner    120284 Dec 20 10:03 chrome_100_percent.pak
+-rw-r--r-- 1 runner runner    198601 Dec 20 10:03 chrome_200_percent.pak
+-rwxr-xr-x 1 runner runner   1906240 Dec 20 10:03 chrome_crashpad_handler
+-rw-r--r-- 1 runner runner  10876560 Dec 20 10:03 icudtl.dat
+-rwxr-xr-x 1 runner runner 220253400 Dec 20 10:03 joplin
+lrwxrwxrwx 1 runner runner        49 Dec 26 10:15 joplin.png -> usr/share/icons/hicolor/1024x1024/apps/joplin.png
+-rwxr-xr-x 1 runner runner    256744 Dec 20 10:03 libEGL.so
+-rwxr-xr-x 1 runner runner   6460064 Dec 20 10:03 libGLESv2.so
+-rwxr-xr-x 1 runner runner   2714344 Dec 20 10:03 libffmpeg.so
+-rwxr-xr-x 1 runner runner   4636360 Dec 20 10:03 libvk_swiftshader.so
+-rwxr-xr-x 1 runner runner   2450616 Dec 20 10:03 libvulkan.so.1
+drwxr-xr-x 2 runner runner      4096 Dec 26 10:15 locales
+drwxr-xr-x 4 runner runner      4096 Dec 26 10:15 resources
+-rw-r--r-- 1 runner runner   7058669 Dec 20 10:03 resources.pak
+-rw-r--r-- 1 runner runner    346664 Dec 20 10:03 snapshot_blob.bin
+drwxr-xr-x 4 runner runner      4096 Dec 26 10:15 usr
+-rw-r--r-- 1 runner runner    721416 Dec 20 10:03 v8_context_snapshot.bin
+-rw-r--r-- 1 runner runner       107 Dec 20 10:03 vk_swiftshader_icd.json
+/home/runner/work/_temp/squashfs-root/joplin
