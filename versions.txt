@@ -1,0 +1,15 @@
+sphinx-build 9.2.0
+Django                        6.1.4
+django-arabic-search          1.0.1
+furo                          2025.12.19
+myst-parser                   5.2.1
+Sphinx                        9.2.0
+sphinx-basic-ng               1.0.0b2
+sphinxcontrib-applehelp       2.0.0
+sphinxcontrib-devhelp         2.0.0
+sphinxcontrib-htmlhelp        2.1.0
+sphinxcontrib-jsmath          2.0.0
+sphinxcontrib-qthelp          2.0.0
+sphinxcontrib-serializinghtml 2.0.0
+psql (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg26.04+5)
+17.12 (Debian 17.12-1.pgdg13+1)

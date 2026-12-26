@@ -1,0 +1,33 @@
+[01mRunning Sphinx v9.2.0[39;49;00m
+[01mloading translations [en]... [39;49;00mdone
+[01mmaking output directory... [39;49;00mdone
+[01mmyst v5.2.1:[39;49;00m MdParserConfig(commonmark_only=False, gfm_only=False, enable_extensions={'colon_fence', 'deflist'}, disable_syntax=[], all_links_external=False, links_external_new_tab=False, url_schemes=('http', 'https', 'mailto', 'ftp'), ref_domains=None, fence_as_directive=set(), number_code_blocks=[], title_to_header=False, heading_anchors=3, heading_slug_func=None, heading_anchors_html_ids=True, html_meta={}, footnote_sort=True, footnote_transition=True, words_per_minute=200, substitutions={}, linkify_fuzzy_links=True, dmath_allow_labels=True, dmath_allow_space=True, dmath_allow_digits=True, dmath_double_inline=False, update_mathjax=True, mathjax_classes='tex2jax_process|mathjax_process|math|output_area', enable_checkboxes=False, strikethrough_single_tilde=False, colon_fence_exact_match=False, suppress_warnings=[], highlight_code_blocks=True)
+loading intersphinx inventory 'python' from https://docs.python.org/3/objects.inv ...
+[01mbuilding [mo]: [39;49;00mtargets for 0 po files that are out of date
+[01mwriting output... [39;49;00m
+[01mbuilding [html]: [39;49;00mtargets for 13 source files that are out of date
+[01mupdating environment: [39;49;00m[new config] 13 added, 0 changed, 0 removed
+[2K[01mreading sources... [39;49;00m[  8%] [35mchangelog[39;49;00m[2K[01mreading sources... [39;49;00m[ 15%] [35mhowto/admin[39;49;00m[2K[01mreading sources... [39;49;00m[ 23%] [35mhowto/long-texts[39;49;00m[2K[01mreading sources... [39;49;00m[ 31%] [35mhowto/postgresql-index[39;49;00m[2K[01mreading sources... [39;49;00m[ 38%] [35mhowto/python[39;49;00m[2K[01mreading sources... [39;49;00m[ 46%] [35mhowto/unique[39;49;00m[2K[01mreading sources... [39;49;00m[ 54%] [35mindex[39;49;00m[2K[01mreading sources... [39;49;00m[ 62%] [35minstall[39;49;00m[2K[01mreading sources... [39;49;00m[ 69%] [35mreference/database[39;49;00m[2K[01mreading sources... [39;49;00m[ 77%] [35mreference/lookup[39;49;00m[2K[01mreading sources... [39;49;00m[ 85%] [35mreference/rules[39;49;00m[2K[01mreading sources... [39;49;00m[ 92%] [35mtroubleshooting[39;49;00m[2K[01mreading sources... [39;49;00m[100%] [35mtutorial[39;49;00m
+[01mlooking for now-outdated files... [39;49;00mnone found
+[01mpickling environment... [39;49;00mdone
+[01mchecking consistency... [39;49;00mdone
+[01mpreparing documents... [39;49;00mdone
+[01mcopying assets... [39;49;00m
+[01mcopying static files... [39;49;00m
+Writing evaluated template result to /home/runner/work/arabybot-python/html/_static/basic.css
+Writing evaluated template result to /home/runner/work/arabybot-python/html/_static/language_data.js
+Writing evaluated template result to /home/runner/work/arabybot-python/html/_static/documentation_options.js
+[01mcopying static files: [39;49;00mdone
+[01mcopying extra files... [39;49;00m
+[01mcopying extra files: [39;49;00mdone
+[01mcopying assets: [39;49;00mdone
+[2K[01mwriting output... [39;49;00m[  8%] [32mchangelog[39;49;00m[2K[01mwriting output... [39;49;00m[ 15%] [32mhowto/admin[39;49;00m[2K[01mwriting output... [39;49;00m[ 23%] [32mhowto/long-texts[39;49;00m[2K[01mwriting output... [39;49;00m[ 31%] [32mhowto/postgresql-index[39;49;00m[2K[01mwriting output... [39;49;00m[ 38%] [32mhowto/python[39;49;00m[2K[01mwriting output... [39;49;00m[ 46%] [32mhowto/unique[39;49;00m[2K[01mwriting output... [39;49;00m[ 54%] [32mindex[39;49;00m[2K[01mwriting output... [39;49;00m[ 62%] [32minstall[39;49;00m[2K[01mwriting output... [39;49;00m[ 69%] [32mreference/database[39;49;00m[2K[01mwriting output... [39;49;00m[ 77%] [32mreference/lookup[39;49;00m[2K[01mwriting output... [39;49;00m[ 85%] [32mreference/rules[39;49;00m[2K[01mwriting output... [39;49;00m[ 92%] [32mtroubleshooting[39;49;00m[2K[01mwriting output... [39;49;00m[100%] [32mtutorial[39;49;00m
+[01mgenerating indices... [39;49;00mgenindex done
+[01mwriting additional pages... [39;49;00msearch done
+[2K[01mcopying images... [39;49;00m[100%] [33mimages/admin-search.png[39;49;00m
+[01mdumping search index in English (code: en)... [39;49;00mdone
+[01mdumping object inventory... [39;49;00mdone
+[01mbuild succeeded.[39;49;00m
+
+The HTML pages are in ../html.
+exit 0

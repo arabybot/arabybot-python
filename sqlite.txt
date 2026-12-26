@@ -1,0 +1,87 @@
+run   howto/admin.md: bash $TRY/new_project.sh shop orders -> 0
+file  howto/admin.md: orders/models.py
+file  howto/admin.md: orders/admin.py
+run   howto/admin.md: python manage.py makemigrations orders && python manage.py migrate -> 0
+ok    howto/admin.md: >>> from orders.models import Customer, Order
+ok    howto/admin.md: >>> mona = Customer.objects.create(name="منى أحمد إبراهيم", phone="0100 000 0001")
+ok    howto/admin.md: >>> order = Order.objects.create(number="A-1001", customer=mona)
+ok    howto/admin.md: >>> from django.contrib.admin import site
+ok    howto/admin.md: >>> def found(model, typed):
+ok    howto/admin.md: >>> found(Order, "مني احمد")
+ok    howto/admin.md: >>> found(Order, "ابراهيم منى")
+ok    howto/admin.md: >>> found(Order, "A-1001")
+run   howto/unique.md: bash $TRY/new_project.sh shop catalog -> 0
+file  howto/unique.md: catalog/models.py
+run   howto/unique.md: python manage.py makemigrations catalog && python manage.py migrate -> 0
+ok    howto/unique.md: >>> from django.db.models import Count
+ok    howto/unique.md: >>> from arabic_search.lookups import Arabic
+ok    howto/unique.md: >>> from catalog.models import Category
+ok    howto/unique.md: >>> _ = Category.objects.bulk_create(Category(name=n) for n in ["الأحذية", "الاحذيه", "الحقائب", "الساعات"])
+ok    howto/unique.md: >>> one_spelling = Category.objects.annotate(plain=Arabic("name"))
+ok    howto/unique.md: >>> for row in one_spelling.values("plain").annotate(times=Count("pk")).filter(times__gt=1):
+ok    howto/unique.md: >>> _ = Category.objects.filter(name="الاحذيه").delete()
+file  howto/unique.md: catalog/models.py
+ok    howto/unique.md: $ python manage.py makemigrations catalog --name one_spelling
+run   howto/unique.md: python $TRY/add_dependency.py catalog/migrations/0002_one_spelling.py -> 0
+ok    howto/unique.md: the file 0002_one_spelling.py
+ok    howto/unique.md: $ python manage.py migrate catalog
+      :Operations to perform:
+      :  Apply all migrations: catalog
+      :Running migrations:
+      :  Applying catalog.0002_one_spelling... OK
+ok    howto/unique.md: >>> from catalog.models import Category
+ok    howto/unique.md: >>> Category(name="الأحذيه").full_clean()
+      :Traceback (most recent call last):
+      :  ...
+      :django.core.exceptions.ValidationError: {'__all__': ['This category is there already, perhaps in another spelling.']}
+ok    howto/unique.md: >>> Category.objects.create(name="الأحذيه")
+      :Traceback (most recent call last):
+      :  ...
+      :django.db.utils.IntegrityError: UNIQUE constraint failed: index 'category_name_once'
+ok    howto/unique.md: >>> Category.objects.get_or_create(name__arabic="الساعات", defaults={"name": "الساعات"})
+ok    howto/unique.md: >>> Category.objects.get_or_create(name__arabic="الإكسسوارات", defaults={"name": "الإكسسوارات"})
+ok    howto/unique.md: >>> Category.objects.get_or_create(name__arabic="الاكسسوارات", defaults={"name": "الاكسسوارات"})
+run   howto/python.md: bash $TRY/new_project.sh shop people -> 0
+ok    howto/python.md: >>> from arabic_search import normalize
+ok    howto/python.md: >>> normalize("أحْمَد  علىّ")
+ok    howto/python.md: >>> normalize("أحمد علي") == normalize("احمد على")
+file  howto/python.md: people/models.py
+run   howto/python.md: python manage.py makemigrations people && python manage.py migrate -> 0
+file  howto/python.md: visits.csv
+ok    howto/python.md: >>> import csv
+ok    howto/python.md: >>> from arabic_search import normalize
+ok    howto/python.md: >>> from people.models import Customer
+ok    howto/python.md: >>> _ = Customer.objects.bulk_create(Customer(name=n) for n in ["أحمد علي", "فاطمة الزهراء"])
+ok    howto/python.md: >>> known = {normalize(customer.name): customer for customer in Customer.objects.all()}
+ok    howto/python.md: >>> with open("visits.csv", encoding="utf-8") as file:
+ok    howto/python.md: $ python -c "from arabic_search import normalize; print(normalize('٠١٠٠ ٠٠٠ ٠٠٠١'))"
+run   reference/lookup.md: bash $TRY/new_project.sh shop people -> 0
+file  reference/lookup.md: people/models.py
+run   reference/lookup.md: python manage.py makemigrations people && python manage.py migrate -> 0
+ok    reference/lookup.md: >>> from django.db.models import F
+ok    reference/lookup.md: >>> from people.models import Person
+ok    reference/lookup.md: >>> _ = Person.objects.create(name="هبة الله", name_on_card="هبه الله")
+ok    reference/lookup.md: >>> _ = Person.objects.create(name="علاء سمير", name_on_card="عمرو سمير")
+ok    reference/lookup.md: >>> [p.name for p in Person.objects.exclude(name__arabic=F("name_on_card"))]
+ok    reference/lookup.md: >>> from arabic_search.lookups import Arabic
+ok    reference/lookup.md: >>> for name in ["أمل", "بسمة", "اماني", "إيمان"]:
+ok    reference/lookup.md: >>> added = Person.objects.filter(name_on_card="")
+ok    reference/lookup.md: >>> [p.name for p in added.order_by("name")]
+ok    reference/lookup.md: >>> [p.name for p in added.order_by(Arabic("name"))]
+ok    reference/lookup.md: >>> from django.db.models import Func, TextField
+ok    reference/lookup.md: >>> plain = Func("name", function="django_arabic_normalize", output_field=TextField())
+ok    reference/lookup.md: >>> [p.name for p in Person.objects.annotate(plain=plain).filter(plain__regex=r"^امل\s*$")]
+ok    reference/lookup.md: >>> from django.db.models import Exists, OuterRef
+ok    reference/lookup.md: >>> cards = Person.objects.filter(name_on_card__arabic=OuterRef("name"))
+ok    reference/lookup.md: >>> [p.name for p in Person.objects.filter(Exists(cards))]
+ok    reference/rules.md: >>> from arabic_search import normalize
+ok    reference/rules.md: >>> normalize("\ufe8d\ufeeb\ufefc")
+ok    reference/rules.md: >>> normalize("\ufdf2")
+ok    reference/rules.md: >>> normalize("مُحَمَّد"), normalize("محـــمد"), normalize("\u200fمحمد")
+ok    reference/rules.md: >>> normalize("مؤسسة الأمل"), normalize("موسسه الامل")
+ok    reference/rules.md: >>> normalize("شارع ٢٦ يوليو - Building B")
+ok    reference/rules.md: >>> normalize("  عبد   الرحمن ")
+run   troubleshooting.md: bash $TRY/new_project.sh shop people -> 0
+
+57 examples run, 0 differ
+exit 0

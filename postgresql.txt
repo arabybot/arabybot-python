@@ -1,0 +1,112 @@
+run   howto/admin.md: bash $TRY/new_project.sh shop orders -> 0
+file  howto/admin.md: orders/models.py
+file  howto/admin.md: orders/admin.py
+run   howto/admin.md: python manage.py makemigrations orders && python manage.py migrate -> 0
+ok    howto/admin.md: >>> from orders.models import Customer, Order
+ok    howto/admin.md: >>> mona = Customer.objects.create(name="منى أحمد إبراهيم", phone="0100 000 0001")
+ok    howto/admin.md: >>> order = Order.objects.create(number="A-1001", customer=mona)
+ok    howto/admin.md: >>> from django.contrib.admin import site
+ok    howto/admin.md: >>> def found(model, typed):
+ok    howto/admin.md: >>> found(Order, "مني احمد")
+ok    howto/admin.md: >>> found(Order, "ابراهيم منى")
+ok    howto/admin.md: >>> found(Order, "A-1001")
+run   howto/unique.md: bash $TRY/new_project.sh shop catalog -> 0
+file  howto/unique.md: catalog/models.py
+run   howto/unique.md: python manage.py makemigrations catalog && python manage.py migrate -> 0
+ok    howto/unique.md: >>> from django.db.models import Count
+ok    howto/unique.md: >>> from arabic_search.lookups import Arabic
+ok    howto/unique.md: >>> from catalog.models import Category
+ok    howto/unique.md: >>> _ = Category.objects.bulk_create(Category(name=n) for n in ["الأحذية", "الاحذيه", "الحقائب", "الساعات"])
+ok    howto/unique.md: >>> one_spelling = Category.objects.annotate(plain=Arabic("name"))
+ok    howto/unique.md: >>> for row in one_spelling.values("plain").annotate(times=Count("pk")).filter(times__gt=1):
+ok    howto/unique.md: >>> _ = Category.objects.filter(name="الاحذيه").delete()
+file  howto/unique.md: catalog/models.py
+ok    howto/unique.md: $ python manage.py makemigrations catalog --name one_spelling
+run   howto/unique.md: python $TRY/add_dependency.py catalog/migrations/0002_one_spelling.py -> 0
+ok    howto/unique.md: the file 0002_one_spelling.py
+ok    howto/unique.md: $ python manage.py migrate catalog
+      :Operations to perform:
+      :  Apply all migrations: catalog
+      :Running migrations:
+      :  Applying catalog.0002_one_spelling... OK
+ok    howto/unique.md: >>> from catalog.models import Category
+ok    howto/unique.md: >>> Category(name="الأحذيه").full_clean()
+      :Traceback (most recent call last):
+      :  ...
+      :django.core.exceptions.ValidationError: {'__all__': ['This category is there already, perhaps in another spelling.']}
+ok    howto/unique.md: >>> Category.objects.create(name="الأحذيه")
+      :Traceback (most recent call last):
+      :  ...
+      :django.db.utils.IntegrityError: duplicate key value violates unique constraint "category_name_once"
+      :DETAIL:  Key (django_arabic_normalize(name::text))=(الاحذيه) already exists.
+ok    howto/unique.md: >>> Category.objects.get_or_create(name__arabic="الساعات", defaults={"name": "الساعات"})
+ok    howto/unique.md: >>> Category.objects.get_or_create(name__arabic="الإكسسوارات", defaults={"name": "الإكسسوارات"})
+ok    howto/unique.md: >>> Category.objects.get_or_create(name__arabic="الاكسسوارات", defaults={"name": "الاكسسوارات"})
+run   howto/python.md: bash $TRY/new_project.sh shop people -> 0
+ok    howto/python.md: >>> from arabic_search import normalize
+ok    howto/python.md: >>> normalize("أحْمَد  علىّ")
+ok    howto/python.md: >>> normalize("أحمد علي") == normalize("احمد على")
+file  howto/python.md: people/models.py
+run   howto/python.md: python manage.py makemigrations people && python manage.py migrate -> 0
+file  howto/python.md: visits.csv
+ok    howto/python.md: >>> import csv
+ok    howto/python.md: >>> from arabic_search import normalize
+ok    howto/python.md: >>> from people.models import Customer
+ok    howto/python.md: >>> _ = Customer.objects.bulk_create(Customer(name=n) for n in ["أحمد علي", "فاطمة الزهراء"])
+ok    howto/python.md: >>> known = {normalize(customer.name): customer for customer in Customer.objects.all()}
+ok    howto/python.md: >>> with open("visits.csv", encoding="utf-8") as file:
+ok    howto/python.md: $ python -c "from arabic_search import normalize; print(normalize('٠١٠٠ ٠٠٠ ٠٠٠١'))"
+run   howto/postgresql-index.md: bash $TRY/new_project.sh shop people -> 0
+file  howto/postgresql-index.md: people/models.py
+run   howto/postgresql-index.md: python manage.py makemigrations people -> 0
+run   howto/postgresql-index.md: python $TRY/add_dependency.py people/migrations/0001_initial.py trigram -> 0
+ok    howto/postgresql-index.md: the file 0001_initial.py
+ok    howto/postgresql-index.md: $ python manage.py migrate people
+      :Operations to perform:
+      :  Apply all migrations: people
+      :Running migrations:
+      :  Applying arabic_search.0001_initial... OK
+      :  Applying people.0001_initial... OK
+ok    howto/postgresql-index.md: >>> from people.models import Person
+ok    howto/postgresql-index.md: >>> names = ["محمد حسن", "سارة سالم", "منى خالد", "يوسف كريم"]
+ok    howto/postgresql-index.md: >>> _ = Person.objects.bulk_create(Person(name=f"{names[i % 4]} {i}") for i in range(200_000))
+ok    howto/postgresql-index.md: >>> _ = Person.objects.create(name="أُسامة إبراهيم")
+ok    howto/postgresql-index.md: >>> from django.db import connection
+ok    howto/postgresql-index.md: >>> _ = connection.cursor().execute("VACUUM ANALYZE people_person")
+ok    howto/postgresql-index.md: >>> search = Person.objects.filter(name__arabic__contains="اسامه")
+ok    howto/postgresql-index.md: >>> search.count()
+ok    howto/postgresql-index.md: >>> print(search.explain())
+      :Bitmap Heap Scan on people_person  (cost=34.40..112.78 rows=20 width=31)
+      :  Recheck Cond: (django_arabic_normalize((name)::text) ~~ '%اسامه%'::text)
+      :  ->  Bitmap Index Scan on person_name_arabic  (cost=0.00..34.40 rows=20 width=0)
+      :        Index Cond: (django_arabic_normalize((name)::text) ~~ '%اسامه%'::text)
+ok    howto/postgresql-index.md: >>> with connection.cursor() as cursor:
+run   howto/long-texts.md: bash $TRY/new_project.sh news articles -> 0
+file  howto/long-texts.md: articles/models.py
+run   howto/long-texts.md: python manage.py makemigrations articles && python manage.py migrate -> 0
+ok    howto/long-texts.md: >>> from articles.models import Article
+ok    howto/long-texts.md: >>> _ = Article.objects.create(title="افتتاح مدرسة", body="افتتحت المحافظة المدرسة الجديدة في القاهرة أمس.")
+ok    howto/long-texts.md: >>> from django.contrib.postgres.search import SearchQuery, SearchVector
+ok    howto/long-texts.md: >>> articles = Article.objects.annotate(words=SearchVector("body", config="arabic"))
+ok    howto/long-texts.md: >>> articles.filter(words=SearchQuery("مدرسة", config="arabic")).count()
+ok    howto/long-texts.md: >>> Article.objects.filter(body__arabic__contains="المدرسه الجديده").count()
+ok    howto/long-texts.md: >>> Article.objects.filter(body__arabic__contains="الجديده المدرسه").count()
+ok    howto/long-texts.md: >>> articles.filter(words=SearchQuery("الجديدة المدرسة", config="arabic")).count()
+ok    howto/long-texts.md: >>> from django.db.models import Q
+ok    howto/long-texts.md: >>> typed = "مدرسه"
+ok    howto/long-texts.md: >>> articles.filter(Q(title__arabic__contains=typed) | Q(words=SearchQuery(typed, config="arabic"))).count()
+ok    howto/long-texts.md: >>> from arabic_search.lookups import Arabic
+ok    howto/long-texts.md: >>> mixed = Article.objects.annotate(words=SearchVector(Arabic("body"), config="arabic"))
+ok    howto/long-texts.md: >>> mixed.filter(words=SearchQuery("مدرسة", config="arabic")).count()
+run   reference/database.md: bash $TRY/new_project.sh shop people -> 0
+run   reference/database.md: python manage.py migrate -> 0
+ok    reference/database.md: $ psql -c "SELECT django_arabic_normalize('أحْمَد  علىّ')"
+run   reference/database.md: bash $TRY/dump_restore.sh -> 0
+run   reference/database.md: bash $TRY/sqlite_index.sh -> 0
+ok    reference/database.md: $ sqlite3 catalog.sqlite3 "INSERT INTO category (name) VALUES ('كتب')"
+      :Error: in prepare, unknown function: django_arabic_normalize()
+      :  INSERT INTO category (name) VALUES ('كتب')
+      :                          error here ---^
+
+62 examples run, 0 differ
+exit 0
