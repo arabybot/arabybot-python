@@ -1,0 +1,36 @@
+these 2 derivations will be built:
+  /nix/store/qm6m5i8jaqfci8fwn61fla53bsc95bjs-source.drv
+  /nix/store/m89i9hplnacadcd983ny7ck91mdqdxrz-check-cpanel-1.0.0.drv
+building '/nix/store/qm6m5i8jaqfci8fwn61fla53bsc95bjs-source.drv'...
+
+trying https://github.com/arabyhost/check_cpanel/archive/v1.0.0.tar.gz
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+
+  0      0   0      0   0      0      0      0                              0
+100  23447   0  23447   0      0  71447      0                              0
+100  23447   0  23447   0      0  71442      0                              0
+100  23447   0  23447   0      0  71440      0                              0
+unpacking source archive /build/download.tar.gz
+building '/nix/store/m89i9hplnacadcd983ny7ck91mdqdxrz-check-cpanel-1.0.0.drv'...
+Running phase: unpackPhase
+unpacking source archive /nix/store/bf95rq5s3z83y2iazijrcb3x65i4ypq0-source
+source root is source
+Running phase: patchPhase
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+no configure script, doing nothing
+Running phase: buildPhase
+no Makefile or custom buildPhase, doing nothing
+Running phase: installPhase
+Running phase: fixupPhase
+shrinking RPATHs of ELF executables and libraries in /nix/store/pn7ds6jmpq3vkh5q6r62zcdkaq76f44y-check-cpanel-1.0.0
+checking for references to /build/ in /nix/store/pn7ds6jmpq3vkh5q6r62zcdkaq76f44y-check-cpanel-1.0.0...
+patching script interpreter paths in /nix/store/pn7ds6jmpq3vkh5q6r62zcdkaq76f44y-check-cpanel-1.0.0
+/nix/store/pn7ds6jmpq3vkh5q6r62zcdkaq76f44y-check-cpanel-1.0.0/bin/check_cpanel: interpreter directive changed from "#!/usr/bin/env python3" to "/nix/store/m25558qh08q0f75xw8nkmffjhnrm55n6-python3-3.14.11/bin/python3"
+Running phase: installCheckPhase
+/nix/store/pn7ds6jmpq3vkh5q6r62zcdkaq76f44y-check-cpanel-1.0.0

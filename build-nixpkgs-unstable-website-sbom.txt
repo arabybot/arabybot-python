@@ -1,0 +1,34 @@
+these 2 derivations will be built:
+  /nix/store/hq0s5y75y39f9vn1p151vnmisfbq569v-source.drv
+  /nix/store/ygj6072y1i2km2qmfymx544zhkja06b5-website-sbom-1.0.0.drv
+building '/nix/store/hq0s5y75y39f9vn1p151vnmisfbq569v-source.drv'...
+
+trying https://github.com/arabyhost/website-sbom/archive/v1.0.0.tar.gz
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+
+  0      0   0      0   0      0      0      0                              0
+100  40804   0  40804   0      0 102.4k      0                              0
+100  40804   0  40804   0      0 102.4k      0                              0
+100  40804   0  40804   0      0 102.4k      0                              0
+unpacking source archive /build/download.tar.gz
+building '/nix/store/ygj6072y1i2km2qmfymx544zhkja06b5-website-sbom-1.0.0.drv'...
+Running phase: unpackPhase
+unpacking source archive /nix/store/xsy13gjjywsrrnz91jg2vganmibas8gn-source
+source root is source
+Running phase: patchPhase
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+no configure script, doing nothing
+Running phase: buildPhase
+no Makefile or custom buildPhase, doing nothing
+Running phase: installPhase
+Running phase: fixupPhase
+shrinking RPATHs of ELF executables and libraries in /nix/store/ngh05lwhwz8kllyh8p7y2cpls1fpjbh9-website-sbom-1.0.0
+checking for references to /build/ in /nix/store/ngh05lwhwz8kllyh8p7y2cpls1fpjbh9-website-sbom-1.0.0...
+patching script interpreter paths in /nix/store/ngh05lwhwz8kllyh8p7y2cpls1fpjbh9-website-sbom-1.0.0
+/nix/store/ngh05lwhwz8kllyh8p7y2cpls1fpjbh9-website-sbom-1.0.0

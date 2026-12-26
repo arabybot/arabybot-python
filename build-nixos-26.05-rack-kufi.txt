@@ -1,0 +1,18 @@
+this derivation will be built:
+  /nix/store/nd6wqhviz6n7srppmkw38y1ny1aqiqji-rack-kufi-1.000.drv
+building '/nix/store/nd6wqhviz6n7srppmkw38y1ny1aqiqji-rack-kufi-1.000.drv'...
+Running phase: unpackPhase
+unpacking source archive /nix/store/hqnqa2r8dqa0z6h333c7dc3hdf2v9rsw-source
+source root is source
+Running phase: patchPhase
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+no configure script, doing nothing
+Running phase: buildPhase
+no Makefile or custom buildPhase, doing nothing
+Running phase: installPhase
+Running phase: fixupPhase
+shrinking RPATHs of ELF executables and libraries in /nix/store/gf12da6d3nhdiqsawxm7v6i4ciqjylqa-rack-kufi-1.000
+checking for references to /build/ in /nix/store/gf12da6d3nhdiqsawxm7v6i4ciqjylqa-rack-kufi-1.000...
+patching script interpreter paths in /nix/store/gf12da6d3nhdiqsawxm7v6i4ciqjylqa-rack-kufi-1.000
+/nix/store/gf12da6d3nhdiqsawxm7v6i4ciqjylqa-rack-kufi-1.000

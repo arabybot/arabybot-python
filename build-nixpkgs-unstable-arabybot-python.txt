@@ -1,0 +1,310 @@
+these 2 derivations will be built:
+  /nix/store/lf1dhda2d1n7jwh23w5rak54dk7ngqh7-source.drv
+  /nix/store/prcgyhs1kkp2a0q1lidcdlmp2bk318wz-python3.14-arabybot-1.0.0.drv
+these 48 paths will be fetched (141.5 MiB download, 510.8 MiB unpacked):
+  /nix/store/xrv9zpswl93aknm0pyv1aq1qf1sxcjkg-binutils-2.46.1
+  /nix/store/8kdbbfzaiycdxc4rbjg6qm2fzd4nqi04-binutils-2.46.1-lib
+  /nix/store/yrfxs4aqh1incmyndwblcpdys4aiqb7r-binutils-wrapper-2.46.1
+  /nix/store/nj98g9gkf8p42a3fclkw9kalwmgq01qm-die-hook
+  /nix/store/qldjlc3vcj1p5vqb980gglb4gdlymg55-ensure-newer-sources-hook
+  /nix/store/9fwsa66s0pgwa97xhv88il8q4kfcxkx4-expand-response-params
+  /nix/store/8rpw9vcsmmpimyxz7q7akna0igqqzmpw-expat-2.11.0
+  /nix/store/nxfbwx2pxbqrpslgm59jl1gchsp15ki5-gcc-16.2.0
+  /nix/store/xpr2di452kmp3a60inpzr51drpfd9gxw-gcc-wrapper-16.2.0
+  /nix/store/kbf04ws44vigd8kxsliyb0k950kvpi4c-gdbm-1.26-lib
+  /nix/store/gy9j069b6yffmciz0b89cp9ad2adnx51-glibc-2.44-94-bin
+  /nix/store/aih44c2xj5cqm0w99va9d1l4105ks0sp-glibc-2.44-94-dev
+  /nix/store/kjipx2fwws6bs17g7nqiivd88dv6qwg5-gmp-6.3.0
+  /nix/store/yzl4176ph4kia9q5l7gp6rqn0fi03qb9-isl-0.20
+  /nix/store/ix4c85mg3dv6l7cxfd11zzhv27fr4bsw-libffi-3.8.3
+  /nix/store/nmd829gdwv7bgbp6wm6m0cpxga09q379-libmpc-1.4.1
+  /nix/store/0998m7x7hr449d35hcrcjgyx9whv6llg-linux-headers-7.3
+  /nix/store/w78c2fv149pan09qw9ndif21pwqz0k5i-mailcap-2.1.54
+  /nix/store/wsrjppa03d98j2ikqbg33j0q100axcj1-make-shell-wrapper-hook
+  /nix/store/czs0j02h537xs9rvp794vgf3r2a610bx-mpdecimal-4.0.1
+  /nix/store/695dsc3j0wx15cnqmc7pjb8nv1vyh27l-mpfr-4.2.2
+  /nix/store/g3gnyd5756zbvnjwiy52l9hzy8d6sngd-ncurses-6.6
+  /nix/store/w7i793414bj2017icgkgj5nr19hglfcm-openssl-3.5.10
+  /nix/store/8zip467qnp4kd81xxvng24m1l5r6sj31-pypa-build-hook.sh
+  /nix/store/71jrg7ba20zz6h1k86vss6r7ln5yw32c-pypa-install-hook
+  /nix/store/4i58qj0igjxg4yfhpl9bfjbgm57il9qw-python-catch-conflicts-hook
+  /nix/store/nd5j9cq13h9ngs3zg5iiim745ndnj1zy-python-imports-check-hook.sh
+  /nix/store/y6v72d894iibdbzb0yz5bs4gn9dkma20-python-metadata-check-hook.sh
+  /nix/store/qfl1hgz5x95pj8j8xgh3yq9ix4mj5ggi-python-namespaces-hook.sh
+  /nix/store/8j5pfwr14ms4xl4jdpkwrl1x4bzv255w-python-output-dist-hook
+  /nix/store/djpa75va6nmadakflk97b54l6aawp5h2-python-remove-bin-bytecode-hook
+  /nix/store/q42h5k04cnbxhv2k68x49dcj30km64mz-python-remove-tests-dir-hook
+  /nix/store/kybr01h06gyp3lgqcj75zb2hg4djwzxf-python-runtime-deps-check-hook.sh
+  /nix/store/m25558qh08q0f75xw8nkmffjhnrm55n6-python3-3.14.11
+  /nix/store/v4bcb5ss8a1x1rh6m1v6xcpq33cmc0rz-python3-3.14.11-env
+  /nix/store/kly9qmp0v86lw643mri4diq6zmq39dzr-python3.14-build-1.6.1
+  /nix/store/ysgy0g1l2axldjxynj2bh9bwbqv4hm0h-python3.14-installer-1.1.0
+  /nix/store/szhmnkl4qp9bd2qlyrdmc75ak2zvqr5l-python3.14-packaging-26.3
+  /nix/store/rnyvz7bz5gcjx0q5b8c2l2r8fsigwhl3-python3.14-pyproject-hooks-1.3.3
+  /nix/store/m0nr1nng4kdfggpks15mzygpvw3qvy03-python3.14-setuptools-84.2.1
+  /nix/store/cf5d0c5bi0w983rib8a89lqvjp2kik16-python3.14-wheel-0.48.0
+  /nix/store/h2xqdzxm5ka2k1zcv0dplp6r8rlckrfp-readline-8.3p3
+  /nix/store/nrhwkwqz8r2agr2bl9z0l8zc9nnlnwdj-sqlite-3.54.1
+  /nix/store/9vvp8fjajfjvsr57v3d3prhcpj53242y-stdenv-linux
+  /nix/store/8pqag725p81b3s3px1mds8nbpgl0b72c-tzdata-2026f
+  /nix/store/29db5v3dhwgc9vpwf5p14gd1fbfp55j7-util-linux-minimal-2.42.4-lib
+  /nix/store/pp1c1m1gggxpkclm97cf13vzvk8lj6z6-wrap-python-hook
+  /nix/store/rp2kilq88w0yv7n592rshjkinisn8992-zstd-1.6.0
+copying path '/nix/store/8j5pfwr14ms4xl4jdpkwrl1x4bzv255w-python-output-dist-hook' from 'https://cache.nixos.org'...
+copying path '/nix/store/djpa75va6nmadakflk97b54l6aawp5h2-python-remove-bin-bytecode-hook' from 'https://cache.nixos.org'...
+copying path '/nix/store/q42h5k04cnbxhv2k68x49dcj30km64mz-python-remove-tests-dir-hook' from 'https://cache.nixos.org'...
+copying path '/nix/store/qldjlc3vcj1p5vqb980gglb4gdlymg55-ensure-newer-sources-hook' from 'https://cache.nixos.org'...
+copying path '/nix/store/qfl1hgz5x95pj8j8xgh3yq9ix4mj5ggi-python-namespaces-hook.sh' from 'https://cache.nixos.org'...
+building '/nix/store/lf1dhda2d1n7jwh23w5rak54dk7ngqh7-source.drv'...
+copying path '/nix/store/w78c2fv149pan09qw9ndif21pwqz0k5i-mailcap-2.1.54' from 'https://cache.nixos.org'...
+copying path '/nix/store/8pqag725p81b3s3px1mds8nbpgl0b72c-tzdata-2026f' from 'https://cache.nixos.org'...
+copying path '/nix/store/nrhwkwqz8r2agr2bl9z0l8zc9nnlnwdj-sqlite-3.54.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/29db5v3dhwgc9vpwf5p14gd1fbfp55j7-util-linux-minimal-2.42.4-lib' from 'https://cache.nixos.org'...
+copying path '/nix/store/rp2kilq88w0yv7n592rshjkinisn8992-zstd-1.6.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/czs0j02h537xs9rvp794vgf3r2a610bx-mpdecimal-4.0.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/g3gnyd5756zbvnjwiy52l9hzy8d6sngd-ncurses-6.6' from 'https://cache.nixos.org'...
+copying path '/nix/store/nj98g9gkf8p42a3fclkw9kalwmgq01qm-die-hook' from 'https://cache.nixos.org'...
+copying path '/nix/store/kbf04ws44vigd8kxsliyb0k950kvpi4c-gdbm-1.26-lib' from 'https://cache.nixos.org'...
+copying path '/nix/store/8rpw9vcsmmpimyxz7q7akna0igqqzmpw-expat-2.11.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/ix4c85mg3dv6l7cxfd11zzhv27fr4bsw-libffi-3.8.3' from 'https://cache.nixos.org'...
+copying path '/nix/store/w7i793414bj2017icgkgj5nr19hglfcm-openssl-3.5.10' from 'https://cache.nixos.org'...
+copying path '/nix/store/9fwsa66s0pgwa97xhv88il8q4kfcxkx4-expand-response-params' from 'https://cache.nixos.org'...
+copying path '/nix/store/gy9j069b6yffmciz0b89cp9ad2adnx51-glibc-2.44-94-bin' from 'https://cache.nixos.org'...
+copying path '/nix/store/0998m7x7hr449d35hcrcjgyx9whv6llg-linux-headers-7.3' from 'https://cache.nixos.org'...
+copying path '/nix/store/kjipx2fwws6bs17g7nqiivd88dv6qwg5-gmp-6.3.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/8kdbbfzaiycdxc4rbjg6qm2fzd4nqi04-binutils-2.46.1-lib' from 'https://cache.nixos.org'...
+copying path '/nix/store/wsrjppa03d98j2ikqbg33j0q100axcj1-make-shell-wrapper-hook' from 'https://cache.nixos.org'...
+
+trying https://github.com/arabybot/arabybot-python/archive/1.0.0.tar.gz
+copying path '/nix/store/yzl4176ph4kia9q5l7gp6rqn0fi03qb9-isl-0.20' from 'https://cache.nixos.org'...
+copying path '/nix/store/695dsc3j0wx15cnqmc7pjb8nv1vyh27l-mpfr-4.2.2' from 'https://cache.nixos.org'...
+copying path '/nix/store/nmd829gdwv7bgbp6wm6m0cpxga09q379-libmpc-1.4.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/xrv9zpswl93aknm0pyv1aq1qf1sxcjkg-binutils-2.46.1' from 'https://cache.nixos.org'...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+
+copying path '/nix/store/aih44c2xj5cqm0w99va9d1l4105ks0sp-glibc-2.44-94-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/h2xqdzxm5ka2k1zcv0dplp6r8rlckrfp-readline-8.3p3' from 'https://cache.nixos.org'...
+copying path '/nix/store/m25558qh08q0f75xw8nkmffjhnrm55n6-python3-3.14.11' from 'https://cache.nixos.org'...
+copying path '/nix/store/nxfbwx2pxbqrpslgm59jl1gchsp15ki5-gcc-16.2.0' from 'https://cache.nixos.org'...
+  0      0   0      0   0      0      0      0                              0
+100  16480   0  16480   0      0  48727      0                              0
+100  16480   0  16480   0      0  48723      0                              0
+100  16480   0  16480   0      0  48721      0                              0
+copying path '/nix/store/yrfxs4aqh1incmyndwblcpdys4aiqb7r-binutils-wrapper-2.46.1' from 'https://cache.nixos.org'...
+unpacking source archive /build/download.tar.gz
+copying path '/nix/store/4i58qj0igjxg4yfhpl9bfjbgm57il9qw-python-catch-conflicts-hook' from 'https://cache.nixos.org'...
+copying path '/nix/store/nd5j9cq13h9ngs3zg5iiim745ndnj1zy-python-imports-check-hook.sh' from 'https://cache.nixos.org'...
+copying path '/nix/store/ysgy0g1l2axldjxynj2bh9bwbqv4hm0h-python3.14-installer-1.1.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/rnyvz7bz5gcjx0q5b8c2l2r8fsigwhl3-python3.14-pyproject-hooks-1.3.3' from 'https://cache.nixos.org'...
+copying path '/nix/store/szhmnkl4qp9bd2qlyrdmc75ak2zvqr5l-python3.14-packaging-26.3' from 'https://cache.nixos.org'...
+copying path '/nix/store/m0nr1nng4kdfggpks15mzygpvw3qvy03-python3.14-setuptools-84.2.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/cf5d0c5bi0w983rib8a89lqvjp2kik16-python3.14-wheel-0.48.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/pp1c1m1gggxpkclm97cf13vzvk8lj6z6-wrap-python-hook' from 'https://cache.nixos.org'...
+copying path '/nix/store/71jrg7ba20zz6h1k86vss6r7ln5yw32c-pypa-install-hook' from 'https://cache.nixos.org'...
+copying path '/nix/store/v4bcb5ss8a1x1rh6m1v6xcpq33cmc0rz-python3-3.14.11-env' from 'https://cache.nixos.org'...
+copying path '/nix/store/kybr01h06gyp3lgqcj75zb2hg4djwzxf-python-runtime-deps-check-hook.sh' from 'https://cache.nixos.org'...
+copying path '/nix/store/kly9qmp0v86lw643mri4diq6zmq39dzr-python3.14-build-1.6.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/y6v72d894iibdbzb0yz5bs4gn9dkma20-python-metadata-check-hook.sh' from 'https://cache.nixos.org'...
+copying path '/nix/store/8zip467qnp4kd81xxvng24m1l5r6sj31-pypa-build-hook.sh' from 'https://cache.nixos.org'...
+copying path '/nix/store/xpr2di452kmp3a60inpzr51drpfd9gxw-gcc-wrapper-16.2.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/9vvp8fjajfjvsr57v3d3prhcpj53242y-stdenv-linux' from 'https://cache.nixos.org'...
+building '/nix/store/prcgyhs1kkp2a0q1lidcdlmp2bk318wz-python3.14-arabybot-1.0.0.drv'...
+Sourcing python-remove-tests-dir-hook
+Sourcing python-catch-conflicts-hook.sh
+Sourcing python-remove-bin-bytecode-hook.sh
+Sourcing pypa-build-hook
+Using pypaBuildPhase
+Sourcing python-runtime-deps-check-hook
+Using pythonRuntimeDepsCheckHook
+Sourcing pypa-install-hook
+Using pypaInstallPhase
+Sourcing python-imports-check-hook.sh
+Using pythonImportsCheckPhase
+Sourcing python-metadata-check-hook.sh
+Using pythonMetadataCheckPhase
+Sourcing python-namespaces-hook
+Sourcing python-catch-conflicts-hook.sh
+Running phase: unpackPhase
+unpacking source archive /nix/store/f1jxzi7348n4g89fqm3hv2mz8rpcwf9r-source
+source root is source
+setting SOURCE_DATE_EPOCH to timestamp 315619200 of file "source/tests/test_webhooks.py"
+Running phase: patchPhase
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+no configure script, doing nothing
+Running phase: buildPhase
+Executing pypaBuildPhase
+Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
+running egg_info
+creating src/arabybot.egg-info
+writing src/arabybot.egg-info/PKG-INFO
+writing dependency_links to src/arabybot.egg-info/dependency_links.txt
+writing top-level names to src/arabybot.egg-info/top_level.txt
+writing manifest file 'src/arabybot.egg-info/SOURCES.txt'
+reading manifest file 'src/arabybot.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'src/arabybot.egg-info/SOURCES.txt'
+WARNING `project.license` as a TOML table is deprecated
+!!
+
+        ********************************************************************************
+        Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+
+        By 2027-Feb-18, you need to update your project and remove deprecated calls
+        or your builds will no longer be supported.
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+WARNING License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: MIT License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+WARNING License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: MIT License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+* Building wheel...
+running bdist_wheel
+running build
+running build_py
+creating build/lib/arabybot
+copying src/arabybot/resources.py -> build/lib/arabybot
+copying src/arabybot/__init__.py -> build/lib/arabybot
+copying src/arabybot/errors.py -> build/lib/arabybot
+copying src/arabybot/_transport.py -> build/lib/arabybot
+copying src/arabybot/webhooks.py -> build/lib/arabybot
+copying src/arabybot/client.py -> build/lib/arabybot
+running egg_info
+writing src/arabybot.egg-info/PKG-INFO
+writing dependency_links to src/arabybot.egg-info/dependency_links.txt
+writing top-level names to src/arabybot.egg-info/top_level.txt
+reading manifest file 'src/arabybot.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'src/arabybot.egg-info/SOURCES.txt'
+copying src/arabybot/py.typed -> build/lib/arabybot
+installing to build/bdist.linux-x86_64/wheel
+running install
+running install_lib
+creating build/bdist.linux-x86_64/wheel
+creating build/bdist.linux-x86_64/wheel/arabybot
+copying build/lib/arabybot/resources.py -> build/bdist.linux-x86_64/wheel/./arabybot
+copying build/lib/arabybot/__init__.py -> build/bdist.linux-x86_64/wheel/./arabybot
+copying build/lib/arabybot/errors.py -> build/bdist.linux-x86_64/wheel/./arabybot
+copying build/lib/arabybot/_transport.py -> build/bdist.linux-x86_64/wheel/./arabybot
+copying build/lib/arabybot/webhooks.py -> build/bdist.linux-x86_64/wheel/./arabybot
+copying build/lib/arabybot/py.typed -> build/bdist.linux-x86_64/wheel/./arabybot
+copying build/lib/arabybot/client.py -> build/bdist.linux-x86_64/wheel/./arabybot
+running install_egg_info
+Copying src/arabybot.egg-info to build/bdist.linux-x86_64/wheel/./arabybot-1.0.0-py3.14.egg-info
+running install_scripts
+creating build/bdist.linux-x86_64/wheel/arabybot-1.0.0.dist-info/WHEEL
+creating '/build/source/dist/.tmp-ju9h3cuz/arabybot-1.0.0-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+adding 'arabybot/__init__.py'
+adding 'arabybot/_transport.py'
+adding 'arabybot/client.py'
+adding 'arabybot/errors.py'
+adding 'arabybot/py.typed'
+adding 'arabybot/resources.py'
+adding 'arabybot/webhooks.py'
+adding 'arabybot-1.0.0.dist-info/licenses/LICENSE'
+adding 'arabybot-1.0.0.dist-info/METADATA'
+adding 'arabybot-1.0.0.dist-info/WHEEL'
+adding 'arabybot-1.0.0.dist-info/top_level.txt'
+adding 'arabybot-1.0.0.dist-info/RECORD'
+removing build/bdist.linux-x86_64/wheel
+WARNING `project.license` as a TOML table is deprecated
+!!
+
+        ********************************************************************************
+        Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+
+        By 2027-Feb-18, you need to update your project and remove deprecated calls
+        or your builds will no longer be supported.
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+WARNING License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: MIT License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+WARNING License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: MIT License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+Successfully built arabybot-1.0.0-py3-none-any.whl
+Finished creating a wheel...
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for arabybot-1.0.0-py3-none-any.whl
+Finished executing pythonRuntimeDepsCheck
+Running phase: installPhase
+Executing pypaInstallPhase
+Successfully installed arabybot-1.0.0-py3-none-any.whl
+Finished executing pypaInstallPhase
+Running phase: pythonOutputDistPhase
+Executing pythonOutputDistPhase
+Finished executing pythonOutputDistPhase
+Running phase: fixupPhase
+shrinking RPATHs of ELF executables and libraries in /nix/store/px04ypz62b1g8d8cv0p2xbxmg97sig2p-python3.14-arabybot-1.0.0-dist
+checking for references to /build/ in /nix/store/px04ypz62b1g8d8cv0p2xbxmg97sig2p-python3.14-arabybot-1.0.0-dist...
+patching script interpreter paths in /nix/store/px04ypz62b1g8d8cv0p2xbxmg97sig2p-python3.14-arabybot-1.0.0-dist
+shrinking RPATHs of ELF executables and libraries in /nix/store/rlv2s30l8vzr0zxm3fnvvjmjssyansz7-python3.14-arabybot-1.0.0
+checking for references to /build/ in /nix/store/rlv2s30l8vzr0zxm3fnvvjmjssyansz7-python3.14-arabybot-1.0.0...
+patching script interpreter paths in /nix/store/rlv2s30l8vzr0zxm3fnvvjmjssyansz7-python3.14-arabybot-1.0.0
+stripping (with command strip and flags -S -p) in /nix/store/rlv2s30l8vzr0zxm3fnvvjmjssyansz7-python3.14-arabybot-1.0.0/lib
+Executing pythonRemoveTestsDir
+Finished executing pythonRemoveTestsDir
+Running phase: installCheckPhase
+no Makefile or custom installCheckPhase, doing nothing
+Running phase: pythonCatchConflictsPhase
+Running phase: pythonRemoveBinBytecodePhase
+Running phase: pythonImportsCheckPhase
+Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: arabybot
+Running phase: pythonMetadataCheckPhase
+Executing pythonMetadataCheckPhase
+/nix/store/rlv2s30l8vzr0zxm3fnvvjmjssyansz7-python3.14-arabybot-1.0.0

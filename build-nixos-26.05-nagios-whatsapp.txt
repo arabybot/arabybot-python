@@ -1,0 +1,20 @@
+this derivation will be built:
+  /nix/store/lc9ampk805sd3f3pksdlc68pfgqapajh-nagios-whatsapp-1.0.0.drv
+building '/nix/store/lc9ampk805sd3f3pksdlc68pfgqapajh-nagios-whatsapp-1.0.0.drv'...
+Running phase: unpackPhase
+unpacking source archive /nix/store/wx3gga102ca35hcrg3f85cgrg66f6jjg-source
+source root is source
+Running phase: patchPhase
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+no configure script, doing nothing
+Running phase: buildPhase
+no Makefile or custom buildPhase, doing nothing
+Running phase: installPhase
+Running phase: fixupPhase
+shrinking RPATHs of ELF executables and libraries in /nix/store/9kgm9gzalym5hf5ih3i8lhb1kq98vj53-nagios-whatsapp-1.0.0
+checking for references to /build/ in /nix/store/9kgm9gzalym5hf5ih3i8lhb1kq98vj53-nagios-whatsapp-1.0.0...
+patching script interpreter paths in /nix/store/9kgm9gzalym5hf5ih3i8lhb1kq98vj53-nagios-whatsapp-1.0.0
+/nix/store/9kgm9gzalym5hf5ih3i8lhb1kq98vj53-nagios-whatsapp-1.0.0/bin/notify_whatsapp: interpreter directive changed from "#!/usr/bin/env python3" to "/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/bin/python3"
+Running phase: installCheckPhase
+/nix/store/9kgm9gzalym5hf5ih3i8lhb1kq98vj53-nagios-whatsapp-1.0.0

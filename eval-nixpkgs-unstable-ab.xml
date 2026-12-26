@@ -1,0 +1,536 @@
+<?xml version='1.0' encoding='utf-8'?>
+<items>
+  <item attrPath="araby-pixel" drvPath="/nix/store/9dqfz33bhlsf3zwhli8s6ki4999qi2mr-araby-pixel-1.000.drv" name="araby-pixel-1.000" outputName="out" pname="araby-pixel" system="x86_64-linux" version="1.000">
+    <output name="out" />
+    <meta name="available" type="bool" value="true" />
+    <meta name="broken" type="bool" value="false" />
+    <meta name="changelog" type="string" value="https://github.com/arabybot/araby-pixel/blob/v1.000/CHANGELOG.md" />
+    <meta name="description" type="string" value="Pixel typeface whose Arabic letters join, with Latin letters and three sets of digits" />
+    <meta name="homepage" type="string" value="https://arabybot.com/tools/arabic-pixel-font?lang=en" />
+    <meta name="identifiers" type="strings">
+    </meta>
+    <meta name="insecure" type="bool" value="false" />
+    <meta name="license" type="strings">
+      <string type="url" value="https://spdx.org/licenses/OFL-1.1.html" />
+      <string type="licenseType" value="simple" />
+      <string type="shortName" value="ofl" />
+      <string type="fullName" value="SIL Open Font License 1.1" />
+      <string type="spdxId" value="OFL-1.1" />
+    </meta>
+    <meta name="maintainers" type="strings">
+    </meta>
+    <meta name="name" type="string" value="araby-pixel-1.000" />
+    <meta name="nonTeamMaintainers" type="strings">
+    </meta>
+    <meta name="outputsToInstall" type="strings">
+      <string value="out" />
+    </meta>
+    <meta name="platforms" type="strings">
+      <string value="x86_64-linux" />
+      <string value="aarch64-darwin" />
+      <string value="aarch64-linux" />
+      <string value="i686-cygwin" />
+      <string value="x86_64-cygwin" />
+      <string value="i686-freebsd" />
+      <string value="x86_64-freebsd" />
+      <string value="aarch64-freebsd" />
+      <string value="aarch64-genode" />
+      <string value="i686-genode" />
+      <string value="x86_64-genode" />
+      <string value="x86_64-solaris" />
+      <string value="javascript-ghcjs" />
+      <string value="arc-linux" />
+      <string value="armv5tel-linux" />
+      <string value="armv6l-linux" />
+      <string value="armv7a-linux" />
+      <string value="armv7l-linux" />
+      <string value="i686-linux" />
+      <string value="loongarch64-linux" />
+      <string value="m68k-linux" />
+      <string value="sh4-linux" />
+      <string value="microblaze-linux" />
+      <string value="microblazeel-linux" />
+      <string value="mips-linux" />
+      <string value="mips64-linux" />
+      <string value="mips64el-linux" />
+      <string value="mipsel-linux" />
+      <string value="powerpc-linux" />
+      <string value="powerpc64-linux" />
+      <string value="powerpc64le-linux" />
+      <string value="riscv32-linux" />
+      <string value="riscv64-linux" />
+      <string value="s390-linux" />
+      <string value="s390x-linux" />
+      <string value="mmix-mmixware" />
+      <string value="aarch64-netbsd" />
+      <string value="armv6l-netbsd" />
+      <string value="armv7a-netbsd" />
+      <string value="armv7l-netbsd" />
+      <string value="i686-netbsd" />
+      <string value="m68k-netbsd" />
+      <string value="mipsel-netbsd" />
+      <string value="powerpc-netbsd" />
+      <string value="riscv32-netbsd" />
+      <string value="riscv64-netbsd" />
+      <string value="x86_64-netbsd" />
+      <string value="aarch64_be-none" />
+      <string value="aarch64-none" />
+      <string value="arm-none" />
+      <string value="armv6l-none" />
+      <string value="avr-none" />
+      <string value="i686-none" />
+      <string value="microblaze-none" />
+      <string value="microblazeel-none" />
+      <string value="mips-none" />
+      <string value="mips64-none" />
+      <string value="msp430-none" />
+      <string value="or1k-none" />
+      <string value="m68k-none" />
+      <string value="powerpc-none" />
+      <string value="powerpcle-none" />
+      <string value="riscv32-none" />
+      <string value="riscv64-none" />
+      <string value="rx-none" />
+      <string value="s390-none" />
+      <string value="s390x-none" />
+      <string value="vc4-none" />
+      <string value="x86_64-none" />
+      <string value="i686-openbsd" />
+      <string value="x86_64-openbsd" />
+      <string value="x86_64-redox" />
+      <string value="wasm64-wasip1" />
+      <string value="wasm32-wasip1" />
+      <string value="aarch64-windows" />
+      <string value="arm64ec-windows" />
+      <string value="x86_64-windows" />
+      <string value="i686-windows" />
+      <string value="aarch64-uefi" />
+      <string value="x86_64-uefi" />
+    </meta>
+    <meta name="position" type="string" value="/home/runner/work/arabybot-python/arabybot-python/ab/pkgs/araby-pixel/default.nix:22" />
+    <meta name="problems" type="strings">
+    </meta>
+    <meta name="unfree" type="bool" value="false" />
+    <meta name="unsupported" type="bool" value="false" />
+  </item>
+  <item attrPath="franco-arabic" drvPath="/nix/store/y2ww5szsr7s7xnmxzwx68yzbw7i8dxk5-franco-arabic-1.1.0.drv" name="franco-arabic-1.1.0" outputName="out" pname="franco-arabic" system="x86_64-linux" version="1.1.0">
+    <output name="out" />
+    <meta name="available" type="bool" value="true" />
+    <meta name="broken" type="bool" value="false" />
+    <meta name="description" type="string" value="Turns Franco Arabic (Arabizi, the Arabic chat alphabet) into Arabic script, offline" />
+    <meta name="homepage" type="string" value="https://arabybot.com/tools/franco-to-arabic?lang=en" />
+    <meta name="identifiers" type="strings">
+    </meta>
+    <meta name="insecure" type="bool" value="false" />
+    <meta name="license" type="strings">
+    </meta>
+    <meta name="mainProgram" type="string" value="franco-arabic" />
+    <meta name="maintainers" type="strings">
+    </meta>
+    <meta name="name" type="string" value="franco-arabic-1.1.0" />
+    <meta name="nonTeamMaintainers" type="strings">
+    </meta>
+    <meta name="outputsToInstall" type="strings">
+      <string value="out" />
+    </meta>
+    <meta name="platforms" type="strings">
+      <string value="x86_64-linux" />
+      <string value="aarch64-darwin" />
+      <string value="aarch64-linux" />
+      <string value="i686-cygwin" />
+      <string value="x86_64-cygwin" />
+      <string value="i686-freebsd" />
+      <string value="x86_64-freebsd" />
+      <string value="aarch64-freebsd" />
+      <string value="aarch64-genode" />
+      <string value="i686-genode" />
+      <string value="x86_64-genode" />
+      <string value="x86_64-solaris" />
+      <string value="javascript-ghcjs" />
+      <string value="arc-linux" />
+      <string value="armv5tel-linux" />
+      <string value="armv6l-linux" />
+      <string value="armv7a-linux" />
+      <string value="armv7l-linux" />
+      <string value="i686-linux" />
+      <string value="loongarch64-linux" />
+      <string value="m68k-linux" />
+      <string value="sh4-linux" />
+      <string value="microblaze-linux" />
+      <string value="microblazeel-linux" />
+      <string value="mips-linux" />
+      <string value="mips64-linux" />
+      <string value="mips64el-linux" />
+      <string value="mipsel-linux" />
+      <string value="powerpc-linux" />
+      <string value="powerpc64-linux" />
+      <string value="powerpc64le-linux" />
+      <string value="riscv32-linux" />
+      <string value="riscv64-linux" />
+      <string value="s390-linux" />
+      <string value="s390x-linux" />
+      <string value="mmix-mmixware" />
+      <string value="aarch64-netbsd" />
+      <string value="armv6l-netbsd" />
+      <string value="armv7a-netbsd" />
+      <string value="armv7l-netbsd" />
+      <string value="i686-netbsd" />
+      <string value="m68k-netbsd" />
+      <string value="mipsel-netbsd" />
+      <string value="powerpc-netbsd" />
+      <string value="riscv32-netbsd" />
+      <string value="riscv64-netbsd" />
+      <string value="x86_64-netbsd" />
+      <string value="aarch64_be-none" />
+      <string value="aarch64-none" />
+      <string value="arm-none" />
+      <string value="armv6l-none" />
+      <string value="avr-none" />
+      <string value="i686-none" />
+      <string value="microblaze-none" />
+      <string value="microblazeel-none" />
+      <string value="mips-none" />
+      <string value="mips64-none" />
+      <string value="msp430-none" />
+      <string value="or1k-none" />
+      <string value="m68k-none" />
+      <string value="powerpc-none" />
+      <string value="powerpcle-none" />
+      <string value="riscv32-none" />
+      <string value="riscv64-none" />
+      <string value="rx-none" />
+      <string value="s390-none" />
+      <string value="s390x-none" />
+      <string value="vc4-none" />
+      <string value="x86_64-none" />
+      <string value="i686-openbsd" />
+      <string value="x86_64-openbsd" />
+      <string value="x86_64-redox" />
+      <string value="wasm64-wasip1" />
+      <string value="wasm32-wasip1" />
+      <string value="aarch64-windows" />
+      <string value="arm64ec-windows" />
+      <string value="x86_64-windows" />
+      <string value="i686-windows" />
+      <string value="aarch64-uefi" />
+      <string value="x86_64-uefi" />
+    </meta>
+    <meta name="position" type="string" value="/home/runner/work/arabybot-python/arabybot-python/ab/pkgs/franco-arabic/default.nix:32" />
+    <meta name="problems" type="strings">
+    </meta>
+    <meta name="unfree" type="bool" value="false" />
+    <meta name="unsupported" type="bool" value="false" />
+  </item>
+  <item attrPath="nagios-whatsapp" drvPath="/nix/store/w0axljcbn6nq7kmysydal6s89b0k8rr2-nagios-whatsapp-1.0.0.drv" name="nagios-whatsapp-1.0.0" outputName="out" pname="nagios-whatsapp" system="x86_64-linux" version="1.0.0">
+    <output name="out" />
+    <meta name="available" type="bool" value="true" />
+    <meta name="broken" type="bool" value="false" />
+    <meta name="changelog" type="string" value="https://github.com/arabybot/nagios-whatsapp/blob/1.0.0/CHANGELOG.md" />
+    <meta name="description" type="string" value="Sends notifications of Nagios, Naemon and Icinga to WhatsApp through ArabyBot" />
+    <meta name="homepage" type="string" value="https://arabybot.com/integrations/nagios?lang=en" />
+    <meta name="identifiers" type="strings">
+    </meta>
+    <meta name="insecure" type="bool" value="false" />
+    <meta name="license" type="strings">
+      <string type="url" value="https://spdx.org/licenses/MIT.html" />
+      <string type="licenseType" value="simple" />
+      <string type="shortName" value="mit" />
+      <string type="fullName" value="MIT License" />
+      <string type="spdxId" value="MIT" />
+    </meta>
+    <meta name="mainProgram" type="string" value="notify_whatsapp" />
+    <meta name="maintainers" type="strings">
+    </meta>
+    <meta name="name" type="string" value="nagios-whatsapp-1.0.0" />
+    <meta name="nonTeamMaintainers" type="strings">
+    </meta>
+    <meta name="outputsToInstall" type="strings">
+      <string value="out" />
+    </meta>
+    <meta name="platforms" type="strings">
+      <string value="x86_64-linux" />
+      <string value="aarch64-darwin" />
+      <string value="aarch64-linux" />
+      <string value="i686-cygwin" />
+      <string value="x86_64-cygwin" />
+      <string value="i686-freebsd" />
+      <string value="x86_64-freebsd" />
+      <string value="aarch64-freebsd" />
+      <string value="aarch64-genode" />
+      <string value="i686-genode" />
+      <string value="x86_64-genode" />
+      <string value="x86_64-solaris" />
+      <string value="javascript-ghcjs" />
+      <string value="arc-linux" />
+      <string value="armv5tel-linux" />
+      <string value="armv6l-linux" />
+      <string value="armv7a-linux" />
+      <string value="armv7l-linux" />
+      <string value="i686-linux" />
+      <string value="loongarch64-linux" />
+      <string value="m68k-linux" />
+      <string value="sh4-linux" />
+      <string value="microblaze-linux" />
+      <string value="microblazeel-linux" />
+      <string value="mips-linux" />
+      <string value="mips64-linux" />
+      <string value="mips64el-linux" />
+      <string value="mipsel-linux" />
+      <string value="powerpc-linux" />
+      <string value="powerpc64-linux" />
+      <string value="powerpc64le-linux" />
+      <string value="riscv32-linux" />
+      <string value="riscv64-linux" />
+      <string value="s390-linux" />
+      <string value="s390x-linux" />
+      <string value="mmix-mmixware" />
+      <string value="aarch64-netbsd" />
+      <string value="armv6l-netbsd" />
+      <string value="armv7a-netbsd" />
+      <string value="armv7l-netbsd" />
+      <string value="i686-netbsd" />
+      <string value="m68k-netbsd" />
+      <string value="mipsel-netbsd" />
+      <string value="powerpc-netbsd" />
+      <string value="riscv32-netbsd" />
+      <string value="riscv64-netbsd" />
+      <string value="x86_64-netbsd" />
+      <string value="aarch64_be-none" />
+      <string value="aarch64-none" />
+      <string value="arm-none" />
+      <string value="armv6l-none" />
+      <string value="avr-none" />
+      <string value="i686-none" />
+      <string value="microblaze-none" />
+      <string value="microblazeel-none" />
+      <string value="mips-none" />
+      <string value="mips64-none" />
+      <string value="msp430-none" />
+      <string value="or1k-none" />
+      <string value="m68k-none" />
+      <string value="powerpc-none" />
+      <string value="powerpcle-none" />
+      <string value="riscv32-none" />
+      <string value="riscv64-none" />
+      <string value="rx-none" />
+      <string value="s390-none" />
+      <string value="s390x-none" />
+      <string value="vc4-none" />
+      <string value="x86_64-none" />
+      <string value="i686-openbsd" />
+      <string value="x86_64-openbsd" />
+      <string value="x86_64-redox" />
+      <string value="wasm64-wasip1" />
+      <string value="wasm32-wasip1" />
+      <string value="aarch64-windows" />
+      <string value="arm64ec-windows" />
+      <string value="x86_64-windows" />
+      <string value="i686-windows" />
+      <string value="aarch64-uefi" />
+      <string value="x86_64-uefi" />
+    </meta>
+    <meta name="position" type="string" value="/home/runner/work/arabybot-python/arabybot-python/ab/pkgs/nagios-whatsapp/default.nix:32" />
+    <meta name="problems" type="strings">
+    </meta>
+    <meta name="unfree" type="bool" value="false" />
+    <meta name="unsupported" type="bool" value="false" />
+  </item>
+  <item attrPath="arabybot-python" drvPath="/nix/store/prcgyhs1kkp2a0q1lidcdlmp2bk318wz-python3.14-arabybot-1.0.0.drv" name="python3.14-arabybot-1.0.0" outputName="out" pname="python3.14-arabybot" system="x86_64-linux" version="1.0.0">
+    <output name="dist" />
+    <output name="out" />
+    <meta name="available" type="bool" value="true" />
+    <meta name="broken" type="bool" value="false" />
+    <meta name="description" type="string" value="Python client of ArabyBot: WhatsApp messages, templates, verification codes and the store API" />
+    <meta name="homepage" type="string" value="https://arabybot.com/developers?lang=en" />
+    <meta name="identifiers" type="strings">
+    </meta>
+    <meta name="insecure" type="bool" value="false" />
+    <meta name="isBuildPythonPackage" type="strings">
+      <string value="x86_64-linux" />
+      <string value="aarch64-linux" />
+      <string value="arc-linux" />
+      <string value="armv5tel-linux" />
+      <string value="armv6l-linux" />
+      <string value="armv7a-linux" />
+      <string value="armv7l-linux" />
+      <string value="i686-linux" />
+      <string value="loongarch64-linux" />
+      <string value="m68k-linux" />
+      <string value="sh4-linux" />
+      <string value="microblaze-linux" />
+      <string value="microblazeel-linux" />
+      <string value="mips-linux" />
+      <string value="mips64-linux" />
+      <string value="mips64el-linux" />
+      <string value="mipsel-linux" />
+      <string value="powerpc-linux" />
+      <string value="powerpc64-linux" />
+      <string value="powerpc64le-linux" />
+      <string value="riscv32-linux" />
+      <string value="riscv64-linux" />
+      <string value="s390-linux" />
+      <string value="s390x-linux" />
+      <string value="aarch64-darwin" />
+      <string value="aarch64-windows" />
+      <string value="arm64ec-windows" />
+      <string value="x86_64-windows" />
+      <string value="i686-windows" />
+      <string value="i686-freebsd" />
+      <string value="x86_64-freebsd" />
+      <string value="aarch64-freebsd" />
+    </meta>
+    <meta name="license" type="strings">
+      <string type="url" value="https://spdx.org/licenses/MIT.html" />
+      <string type="licenseType" value="simple" />
+      <string type="shortName" value="mit" />
+      <string type="fullName" value="MIT License" />
+      <string type="spdxId" value="MIT" />
+    </meta>
+    <meta name="maintainers" type="strings">
+    </meta>
+    <meta name="name" type="string" value="python3.14-arabybot-1.0.0" />
+    <meta name="nonTeamMaintainers" type="strings">
+    </meta>
+    <meta name="outputsToInstall" type="strings">
+      <string value="out" />
+    </meta>
+    <meta name="platforms" type="strings">
+      <string value="x86_64-linux" />
+      <string value="aarch64-linux" />
+      <string value="arc-linux" />
+      <string value="armv5tel-linux" />
+      <string value="armv6l-linux" />
+      <string value="armv7a-linux" />
+      <string value="armv7l-linux" />
+      <string value="i686-linux" />
+      <string value="loongarch64-linux" />
+      <string value="m68k-linux" />
+      <string value="sh4-linux" />
+      <string value="microblaze-linux" />
+      <string value="microblazeel-linux" />
+      <string value="mips-linux" />
+      <string value="mips64-linux" />
+      <string value="mips64el-linux" />
+      <string value="mipsel-linux" />
+      <string value="powerpc-linux" />
+      <string value="powerpc64-linux" />
+      <string value="powerpc64le-linux" />
+      <string value="riscv32-linux" />
+      <string value="riscv64-linux" />
+      <string value="s390-linux" />
+      <string value="s390x-linux" />
+      <string value="aarch64-darwin" />
+      <string value="aarch64-windows" />
+      <string value="arm64ec-windows" />
+      <string value="x86_64-windows" />
+      <string value="i686-windows" />
+      <string value="i686-freebsd" />
+      <string value="x86_64-freebsd" />
+      <string value="aarch64-freebsd" />
+    </meta>
+    <meta name="position" type="string" value="/home/runner/work/arabybot-python/arabybot-python/ab/pkgs/arabybot-python/default.nix:20" />
+    <meta name="problems" type="strings">
+    </meta>
+    <meta name="unfree" type="bool" value="false" />
+    <meta name="unsupported" type="bool" value="false" />
+  </item>
+  <item attrPath="django-arabic-search" drvPath="/nix/store/9ij4rs82mdg7mjr1yxb7xdmkzliwhqqh-python3.14-django-arabic-search-1.0.1.drv" name="python3.14-django-arabic-search-1.0.1" outputName="out" pname="python3.14-django-arabic-search" system="x86_64-linux" version="1.0.1">
+    <output name="dist" />
+    <output name="out" />
+    <meta name="available" type="bool" value="true" />
+    <meta name="broken" type="bool" value="false" />
+    <meta name="description" type="string" value="Arabic search for Django: a lookup that finds one spelling when somebody types another" />
+    <meta name="homepage" type="string" value="https://arabybot.com/guides/arabic-search-django" />
+    <meta name="identifiers" type="strings">
+    </meta>
+    <meta name="insecure" type="bool" value="false" />
+    <meta name="isBuildPythonPackage" type="strings">
+      <string value="x86_64-linux" />
+      <string value="aarch64-linux" />
+      <string value="arc-linux" />
+      <string value="armv5tel-linux" />
+      <string value="armv6l-linux" />
+      <string value="armv7a-linux" />
+      <string value="armv7l-linux" />
+      <string value="i686-linux" />
+      <string value="loongarch64-linux" />
+      <string value="m68k-linux" />
+      <string value="sh4-linux" />
+      <string value="microblaze-linux" />
+      <string value="microblazeel-linux" />
+      <string value="mips-linux" />
+      <string value="mips64-linux" />
+      <string value="mips64el-linux" />
+      <string value="mipsel-linux" />
+      <string value="powerpc-linux" />
+      <string value="powerpc64-linux" />
+      <string value="powerpc64le-linux" />
+      <string value="riscv32-linux" />
+      <string value="riscv64-linux" />
+      <string value="s390-linux" />
+      <string value="s390x-linux" />
+      <string value="aarch64-darwin" />
+      <string value="aarch64-windows" />
+      <string value="arm64ec-windows" />
+      <string value="x86_64-windows" />
+      <string value="i686-windows" />
+      <string value="i686-freebsd" />
+      <string value="x86_64-freebsd" />
+      <string value="aarch64-freebsd" />
+    </meta>
+    <meta name="license" type="strings">
+      <string type="url" value="https://spdx.org/licenses/MIT.html" />
+      <string type="licenseType" value="simple" />
+      <string type="shortName" value="mit" />
+      <string type="fullName" value="MIT License" />
+      <string type="spdxId" value="MIT" />
+    </meta>
+    <meta name="maintainers" type="strings">
+    </meta>
+    <meta name="name" type="string" value="python3.14-django-arabic-search-1.0.1" />
+    <meta name="nonTeamMaintainers" type="strings">
+    </meta>
+    <meta name="outputsToInstall" type="strings">
+      <string value="out" />
+    </meta>
+    <meta name="platforms" type="strings">
+      <string value="x86_64-linux" />
+      <string value="aarch64-linux" />
+      <string value="arc-linux" />
+      <string value="armv5tel-linux" />
+      <string value="armv6l-linux" />
+      <string value="armv7a-linux" />
+      <string value="armv7l-linux" />
+      <string value="i686-linux" />
+      <string value="loongarch64-linux" />
+      <string value="m68k-linux" />
+      <string value="sh4-linux" />
+      <string value="microblaze-linux" />
+      <string value="microblazeel-linux" />
+      <string value="mips-linux" />
+      <string value="mips64-linux" />
+      <string value="mips64el-linux" />
+      <string value="mipsel-linux" />
+      <string value="powerpc-linux" />
+      <string value="powerpc64-linux" />
+      <string value="powerpc64le-linux" />
+      <string value="riscv32-linux" />
+      <string value="riscv64-linux" />
+      <string value="s390-linux" />
+      <string value="s390x-linux" />
+      <string value="aarch64-darwin" />
+      <string value="aarch64-windows" />
+      <string value="arm64ec-windows" />
+      <string value="x86_64-windows" />
+      <string value="i686-windows" />
+      <string value="i686-freebsd" />
+      <string value="x86_64-freebsd" />
+      <string value="aarch64-freebsd" />
+    </meta>
+    <meta name="position" type="string" value="/home/runner/work/arabybot-python/arabybot-python/ab/pkgs/django-arabic-search/default.nix:22" />
+    <meta name="problems" type="strings">
+    </meta>
+    <meta name="unfree" type="bool" value="false" />
+    <meta name="unsupported" type="bool" value="false" />
+  </item>
+</items>

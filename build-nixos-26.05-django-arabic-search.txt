@@ -1,0 +1,220 @@
+this derivation will be built:
+  /nix/store/z06zydsgwqvm6sshdhy9w2m8pwvifzx2-python3.13-django-arabic-search-1.0.1.drv
+these 6 paths will be fetched (5.3 MiB download, 39.1 MiB unpacked):
+  /nix/store/8hlz7clw7mrg6i3rkm0wfyyr3q0vdhzx-python-relax-deps-hook
+  /nix/store/av8bw21zbxg791yy98fkaifbisl2f7x7-python3.13-asgiref-3.11.1
+  /nix/store/3w4jmi0m5jc1r31z6r42z2zcfjkm2lgm-python3.13-django-5.2.19
+  /nix/store/rxmkm2p1dr977dmb8j444qxqn1zqbqz4-python3.13-sqlparse-0.5.5
+  /nix/store/j7nxdynnzlxg4aipi9qy9crvg3ijira6-python3.13-typing-extensions-4.16.0
+  /nix/store/74zvqnz3cxdnbqlhakl5xlixs7cb5pjj-python3.13-tzdata-2026.2
+copying path '/nix/store/8hlz7clw7mrg6i3rkm0wfyyr3q0vdhzx-python-relax-deps-hook' from 'https://cache.nixos.org'...
+copying path '/nix/store/rxmkm2p1dr977dmb8j444qxqn1zqbqz4-python3.13-sqlparse-0.5.5' from 'https://cache.nixos.org'...
+copying path '/nix/store/74zvqnz3cxdnbqlhakl5xlixs7cb5pjj-python3.13-tzdata-2026.2' from 'https://cache.nixos.org'...
+copying path '/nix/store/j7nxdynnzlxg4aipi9qy9crvg3ijira6-python3.13-typing-extensions-4.16.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/av8bw21zbxg791yy98fkaifbisl2f7x7-python3.13-asgiref-3.11.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/3w4jmi0m5jc1r31z6r42z2zcfjkm2lgm-python3.13-django-5.2.19' from 'https://cache.nixos.org'...
+building '/nix/store/z06zydsgwqvm6sshdhy9w2m8pwvifzx2-python3.13-django-arabic-search-1.0.1.drv'...
+Sourcing python-remove-tests-dir-hook
+Sourcing python-catch-conflicts-hook.sh
+Sourcing python-remove-bin-bytecode-hook.sh
+Sourcing pypa-build-hook
+Using pypaBuildPhase
+Sourcing python-runtime-deps-check-hook
+Using pythonRuntimeDepsCheckHook
+Sourcing pypa-install-hook
+Using pypaInstallPhase
+Sourcing python-imports-check-hook.sh
+Using pythonImportsCheckPhase
+Sourcing python-namespaces-hook
+Sourcing python-catch-conflicts-hook.sh
+Running phase: unpackPhase
+unpacking source archive /nix/store/csnr297355rljx52k66bjkf3kaid7cxj-source
+source root is source
+setting SOURCE_DATE_EPOCH to timestamp 315619200 of file "source/tests/urls.py"
+Running phase: patchPhase
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+no configure script, doing nothing
+Running phase: buildPhase
+Executing pypaBuildPhase
+Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
+/nix/store/nl55djxkvjg5rmwp6m2x4hhxal6498nf-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: SetuptoolsDeprecationWarning: `project.license` as a TOML table is deprecated
+!!
+
+        ********************************************************************************
+        Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+
+        This deprecation is overdue, please update your project and remove deprecated
+        calls to avoid build errors in the future.
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  corresp(dist, value, root_dir)
+/nix/store/nl55djxkvjg5rmwp6m2x4hhxal6498nf-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/config/_apply_pyprojecttoml.py:61: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: MIT License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  dist._finalize_license_expression()
+/nix/store/nl55djxkvjg5rmwp6m2x4hhxal6498nf-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: MIT License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  self._finalize_license_expression()
+running egg_info
+creating src/django_arabic_search.egg-info
+writing src/django_arabic_search.egg-info/PKG-INFO
+writing dependency_links to src/django_arabic_search.egg-info/dependency_links.txt
+writing requirements to src/django_arabic_search.egg-info/requires.txt
+writing top-level names to src/django_arabic_search.egg-info/top_level.txt
+writing manifest file 'src/django_arabic_search.egg-info/SOURCES.txt'
+reading manifest file 'src/django_arabic_search.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'src/django_arabic_search.egg-info/SOURCES.txt'
+* Building wheel...
+/nix/store/nl55djxkvjg5rmwp6m2x4hhxal6498nf-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: SetuptoolsDeprecationWarning: `project.license` as a TOML table is deprecated
+!!
+
+        ********************************************************************************
+        Please use a simple string containing a SPDX expression for `project.license`. You can also use `project.license-files`. (Both options available on setuptools>=77.0.0).
+
+        This deprecation is overdue, please update your project and remove deprecated
+        calls to avoid build errors in the future.
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  corresp(dist, value, root_dir)
+/nix/store/nl55djxkvjg5rmwp6m2x4hhxal6498nf-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/config/_apply_pyprojecttoml.py:61: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: MIT License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  dist._finalize_license_expression()
+/nix/store/nl55djxkvjg5rmwp6m2x4hhxal6498nf-python3.13-setuptools-80.10.1/lib/python3.13/site-packages/setuptools/dist.py:765: SetuptoolsDeprecationWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: MIT License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  self._finalize_license_expression()
+running bdist_wheel
+running build
+running build_py
+creating build/lib/arabic_search
+copying src/arabic_search/text.py -> build/lib/arabic_search
+copying src/arabic_search/__init__.py -> build/lib/arabic_search
+copying src/arabic_search/apps.py -> build/lib/arabic_search
+copying src/arabic_search/sql.py -> build/lib/arabic_search
+copying src/arabic_search/lookups.py -> build/lib/arabic_search
+creating build/lib/arabic_search/migrations
+copying src/arabic_search/migrations/__init__.py -> build/lib/arabic_search/migrations
+copying src/arabic_search/migrations/0001_initial.py -> build/lib/arabic_search/migrations
+running egg_info
+writing src/django_arabic_search.egg-info/PKG-INFO
+writing dependency_links to src/django_arabic_search.egg-info/dependency_links.txt
+writing requirements to src/django_arabic_search.egg-info/requires.txt
+writing top-level names to src/django_arabic_search.egg-info/top_level.txt
+reading manifest file 'src/django_arabic_search.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'src/django_arabic_search.egg-info/SOURCES.txt'
+installing to build/bdist.linux-x86_64/wheel
+running install
+running install_lib
+creating build/bdist.linux-x86_64/wheel
+creating build/bdist.linux-x86_64/wheel/arabic_search
+copying build/lib/arabic_search/text.py -> build/bdist.linux-x86_64/wheel/./arabic_search
+copying build/lib/arabic_search/__init__.py -> build/bdist.linux-x86_64/wheel/./arabic_search
+copying build/lib/arabic_search/apps.py -> build/bdist.linux-x86_64/wheel/./arabic_search
+copying build/lib/arabic_search/sql.py -> build/bdist.linux-x86_64/wheel/./arabic_search
+creating build/bdist.linux-x86_64/wheel/arabic_search/migrations
+copying build/lib/arabic_search/migrations/__init__.py -> build/bdist.linux-x86_64/wheel/./arabic_search/migrations
+copying build/lib/arabic_search/migrations/0001_initial.py -> build/bdist.linux-x86_64/wheel/./arabic_search/migrations
+copying build/lib/arabic_search/lookups.py -> build/bdist.linux-x86_64/wheel/./arabic_search
+running install_egg_info
+Copying src/django_arabic_search.egg-info to build/bdist.linux-x86_64/wheel/./django_arabic_search-1.0.1-py3.13.egg-info
+running install_scripts
+creating build/bdist.linux-x86_64/wheel/django_arabic_search-1.0.1.dist-info/WHEEL
+creating '/build/source/dist/.tmp-a5oh6pl9/django_arabic_search-1.0.1-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+adding 'arabic_search/__init__.py'
+adding 'arabic_search/apps.py'
+adding 'arabic_search/lookups.py'
+adding 'arabic_search/sql.py'
+adding 'arabic_search/text.py'
+adding 'arabic_search/migrations/0001_initial.py'
+adding 'arabic_search/migrations/__init__.py'
+adding 'django_arabic_search-1.0.1.dist-info/licenses/LICENSE'
+adding 'django_arabic_search-1.0.1.dist-info/METADATA'
+adding 'django_arabic_search-1.0.1.dist-info/WHEEL'
+adding 'django_arabic_search-1.0.1.dist-info/top_level.txt'
+adding 'django_arabic_search-1.0.1.dist-info/RECORD'
+removing build/bdist.linux-x86_64/wheel
+Successfully built django_arabic_search-1.0.1-py3-none-any.whl
+Finished creating a wheel...
+/build/source/dist /build/source
+Unpacking to: unpacked/django_arabic_search-1.0.1...OK
+Repacking wheel as ./django_arabic_search-1.0.1-py3-none-any.whl...OK
+/build/source
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for django_arabic_search-1.0.1-py3-none-any.whl
+Finished executing pythonRuntimeDepsCheck
+Running phase: installPhase
+Executing pypaInstallPhase
+Successfully installed django_arabic_search-1.0.1-py3-none-any.whl
+Finished executing pypaInstallPhase
+Running phase: pythonOutputDistPhase
+Executing pythonOutputDistPhase
+Finished executing pythonOutputDistPhase
+Running phase: fixupPhase
+shrinking RPATHs of ELF executables and libraries in /nix/store/s91c1vgi94vh8z4gg9qdwb0ya2xm0vh0-python3.13-django-arabic-search-1.0.1
+checking for references to /build/ in /nix/store/s91c1vgi94vh8z4gg9qdwb0ya2xm0vh0-python3.13-django-arabic-search-1.0.1...
+patching script interpreter paths in /nix/store/s91c1vgi94vh8z4gg9qdwb0ya2xm0vh0-python3.13-django-arabic-search-1.0.1
+stripping (with command strip and flags -S -p) in  /nix/store/s91c1vgi94vh8z4gg9qdwb0ya2xm0vh0-python3.13-django-arabic-search-1.0.1/lib
+shrinking RPATHs of ELF executables and libraries in /nix/store/9c4q086y8l24p29ib0wy5hp122v8m9gl-python3.13-django-arabic-search-1.0.1-dist
+checking for references to /build/ in /nix/store/9c4q086y8l24p29ib0wy5hp122v8m9gl-python3.13-django-arabic-search-1.0.1-dist...
+patching script interpreter paths in /nix/store/9c4q086y8l24p29ib0wy5hp122v8m9gl-python3.13-django-arabic-search-1.0.1-dist
+Executing pythonRemoveTestsDir
+Finished executing pythonRemoveTestsDir
+Running phase: installCheckPhase
+no Makefile or custom installCheckPhase, doing nothing
+Running phase: pythonCatchConflictsPhase
+Running phase: pythonRemoveBinBytecodePhase
+Running phase: pythonImportsCheckPhase
+Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: arabic_search
+/nix/store/s91c1vgi94vh8z4gg9qdwb0ya2xm0vh0-python3.13-django-arabic-search-1.0.1

@@ -1,0 +1,36 @@
+these 2 derivations will be built:
+  /nix/store/fyl9wkirkyf20jlr19sf53qh3pkw2f73-source.drv
+  /nix/store/w0axljcbn6nq7kmysydal6s89b0k8rr2-nagios-whatsapp-1.0.0.drv
+building '/nix/store/fyl9wkirkyf20jlr19sf53qh3pkw2f73-source.drv'...
+
+trying https://github.com/arabybot/nagios-whatsapp/archive/1.0.0.tar.gz
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+
+  0      0   0      0   0      0      0      0                              0
+100  12374   0  12374   0      0  38009      0                              0
+100  12374   0  12374   0      0  38006      0                              0
+100  12374   0  12374   0      0  38005      0                              0
+unpacking source archive /build/download.tar.gz
+building '/nix/store/w0axljcbn6nq7kmysydal6s89b0k8rr2-nagios-whatsapp-1.0.0.drv'...
+Running phase: unpackPhase
+unpacking source archive /nix/store/wx3gga102ca35hcrg3f85cgrg66f6jjg-source
+source root is source
+Running phase: patchPhase
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+no configure script, doing nothing
+Running phase: buildPhase
+no Makefile or custom buildPhase, doing nothing
+Running phase: installPhase
+Running phase: fixupPhase
+shrinking RPATHs of ELF executables and libraries in /nix/store/wzq81ib1fqjy8awv5h41w8a56dwaxxhc-nagios-whatsapp-1.0.0
+checking for references to /build/ in /nix/store/wzq81ib1fqjy8awv5h41w8a56dwaxxhc-nagios-whatsapp-1.0.0...
+patching script interpreter paths in /nix/store/wzq81ib1fqjy8awv5h41w8a56dwaxxhc-nagios-whatsapp-1.0.0
+/nix/store/wzq81ib1fqjy8awv5h41w8a56dwaxxhc-nagios-whatsapp-1.0.0/bin/notify_whatsapp: interpreter directive changed from "#!/usr/bin/env python3" to "/nix/store/m25558qh08q0f75xw8nkmffjhnrm55n6-python3-3.14.11/bin/python3"
+Running phase: installCheckPhase
+/nix/store/wzq81ib1fqjy8awv5h41w8a56dwaxxhc-nagios-whatsapp-1.0.0

@@ -1,0 +1,47 @@
+nixpkgs-unstable ab evaluation exit 0
+nixpkgs-unstable ab araby-pixel exit 0 
+nixpkgs-unstable ab arabybot-python exit 0 
+nixpkgs-unstable ab django-arabic-search exit 0 
+nixpkgs-unstable ab franco-arabic exit 0 
+nixpkgs-unstable ab nagios-whatsapp exit 0 
+nixpkgs-unstable ah evaluation exit 0
+nixpkgs-unstable ah check-cpanel exit 0 
+nixpkgs-unstable ah cpanel-exporter exit 0 
+nixpkgs-unstable ah dns-zone-check exit 0 
+nixpkgs-unstable ah rack-kufi exit 0 
+nixpkgs-unstable ah website-sbom exit 0 
+nixos-26.05 ab evaluation exit 0
+nixos-26.05 ab araby-pixel exit 0 
+nixos-26.05 ab arabybot-python exit 0 
+nixos-26.05 ab django-arabic-search exit 0 
+nixos-26.05 ab franco-arabic exit 0 
+nixos-26.05 ab nagios-whatsapp exit 0 
+nixos-26.05 ah evaluation exit 0
+nixos-26.05 ah check-cpanel exit 0 
+nixos-26.05 ah cpanel-exporter exit 0 
+nixos-26.05 ah dns-zone-check exit 0 
+nixos-26.05 ah rack-kufi exit 0 
+nixos-26.05 ah website-sbom exit 0 
+flake ab 0
+flake ah 0
+صباح الخير
+إزيك
+/home/runner/work/arabybot-python/arabybot-python/z.zone:4:6: warning: One name server is not enough: when it is down, the domain is down.
+/home/runner/work/arabybot-python/arabybot-python/z.zone:6:8: error: A name with a CNAME can have no other record, and this one also has A.
+/home/runner/work/arabybot-python/arabybot-python/z.zone:6:14: warning: a.example.com is not in this zone.
+website-sbom: writes an SPDX 2.3 document from what a website is made of
+
+  website-sbom [options] <file> [<file> ...]
+
+A file is a composer.lock, a package-lock.json, the output of "wp plugin list --format=csv", the text of
+/home/runner/work/arabybot-python/arabybot-python/../r-nixpkgs-unstable-araby-pixel/share/fonts/truetype:
+ArabyPixel-Regular.ttf
+
+/home/runner/work/arabybot-python/arabybot-python/../r-nixpkgs-unstable-araby-pixel/share/fonts/woff2:
+ArabyPixel-Regular.woff2
+
+/home/runner/work/arabybot-python/arabybot-python/../r-nixpkgs-unstable-rack-kufi/share/fonts/truetype:
+RackKufi-Regular.ttf
+
+/home/runner/work/arabybot-python/arabybot-python/../r-nixpkgs-unstable-rack-kufi/share/fonts/woff2:
+RackKufi-Regular.woff2

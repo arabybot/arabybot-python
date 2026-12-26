@@ -1,0 +1,141 @@
+these 2 derivations will be built:
+  /nix/store/gh9rzyalmdy0pi47f71smy89k001hbvv-source.drv
+  /nix/store/l4qa8qwb1lxvmi6r6m3sm1nclvqwfhnw-dns-zone-check-1.1.0.drv
+building '/nix/store/gh9rzyalmdy0pi47f71smy89k001hbvv-source.drv'...
+
+trying https://github.com/arabyhost/dns-zone-check/archive/1.1.0.tar.gz
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+
+  0      0   0      0   0      0      0      0                              0
+100  17772   0  17772   0      0  48456      0                              0
+100  17772   0  17772   0      0  48453      0                              0
+100  17772   0  17772   0      0  48451      0                              0
+unpacking source archive /build/download.tar.gz
+building '/nix/store/l4qa8qwb1lxvmi6r6m3sm1nclvqwfhnw-dns-zone-check-1.1.0.drv'...
+Sourcing python-remove-tests-dir-hook
+Sourcing python-catch-conflicts-hook.sh
+Sourcing python-remove-bin-bytecode-hook.sh
+Sourcing pypa-build-hook
+Using pypaBuildPhase
+Sourcing python-runtime-deps-check-hook
+Using pythonRuntimeDepsCheckHook
+Sourcing pypa-install-hook
+Using pypaInstallPhase
+Sourcing python-imports-check-hook.sh
+Using pythonImportsCheckPhase
+Sourcing python-metadata-check-hook.sh
+Using pythonMetadataCheckPhase
+Sourcing python-namespaces-hook
+Sourcing python-catch-conflicts-hook.sh
+Running phase: unpackPhase
+unpacking source archive /nix/store/0qnb37lx4hba7f4rn0kx045q04yqswc1-source
+source root is source
+setting SOURCE_DATE_EPOCH to timestamp 315619200 of file "source/zone_check.py"
+Running phase: patchPhase
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+no configure script, doing nothing
+Running phase: buildPhase
+Executing pypaBuildPhase
+Creating a wheel...
+pypa build flags: --no-isolation --outdir dist/ --wheel
+* Getting build dependencies for wheel...
+running egg_info
+creating dns_zone_check.egg-info
+writing dns_zone_check.egg-info/PKG-INFO
+writing dependency_links to dns_zone_check.egg-info/dependency_links.txt
+writing entry points to dns_zone_check.egg-info/entry_points.txt
+writing top-level names to dns_zone_check.egg-info/top_level.txt
+writing manifest file 'dns_zone_check.egg-info/SOURCES.txt'
+reading manifest file 'dns_zone_check.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'dns_zone_check.egg-info/SOURCES.txt'
+* Building wheel...
+running bdist_wheel
+running build
+running build_py
+creating build/lib/dnszone
+copying dnszone/__main__.py -> build/lib/dnszone
+copying dnszone/__init__.py -> build/lib/dnszone
+copying dnszone/checks.py -> build/lib/dnszone
+copying dnszone/parser.py -> build/lib/dnszone
+copying dnszone/mail.py -> build/lib/dnszone
+copying dnszone/sarif.py -> build/lib/dnszone
+running egg_info
+writing dns_zone_check.egg-info/PKG-INFO
+writing dependency_links to dns_zone_check.egg-info/dependency_links.txt
+writing entry points to dns_zone_check.egg-info/entry_points.txt
+writing top-level names to dns_zone_check.egg-info/top_level.txt
+reading manifest file 'dns_zone_check.egg-info/SOURCES.txt'
+adding license file 'LICENSE'
+writing manifest file 'dns_zone_check.egg-info/SOURCES.txt'
+installing to build/bdist.linux-x86_64/wheel
+running install
+running install_lib
+creating build/bdist.linux-x86_64/wheel
+creating build/bdist.linux-x86_64/wheel/dnszone
+copying build/lib/dnszone/__main__.py -> build/bdist.linux-x86_64/wheel/./dnszone
+copying build/lib/dnszone/__init__.py -> build/bdist.linux-x86_64/wheel/./dnszone
+copying build/lib/dnszone/checks.py -> build/bdist.linux-x86_64/wheel/./dnszone
+copying build/lib/dnszone/parser.py -> build/bdist.linux-x86_64/wheel/./dnszone
+copying build/lib/dnszone/mail.py -> build/bdist.linux-x86_64/wheel/./dnszone
+copying build/lib/dnszone/sarif.py -> build/bdist.linux-x86_64/wheel/./dnszone
+running install_egg_info
+Copying dns_zone_check.egg-info to build/bdist.linux-x86_64/wheel/./dns_zone_check-1.1.0-py3.14.egg-info
+running install_scripts
+creating build/bdist.linux-x86_64/wheel/dns_zone_check-1.1.0.dist-info/WHEEL
+creating '/build/source/dist/.tmp-n3tekcrf/dns_zone_check-1.1.0-py3-none-any.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+adding 'dns_zone_check-1.1.0.dist-info/licenses/LICENSE'
+adding 'dnszone/__init__.py'
+adding 'dnszone/__main__.py'
+adding 'dnszone/checks.py'
+adding 'dnszone/mail.py'
+adding 'dnszone/parser.py'
+adding 'dnszone/sarif.py'
+adding 'dns_zone_check-1.1.0.dist-info/METADATA'
+adding 'dns_zone_check-1.1.0.dist-info/WHEEL'
+adding 'dns_zone_check-1.1.0.dist-info/entry_points.txt'
+adding 'dns_zone_check-1.1.0.dist-info/top_level.txt'
+adding 'dns_zone_check-1.1.0.dist-info/RECORD'
+removing build/bdist.linux-x86_64/wheel
+Successfully built dns_zone_check-1.1.0-py3-none-any.whl
+Finished creating a wheel...
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for dns_zone_check-1.1.0-py3-none-any.whl
+Finished executing pythonRuntimeDepsCheck
+Running phase: installPhase
+Executing pypaInstallPhase
+Successfully installed dns_zone_check-1.1.0-py3-none-any.whl
+Finished executing pypaInstallPhase
+Running phase: pythonOutputDistPhase
+Executing pythonOutputDistPhase
+Finished executing pythonOutputDistPhase
+Running phase: fixupPhase
+shrinking RPATHs of ELF executables and libraries in /nix/store/4k0z05n0348aii9wyzqfz4qfv6xayll8-dns-zone-check-1.1.0-dist
+checking for references to /build/ in /nix/store/4k0z05n0348aii9wyzqfz4qfv6xayll8-dns-zone-check-1.1.0-dist...
+patching script interpreter paths in /nix/store/4k0z05n0348aii9wyzqfz4qfv6xayll8-dns-zone-check-1.1.0-dist
+shrinking RPATHs of ELF executables and libraries in /nix/store/2rzc7sp47i9rcdkyhy21nyfzp7klmrmz-dns-zone-check-1.1.0
+checking for references to /build/ in /nix/store/2rzc7sp47i9rcdkyhy21nyfzp7klmrmz-dns-zone-check-1.1.0...
+patching script interpreter paths in /nix/store/2rzc7sp47i9rcdkyhy21nyfzp7klmrmz-dns-zone-check-1.1.0
+stripping (with command strip and flags -S -p) in /nix/store/2rzc7sp47i9rcdkyhy21nyfzp7klmrmz-dns-zone-check-1.1.0/lib /nix/store/2rzc7sp47i9rcdkyhy21nyfzp7klmrmz-dns-zone-check-1.1.0/bin
+Rewriting #!/nix/store/m25558qh08q0f75xw8nkmffjhnrm55n6-python3-3.14.11/bin/python3.14 to #!/nix/store/m25558qh08q0f75xw8nkmffjhnrm55n6-python3-3.14.11
+wrapping `/nix/store/2rzc7sp47i9rcdkyhy21nyfzp7klmrmz-dns-zone-check-1.1.0/bin/dns-zone-check'...
+Executing pythonRemoveTestsDir
+Finished executing pythonRemoveTestsDir
+Running phase: installCheckPhase
+no Makefile or custom installCheckPhase, doing nothing
+Running phase: pythonCatchConflictsPhase
+Running phase: pythonRemoveBinBytecodePhase
+Running phase: pythonImportsCheckPhase
+Executing pythonImportsCheckPhase
+Check whether the following modules can be imported: dnszone
+Running phase: pythonMetadataCheckPhase
+Executing pythonMetadataCheckPhase
+/nix/store/2rzc7sp47i9rcdkyhy21nyfzp7klmrmz-dns-zone-check-1.1.0

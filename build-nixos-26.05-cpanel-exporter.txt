@@ -1,0 +1,28 @@
+this derivation will be built:
+  /nix/store/q367vwi7pqd12k3x5d0dvn1bkglzi82v-cpanel-exporter-1.0.0.drv
+these 2 paths will be fetched (59.4 MiB download, 217.5 MiB unpacked):
+  /nix/store/gh3yzw1pqfg8g8q6fmsqasrdb1gn5hvz-go-1.26.10
+  /nix/store/wrvmw7a3xidvny7n0za9dpxhfrln8c6m-iana-etc-20251215
+copying path '/nix/store/wrvmw7a3xidvny7n0za9dpxhfrln8c6m-iana-etc-20251215' from 'https://cache.nixos.org'...
+copying path '/nix/store/gh3yzw1pqfg8g8q6fmsqasrdb1gn5hvz-go-1.26.10' from 'https://cache.nixos.org'...
+building '/nix/store/q367vwi7pqd12k3x5d0dvn1bkglzi82v-cpanel-exporter-1.0.0.drv'...
+Running phase: unpackPhase
+unpacking source archive /nix/store/d7ra0gmjh46yrzcq8yz6vjp1ays2dgbx-source
+source root is source
+Running phase: patchPhase
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+Running phase: buildPhase
+Building subPackage .
+Building subPackage ./tests
+Running phase: checkPhase
+ok      github.com/arabyhost/cpanel_exporter    0.039s
+Running phase: installPhase
+Running phase: fixupPhase
+shrinking RPATHs of ELF executables and libraries in /nix/store/62474xnfh5707fypvp4pyhljn2z6k7j9-cpanel-exporter-1.0.0
+shrinking /nix/store/62474xnfh5707fypvp4pyhljn2z6k7j9-cpanel-exporter-1.0.0/bin/tests
+shrinking /nix/store/62474xnfh5707fypvp4pyhljn2z6k7j9-cpanel-exporter-1.0.0/bin/cpanel_exporter
+checking for references to /build/ in /nix/store/62474xnfh5707fypvp4pyhljn2z6k7j9-cpanel-exporter-1.0.0...
+patching script interpreter paths in /nix/store/62474xnfh5707fypvp4pyhljn2z6k7j9-cpanel-exporter-1.0.0
+stripping (with command strip and flags -S -p) in  /nix/store/62474xnfh5707fypvp4pyhljn2z6k7j9-cpanel-exporter-1.0.0/bin
+/nix/store/62474xnfh5707fypvp4pyhljn2z6k7j9-cpanel-exporter-1.0.0

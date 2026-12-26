@@ -1,0 +1,20 @@
+this derivation will be built:
+  /nix/store/bijp7r523rr3k7ibqljfhk31148xqvl6-check-cpanel-1.0.0.drv
+building '/nix/store/bijp7r523rr3k7ibqljfhk31148xqvl6-check-cpanel-1.0.0.drv'...
+Running phase: unpackPhase
+unpacking source archive /nix/store/bf95rq5s3z83y2iazijrcb3x65i4ypq0-source
+source root is source
+Running phase: patchPhase
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+no configure script, doing nothing
+Running phase: buildPhase
+no Makefile or custom buildPhase, doing nothing
+Running phase: installPhase
+Running phase: fixupPhase
+shrinking RPATHs of ELF executables and libraries in /nix/store/8xv6dd7j9z63bxc9c7n3z3sh7f0hwlzh-check-cpanel-1.0.0
+checking for references to /build/ in /nix/store/8xv6dd7j9z63bxc9c7n3z3sh7f0hwlzh-check-cpanel-1.0.0...
+patching script interpreter paths in /nix/store/8xv6dd7j9z63bxc9c7n3z3sh7f0hwlzh-check-cpanel-1.0.0
+/nix/store/8xv6dd7j9z63bxc9c7n3z3sh7f0hwlzh-check-cpanel-1.0.0/bin/check_cpanel: interpreter directive changed from "#!/usr/bin/env python3" to "/nix/store/9qkpw9669q6w9nl6bmh2k35nq76i52nf-python3-3.13.18/bin/python3"
+Running phase: installCheckPhase
+/nix/store/8xv6dd7j9z63bxc9c7n3z3sh7f0hwlzh-check-cpanel-1.0.0

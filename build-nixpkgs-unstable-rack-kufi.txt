@@ -1,0 +1,34 @@
+these 2 derivations will be built:
+  /nix/store/f3d5n6s72rdnj66lp6bc43h84lgs8609-source.drv
+  /nix/store/j83bwq9zdbns1qv6zbsjjph7nm8929qp-rack-kufi-1.000.drv
+building '/nix/store/f3d5n6s72rdnj66lp6bc43h84lgs8609-source.drv'...
+
+trying https://github.com/arabyhost/rack-kufi/archive/v1.000.tar.gz
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+
+  0      0   0      0   0      0      0      0                              0
+100  62903   0  62903   0      0 135.0k      0                              0
+100  62903   0  62903   0      0 135.0k      0                              0
+100  62903   0  62903   0      0 135.0k      0                              0
+unpacking source archive /build/download.tar.gz
+building '/nix/store/j83bwq9zdbns1qv6zbsjjph7nm8929qp-rack-kufi-1.000.drv'...
+Running phase: unpackPhase
+unpacking source archive /nix/store/hqnqa2r8dqa0z6h333c7dc3hdf2v9rsw-source
+source root is source
+Running phase: patchPhase
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+no configure script, doing nothing
+Running phase: buildPhase
+no Makefile or custom buildPhase, doing nothing
+Running phase: installPhase
+Running phase: fixupPhase
+shrinking RPATHs of ELF executables and libraries in /nix/store/wki52qm959qm751pnsvi2lq1i67x98id-rack-kufi-1.000
+checking for references to /build/ in /nix/store/wki52qm959qm751pnsvi2lq1i67x98id-rack-kufi-1.000...
+patching script interpreter paths in /nix/store/wki52qm959qm751pnsvi2lq1i67x98id-rack-kufi-1.000
+/nix/store/wki52qm959qm751pnsvi2lq1i67x98id-rack-kufi-1.000

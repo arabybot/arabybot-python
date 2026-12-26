@@ -1,0 +1,100 @@
+these 3 derivations will be built:
+  /nix/store/4yc588xrz9cq4fs669m3q6fydghw20k1-source.drv
+  /nix/store/01ybw3is8amd7dd6vqcyl5ww4iyb1f34-cpanel-exporter-1.0.0-go-modules.drv
+  /nix/store/0myl3xsggphifppd1cvfwrgn8cyw3gfh-cpanel-exporter-1.0.0.drv
+these 13 paths will be fetched (62.3 MiB download, 316.4 MiB unpacked):
+  /nix/store/zqahvyzhrx23zxra8zkrxcsx2c6i986i-curl-8.24.0
+  /nix/store/ggw33wm4hvymg7ixd0h6y88w0rjvypaz-gettext-1.0
+  /nix/store/vjdd0dv4vqw5cv8i1lq4srhb7vidfsdq-git-minimal-2.56.1
+  /nix/store/b68ap3lrflsjwqshb0y3g7i64a2mi8rp-go-1.27.5
+  /nix/store/f2cp0k3wqgiff3msyjkhi5q8qhs1szvj-iana-etc-20251215
+  /nix/store/d0a08smw7az6mbnrbcaywgb8hbnrsi8f-krb5-1.22.3-lib
+  /nix/store/wadkn8sfj8drp6jjwfidcqsbn3d7h0cz-libpsl-0.23.3
+  /nix/store/ps0r6qqgmckw3z8jnla2xcxiwmzpcg7r-libssh2-1.11.1
+  /nix/store/iqhj677hgz9ykzgs1908hjn47s4bq9mk-nghttp3-1.19.0
+  /nix/store/mx65rkhxkpfn8k1lbvaqsir2sxjy39fi-ngtcp2-1.26.0
+  /nix/store/26pphw33qzvs6yxxk4n85d61np4l5lxd-nss-cacert-3.131.1
+  /nix/store/vq63kl5i17bm42y18k4ksffapxv1k2b0-publicsuffix-list-0-unstable-2026-12-01
+  /nix/store/d10cmn9yknrjjk1l428qfs472181y5q6-zlib-ng-2.3.3
+building '/nix/store/4yc588xrz9cq4fs669m3q6fydghw20k1-source.drv'...
+copying path '/nix/store/f2cp0k3wqgiff3msyjkhi5q8qhs1szvj-iana-etc-20251215' from 'https://cache.nixos.org'...
+copying path '/nix/store/26pphw33qzvs6yxxk4n85d61np4l5lxd-nss-cacert-3.131.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/ggw33wm4hvymg7ixd0h6y88w0rjvypaz-gettext-1.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/d10cmn9yknrjjk1l428qfs472181y5q6-zlib-ng-2.3.3' from 'https://cache.nixos.org'...
+copying path '/nix/store/ps0r6qqgmckw3z8jnla2xcxiwmzpcg7r-libssh2-1.11.1' from 'https://cache.nixos.org'...
+copying path '/nix/store/d0a08smw7az6mbnrbcaywgb8hbnrsi8f-krb5-1.22.3-lib' from 'https://cache.nixos.org'...
+copying path '/nix/store/iqhj677hgz9ykzgs1908hjn47s4bq9mk-nghttp3-1.19.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/vq63kl5i17bm42y18k4ksffapxv1k2b0-publicsuffix-list-0-unstable-2026-12-01' from 'https://cache.nixos.org'...
+copying path '/nix/store/mx65rkhxkpfn8k1lbvaqsir2sxjy39fi-ngtcp2-1.26.0' from 'https://cache.nixos.org'...
+
+trying https://github.com/arabyhost/cpanel_exporter/archive/v1.0.0.tar.gz
+copying path '/nix/store/b68ap3lrflsjwqshb0y3g7i64a2mi8rp-go-1.27.5' from 'https://cache.nixos.org'...
+copying path '/nix/store/wadkn8sfj8drp6jjwfidcqsbn3d7h0cz-libpsl-0.23.3' from 'https://cache.nixos.org'...
+  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+                                 Dload  Upload  Total   Spent   Left   Speed
+
+copying path '/nix/store/zqahvyzhrx23zxra8zkrxcsx2c6i986i-curl-8.24.0' from 'https://cache.nixos.org'...
+copying path '/nix/store/vjdd0dv4vqw5cv8i1lq4srhb7vidfsdq-git-minimal-2.56.1' from 'https://cache.nixos.org'...
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+  0      0   0      0   0      0      0      0                              0
+
+  0      0   0      0   0      0      0      0                              0
+100  30067   0  30067   0      0  78729      0                              0
+100  30067   0  30067   0      0  78723      0                              0
+100  30067   0  30067   0      0  78720      0                              0
+unpacking source archive /build/download.tar.gz
+building '/nix/store/01ybw3is8amd7dd6vqcyl5ww4iyb1f34-cpanel-exporter-1.0.0-go-modules.drv'...
+Running phase: unpackPhase
+unpacking source archive /nix/store/d7ra0gmjh46yrzcq8yz6vjp1ays2dgbx-source
+source root is source
+Running phase: patchPhase
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+Running phase: buildPhase
+go: downloading github.com/alecthomas/kingpin/v2 v2.4.0
+go: downloading github.com/prometheus/client_golang v1.25.0
+go: downloading github.com/prometheus/common v0.74.0
+go: downloading github.com/prometheus/exporter-toolkit v0.21.0
+go: downloading go.yaml.in/yaml/v3 v3.0.6
+go: downloading github.com/alecthomas/units v0.0.0-20240927000941-0f3dac36c52b
+go: downloading github.com/xhit/go-str2duration/v2 v2.1.0
+go: downloading github.com/beorn7/perks v1.0.1
+go: downloading github.com/cespare/xxhash/v2 v2.3.0
+go: downloading github.com/prometheus/client_model v0.6.3
+go: downloading github.com/prometheus/procfs v0.22.0
+go: downloading golang.org/x/sys v0.50.0
+go: downloading google.golang.org/protobuf v1.36.12
+go: downloading github.com/kylelemons/godebug v1.1.0
+go: downloading github.com/coreos/go-systemd/v22 v22.7.0
+go: downloading github.com/mdlayher/vsock v1.4.0
+go: downloading go.yaml.in/yaml/v2 v2.4.5
+go: downloading golang.org/x/crypto v0.59.0
+go: downloading golang.org/x/sync v0.25.0
+go: downloading golang.org/x/time v0.16.0
+go: downloading github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822
+go: downloading github.com/pandatix/go-abnf v0.5.5
+go: downloading github.com/mdlayher/socket v0.8.0
+go: downloading golang.org/x/net v0.62.0
+Running phase: installPhase
+building '/nix/store/0myl3xsggphifppd1cvfwrgn8cyw3gfh-cpanel-exporter-1.0.0.drv'...
+Running phase: unpackPhase
+unpacking source archive /nix/store/d7ra0gmjh46yrzcq8yz6vjp1ays2dgbx-source
+source root is source
+Running phase: patchPhase
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+Running phase: buildPhase
+Building subPackage .
+Building subPackage ./tests
+Running phase: checkPhase
+ok      github.com/arabyhost/cpanel_exporter    0.042s
+Running phase: installPhase
+Running phase: fixupPhase
+shrinking RPATHs of ELF executables and libraries in /nix/store/j3p0srsyjmyi1lagx7rd214c7yw26sjw-cpanel-exporter-1.0.0
+shrinking /nix/store/j3p0srsyjmyi1lagx7rd214c7yw26sjw-cpanel-exporter-1.0.0/bin/tests
+shrinking /nix/store/j3p0srsyjmyi1lagx7rd214c7yw26sjw-cpanel-exporter-1.0.0/bin/cpanel_exporter
+checking for references to /build/ in /nix/store/j3p0srsyjmyi1lagx7rd214c7yw26sjw-cpanel-exporter-1.0.0...
+patching script interpreter paths in /nix/store/j3p0srsyjmyi1lagx7rd214c7yw26sjw-cpanel-exporter-1.0.0
+stripping (with command strip and flags -S -p) in /nix/store/j3p0srsyjmyi1lagx7rd214c7yw26sjw-cpanel-exporter-1.0.0/bin
+/nix/store/j3p0srsyjmyi1lagx7rd214c7yw26sjw-cpanel-exporter-1.0.0

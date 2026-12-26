@@ -1,0 +1,507 @@
+<?xml version='1.0' encoding='utf-8'?>
+<items>
+  <item attrPath="check-cpanel" drvPath="/nix/store/bijp7r523rr3k7ibqljfhk31148xqvl6-check-cpanel-1.0.0.drv" name="check-cpanel-1.0.0" outputName="out" pname="check-cpanel" system="x86_64-linux" version="1.0.0">
+    <output name="out" />
+    <meta name="available" type="bool" value="true" />
+    <meta name="broken" type="bool" value="false" />
+    <meta name="changelog" type="string" value="https://github.com/arabyhost/check_cpanel/blob/v1.0.0/CHANGELOG.md" />
+    <meta name="description" type="string" value="Nagios and Icinga plugin for one cPanel hosting account: disk, files, bandwidth, mailboxes and certificates" />
+    <meta name="homepage" type="string" value="https://arabyhost.com/en/guides/monitor-cpanel-account/" />
+    <meta name="identifiers" type="strings">
+    </meta>
+    <meta name="insecure" type="bool" value="false" />
+    <meta name="license" type="strings">
+      <string type="url" value="https://spdx.org/licenses/GPL-2.0-only.html" />
+      <string type="licenseType" value="simple" />
+      <string type="shortName" value="gpl2Only" />
+      <string type="fullName" value="GNU General Public License v2.0 only" />
+      <string type="spdxId" value="GPL-2.0-only" />
+    </meta>
+    <meta name="mainProgram" type="string" value="check_cpanel" />
+    <meta name="maintainers" type="strings">
+    </meta>
+    <meta name="name" type="string" value="check-cpanel-1.0.0" />
+    <meta name="nonTeamMaintainers" type="strings">
+    </meta>
+    <meta name="outputsToInstall" type="strings">
+      <string value="out" />
+    </meta>
+    <meta name="platforms" type="strings">
+      <string value="i686-cygwin" />
+      <string value="x86_64-cygwin" />
+      <string value="x86_64-darwin" />
+      <string value="aarch64-darwin" />
+      <string value="i686-freebsd" />
+      <string value="x86_64-freebsd" />
+      <string value="aarch64-freebsd" />
+      <string value="aarch64-genode" />
+      <string value="i686-genode" />
+      <string value="x86_64-genode" />
+      <string value="x86_64-solaris" />
+      <string value="javascript-ghcjs" />
+      <string value="aarch64-linux" />
+      <string value="arc-linux" />
+      <string value="armv5tel-linux" />
+      <string value="armv6l-linux" />
+      <string value="armv7a-linux" />
+      <string value="armv7l-linux" />
+      <string value="i686-linux" />
+      <string value="loongarch64-linux" />
+      <string value="m68k-linux" />
+      <string value="sh4-linux" />
+      <string value="microblaze-linux" />
+      <string value="microblazeel-linux" />
+      <string value="mips-linux" />
+      <string value="mips64-linux" />
+      <string value="mips64el-linux" />
+      <string value="mipsel-linux" />
+      <string value="powerpc-linux" />
+      <string value="powerpc64-linux" />
+      <string value="powerpc64le-linux" />
+      <string value="riscv32-linux" />
+      <string value="riscv64-linux" />
+      <string value="s390-linux" />
+      <string value="s390x-linux" />
+      <string value="x86_64-linux" />
+      <string value="mmix-mmixware" />
+      <string value="aarch64-netbsd" />
+      <string value="armv6l-netbsd" />
+      <string value="armv7a-netbsd" />
+      <string value="armv7l-netbsd" />
+      <string value="i686-netbsd" />
+      <string value="m68k-netbsd" />
+      <string value="mipsel-netbsd" />
+      <string value="powerpc-netbsd" />
+      <string value="riscv32-netbsd" />
+      <string value="riscv64-netbsd" />
+      <string value="x86_64-netbsd" />
+      <string value="aarch64_be-none" />
+      <string value="aarch64-none" />
+      <string value="arm-none" />
+      <string value="armv6l-none" />
+      <string value="avr-none" />
+      <string value="i686-none" />
+      <string value="microblaze-none" />
+      <string value="microblazeel-none" />
+      <string value="mips-none" />
+      <string value="mips64-none" />
+      <string value="msp430-none" />
+      <string value="or1k-none" />
+      <string value="m68k-none" />
+      <string value="powerpc-none" />
+      <string value="powerpcle-none" />
+      <string value="riscv32-none" />
+      <string value="riscv64-none" />
+      <string value="rx-none" />
+      <string value="s390-none" />
+      <string value="s390x-none" />
+      <string value="vc4-none" />
+      <string value="x86_64-none" />
+      <string value="i686-openbsd" />
+      <string value="x86_64-openbsd" />
+      <string value="x86_64-redox" />
+      <string value="wasm64-wasi" />
+      <string value="wasm32-wasi" />
+      <string value="aarch64-windows" />
+      <string value="x86_64-windows" />
+      <string value="i686-windows" />
+      <string value="aarch64-uefi" />
+      <string value="x86_64-uefi" />
+    </meta>
+    <meta name="position" type="string" value="/home/runner/work/arabybot-python/arabybot-python/ah/pkgs/check-cpanel/default.nix:32" />
+    <meta name="problems" type="strings">
+    </meta>
+    <meta name="unfree" type="bool" value="false" />
+    <meta name="unsupported" type="bool" value="false" />
+  </item>
+  <item attrPath="cpanel-exporter" drvPath="/nix/store/q367vwi7pqd12k3x5d0dvn1bkglzi82v-cpanel-exporter-1.0.0.drv" name="cpanel-exporter-1.0.0" outputName="out" pname="cpanel-exporter" system="x86_64-linux" version="1.0.0">
+    <output name="out" />
+    <meta name="available" type="bool" value="true" />
+    <meta name="broken" type="bool" value="false" />
+    <meta name="description" type="string" value="Prometheus exporter for cPanel hosting accounts" />
+    <meta name="homepage" type="string" value="https://arabyhost.com/en/guides/monitor-cpanel-account/" />
+    <meta name="identifiers" type="strings">
+    </meta>
+    <meta name="insecure" type="bool" value="false" />
+    <meta name="license" type="strings">
+      <string type="url" value="https://spdx.org/licenses/Apache-2.0.html" />
+      <string type="licenseType" value="simple" />
+      <string type="shortName" value="asl20" />
+      <string type="fullName" value="Apache License 2.0" />
+      <string type="spdxId" value="Apache-2.0" />
+    </meta>
+    <meta name="mainProgram" type="string" value="cpanel_exporter" />
+    <meta name="maintainers" type="strings">
+    </meta>
+    <meta name="name" type="string" value="cpanel-exporter-1.0.0" />
+    <meta name="nonTeamMaintainers" type="strings">
+    </meta>
+    <meta name="outputsToInstall" type="strings">
+      <string value="out" />
+    </meta>
+    <meta name="platforms" type="strings">
+      <string value="x86_64-darwin" />
+      <string value="aarch64-darwin" />
+      <string value="aarch64-linux" />
+      <string value="arc-linux" />
+      <string value="armv5tel-linux" />
+      <string value="armv6l-linux" />
+      <string value="armv7a-linux" />
+      <string value="armv7l-linux" />
+      <string value="i686-linux" />
+      <string value="loongarch64-linux" />
+      <string value="m68k-linux" />
+      <string value="sh4-linux" />
+      <string value="microblaze-linux" />
+      <string value="microblazeel-linux" />
+      <string value="mips-linux" />
+      <string value="mips64-linux" />
+      <string value="mips64el-linux" />
+      <string value="mipsel-linux" />
+      <string value="powerpc-linux" />
+      <string value="powerpc64-linux" />
+      <string value="powerpc64le-linux" />
+      <string value="riscv32-linux" />
+      <string value="riscv64-linux" />
+      <string value="s390-linux" />
+      <string value="s390x-linux" />
+      <string value="x86_64-linux" />
+      <string value="wasm64-wasi" />
+      <string value="wasm32-wasi" />
+      <string value="i686-freebsd" />
+      <string value="x86_64-freebsd" />
+      <string value="aarch64-freebsd" />
+    </meta>
+    <meta name="position" type="string" value="/home/runner/work/arabybot-python/arabybot-python/ah/pkgs/cpanel-exporter/default.nix:17" />
+    <meta name="problems" type="strings">
+    </meta>
+    <meta name="unfree" type="bool" value="false" />
+    <meta name="unsupported" type="bool" value="false" />
+  </item>
+  <item attrPath="dns-zone-check" drvPath="/nix/store/d8hhxz70xjk24zv62jjmcccr8n0pa3p8-dns-zone-check-1.1.0.drv" name="dns-zone-check-1.1.0" outputName="out" pname="dns-zone-check" system="x86_64-linux" version="1.1.0">
+    <output name="dist" />
+    <output name="out" />
+    <meta name="available" type="bool" value="true" />
+    <meta name="broken" type="bool" value="false" />
+    <meta name="description" type="string" value="Finds the mistakes in a DNS zone file before they are live: names, CNAME, MX, SPF, DKIM and DMARC" />
+    <meta name="homepage" type="string" value="https://arabyhost.com/en/tools/zone-file-checker/" />
+    <meta name="identifiers" type="strings">
+    </meta>
+    <meta name="insecure" type="bool" value="false" />
+    <meta name="isBuildPythonPackage" type="strings">
+      <string value="aarch64-linux" />
+      <string value="arc-linux" />
+      <string value="armv5tel-linux" />
+      <string value="armv6l-linux" />
+      <string value="armv7a-linux" />
+      <string value="armv7l-linux" />
+      <string value="i686-linux" />
+      <string value="loongarch64-linux" />
+      <string value="m68k-linux" />
+      <string value="sh4-linux" />
+      <string value="microblaze-linux" />
+      <string value="microblazeel-linux" />
+      <string value="mips-linux" />
+      <string value="mips64-linux" />
+      <string value="mips64el-linux" />
+      <string value="mipsel-linux" />
+      <string value="powerpc-linux" />
+      <string value="powerpc64-linux" />
+      <string value="powerpc64le-linux" />
+      <string value="riscv32-linux" />
+      <string value="riscv64-linux" />
+      <string value="s390-linux" />
+      <string value="s390x-linux" />
+      <string value="x86_64-linux" />
+      <string value="x86_64-darwin" />
+      <string value="aarch64-darwin" />
+      <string value="aarch64-windows" />
+      <string value="x86_64-windows" />
+      <string value="i686-windows" />
+      <string value="i686-freebsd" />
+      <string value="x86_64-freebsd" />
+      <string value="aarch64-freebsd" />
+    </meta>
+    <meta name="license" type="strings">
+      <string type="url" value="https://spdx.org/licenses/MIT.html" />
+      <string type="licenseType" value="simple" />
+      <string type="shortName" value="mit" />
+      <string type="fullName" value="MIT License" />
+      <string type="spdxId" value="MIT" />
+    </meta>
+    <meta name="mainProgram" type="string" value="dns-zone-check" />
+    <meta name="maintainers" type="strings">
+    </meta>
+    <meta name="name" type="string" value="dns-zone-check-1.1.0" />
+    <meta name="nonTeamMaintainers" type="strings">
+    </meta>
+    <meta name="outputsToInstall" type="strings">
+      <string value="out" />
+    </meta>
+    <meta name="platforms" type="strings">
+      <string value="aarch64-linux" />
+      <string value="arc-linux" />
+      <string value="armv5tel-linux" />
+      <string value="armv6l-linux" />
+      <string value="armv7a-linux" />
+      <string value="armv7l-linux" />
+      <string value="i686-linux" />
+      <string value="loongarch64-linux" />
+      <string value="m68k-linux" />
+      <string value="sh4-linux" />
+      <string value="microblaze-linux" />
+      <string value="microblazeel-linux" />
+      <string value="mips-linux" />
+      <string value="mips64-linux" />
+      <string value="mips64el-linux" />
+      <string value="mipsel-linux" />
+      <string value="powerpc-linux" />
+      <string value="powerpc64-linux" />
+      <string value="powerpc64le-linux" />
+      <string value="riscv32-linux" />
+      <string value="riscv64-linux" />
+      <string value="s390-linux" />
+      <string value="s390x-linux" />
+      <string value="x86_64-linux" />
+      <string value="x86_64-darwin" />
+      <string value="aarch64-darwin" />
+      <string value="aarch64-windows" />
+      <string value="x86_64-windows" />
+      <string value="i686-windows" />
+      <string value="i686-freebsd" />
+      <string value="x86_64-freebsd" />
+      <string value="aarch64-freebsd" />
+    </meta>
+    <meta name="position" type="string" value="/home/runner/work/arabybot-python/arabybot-python/ah/pkgs/dns-zone-check/default.nix:19" />
+    <meta name="problems" type="strings">
+    </meta>
+    <meta name="unfree" type="bool" value="false" />
+    <meta name="unsupported" type="bool" value="false" />
+  </item>
+  <item attrPath="rack-kufi" drvPath="/nix/store/nd6wqhviz6n7srppmkw38y1ny1aqiqji-rack-kufi-1.000.drv" name="rack-kufi-1.000" outputName="out" pname="rack-kufi" system="x86_64-linux" version="1.000">
+    <output name="out" />
+    <meta name="available" type="bool" value="true" />
+    <meta name="broken" type="bool" value="false" />
+    <meta name="changelog" type="string" value="https://github.com/arabyhost/rack-kufi/blob/v1.000/CHANGELOG.md" />
+    <meta name="description" type="string" value="Square Kufic display typeface drawn like the units of a server rack" />
+    <meta name="homepage" type="string" value="https://arabyhost.com/en/tools/kufi-text/" />
+    <meta name="identifiers" type="strings">
+    </meta>
+    <meta name="insecure" type="bool" value="false" />
+    <meta name="license" type="strings">
+      <string type="url" value="https://spdx.org/licenses/OFL-1.1.html" />
+      <string type="licenseType" value="simple" />
+      <string type="shortName" value="ofl" />
+      <string type="fullName" value="SIL Open Font License 1.1" />
+      <string type="spdxId" value="OFL-1.1" />
+    </meta>
+    <meta name="maintainers" type="strings">
+    </meta>
+    <meta name="name" type="string" value="rack-kufi-1.000" />
+    <meta name="nonTeamMaintainers" type="strings">
+    </meta>
+    <meta name="outputsToInstall" type="strings">
+      <string value="out" />
+    </meta>
+    <meta name="platforms" type="strings">
+      <string value="i686-cygwin" />
+      <string value="x86_64-cygwin" />
+      <string value="x86_64-darwin" />
+      <string value="aarch64-darwin" />
+      <string value="i686-freebsd" />
+      <string value="x86_64-freebsd" />
+      <string value="aarch64-freebsd" />
+      <string value="aarch64-genode" />
+      <string value="i686-genode" />
+      <string value="x86_64-genode" />
+      <string value="x86_64-solaris" />
+      <string value="javascript-ghcjs" />
+      <string value="aarch64-linux" />
+      <string value="arc-linux" />
+      <string value="armv5tel-linux" />
+      <string value="armv6l-linux" />
+      <string value="armv7a-linux" />
+      <string value="armv7l-linux" />
+      <string value="i686-linux" />
+      <string value="loongarch64-linux" />
+      <string value="m68k-linux" />
+      <string value="sh4-linux" />
+      <string value="microblaze-linux" />
+      <string value="microblazeel-linux" />
+      <string value="mips-linux" />
+      <string value="mips64-linux" />
+      <string value="mips64el-linux" />
+      <string value="mipsel-linux" />
+      <string value="powerpc-linux" />
+      <string value="powerpc64-linux" />
+      <string value="powerpc64le-linux" />
+      <string value="riscv32-linux" />
+      <string value="riscv64-linux" />
+      <string value="s390-linux" />
+      <string value="s390x-linux" />
+      <string value="x86_64-linux" />
+      <string value="mmix-mmixware" />
+      <string value="aarch64-netbsd" />
+      <string value="armv6l-netbsd" />
+      <string value="armv7a-netbsd" />
+      <string value="armv7l-netbsd" />
+      <string value="i686-netbsd" />
+      <string value="m68k-netbsd" />
+      <string value="mipsel-netbsd" />
+      <string value="powerpc-netbsd" />
+      <string value="riscv32-netbsd" />
+      <string value="riscv64-netbsd" />
+      <string value="x86_64-netbsd" />
+      <string value="aarch64_be-none" />
+      <string value="aarch64-none" />
+      <string value="arm-none" />
+      <string value="armv6l-none" />
+      <string value="avr-none" />
+      <string value="i686-none" />
+      <string value="microblaze-none" />
+      <string value="microblazeel-none" />
+      <string value="mips-none" />
+      <string value="mips64-none" />
+      <string value="msp430-none" />
+      <string value="or1k-none" />
+      <string value="m68k-none" />
+      <string value="powerpc-none" />
+      <string value="powerpcle-none" />
+      <string value="riscv32-none" />
+      <string value="riscv64-none" />
+      <string value="rx-none" />
+      <string value="s390-none" />
+      <string value="s390x-none" />
+      <string value="vc4-none" />
+      <string value="x86_64-none" />
+      <string value="i686-openbsd" />
+      <string value="x86_64-openbsd" />
+      <string value="x86_64-redox" />
+      <string value="wasm64-wasi" />
+      <string value="wasm32-wasi" />
+      <string value="aarch64-windows" />
+      <string value="x86_64-windows" />
+      <string value="i686-windows" />
+      <string value="aarch64-uefi" />
+      <string value="x86_64-uefi" />
+    </meta>
+    <meta name="position" type="string" value="/home/runner/work/arabybot-python/arabybot-python/ah/pkgs/rack-kufi/default.nix:22" />
+    <meta name="problems" type="strings">
+    </meta>
+    <meta name="unfree" type="bool" value="false" />
+    <meta name="unsupported" type="bool" value="false" />
+  </item>
+  <item attrPath="website-sbom" drvPath="/nix/store/5iywmw45nx3al3di9qvskzp2hkv36mc5-website-sbom-1.0.0.drv" name="website-sbom-1.0.0" outputName="out" pname="website-sbom" system="x86_64-linux" version="1.0.0">
+    <output name="out" />
+    <meta name="available" type="bool" value="true" />
+    <meta name="broken" type="bool" value="false" />
+    <meta name="description" type="string" value="Writes an SPDX document from composer.lock, package-lock.json or a WordPress plugin list, and lists known vulnerabilities" />
+    <meta name="homepage" type="string" value="https://arabyhost.com/en/tools/sbom-generator/" />
+    <meta name="identifiers" type="strings">
+    </meta>
+    <meta name="insecure" type="bool" value="false" />
+    <meta name="license" type="strings">
+      <string type="url" value="https://spdx.org/licenses/MIT.html" />
+      <string type="licenseType" value="simple" />
+      <string type="shortName" value="mit" />
+      <string type="fullName" value="MIT License" />
+      <string type="spdxId" value="MIT" />
+    </meta>
+    <meta name="mainProgram" type="string" value="website-sbom" />
+    <meta name="maintainers" type="strings">
+    </meta>
+    <meta name="name" type="string" value="website-sbom-1.0.0" />
+    <meta name="nonTeamMaintainers" type="strings">
+    </meta>
+    <meta name="outputsToInstall" type="strings">
+      <string value="out" />
+    </meta>
+    <meta name="platforms" type="strings">
+      <string value="i686-cygwin" />
+      <string value="x86_64-cygwin" />
+      <string value="x86_64-darwin" />
+      <string value="aarch64-darwin" />
+      <string value="i686-freebsd" />
+      <string value="x86_64-freebsd" />
+      <string value="aarch64-freebsd" />
+      <string value="aarch64-genode" />
+      <string value="i686-genode" />
+      <string value="x86_64-genode" />
+      <string value="x86_64-solaris" />
+      <string value="javascript-ghcjs" />
+      <string value="aarch64-linux" />
+      <string value="arc-linux" />
+      <string value="armv5tel-linux" />
+      <string value="armv6l-linux" />
+      <string value="armv7a-linux" />
+      <string value="armv7l-linux" />
+      <string value="i686-linux" />
+      <string value="loongarch64-linux" />
+      <string value="m68k-linux" />
+      <string value="sh4-linux" />
+      <string value="microblaze-linux" />
+      <string value="microblazeel-linux" />
+      <string value="mips-linux" />
+      <string value="mips64-linux" />
+      <string value="mips64el-linux" />
+      <string value="mipsel-linux" />
+      <string value="powerpc-linux" />
+      <string value="powerpc64-linux" />
+      <string value="powerpc64le-linux" />
+      <string value="riscv32-linux" />
+      <string value="riscv64-linux" />
+      <string value="s390-linux" />
+      <string value="s390x-linux" />
+      <string value="x86_64-linux" />
+      <string value="mmix-mmixware" />
+      <string value="aarch64-netbsd" />
+      <string value="armv6l-netbsd" />
+      <string value="armv7a-netbsd" />
+      <string value="armv7l-netbsd" />
+      <string value="i686-netbsd" />
+      <string value="m68k-netbsd" />
+      <string value="mipsel-netbsd" />
+      <string value="powerpc-netbsd" />
+      <string value="riscv32-netbsd" />
+      <string value="riscv64-netbsd" />
+      <string value="x86_64-netbsd" />
+      <string value="aarch64_be-none" />
+      <string value="aarch64-none" />
+      <string value="arm-none" />
+      <string value="armv6l-none" />
+      <string value="avr-none" />
+      <string value="i686-none" />
+      <string value="microblaze-none" />
+      <string value="microblazeel-none" />
+      <string value="mips-none" />
+      <string value="mips64-none" />
+      <string value="msp430-none" />
+      <string value="or1k-none" />
+      <string value="m68k-none" />
+      <string value="powerpc-none" />
+      <string value="powerpcle-none" />
+      <string value="riscv32-none" />
+      <string value="riscv64-none" />
+      <string value="rx-none" />
+      <string value="s390-none" />
+      <string value="s390x-none" />
+      <string value="vc4-none" />
+      <string value="x86_64-none" />
+      <string value="i686-openbsd" />
+      <string value="x86_64-openbsd" />
+      <string value="x86_64-redox" />
+      <string value="wasm64-wasi" />
+      <string value="wasm32-wasi" />
+      <string value="aarch64-windows" />
+      <string value="x86_64-windows" />
+      <string value="i686-windows" />
+      <string value="aarch64-uefi" />
+      <string value="x86_64-uefi" />
+    </meta>
+    <meta name="position" type="string" value="/home/runner/work/arabybot-python/arabybot-python/ah/pkgs/website-sbom/default.nix:25" />
+    <meta name="problems" type="strings">
+    </meta>
+    <meta name="unfree" type="bool" value="false" />
+    <meta name="unsupported" type="bool" value="false" />
+  </item>
+</items>
