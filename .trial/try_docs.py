@@ -255,7 +255,7 @@ class Page:
                     shutil.copy(source, os.path.join(self.cwd, caption))
             elif info in ("pycon", "{code-block} pycon"):
                 out += self.pycon(block)
-            elif caption and re.match(r"([\w./-]+\.\w+|Caddyfile)(,|$)", caption):
+            elif caption and re.match(r"([\w./-]+\.\w+|Caddyfile|.git/hooks/pre-commit)(,|$)", caption):
                 self.file(caption, block)
                 out += block
             elif info.startswith("{") and "code-block" not in info:

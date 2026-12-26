@@ -57,10 +57,10 @@ $ dns-zone-check zones/*.zone | sed -E 's/^([^:]+):([0-9]+):([0-9]+): (error|war
 
 ## Before each commit
 
-With Git alone, put this into `.git/hooks/pre-commit` and make the file executable:
+Git runs a program of this name before each commit, if the file is executable:
 
 ```{code-block} shell
-:caption: hooks/pre-commit.sh
+:caption: .git/hooks/pre-commit
 
 #!/bin/sh
 git diff --cached --name-only --diff-filter=ACM -- '*.zone' | while read -r file; do
@@ -70,8 +70,9 @@ done
 
 It checks what you are about to commit, which can differ from the file on your disk.
 
-% run: git init -q . && mkdir -p .git/hooks && cp hooks/pre-commit.sh .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit && git config user.name you && git config user.email you@example.com
+% run: git init -q . && git config user.name you && git config user.email you@example.com
 ```console
+$ chmod +x .git/hooks/pre-commit
 $ git add zones/example.com.zone
 $ git commit -m "New mail server"
 -:9:22: error: The dot at the end is missing, so DNS reads mail.example.com.example.com.
