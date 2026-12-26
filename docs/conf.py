@@ -20,6 +20,7 @@ myst_enable_extensions = ["colon_fence", "deflist"]
 exclude_patterns = ["_build"]
 autodoc_member_order = "bysource"
 autodoc_typehints = "signature"
+autodoc_preserve_defaults = True
 python_maximum_signature_line_length = 90
 intersphinx_mapping = {"python": ("https://docs.python.org/3", None)}
 

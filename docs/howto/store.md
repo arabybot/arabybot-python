@@ -100,7 +100,8 @@ A product with sizes or colours has its stock in the variants. Look up the id of
 (99, 120)
 ```
 
-The old price is shown crossed out. `compare_at_price=None` takes it away again, and leaving the argument out does not touch it.
+`compare_at_price` is the price before the discount, and is kept only when it is higher than the price. `compare_at_price=None` takes it away again, and
+leaving the argument out does not touch it.
 
 ## Take the stock from a file
 

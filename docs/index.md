@@ -13,7 +13,9 @@ It needs Python 3.8 or newer and nothing else.
 from arabybot import ArabyBot
 
 client = ArabyBot(send_key="abk_...")
-client.whatsapp.send_template(to="966501234567", template="order_shipped", language="en", variables=["Sara", "1042"])
+client.whatsapp.send_template(
+    to="966501234567", template="order_shipped", language="en", variables=["Sara", "1042"]
+)
 ```
 
 You need an ArabyBot account to send for real. You do not need one to learn and to write your program: these pages come with a [practice

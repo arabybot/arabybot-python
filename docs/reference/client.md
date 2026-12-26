@@ -38,20 +38,20 @@ Every method returns the answer of the API as a dictionary, or raises [`ArabyBot
 
 `client.store.order(number)["order"]`, each order of `each_order()` and `event["order"]` in a webhook are the same:
 
-| Field | |
+| Field | What it holds |
 | --- | --- |
 | `id`, `number` | `number` is what the customer sees, and what the methods take |
-| `status`, `cancel_reason` | |
-| `payment_method`, `payment_status`, `currency` | |
+| `status`, `cancel_reason` | One of the seven statuses, and why it was cancelled |
+| `payment_method`, `payment_status`, `currency` | Such as `cod` for cash on delivery, and `EGP` |
 | `subtotal`, `discount`, `shipping`, `fee`, `vat`, `total`, `refunded` | Numbers in the store's currency |
-| `coupon`, `note`, `tags` | |
+| `coupon`, `note`, `tags` | `None` when there are none |
 | `customer` | `name` and `phone` |
 | `shipping_address` | `country`, `region`, `city`, `address`, `pickup` |
-| `gift`, `delivery_slot` | |
+| `gift`, `delivery_slot` | `None` when the customer chose neither |
 | `tracking` | `carrier`, `number`, `url` |
 | `source` | `utm_source`, `utm_campaign`, `ref` |
 | `items` | A list with `product_id`, `variant_id`, `name`, `variant`, `sku`, `qty`, `returned_qty`, `unit_price`, `line_total`, `uploads` |
-| `created_at`, `confirmed_at`, `shipped_at`, `delivered_at` | |
+| `created_at`, `confirmed_at`, `shipped_at`, `delivered_at` | Such as `2026-11-16 18:04:10`, or `None` when it has not happened |
 
 ## The shape of a product
 
