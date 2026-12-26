@@ -1,0 +1,95 @@
+diff --git a/parser.v b/parser.v
+index 7b7b144..8591df8 100644
+--- a/parser.v
++++ b/parser.v
+@@ -2,13 +2,13 @@ module zonecheck
+ 
+ const classes = ['IN', 'CH', 'HS', 'CS']
+ 
+-const types = ['A', 'A6', 'AAAA', 'AFSDB', 'ALIAS', 'AMTRELAY', 'ANAME', 'APL', 'ATMA', 'AVC', 'CAA',
+-	'CDNSKEY', 'CDS', 'CERT', 'CNAME', 'CSYNC', 'DHCID', 'DLV', 'DNAME', 'DNSKEY', 'DOA', 'DS', 'DSYNC',
+-	'EID', 'EUI48', 'EUI64', 'GPOS', 'HINFO', 'HIP', 'HTTPS', 'IPSECKEY', 'ISDN', 'KEY', 'KX', 'L32',
+-	'L64', 'LOC', 'LP', 'MB', 'MG', 'MINFO', 'MR', 'MX', 'NAPTR', 'NID', 'NS', 'NSAP', 'NSEC', 'NSEC3',
+-	'NSEC3PARAM', 'OPENPGPKEY', 'PTR', 'PX', 'RESINFO', 'RKEY', 'RP', 'RRSIG', 'RT', 'SIG', 'SMIMEA',
+-	'SOA', 'SPF', 'SRV', 'SSHFP', 'SVCB', 'TA', 'TKEY', 'TLSA', 'TSIG', 'TXT', 'URI', 'WALLET', 'WKS',
+-	'X25', 'ZONEMD']
++const types = ['A', 'A6', 'AAAA', 'AFSDB', 'ALIAS', 'AMTRELAY', 'ANAME', 'APL', 'ATMA', 'AVC',
++	'CAA', 'CDNSKEY', 'CDS', 'CERT', 'CNAME', 'CSYNC', 'DHCID', 'DLV', 'DNAME', 'DNSKEY', 'DOA',
++	'DS', 'DSYNC', 'EID', 'EUI48', 'EUI64', 'GPOS', 'HINFO', 'HIP', 'HTTPS', 'IPSECKEY', 'ISDN',
++	'KEY', 'KX', 'L32', 'L64', 'LOC', 'LP', 'MB', 'MG', 'MINFO', 'MR', 'MX', 'NAPTR', 'NID', 'NS',
++	'NSAP', 'NSEC', 'NSEC3', 'NSEC3PARAM', 'OPENPGPKEY', 'PTR', 'PX', 'RESINFO', 'RKEY', 'RP',
++	'RRSIG', 'RT', 'SIG', 'SMIMEA', 'SOA', 'SPF', 'SRV', 'SSHFP', 'SVCB', 'TA', 'TKEY', 'TLSA',
++	'TSIG', 'TXT', 'URI', 'WALLET', 'WKS', 'X25', 'ZONEMD']
+ 
+ // Entry is one instruction or record of the file, which brackets can spread over several lines.
+ struct Entry {
+@@ -124,7 +124,11 @@ fn (mut p Parser) entries(text string) []Entry {
+ 				start := i
+ 				for i < text.len && !ends_token(text[i], quoted) {
+ 					// a backslash takes the next character with it
+-					i += if text[i] == `\\` && i + 1 < text.len && text[i + 1] != `\n` { 2 } else { 1 }
++					i += if text[i] == `\\` && i + 1 < text.len && text[i + 1] != `\n` {
++						2
++					} else {
++						1
++					}
+ 				}
+ 				entry.tokens << Value{
+ 					text:   text[start..i].trim_right('\r')
+diff --git a/trial/readme.v b/trial/readme.v
+deleted file mode 100644
+index fd1a29c..0000000
+--- a/trial/readme.v
++++ /dev/null
+@@ -1,14 +0,0 @@
+-import os
+-import arabyhost.zonecheck
+-
+-fn main() {
+-	text := os.read_file('example.zone')!
+-	for finding in zonecheck.check(text) {
+-		println(finding)
+-	}
+-	for record in zonecheck.parse(text).records {
+-		if target := record.target() {
+-			println('${record.line} ${record.name} ${record.kind} ${target}')
+-		}
+-	}
+-}
+diff --git a/zonecheck_test.v b/zonecheck_test.v
+index 0737656..0e91423 100644
+--- a/zonecheck_test.v
++++ b/zonecheck_test.v
+@@ -40,8 +40,8 @@ fn test_a_good_zone() {
+ 	assert soa.kind == 'SOA'
+ 	assert soa.ttl or { 0 } == 3600
+ 	assert soa.line == 4
+-	assert soa.data() == ['ns1.example.net.', 'hostmaster.example.com.', '2026122301', '4h', '1h', '2w',
+-		'1h']
++	assert soa.data() == ['ns1.example.net.', 'hostmaster.example.com.', '2026122301', '4h', '1h',
++		'2w', '1h']
+ 	assert soa.comment == '; serial'
+ 	assert soa.values[2].line == 5
+ 	assert zone.records.filter(it.kind == 'MX').map(it.target() or { '' }) == [
+@@ -190,14 +190,14 @@ fn test_dmarc() {
+ 	clean('_dmarc TXT "v=DMARC1; p=reject; sp=none; np=Reject; adkim=s; fo=1:d:s; t=y; rua=mailto:a@example.com!10m,mailto:b@example.net;"')
+ 	clean('_dmarc TXT "V = DMARC1;p=none"')
+ 	for text, words in {
+-		'v=dmarc1; p=none':                                           'in exactly these letters'
+-		'p=none; v=DMARC1':                                           'Begin it with v=DMARC1'
+-		'v=DMARC1; p=block':                                          '“p=block” is not a policy'
+-		'v=DMARC1; p=none; P=reject':                                 '“p” is there twice'
+-		'v=DMARC1; p=none; sp none':                                  '“sp none” has no value'
+-		'v=DMARC1; sp=none':                                          'The policy is missing'
++		'v=dmarc1; p=none':                                          'in exactly these letters'
++		'p=none; v=DMARC1':                                          'Begin it with v=DMARC1'
++		'v=DMARC1; p=block':                                         '“p=block” is not a policy'
++		'v=DMARC1; p=none; P=reject':                                '“p” is there twice'
++		'v=DMARC1; p=none; sp none':                                 '“sp none” has no value'
++		'v=DMARC1; sp=none':                                         'The policy is missing'
+ 		'v=DMARC1; p=none; rua=mailto:a@example.com, b@example.com': 'Write rua=mailto:b@example.com.'
+-		'v=DMARC1; p=none; ruf=':                                     'Write ruf=mailto:'
++		'v=DMARC1; p=none; ruf=':                                    'Write ruf=mailto:'
+ 	} {
+ 		mistake('_dmarc TXT "${text}"', 1, 'dmarc-syntax', words)
+ 	}

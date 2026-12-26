@@ -1,0 +1,59 @@
+module zonecheck
+    Package zonecheck reads a DNS zone file (RFC 1035, section 5) and says what is wrong with it.
+    
+    It asks no server, not even DNS: everything is found in the text alone.
+
+fn check(text string, options Options) []Finding
+    check finds the mistakes that break sites and mail, in the order of the lines. The list is empty when nothing is wrong.
+fn parse(text string, options Options) Zone
+    parse reads the records of a zone file without checking them.
+struct Finding {
+pub:
+	line    int    // in the file, counted from 1
+	code    string // such as `missing-dot`, the README lists all of them
+	message string // what is wrong and what to change
+}
+    Finding is one mistake.
+fn (f Finding) str() string
+    str returns the finding as one line of text.
+@[params]
+struct Options {
+pub:
+	origin string // the zone's name, for a file that does not say it
+}
+    Options are the optional arguments of `check` and `parse`.
+struct Record {
+pub:
+	name         string  // the full name in small letters, without the dot at the end
+	kind         string  // the type, such as `MX`
+	ttl          ?i64    // in seconds, none when the file does not say it
+	line         int     // where the record begins
+	values       []Value // what follows the type
+	owner        Value   // the name as it stands in the file, which can be on a line above
+	origin       string  // what the names in the values belong to
+	owner_origin string  // what the owner belongs to: $ORIGIN can come between the two
+	comment      string  // the first comment inside or after the record
+}
+    Record is one record of a zone.
+fn (r Record) data() []string
+    data returns the values as they stand in the file, without quotation marks.
+fn (r Record) text() string
+    text returns the text of a TXT record as DNS joins it.
+fn (r Record) target() ?string
+    target returns the full name that a CNAME, MX, NS, SRV, PTR or SOA record points to.
+struct Value {
+pub:
+	text   string // without the quotation marks around it
+	line   int
+	quoted bool
+}
+    Value is one value of a record as it stands in the file.
+fn (v Value) plain() string
+    plain returns the bytes that DNS holds: `\.` in the file is a dot, and `\065` is an A.
+struct Zone {
+pub:
+	origin   string // the zone's name, or `@` when neither the file nor the caller says it
+	records  []Record
+	findings []Finding // the places that could not be read, all with the code `syntax`
+}
+    Zone is what was read from a file.
