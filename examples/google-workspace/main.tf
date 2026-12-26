@@ -2,13 +2,6 @@
 
 terraform {
   required_version = ">= 1.9"
-
-  required_providers {
-    cloudflare = {
-      source  = "cloudflare/cloudflare"
-      version = ">= 5.0, < 6.0"
-    }
-  }
 }
 
 variable "zone_id" {
@@ -49,11 +42,13 @@ module "mail_dns" {
 }
 
 output "spf" {
-  value = module.mail_dns.records["spf"].content
+  description = "The one SPF record."
+  value       = module.mail_dns.records["spf"].content
 }
 
 output "spf_lookups" {
-  value = module.mail_dns.spf_lookups
+  description = "DNS lookups in that record itself, of ten."
+  value       = module.mail_dns.spf_lookups
 }
 
 output "mta_sts_policy" {
@@ -62,5 +57,6 @@ output "mta_sts_policy" {
 }
 
 output "mta_sts_url" {
-  value = module.mail_dns.mta_sts_url
+  description = "Where the policy file has to answer."
+  value       = module.mail_dns.mta_sts_url
 }

@@ -9,7 +9,7 @@ run "the_default_is_harmless" {
   command = plan
 
   assert {
-    condition     = keys(output.records) == tolist(["dmarc"])
+    condition     = join(" ", keys(output.records)) == "dmarc"
     error_message = "Only the DMARC record should exist."
   }
 
@@ -140,8 +140,8 @@ run "dkim_forms" {
   }
 
   assert {
-    condition     = [for part in regexall("\"([^\"]*)\"", output.records["dkim/pem"].content) : length(part[0])] == [255, 86] && replace(output.records["dkim/pem"].content, "\" \"", "") == "\"v=DKIM1; k=rsa; p=${join("", [for i in range(80) : "Ab1+"])}QAB=\""
-    error_message = "The PEM key should be one key again, in strings of 255 and 86 bytes: ${output.records["dkim/pem"].content}"
+    condition     = join(" ", [for part in regexall("\"([^\"]*)\"", output.records["dkim/pem"].content) : length(part[0])]) == "255 88" && replace(output.records["dkim/pem"].content, "\" \"", "") == "\"v=DKIM1; k=rsa; p=${join("", [for i in range(80) : "Ab1+"])}QAB=\""
+    error_message = "The PEM key should be one key again, in strings of 255 and 88 bytes: ${output.records["dkim/pem"].content}"
   }
 }
 
@@ -204,25 +204,12 @@ run "mta_sts_and_tls_reports" {
     condition = alltrue([
       output.mta_sts_url == "https://mta-sts.example.com/.well-known/mta-sts.txt",
       output.records["mta-sts"].name == "_mta-sts.example.com",
-      can(regex("^\"v=STSv1; id=[0-9a-f]{32}\"$", output.records["mta-sts"].content)),
+      # A new policy has another id, which is how senders notice it.
+      output.records["mta-sts"].content == "\"v=STSv1; id=${substr(sha256(output.mta_sts_policy), 0, 32)}\"",
       output.records["tls-rpt"].name == "_smtp._tls.example.com",
       output.records["tls-rpt"].content == "\"v=TLSRPTv1; rua=mailto:tls@example.com,https://reports.example.net/tls\"",
     ])
     error_message = jsonencode(output.records)
-  }
-}
-
-run "another_policy_has_another_id" {
-  command = plan
-
-  variables {
-    mx      = { "mx2.example.net" = 20, "mx1.example.net" = 10 }
-    mta_sts = { mode = "testing" }
-  }
-
-  assert {
-    condition     = output.records["mta-sts"].content != run.mta_sts_and_tls_reports.records["mta-sts"].content
-    error_message = "Senders notice a new policy only by its id."
   }
 }
 

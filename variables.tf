@@ -172,7 +172,7 @@ variable "dmarc" {
 
   validation {
     condition = var.dmarc == null ? true : alltrue([
-      for address in concat(var.dmarc.reports_to, var.dmarc.failures_to) : can(regex("^[^@\\s,;!]+@[^@\\s,;!]+\\.[^@\\s,;!.]+$", address))
+      for address in concat(var.dmarc.reports_to, var.dmarc.failures_to) : can(regex("^[^@\\s,;!:]+@[^@\\s,;!]+\\.[^@\\s,;!.]+$", address))
     ])
     error_message = "reports_to and failures_to take plain addresses such as dmarc@example.com, without mailto:."
   }

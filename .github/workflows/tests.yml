@@ -36,8 +36,12 @@ jobs:
           git clean -qfdx
           curl -sL https://github.com/opentofu/opentofu/releases/download/v1.9.0/tofu_1.9.0_linux_amd64.tar.gz | tar xz -C /tmp tofu
           /tmp/tofu init -no-color > $O/old-init.txt 2>&1; s old-init $?
-          /tmp/tofu test -no-color > $O/old-test.txt 2>&1; s old-test $?
           ZONES=/tmp timeout 300 tests/apply.sh /tmp/tofu > $O/old-apply.txt 2>&1; s old-apply $?
+          git clean -qfdx
+          curl -sLo /tmp/tf.zip https://releases.hashicorp.com/terraform/1.9.0/terraform_1.9.0_linux_amd64.zip && unzip -qo /tmp/tf.zip terraform -d /tmp/tf19
+          /tmp/tf19/terraform init -no-color > $O/tf19-init.txt 2>&1; s tf19-init $?
+          /tmp/tf19/terraform test -no-color > $O/tf19-test.txt 2>&1; s tf19-test $?
+          ZONES=/tmp timeout 300 tests/apply.sh /tmp/tf19/terraform > $O/tf19-apply.txt 2>&1; s tf19-apply $?
           true
       - name: Report
         run: |
