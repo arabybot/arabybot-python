@@ -43,7 +43,7 @@ final class WhatsAppFake
     public function assertSent(string $template, ?Closure $check = null): void
     {
         Assert::assertTrue(
-            $this->sent($template, $check)->isNotEmpty(),
+            $this->sent($template, $check) !== [],
             "The template \"$template\" was not sent" . ($check === null ? '.' : ' with these values.') . $this->summary(),
         );
     }
@@ -55,7 +55,7 @@ final class WhatsAppFake
     {
         $digits = PhoneNumber::read($phone)?->digits() ?? (string) preg_replace('/\D+/', '', $phone);
         Assert::assertTrue(
-            $this->sent($template, static fn (array $message): bool => $message['to'] === $digits)->isNotEmpty(),
+            $this->sent($template, static fn (array $message): bool => $message['to'] === $digits) !== [],
             "The template \"$template\" was not sent to $digits." . $this->summary(),
         );
     }
@@ -65,7 +65,7 @@ final class WhatsAppFake
      */
     public function assertNotSent(string $template, ?Closure $check = null): void
     {
-        Assert::assertTrue($this->sent($template, $check)->isEmpty(), "The template \"$template\" was sent." . $this->summary());
+        Assert::assertTrue($this->sent($template, $check) === [], "The template \"$template\" was sent." . $this->summary());
     }
 
     public function assertSentCount(int $count): void
@@ -106,13 +106,14 @@ final class WhatsAppFake
     /**
      * @param (Closure(array<string, mixed>): bool)|null $check
      *
-     * @return Collection<int, array<string, mixed>>
+     * @return list<array<string, mixed>>
      */
-    private function sent(string $template, ?Closure $check): Collection
+    private function sent(string $template, ?Closure $check): array
     {
-        return $this->messages()->filter(
+        return array_values(array_filter(
+            $this->messages,
             static fn (array $message): bool => ($message['template'] ?? null) === $template && ($check === null || $check($message)),
-        );
+        ));
     }
 
     private function summary(): string

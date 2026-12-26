@@ -23,7 +23,7 @@ final class NotificationTest extends TestCase
     {
         $whatsapp = WhatsApp::fake();
         config(['arabybot.country' => 'SA', 'arabybot.from' => '201000000000']);
-        (new Customer(['name' => 'سارة', 'phone' => '٠٥٠ ١٢٣ ٤٥٦٧']))->notify(new OrderShipped('1042'));
+        Customer::create(['name' => 'سارة', 'phone' => '٠٥٠ ١٢٣ ٤٥٦٧'])->notify(new OrderShipped('1042'));
 
         $whatsapp->assertSentTo('+966 50 123 4567', 'order_shipped');
         $message = $whatsapp->messages()->sole();
@@ -36,7 +36,7 @@ final class NotificationTest extends TestCase
     {
         $whatsapp = WhatsApp::fake();
         Queue::fake();
-        (new Customer(['name' => 'Sara', 'phone' => '966501234567']))->notify(new OrderShipped('1042'));
+        Customer::create(['name' => 'Sara', 'phone' => '966501234567'])->notify(new OrderShipped('1042'));
         $job = Queue::pushed(SendQueuedNotifications::class)->sole();
         $job->handle($this->app->make(ChannelManager::class));
         unserialize(serialize($job))->handle($this->app->make(ChannelManager::class));
@@ -56,8 +56,8 @@ final class NotificationTest extends TestCase
     public function testNobodyAndNothingToSend(): void
     {
         $whatsapp = WhatsApp::fake();
-        (new Customer(['name' => 'Sara', 'phone' => null]))->notify(new OrderShipped('1042'));
-        (new Customer(['name' => 'Sara', 'phone' => '966501234567']))->notify(new OrderShipped('1042', wanted: false));
+        Customer::create(['name' => 'Sara', 'phone' => null])->notify(new OrderShipped('1042'));
+        Customer::create(['name' => 'Sara', 'phone' => '966501234567'])->notify(new OrderShipped('1042', wanted: false));
 
         $whatsapp->assertNothingSent();
     }
@@ -65,7 +65,7 @@ final class NotificationTest extends TestCase
     public function testTheClassNameWorksInVia(): void
     {
         $whatsapp = WhatsApp::fake();
-        (new Customer(['phone' => '+20 0100 123 4567']))->notify(new class () extends Notification {
+        Customer::create(['phone' => '+20 0100 123 4567'])->notify(new class () extends Notification {
             /**
              * @return list<string>
              */
@@ -87,7 +87,7 @@ final class NotificationTest extends TestCase
     {
         $this->expectException(LogicException::class);
         $this->expectExceptionMessage('has no toWhatsApp() method');
-        (new Customer(['phone' => '201001234567']))->notify(new class () extends Notification {
+        Customer::create(['phone' => '201001234567'])->notify(new class () extends Notification {
             /**
              * @return list<string>
              */
@@ -102,7 +102,7 @@ final class NotificationTest extends TestCase
     {
         WhatsApp::fake()->refuse('TEMPLATE_NOT_APPROVED');
         try {
-            (new Customer(['phone' => '201001234567']))->notify(new OrderShipped('1042'));
+            Customer::create(['phone' => '201001234567'])->notify(new OrderShipped('1042'));
             self::fail('Nothing was thrown.');
         } catch (ArabyBotException $e) {
             self::assertSame('TEMPLATE_NOT_APPROVED', $e->getErrorCode());
@@ -118,7 +118,7 @@ final class NotificationTest extends TestCase
         $whatsapp = WhatsApp::fake();
         WhatsApp::sendTemplate(['to' => '201001234567', 'template' => 'welcome']);
         ArabyBot::whatsapp()->sendText(['to' => '201001234567', 'text' => 'Hello']);
-        (new Customer(['phone' => '201001234567']))->notify(new OrderShipped('1042'));
+        Customer::create(['phone' => '201001234567'])->notify(new OrderShipped('1042'));
 
         $whatsapp->assertSentCount(3);
         $whatsapp->assertSent('welcome');

@@ -49,6 +49,9 @@ final class ArabPhone implements DataAwareRule, ValidationRule, ValidatorAwareRu
         return $this;
     }
 
+    /**
+     * @param \Illuminate\Contracts\Validation\Validator $validator
+     */
     public function setValidator($validator): static
     {
         $this->validator = $validator instanceof Validator ? $validator : null;

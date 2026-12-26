@@ -34,7 +34,7 @@ final class WhatsAppServiceProvider extends ServiceProvider
             return new WhatsAppChannel($app->make(ArabyBot::class), $setting('from'), $setting('country'));
         });
         $this->callAfterResolving(ChannelManager::class, static function (ChannelManager $manager, Application $app): void {
-            $manager->extend('whatsapp', static fn (): WhatsAppChannel => $app->make(WhatsAppChannel::class));
+            $manager->extend('whatsapp', fn (): WhatsAppChannel => $app->make(WhatsAppChannel::class));
         });
     }
 

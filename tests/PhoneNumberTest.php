@@ -42,7 +42,9 @@ final class PhoneNumberTest extends \PHPUnit\Framework\TestCase
             ['0612-345678', 'MA', '+212612345678'],
             ['(02) 2391 2345', 'EG', '+20223912345', false],
             ['0100 123 456', 'EG', null],
-            ['0501234567', 'EG', null],
+            // A mobile number in Saudi Arabia, and a landline of Mansoura in Egypt.
+            ['050 123 4567', 'SA', '+966501234567'],
+            ['050 123 4567', 'EG', '+20501234567', false],
             ['0501234567', null, null],
             ['+33612345678', 'EG', null],
             ['call me', 'EG', null],

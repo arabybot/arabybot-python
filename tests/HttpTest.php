@@ -17,7 +17,7 @@ final class HttpTest extends TestCase
         }
         try {
             config(['arabybot.send_key' => 'abk_test', 'arabybot.base_url' => 'http://127.0.0.1:8097']);
-            (new Customer(['name' => 'سارة', 'phone' => '201001234567']))->notify(new OrderShipped('1042'));
+            Customer::create(['name' => 'سارة', 'phone' => '201001234567'])->notify(new OrderShipped('1042'));
         } finally {
             proc_terminate($server);
             proc_close($server);
