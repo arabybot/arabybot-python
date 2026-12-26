@@ -1,13 +1,16 @@
 #!/bin/bash
 # live.sh: starts Nango as its README says and connects both APIs through it. Only the public test key of ArabyHost and made-up keys are used.
 O=$1; cd src || exit 1
-export NANGO_ENCRYPTION_KEY=$(openssl rand -base64 32) SERVER_PORT=3003 NANGO_PUBLIC_CONNECT_URL=http://localhost:3009 NANGO_SESSION_SIGNING_TOKEN=$(openssl rand -base64 32) NANGO_PASSWORD_RESET_SIGNING_TOKEN=$(openssl rand -base64 32)
+export SERVER_PORT=3003 NANGO_PUBLIC_CONNECT_URL=http://localhost:3009 NANGO_SESSION_SIGNING_TOKEN=$(openssl rand -base64 32) NANGO_PASSWORD_RESET_SIGNING_TOKEN=$(openssl rand -base64 32)
 docker compose up -d nango-db nango-redis nango-server > $O/up.txt 2>&1
 for i in $(seq 1 60); do curl -sf http://localhost:3003/health > /dev/null && break; sleep 3; done; curl -s http://localhost:3003/health
 q() { docker exec nango-db psql -U nango -d nango -At -c "$1"; }
 q "select table_schema||'.'||table_name||'.'||column_name from information_schema.columns where column_name ~ 'secret' order by 1" > $O/cols.txt
 K=$(q "select secret from nango.api_secrets where is_default limit 1" 2>/dev/null); [ -n "$K" ] || K=$(q "select secret_key from nango._nango_environments where name='dev' limit 1" 2>/dev/null)
 echo "key length ${#K}"
+# The second start has an encryption key, which the connection sessions need. Nango then encrypts the secret we read above.
+export NANGO_ENCRYPTION_KEY=$(openssl rand -base64 32); docker compose up -d nango-server >> $O/up.txt 2>&1; sleep 8
+for i in $(seq 1 60); do curl -sf http://localhost:3003/health > /dev/null && break; sleep 3; done
 A="Authorization: Bearer $K"; J="Content-Type: application/json"; H=http://localhost:3003
 for p in arabyhost arabybot; do
   echo "== $p"; curl -s "$H/providers/$p" -H "$A" | cut -c1-900; echo
