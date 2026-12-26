@@ -99,7 +99,7 @@ module ArabicText
   # ArabicText.arabic_digits("2026") # => "٢٠٢٦"
   # ```
   def self.arabic_digits(text : String) : String
-    text.tr("0-9", "٠-٩")
+    text.tr("0123456789", "٠١٢٣٤٥٦٧٨٩")
   end
 
   # 0-9 as Persian digits, which Urdu uses too.
@@ -108,7 +108,7 @@ module ArabicText
   # ArabicText.persian_digits("2026") # => "۲۰۲۶"
   # ```
   def self.persian_digits(text : String) : String
-    text.tr("0-9", "۰-۹")
+    text.tr("0123456789", "۰۱۲۳۴۵۶۷۸۹")
   end
 
   # The normalized text, and for each of its letters the index of the sign it came from.

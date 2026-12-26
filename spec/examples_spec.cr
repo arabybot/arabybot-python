@@ -3,7 +3,7 @@ require "./spec_helper"
 # Every line `code # => answer` in the Crystal blocks of the README and of the documentation becomes a comparison when this
 # file is compiled.
 describe "examples" do
-  {% for name, count in {"README.md" => 14, "src/arabic_text/search.cr" => 7, "src/arabic_text/phone.cr" => 4} %}
+  {% for name, count in {"README.md" => 14, "src/arabic_text/search.cr" => 8, "src/arabic_text/phone.cr" => 4} %}
     it "in {{ name.id }} show real answers" do
       checked = 0
       {% inside = false %}

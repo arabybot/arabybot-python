@@ -65,7 +65,7 @@ module ArabicText
     line = ascii_digits(written.gsub(INVISIBLE, "").tr("٫٬", "__"))
     line = line.gsub(SPACES) { |spaces| spaces.includes?('\n') ? "\n" : " " }
     # A long dash is allowed, but it does not stand between two numbers.
-    line = line.tr("\u2010-\u2015\u2212", "~").strip(" \n").sub(/\A(?:tel|whatsapp|sms): */i, "")
+    line = line.tr("\u2010\u2011\u2012\u2013\u2014\u2015\u2212", "~").strip(" \n").sub(/\A(?:tel|whatsapp|sms): */i, "")
     return unless line.matches?(/\A[0-9 ().+~\/\\,;|\n-]*\z/)
     return if line.split(/[\/\\,;|\n]| - /).count { |part| part.count("0-9") > 6 } > 1
 
