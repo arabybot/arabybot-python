@@ -11,7 +11,7 @@
     ansible_python_interpreter: "{{ ansible_playbook_python }}"
     whatsapp_api_url: http://127.0.0.1:28085/
     whatsapp_api_key: "{{ 'abk' ~ '_test' }}"
-    whatsapp_phones: ['201001234567', '966501234567']
+    whatsapp_phones: ['201001234567', '966501234567'] # the same end
     whatsapp_template: deployment_finished
     whatsapp_variables: [shop, "2.4.0\n  (nightly)"]
     # What the stand-in was asked so far
@@ -72,7 +72,7 @@
           - nothing_failed is not defined
           - whatsapp_result | map(attribute='error') | unique == ['TEMPLATE_NOT_FOUND: No such template.']
           - sent | map(attribute='answered') == [200, 200, 200, 200, 503, 200, 404, 404]
-          - sent[2].reference == 'ansible-shop-2.4.0-4567'
+          - sent[2].reference is match('^ansible-[0-9a-f]{32}$')
           - sent[3].reference == sent[2].reference
           - sent[2].from == '201112223334'
       when: not ansible_check_mode

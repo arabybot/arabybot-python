@@ -132,7 +132,9 @@ from ansible.plugins.callback import CallbackBase
 
 from ansible_collections.arabybot.notify.plugins.module_utils.api import NotSent, hide, one_line, send_template
 
-TITLE, DETAILS = 120, 600  # the longest values of the two variables; WhatsApp allows 1024 for the whole text
+# The longest values of the two variables. WhatsApp allows 1024 characters for the whole text.
+TITLE = 120
+DETAILS = 600
 
 
 class CallbackModule(CallbackBase):
@@ -229,7 +231,7 @@ class CallbackModule(CallbackBase):
                 "template": self.get_option("template"),
                 "language": self.get_option("language"),
                 "variables": [title, details],
-                "reference": f"ansible-{run}-{phone[-4:]}",
+                "reference": f"ansible-{run}-{phone}",
             }
             if self.get_option("sender"):
                 data["from"] = self.get_option("sender")

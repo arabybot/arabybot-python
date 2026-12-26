@@ -33,7 +33,7 @@ def sent(monkeypatch):
 
 
 def callback(**options):
-    plugin = whatsapp.CallbackModule(display=MagicMock())
+    plugin = whatsapp.CallbackModule(display=MagicMock(verbosity=0))
     values = {**OPTIONS, **options}
     plugin.get_option = values.get
     # What Ansible's own set_options() does needs the loader of its plugins

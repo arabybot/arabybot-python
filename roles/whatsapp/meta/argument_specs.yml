@@ -42,7 +42,7 @@ argument_specs:
         default: ''
       whatsapp_reference:
         description:
-          - A name for this message, up to 80 characters. The same reference reaches a phone only once, however often the play runs.
+          - A name for this message. A phone gets the same reference only once, however often the play runs.
           - Without it, every run sends a new message.
         type: str
         default: ''

@@ -36,7 +36,7 @@ def hide(phone):
     return f"{phone[:4]}...{phone[-3:]}"
 
 
-def send_template(url, key, data, timeout=10):
+def send_template(url, key, data, timeout=15):
     """Send, with a second try after a hiccup. The reference in the data keeps the second try from arriving twice."""
     try:
         return _post(url, key, data, timeout)

@@ -34,6 +34,16 @@ jobs:
             export ANSIBLE_COLLECTIONS_PATH=$PWD/../../..
             for m in plugins/modules/*.py; do ansible-doc $NS.$NAME.$(basename $m .py); done > $O/doc.txt 2>&1
             [ -d plugins/callback ] && ansible-doc -t callback $NS.$NAME.$(basename $(ls plugins/callback/*.py | grep -v __init__ | head -1) .py) >> $O/doc.txt 2>&1
+            R=/tmp/readme; mkdir -p $R; mkdir -p /tmp/c && ansible-galaxy collection install -p /tmp/c $O/$NS-$NAME-*.tar.gz > /dev/null 2>&1
+            block() { awk -v first="# $1" '/^```/ {on = 0} last ~ /^```[a-z]+$/ && $0 == first {on = 1} on {print} {last = $0}' README.md > $R/$1; }
+            block fails.yml; block release.yml; block ansible.cfg; cp tests/integration/targets/callback_whatsapp/standin.py $R/
+            ( cd $R; mkdir -p group_vars; echo abk_test > ~/.arabybot.key
+              awk '/^# group_vars/ {on = 1} /^```/ {on = 0} on' $OLDPWD/README.md > group_vars/all.yml; printf 'vault_arabybot_key: abk_test\nansible_connection: local\nshop_version: 2.4.0\nwhatsapp_api_url: http://127.0.0.1:28099/\n' >> group_vars/all.yml
+              cat ansible.cfg group_vars/all.yml; printf 'web1\nweb2\nweb3\nweb4\n' > hosts
+              python standin.py 28099 calls & sleep 2
+              export ANSIBLE_COLLECTIONS_PATH=/tmp/c ARABYBOT_API_URL=http://127.0.0.1:28099/
+              for p in "fails.yml" "release.yml --check" "release.yml" "release.yml"; do echo "\$ ansible-playbook -i hosts $p"; ansible-playbook -i hosts $p; echo "exit $?"; cat calls; : > calls; done
+              unset ARABYBOT_API_URL; kill %1 ) > $O/readme.txt 2>&1; s readme $?
             python -m venv /tmp/gi && /tmp/gi/bin/pip install -q galaxy-importer ansible-lint > $O/pip-importer.txt 2>&1
             /tmp/gi/bin/ansible-lint --version > $O/lint.txt 2>&1; PATH=/tmp/gi/bin:$PATH ansible-lint --profile production --offline >> $O/lint.txt 2>&1; s ansible-lint $?
             PATH=/tmp/gi/bin:$PATH /tmp/gi/bin/python -m galaxy_importer.main $O/$NS-$NAME-*.tar.gz > $O/importer.txt 2>&1; s galaxy-importer $?

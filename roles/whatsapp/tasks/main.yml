@@ -27,7 +27,7 @@
       template: "{{ whatsapp_template }}"
       language: "{{ whatsapp_language }}"
       variables: "{{ whatsapp_variables | map('string') | map('regex_replace', '\\s+', ' ') | map('trim') | list }}"
-      reference: ansible-{{ whatsapp__name }}-{{ whatsapp__phone[-4:] }}
+      reference: ansible-{{ ((whatsapp__name ~ '/' ~ whatsapp__phone) | hash('sha256'))[:32] }}
   loop: "{{ whatsapp_phones }}"
   loop_control:
     loop_var: whatsapp__phone
@@ -54,7 +54,11 @@
       sent: "{{ whatsapp__item.status | default(0) in [200, 202] and whatsapp__answer.success | default(false) }}"
       id: "{{ whatsapp__answer.id | default('') }}"
       status: "{{ whatsapp__answer.status | default('') }}"
-      error: "{{ (whatsapp__answer.error_code ~ ': ' ~ whatsapp__answer.message_en) if whatsapp__answer.error_code is defined else whatsapp__item.msg | default('') }}"
+      error: >-
+        {{
+          (whatsapp__answer.error_code ~ ': ' ~ whatsapp__answer.message_en | default(''))
+          if whatsapp__answer.error_code is defined else whatsapp__item.msg | default('')
+        }}
   loop: "{{ whatsapp__sent.results | default([]) }}"
   loop_control:
     loop_var: whatsapp__item
