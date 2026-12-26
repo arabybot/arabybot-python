@@ -1,0 +1,72 @@
+=== repo
+--- a: npm install --no-audit --no-fund --silent -> 0
+
+--- a: npm test --silent -> 0
+✔ every starting text passes, in both languages, and speaks its own language (3.147223ms)
+✔ the two languages have the same words, and a sentence for every rule (0.732261ms)
+✔ lengths are counted the way they are typed, variables included (0.392064ms)
+✔ variables: edges, neighbours, order, names, braces, samples (0.319417ms)
+✔ header: one variable, no marks, its own sample (1.066701ms)
+✔ buttons: labels, counts and the order Meta accepts (0.272907ms)
+✔ other things worth a look (0.091716ms)
+✔ marks become styles, and their places are counted in the finished text (0.704ms)
+✔ marks inside words, inside samples and across lines stay as they are (0.210014ms)
+✔ small helpers (0.239978ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 60.000558
+
+--- a: npm run types --silent -> 0
+
+--- a: npm run penpot --silent -> 0
+Plugin manifest: http://localhost:4400/public/manifest.json
+ok an English message is placed with the keyboard
+ok an Arabic chat screen is placed
+ok a variable at the start is reported
+ok the layers are real texts and boards, in the right direction
+ok a placed message is read back, changed and updated in its place
+ok Penpot reported no error from the plugin
+
+--- b: npm install --no-audit --no-fund --silent -> 0
+
+--- b: npm test --silent -> 0
+✔ ordinary copy says nothing (16.827572ms)
+✔ placeholder text (1.761258ms)
+✔ a sentence that may be a field's own hint is only worth a look (0.1613ms)
+✔ links and emails (0.924309ms)
+✔ a comma for a dot, with and without www (0.239468ms)
+✔ prototype links (0.256453ms)
+✔ years and spaces (0.311405ms)
+✔ Arabic copied with broken letters (0.816178ms)
+✔ Arabic marks and direction (0.383803ms)
+✔ domains of the whole design (5.581957ms)
+✔ the two languages have the same words, and a sentence and a group for every rule (2.476604ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 82.68286
+
+--- b: npm run types --silent -> 0
+
+--- b: npm run penpot --silent -> 0
+Plugin manifest: http://localhost:4400/public/manifest.json
+ok 14 findings on two pages
+ok an email is corrected
+ok the year is corrected on both pages
+ok a text with two styles is left alone and selected
+ok Arabic shapes and direction are corrected
+ok a finding is ignored
+ok Penpot holds exactly those changes
+ok the ignored finding is remembered in the file
+ok Penpot reported no error from the plugin
+
+exit 0
