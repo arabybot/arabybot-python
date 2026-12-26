@@ -31,7 +31,7 @@ export async function start({ app, jpl, id, settings = {}, port = 9333 }) {
   child.stdout.on('data', part => { output += part; });
   child.stderr.on('data', part => { output += part; });
   try {
-    const browser = await until('Joplin to start', () => chromium.connectOverCDP(`http://127.0.0.1:${port}`), 90000);
+    const browser = await until('Joplin to start', () => chromium.connectOverCDP(`http://127.0.0.1:${port}`, { noDefaults: true }), 90000);
     const pages = () => browser.contexts().flatMap(one => one.pages());
     const main = await until('the main window', () => pages().find(one => /\/index\.html/.test(one.url())));
     const plugin = await until('the plugin', () => pages().find(one => one.url().includes(`pluginId=${encodeURIComponent(id)}`)));
@@ -52,7 +52,7 @@ export async function start({ app, jpl, id, settings = {}, port = 9333 }) {
     };
   } catch (error) {
     child.kill('SIGKILL');
-    error.message += `\n${output.split('\n').filter(line => !line.includes('dbus')).join('\n').slice(-3000)}`;
+    error.message += `\n${output.split('\n').filter(line => !/dbus|bus\.cc/.test(line)).join('\n').slice(-3000)}`;
     throw error;
   }
 }
