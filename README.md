@@ -15,7 +15,7 @@ A step for [Directus](https://directus.com) Flows that sends a WhatsApp message 
 
 ## Requirements
 
-- Directus 10.10 or newer, self-hosted or in the cloud. Every change is tested on a running Directus 10, 11 and 12.
+- Directus 10.10.7 or newer, self-hosted or in the cloud. Every change is tested on a running Directus 10, 11 and 12.
 - An [ArabyBot](https://arabybot.com/pricing?lang=en) account with a WhatsApp number connected. ArabyBot is a paid service, and Meta charges for template messages by the country of the recipient.
 
 ## Install

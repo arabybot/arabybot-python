@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { copyFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { api, flow, log, once, pictures, run, start, wait, work } from './directus.js';
+import { api, flow, log, once, pictures, run, start, wait, work, written } from './directus.js';
 
 const TYPE = 'arabybot-whatsapp-message';
 const HOST = 'app.arabybot.com';
@@ -83,13 +83,11 @@ assert.ok(!kept.includes('abk_test'), 'the key is in the log');
 // The failure path: a number without a country code.
 await api('POST', '/items/orders', { customer: 'Omar', phone: '01001234567', status: 'new' });
 await api('PATCH', '/items/orders/2', { status: 'shipped' });
-for (let left = 20; !run('docker', 'logs', 'directus').includes('WhatsApp: The WhatsApp number') && left; left--) await wait(500);
-assert.match(run('docker', 'logs', 'directus'), /WhatsApp: The WhatsApp number has no country code/);
+await written(/WhatsApp: The WhatsApp number has no country code/);
 console.log('Every step passed.');
 
 await pictures(version, [
   { name: 'flow', language: 'en-US', flow: story.id, height: 760 },
   { name: 'options', language: 'en-US', flow: story.id, step: story.steps.whatsapp, height: 1500 },
   { name: 'options-ar', language: 'ar-SA', flow: story.id, step: story.steps.whatsapp, height: 1500 },
-  { name: 'new', language: 'en-US', flow: story.id, step: '+', height: 1000 },
 ]);
