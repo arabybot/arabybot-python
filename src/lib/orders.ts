@@ -52,6 +52,19 @@ export type WhatsAppPluginOptions = {
   fields?: string[]
 }
 
+const NAME = "medusa-notification-whatsapp"
+
+/**
+ * This plugin's options in medusa-config.ts. Medusa has a `pluginOptions` argument for subscribers, but leaves it empty,
+ * so they are read from the configuration itself.
+ */
+export function optionsOf(config: { plugins?: unknown[] }): WhatsAppPluginOptions {
+  for (const plugin of (config.plugins ?? []) as (string | { resolve?: string; options?: WhatsAppPluginOptions })[]) {
+    if (typeof plugin === "object" && plugin?.resolve?.split(/[\\/]/).includes(NAME)) return plugin.options ?? {}
+  }
+  return {}
+}
+
 export const FIELDS = [
   "id",
   "display_id",

@@ -23,7 +23,7 @@ test("works without a country when the code is there", () => {
 })
 
 test("gives null instead of guessing", () => {
-  for (const wrong of ["", "  ", null, undefined, 42, "call me", "12", "0100 123 456"]) assert.equal(whatsappNumber(wrong, "eg"), null, String(wrong))
+  for (const wrong of ["", "  ", null, undefined, 42, "call me", "12", "0100 12"]) assert.equal(whatsappNumber(wrong, "eg"), null, String(wrong))
   assert.equal(whatsappNumber("01001234567"), null)
   assert.equal(whatsappNumber("01001234567", "zz"), null)
 })

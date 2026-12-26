@@ -3,11 +3,11 @@ import { ContainerRegistrationKeys, Modules } from "@medusajs/framework/utils"
 import {
   FIELDS,
   fill,
+  optionsOf,
   recipient,
   type MessageOrder,
   type MessageShipment,
   type Moment,
-  type WhatsAppPluginOptions,
 } from "../lib/orders"
 
 const MOMENTS: Record<string, Moment> = {
@@ -20,9 +20,8 @@ const MOMENTS: Record<string, Moment> = {
 export default async function whatsappOrderMessages({
   event,
   container,
-  pluginOptions,
 }: SubscriberArgs<{ id: string; no_notification?: boolean }>) {
-  const { messages, fields = [] } = (pluginOptions ?? {}) as WhatsAppPluginOptions
+  const { messages, fields = [] } = optionsOf(container.resolve(ContainerRegistrationKeys.CONFIG_MODULE))
   const moment = MOMENTS[event.name]
   const message = messages?.[moment]
   if (!message || event.data.no_notification) return
