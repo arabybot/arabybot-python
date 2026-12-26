@@ -5,9 +5,9 @@ on:
 permissions:
   contents: write
 jobs:
-  letters:
+  pages:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -15,56 +15,13 @@ jobs:
       - run: |
           mkdir -p ../out; echo '{"private":true,"type":"module"}' > package.json
           sudo apt-get -qq update; sudo apt-get -qq install -y fonts-noto-core fonts-noto-extra > /dev/null
-          npm install --no-save playwright puppeteer-core @puppeteer/browsers > /dev/null 2>&1
+          npm install --no-save playwright > /dev/null 2>&1
           npx playwright install --with-deps chrome chromium firefox webkit > ../out/install.txt 2>&1 || true
-          timeout 150 node strip.mjs > ../out/strip.txt 2>&1 || true
-      - run: cp -r ../out out
-        if: always()
-      - uses: actions/upload-artifact@v5
-        if: always()
-        with: { name: letters, path: out }
-  misc:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with: { node-version: 24 }
+          timeout 120 node strip.mjs > ../out/strip.txt 2>&1 || true
+          timeout 300 node pages.mjs > ../out/pages.txt 2>&1 || true
+          timeout 500 bash check.sh > ../out/check.txt 2>&1 || true
       - run: |
-          mkdir -p ../out; echo '{"private":true,"type":"module"}' > package.json
-          timeout 200 bash lint.sh < /dev/null || true
-          npm install --no-save playwright > /dev/null 2>&1; npx playwright install --with-deps chromium firefox webkit > /dev/null 2>&1 || true
-          timeout 500 node first.mjs > ../out/first.txt 2>&1 || true
-      - run: cp -r ../out out
-        if: always()
-      - uses: actions/upload-artifact@v5
-        if: always()
-        with: { name: misc, path: out }
-  servers:
-    runs-on: ubuntu-latest
-    timeout-minutes: 25
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with: { node-version: 24 }
-      - run: |
-          mkdir -p ../out; echo '{"private":true,"type":"module"}' > package.json
-          npm install --no-save playwright > /dev/null 2>&1; npx playwright install --with-deps chromium firefox webkit > /dev/null 2>&1 || true
-          timeout 1200 bash -x h3.sh < /dev/null 2> ../out/trace.txt || true
-      - run: cp -r ../out out
-        if: always()
-      - uses: actions/upload-artifact@v5
-        if: always()
-        with: { name: servers, path: out }
-  report:
-    needs: [letters, misc, servers]
-    if: always()
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/download-artifact@v5
-        with: { path: all }
-      - run: |
-          mv all ../all; cd ../all && echo "$GITHUB_SHA" > sha && git init -q -b caniuse-report && git add -A
+          mv ../out ../all; cd ../all && echo "$GITHUB_SHA" > sha && git init -q -b caniuse-report && git add -A
           git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" caniuse-report
+        if: always()

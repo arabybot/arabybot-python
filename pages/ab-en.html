@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light" data-abl-theme="light" style="color-scheme:light" class="cx">
+<head><base href="https://arabybot.com/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!--
+    THE FIRST THING THE BROWSER READS ABOUT COLOUR.
+
+    Without this, Chrome on Android (and any browser with a "force dark" setting) treats the
+    page as scheme-unaware and recolours it itself — which is how a carefully built light
+    design came out inverted and broken on a phone in dark mode. Declaring both schemes says
+    "this page handles it"; the bootstrap script below then pins the ACTIVE one on
+    documentElement.style.colorScheme before first paint.
+  -->
+  <meta name="color-scheme" content="light only">
+  <title>CSS letter-spacing in Arabic: a live demo and browser test · ArabyBot</title>
+  <meta name="description" content="letter-spacing pulls joined Arabic letters apart in Safari, while Chrome and Firefox now keep them joined. Move a slider to see it, compare the measured widths, and copy the CSS that keeps Arabic, Persian and Urdu whole.">
+  <meta name="keywords" content="letter-spacing arabic, css letter-spacing cursive scripts, arabic letters disconnected safari, letter-spacing rtl, kashida css, arabic typography css">
+  <meta name="author" content="ArabyBot">
+  <meta name="theme-color" content="#7c3aed">
+  <meta name="application-name" content="ArabyBot">
+  <meta name="apple-mobile-web-app-title" content="ArabyBot">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <link rel="canonical" href="https://arabybot.com/reports/arabic-letter-spacing?lang=en">
+  <link rel="alternate" type="text/markdown" href="https://arabybot.com/reports/arabic-letter-spacing.md?lang=en">
+
+  <!-- hreflang — reciprocal cluster: ar=clean path, en=?lang=en, x-default=ar
+       …plus the ARABIC-SPEAKING MARKETS this site is written for. The Arabic page is one
+       document serving all of them, so every regional tag points at the same URL — which
+       is what the spec is for. Without these, Google had exactly one signal ("Arabic") to
+       decide whether to surface us for a search made in Riyadh or Dubai, and the body of
+       the site reads as Egyptian, so it decided against us. -->
+  <link rel="alternate" hreflang="ar" href="https://arabybot.com/reports/arabic-letter-spacing">
+  <link rel="alternate" hreflang="ar-EG" href="https://arabybot.com/reports/arabic-letter-spacing">
+  <link rel="alternate" hreflang="ar-SA" href="https://arabybot.com/reports/arabic-letter-spacing">
+  <link rel="alternate" hreflang="ar-AE" href="https://arabybot.com/reports/arabic-letter-spacing">
+  <link rel="alternate" hreflang="ar-KW" href="https://arabybot.com/reports/arabic-letter-spacing">
+  <link rel="alternate" hreflang="ar-QA" href="https://arabybot.com/reports/arabic-letter-spacing">
+  <link rel="alternate" hreflang="ar-BH" href="https://arabybot.com/reports/arabic-letter-spacing">
+  <link rel="alternate" hreflang="ar-OM" href="https://arabybot.com/reports/arabic-letter-spacing">
+  <link rel="alternate" hreflang="ar-JO" href="https://arabybot.com/reports/arabic-letter-spacing">
+  <link rel="alternate" hreflang="en"        href="https://arabybot.com/reports/arabic-letter-spacing?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://arabybot.com/reports/arabic-letter-spacing">
+
+    <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ArabyBot">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ar_EG">
+  <meta property="og:title" content="CSS letter-spacing in Arabic: a live demo and browser test · ArabyBot">
+  <meta property="og:description" content="letter-spacing pulls joined Arabic letters apart in Safari, while Chrome and Firefox now keep them joined. Move a slider to see it, compare the measured widths, and copy the CSS that keeps Arabic, Persian and Urdu whole.">
+  <meta property="og:url" content="https://arabybot.com/reports/arabic-letter-spacing?lang=en">
+  <meta property="og:image" content="https://arabybot.com/assets/img/og-custom.1200.jpg?v=1791495556">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="CSS letter-spacing in Arabic: a live demo and browser test · ArabyBot">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@arabybot">
+  <meta name="twitter:creator" content="@arabybot">
+  <meta name="twitter:title" content="CSS letter-spacing in Arabic: a live demo and browser test · ArabyBot">
+  <meta name="twitter:description" content="letter-spacing pulls joined Arabic letters apart in Safari, while Chrome and Firefox now keep them joined. Move a slider to see it, compare the measured widths, and copy the CSS that keeps Arabic, Persian and Urdu whole.">
+  <meta name="twitter:image" content="https://arabybot.com/assets/img/og-custom.1200.jpg?v=1791495556">
+  <meta name="twitter:image:alt" content="CSS letter-spacing in Arabic: a live demo and browser test · ArabyBot">
+
+  <!-- Favicon + PWA manifest -->
+      <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png?v=1790550411">
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/img/favicon-96.png?v=1790550411">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png?v=1790550411">
+  <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/favicon-64.png?v=1790127528">
+  <link rel="icon" type="image/svg+xml" href="/assets/img/favicon_dark.svg?v=1780981448" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png?v=1790127528">
+  <link rel="manifest" href="/manifest.json">
+
+  <!-- Fonts: preconnect + non-blocking stylesheet load (FCP boost).
+       Zain 400/700/800 + Geist Mono 400. Only the weights actually used.
+       158.5 KB for an Arabic visitor, none of it render-blocking. -->
+      <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zain/syk8-y9lm7soMNXNkA.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zain/sykz-y9lm7soOHLrhS23-w.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/zain/sykz-y9lm7soOG7ohS23-w.woff2" crossorigin>
+    <style>@font-face { font-family: 'Zain'; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/zain/syk8-y9lm7soMNDNkBKW.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC4, U+10EFC-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }@font-face { font-family: 'Zain'; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/zain/syk8-y9lm7soMNXNkA.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }@font-face { font-family: 'Zain'; font-style: normal; font-weight: 700; font-display: swap; src: url(/assets/fonts/zain/sykz-y9lm7soOG7ohSi3--rE.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC4, U+10EFC-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }@font-face { font-family: 'Zain'; font-style: normal; font-weight: 700; font-display: swap; src: url(/assets/fonts/zain/sykz-y9lm7soOG7ohS23-w.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }@font-face { font-family: 'Zain'; font-style: normal; font-weight: 800; font-display: swap; src: url(/assets/fonts/zain/sykz-y9lm7soOHLrhSi3--rE.woff2) format('woff2'); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC4, U+10EFC-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1; }@font-face { font-family: 'Zain'; font-style: normal; font-weight: 800; font-display: swap; src: url(/assets/fonts/zain/sykz-y9lm7soOHLrhS23-w.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }</style>
+  <style>@font-face { font-family: 'Geist Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(/assets/fonts/geist/or3yQ6H-1_WfwkMZI_qYPLs1a-t7PU0AbeE9KK5U5Ck.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }</style>
+
+  <!-- Font Awesome: non-blocking — site fallbacks to text if FA is slow. Fonts are our own, cut to the icons we use
+       (assets/fonts/fa, 45 KB instead of 298 KB from cdnjs — 2026-09-30), so no early connection to cdnjs. -->
+  <link rel="stylesheet" href="/assets/css/fa-subset.css?v=1797937059" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="/assets/css/fa-subset.css?v=1797937059"></noscript>
+
+  <!-- Site styles (cascade order matters; nav.css must be last to win) -->
+    <link rel="stylesheet" href="/assets/cx/site-page.css?v=1798103526">
+    
+  <!-- Structured Data: Organization (Knowledge Panel anchor) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": "https://arabybot.com/#organization",
+    "name": "ArabyBot",
+    "alternateName": ["عربي بوت", "Araby Bot", "عرب بوت", "ArabyBot.com"],
+    "legalName": "ArabyBot",
+    "url": "https://arabybot.com",
+    "logo": {
+      "@type": "ImageObject",
+      "@id": "https://arabybot.com/#logo",
+      "url": "https://arabybot.com/assets/img/logo.svg?v=1780981898",
+      "width": 2400,
+      "height": 695,
+      "caption": "ArabyBot"
+    },
+    "image": "https://arabybot.com/assets/img/og-default.png",
+    "description": "letter-spacing pulls joined Arabic letters apart in Safari, while Chrome and Firefox now keep them joined. Move a slider to see it, compare the measured widths, and copy the CSS that keeps Arabic, Persian and Urdu whole.",
+    "disambiguatingDescription": "ArabyBot has its own online-store platform: the AI bot for WhatsApp, Messenger and Instagram and the online store are one system in one account.",
+    "slogan": "WhatsApp Business platform, AI agent and online store — Official Meta Business Partner",
+    "foundingDate": "2024",
+    "publishingPrinciples": "https://arabybot.com/how-we-write",
+    "address": {
+      "@type": "PostalAddress",
+      "addressCountry": "EG",
+      "addressRegion": "Cairo"
+    },
+    "areaServed": ["EG","SA","AE","KW","QA","BH","OM","JO","LB","MA","Middle East","MENA"],
+    "knowsLanguage": ["ar","en","fr"],
+    "knowsAbout": [
+      "WhatsApp Business Platform (Cloud API)",
+      "Arabic AI agents for customer conversations",
+      "WhatsApp chatbots",
+      "Facebook and Instagram comment automation",
+      "Messenger and Instagram direct message automation",
+      "TikTok comment automation",
+      "WhatsApp broadcast campaigns and message templates",
+      "WhatsApp OTP",
+      "Cash-on-delivery order confirmation",
+      "Meta ads management with AI",
+      "Online store builder"
+    ],
+        "sameAs": [
+      "https://www.linkedin.com/company/araby-bot",
+      "https://x.com/arabybot",
+      "https://www.facebook.com/arabybot",
+      "https://www.instagram.com/arabybot",
+      "https://www.youtube.com/@Arabybot",
+      "https://www.tiktok.com/@arabybot",
+      "https://www.wikidata.org/wiki/Q141623194",
+      "https://github.com/arabybot",
+      "https://play.google.com/store/apps/details?id=com.arabybot.app",
+      "https://apps.apple.com/app/id6835655948",
+      "https://apps.zid.sa/ar-sa/apps/9069",
+      "https://apps.shopify.com/arabybot",
+      "https://apps.vondera.app/apps/arabybot",
+      "https://pypi.org/project/arabybot/",
+      "https://www.npmjs.com/package/@arabybot/sdk",
+      "https://www.npmjs.com/package/n8n-nodes-arabybot",
+      "https://www.google.com/search?kgmid=/g/11zy02sp4t"
+    ],
+    "contactPoint": [{
+      "@type": "ContactPoint",
+      "telephone": "+201039125228",
+      "email": "support@arabybot.com",
+      "contactType": "customer support",
+      "availableLanguage": ["Arabic","English"],
+      "areaServed": "MENA"
+    }],
+    "award": "Official Meta Business Partner — Middle East",
+    "hasCredential": [
+      {
+        "@type": "EducationalOccupationalCredential",
+        "credentialCategory": "Meta Business Partner",
+        "name": "Meta Business Partner (badged) — Business Messaging",
+        "recognizedBy": { "@type": "Organization", "name": "Meta", "url": "https://www.facebook.com/business/marketing-partners" }
+      },
+      {
+        "@type": "EducationalOccupationalCredential",
+        "credentialCategory": "Meta Tech Provider",
+        "name": "Meta Tech Provider — WhatsApp Business Platform (Cloud API)",
+        "recognizedBy": { "@type": "Organization", "name": "Meta", "url": "https://developers.facebook.com/docs/whatsapp/solution-providers/get-started-for-tech-providers" }
+      }
+    ]
+  }
+  </script>
+
+  <!-- Structured Data: WebSite + SearchAction (sitelinks search box) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://arabybot.com/#website",
+    "url": "https://arabybot.com",
+    "name": "ArabyBot",
+    "alternateName": "عربي بوت",
+    "description": "letter-spacing pulls joined Arabic letters apart in Safari, while Chrome and Firefox now keep them joined. Move a slider to see it, compare the measured widths, and copy the CSS that keeps Arabic, Persian and Urdu whole.",
+    "publisher": { "@id": "https://arabybot.com/#organization" },
+    "inLanguage": ["ar","en","fr"]
+  }
+  </script>
+
+  <!-- Theme: the marketing site is light only (2026-09-28). `color-scheme: light only` on
+       <html> + the meta above tell every browser the page is light, so no browser «helps» by
+       darkening it on a phone in dark mode (the old «بيبوظ التصميم» report). -->
+
+  <meta http-equiv="origin-trial" content="Aq4A86FdpaFlGKr8rsr9mL18kABDP/Hz0ieWIBsjmxTzgN33KPNW/cxJz2XV60T6HgIikDSdYG9qhknQOtoWQwwAAABMeyJvcmlnaW4iOiJodHRwczovL2FyYWJ5Ym90LmNvbTo0NDMiLCJmZWF0dXJlIjoiV2ViTUNQIiwiZXhwaXJ5IjoxODExMjAzMjAwfQ==">
+  <script>if(document.modelContext||navigator.modelContext)addEventListener('load',function(){var s=document.createElement('script');s.src='/assets/cx/webmcp.js?v=1798073252';document.body.appendChild(s)})</script>
+<style>.ab-st{display:none!important}</style></head>
+<body class="ab-body">
+
+<!-- ░░░ Backdrop: one purple wash + grain, painted entirely in CSS ░░░
+     No particle hosts, no animation. See "ARCHITECTURAL CALM" in site.css. -->
+<div class="ab-bg ab-sky" aria-hidden="true"></div>
+
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     HEADER
+     ═══════════════════════════════════════════════════════════════════════ -->
+<header class="site-nav" id="siteNav">
+  <div class="site-nav-inner">
+
+    <a href="/" class="site-nav-brand" aria-label="ArabyBot — Home">
+      <img src="/assets/img/logo_dark.svg?v=1780981898" alt="ArabyBot" class="site-nav-brand-dark" width="160" height="40" loading="lazy" decoding="async">      <img src="/assets/img/logo.svg?v=1780981898"               alt="ArabyBot" class="site-nav-brand-light" width="160" height="40" loading="eager" decoding="async">
+    </a>
+
+    <nav class="site-nav-menu" aria-label="Main navigation">
+      <a href="/" class="site-nav-link ">Home</a>
+
+            <div class="site-nav-drop has-mega">
+        <button class="site-nav-link " type="button" aria-haspopup="true" aria-expanded="false">
+          Platform          <i class="fas fa-chevron-down chev"></i>
+        </button>
+
+        <div class="site-nav-drop-panel is-mega cxm" role="menu"><div class="cxm-cols"><div class="cxm-col"><p class="cxm-h">Channels</p><a href="/solutions/whatsapp" class="cxm-i" role="menuitem"><span class="cxm-ic is-logo"><img src="/assets/img/logos/whatsapp.svg" alt="" width="20" height="20"></span><span class="cxm-t"><b>WhatsApp chatbot</b><small>Replies, broadcasts and OTP</small></span></a><a href="/solutions/messenger" class="cxm-i" role="menuitem"><span class="cxm-ic is-logo"><img src="/assets/img/logos/messenger.svg" alt="" width="20" height="20"></span><span class="cxm-t"><b>Facebook Messenger</b><small>An answer to every message</small></span></a><a href="/solutions/instagram" class="cxm-i" role="menuitem"><span class="cxm-ic is-logo"><img src="/assets/img/logos/instagram.svg" alt="" width="20" height="20"></span><span class="cxm-t"><b>Instagram DM</b><small>DMs, comments and stories</small></span></a><a href="/solutions/facebook" class="cxm-i" role="menuitem"><span class="cxm-ic is-logo"><img src="/assets/img/logos/facebook.svg" alt="" width="20" height="20"></span><span class="cxm-t"><b>Facebook Pages</b><small>Comments and posts</small></span></a><a href="/solutions/unified-inbox" class="cxm-i" role="menuitem"><span class="cxm-ic"><i class="fas fa-inbox" aria-hidden="true"></i></span><span class="cxm-t"><b>Unified inbox</b><small>Every channel on one screen</small></span></a><a href="/integrations" class="cxm-i" role="menuitem"><span class="cxm-ic"><i class="fas fa-plug" aria-hidden="true"></i></span><span class="cxm-t"><b>Integrations</b><small>Shopify, WooCommerce, Zid</small></span></a><a href="/features#otp" class="cxm-i" role="menuitem"><span class="cxm-ic"><i class="fas fa-shield-halved" aria-hidden="true"></i></span><span class="cxm-t"><b>OTP service</b><small>Verify customers on WhatsApp</small></span></a></div><div class="cxm-col"><p class="cxm-h">Solutions</p><a href="/solutions/ai-agents" class="cxm-i" role="menuitem"><span class="cxm-ic"><i class="fas fa-robot" aria-hidden="true"></i></span><span class="cxm-t"><b>AI agents</b><small>Knows your products and sells</small></span></a><a href="/services/ai-ads-manager" class="cxm-i" role="menuitem"><span class="cxm-ic"><i class="fas fa-rectangle-ad" aria-hidden="true"></i></span><span class="cxm-t"><b>Ads manager</b><small>A sponsored ad from one sentence</small></span></a><a href="/features" class="cxm-i" role="menuitem"><span class="cxm-ic"><i class="fas fa-layer-group" aria-hidden="true"></i></span><span class="cxm-t"><b>All features</b><small>Over 70 features in one place</small></span></a><a href="/services" class="cxm-i" role="menuitem"><span class="cxm-ic"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i></span><span class="cxm-t"><b>Done-for-you services</b><small>We set everything up for you</small></span></a><a href="/industries" class="cxm-i" role="menuitem"><span class="cxm-ic"><i class="fas fa-store" aria-hidden="true"></i></span><span class="cxm-t"><b>Your industry</b><small>Restaurants, clinics, shops</small></span></a><a href="/countries" class="cxm-i" role="menuitem"><span class="cxm-ic"><i class="fas fa-earth-africa" aria-hidden="true"></i></span><span class="cxm-t"><b>Your country</b><small>Egypt, Saudi Arabia, the Gulf</small></span></a><a href="/compare" class="cxm-i" role="menuitem"><span class="cxm-ic"><i class="fas fa-table-columns" aria-hidden="true"></i></span><span class="cxm-t"><b>Comparisons</b><small>39 capabilities, 8 platforms, 8 we lose</small></span></a></div><div class="cxm-col"><p class="cxm-h">Learn</p><a href="/guides" class="cxm-i" role="menuitem"><span class="cxm-ic"><i class="fas fa-book-open" aria-hidden="true"></i></span><span class="cxm-t"><b>Guides</b><small>Practical, answered in a line</small></span></a><a href="/faq" class="cxm-i" role="menuitem"><span class="cxm-ic"><i class="fas fa-circle-question" aria-hidden="true"></i></span><span class="cxm-t"><b>FAQ</b><small>33 questions, fully answered</small></span></a><a href="/templates" class="cxm-i" role="menuitem"><span class="cxm-ic"><i class="fas fa-message" aria-hidden="true"></i></span><span class="cxm-t"><b>Message templates</b><small>53 templates, each with its cost</small></span></a><a href="/tools/whatsapp-cost-calculator" class="cxm-i" role="menuitem"><span class="cxm-ic"><i class="fas fa-calculator" aria-hidden="true"></i></span><span class="cxm-t"><b>WhatsApp cost calculator</b><small>Measured figures, not copied</small></span></a><a href="/whatsapp-errors" class="cxm-i" role="menuitem"><span class="cxm-ic"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i></span><span class="cxm-t"><b>WhatsApp error codes</b><small>What each code stops, the fix</small></span></a><a href="/reports/mena-messaging-2026" class="cxm-i" role="menuitem"><span class="cxm-ic"><i class="fas fa-chart-simple" aria-hidden="true"></i></span><span class="cxm-t"><b>Messaging report 2026</b><small>Figures we measured ourselves</small></span></a><a href="/about" class="cxm-i" role="menuitem"><span class="cxm-ic"><i class="fas fa-users" aria-hidden="true"></i></span><span class="cxm-t"><b>About us</b><small>Who we are and why</small></span></a></div></div><div class="cxm-foot"><span class="cxm-app"><i class="fas fa-mobile-screen-button" aria-hidden="true"></i>And all of it in your pocket — the ArabyBot app on Android and iPhone</span><a href="/app" class="cxm-cta">Get the app <i class="fas fa-arrow-left" aria-hidden="true"></i></a></div></div>
+      </div>
+
+            <a href="/store"    class="site-nav-link ab-st ">Store <span class="site-nav-new">New</span></a>
+      <a href="/pricing"  class="site-nav-link ">Pricing</a>
+            <div class="site-nav-drop has-mega">
+        <a href="/services" class="site-nav-link " aria-haspopup="true">Services <i class="fas fa-chevron-down chev" aria-hidden="true"></i></a>
+        <style>html.cx .site-nav-drop-panel.is-mega.snm{width:min(1300px,calc(100vw - 32px)) !important;padding:18px 16px 14px !important}html.cx .snm .snm-c{display:grid;grid-template-columns:repeat(6,auto);justify-content:space-between;gap:4px}html.cx .snm .snm-g{min-width:0}html.cx .snm .snm-h{display:flex;align-items:center;gap:8px;margin:0 0 6px;padding:0 10px;height:34px;white-space:nowrap;font-size:14px;font-weight:800;color:var(--c-ink);line-height:1.35}html.cx .snm .snm-h i{color:var(--c-v);font-size:14px}html.cx .snm .snm-h img{width:17px;height:17px}html.cx .snm .snm-g a{display:flex;align-items:center;height:36px;padding:0 10px;border-radius:10px;font-size:14px;font-weight:600;white-space:nowrap;color:var(--c-ink2);text-decoration:none;transition:background-color .18s ease,color .18s ease}html.cx .snm .snm-g a:hover,html.cx .snm .snm-g a:focus-visible{background:#f6f4ef;color:var(--c-ink);outline:none}html.cx .snm .snm-g a[aria-current]{background:#f1eefb;color:var(--c-ink)}@media(max-width:1330px){html.cx .snm .snm-g a{font-size:13.5px;padding:0 8px}html.cx .snm .snm-h{padding:0 8px}}@media(max-width:1230px){html.cx .snm .snm-c{grid-template-columns:repeat(3,minmax(0,1fr));justify-content:normal;gap:14px 10px}}</style><div class="site-nav-drop-panel is-mega cxm snm"><div class="snm-c"><div class="snm-g"><p class="snm-h"><img src="/assets/img/logos/whatsapp.svg" alt="" width="17" height="17"><span>WhatsApp</span></p><a href="/services/whatsapp-broadcast">Bulk WhatsApp messages</a><a href="/services/whatsapp-auto-reply">WhatsApp auto-reply</a><a href="/services/whatsapp-automation">WhatsApp automation</a><a href="/services/whatsapp-business-api">WhatsApp Business API</a><a href="/services/whatsapp-marketing-software">WhatsApp marketing software</a><a href="/services/whatsapp-otp">WhatsApp OTP</a></div><div class="snm-g"><p class="snm-h"><i class="fas fa-robot" aria-hidden="true"></i><span>AI</span></p><a href="/services/arabic-ai-chatbot">Arabic chatbot</a><a href="/services/ai-employee">AI employee</a><a href="/services/ai-receptionist">AI receptionist</a><a href="/services/customer-service-automation">AI customer service</a><a href="/services/chatgpt-whatsapp">ChatGPT on WhatsApp</a><a href="/services/website-ai-chat">Website chatbot</a></div><div class="snm-g"><p class="snm-h"><i class="fas fa-comments" aria-hidden="true"></i><span>Social media</span></p><a href="/services/comment-automation">Automatic comment replies</a><a href="/services/instagram-dm-automation">Instagram auto-reply</a><a href="/services/tiktok-comment-automation">TikTok comment bot</a><a href="/services/comment-to-dm">Comment to private message</a><a href="/services/social-auto-posting">Post scheduling</a><a href="/services/social-media-management-software">Social media management</a></div><div class="snm-g"><p class="snm-h"><i class="fas fa-bag-shopping" aria-hidden="true"></i><span>Selling and orders</span></p><a href="/services/whatsapp-order-confirmation">Order confirmation</a><a href="/services/whatsapp-cart-recovery">Abandoned cart recovery</a><a href="/services/whatsapp-catalog">WhatsApp catalog</a><a href="/services/whatsapp-invoices">Invoices and payment reminders</a><a href="/services/whatsapp-order-notifications">Order notifications</a><a href="/services/appointment-booking">Appointment booking</a></div><div class="snm-g"><p class="snm-h"><i class="fas fa-rectangle-ad" aria-hidden="true"></i><span>Ads</span></p><a href="/services/ai-ads-manager">AI ads manager</a><a href="/services/ad-design">AI ad design</a><a href="/services/sponsored-ads-management">Paid ads management</a><a href="/services/whatsapp-ads">WhatsApp ads</a><a href="/services/facebook-ads-targeting">Facebook ads targeting</a><a href="/services/whatsapp-lead-generation">WhatsApp lead generation</a></div><div class="snm-g"><p class="snm-h"><i class="fas fa-users-gear" aria-hidden="true"></i><span>Team and integrations</span></p><a href="/services/team-inbox">WhatsApp for teams</a><a href="/services/whatsapp-call-center">WhatsApp call center</a><a href="/services/whatsapp-api-integration">WhatsApp API integration</a><a href="/integrations/shopify">Shopify and WhatsApp</a><a href="/integrations/woocommerce">WooCommerce and WhatsApp</a><a href="/integrations/zid">Zid and WhatsApp</a></div></div><div class="cxm-foot"><span class="cxm-app"><i class="fas fa-layer-group" aria-hidden="true"></i>74 services, each explained on its own page</span><a href="/services" class="cxm-cta">All services <i class="fas fa-arrow-left" aria-hidden="true"></i></a></div></div>      </div>
+            <a href="/guides"   class="site-nav-link ">Guides</a>
+      <a href="/contact"  class="site-nav-link ">Contact</a>
+    </nav>
+
+    <div class="site-nav-actions">
+                  <div class="site-lang" id="siteLang">
+        <button type="button" class="site-nav-icon-btn" data-lang aria-haspopup="true" aria-expanded="false" aria-controls="siteLangMenu" aria-label="EN — Change language">EN <i class="fas fa-chevron-down" aria-hidden="true"></i></button>
+        <div class="site-lang-menu" id="siteLangMenu" role="menu" hidden>
+          <a role="menuitem" href="https://arabybot.com/reports/arabic-letter-spacing" hreflang="ar" lang="ar" dir="rtl"             onclick="try{document.cookie='ab_lang=ar;path=/;max-age=31536000;samesite=lax;secure;domain=.arabybot.com'}catch(e){}">العربية</a>
+          <a role="menuitem" href="https://arabybot.com/reports/arabic-letter-spacing?lang=en" hreflang="en" lang="en" dir="ltr" aria-current="true"             onclick="try{document.cookie='ab_lang=en;path=/;max-age=31536000;samesite=lax;secure;domain=.arabybot.com'}catch(e){}">English</a>
+        </div>
+      </div>
+      <style>
+        .site-lang{position:relative}
+        .site-lang .site-nav-icon-btn i{font-size:9px;margin-inline-start:6px;opacity:.7}
+        .site-lang-menu{position:absolute;top:calc(100% + 8px);inset-inline-end:0;min-width:150px;padding:6px;background:var(--ab-card,#fff);border:1px solid var(--ab-border);border-radius:12px;box-shadow:0 12px 32px rgba(15,10,40,.12);z-index:60}
+        .site-lang-menu a{display:block;padding:9px 12px;border-radius:8px;color:var(--ab-text);font-size:14px;font-weight:600;text-decoration:none}
+        .site-lang-menu a:hover{background:var(--ab-card-2)}
+        .site-lang-menu a[aria-current]{color:var(--acc,#7c5cff)}
+      </style>
+      <script>
+        (function(){var w=document.getElementById('siteLang');if(!w)return;var b=w.querySelector('button'),m=document.getElementById('siteLangMenu');
+          function set(o){m.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');}
+          b.addEventListener('click',function(e){e.stopPropagation();set(m.hidden);});
+          document.addEventListener('click',function(e){if(!w.contains(e.target))set(false);});
+          document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});})();
+      </script>
+      <a href="https://app.arabybot.com/home/login_page" class="site-nav-cta ghost"><span>Sign in</span></a>
+      <a href="https://app.arabybot.com/sign_up"     class="site-nav-cta primary"><span>Start free</span> <i class="fas fa-arrow-right"></i></a>
+
+      <button type="button" class="site-nav-burger" id="siteNavBurger" aria-label="Open menu" aria-controls="siteMobileMenu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     MOBILE MENU
+     ═══════════════════════════════════════════════════════════════════════ -->
+<div class="site-mobile-menu cxmm" id="siteMobileMenu" aria-hidden="true"><div class="site-mobile-inner cxmm-in"><div class="cxmm-cta cxmm-s"><a href="https://app.arabybot.com/sign_up" class="is-pri">Start free <i class="fas fa-arrow-left" aria-hidden="true"></i></a><a href="https://app.arabybot.com/home/login_page" class="is-line">Sign in</a></div><p class="cxmm-h cxmm-s">Channels</p><div class="cxmm-chan cxmm-s"><a href="/solutions/whatsapp" class="cxmm-ch"><span><img src="/assets/img/logos/whatsapp.svg" alt="" width="26" height="26"></span><b>WhatsApp</b></a><a href="/solutions/messenger" class="cxmm-ch"><span><img src="/assets/img/logos/messenger.svg" alt="" width="26" height="26"></span><b>Messenger</b></a><a href="/solutions/instagram" class="cxmm-ch"><span><img src="/assets/img/logos/instagram.svg" alt="" width="26" height="26"></span><b>Instagram</b></a><a href="/solutions/facebook" class="cxmm-ch"><span><img src="/assets/img/logos/facebook.svg" alt="" width="26" height="26"></span><b>Facebook</b></a></div><p class="cxmm-h cxmm-s">The platform</p><div class="cxmm-card cxmm-s"><a href="/solutions/ai-agents" class="cxmm-row"><span class="cxmm-ic"><i class="fas fa-robot" aria-hidden="true"></i></span><span class="cxmm-t"><b>AI agents</b><small>Knows your products and sells</small></span><i class="fas fa-chevron-left cxmm-go" aria-hidden="true"></i></a><a href="/services/ai-ads-manager" class="cxmm-row"><span class="cxmm-ic"><i class="fas fa-rectangle-ad" aria-hidden="true"></i></span><span class="cxmm-t"><b>Ads manager</b><small>A sponsored ad from one sentence</small></span><i class="fas fa-chevron-left cxmm-go" aria-hidden="true"></i></a><a href="/features#otp" class="cxmm-row"><span class="cxmm-ic"><i class="fas fa-shield-halved" aria-hidden="true"></i></span><span class="cxmm-t"><b>OTP service</b><small>Verify customers on WhatsApp</small></span><i class="fas fa-chevron-left cxmm-go" aria-hidden="true"></i></a><a href="/store" class="cxmm-row ab-st"><span class="cxmm-ic"><i class="fas fa-store" aria-hidden="true"></i></span><span class="cxmm-t"><b>ArabyBot Store</b><small>An online store linked to the bot</small></span><i class="fas fa-chevron-left cxmm-go" aria-hidden="true"></i></a><a href="/features" class="cxmm-row"><span class="cxmm-ic"><i class="fas fa-layer-group" aria-hidden="true"></i></span><span class="cxmm-t"><b>All features</b><small>Over 70 features in one place</small></span><i class="fas fa-chevron-left cxmm-go" aria-hidden="true"></i></a><a href="/pricing" class="cxmm-row"><span class="cxmm-ic"><i class="fas fa-tag" aria-hidden="true"></i></span><span class="cxmm-t"><b>Pricing</b><small>Monthly plans, cancel renewal any time</small></span><i class="fas fa-chevron-left cxmm-go" aria-hidden="true"></i></a><a href="/services" class="cxmm-row"><span class="cxmm-ic"><i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i></span><span class="cxmm-t"><b>Services</b><small>Start from the problem</small></span><i class="fas fa-chevron-left cxmm-go" aria-hidden="true"></i></a></div><style>html.cx .snp,html.cx .snp+.cxmm-row{border-top:1px solid rgba(22,20,31,.07)}html.cx .snp:first-child{border-top:0}html.cx .snp summary{display:grid;grid-template-columns:40px minmax(0,1fr) auto 16px;align-items:center;gap:12px;min-height:60px;padding:8px 14px;cursor:pointer;list-style:none}html.cx .snp summary::-webkit-details-marker{display:none}html.cx .snp .sn-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#f4f2ee;color:var(--c-ink);font-size:15px}html.cx .snp b{font-size:15.5px;font-weight:800;color:var(--c-ink)}html.cx .snp small{font-size:13px;color:var(--c-sub)}html.cx .snp summary>i{color:#8f8a9f;font-size:12px;transition:transform .2s ease}html.cx .snp[open] summary>i{transform:rotate(180deg)}html.cx .snp>div{display:grid;grid-template-columns:1fr 1fr;gap:0 8px;padding:0 14px 12px}html.cx .snp>div a{display:flex;align-items:center;min-height:44px;padding:4px 8px;border-radius:10px;font-size:14.5px;font-weight:600;line-height:1.4;color:var(--c-ink2);text-decoration:none}html.cx .snp>div a[aria-current]{background:#f1eefb}</style><p class="cxmm-h cxmm-s">Services</p><div class="cxmm-card cxmm-s"><details class="snp"><summary><span class="sn-ic"><img src="/assets/img/logos/whatsapp.svg" alt="" width="20" height="20"></span><b>WhatsApp</b><small dir="ltr">6</small><i class="fas fa-chevron-down" aria-hidden="true"></i></summary><div><a href="/services/whatsapp-broadcast">Bulk WhatsApp messages</a><a href="/services/whatsapp-auto-reply">WhatsApp auto-reply</a><a href="/services/whatsapp-automation">WhatsApp automation</a><a href="/services/whatsapp-business-api">WhatsApp Business API</a><a href="/services/whatsapp-marketing-software">WhatsApp marketing software</a><a href="/services/whatsapp-otp">WhatsApp OTP</a> </div></details><details class="snp"><summary><span class="sn-ic"><i class="fas fa-robot" aria-hidden="true"></i></span><b>AI</b><small dir="ltr">6</small><i class="fas fa-chevron-down" aria-hidden="true"></i></summary><div><a href="/services/arabic-ai-chatbot">Arabic chatbot</a><a href="/services/ai-employee">AI employee</a><a href="/services/ai-receptionist">AI receptionist</a><a href="/services/customer-service-automation">AI customer service</a><a href="/services/chatgpt-whatsapp">ChatGPT on WhatsApp</a><a href="/services/website-ai-chat">Website chatbot</a> </div></details><details class="snp"><summary><span class="sn-ic"><i class="fas fa-comments" aria-hidden="true"></i></span><b>Social media</b><small dir="ltr">6</small><i class="fas fa-chevron-down" aria-hidden="true"></i></summary><div><a href="/services/comment-automation">Automatic comment replies</a><a href="/services/instagram-dm-automation">Instagram auto-reply</a><a href="/services/tiktok-comment-automation">TikTok comment bot</a><a href="/services/comment-to-dm">Comment to private message</a><a href="/services/social-auto-posting">Post scheduling</a><a href="/services/social-media-management-software">Social media management</a> </div></details><details class="snp"><summary><span class="sn-ic"><i class="fas fa-bag-shopping" aria-hidden="true"></i></span><b>Selling and orders</b><small dir="ltr">6</small><i class="fas fa-chevron-down" aria-hidden="true"></i></summary><div><a href="/services/whatsapp-order-confirmation">Order confirmation</a><a href="/services/whatsapp-cart-recovery">Abandoned cart recovery</a><a href="/services/whatsapp-catalog">WhatsApp catalog</a><a href="/services/whatsapp-invoices">Invoices and payment reminders</a><a href="/services/whatsapp-order-notifications">Order notifications</a><a href="/services/appointment-booking">Appointment booking</a> </div></details><details class="snp"><summary><span class="sn-ic"><i class="fas fa-rectangle-ad" aria-hidden="true"></i></span><b>Ads</b><small dir="ltr">6</small><i class="fas fa-chevron-down" aria-hidden="true"></i></summary><div><a href="/services/ai-ads-manager">AI ads manager</a><a href="/services/ad-design">AI ad design</a><a href="/services/sponsored-ads-management">Paid ads management</a><a href="/services/whatsapp-ads">WhatsApp ads</a><a href="/services/facebook-ads-targeting">Facebook ads targeting</a><a href="/services/whatsapp-lead-generation">WhatsApp lead generation</a> </div></details><details class="snp"><summary><span class="sn-ic"><i class="fas fa-users-gear" aria-hidden="true"></i></span><b>Team and integrations</b><small dir="ltr">6</small><i class="fas fa-chevron-down" aria-hidden="true"></i></summary><div><a href="/services/team-inbox">WhatsApp for teams</a><a href="/services/whatsapp-call-center">WhatsApp call center</a><a href="/services/whatsapp-api-integration">WhatsApp API integration</a><a href="/integrations/shopify">Shopify and WhatsApp</a><a href="/integrations/woocommerce">WooCommerce and WhatsApp</a><a href="/integrations/zid">Zid and WhatsApp</a> </div></details><a class="cxmm-row" href="/services"><span class="cxmm-ic"><i class="fas fa-layer-group" aria-hidden="true"></i></span><span class="cxmm-t"><b>All services</b></span><i class="fas fa-chevron-left cxmm-go" aria-hidden="true"></i></a></div><p class="cxmm-h cxmm-s">Explore</p><div class="cxmm-grid cxmm-s"><a href="/industries" class="cxmm-tile"><i class="fas fa-briefcase" aria-hidden="true"></i><span>Your industry</span></a><a href="/countries" class="cxmm-tile"><i class="fas fa-earth-africa" aria-hidden="true"></i><span>Your country</span></a><a href="/guides" class="cxmm-tile"><i class="fas fa-book-open" aria-hidden="true"></i><span>Guides</span></a><a href="/tools" class="cxmm-tile"><i class="fas fa-calculator" aria-hidden="true"></i><span>Free tools</span></a><a href="/integrations" class="cxmm-tile"><i class="fas fa-plug" aria-hidden="true"></i><span>Integrations</span></a><a href="/compare" class="cxmm-tile"><i class="fas fa-scale-balanced" aria-hidden="true"></i><span>Comparisons</span></a><a href="/faq" class="cxmm-tile"><i class="fas fa-circle-question" aria-hidden="true"></i><span>FAQ</span></a><a href="/help" class="cxmm-tile"><i class="fas fa-life-ring" aria-hidden="true"></i><span>Help centre</span></a><a href="/whatsapp-errors" class="cxmm-tile"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i><span>WhatsApp errors</span></a><a href="/reports/mena-messaging-2026" class="cxmm-tile is-on"><i class="fas fa-chart-simple" aria-hidden="true"></i><span>Market report</span></a></div><div class="cxmm-foot cxmm-s"><a href="/">Home</a><span aria-hidden="true">·</span><a href="/about">About</a><span aria-hidden="true">·</span><a href="/contact">Contact</a></div></div></div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     BOTTOM TAB BAR (mobile only, app-like primary nav)
+     ═══════════════════════════════════════════════════════════════════════ -->
+<nav class="site-tabbar" aria-label="Bottom navigation">
+  <a href="/" class="site-tab " aria-label="Home">
+    <i class="fas fa-house"></i>
+    <span>Home</span>
+  </a>
+  <a href="/features" class="site-tab " aria-label="Features">
+    <i class="fas fa-shapes"></i>
+    <span>Features</span>
+  </a>
+  <a href="https://app.arabybot.com/sign_up" class="site-tab cta" aria-label="Sign up free">
+    <i class="fas fa-rocket"></i>
+    <span>Sign up</span>
+  </a>
+  <a href="/pricing" class="site-tab " aria-label="Pricing">
+    <i class="fas fa-tag"></i>
+    <span>Pricing</span>
+  </a>
+  <a href="/contact" class="site-tab " aria-label="Contact">
+    <i class="fas fa-comment-dots"></i>
+    <span>Contact</span>
+  </a>
+</nav>
+
+<style>.site-nav-new{display:inline-block;font-size:10.5px;font-weight:800;line-height:1;padding:3px 6px;border-radius:6px;margin-inline-start:4px;background:color-mix(in srgb,var(--ab-mesh-1,#7c3aed) 16%,transparent);color:var(--ab-mesh-1,#7c3aed);vertical-align:2px}</style>
+<main class="ab-main">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ArabyBot","item":"https://arabybot.com/"},{"@type":"ListItem","position":2,"name":"Reports","item":"https://arabybot.com/reports"},{"@type":"ListItem","position":3,"name":"letter-spacing in Arabic","item":"https://arabybot.com/reports/arabic-letter-spacing"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"CSS letter-spacing in Arabic: a live demo and browser test","description":"letter-spacing pulls joined Arabic letters apart in Safari, while Chrome and Firefox now keep them joined. Move a slider to see it, compare the measured widths, and copy the CSS that keeps Arabic, Persian and Urdu whole.","url":"https://arabybot.com/reports/arabic-letter-spacing","mainEntityOfPage":"https://arabybot.com/reports/arabic-letter-spacing","inLanguage":"en","datePublished":"2026-12-26","dateModified":"2026-12-26","image":"https://arabybot.com/assets/img/reports/letter-spacing-webkit.webp","author":{"@type":"Organization","name":"ArabyBot","url":"https://arabybot.com"},"publisher":{"@type":"Organization","name":"ArabyBot","url":"https://arabybot.com"},"about":["CSS letter-spacing","Arabic script","Persian","Urdu","Web typography"],"accountablePerson":{"@type":"Person","@id":"https://arabybot.com/how-we-write#mohamed-abbas","name":"Mohamed Abbas","jobTitle":"Responsible for content","url":"https://arabybot.com/how-we-write","worksFor":{"@id":"https://arabybot.com/#organization"}},"publishingPrinciples":"https://arabybot.com/how-we-write"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does the break show in Chrome on an iPhone?","acceptedAnswer":{"@type":"Answer","text":"Yes. On an iPhone, Chrome and Firefox draw pages with WebKit, the engine of Safari. A look in Chrome on your computer is not enough."}},{"@type":"Question","name":"What about Hebrew? It also runs from the right.","acceptedAnswer":{"@type":"Answer","text":"It is fine. Hebrew letters stand apart, and letter-spacing works on them in every browser. That is why we select by language and not by direction."}},{"@type":"Question","name":"Does justified text stretch words with kashida?","acceptedAnswer":{"@type":"Answer","text":"Not in any browser we tried. text-align: justify puts the room between words and the words keep their width. text-justify: kashida is a proposal being written for Chrome."}},{"@type":"Question","name":"Should I write 0 or normal?","acceptedAnswer":{"@type":"Answer","text":"It comes to the same thing: in the browsers we measured, 0 is reported back as normal. What matters is that the rule reaches the element itself."}}]}</script>
+<style>
+/* ═══ The editorial system — redesigned 2026-09-28 (owner: «المقالات مملة اووي ومحتاجة يتكون
+   تصميمها يشد الأنتباه وشكلها حلو», with «المهم السيو وال geo ميتأثروش»). SAME words, headings,
+   links and structured data (checked by _build/seo_freeze.py); what changed is the look, in the
+   site's own language (the /store page): a light page, ONE purple, lavender panels, white cards,
+   no glow, no gradients, no glass. A hero with the topic drawn beside the title, numbered
+   sections, a lead sentence under every heading, real cards for steps, tables, notes and FAQs,
+   and a contents rail that follows the reader. ═══ */
+.gd-wrap{
+  --gd-accent:#6a44d4; --gd-accent-2:#5733c2; --gd-soft:#efe8ff; --gd-tint:#f4effe; --gd-tint-2:#faf8ff;
+  --gd-ok:#12805a; --gd-ok-soft:#e5f6ee; --gd-warn:#a16207; --gd-warn-soft:#fdf3dc; --gd-danger:#b42318; --gd-danger-soft:#fdecea;
+  --gd-ink:#1d1238; --gd-ink-2:#3b3452; --gd-mute:#7a7492; --gd-line:#e7e1f3; --gd-line-2:#d9d0ee;
+  --gd-surface:#fff; --gd-veil:#fff;
+  --gd-sh:0 1px 2px rgba(29,18,56,.05),0 24px 56px -30px rgba(29,18,56,.30);
+  --gd-sh-s:0 1px 2px rgba(29,18,56,.06),0 10px 26px -16px rgba(29,18,56,.26);
+  --gd-chatbg:#efeae2; --gd-out:#d9fdd3; --gd-wa:#1faa59;
+  max-width:1200px;margin:0 auto;padding:0 24px;
+}
+.gd-wrap *{box-sizing:border-box}
+
+/* ══ layout: article + sticky rail ═════════════════════════════════════════ */
+.gd-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:56px;align-items:start;margin-top:40px}
+@media (min-width:1024px){
+  .gd-cols{grid-template-columns:minmax(0,1fr) 290px}
+  .gd-rail,.gd-side{position:sticky;top:96px}
+}
+.gd-main{min-width:0;max-width:760px}
+
+/* ══ hero: a lavender band the width of the screen, the topic drawn beside the title ══ */
+.gd-hero{position:relative;padding:44px 0 56px;text-align:start;isolation:isolate;
+  background:var(--gd-tint);box-shadow:0 0 0 100vmax var(--gd-tint);clip-path:inset(0 -100vmax);border-bottom:1px solid var(--gd-line)}
+.gd-hero--art{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);column-gap:56px;align-items:center}
+.gd-hero--art > *{grid-column:1}
+.gd-hero--art .gd-crumb{order:1}.gd-hero--art .gd-kicker{order:2}.gd-hero--art h1{order:3}.gd-hero--art .gd-dek{order:4}.gd-hero--art .gd-meta{order:5}.gd-hero--art .gd-art{order:6}
+.gd-hero--art > .gd-art{grid-column:2;grid-row:1 / span 5;align-self:center}
+.gd-crumb{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:700;color:var(--gd-mute);margin:0 0 16px}
+.gd-crumb a{color:var(--gd-accent-2);text-decoration:none}
+.gd-crumb a:hover{text-decoration:underline}
+.gd-crumb i{font-size:9px;opacity:.6}
+:root[dir=ltr] .gd-crumb i{transform:scaleX(-1)}
+.gd-kicker{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:800;color:var(--gd-accent-2);background:#fff;border-radius:999px;padding:7px 15px;border:1px solid var(--gd-line);width:fit-content}
+.gd-kicker i{color:var(--gd-accent)}
+.gd-hero h1,.gd-hero h1.ab-h1{font-size:clamp(30px,3.9vw,48px)!important;line-height:1.3!important;margin:18px 0 0!important;color:var(--gd-ink);text-wrap:balance;letter-spacing:-.3px;font-weight:800}
+.gd-dek{margin:16px 0 0;font-size:18.5px;line-height:1.9;color:var(--gd-ink-2);max-width:620px}
+.gd-meta{display:flex;gap:8px 10px;justify-content:flex-start;flex-wrap:wrap;margin-top:22px;color:var(--gd-ink-2);font-size:13.5px}
+.gd-meta span{display:inline-flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--gd-line);border-radius:999px;padding:6px 13px;font-weight:600}
+.gd-meta i{color:var(--gd-accent)}
+.gd-meta i,.gd-kicker i,.sh-crumb i,.pg-jump i{display:inline-block;min-width:1.1em;text-align:center}
+.gd-hero:not(.gd-hero--art){text-align:center}
+.gd-hero:not(.gd-hero--art) .gd-meta{justify-content:center}
+
+/* the drawing */
+.gd-art{position:relative;min-height:320px;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:10px 0 10px 10px}
+.gd-art::before{content:'';position:absolute;inset:0 8% 0 -4%;background:#e6dcff;border-radius:32px;z-index:-1}
+.gs-card{background:#fff;border:1px solid var(--gd-line);border-radius:18px;box-shadow:var(--gd-sh);padding:14px 16px;position:relative;width:min(400px,100%)}
+.gs-card b{color:var(--gd-ink)}
+.gs-chip{position:relative;display:inline-flex;align-items:center;gap:8px;width:fit-content;max-width:100%;background:#fff;border:1px solid var(--gd-line);border-radius:12px;box-shadow:var(--gd-sh-s);padding:9px 13px;font-size:13px;font-weight:700;color:var(--gd-ink)}
+.gs-chip i{color:var(--gd-accent)}
+.gs-chip .fa-whatsapp{color:var(--gd-wa)}
+.gs-c1{margin-inline-start:22%}
+.gs-c2{margin-inline-start:6%}
+.gs-chat{background:var(--gd-chatbg);border:0;padding:12px 12px 8px;margin-inline-start:12%}
+.gs-chat p,.gs-phone p{margin:0 0 6px;padding:8px 11px;border-radius:12px;font-size:13.5px;line-height:1.7;color:#111b21;background:#fff;width:fit-content;max-width:92%;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+/* WhatsApp's sides: the customer at the start, the business (green) at the end */
+.gs-chat p.in,.gs-phone p.in{border-start-start-radius:4px}
+.gs-chat p.out,.gs-phone p.out{background:var(--gd-out);margin-inline-start:auto;border-start-end-radius:4px}
+.gs-typing{display:flex!important;gap:4px;padding:11px 12px!important}
+.gs-typing i{width:6px;height:6px;border-radius:50%;background:#7b8a86;display:block}
+.gs-prod{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;padding:10px}
+.gs-prod img{width:110px;height:110px;border-radius:12px;object-fit:cover;display:block;background:var(--gd-tint)}
+.gs-prod b{display:block;font-size:15px;margin-bottom:6px}
+.gs-prod span{font-size:12.5px;font-weight:700;color:var(--gd-ok);display:inline-flex;align-items:center;gap:6px}
+.gs-prod span i{font-size:7px}
+.gs-phone{background:var(--gd-chatbg);border:0;padding:0 0 10px;overflow:hidden}
+.gs-head{display:flex;align-items:center;gap:9px;background:#075e54;color:#fff;padding:10px 12px;margin-bottom:10px}
+.gs-head span{width:28px;height:28px;border-radius:50%;background:var(--gd-wa);display:grid;place-items:center;font-size:15px}
+.gs-head b{color:#fff;font-size:13.5px}
+.gs-head > i{font-size:12px;color:#b6f0c9}
+.gs-phone p{margin-inline:10px 10px}
+.gs-qr{display:flex;gap:6px;padding:4px 10px 0}
+.gs-qr span{flex:1;text-align:center;background:#fff;border-radius:10px;padding:7px 6px;font-size:12.5px;font-weight:700;color:#0a7cff}
+.gs-bill b,.gs-camp b,.gs-inbox > b{display:flex;align-items:center;gap:8px;font-size:14.5px;margin-bottom:10px}
+.gs-bill b i,.gs-camp b i,.gs-inbox > b i{color:var(--gd-accent)}
+.gs-bill div{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--gd-line);font-size:13.5px;color:var(--gd-ink-2)}
+.gs-bill em{font-style:normal;font-weight:800;color:var(--gd-ink);white-space:nowrap}
+.gs-bill em.ok{color:var(--gd-ok)}.gs-bill em.no{color:var(--gd-danger)}
+.gs-aud{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;color:var(--gd-accent-2);background:var(--gd-soft);border-radius:999px;padding:5px 11px;margin-bottom:12px}
+.gs-bar{display:grid;grid-template-columns:62px 1fr;align-items:center;gap:10px;margin-top:8px;font-size:12.5px;color:var(--gd-mute)}
+.gs-bar i{display:block;height:8px;border-radius:99px;background:var(--gd-tint);position:relative;overflow:hidden}
+.gs-bar i::after{content:'';position:absolute;inset-block:0;inset-inline-start:0;width:var(--w);background:var(--gd-accent);border-radius:99px}
+.gs-post{padding:12px}
+.gs-cmt{background:var(--gd-tint-2);border-radius:14px;padding:8px 12px;font-size:13.5px;line-height:1.7;color:var(--gd-ink-2);width:fit-content;max-width:100%}
+.gs-cmt b{display:block;font-size:12.5px}
+.gs-rep{margin:8px 0 0;margin-inline-start:26px;background:var(--gd-soft)}
+.gs-inbox{padding:12px 14px}
+.gs-row{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--gd-line)}
+.gs-row .gs-ch{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--gd-tint);font-size:14px}
+.gs-row .fa-whatsapp{color:var(--gd-wa)}.gs-row .fa-instagram{color:#d6246e}.gs-row .fa-facebook-messenger{color:#1877f2}
+.gs-row b{display:block;font-size:13px}
+.gs-row div span{display:block;font-size:12.5px;color:var(--gd-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gs-row em{font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--gd-accent);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:800}
+
+/* the guide's own conversation and its sections (2026-09-28: one drawing per guide) */
+.gs-thread{background:var(--gd-chatbg);border:0;padding:0 0 10px;overflow:hidden}
+.gs-th-head{display:flex;align-items:center;gap:9px;padding:10px 12px;margin-bottom:10px;color:#fff;background:#075e54}
+.gs-th-head span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;background:var(--gd-wa)}
+.gs-th-head b{color:#fff;font-size:13.5px}
+.gs-th-head > i{margin-inline-start:auto;font-size:12px;opacity:.75}
+.gs-th--social .gs-th-head{background:#1877f2}.gs-th--social .gs-th-head span{background:#0b5bd3}
+.gs-th--web .gs-th-head{background:var(--gd-accent)}.gs-th--web .gs-th-head span{background:var(--gd-accent-2)}
+.gs-th--inbox .gs-th-head{background:var(--gd-ink)}.gs-th--inbox .gs-th-head span{background:#3a2a66}
+.gs-th--social,.gs-th--web,.gs-th--inbox{background:#f6f4fb}
+.gs-th--social p.out{background:#e4efff}
+.gs-th--web p.out,.gs-th--inbox p.out{background:var(--gd-soft)}
+.gs-thread p{margin:0 10px 7px;padding:8px 11px;border-radius:12px;font-size:13.5px;line-height:1.75;color:#111b21;background:#fff;width:fit-content;max-width:88%;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.gs-thread p.in{border-start-start-radius:4px}
+.gs-thread p.out{background:var(--gd-out);margin-inline-start:auto;border-start-end-radius:4px}
+.gd-country-chat{width:min(520px,100%);margin:6px 0 22px}
+.gs-list b{display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:8px}
+.gs-list b i{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--gd-soft);color:var(--gd-accent);font-size:13px}
+.gs-list ol{margin:0;padding:0;list-style:none;counter-reset:gsl}
+.gs-list li{counter-increment:gsl;display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--gd-line);font-size:13px;line-height:1.6;color:var(--gd-ink-2);font-weight:600}
+.gs-list li::before{content:counter(gsl);flex:none;width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;background:var(--gd-accent);margin-top:1px}
+.gd-art .gs-list{margin-inline-start:14%}
+.gd-art .gs-list:first-child{margin-inline-start:0}
+.gd-art .gs-list:first-child + .gs-thread{margin-inline-start:12%}
+
+/* the pieces a guide's own drawing is made of (includes/guide_art.php) */
+.gd-art--spec .gs-p1{margin-inline-start:14%}
+.gd-art--spec .gs-p2{margin-inline-start:4%}
+.gd-art--spec .gs-chip.gs-p1,.gd-art--spec .gs-chip.gs-p2,.gd-art--spec .gs-chip.gs-p3{margin-inline-start:22%}
+.gs-vf{color:#0a7cff;font-size:12px}
+.gs-th--sms .gs-th-head{background:#5b6472}.gs-th--sms .gs-th-head span{background:#434a55}.gs-th--sms{background:#f3f4f6}
+.gs-th--ig .gs-th-head{background:#c1357e}.gs-th--ig .gs-th-head span{background:#9c2766}.gs-th--ig{background:#fbf3f8}.gs-th--ig p.out{background:#f6e3ef}
+.gs-th--ms .gs-th-head{background:#1877f2}.gs-th--ms .gs-th-head span{background:#0b5bd3}.gs-th--ms{background:#f3f7fe}.gs-th--ms p.out{background:#e4efff}
+.gs-th--tt .gs-th-head{background:#111}.gs-th--tt .gs-th-head span{background:#333}.gs-th--tt{background:#f5f5f5}
+.gs-thread .gs-code{display:flex;flex-direction:column;gap:2px;padding:10px 14px}
+.gs-thread .gs-code small{font-size:12px;color:#3b4a45}
+.gs-thread .gs-code b{font-size:24px;letter-spacing:4px;font-weight:800;color:#111b21;font-variant-numeric:tabular-nums}
+.gs-thread .gs-sys{margin:4px auto 6px;background:#fff7d6;color:#6b5b1d;font-size:12px;text-align:center;border-radius:8px;box-shadow:none}
+.gs-thread .gs-voice{display:flex;align-items:center;gap:8px;min-width:190px}
+.gs-thread .gs-voice i{font-size:12px;color:#54656f}
+.gs-wave{flex:1;height:18px;background:repeating-linear-gradient(90deg,#8696a0 0 2px,transparent 2px 5px);-webkit-mask:linear-gradient(0deg,#000 30%,transparent 30% 70%,#000 70%);opacity:.8;border-radius:2px}
+.gs-thread .gs-img{padding:4px;display:flex;flex-direction:column;gap:4px}
+.gs-thread .gs-img img{width:150px;height:110px;object-fit:cover;border-radius:9px;display:block}
+.gs-thread .gs-img span{font-size:12.5px;padding:0 6px 3px}
+.gs-m-num li::before{content:counter(gsl)}
+.gs-m-check li::before{content:'✓';background:var(--gd-ok)}
+.gs-m-x li::before{content:'✕';background:var(--gd-danger)}
+.gs-list li.is-no::before{content:'✕';background:var(--gd-danger)}
+.gs-list li.is-ok::before{content:'✓';background:var(--gd-ok)}
+.gs-list li.is-wait::before{content:'…';background:#d18a09}
+.gs-bars b{display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:10px}
+.gs-bars b i{color:var(--gd-accent)}
+.gs-bars .gs-bar{grid-template-columns:92px 1fr auto}
+.gs-bars .gs-bar em{font-style:normal;font-size:12px;font-weight:800;color:var(--gd-ink);min-width:24px;text-align:end}
+.gs-vs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px}
+.gs-vs-s{border-radius:12px;padding:10px 12px;background:var(--gd-tint-2);border:1px solid var(--gd-line)}
+.gs-vs-s.win{background:#fff;border:2px solid var(--gd-accent)}
+.gs-vs-s b{display:block;font-size:13.5px;margin-bottom:6px}
+.gs-vs-s ul{list-style:none;margin:0;padding:0}
+.gs-vs-s li{position:relative;padding-inline-start:18px;font-size:12.5px;line-height:1.6;color:var(--gd-ink-2);margin-bottom:4px}
+.gs-vs-s li::before{position:absolute;inset-inline-start:0;top:0;font-weight:900}
+.gs-vs-s li.is-ok::before{content:'✓';color:var(--gd-ok)}
+.gs-vs-s li.is-no::before{content:'✕';color:var(--gd-danger)}
+.gs-vs-s li.is-mid::before{content:'–';color:var(--gd-mute)}
+.gs-prod{position:relative}
+.gs-prod em{display:block;font-style:normal;font-weight:800;color:var(--gd-accent-2);font-size:14px;margin-bottom:4px}
+.gs-prod-ic{width:96px;height:96px;border-radius:12px;display:grid;place-items:center;background:var(--gd-soft);color:var(--gd-accent);font-size:30px}
+.gs-badge{position:absolute;top:10px;inset-inline-end:10px;font-style:normal;font-size:11.5px;font-weight:800;color:#fff;background:#d6336c;border-radius:99px;padding:3px 9px}
+.gs-browser{padding:0;overflow:hidden}
+.gs-bar-url{display:flex;align-items:center;gap:8px;margin:10px;padding:7px 12px;border-radius:9px;background:var(--gd-tint-2);border:1px solid var(--gd-line);font-size:12.5px;color:var(--gd-ink-2)}
+.gs-bar-url i{color:var(--gd-ok);font-size:11px}
+.gs-page{padding:6px 16px 16px;display:flex;flex-direction:column;gap:6px}
+.gs-page b{font-size:15.5px}
+.gs-page span{font-size:12.5px;color:var(--gd-ink-2);display:flex;align-items:center;gap:7px}
+.gs-page span::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gd-accent);flex:none}
+.gs-page em{align-self:flex-start;font-style:normal;margin-top:6px;background:var(--gd-accent);color:#fff;font-weight:800;font-size:12.5px;border-radius:9px;padding:6px 14px}
+.gs-search{padding:12px}
+.gs-q{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:99px;border:1px solid var(--gd-line-2);font-size:13px;color:var(--gd-ink)}
+.gs-q .fa-google{color:#4285f4}.gs-q .fa-magnifying-glass{margin-inline-start:auto;color:var(--gd-mute)}
+.gs-res{padding:12px 4px 2px;display:flex;flex-direction:column;gap:3px}
+.gs-res small{font-size:11.5px;color:#188038}
+.gs-res b{font-size:15px;color:#1a0dab}
+.gs-res span{font-size:12px;color:var(--gd-mute)}
+.gs-res span i{color:#fbbc04;font-size:10.5px}
+.gs-pg{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:13.5px}
+.gs-pg i{color:#1877f2;font-size:18px}
+.gs-pg .fa-instagram{color:#d6246e}.gs-pg .fa-tiktok{color:#111}
+.gs-ptxt{margin:0 0 8px;font-size:13px;line-height:1.7;color:var(--gd-ink-2)}
+.gs-post .gs-cmt{margin-top:6px}
+.gs-ticket b{display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:8px}
+.gs-ticket b i{color:var(--gd-accent)}
+.gs-ticket div{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px dashed var(--gd-line-2);font-size:13px;color:var(--gd-ink-2)}
+.gs-ticket em{font-style:normal;font-weight:800;color:var(--gd-ink)}
+.gs-st{display:inline-block;margin-top:10px;font-style:normal;font-size:12.5px;font-weight:800;border-radius:99px;padding:4px 12px}
+.gs-st-ok{background:var(--gd-ok-soft);color:var(--gd-ok)}.gs-st-wait{background:var(--gd-warn-soft);color:var(--gd-warn)}.gs-st-bad{background:var(--gd-danger-soft);color:var(--gd-danger)}
+.gs-meter b{display:flex;align-items:center;gap:8px;font-size:14px}
+.gs-meter b i{color:var(--gd-accent)}
+.gs-mt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 8px}
+.gs-mt i{height:12px;border-radius:99px;opacity:.25}
+.gs-mt .g{background:#1faa59}.gs-mt .y{background:#e0a400}.gs-mt .r{background:#d93025}
+.gs-mt i.on{opacity:1;box-shadow:0 0 0 3px #fff,0 0 0 4px currentColor}
+.gs-meter > span{font-size:12.5px;font-weight:700;color:var(--gd-ink-2)}
+.gs-slots b{display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:10px}
+.gs-slots b i{color:var(--gd-accent)}
+.gs-slots > div{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.gs-slots span{text-align:center;font-size:12.5px;font-weight:700;padding:7px 4px;border-radius:9px;border:1px solid var(--gd-line);color:var(--gd-ink-2)}
+.gs-slots span.on{background:var(--gd-accent);border-color:var(--gd-accent);color:#fff}
+.gs-codebox b{display:flex;align-items:center;gap:8px;font-size:13.5px;margin-bottom:8px}
+.gs-codebox b i{color:var(--gd-accent)}
+.gs-codebox pre{margin:0;padding:10px 12px;border-radius:10px;background:#1d1238;color:#e8e2ff;font-size:11.5px;line-height:1.7;overflow:hidden;white-space:pre;text-align:left}
+.gs-codebox pre.is-rtl{text-align:right;font-family:inherit;font-size:12.5px}
+.gs-profile{display:flex;align-items:center;gap:12px}
+.gs-av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--gd-soft);color:var(--gd-accent);font-size:20px;flex:none}
+.gs-profile b{display:block;font-size:15px}
+.gs-profile span{font-size:12.5px;color:var(--gd-mute)}
+.gs-files b{display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:8px}
+.gs-files b i{color:var(--gd-accent)}
+.gs-f{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--gd-line);font-size:13px;color:var(--gd-ink-2)}
+.gs-f i{font-size:16px}
+.gs-f-pdf i{color:#d93025}.gs-f-doc i{color:#2b579a}.gs-f-xls i{color:#1d6f42}.gs-f-csv i{color:#1d6f42}.gs-f-web i{color:var(--gd-accent)}.gs-f-img i{color:#c1357e}
+
+/* ══ the direct answer — the block an answer engine lifts ═══════════════════ */
+.gd-answer{position:relative;margin:0 0 14px;padding:28px 30px 26px;border-radius:22px;border:1px solid var(--gd-line);background:#fff;box-shadow:var(--gd-sh)}
+.gd-answer::before{content:'”';position:absolute;inset-inline-end:22px;top:4px;font-size:84px;line-height:1;font-family:Georgia,serif;color:var(--gd-soft);pointer-events:none}
+.gd-answer h2{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;font-size:13.5px;font-weight:800;letter-spacing:.2px;color:var(--gd-accent-2);background:var(--gd-soft);padding:6px 13px;border-radius:999px}
+.gd-answer h2::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--gd-accent)}
+.gd-answer p{margin:0;font-size:18.5px;line-height:1.95;color:var(--gd-ink);font-weight:500;position:relative}
+.gd-answer p + p{margin-top:12px}
+.gd-asked{margin:0 0 8px;padding:12px 16px;border-radius:14px;background:var(--gd-tint-2);border:1px solid var(--gd-line);font-size:14px;line-height:2;color:var(--gd-ink-2)}
+.gd-asked span{font-weight:800;color:var(--gd-accent-2);margin-inline-end:4px}
+.gd-asked i{font-style:normal;color:var(--gd-line-2);margin:0 6px}
+
+/* ══ body: numbered sections, a lead sentence under each heading ═══════════ */
+.gd-body{font-size:17.5px;line-height:2.05;color:var(--gd-ink-2);counter-reset:gdsec}
+.gd-body h2{counter-increment:gdsec;display:flex;align-items:flex-start;gap:14px;font-size:clamp(23px,2.6vw,30px);margin:64px 0 16px;padding-top:34px;border-top:1px solid var(--gd-line);line-height:1.45;color:var(--gd-ink);letter-spacing:-.2px;scroll-margin-top:96px;text-wrap:balance;font-weight:800}
+.gd-body h2::before{content:counter(gdsec);flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;margin-top:1px;font-size:17px;font-weight:800;color:var(--gd-accent-2);background:var(--gd-soft);font-variant-numeric:tabular-nums}
+.gd-body > h2:first-child{margin-top:44px}
+.gd-body h2 + p{font-size:18.5px;line-height:1.95;color:var(--gd-ink);font-weight:500}
+.gd-body h3{font-size:20.5px;margin:36px 0 10px;color:var(--gd-ink);scroll-margin-top:96px;font-weight:800;display:flex;align-items:center;gap:10px}
+.gd-body h3::before{content:'';width:10px;height:10px;border-radius:3px;background:var(--gd-accent);flex:none}
+.gd-body p{margin:0 0 18px}
+.gd-body strong{color:var(--gd-ink);font-weight:800}
+.gd-body a{color:var(--gd-accent-2);font-weight:600;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--gd-accent) 35%,transparent);text-decoration-thickness:2px;text-underline-offset:4px}
+.gd-body a:hover{text-decoration-color:var(--gd-accent)}
+.gd-body ul,.gd-body ol{margin:0 0 22px;padding-inline-start:20px}
+.gd-body li{margin-bottom:11px}
+.gd-body ul{list-style:none;padding-inline-start:0}
+.gd-body ul li{position:relative;padding-inline-start:34px}
+.gd-body ul li::before{content:'';position:absolute;inset-inline-start:0;top:.42em;width:22px;height:22px;border-radius:50%;background:var(--gd-soft)}
+.gd-body ul li::after{content:'';position:absolute;inset-inline-start:7px;top:calc(.42em + 5px);width:5px;height:9px;border:solid var(--gd-accent);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.gd-body ol{list-style:none;padding-inline-start:0;counter-reset:gdol}
+.gd-body ol > li{counter-increment:gdol;position:relative;padding-inline-start:40px}
+.gd-body ol > li::before{content:counter(gdol);position:absolute;inset-inline-start:0;top:.25em;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13.5px;font-weight:800;color:#fff;background:var(--gd-accent);line-height:1}
+.gd-body blockquote{margin:26px 0;padding:18px 22px;border-radius:16px;background:var(--gd-tint-2);border:1px solid var(--gd-line);font-size:18px;color:var(--gd-ink)}
+
+/* ══ stat band ═════════════════════════════════════════════════════════════ */
+.gd-stats{display:grid;gap:14px;margin:30px 0;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.gd-stat{padding:20px 18px;border-radius:18px;border:1px solid var(--gd-line);background:#fff;box-shadow:var(--gd-sh-s);text-align:start}
+.gd-stat b{display:block;font-size:clamp(26px,3.4vw,34px);font-weight:800;line-height:1.1;letter-spacing:-.5px;font-variant-numeric:tabular-nums;color:var(--gd-accent-2)}
+html[dir="ltr"].cx .gd-stat b{text-align:start}
+.gd-stat span{display:block;margin-top:8px;font-size:13.5px;line-height:1.7;color:var(--gd-ink-2)}
+
+/* ══ callouts ══════════════════════════════════════════════════════════════ */
+.gd-note{position:relative;border:1px solid var(--gd-line);border-radius:18px;padding:18px 20px;padding-inline-start:64px;margin:28px 0;background:var(--gd-tint-2);font-size:16px;line-height:1.9}
+.gd-note::before{content:'i';position:absolute;inset-inline-start:18px;top:18px;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:15px;font-family:Georgia,serif;color:#fff;background:var(--gd-accent)}
+.gd-note b{display:block;margin-bottom:6px;color:var(--gd-ink);font-size:16px}
+.gd-note.is-warn{background:var(--gd-warn-soft);border-color:#f3dfae}
+.gd-note.is-warn::before{content:'!';background:#d18a09;font-family:inherit}
+.gd-note.is-danger{background:var(--gd-danger-soft);border-color:#f6c9c4}
+.gd-note.is-danger::before{content:'!';background:var(--gd-danger);font-family:inherit}
+.gd-note.is-ok{background:var(--gd-ok-soft);border-color:#bfe7d4}
+.gd-note.is-ok::before{content:'✓';background:var(--gd-ok);font-family:inherit}
+.gd-note.is-warn b{color:var(--gd-warn)}
+.gd-note.is-danger b{color:var(--gd-danger)}
+.gd-note.is-ok b{color:var(--gd-ok)}
+
+/* ══ steps: a card per step (beats the body's own numbered-list rule) ═════════ */
+.gd-body .gd-steps{counter-reset:gdstep}
+.gd-body .gd-steps > li{padding-inline-start:74px;counter-increment:gdstep}
+.gd-body .gd-steps > li::before{content:counter(gdstep);top:16px;inset-inline-start:18px;width:40px;height:40px;border-radius:12px;font-size:17px;background:var(--gd-accent);color:#fff}
+.gd-steps{counter-reset:gdstep;margin:30px 0;padding:0;list-style:none}
+.gd-steps li{counter-increment:gdstep;position:relative;padding:16px 18px;padding-inline-start:74px;margin:0 0 12px;background:#fff;border:1px solid var(--gd-line);border-radius:18px;box-shadow:var(--gd-sh-s)}
+.gd-body .gd-steps li::after{display:none}
+.gd-steps li::before{content:counter(gdstep);position:absolute;inset-inline-start:18px;top:16px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:17px;font-weight:800;color:#fff;background:var(--gd-accent);font-variant-numeric:tabular-nums}
+.gd-steps b{display:block;color:var(--gd-ink);font-size:17px;margin-bottom:4px}
+
+/* ══ tables ════════════════════════════════════════════════════════════════
+   A `.gd-tbl` on its own scrolls itself, or a wide rate card makes the whole PAGE scroll
+   sideways on a phone. */
+.gd-tbl:not(.gd-tblscroll .gd-tbl){display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--gd-line);border-radius:18px;background:#fff}
+.gd-tblwrap{margin:28px 0;border:1px solid var(--gd-line);border-radius:18px;overflow:hidden;background:#fff;box-shadow:var(--gd-sh-s)}
+.gd-tblscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.gd-tbl{width:100%;border-collapse:collapse;font-size:15.5px;min-width:min(560px,100%)}
+@media (max-width:640px){.gd-tbl{min-width:560px}.gd-tbl th,.gd-tbl td{padding:12px 14px;font-size:14px}}
+.gd-tbl th,.gd-tbl td{padding:15px 18px;text-align:start;border-bottom:1px solid var(--gd-line);line-height:1.75;vertical-align:top}
+.gd-tbl thead th{font-weight:800;color:var(--gd-accent-2);font-size:14px;background:var(--gd-tint);white-space:nowrap}
+.gd-tbl tbody tr:nth-child(even){background:var(--gd-tint-2)}
+.gd-tbl tbody tr:last-child td{border-bottom:0}
+.gd-tbl td:first-child{font-weight:800;color:var(--gd-ink)}
+.gd-tbl .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.gd-tbl .yes{color:var(--gd-ok);font-weight:800}
+.gd-tbl .no{color:var(--gd-mute)}
+.gd-tblwrap caption,.gd-tbl caption{caption-side:bottom;text-align:start;padding:10px 18px;font-size:13px;color:var(--gd-mute)}
+
+/* ══ comparison ════════════════════════════════════════════════════════════ */
+.gd-vs{display:grid;gap:16px;margin:30px 0;grid-template-columns:repeat(auto-fit,minmax(258px,1fr))}
+.gd-vs > div{padding:22px;border-radius:20px;border:1px solid var(--gd-line);background:#fff}
+.gd-vs > div.is-us{border:2px solid var(--gd-accent);box-shadow:var(--gd-sh-s)}
+.gd-vs h4{margin:0 0 14px;font-size:16.5px;color:var(--gd-ink);display:flex;align-items:center;gap:9px}
+.gd-vs ul{margin:0;padding:0;list-style:none}
+.gd-vs li{position:relative;padding-inline-start:28px;margin-bottom:11px;font-size:15px;line-height:1.8}
+.gd-vs li::before{position:absolute;inset-inline-start:0;top:.1em;font-family:'Font Awesome 6 Free';font-weight:900;font-size:12px}
+.gd-vs .is-us li::before{content:'\f00c';color:var(--gd-ok)}
+.gd-vs .is-them li::before{content:'\f068';color:var(--gd-mute)}
+.gd-body .gd-vs li::after{display:none}
+
+/* ══ contents rail — follows the reader ═════════════════════════════════════ */
+.gd-toc{border:1px solid var(--gd-line);border-radius:20px;padding:18px;background:#fff;box-shadow:var(--gd-sh-s)}
+.gd-toc b{display:block;font-size:13px;font-weight:800;color:var(--gd-mute);margin:2px 6px 12px}
+.gd-toc ol{margin:0;padding:0;list-style:none;counter-reset:gdtoc;max-height:calc(100vh - 360px);overflow:auto}
+.gd-toc li{counter-increment:gdtoc;margin-bottom:2px}
+.gd-toc a{display:flex;gap:9px;padding:8px 10px;border-radius:11px;font-size:14px;line-height:1.6;color:var(--gd-ink-2);text-decoration:none;transition:background .18s,color .18s}
+.gd-toc a::before{content:counter(gdtoc);flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:11.5px;font-weight:800;color:var(--gd-mute);background:var(--gd-tint-2);margin-top:1px}
+.gd-toc a:hover{background:var(--gd-tint-2);color:var(--gd-ink)}
+.gd-toc a.is-here{background:var(--gd-tint);color:var(--gd-accent-2);font-weight:800}
+.gd-toc a.is-here::before{background:var(--gd-accent);color:#fff}
+
+/* ══ FAQ ═══════════════════════════════════════════════════════════════════ */
+.gd-faq summary h3,.gd-faq summary h4{margin:0;font-size:inherit;line-height:inherit;font-weight:inherit;color:inherit;display:block}
+.gd-body .gd-faq summary h3::before,.gd-body .gd-faq summary h4::before{display:none}
+.gd-faq{margin-top:16px;counter-reset:gdfaq}
+.gd-faq details{counter-increment:gdfaq;border:1px solid var(--gd-line);border-radius:18px;padding:0;margin-bottom:10px;background:#fff;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.gd-faq details[open]{border-color:var(--gd-line-2);box-shadow:var(--gd-sh-s)}
+.gd-faq summary{cursor:pointer;font-weight:800;font-size:16.5px;color:var(--gd-ink);padding:17px 20px;list-style:none;display:flex;align-items:flex-start;gap:12px;line-height:1.7}
+.gd-faq summary::before{content:counter(gdfaq);flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:13.5px;font-weight:800;color:var(--gd-accent-2);background:var(--gd-soft);margin-top:1px}
+.gd-faq summary::-webkit-details-marker{display:none}
+.gd-faq summary::after{content:'';margin-inline-start:auto;flex:none;width:9px;height:9px;margin-top:10px;border-inline-end:2px solid var(--gd-mute);border-block-end:2px solid var(--gd-mute);transform:rotate(45deg);transition:transform .22s}
+.gd-faq details[open] summary::before{background:var(--gd-accent);color:#fff}
+.gd-faq details[open] summary::after{transform:rotate(-135deg);border-color:var(--gd-accent)}
+.gd-faq p{margin:0;padding:0 20px 18px;padding-inline-start:62px;color:var(--gd-ink-2);font-size:16px;line-height:1.95}
+
+/* the guides' FAQ rows (gd_faq → .ans-list): a white card per question, the number in lavender */
+.gd-body .ans{background:#fff;border-color:var(--gd-line);border-radius:18px;padding:20px 22px;gap:14px;box-shadow:none}
+.gd-body .ans:hover{transform:none;background:#fff;border-color:var(--gd-line-2);box-shadow:var(--gd-sh-s)}
+.gd-body .ans-ic{width:34px;height:34px;border-radius:10px;font-size:14px;font-weight:800;color:var(--gd-accent-2);background:var(--gd-soft);border:0}
+.gd-body .ans-q{display:block;margin:4px 0 8px;font-size:17px;line-height:1.65;color:var(--gd-ink)}
+.gd-body .ans-q::before{display:none}
+.gd-body .ans-a{font-size:15.5px;line-height:1.95;color:var(--gd-ink-2)}
+
+/* ══ calculator ════════════════════════════════════════════════════════════ */
+.gd-calc{border:1px solid var(--gd-line);border-radius:22px;padding:26px;margin:30px 0;background:#fff;box-shadow:var(--gd-sh)}
+.gd-row{display:flex;align-items:center;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+.gd-row label{flex:1 1 220px;font-size:15px;font-weight:700;color:var(--gd-ink)}
+.gd-row input{width:140px;padding:11px 14px;border-radius:12px;border:1px solid var(--gd-line-2);background:var(--gd-tint-2);color:var(--gd-ink);font-size:15px;font-family:inherit;font-variant-numeric:tabular-nums}
+.gd-row input:focus{outline:2px solid color-mix(in srgb,var(--gd-accent) 45%,transparent);outline-offset:1px}
+.gd-out{margin-top:22px;padding-top:20px;border-top:1px solid var(--gd-line)}
+.gd-out div{display:flex;justify-content:space-between;gap:12px;margin-bottom:10px;font-size:15px;color:var(--gd-ink-2)}
+.gd-out .tot{font-size:22px;font-weight:800;color:var(--gd-ink);margin-top:14px;padding-top:14px;border-top:1px solid var(--gd-line)}
+.gd-out .tot span:last-child{color:var(--gd-accent-2)}
+
+/* ══ related ═══════════════════════════════════════════════════════════════ */
+.gd-rel{display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));gap:14px;margin-top:20px}
+.gd-rel a{display:block;border:1px solid var(--gd-line);border-radius:18px;padding:18px;text-decoration:none;color:var(--gd-ink);background:#fff;transition:transform .2s,border-color .2s,box-shadow .2s}
+.gd-rel a:hover{transform:translateY(-3px);border-color:var(--gd-line-2);box-shadow:var(--gd-sh-s)}
+.gd-rel b{display:block;font-size:15.5px;margin-bottom:6px;line-height:1.6}
+.gd-rel span{font-size:13.5px;color:var(--gd-mute);line-height:1.7}
+
+/* ══ cross-family cluster ══════════════════════════════════════════════════ */
+.gd-cluster{display:grid;gap:12px;margin:30px 0 8px;grid-template-columns:repeat(auto-fit,minmax(232px,1fr))}
+.gd-cluster a{display:flex;flex-direction:column;gap:5px;padding:18px;border-radius:18px;text-decoration:none;color:var(--gd-ink);border:1px solid var(--gd-line);background:#fff;transition:transform .2s,border-color .2s,box-shadow .2s}
+.gd-cluster a:hover{transform:translateY(-3px);border-color:var(--gd-line-2);box-shadow:var(--gd-sh-s)}
+.gd-cluster i{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:15px;color:var(--gd-accent);background:var(--gd-soft);margin-bottom:6px}
+.gd-cluster b{font-size:15px;font-weight:800;line-height:1.5}
+.gd-cluster span{font-size:13px;line-height:1.7;color:var(--gd-mute)}
+@media (prefers-reduced-motion:reduce){.gd-cluster a,.gd-rel a{transition:none}.gd-cluster a:hover,.gd-rel a:hover{transform:none}}
+
+/* ══ closing CTA — the site's one closing band (assets/css/design-2.css) owns its look ══ */
+.gd-cta{position:relative;margin:56px 0 10px;text-align:center}
+.gd-cta h3{margin:0 0 10px;font-size:clamp(22px,3vw,28px);text-wrap:balance}
+.gd-cta p{margin:0 auto 22px;max-width:540px;font-size:16px;line-height:1.9}
+.gd-cta .gd-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.gd-cta a{display:inline-flex;align-items:center;gap:9px;padding:13px 26px;border-radius:14px;font-weight:800;font-size:15px;text-decoration:none;transition:transform .2s}
+.gd-cta a:hover{transform:translateY(-2px)}
+
+/* ══ the app strip ═════════════════════════════════════════════════════════ */
+.gd-app{display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:center;margin:34px 0;padding:22px 24px;border-radius:20px;border:1px solid var(--gd-line);background:var(--gd-tint-2)}
+.gd-app i{font-size:26px;color:var(--gd-accent);flex:none}
+.gd-app div{flex:1 1 260px;min-width:0}
+.gd-app b{display:block;color:var(--gd-ink);font-size:16.5px;margin-bottom:4px}
+.gd-app span{font-size:15px;color:var(--gd-ink-2);line-height:1.8}
+
+/* ══ reader → customer: the mid-article card, the trust box, the reading line ══ */
+.gd-mid{display:flex;align-items:center;gap:18px;margin:40px 0;padding:22px 24px;border-radius:22px;background:var(--gd-tint);border:1px solid var(--gd-line)}
+.gd-mid::before{content:'';flex:none;width:52px;height:52px;border-radius:15px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236a44d4'%3E%3Cpath d='M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z'/%3E%3C/svg%3E") center/24px no-repeat;border:1px solid var(--gd-line)}
+.gd-mid div{flex:1;min-width:0}
+.gd-mid b{display:block;font-size:17px;line-height:1.6;color:var(--gd-ink)}
+.gd-mid span{display:block;font-size:14.5px;line-height:1.8;color:var(--gd-ink-2);margin-top:2px}
+.gd-wrap .gd-mid a,.gd-wrap .gd-mid a:visited{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 20px;border-radius:13px;background:var(--gd-accent);color:#fff!important;font-weight:800;font-size:14.5px;text-decoration:none!important;white-space:nowrap;border:0}
+.gd-wrap .gd-mid a i{color:#fff}
+.gd-mid a:hover{background:var(--gd-accent-2)}
+.gd-bridge{margin:22px 0 34px}
+@media(max-width:640px){.gd-mid{flex-direction:column;align-items:stretch;text-align:start}.gd-mid::before{display:none}.gd-mid a{justify-content:center}}
+.gd-trust{display:flex;gap:14px;align-items:flex-start;margin:30px 0 8px;padding:18px 20px;border-radius:18px;border:1px solid var(--gd-line);background:#fff}
+.gd-trust>i{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:var(--gd-accent);background:var(--gd-soft);margin-top:2px}
+.gd-trust b{display:block;font-size:15px;color:var(--gd-ink)}
+.gd-trust span{display:block;font-size:14px;line-height:1.85;color:var(--gd-ink-2);margin-top:2px}
+.gd-progress{position:fixed;top:0;inset-inline:0;height:3px;z-index:1000;pointer-events:none}
+.gd-progress i{display:block;height:100%;background:var(--gd-accent,#6a44d4);transform:scaleX(0);transform-origin:right center}
+:root[dir=ltr] .gd-progress i{transform-origin:left center}
+
+/* ══ share, time left, the mid-card pictures, the drawing's dots (2026-09-28) ══ */
+.gd-share{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 18px;margin:40px 0 0;padding:16px 20px;border-radius:18px;background:#fff;border:1px solid var(--gd-line)}
+.gd-share b{font-size:15.5px;color:var(--gd-ink)}
+.gd-share div{display:flex;gap:8px;flex-wrap:wrap}
+.gd-share a,.gd-share button{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;min-width:42px;padding:0 12px;border-radius:12px;border:1px solid var(--gd-line);background:var(--gd-tint-2);color:var(--gd-ink);font:inherit;font-size:14px;font-weight:700;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.gd-share a:hover,.gd-share button:hover{background:var(--gd-soft);border-color:var(--gd-line-2);color:var(--gd-accent-2)}
+.gd-share .fa-whatsapp{color:#1faa59}
+.gd-share button.is-done{background:var(--gd-ok-soft);border-color:#bfe7d4;color:var(--gd-ok)}
+.gd-left{display:block;margin-top:4px;font-size:12.5px;font-weight:700;color:var(--gd-accent-2);letter-spacing:0;text-transform:none}
+.gd-mid--pic .gd-mid-pic{flex:none;width:132px;height:84px;border-radius:12px;object-fit:cover;object-position:top;border:1px solid var(--gd-line);background:#fff}
+.gd-mid--pic::before,.gd-mid--chat::before{display:none}
+.gd-mid-chat{flex:none;display:flex;flex-direction:column;gap:5px;width:170px;padding:10px;border-radius:14px;background:var(--gd-chatbg)}
+.gd-mid-chat i{font-style:normal;font-size:12.5px;line-height:1.5;padding:6px 9px;border-radius:10px;background:#fff;color:#111b21;width:fit-content;max-width:100%}
+.gd-mid-chat i + i{background:var(--gd-out);margin-inline-start:auto}
+.gd-art::after{content:'';position:absolute;inset:0 8% 0 -4%;border-radius:32px;z-index:-1;background-image:radial-gradient(color-mix(in srgb,var(--gd-accent) 22%,transparent) 1.2px,transparent 1.3px);background-size:18px 18px;opacity:.55;pointer-events:none}
+@media (max-width:640px){.gd-mid-pic,.gd-mid-chat{display:none}.gd-share{justify-content:flex-start}}
+
+/* ══ phones: the contents under the hero, the drawing under the title ══════ */
+.gd-tocm{display:none;margin:24px 0 0;border:1px solid var(--gd-line);border-radius:16px;background:#fff}
+.gd-tocm summary{cursor:pointer;list-style:none;padding:14px 18px;font-weight:800;font-size:15px;display:flex;align-items:center;gap:10px;color:var(--gd-ink)}
+.gd-tocm summary::-webkit-details-marker{display:none}
+.gd-tocm summary i{color:var(--gd-accent);font-size:13px}
+.gd-tocm summary span{font-weight:800;font-size:12px;color:var(--gd-accent-2);background:var(--gd-soft);border-radius:99px;padding:1px 8px}
+.gd-tocm summary::after{content:'';margin-inline-start:auto;width:8px;height:8px;border-inline-end:2px solid var(--gd-mute);border-block-end:2px solid var(--gd-mute);transform:rotate(45deg);transition:transform .2s}
+.gd-tocm[open] summary::after{transform:rotate(-135deg)}
+.gd-tocm ol{margin:0;padding:0 18px 10px;list-style:none;counter-reset:gdtm}
+.gd-tocm li{counter-increment:gdtm}
+.gd-tocm a{display:block;padding:10px 0;font-size:15px;line-height:1.6;color:var(--gd-ink-2);text-decoration:none;border-top:1px solid var(--gd-line)}
+.gd-tocm a::before{content:counter(gdtm) '.';color:var(--gd-accent);font-weight:800;margin-inline-end:8px;font-size:13px}
+@media (max-width:1023px){
+  .gd-tocm{display:block}.gd-rail,.gd-side{display:none}
+  .gd-hero--art{grid-template-columns:1fr}
+  .gd-hero--art > .gd-art{grid-column:1;grid-row:auto;margin-top:28px;min-height:0}
+}
+@media (max-width:640px){
+  .gd-wrap{padding:0 16px}
+  .gd-hero{padding:28px 0 36px}
+  .gd-dek{font-size:17px}
+  .gd-art{padding:14px 10px}
+  .gs-c1,.gs-c2,.gs-chat{margin-inline-start:0}
+  .gd-answer{padding:22px 20px}
+  .gd-answer p{font-size:17.5px}
+  .gd-body{font-size:17px}
+  .gd-body h2{gap:11px}
+  .gd-body h2::before{width:36px;height:36px;font-size:15px;border-radius:11px}
+  .gd-steps li{padding-inline-start:66px}
+  .gd-faq p{padding-inline-start:20px}
+}
+.gd-rail-cta{margin-top:14px;padding:18px;border-radius:20px;border:1px solid var(--gd-line);background:var(--gd-tint)}
+.gd-rail-cta b{display:block;font-size:15.5px;color:var(--gd-ink);margin-bottom:6px;line-height:1.5}
+.gd-rail-cta p{margin:0 0 12px;font-size:14px;line-height:1.75;color:var(--gd-ink-2)}
+.gd-rail-cta a{display:flex;justify-content:center;align-items:center;gap:8px;padding:11px 14px;border-radius:13px;font-weight:800;font-size:14px;text-decoration:none;margin-top:8px;transition:transform .2s}
+.gd-rail-cta a:hover{transform:translateY(-1px)}
+.gd-rail-cta a.p{color:#fff;background:var(--gd-accent)}
+.gd-rail-cta a.s{color:var(--gd-ink);border:1px solid var(--gd-line-2);background:#fff}
+@media (prefers-reduced-motion:reduce){.gd-rel a,.gd-cta a,.gd-rail-cta a{transition:none}}
+</style>
+<div class="gd-progress" aria-hidden="true"><i></i></div>
+<script>
+(function(){var bar=document.querySelector('.gd-progress i');if(!bar)return;var t=false;
+function f(){t=false;var d=document.documentElement,h=d.scrollHeight-d.clientHeight;bar.style.transform='scaleX('+(h>0?Math.min(1,d.scrollTop/h):0)+')';}
+addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(f);}},{passive:true});})();
+/* the contents rail follows the reader: the section on screen is marked (2026-09-28) */
+(function(){if(!('IntersectionObserver' in window))return;addEventListener('DOMContentLoaded',function(){
+var links=document.querySelectorAll('.gd-toc a[href^="#"]');if(!links.length)return;var map={};
+links.forEach(function(a){map[decodeURIComponent(a.getAttribute('href').slice(1))]=a;});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&map[e.target.id]){links.forEach(function(x){x.classList.remove('is-here');});map[e.target.id].classList.add('is-here');}});},{rootMargin:'-90px 0px -70% 0px'});
+Object.keys(map).forEach(function(id){var h=document.getElementById(id);if(h)io.observe(h);});});})();
+/* «متبقي N دقائق» under the contents, and «انسخ الرابط» (2026-09-28) */
+addEventListener('DOMContentLoaded',function(){
+  var head=document.querySelector('.gd-toc > b'),meta=[].filter.call(document.querySelectorAll('.gd-meta span'),function(x){return /دقيق|دقائق|min/i.test(x.textContent);})[0],m=meta?parseInt((meta.textContent.match(/\d+/)||[0])[0],10):0;
+  /* 2026-12-22: a page whose first line is its date was read as «22 minutes»; with no reading time written, it is counted from the words */
+  if(!m){var body=document.querySelector('.gd-body');m=body?Math.max(1,Math.round(body.textContent.trim().split(/\s+/).length/200)):0;}
+  if(head&&m>0){var ar=document.documentElement.dir!=='ltr',el=document.createElement('span');el.className='gd-left';head.appendChild(el);var raf=false;
+    var upd=function(){raf=false;var d=document.documentElement,h=d.scrollHeight-d.clientHeight,left=Math.max(0,Math.ceil(m*(1-(h>0?d.scrollTop/h:0))));el.textContent=left>0?(ar?(left===2?'متبقي دقيقتان':'متبقي '+left+(left>2&&left<11?' دقائق':' دقيقة')):left+' min left'):(ar?'وصلت إلى النهاية ✓':'Finished ✓');};
+    upd();addEventListener('scroll',function(){if(!raf){raf=true;requestAnimationFrame(upd);}},{passive:true});}
+  document.querySelectorAll('.gd-share button[data-copy]').forEach(function(b){b.addEventListener('click',function(){var u=b.getAttribute('data-copy'),s=b.querySelector('span'),o=s?s.textContent:'';
+    var done=function(){b.classList.add('is-done');if(s)s.textContent=document.documentElement.dir!=='ltr'?'تم النسخ':'Copied';setTimeout(function(){b.classList.remove('is-done');if(s)s.textContent=o;},1800);};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,function(){prompt('',u);});}else{prompt('',u);}});});
+});
+</script>
+<style>
+/* Read-next: the pillar and its satellites pointing at each other — cards with the topic's icon. */
+.gd-next{margin:34px 0 6px}
+.gd-next h3{margin:0 0 14px;font-size:18px;font-weight:800;color:var(--gd-ink,#1d1238)}
+.gd-next-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.gd-next-grid{grid-template-columns:1fr}}
+.gd-next-grid a{display:block;padding:18px;border-radius:18px;text-decoration:none;background:#fff;
+  border:1px solid var(--gd-line,#e7e1f3);transition:border-color .18s,transform .18s,box-shadow .18s}
+.gd-next-grid a:hover{border-color:var(--gd-line-2,#d9d0ee);transform:translateY(-3px);box-shadow:var(--gd-sh-s,0 10px 26px -16px rgba(29,18,56,.26))}
+.gd-next-grid i{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;color:var(--gd-accent,#6a44d4);background:var(--gd-soft,#efe8ff);font-size:15px;margin-bottom:10px}
+.gd-next-grid b{display:block;font-size:15px;line-height:1.65;margin-bottom:6px;color:var(--gd-ink,#1d1238)}
+.gd-next-grid span{display:block;font-size:13px;line-height:1.75;color:var(--gd-mute,#7a7492)}
+@media (prefers-reduced-motion:reduce){.gd-next-grid a{transition:none}.gd-next-grid a:hover{transform:none}}
+</style>
+<style>
+/* ═══ Third pass (2026-09-28) — owner: «بداية صفحة المقال شكلها شيك ومميز ونهاية المقال بردو…
+   بيحط صور جوة المقالات… والمقال مش محدوفة يمين اووي… متناسق علي الموبيل». A centred head with a
+   wide cover, a centred article between the contents and the «ready?» card, pictures inside the
+   text, and an end that says who wrote it. Guides, sector and country pages. ═══ */
+.gd-wrap:has(> .gd-hero--v3){max-width:1400px}
+.gd-hero--v3{display:block;text-align:start!important;padding:34px 0 0;background:none;box-shadow:none;clip-path:none;border-bottom:0}
+.gd-hero--v3::before{content:'';position:absolute;inset:0 0 170px 0;background:var(--gd-tint);box-shadow:0 0 0 100vmax var(--gd-tint);clip-path:inset(0 -100vmax);z-index:-1}
+.gd-hero--v3:not(:has(.gd-cover))::before{bottom:0}
+.gd-hero--v3:not(:has(.gd-cover)){padding-bottom:40px}
+.gd-hero-in{max-width:820px;margin:0 auto;position:relative}
+.gd-hero--v3 .gd-crumb{margin-bottom:18px}
+.gd-hero--v3 h1,.gd-hero--v3 h1.ab-h1{font-size:clamp(30px,4.1vw,52px)!important;line-height:1.3!important;margin-top:18px!important;text-align:start}
+.gd-hero--v3 .gd-dek{max-width:none;font-size:19px;margin-top:16px}
+.gd-hero--v3 .gd-meta{justify-content:flex-start!important;margin-top:20px}
+/* a phone: the crumb already says the topic, and the title takes the size the service pages have, so the summary and the button are met at once */
+@media(max-width:640px){html.cx .gd-hero--v3 .gd-kicker:not(:has(img,svg)){display:none!important}html.cx .gd-hero--v3 h1{font-size:28px!important;line-height:1.36!important;margin-top:6px!important}html.cx .gd-hero--v3 .gd-crumb{margin-bottom:10px}html.cx .gd-hero--v3 .gd-dek{font-size:16px!important;line-height:1.75!important;margin-top:12px!important}.gd-hero--v3 .gd-go{margin-top:18px!important}}
+/* the button under the title of a page that sells (gd_sell_row, 2026-12-22) */
+.gd-go{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}.gd-go-plan{margin:12px 0 0!important;font-size:14.5px!important;line-height:1.7!important;color:var(--gd-mute)}.gd-go-plan b{color:var(--gd-ink)}
+.gd-by{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;margin-top:22px;padding-top:20px;border-top:1px solid var(--gd-line-2)}
+.gd-by-who{display:flex;align-items:center;gap:12px}
+.gd-by-who img{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid var(--gd-line);padding:7px;object-fit:contain}
+.gd-by-who b{display:block;font-size:15px;color:var(--gd-ink);line-height:1.4}
+.gd-by-who small{display:block;font-size:12.5px;color:var(--gd-mute);line-height:1.5}
+.gd-ai{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.gd-ai small{font-size:12.5px;font-weight:700;color:var(--gd-mute);margin-inline-end:2px}
+.gd-wrap .gd-ai a{display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 13px;border-radius:99px;background:#fff;border:1px solid var(--gd-line);color:var(--gd-ink);font-weight:800;font-size:13px;text-decoration:none;transition:border-color .15s,transform .15s}
+.gd-wrap .gd-ai a:hover{border-color:var(--gd-line-2);transform:translateY(-1px);text-decoration:none}
+.gd-ai img{width:15px;height:15px;display:block}
+
+/* the cover: the page's own drawing, wide */
+.gd-cover{position:relative;max-width:1100px;margin:34px auto 0;border-radius:32px;background:#e8dffc;border:1px solid var(--gd-line-2);overflow:hidden;padding:46px 40px;display:flex;justify-content:center;align-items:center;min-height:360px;isolation:isolate}
+.gd-cover::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(106,68,212,.16) 1.2px,transparent 1.4px);background-size:22px 22px;z-index:-1}
+.gd-cover .gd-art{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,410px));justify-content:center;align-items:center;gap:22px;min-height:0;padding:0;width:100%}
+.gd-cover .gd-art::before{display:none}
+.gd-cover .gd-art > .gs-card{margin:0!important;width:100%}
+.gd-cover .gd-art > .gs-chip{grid-column:1/-1;justify-self:center;margin:0!important}
+.gd-cover .gd-art > .gs-card:nth-child(3):not(:last-child),.gd-cover .gd-art > .gs-card:nth-child(3):last-child{grid-column:1/-1;justify-self:center;width:min(410px,100%)}
+.gd-cover .gd-art > :only-child{grid-column:1/-1;justify-self:center;width:min(460px,100%)}
+.gd-cover-flag{position:absolute;top:22px;inset-inline-end:24px;z-index:2;line-height:0;border-radius:10px;box-shadow:var(--gd-sh-s)}
+.gd-cover-flag .ab-flag{width:64px;height:48px;border-radius:10px}
+.gd-art.has-flag{padding-top:10px}
+.gs-flagcard{display:flex;align-items:center;gap:18px}
+.gs-flagcard .ab-flag{width:120px;height:90px;border-radius:12px}
+.gs-flagcard b{display:block;font-size:24px;color:var(--gd-ink);margin-bottom:6px}
+.gs-flagcard span{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--gd-ink-2);line-height:1.8}
+.gs-flagcard span i{color:var(--gd-accent);font-size:12px;width:14px;text-align:center}
+
+/* the article, centred between the contents and the card */
+@media (min-width:1180px){
+  .gd-cols{grid-template-columns:minmax(0,1fr) minmax(0,760px) minmax(0,1fr);column-gap:44px;margin-top:52px}
+  .gd-cols > .gd-main{grid-column:2;grid-row:1;max-width:760px;width:100%;margin:0}
+  .gd-cols > .gd-rail,.gd-cols > .gd-side{display:contents;position:static}
+  .gd-cols > .gd-rail > .gd-toc,.gd-cols > .gd-side > .gd-toc{grid-column:1;grid-row:1;position:sticky;top:96px;align-self:start;justify-self:end;width:100%;max-width:270px}
+  .gd-cols > .gd-rail > :not(.gd-toc),.gd-cols > .gd-side > :not(.gd-toc){grid-column:3;grid-row:1;position:sticky;top:96px;align-self:start;justify-self:start;width:100%;max-width:270px;margin-top:0}
+}
+@media (min-width:1024px) and (max-width:1179px){
+  .gd-cols{grid-template-columns:minmax(0,1fr)}
+  .gd-cols > .gd-rail,.gd-cols > .gd-side{display:none}
+  .gd-tocm{display:block}
+}
+.gd-cols > .gd-main{margin-inline:auto;width:100%}
+.gd-tocm{max-width:760px;margin-inline:auto}
+
+/* pictures inside the article */
+.gd-fig{position:relative;margin:30px 0 34px;padding:30px 26px 0;border-radius:24px;background:var(--gd-tint);border:1px solid var(--gd-line);overflow:hidden;isolation:isolate}
+.gd-fig::before{content:'';position:absolute;inset:0;background-image:radial-gradient(rgba(106,68,212,.13) 1.1px,transparent 1.3px);background-size:20px 20px;z-index:-1}
+.gd-fig .gd-art{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:center;min-height:0;padding:0 0 26px;position:relative}
+.gd-fig .gd-art::before{display:none}
+.gd-fig .gd-art > .gs-card{width:100%;margin:0!important}
+.gd-fig .gd-art > :only-child,.gd-fig .gd-art > .gs-card:nth-child(3){grid-column:1/-1;justify-self:center;width:min(440px,100%)}
+.gd-fig .gd-art > .gs-chip{grid-column:1/-1;justify-self:center;margin:0!important}
+.gd-fig figcaption{margin:0 -26px;padding:12px 20px;background:#fff;border-top:1px solid var(--gd-line);font-size:14px;line-height:1.7;color:var(--gd-ink-2);font-weight:600;text-align:center}
+
+/* the end: who wrote it, and how */
+.gd-author{display:flex;gap:18px;align-items:flex-start;margin:48px 0 0;padding:24px;border-radius:24px;background:#fff;border:1px solid var(--gd-line);box-shadow:var(--gd-sh-s)}
+.gd-author-av{flex:none;width:64px;height:64px;border-radius:50%;border:1px solid var(--gd-line);background:var(--gd-tint-2);padding:9px;object-fit:contain}
+.gd-author > div{min-width:0}
+.gd-author > div > b{font-size:18px;color:var(--gd-ink);display:block;line-height:1.4}
+.gd-author small{display:block;font-size:13.5px;color:var(--gd-mute);margin-top:2px}
+.gd-author-st{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.gd-author-st span,.gd-wrap .gd-author-st a{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;color:var(--gd-accent-2);background:var(--gd-tint);border-radius:99px;padding:4px 11px;text-decoration:none;line-height:1.6}
+.gd-author-st i{font-size:11px}
+:root[dir=ltr] .gd-author-st a i{transform:scaleX(-1)}
+.gd-author p{margin:14px 0 0;font-size:14.5px;line-height:1.9;color:var(--gd-ink-2)}
+.gd-author p b{font-size:14.5px;color:var(--gd-ink)}
+.gd-author + .gd-share{margin-top:14px}
+
+/* «read next» as a quiet list */
+.gd-next{margin-top:44px}
+.gd-next h3{font-size:22px!important;margin-bottom:8px!important}
+.gd-next-grid{display:flex!important;flex-direction:column;gap:0!important;border-top:1px solid var(--gd-line)}
+.gd-next-grid a{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;column-gap:14px;align-items:center;padding:16px 4px!important;border:0!important;border-bottom:1px solid var(--gd-line)!important;border-radius:0!important;background:none!important;transform:none!important;box-shadow:none!important}
+.gd-next-grid a i{margin:0!important;grid-row:1 / 3;width:40px!important;height:40px!important}
+.gd-next-grid a b{margin:0!important;font-size:16px!important;grid-column:2}
+.gd-next-grid a span{grid-column:2;display:-webkit-box!important;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.gd-next-grid a::after{content:'\f060';font-family:"Font Awesome 6 Free";font-weight:900;grid-column:3;grid-row:1 / 3;color:var(--gd-accent);font-size:13px;transition:transform .18s}
+:root[dir=ltr] .gd-next-grid a::after{content:'\f061'}
+.gd-next-grid a:hover b{color:var(--gd-accent-2)!important}
+.gd-next-grid a:hover::after{transform:translateX(-4px)}
+:root[dir=ltr] .gd-next-grid a:hover::after{transform:translateX(4px)}
+
+@media (max-width:900px){
+  .gd-cover .gd-art,.gd-fig .gd-art{grid-template-columns:minmax(0,1fr)}
+  .gd-cover .gd-art > .gs-card{width:min(460px,100%);justify-self:center}
+}
+@media (max-width:640px){
+  .gd-hero--v3{padding-top:20px}
+  .gd-hero--v3::before{bottom:110px}
+  .gd-hero--v3 .gd-dek{font-size:17px}
+  .gd-cover{margin:24px -4px 0;padding:24px 14px;border-radius:24px;min-height:0}
+  .gd-cover .gd-art{gap:14px}
+  .gd-cover .gd-art > .gs-card:nth-child(2):not(:last-child):not(:nth-last-child(2)){display:none}
+  .gd-cover-flag{top:12px;inset-inline-end:12px}
+  .gd-cover-flag .ab-flag{width:44px;height:33px;border-radius:7px}
+  .gd-cover:has(.gd-cover-flag){padding-top:54px}
+  .gs-flagcard .ab-flag{width:84px;height:63px}
+  .gd-by{flex-direction:column;align-items:flex-start}
+  .gd-ai{flex-wrap:nowrap;overflow-x:auto;max-width:calc(100% + 32px);scrollbar-width:none;margin-inline:-16px;padding:2px 16px}
+  .gd-ai::-webkit-scrollbar{display:none}
+  .gd-ai a,.gd-ai small{flex:none}
+  .gd-fig{padding:18px 12px 0;margin:24px 0 28px}
+  .gd-fig figcaption{margin:0 -12px}
+  .gd-author{flex-direction:column;gap:12px;padding:20px}
+}
+@media (prefers-reduced-motion:reduce){.gd-ai a,.gd-next-grid a::after{transition:none}}
+</style>
+<style>
+/* «اقرأ بعده» under the article — a quiet list of links in one white panel, like the end of the
+   article above it, instead of a wall of boxes (2026-09-28). Outside .gd-wrap: literal colours. */
+.nr{max-width:1100px;margin:64px auto 16px;padding:26px 30px 18px;border-radius:24px;background:#fff;border:1px solid #e7e1f3}
+.nr-h{font-size:20px!important;font-weight:800!important;color:#1d1238!important;margin:0 0 6px!important;letter-spacing:0!important;text-transform:none!important;opacity:1!important}
+.nr-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0 30px!important}
+.nr-a{border:0!important;border-bottom:1px solid #eee9f6!important;border-radius:0!important;background:none!important;box-shadow:none!important;transform:none!important;padding:13px 2px!important;color:#3b3452!important;font-weight:700!important}
+.nr-a:hover{color:#5733c2!important}
+.nr-a i{color:#6a44d4;opacity:.8!important}
+@media (max-width:900px){.nr-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:640px){.nr{margin:44px 16px 12px;padding:20px 18px 12px;border-radius:20px}.nr-grid{grid-template-columns:1fr!important}}
+</style>
+<style>
+/* a figure or cover of one card and a chip: the card sits in the middle, not in the first column */
+.gd-fig .gd-art > .gs-card:first-child:nth-last-child(2):has(+ .gs-chip),.gd-cover .gd-art > .gs-card:first-child:nth-last-child(2):has(+ .gs-chip){grid-column:1/-1;justify-self:center;width:min(460px,100%)}
+/* a bubble typed in Latin letters («el order wesel fen?») reads left to right, punctuation included */
+.gs-thread p{unicode-bidi:plaintext}
+</style>
+<style>
+/* headings that carry their own number: no automatic badge (2026-09-28) */
+.gd-body.gd-selfnum h2::before{display:none}
+.gd-body.gd-selfnum h2{gap:0}
+/* a step written as one paragraph */
+.gd-body .gd-steps li.gd-step-p p{margin:0}
+</style>
+<style>
+.ls-i{font-family:"Geist Mono",ui-monospace,Menlo,Consolas,monospace;font-size:.88em;overflow-wrap:anywhere}
+.ls-y,.ls-n{white-space:nowrap;font-weight:700}.ls-y{color:#0b7a45}.ls-n{color:#b3261e}
+.ls-box{margin:22px 0;padding:20px;border:1px solid var(--line,rgba(20,16,40,.16));border-radius:16px;background:var(--card,#fff)}
+.ls-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.ls-tabs button{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid #6b6680;border-radius:999px;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.ls-tabs button[aria-pressed=true]{background:#5b3fd0;border-color:#5b3fd0;color:#fff}
+.ls-box label{display:flex;justify-content:space-between;gap:12px;font-weight:700}
+.ls-box output{font-family:"Geist Mono",ui-monospace,Menlo,monospace;direction:ltr;unicode-bidi:isolate}
+.ls-box input[type=range]{display:block;width:100%;height:44px;margin:0;accent-color:#5b3fd0;cursor:pointer}
+.ls-tabs button:focus-visible,.ls-box input:focus-visible,.ls-code button:focus-visible,.ls-code pre:focus-visible{outline:3px solid #6a4ce2;outline-offset:2px}
+.gd-body .ls-box .ls-c{margin:14px 0 0!important;font-size:15px;line-height:1.6;font-weight:700;opacity:.82}
+.gd-body .ls-box .ls-w,.ls-w{margin:2px 0 0!important;font-family:"Geeza Pro","Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,system-ui,sans-serif;font-size:clamp(34px,9vw,58px);font-weight:400;line-height:1.75;color:inherit}
+.ls-hide{position:absolute;visibility:hidden;white-space:nowrap;inset:0 auto auto 0}
+.gd-body .ls-box .ls-m{margin:4px 0 0!important;font-size:15px;line-height:1.7}
+.gd-body .ls-box .ls-v{margin:16px 0 0!important;padding-top:14px;border-top:1px solid var(--line,rgba(20,16,40,.16));font-weight:700}
+.ls-v.is-ok{color:#0b6b3c}.ls-v.is-no{color:#a3261a}
+.ls-code{position:relative;margin:14px 0 20px}
+.ls-code pre{margin:0;padding:46px 18px 16px;overflow-x:auto;direction:ltr;text-align:left;border-radius:14px;background:#17132b;color:#f3f0ff;font:500 14px/1.75 "Geist Mono",ui-monospace,Menlo,Consolas,monospace;white-space:pre;tab-size:2}
+.ls-code button{position:absolute;top:8px;right:8px;min-height:32px;padding:4px 14px;border:0;border-radius:9px;background:#3a3159;color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.gd-body .ls-shot{margin:24px 0}.ls-row{border-top:1px solid var(--line,rgba(20,16,40,.16));padding:14px 0 8px}.gd-body .ls-row p{display:flex;justify-content:space-between;gap:12px;margin:0!important;font-size:15.5px}.gd-body .ls-row img{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;border:0;border-radius:0;box-shadow:none}
+.ls-shot figcaption{margin-top:8px;font-size:15px;line-height:1.7;opacity:.85}
+@media(min-width:761px){.gd-tbl th,.gd-tbl td{padding-inline:12px}}
+@media(max-width:560px){.ls-box{padding:16px}.ls-tabs button{padding:8px 13px}}
+</style>
+<article class="gd-wrap">
+  <header class="gd-hero gd-hero--v3"><div class="gd-hero-in"><nav class="gd-crumb" aria-label="Breadcrumb"><a href="/reports">Reports</a><i class="fas fa-chevron-left"></i><span>Report · live demo, measured</span></nav>
+    <span class="gd-kicker"><i class="fas fa-text-width" aria-hidden="true"></i> Report · live demo, measured</span>
+    <h1>letter-spacing in Arabic: the word breaks in Safari, not in Chrome</h1>
+    <div class="gd-meta">
+      <span><i class="fas fa-window-maximize" aria-hidden="true"></i> 8 versions of 3 browsers</span>
+      <span><i class="far fa-calendar" aria-hidden="true"></i> 26 December 2026</span>
+    </div>
+  <div class="gd-by"><span class="gd-by-who"><img src="/assets/cx/robot-face-av-256.webp" width="44" height="44" alt="" decoding="async"><span><b>The ArabyBot team</b><small>Tested in Chrome, Firefox and Safari on 26 December 2026</small></span></span></div></div></header><details class="gd-tocm"><summary><i class="fas fa-list-ul"></i> On this page <span>11</span></summary><ol><li><a href="#demo">Try it: move the slider</a></li><li><a href="#spec">What does the CSS specification say?</a></li><li><a href="#browsers">What does each browser do?</a></li><li><a href="#fix">The fix in your own code: a switch turned by language</a></li><li><a href="#patch">The fix in a theme you did not write</a></li><li><a href="#dir">Why is [dir=rtl] not enough?</a></li><li><a href="#em">For Latin only: em, and small negative values</a></li><li><a href="#kashida">Want the word longer? Kashida</a></li><li><a href="#find">Find the mistake in your site</a></li><li><a href="#method">Method and limits</a></li><li><a href="#faq">Questions about letter-spacing and Arabic</a></li></ol></details>
+  <div class="gd-cols">
+  <div class="gd-main">
+    <div class="gd-answer"><h2>The short answer</h2><p><strong>Set letter-spacing to 0 for Arabic, Persian and Urdu.</strong> Their letters are joined, and any gap between two of them breaks the word. Chrome 138 and Firefox 148 stopped adding the gap. Safari 27.2 still adds it, so a page can look right on your computer and broken on an iPhone.</p><p>The fix is one rule that selects by language, <code dir="ltr" class="ls-i">:lang(ar)</code>. This page has a demo you can move, the widths we measured in each browser, and other ways to make an Arabic heading stand out.</p></div>
+    <div class="gd-body">
+    <h2 id="demo">Try it: move the slider</h2>
+    <p>Your browser draws the first line with the value you choose. We draw the second one the way the other browsers would, so you can compare both on one device.</p>
+    <div class="ls-box" id="ls-demo" data-words="{&quot;ar&quot;:&quot;مرحبا بالعالم&quot;,&quot;fa&quot;:&quot;فارسی زیباست&quot;,&quot;ur&quot;:&quot;ہماری مصنوعات&quot;,&quot;en&quot;:&quot;Hello world&quot;}">
+      <div class="ls-tabs" role="group" aria-label="Language">
+        <button type="button" data-l="ar" aria-pressed="true">Arabic</button>
+        <button type="button" data-l="fa" aria-pressed="false">Persian</button>
+        <button type="button" data-l="ur" aria-pressed="false">Urdu</button>
+        <button type="button" data-l="en" aria-pressed="false">English</button>
+      </div>
+      <label for="ls-r"><span dir="ltr">letter-spacing</span><output id="ls-o" for="ls-r">0.20em</output></label>
+      <input type="range" id="ls-r" min="-10" max="50" step="1" value="20">
+      <p class="ls-c">In your browser</p>
+      <p class="ls-w" id="ls-now" lang="ar" dir="rtl" style="letter-spacing:.2em">مرحبا بالعالم</p>
+      <p class="ls-m" id="ls-m" data-same="The same width as at 0" data-more="{d} px wider than at 0" data-less="{d} px narrower than at 0"></p>
+      <div id="ls-two">
+        <p class="ls-c" id="ls-c2" data-bad="In Safari (drawn by this page)" data-good="In Chrome and Firefox (drawn by this page)"></p>
+        <p class="ls-w" id="ls-sim" aria-hidden="true"></p>
+      </div>
+      <p class="ls-m" id="ls-latin" hidden>Latin letters stand apart already, so every browser spaces them and nothing breaks.</p>
+      <p class="ls-v" id="ls-v" role="status" data-good="Your browser keeps the letters joined. Only the space between the words can grow." data-bad="Your browser breaks the word: it puts a gap after every letter."></p>
+    </div>
+    <p>Try the negative side too. <code dir="ltr" class="ls-i">-0.05em</code> tightens an English heading, but in Safari it pushes Arabic letters on top of each other.</p>
+
+    <h2 id="spec">What does the CSS specification say?</h2>
+    <p><a href="https://www.w3.org/TR/css-text-3/#cursive-tracking" rel="noopener">CSS Text</a> calls these scripts cursive, and gives the browser two choices. It may stretch the joins themselves, as a calligrapher does with kashida. If it cannot, it "must not apply spacing between any pair of that script's typographic letter units at all". The spaces between words may grow. The word may not.</p>
+    <p>No browser we tried stretches the joins. Chrome and Firefox took the second choice, and Safari does not follow the rule yet. The specification also tells authors to avoid <code>letter-spacing</code> on these scripts.</p>
+
+    <h2 id="browsers">What does each browser do?</h2>
+    <p>We opened one page in every version and measured the word <bdi lang="ar">العربية</bdi> before and after spacing. It has 7 letters, so a word that grows by 7 gaps has been taken apart.</p>
+    <div class="gd-tblwrap"><div class="gd-tblscroll"><table class="gd-tbl"><caption class="sr-only">With letter-spacing: 10px, a broken word is 70 px wider</caption><thead><tr><th>Browser</th><th>Gaps added</th><th>The word</th></tr></thead><tbody><tr><td>Chrome 137</td><td>7</td><td><span class="ls-n">broken</span></td></tr><tr><td>Chrome 138</td><td>0</td><td><span class="ls-y">joined</span></td></tr><tr><td>Chrome 159, current</td><td>0</td><td><span class="ls-y">joined</span></td></tr><tr><td>Firefox 147</td><td>7</td><td><span class="ls-n">broken</span></td></tr><tr><td>Firefox 148</td><td>0</td><td><span class="ls-y">joined</span></td></tr><tr><td>Firefox 162, current</td><td>0</td><td><span class="ls-y">joined</span></td></tr><tr><td>Safari 27.2 on a Mac</td><td>7</td><td><span class="ls-n">broken</span></td></tr><tr><td>Safari 26.5, iPhone simulator</td><td>7</td><td><span class="ls-n">broken</span></td></tr></tbody></table></div></div>    <figure class="ls-shot">
+            <div class="ls-row"><p><b>Chrome 159</b> <span class="ls-y">joined</span></p><img src="/assets/img/reports/letter-spacing-chrome.webp?v=" width="1280" height="260" loading="lazy" decoding="async" alt="Hello world in Arabic and Our products in Urdu, letters joined"></div>
+            <div class="ls-row"><p><b>Firefox 162</b> <span class="ls-y">joined</span></p><img src="/assets/img/reports/letter-spacing-firefox.webp?v=" width="1280" height="260" loading="lazy" decoding="async" alt="Hello world in Arabic and Our products in Urdu, letters joined"></div>
+            <div class="ls-row"><p><b>WebKit 27.2, the engine of Safari</b> <span class="ls-n">broken</span></p><img src="/assets/img/reports/letter-spacing-webkit.webp?v=" width="1280" height="260" loading="lazy" decoding="async" alt="Hello world in Arabic and Our products in Urdu, with gaps between the letters"></div>
+            <figcaption>An Arabic and an Urdu phrase with the same <code dir="ltr" class="ls-i">letter-spacing: .15em</code> and the same fonts, photographed in each browser.</figcaption></figure>
+    <p>Persian and Urdu gave the same result, and so did Syriac, Mongolian and N'Ko. Hebrew letters were spaced in every browser, which is right for Hebrew. Digits differ: next to an Arabic word, Firefox spaced the digits of 2026 and Chrome did not.</p>
+    <p>The changes are recorded in <a href="https://chromestatus.com/feature/4885407109742592" rel="noopener">Chrome 138's entry</a> and <a href="https://bugzilla.mozilla.org/show_bug.cgi?id=1342835" rel="noopener">Firefox bug 1342835</a>. Safari's is <a href="https://bugs.webkit.org/show_bug.cgi?id=195745" rel="noopener">WebKit bug 195745</a>, still open, and you can follow it there.</p>
+
+    <h2 id="fix">The fix in your own code: a switch turned by language</h2>
+    <p>Multiply every value by a variable, and let the language set it to 1 or 0. English keeps its spacing, Arabic loses it, and no rule is written twice:</p>
+    <div class="ls-code"><button type="button" data-ls-copy="ls-c-1" data-done="Copied">Copy</button><pre id="ls-c-1" dir="ltr" tabindex="0">:root { --track: 1; }
+:lang(ar), :lang(fa), :lang(ur) { --track: 0; }
+:lang(en), :lang(fr) { --track: 1; }
+
+.eyebrow { letter-spacing: calc(0.08em * var(--track)); }
+h1       { letter-spacing: calc(-0.02em * var(--track)); }</pre></div>    <p>The third line is for an English name inside an Arabic page: mark it <code dir="ltr" class="ls-i">lang=&quot;en&quot;</code> and it gets its spacing back. We ran these rules in all three browsers and they gave the same values.</p>
+    <p>All of it depends on the page naming its language with <code dir="ltr" class="ls-i">&lt;html lang=&quot;ar&quot; dir=&quot;rtl&quot;&gt;</code>. <a href="/reports/arabic-page-language">One Arabic website in ten does not</a>.</p>
+
+    <h2 id="patch">The fix in a theme you did not write</h2>
+    <p>Themes and page builders write spacing in dozens of rules, sometimes in a style attribute. There you need one rule that beats them all:</p>
+    <div class="ls-code"><button type="button" data-ls-copy="ls-c-2" data-done="Copied">Copy</button><pre id="ls-c-2" dir="ltr" tabindex="0">:lang(ar), :lang(fa), :lang(ur), :lang(ps), :lang(ckb), :lang(sd), :lang(ug) {
+  letter-spacing: 0 !important;
+}</pre></div>    <p>The codes are Arabic, Persian, Urdu, Pashto, Central Kurdish, Sindhi and Uyghur. Write <code>:lang()</code> once for each: Chromium 161 does not accept a list inside it and drops the whole rule. In <a href="https://tailwindcss.com/docs/letter-spacing" rel="noopener">Tailwind</a>, <code dir="ltr" class="ls-i">rtl:tracking-normal</code> next to <code dir="ltr" class="ls-i">tracking-widest</code> is enough.</p>
+
+    <h2 id="dir">Why is [dir=rtl] not enough?</h2>
+    <p>The first idea most people have is this line, and it does not work:</p>
+    <div class="ls-code"><button type="button" data-ls-copy="ls-c-3" data-done="Copied">Copy</button><pre id="ls-c-3" dir="ltr" tabindex="0">[dir=&quot;rtl&quot;] { letter-spacing: 0; }
+.title       { letter-spacing: .1em; }   /* still spaced */</pre></div>    <p>The 0 lands on the html element and reaches the rest by inheritance. Any rule that selects the element itself beats an inherited value, however weak that rule is. <code>:lang(ar)</code> is different: it matches every element inside the Arabic page. Selecting by direction has two more faults. It also catches Hebrew, which does not need it, and it misses an Arabic name inside an English page.</p>
+
+    <h2 id="em">For Latin only: em, and small negative values</h2>
+    <p>Good spacing grows and shrinks with the type, so write it in em and not in px. Put it on the element that sets the font size, because a child inherits the result in pixels and not the value: in our test a 40 px heading took 1.6 px from a 16 px section, where 4 px was meant.</p>
+    <p>Large English headings are often tightened with a small negative value such as <code dir="ltr" class="ls-i">-0.02em</code>. Multiply it by the same variable, since in Safari it shortens an Arabic word at every letter.</p>
+
+    <h2 id="kashida">Want the word longer? Kashida</h2>
+    <p>Arabic has its own way to stretch: the join gets longer, with a character called tatweel, U+0640. Move the slider:</p>
+    <div class="ls-box">
+      <label for="ls-k"><span>Tatweel characters</span></label>
+      <input type="range" id="ls-k" min="0" max="8" step="1" value="4">
+      <p class="ls-w" id="ls-kw" lang="ar" dir="rtl" style="letter-spacing:0">العربــــية</p>
+      <p class="ls-m" id="ls-kn" role="status" data-same="The text is 7 characters and equals العربية." data-more="The text is now {n} characters, {k} of them tatweel, and in code it no longer equals العربية."></p>
+    </div>
+    <p>The word stays joined in every browser, but the character becomes part of the text. Keep it for a logo or a fixed headline, and out of product names and of anything people search for or a database compares. We searched a page for <bdi lang="ar">كتاب</bdi> where it was written <bdi lang="ar">كــــتاب</bdi>: Chrome and Safari found it, Firefox did not.</p>
+    <p>To make an Arabic heading stand out without touching its letters, use more weight, a larger size or a colour, or open the gaps between words with <code>word-spacing</code>, which works on Arabic in every browser.</p>
+
+    <h2 id="find">Find the mistake in your site</h2>
+    <p>In the files of a project, this lists every value that is not zero:</p>
+    <div class="ls-code"><button type="button" data-ls-copy="ls-c-4" data-done="Copied">Copy</button><pre id="ls-c-4" dir="ltr" tabindex="0">grep -rnE &apos;letter-spacing: *-?[0-9.]*[1-9]&apos; --include=&apos;*.css&apos; --include=&apos;*.scss&apos; .</pre></div>    <p>On an open page, paste this in the Console. It returns the elements that hold Arabic text and have spacing, and it works from Chrome too, where the break itself does not show:</p>
+    <div class="ls-code"><button type="button" data-ls-copy="ls-c-5" data-done="Copied">Copy</button><pre id="ls-c-5" dir="ltr" tabindex="0">[...document.querySelectorAll(&apos;body *&apos;)].filter(e =&gt;
+  parseFloat(getComputedStyle(e).letterSpacing) &amp;&amp;
+  [...e.childNodes].some(n =&gt; n.nodeType === 3 &amp;&amp; /\p{Script=Arabic}/u.test(n.data)))</pre></div>    <p>To keep it out, a <a href="https://stylelint.io/" rel="noopener">stylelint</a> rule that refuses a bare value and accepts zero or the variable:</p>
+    <div class="ls-code"><button type="button" data-ls-copy="ls-c-6" data-done="Copied">Copy</button><pre id="ls-c-6" dir="ltr" tabindex="0">{
+  &quot;rules&quot;: {
+    &quot;declaration-property-value-disallowed-list&quot;: {
+      &quot;letter-spacing&quot;: [&quot;/^-?[0-9.]*[1-9]/&quot;]
+    }
+  }
+}</pre></div>    <p>To see what Safari sees while you work on Windows or Linux, take a picture with <a href="https://playwright.dev/docs/browsers" rel="noopener">Playwright</a>'s WebKit:</p>
+    <div class="ls-code"><button type="button" data-ls-copy="ls-c-7" data-done="Copied">Copy</button><pre id="ls-c-7" dir="ltr" tabindex="0">npx playwright install webkit
+npx playwright screenshot --browser=webkit https://example.com/ar/ page.png</pre></div>    <p>Look in your component library as well. The default theme of <a href="https://github.com/mui/material-ui/blob/master/packages/mui-material/src/styles/createTypography.js" rel="noopener">Material UI</a> puts spacing on 11 of its 13 text styles, and drops it when you name a font other than Roboto.</p>
+
+    <h2 id="method">Method and limits</h2>
+    <p>The tests ran on 26 December 2026 on GitHub Actions machines: Chrome and Firefox on Ubuntu, Safari 27.2 on macOS 26.7 through its own driver, and Safari 26.5 in the iPhone simulator. Each word was measured in one font at 0 and at 10 px, and at 0.15em in the simulator.</p>
+    <p>The line "drawn by this page" is an imitation and not a browser: each letter sits in its own box with a gap after it. Real Safari may draw the ends of the letters a little differently in another font. We did not test a physical phone.</p>
+    <p>All of this is about text in the page. On a canvas, Firefox 162 and Safari 27.2 both spaced the Arabic letters, so leave <code dir="ltr" class="ls-i">ctx.letterSpacing</code> at 0px for Arabic.</p>
+
+    <h2 id="faq">Questions about letter-spacing and Arabic</h2>
+    <div class="ans-list" style="margin:18px 0 6px"><div class="ans" style="cursor:default"><span class="ans-ic">1</span><div><h3 class="ans-q">Does the break show in Chrome on an iPhone?</h3><p class="ans-a">Yes. On an iPhone, Chrome and Firefox draw pages with WebKit, the engine of Safari. A look in Chrome on your computer is not enough.</p></div></div><div class="ans" style="cursor:default"><span class="ans-ic">2</span><div><h3 class="ans-q">What about Hebrew? It also runs from the right.</h3><p class="ans-a">It is fine. Hebrew letters stand apart, and <code>letter-spacing</code> works on them in every browser. That is why we select by language and not by direction.</p></div></div><div class="ans" style="cursor:default"><span class="ans-ic">3</span><div><h3 class="ans-q">Does justified text stretch words with kashida?</h3><p class="ans-a">Not in any browser we tried. <code>text-align: justify</code> puts the room between words and the words keep their width. <code>text-justify: kashida</code> is a proposal being written for Chrome.</p></div></div><div class="ans" style="cursor:default"><span class="ans-ic">4</span><div><h3 class="ans-q">Should I write 0 or normal?</h3><p class="ans-a">It comes to the same thing: in the browsers we measured, 0 is reported back as <code>normal</code>. What matters is that the rule reaches the element itself.</p></div></div></div>    </div>
+  </div>
+  <aside class="gd-side">
+    <nav class="gd-toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#demo">Try it</a></li><li><a href="#spec">What the specification says</a></li><li><a href="#browsers">Each browser</a></li><li><a href="#fix">The fix in your code</a></li><li><a href="#patch">The fix in a theme</a></li><li><a href="#dir">Why not [dir=rtl]</a></li><li><a href="#em">For Latin only</a></li><li><a href="#kashida">Kashida</a></li><li><a href="#find">Find the mistake</a></li><li><a href="#method">Method and limits</a></li><li><a href="#faq">Questions</a></li></ol></nav>    <div class="gd-rail-cta"><p>Written by the team of ArabyBot, one inbox for WhatsApp, Instagram and Messenger in Arabic, English and French.</p></div>
+  </aside>
+  </div>
+</article>
+<script>/* /reports/arabic-letter-spacing: the two demos and the check of this browser. No library, nothing is sent anywhere. */
+(function () {
+  'use strict';
+  var box = document.getElementById('ls-demo'); if (!box) { return; }
+  var W = JSON.parse(box.getAttribute('data-words')), $ = function (id) { return document.getElementById(id); };
+  var range = $('ls-r'), out = $('ls-o'), now = $('ls-now'), sim = $('ls-sim'), size = $('ls-m'), verdict = $('ls-v'), other = $('ls-c2'), code = $('ls-code');
+  var RIGHT = /^[\u0622-\u0625\u0627\u0629\u062F-\u0632\u0648\u0671-\u0673\u0675-\u0677\u0688-\u0699\u06C0\u06C3-\u06CB\u06CD\u06CF\u06D2\u06D3\u06D5]/, ALONE = /^[\u0621\u0674]/, ARABIC = /^[\u0620-\u064A\u066E-\u06D3\u06D5]/;
+
+  // letters with their vowel signs; lam and alef stay one piece, as fonts draw them
+  function letters(text) { return text.match(/\u0644[\u0622\u0623\u0625\u0627]|[\s\S][\u064B-\u065F\u0670]*/g) || []; }
+  function joins(a, b) { return !!a && !!b && ARABIC.test(a) && ARABIC.test(b) && !ALONE.test(a) && !ALONE.test(b) && !RIGHT.test(a) && a.length < 3 && !/^\u0644[\u0622\u0623\u0625\u0627]/.test(a); }
+
+  // the same shapes as inside the word, then a gap after each one: what an engine without the rule draws
+  function broken(el, text, em) {
+    var L = letters(text); el.textContent = '';
+    L.forEach(function (c, i) {
+      var s = document.createElement('span');
+      s.textContent = (joins(L[i - 1], c) ? '\u200D' : '') + c + (joins(c, L[i + 1]) ? '\u200D' : '');
+      s.style.marginInlineEnd = em + 'em'; if (c === ' ') { s.style.whiteSpace = 'pre'; } el.appendChild(s);
+    });
+  }
+  function width(text, lang, em) {
+    var s = document.createElement('span'); s.className = 'ls-w ls-hide'; s.lang = lang; s.dir = lang === 'en' ? 'ltr' : 'rtl'; s.textContent = text;
+    s.style.setProperty('letter-spacing', em + 'em', 'important'); box.appendChild(s); var w = s.getBoundingClientRect().width; s.remove(); return w;
+  }
+  // one joined word, no space in it: does it grow?
+  var breaks = width('محمد', 'ar', 0.5) - width('محمد', 'ar', 0) > 3;
+  verdict.textContent = verdict.getAttribute(breaks ? 'data-bad' : 'data-good'); verdict.className = 'ls-v ' + (breaks ? 'is-no' : 'is-ok');
+  other.textContent = other.getAttribute(breaks ? 'data-good' : 'data-bad');
+
+  var lang = 'ar';
+  function draw() {
+    var em = Number(range.value) / 100, text = W[lang], rtl = lang !== 'en', d = width(text, lang, em) - width(text, lang, 0);
+    out.textContent = em.toFixed(2) + 'em'; if (code) { code.textContent = 'letter-spacing: ' + em.toFixed(2) + 'em'; }
+    [now, sim].forEach(function (el) { el.lang = lang; el.dir = rtl ? 'rtl' : 'ltr'; });
+    now.textContent = text; now.style.setProperty('letter-spacing', em + 'em', 'important');
+    if (breaks || !rtl) { sim.textContent = ''; words(sim, text, rtl ? em : 0, rtl); } else { broken(sim, text, em); }
+    size.textContent = size.getAttribute(Math.abs(d) < 0.5 ? 'data-same' : d > 0 ? 'data-more' : 'data-less').replace('{d}', Math.abs(d).toFixed(0));
+    $('ls-two').hidden = !rtl; $('ls-latin').hidden = rtl;
+  }
+  // the rule kept: only the gaps between words move
+  function words(el, text, em) {
+    text.split(' ').forEach(function (w, i, a) { var s = document.createElement('span'); s.textContent = w; s.style.marginInlineEnd = em + 'em'; el.appendChild(s); if (i < a.length - 1) { el.appendChild(document.createTextNode(' ')); } });
+  }
+  range.addEventListener('input', draw);
+  box.querySelectorAll('[data-l]').forEach(function (b) {
+    b.addEventListener('click', function () { lang = b.getAttribute('data-l'); box.querySelectorAll('[data-l]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); draw(); });
+  });
+  draw();
+
+  // kashida: the word grows, and so does the text
+  var k = $('ls-k'), kw = $('ls-kw'), kn = $('ls-kn');
+  function stretch() {
+    var n = Number(k.value), t = 'العرب' + '\u0640'.repeat(n) + 'ية'; kw.textContent = t;
+    kn.textContent = kn.getAttribute(n ? 'data-more' : 'data-same').replace('{n}', String(t.length)).replace('{k}', String(n));
+  }
+  k.addEventListener('input', stretch); stretch();
+
+  document.querySelectorAll('[data-ls-copy]').forEach(function (b) {
+    b.addEventListener('click', function () { var t = $(b.getAttribute('data-ls-copy')).textContent, w = b.textContent; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { b.textContent = b.getAttribute('data-done'); setTimeout(function () { b.textContent = w; }, 1500); }, function () { getSelection().selectAllChildren($(b.getAttribute('data-ls-copy'))); }); });
+  });
+})();
+</script>
+</main>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════════════════════════════════════ -->
+<footer class="site-footer" id="siteFooter">
+  <div class="site-footer-inner">
+    <style>.snb{margin:0 0 34px;padding:0 0 30px;border-bottom:1px solid var(--sn-line,rgba(127,120,150,.22))}.snb h2{margin:0 0 6px;font-size:18px;font-weight:800;line-height:1.5}.snb details{border-top:1px solid var(--sn-line,rgba(127,120,150,.22))}.snb details:first-of-type{border-top:0}.snb summary{display:grid;grid-template-columns:26px minmax(0,1fr) auto 14px;align-items:center;gap:10px;min-height:52px;cursor:pointer;list-style:none}.snb summary::-webkit-details-marker{display:none}.snb .sn-ic{display:grid;place-items:center;font-size:15px}.snb .sn-ic img{width:20px;height:20px}.snb b{font-size:15px;font-weight:800}.snb small{font-size:13px;opacity:.75}.snb summary>i{font-size:11px;opacity:.7;transition:transform .2s ease}.snb details[open] summary>i{transform:rotate(180deg)}.snb details>div{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;padding:0 0 12px}.snb details>div a{display:flex;align-items:center;min-height:44px;color:inherit;opacity:.86;font-size:14.5px;line-height:1.5;text-decoration:none}.snb details>div a:hover,.snb details>div a:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:3px}@media(min-width:901px){.snb details{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0 24px;padding:14px 0}.snb summary{grid-template-columns:26px minmax(0,1fr);min-height:32px;align-self:start;cursor:default;pointer-events:none}.snb summary small,.snb summary>i{display:none}.snb details::details-content{display:contents}.snb details>div{display:flex;flex-wrap:wrap;gap:2px 22px;padding:0}.snb details>div a{min-height:32px}}</style><nav class="snb" id="siteServices" aria-label="All ArabyBot services"><h2>All ArabyBot services</h2><details class="sng"><summary><span class="sn-ic"><img src="/assets/img/logos/whatsapp.svg" alt="" width="20" height="20"></span><b>WhatsApp</b><small dir="ltr">18</small><i class="fas fa-chevron-down" aria-hidden="true"></i></summary><div><a href="/services/whatsapp-broadcast">Bulk WhatsApp messages</a><a href="/services/whatsapp-auto-reply">WhatsApp auto-reply</a><a href="/services/whatsapp-automation">WhatsApp automation</a><a href="/services/whatsapp-business-api">WhatsApp Business API</a><a href="/services/whatsapp-marketing-software">WhatsApp marketing software</a><a href="/services/whatsapp-otp">WhatsApp OTP</a><a href="/services/whatsapp-qr-code">WhatsApp QR code</a><a href="/services/whatsapp-crm">WhatsApp CRM</a><a href="/services/whatsapp-templates">WhatsApp templates</a><a href="/services/whatsapp-welcome-message">WhatsApp welcome message</a><a href="/services/whatsapp-scheduled-messages">Scheduled WhatsApp messages</a><a href="/services/whatsapp-analytics">WhatsApp analytics</a><a href="/services/whatsapp-multiple-numbers">Multiple WhatsApp numbers</a><a href="/services/whatsapp-coexistence">WhatsApp app and bot together</a><a href="/services/whatsapp-opt-in-link">WhatsApp opt-in link</a><a href="/services/whatsapp-otp-shared-number">OTP without your own number</a><a href="/services/whatsapp-keep-window-open">WhatsApp 24-hour window</a><a href="/services/whatsapp-stickers">WhatsApp stickers</a></div></details><details class="sng"><summary><span class="sn-ic"><i class="fas fa-robot" aria-hidden="true"></i></span><b>AI</b><small dir="ltr">16</small><i class="fas fa-chevron-down" aria-hidden="true"></i></summary><div><a href="/services/arabic-ai-chatbot">Arabic chatbot</a><a href="/services/ai-employee">AI employee</a><a href="/services/ai-receptionist">AI receptionist</a><a href="/services/customer-service-automation">AI customer service</a><a href="/services/chatgpt-whatsapp">ChatGPT on WhatsApp</a><a href="/services/website-ai-chat">Website chatbot</a><a href="/services/ai-sales-agent">AI sales agent</a><a href="/services/whatsapp-ai-agent">WhatsApp AI agent</a><a href="/services/ai-for-business">AI for business</a><a href="/services/flow-builder">No-code chatbot builder</a><a href="/services/whatsapp-menu-bot">WhatsApp auto-reply menu</a><a href="/services/ai-knowledge-base">AI knowledge base</a><a href="/services/ai-voice-replies">Answers to voice messages</a><a href="/services/follow-up-automation">Automatic follow-up</a><a href="/services/customer-satisfaction">Customer satisfaction</a><a href="/services/chatbot-company">Chatbot company</a></div></details><details class="sng"><summary><span class="sn-ic"><i class="fas fa-comments" aria-hidden="true"></i></span><b>Social media</b><small dir="ltr">14</small><i class="fas fa-chevron-down" aria-hidden="true"></i></summary><div><a href="/services/comment-automation">Automatic comment replies</a><a href="/services/instagram-dm-automation">Instagram auto-reply</a><a href="/services/tiktok-comment-automation">TikTok comment bot</a><a href="/services/comment-to-dm">Comment to private message</a><a href="/services/social-auto-posting">Post scheduling</a><a href="/services/social-media-management-software">Social media management</a><a href="/services/social-media-bot">Social media bot</a><a href="/services/comment-moderation">Hide abusive comments</a><a href="/services/instagram-comment-auto-reply">Instagram comment replies</a><a href="/services/instagram-story-replies">Instagram story replies</a><a href="/services/instagram-live-selling">Instagram Live selling</a><a href="/services/instagram-analytics">Instagram analytics</a><a href="/services/messenger-broadcast">Messenger broadcast</a><a href="/services/facebook-page-reviews">Facebook Page reviews</a></div></details><details class="sng"><summary><span class="sn-ic"><i class="fas fa-bag-shopping" aria-hidden="true"></i></span><b>Selling and orders</b><small dir="ltr">9</small><i class="fas fa-chevron-down" aria-hidden="true"></i></summary><div><a href="/services/whatsapp-order-confirmation">Order confirmation</a><a href="/services/whatsapp-cart-recovery">Abandoned cart recovery</a><a href="/services/whatsapp-catalog">WhatsApp catalog</a><a href="/services/whatsapp-invoices">Invoices and payment reminders</a><a href="/services/whatsapp-order-notifications">Order notifications</a><a href="/services/appointment-booking">Appointment booking</a><a href="/services/whatsapp-chat-widget">WhatsApp button for websites</a><a href="/services/live-chat">Live chat for websites</a><a href="/services/whatsapp-forms">WhatsApp forms</a></div></details><details class="sng"><summary><span class="sn-ic"><i class="fas fa-rectangle-ad" aria-hidden="true"></i></span><b>Ads</b><small dir="ltr">13</small><i class="fas fa-chevron-down" aria-hidden="true"></i></summary><div><a href="/services/ai-ads-manager">AI ads manager</a><a href="/services/ad-design">AI ad design</a><a href="/services/sponsored-ads-management">Paid ads management</a><a href="/services/whatsapp-ads">WhatsApp ads</a><a href="/services/facebook-ads-targeting">Facebook ads targeting</a><a href="/services/whatsapp-lead-generation">WhatsApp lead generation</a><a href="/services/competitor-ads">Competitor ads</a><a href="/services/facebook-lead-ads">Facebook lead ads</a><a href="/services/facebook-ads-follow-up">Ad lead follow-up</a><a href="/services/catalog-ads">Catalog ads</a><a href="/services/local-ads">Local ads</a><a href="/services/ads-attribution">Ad attribution</a><a href="/services/meta-conversions-api">Facebook pixel</a></div></details><details class="sng"><summary><span class="sn-ic"><i class="fas fa-users-gear" aria-hidden="true"></i></span><b>Team and integrations</b><small dir="ltr">8</small><i class="fas fa-chevron-down" aria-hidden="true"></i></summary><div><a href="/services/team-inbox">WhatsApp for teams</a><a href="/services/whatsapp-call-center">WhatsApp call center</a><a href="/services/whatsapp-api-integration">WhatsApp API integration</a><a href="/integrations/shopify">Shopify and WhatsApp</a><a href="/integrations/woocommerce">WooCommerce and WhatsApp</a><a href="/integrations/zid">Zid and WhatsApp</a><a href="/services/google-sheets-integration">Google Sheets and WhatsApp</a><a href="/integrations/easy-orders">Easy Orders and WhatsApp</a></div></details><details class="sng"><summary><span class="sn-ic"><i class="fas fa-scale-balanced" aria-hidden="true"></i></span><b>Before you choose</b><small dir="ltr">12</small><i class="fas fa-chevron-down" aria-hidden="true"></i></summary><div><a href="/guides/best-arabic-chatbot">Best Arabic chatbot</a><a href="/guides/best-whatsapp-api-egypt">Best WhatsApp provider in Egypt</a><a href="/guides/best-whatsapp-api-saudi">Best WhatsApp provider in Saudi Arabia</a><a href="/guides/best-whatsapp-api-uae">Best WhatsApp provider in the UAE</a><a href="/guides/best-whatsapp-chatbots-gulf">Best WhatsApp chatbot in the Gulf</a><a href="/guides/cheapest-whatsapp-chatbot-egypt">Cheapest WhatsApp chatbot in Egypt</a><a href="/guides/chatbot-price">Chatbot price</a><a href="/guides/whatsapp-api-pricing-egypt">WhatsApp API price in Egypt</a><a href="/guides/whatsapp-api-pricing-saudi">WhatsApp API price in Saudi Arabia</a><a href="/guides/whatsapp-api-pricing-gulf">WhatsApp API price in the Gulf</a><a href="/guides/whatsapp-platform-pricing">WhatsApp platform prices</a><a href="/guides/whatsapp-otp-providers">OTP providers compared</a></div></details></nav><script>(function(){if(matchMedia("(min-width:901px)").matches)document.querySelectorAll("#siteServices details").forEach(function(d){d.open=true})})()</script>
+    <div class="site-footer-main">
+
+      <!-- Brand block -->
+      <div>
+        <a href="/" class="site-footer-brand" aria-label="ArabyBot — Home">
+          <img src="/assets/img/logo_dark.svg?v=1780981898" alt="ArabyBot" class="site-nav-brand-dark" width="160" height="40" loading="lazy" decoding="async">
+          <img src="/assets/img/logo.svg?v=1780981898"               alt="ArabyBot" class="site-nav-brand-light" width="160" height="40" loading="lazy" decoding="async">
+        </a>
+
+        <p class="site-footer-pitch">
+          Official Meta Business Partner in the Middle East. WhatsApp, Instagram and Messenger automation in Arabic — on figures we measure and publish.        </p>
+
+        <div class="site-footer-badges">
+          <span><i class="fas fa-shield-halved"></i> Meta Business Partner</span>
+          <span><i class="fas fa-globe"></i> MENA</span>
+          <span><i class="fas fa-lock"></i> SSL 256-bit</span>
+        </div>
+
+        <div class="site-footer-social">
+                    <a href="https://www.linkedin.com/company/araby-bot" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://x.com/arabybot" target="_blank" rel="noopener" aria-label="X"><i class="fab fa-x-twitter"></i></a>
+          <a href="https://www.facebook.com/arabybot" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/arabybot" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://www.tiktok.com/@arabybot" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          <a href="https://www.youtube.com/@Arabybot" target="_blank" rel="noopener" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="https://wa.me/201039125228" class="wa" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>        </div>
+
+                <div class="site-footer-app">
+          <a class="site-footer-app-name" href="/app">The ArabyBot app on your phone</a>
+          <style>.ab-stores{display:inline-flex;flex-wrap:wrap;align-items:center;gap:10px}.ab-stores a{display:inline-block;line-height:0;border-radius:9px;transition:transform .15s ease}.ab-stores a:hover{transform:translateY(-1px)}.ab-stores img{height:var(--abh,48px)!important;width:auto!important}</style><span class="ab-stores" style="--abh:44px"><a class="ab-as" href="https://apps.apple.com/app/id6835655948" target="_blank" rel="noopener" aria-label="The ArabyBot app on the App Store"><img src="/assets/img/app/as-badge-en.svg?v=1795628434" alt="Download on the App Store" width="132" height="44" style="height:44px;width:auto" loading="lazy" decoding="async"></a><a class="ab-gp" href="https://play.google.com/store/apps/details?id=com.arabybot.app&amp;hl=en&amp;referrer=utm_source%3Darabybot.com%26utm_medium%3Dfooter%26utm_campaign%3Dsite" target="_blank" rel="noopener" aria-label="The ArabyBot app on Google Play"><img src="/assets/img/app/gp-badge-en.png?v=1794458952" alt="Get it on Google Play" width="148" height="44" loading="lazy" decoding="async"></a></span>        </div>
+        <style>.site-footer-app{margin-top:20px;display:flex;flex-direction:column;align-items:flex-start;gap:9px}.site-footer-app-name{font-size:13.5px;font-weight:700;color:inherit;text-decoration:none;opacity:.85}.site-footer-app-name:hover{opacity:1;text-decoration:underline}.site-footer-app .ab-gp{display:inline-block;line-height:0;border-radius:9px;transition:transform .15s ease}.site-footer-app .ab-gp:hover{transform:translateY(-1px)}.site-footer-app .ab-gp img{height:44px;width:auto}@media (max-width:980px){.site-footer-app{align-items:center}}</style>
+      </div>
+
+      <!-- Columns -->
+      <div class="site-footer-cols">
+
+        <section class="site-footer-col">
+          <h3 class="site-footer-col-head">Solutions</h3>
+          <div class="site-footer-col-links">
+            <a href="/solutions/whatsapp">WhatsApp chatbot</a>
+            <a href="/solutions/messenger">Facebook Messenger</a>
+            <a href="/solutions/instagram">Instagram DM</a>
+            <a href="/solutions/facebook">Facebook Pages</a>
+            <a href="/solutions/ai-agents">AI Agents</a>
+            <a href="/features#otp">OTP Service</a>
+                        <a href="/services/whatsapp-auto-reply">WhatsApp auto-reply</a>
+            <a href="/services/social-media-bot">Social media reply bot</a>
+            <a href="/services/comment-automation">Comment reply bot</a>
+            <a href="/services/whatsapp-broadcast">Bulk WhatsApp messages</a>
+            <a href="/services/arabic-ai-chatbot">Arabic AI chatbot</a>
+            <a href="/services/ai-employee">AI employee</a>
+            <a href="/services/whatsapp-order-confirmation">WhatsApp order confirmation</a>
+            <a href="/services/tiktok-comment-automation">TikTok comment replies</a>
+                        <a href="/services/instagram-dm-automation">Instagram DM auto-reply</a>
+            <a href="/services/whatsapp-api-integration">WhatsApp API integration</a>
+                      </div>
+        </section>
+
+        <section class="site-footer-col">
+          <h3 class="site-footer-col-head">Product</h3>
+          <div class="site-footer-col-links">
+            <a href="/features">All Features</a>
+            <a class="ab-st" href="/store">ArabyBot Store</a>
+            <a href="/services/ai-ads-manager">Ads manager</a>
+            <a class="ab-st" href="/bot-and-store">Bot and store on one platform</a>
+            <a href="/app">ArabyBot Android app</a>
+            <a href="/app">ArabyBot iPhone app</a>
+            <a href="/help">Help centre</a>
+            <a class="ab-st" href="/store/help">Store help centre</a>
+            <a href="/changelog">Changelog</a>
+            <a class="ab-st" href="/store/sell">A store for what you sell</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/services">All Services</a>
+            <a href="/guides">Guides</a>
+                        <a href="/courses/whatsapp-safety">WhatsApp safety course</a>
+            <a href="/tools">Free tools</a>
+            <a href="/developers">Developers</a>
+            <a href="/whatsapp-errors">WhatsApp error codes</a>
+            <a href="/whatsapp-ban">WhatsApp bans</a>
+            <a href="/glossary">Marketing glossary</a>
+            <a href="/whatsapp-marketing">WhatsApp marketing by country</a>
+            <a href="/industries">By industry</a>
+            <a href="/compare">Compare alternatives</a>
+            <a href="/countries">By country</a>
+            <a href="https://app.arabybot.com">Dashboard</a>
+            <a href="https://app.arabybot.com/sign_up">Free Signup</a>
+            <a href="/integrations">Integrations</a>
+                        <a href="/saudi">Saudi Arabia &amp; the Gulf</a>
+          </div>
+        </section>
+
+        <section class="site-footer-col">
+          <h3 class="site-footer-col-head">Company</h3>
+          <div class="site-footer-col-links">
+            <a href="/about">About</a>
+            <a href="/about#partner">Meta Partnership</a>
+            <a href="/how-we-write">How we write and correct</a>
+            <a href="/contact">Contact</a>
+            <a href="/contact#sales">Sales</a>
+            <a href="/contact#support">Support</a>
+          </div>
+        </section>
+
+        <section class="site-footer-col">
+          <h3 class="site-footer-col-head">Legal</h3>
+          <div class="site-footer-col-links">
+            <a href="/privacy">Privacy Policy</a>
+            <a href="/terms">Terms of Use</a>
+            <a href="/refund">Refund Policy</a>
+            <a href="/dpa">DPA</a>
+            <a href="/security">Security</a>
+                        <a href="/delete-account">Delete account</a>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <div class="site-footer-bottom">
+      <div>
+        © 2026 ArabyBot. All rights reserved.      </div>
+      <div class="site-footer-bottom-meta">
+        <span class="site-footer-status">All systems operational</span>
+        <span class="dot">·</span>
+        <span>Made in MENA</span>
+        <span class="dot">·</span>
+                <span>Runs on <a href="https://arabyhost.com/en/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">ArabyHost hosting</a></span>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+<!-- WhatsApp floating button -->
+<a href="https://wa.me/201039125228" class="wa-float" aria-label="WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+  <span class="wa-float-pulse"></span>
+</a>
+
+<script>window.AB_DASHBOARD_URL = "https:\/\/app.arabybot.com";</script>
+<script src="/assets/js/site.js?v=1790556613" defer></script>
+<script src="/assets/js/premium.js?v=1779705618" defer></script>
+<script src="/assets/js/motion.js?v=1790550828" defer></script>
+<script src="/assets/js/nav.js?v=1790556621" defer></script>
+<style>.abdesk{--c:158px;--ch:calc(var(--c)*.872);--under:.153;--v:#6a2be0;position:fixed;z-index:91;inset-inline-start:24px;bottom:24px;width:318px;height:64px;margin:0;padding:0;border:0;background:none;cursor:text;font-family:inherit;color:#16141f;text-align:start;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:opacity .2s}.abdesk *{box-sizing:border-box}html.cx #abwc-root::after{display:none!important}.abdesk .dk-w{position:absolute;z-index:1;inset-inline-start:8px;bottom:calc(100% - var(--ch)*var(--under));width:var(--c);height:var(--ch);pointer-events:none;will-change:transform}.abdesk .dk-w>*{position:absolute;inset:0;width:100%;height:100%;max-width:none;display:block}.abdesk .dk-w img{transition:opacity .3s,transform .5s cubic-bezier(.22,1.2,.36,1)}.abdesk:not(.up) .dk-w img{transform:translateY(14%)}.abdesk.live .dk-w img{transition:none}.abdesk canvas{opacity:0}.abdesk .dk-w .dk-f{opacity:0;object-fit:fill;transition:none;background:none}.abdesk .dk-w .dk-face{background-repeat:no-repeat;background-size:900% 300%}.abdesk .dk-w .dk-v{width:2px;height:2px;inset:auto auto 0 0;opacity:.01}.abdesk.live canvas{opacity:1}.abdesk.live .dk-w img,.abdesk:not(.up) .dk-w img{opacity:0}.abdesk .dk-p{position:absolute;inset:0;display:flex;align-items:center;gap:12px;padding:0 9px;padding-inline-start:24px;border-radius:32px;background:#fff;border:1px solid rgba(22,20,31,.08);box-shadow:0 1px 2px rgba(22,20,31,.06),0 18px 34px -16px rgba(40,24,90,.34),0 40px 60px -34px rgba(40,24,90,.5);transition:box-shadow .25s}.abdesk .dk-t{flex:1;min-width:0;display:block;overflow:hidden;padding-top:3px}.abdesk .dk-t::before{content:attr(data-a);display:block;font-size:13px;line-height:1.45;font-weight:800;color:var(--v)}.abdesk .dk-t::after{content:attr(data-b);display:block;font-size:16.5px;line-height:1.5;color:#3a3648;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .2s,transform .28s cubic-bezier(.3,.7,.3,1);padding-inline-start:7px;background:linear-gradient(var(--v),var(--v)) no-repeat;background-size:2px 17px;background-position:100% 45%;animation:dkcaret 1.1s steps(1) infinite}[dir=ltr] .abdesk .dk-t::after{background-position:0 45%}@keyframes dkcaret{0%,55%{background-size:2px 17px}56%,100%{background-size:0 17px}}.abdesk .dk-t.out::after{opacity:0;transform:translateY(-9px)}.abdesk .dk-t.in::after{opacity:0;transform:translateY(9px);transition:none}.abdesk .dk-go{flex:0 0 46px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--v);color:#fff;transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .2s}.abdesk .dk-go svg{width:21px;height:21px;display:block}.abdesk.land .dk-p{animation:dkland .55s cubic-bezier(.3,1.4,.5,1)}@keyframes dkland{0%{transform:none}28%{transform:translateY(4px) scale(1.008,.965)}62%{transform:translateY(-1.5px) scale(.998,1.012)}100%{transform:none}}@media (hover:hover){.abdesk:hover .dk-p{box-shadow:0 1px 2px rgba(22,20,31,.06),0 0 0 4px rgba(106,43,224,.09),0 24px 40px -16px rgba(40,24,90,.42),0 46px 64px -34px rgba(40,24,90,.55)}.abdesk:hover .dk-go{transform:scale(1.06)}}.abdesk:focus-visible{outline:none}.abdesk:focus-visible .dk-p{outline:2px solid #16141f;outline-offset:3px}.abdesk.wait .dk-go svg{animation:dkwait .5s ease-in-out infinite alternate}@keyframes dkwait{from{transform:translateY(3px)}to{transform:translateY(-3px)}}.abdesk .dk-n{position:absolute;z-index:3;display:none;place-items:center;top:-9px;inset-inline-end:-5px;min-width:25px;height:25px;padding:0 7px;border-radius:13px;background:#16141f;color:#fff;font-size:13px;line-height:1;font-weight:800;border:2px solid #fff}.abdesk[data-n] .dk-n{display:grid;animation:dkpop .45s cubic-bezier(.3,1.7,.5,1)}@keyframes dkpop{from{transform:scale(0)}to{transform:none}}.abdesk .dk-say{display:none}body.menu-open .abdesk{opacity:0;pointer-events:none}html.cx #abwc-root.dk{z-index:2147483000;left:auto;right:auto;inset-inline-start:24px;bottom:24px}html.cx #abwc-root.dk #abwc-p{position:absolute;top:auto;bottom:0;inset-inline-start:0;inset-inline-end:auto;max-width:none;height:auto;clip-path:none!important;transition:none!important;border-radius:32px;background:#fff;border:1px solid rgba(22,20,31,.07);box-shadow:0 2px 4px rgba(22,20,31,.05),0 30px 60px -22px rgba(40,24,90,.38),0 70px 100px -50px rgba(40,24,90,.5);overflow:hidden;contain:layout style}html.cx #abwc-root.dk #abwc-p iframe{position:absolute;bottom:32px;inset-inline-start:0;width:var(--dw);height:calc(var(--dh) - 32px);background:#fff;opacity:0;transform:translateY(10px);transition:opacity .12s,transform .12s}html.cx #abwc-root.dk.open #abwc-p iframe{opacity:1;transform:none;transition:opacity .28s .17s,transform .45s .17s cubic-bezier(.22,1,.36,1)}html.cx #abwc-root.dk #abwc-pw{background:#fff;color:#8a8598;inset-inline:0;width:var(--dw);height:32px}html.cx #abwc-root.dk.open #abwc-pw{transition:opacity .25s .25s}html.cx #abwc-root.dk.closing #abwc-pw{opacity:0;transition:opacity .1s}.abdesk.away{z-index:2147483001;pointer-events:none}.abdesk.away .dk-p{opacity:0;transition:opacity .14s}.abdesk.back .dk-p{opacity:1;transition:opacity .2s}#abdesk-dim,#abdesk-grab{display:none}@media (max-width:980px){html.cx .site-tabbar{background:rgba(255,255,255,.97)!important}.abdesk{--c:112px;cursor:pointer;inset-inline-start:24px;bottom:calc(var(--dock-gap,10px) + var(--dock-h,64px));width:auto;min-width:80px;height:66px;display:flex;align-items:flex-end;padding-inline-start:86px}.abdesk .dk-w{inset-inline-start:-16px;bottom:calc(var(--ch)*var(--under)*-1)}.abdesk .dk-p{display:none}.abdesk .dk-say{display:block;margin-bottom:22px;height:36px;padding:0 15px;border-radius:18px;border-end-start-radius:6px;background:var(--v);color:#fff;font-size:15px;line-height:35px;font-weight:800;white-space:nowrap;box-shadow:0 10px 20px -10px rgba(70,30,160,.65);transform-origin:0 100%}[dir=rtl] .abdesk .dk-say{transform-origin:100% 100%}.abdesk .dk-say::before{content:attr(data-a)}.abdesk:not(.hi) .dk-say,.abdesk.mum .dk-say,.abdesk.away .dk-say{opacity:0;transform:scale(.4)}.abdesk.mum{padding-inline-start:0}.abdesk .dk-say{transition:transform .42s .15s cubic-bezier(.3,1.6,.5,1),opacity .2s .15s}.abdesk.away .dk-say{visibility:hidden;transition:none}.abdesk .dk-n{top:auto;bottom:47px;inset-inline-end:-9px}.abdesk:focus-visible{outline:2px solid #16141f;outline-offset:4px;border-radius:16px}.abdesk.typing{opacity:0;pointer-events:none}#abdesk-dim{display:block;position:fixed;inset:0;z-index:2147482999;background:rgba(22,20,31,.46);opacity:0;visibility:hidden}html.cx #abwc-root.dk{inset:auto 0 0 0;right:0;left:0;bottom:0!important}html.cx #abwc-root.dk #abwc-p{position:absolute;inset:auto 0 0 0;margin:0 auto;width:100%;max-width:600px;height:var(--dh);border-radius:30px 30px 0 0;border-width:1px 0 0;box-shadow:0 60px 0 #fff,0 -20px 50px -24px rgba(22,20,31,.35);will-change:transform}html.cx #abwc-root.dk #abwc-p iframe,html.cx #abwc-root.dk.open #abwc-p iframe{opacity:1;transform:none;transition:none;width:100%}html.cx #abwc-root.dk #abwc-pw{width:100%;opacity:1}#abdesk-grab{display:block;position:absolute;z-index:5;top:0;left:0;right:0;height:30px;touch-action:none}#abdesk-grab::before{content:"";position:absolute;top:10px;left:50%;width:42px;height:5px;margin-left:-21px;border-radius:3px;background:#ddd8e8}}@media (min-width:521px) and (max-width:980px){html.cx #abwc-root.dk #abwc-p{width:480px;margin:0;inset-inline-start:0;inset-inline-end:auto}}.abdesk{transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .25s}.abdesk.shy{transform:translateY(260px);opacity:0;visibility:hidden;pointer-events:none;transition:none}@media (prefers-reduced-motion:reduce){.abdesk *,.abdesk{animation:none!important;transition:none!important}}@media print{.abdesk,#abdesk-dim{display:none}}</style>
+<button type="button" id="abdesk" class="abdesk" aria-haspopup="dialog" aria-expanded="false" aria-label="Open the chat with the ArabyBot assistant" data-else="https://wa.me/201039125228" data-bot="/assets/cx/cx-desk-bot.js?v=1797914225" data-dir="/assets/cx/bot/" data-ver="?v=1797914251">
+<span class="dk-w" aria-hidden="true"><img src="/assets/cx/desk-still.webp?v=1797911833" alt="" width="400" height="349" decoding="async"><canvas></canvas></span>
+<span class="dk-p" aria-hidden="true"><span class="dk-t" data-a="ArabyBot assistant" data-b="Ask me anything" data-q="Ask me anything|What does WhatsApp cost?|Does it answer comments?|How do I link my number?"></span><span class="dk-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg></span></span>
+<span class="dk-say" aria-hidden="true" data-a="Ask me" data-r="New reply"></span>
+<span class="dk-n" aria-hidden="true"></span>
+</button>
+<script>try{if(sessionStorage.getItem('abdesk'))document.getElementById('abdesk').className+=' up'}catch(e){}</script>
+<script src="/assets/cx/cx-desk.js?v=1797938361" defer></script>
+<!-- ArabyBot website chat (our own channel, on our own site) -->
+<script>
+try{sessionStorage.setItem('abwc:wc_ef2ea7ccaf63595e4f0e67ef:t','1')}catch(e){}
+(function(){var done=false,s;function go(bad){if(done){if(s&&typeof bad==='function')s.addEventListener('error',bad);return;}done=true;s=document.createElement('script');s.async=true;if(typeof bad==='function')s.addEventListener('error',bad);
+s.src="https://app.arabybot.com/webchat/widget.js?v=1797910720";
+s.setAttribute('data-arabybot','wc_ef2ea7ccaf63595e4f0e67ef');s.setAttribute('data-launcher','none');s.setAttribute('data-look','desk');document.body.appendChild(s);}window.abChatLoad=go;['pointerdown','keydown','scroll','touchstart'].forEach(function(e){addEventListener(e,go,{once:true,passive:true});});
+addEventListener('load',function(){(window.requestIdleCallback||function(f){setTimeout(f,1500);})(go,{timeout:3500});});})();
+</script>
+<script>
+(function(){try{if(navigator.webdriver||!navigator.sendBeacon)return;var s=0;function go(){if(s)return;s=1;var d=new URLSearchParams();
+d.append('p',location.pathname+location.search);d.append('r',document.referrer||'');d.append('w',String(screen.width||0));
+navigator.sendBeacon('https://app.arabybot.com/jr/hit',d);}
+['pointerdown','keydown','scroll','touchstart'].forEach(function(e){addEventListener(e,go,{once:true,passive:true});});
+setTimeout(function(){if(document.visibilityState==='visible')go();},2500);}catch(e){}})();
+</script>
+<script src="/assets/cx/cx-page.js?v=1797931425" defer></script></body>
+</html>
