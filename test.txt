@@ -1,0 +1,13 @@
+tests/module.tftest.hcl... pass
+  run "defaults"... pass
+  run "role_can_read_the_parameter_and_little_else"... pass
+  run "secrets_manager_with_a_key_of_ones_own"... pass
+  run "all_settings"... pass
+  run "phone_with_plus"... pass
+  run "phone_without_country_code"... pass
+  run "nobody"... pass
+  run "key_instead_of_its_arn"... pass
+  run "limit_of_zero"... pass
+  run "no_grouping"... pass
+
+Success! 10 passed, 0 failed.

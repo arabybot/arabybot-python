@@ -1,0 +1,12 @@
+pip exit 0
+unit exit 0
+init exit 0
+validate exit 0
+test exit 0
+e2e exit 0
+tflint exit 0
+tf-init exit 0
+tf-test exit 0
+old-init exit 0
+old-test exit 0
+old-e2e exit 0

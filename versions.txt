@@ -1,0 +1,10 @@
+OpenTofu v1.13.13
+on linux_amd64
+Terraform v1.17.3
+on linux_amd64
+
+TFLint version 0.66.0
+Python 3.13.18
+boto3                     1.45.8
+botocore                  1.45.8
+moto                      5.2.7

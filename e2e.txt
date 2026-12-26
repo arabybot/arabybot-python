@@ -1,0 +1,30 @@
+ok: applied
+ok: a second plan has no changes
+ok: the send key is not in the state
+ok: the alarm went from the topic to the queue
+2010...567: sent: ALARM web-1-status
+9665...567: sent: ALARM web-1-status
+ok: the function read the key, counted and sent: ALARM web-1-status
+ok: the role has the right for each request that the function made
+2010...567: sent: Job
+9665...567: sent: Job
+9665...567: sent: Job
+2010...567: sent: Job
+9665...567: sent: Job
+2010...567: sent: Job
+2010...567: sent: Job
+9665...567: sent: Job
+2010...567: sent: Job
+9665...567: sent: Job
+2010...567: sent: Job
+9665...567: sent: Job
+2010...567: sent: Job
+9665...567: sent: Job
+2010...567: sent: Job
+9665...567: sent: Job
+2010...567: sent: Job
+9665...567: sent: Job
+Held back, the limit of 10 messages in this hour is reached: Job
+Held back, the limit of 10 messages in this hour is reached: Job
+ok: twelve batches in an hour are ten messages for each phone
+ok: destroyed

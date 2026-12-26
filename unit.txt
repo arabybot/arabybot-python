@@ -1,0 +1,23 @@
+test_a_broken_counter_does_not_stop_an_alarm (test_function.FunctionTest.test_a_broken_counter_does_not_stop_an_alarm) ... ok
+test_a_hiccup_gets_a_second_try (test_function.FunctionTest.test_a_hiccup_gets_a_second_try) ... ok
+test_a_secret_that_is_not_a_key_is_not_printed (test_function.FunctionTest.test_a_secret_that_is_not_a_key_is_not_printed) ... ok
+test_a_storm_is_one_message (test_function.FunctionTest.test_a_storm_is_one_message) ... ok
+test_above_the_limit_nothing_is_sent (test_function.FunctionTest.test_above_the_limit_nothing_is_sent) ... ok
+test_an_unconfirmed_message_does_not_go_again (test_function.FunctionTest.test_an_unconfirmed_message_does_not_go_again) ... ok
+test_every_phone_and_the_sender (test_function.FunctionTest.test_every_phone_and_the_sender) ... ok
+test_failures_bring_the_batch_back (test_function.FunctionTest.test_failures_bring_the_batch_back) ... ok
+test_last_state_counts (test_function.FunctionTest.test_last_state_counts) ... ok
+test_long_reason_is_cut (test_function.FunctionTest.test_long_reason_is_cut) ... ok
+test_nobody_answers (test_function.FunctionTest.test_nobody_answers) ... ok
+test_one_alarm (test_function.FunctionTest.test_one_alarm) ... ok
+test_one_phone_fails_and_the_others_get_no_second_message (test_function.FunctionTest.test_one_phone_fails_and_the_others_get_no_second_message) ... ok
+test_one_very_long_name_among_others (test_function.FunctionTest.test_one_very_long_name_among_others) ... ok
+test_other_messages (test_function.FunctionTest.test_other_messages) ... ok
+test_same_delivery_twice_in_a_batch (test_function.FunctionTest.test_same_delivery_twice_in_a_batch) ... ok
+test_the_key_from_secrets_manager (test_function.FunctionTest.test_the_key_from_secrets_manager) ... ok
+test_the_last_message_of_the_hour_says_so (test_function.FunctionTest.test_the_last_message_of_the_hour_says_so) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 9.297s
+
+OK
