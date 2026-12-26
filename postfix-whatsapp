@@ -225,9 +225,9 @@ def main(arguments=None):
                 refused = error if refused is None or error.code == TEMPFAIL else refused
         if refused:
             raise refused
-        print("; ".join(told))
+        sys.stdout.write("; ".join(told))
     except Stop as error:
-        print("%s %s" % (CODES[error.code], error))  # Postfix writes this line in its log and in the returned mail
+        sys.stdout.write("%s %s" % (CODES[error.code], error))  # Postfix writes this in its log and in the returned mail
         return error.code
 
     return 0
