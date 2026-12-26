@@ -22,10 +22,12 @@ jobs:
         run: |
           set +e
           export PATH=/opt/local/bin:/opt/local/sbin:$PATH
-          mkdir -p out; O=$PWD/out
+          mkdir -p out; O=$PWD/out; D=$PWD
+          while [ "$D" != / ]; do sudo chmod a+rx "$D"; D=$(dirname "$D"); done
           { echo "macOS $(sw_vers -productVersion) $(sw_vers -buildVersion) $(uname -m)"; xcodebuild -version; port version; } > "$O/system.txt" 2>&1
           for p in $(cd tree && ls -d */* | cut -d/ -f2); do
             port lint --nitpick "$p" > "$O/$p.lint.txt" 2>&1
+            sudo port -N install "depof:$p" > "$O/$p.deps.txt" 2>&1; echo "exit $?" >> "$O/$p.deps.txt"
             sudo port -vst install "$p" > "$O/$p.install.txt" 2>&1; echo "exit $?" >> "$O/$p.install.txt"
             port contents "$p" > "$O/$p.contents.txt" 2>&1
             sudo port test "$p" > "$O/$p.test.txt" 2>&1; echo "exit $?" >> "$O/$p.test.txt"
