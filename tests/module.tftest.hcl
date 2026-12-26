@@ -68,7 +68,7 @@ run "defaults" {
   }
 
   assert {
-    condition     = length(aws_cloudwatch_metric_alarm.failed) == 0 && keys(aws_sns_topic_subscription.this) == tolist(["this"])
+    condition     = length(aws_cloudwatch_metric_alarm.failed) == 0 && join(" ", keys(aws_sns_topic_subscription.this)) == "this"
     error_message = "Without failure_actions and extra_topics there is one subscription and no alarm."
   }
 
@@ -123,7 +123,7 @@ run "all_settings" {
   }
 
   assert {
-    condition     = keys(aws_sns_topic_subscription.this) == tolist(["billing", "this"]) && aws_sns_topic_subscription.this["billing"].topic_arn == "arn:aws:sns:eu-west-1:123456789012:billing"
+    condition     = join(" ", keys(aws_sns_topic_subscription.this)) == "billing this" && aws_sns_topic_subscription.this["billing"].topic_arn == "arn:aws:sns:eu-west-1:123456789012:billing"
     error_message = "The other topic is not connected."
   }
 
@@ -144,37 +144,37 @@ run "all_settings" {
 }
 
 run "phone_with_plus" {
-  command         = plan
+  command = plan
   variables { phones = ["+201001234567"] }
   expect_failures = [var.phones]
 }
 
 run "phone_without_country_code" {
-  command         = plan
+  command = plan
   variables { phones = ["01001234567"] }
   expect_failures = [var.phones]
 }
 
 run "nobody" {
-  command         = plan
+  command = plan
   variables { phones = [] }
   expect_failures = [var.phones]
 }
 
 run "key_instead_of_its_arn" {
-  command         = plan
+  command = plan
   variables { key_arn = "abk_example" }
   expect_failures = [var.key_arn]
 }
 
 run "limit_of_zero" {
-  command         = plan
+  command = plan
   variables { max_messages_per_hour = 0 }
   expect_failures = [var.max_messages_per_hour]
 }
 
 run "no_grouping" {
-  command         = plan
+  command = plan
   variables { group_seconds = 0 }
   expect_failures = [var.group_seconds]
 }

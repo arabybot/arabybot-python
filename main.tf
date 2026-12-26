@@ -12,9 +12,9 @@ resource "aws_sns_topic" "this" {
   tags              = var.tags
 }
 
+# AWS encrypts new queues without being asked (SSE-SQS).
 resource "aws_sqs_queue" "this" {
   name                       = var.name
-  sqs_managed_sse_enabled    = true
   message_retention_seconds  = 86400
   visibility_timeout_seconds = 180 # six times the timeout of the function, as AWS advises
   tags                       = var.tags
@@ -27,7 +27,6 @@ resource "aws_sqs_queue" "this" {
 
 resource "aws_sqs_queue" "failed" {
   name                      = "${var.name}-failed"
-  sqs_managed_sse_enabled   = true
   message_retention_seconds = 1209600 # 14 days, the longest SQS allows
   tags                      = var.tags
 }

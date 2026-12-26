@@ -66,9 +66,11 @@ output "topic_arn" {
 }
 
 output "failed_queue_url" {
-  value = module.whatsapp_alarm.failed_queue_url
+  description = "What could not be sent waits here."
+  value       = module.whatsapp_alarm.failed_queue_url
 }
 
 output "function_name" {
-  value = module.whatsapp_alarm.function_name
+  description = "The function that sends."
+  value       = module.whatsapp_alarm.function_name
 }

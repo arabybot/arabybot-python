@@ -47,7 +47,7 @@ instance = "i-0123456789abcdef0"
 
 tofu("init", "-input=false")
 print(tofu("apply", "-auto-approve", "-input=false").strip().splitlines()[-6:])
-tofu("plan", "-detailed-exitcode", "-input=false")
+tofu("plan", "-detailed-exitcode", "-input=false")  # ends with 2 when it wants changes
 print("ok: a second plan has no changes")
 assert KEY not in (EXAMPLE / "terraform.tfstate").read_text(), "the send key is in the state"
 print("ok: the send key is not in the state")
