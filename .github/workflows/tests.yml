@@ -1,0 +1,38 @@
+name: Caddy trial
+on:
+  push:
+    branches: [dc-wpguard]
+permissions:
+  contents: write
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with: { go-version: stable, cache: false }
+      - run: |
+          mkdir -p ../out && echo "$GITHUB_SHA" > ../out/sha
+          set +e
+          MODULE=$(cat .trial/module)
+          rm -rf .github
+          go version > ../out/versions.txt
+          [ -f go.mod ] || { go mod init "$MODULE"; go get github.com/caddyserver/caddy/v2@v2.11.9; }
+          go mod tidy > ../out/tidy.txt 2>&1
+          gofmt -d *.go > ../out/gofmt.txt
+          gofmt -w *.go
+          go vet ./... > ../out/vet.txt 2>&1; echo "exit $?" >> ../out/vet.txt
+          go test -race -v ./... > ../out/test.txt 2>&1; echo "exit $?" >> ../out/test.txt
+          go install github.com/caddyserver/xcaddy/cmd/xcaddy@latest
+          xcaddy build --with "$MODULE=$PWD" --output /tmp/caddy > ../out/xcaddy.txt 2>&1; echo "exit $?" >> ../out/xcaddy.txt
+          (/tmp/caddy version; /tmp/caddy list-modules --packages | grep arab) >> ../out/versions.txt 2>&1
+          go doc -all . > ../out/doc.txt 2>&1
+          mkdir -p ../out/files; cp *.go go.mod go.sum ../out/files/
+          CADDY=/tmp/caddy OUT=$PWD/../out bash .trial/run.sh > ../out/run.txt 2>&1; echo "exit $?" >> ../out/run.txt
+          true
+      - name: Report
+        run: |
+          cd ../out && git init -q -b dc-wpguard-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" dc-wpguard-report
