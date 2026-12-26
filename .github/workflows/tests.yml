@@ -1,0 +1,33 @@
+name: UI explore
+on:
+  push:
+    branches: [trial-ui-explore]
+permissions:
+  contents: write
+jobs:
+  explore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - run: |
+          set +e
+          mkdir -p ../out && echo "$GITHUB_SHA" > ../out/sha
+          O=$PWD/../out
+          npx --yes shadcn@latest --version > $O/version.txt 2>&1
+          for c in init add build registry view; do npx --yes shadcn@latest $c --help > $O/help-$c.txt 2>&1; done
+          npx --yes shadcn@latest registry validate --help > $O/help-validate.txt 2>&1
+          mkdir -p ../apps && cd ../apps
+          for b in radix base; do
+            timeout 300 npx --yes shadcn@latest init -t vite -n app-$b -b $b -p nova --rtl -y > $O/init-$b.txt 2>&1 < /dev/null
+            (cd app-$b && npx --yes shadcn@latest add button input label badge -y > $O/add-$b.txt 2>&1 < /dev/null; ls -la > $O/ls-$b.txt; git ls-files -o -c --exclude-standard | head -80 >> $O/ls-$b.txt; mkdir -p $O/$b; cp -r package.json components.json vite.config.* tsconfig*.json index.html src $O/$b/)
+          done
+          node -v; npm view vite version > $O/vite.txt; npm view tailwindcss version >> $O/vite.txt; npm view typescript version >> $O/vite.txt;  npm view react version >> $O/vite.txt; npm view vitest version >> $O/vite.txt; npm view @testing-library/react version >> $O/vite.txt; npm view lucide-react version >> $O/vite.txt; npm view jsdom version >> $O/vite.txt; npm view @playwright/test version >> $O/vite.txt
+          true
+      - name: Report
+        if: always()
+        run: |
+          cd ../out && git init -q -b trial-ui-explore-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" trial-ui-explore-report
