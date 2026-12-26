@@ -9,7 +9,7 @@ Entity: ArabyBot
 WebSite: https://arabybot.com/?lang=en
 License: MIT
 ScilabVersion: >= 2026.0
-Depends:
+Depends: 
 Date: 2026-12-26
 Description: Survey files and customer lists from Arab countries hold the same
  person several times, because one name has many spellings and phone numbers are

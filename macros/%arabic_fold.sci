@@ -52,14 +52,15 @@ function [codes, origin] = %arabic_fold(codes, keep_teh_marbuta)
     end
 
     // Several spaces become one, and a text neither begins nor ends with one
-    space = codes == 32;
-    stays = ~(space & [%T, codes(1:$ - 1) == 32 | codes(1:$ - 1) == 30]);
+    before = [32, codes(1:$ - 1)];
+    stays = ~(codes == 32 & (before == 32 | before == 30));
     codes = codes(stays);
     origin = origin(stays);
     if isempty(codes) then
         return
     end
-    stays = ~(codes == 32 & [codes(2:$) == 30, %T]);
+    after = [codes(2:$), 30];
+    stays = ~(codes == 32 & after == 30);
     codes = codes(stays);
     origin = origin(stays);
 endfunction

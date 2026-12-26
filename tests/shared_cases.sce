@@ -12,7 +12,7 @@ function shared_cases()
         mprintf("%s: %d cases, %d wrong\n", what, sum(k), size(wrong, "*"));
         if ~isempty(wrong) then
             written = cases(k, 2);
-            disp([written(wrong), got(wrong), cases(k, 4)(wrong)](1:min(5, $), :));
+            disp([written(wrong), got(wrong), cases(k, 4)(wrong)](1:min(5, size(wrong, "*")), :));
             error(what);
         end
     endfunction
