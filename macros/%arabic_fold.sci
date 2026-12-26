@@ -38,7 +38,9 @@ function [codes, origin] = %arabic_fold(codes, keep_teh_marbuta)
         codes = codes(from);
         origin = origin(from);
         k = find(row > 0);
-        codes(k) = letters(row(k) + (place(k) - 1) * size(letters, 1));
+        if ~isempty(k) then
+            codes(k) = letters(row(k) + (place(k) - 1) * size(letters, 1));
+        end
     end
 
     k = find(codes < 65536);
