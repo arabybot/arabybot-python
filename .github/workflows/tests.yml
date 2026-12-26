@@ -1,0 +1,20 @@
+name: shots
+on:
+  push:
+    branches: [infra-dnsc]
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, package-manager-cache: false }
+      - run: sudo apt-get install -y -qq fonts-noto-core > /dev/null; npm install --silent --no-audit --no-fund
+      - run: node shots.mjs 2>&1 | tee log.txt; mkdir -p report; cp log.txt report/
+      - run: |
+          cd report; cp shots.txt sum.txt || cp log.txt sum.txt; echo "${{ github.sha }}" > sha
+          git init -q -b infra-dnsc-report; git add -A; git -c user.name=t -c user.email=t@example.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" infra-dnsc-report
