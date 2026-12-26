@@ -1,0 +1,24 @@
+Start Arabic Text
+	Load macros
+	Load help
+	Load demos
+normalize: 500 cases, 0 wrong
+strip: 100 cases, 0 wrong
+ascii: 100 cases, 0 wrong
+arabic: 100 cases, 0 wrong
+phone: 1300 cases, 0 wrong
+  "Name"         "Phone"             "International"  "Country"  "Kind"  
+  "أحمد علي"     "0100 123 4567"     "+201001234567"  "EG"       "mobile"
+  "احمد على"     "٠١٠٠١٢٣٤٥٦٧"       "+201001234567"  "EG"       "mobile"
+  "أحْمَد  علي"  "+20 100 123 4567"  "+201001234567"  "EG"       "mobile"
+  "منى حسن"      "050 123 4567"      "+966501234567"  "SA"       "mobile"
+  "مني حسن"      "00966501234567"    "+966501234567"  "SA"       "mobile"
+  "John Smith"   "call later"        ""               ""         ""      
+
+6 rows, 3 customers
+5 rows with a mobile number
+normalize 20000 names: 0.08 s
+contains 20000 names: 0.07 s
+2000 phones: 0.58 s
+  "+201001234567"
+  "+20501234567" 

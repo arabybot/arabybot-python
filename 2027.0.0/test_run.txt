@@ -1,0 +1,23 @@
+Start Arabic Text
+	Load macros
+	Load help
+	Load demos
+   TMPDIR = /tmp/SCI_TMP_4207_jWKcw4
+
+ Module  001/001 - [/tmp/tmp.DK6bZXrVrO/arabic_text] : 
+
+   001/004 - [/tmp/tmp.DK6bZXrVrO/arabic_text] arab_phone ............... passed
+   002/004 - [/tmp/tmp.DK6bZXrVrO/arabic_text] arabic_digits ............ passed
+   003/004 - [/tmp/tmp.DK6bZXrVrO/arabic_text] arabic_find .............. passed
+   004/004 - [/tmp/tmp.DK6bZXrVrO/arabic_text] arabic_normalize ......... passed
+
+
+   -----------------------------------------------------------------------------
+   Summary
+
+   tests              4 - 100 %
+   passed             4 - 100 %
+   failed             0 -   0 %
+   skipped            0
+   length             0.71 sec
+   -----------------------------------------------------------------------------

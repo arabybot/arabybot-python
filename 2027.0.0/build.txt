@@ -1,0 +1,29 @@
+Building macros...
+-- Creation of [arabic_textlib] (Macros) --
+genlib: Processing file: %arab_in_plan.sci
+genlib: Processing file: %arab_national.sci
+genlib: Processing file: %arab_phone_digits.sci
+genlib: Processing file: %arab_plans.sci
+genlib: Processing file: %arabic_change.sci
+genlib: Processing file: %arabic_codes.sci
+genlib: Processing file: %arabic_each.sci
+genlib: Processing file: %arabic_fold.sci
+genlib: Processing file: %arabic_invisible.sci
+genlib: Processing file: %arabic_marks.sci
+genlib: Processing file: %arabic_shapes.sci
+genlib: Processing file: %arabic_spaces.sci
+genlib: Processing file: %arabic_string.sci
+genlib: Processing file: %arabic_table.sci
+genlib: Processing file: arab_countries.sci
+genlib: Processing file: arab_phone.sci
+genlib: Processing file: arabic_contains.sci
+genlib: Processing file: arabic_digits.sci
+genlib: Processing file: arabic_find.sci
+genlib: Processing file: arabic_normalize.sci
+genlib: Processing file: arabic_strip_marks.sci
+Building help...
+
+Building the links file [inline] in /tmp/tmp.DK6bZXrVrO/arabic_text/inline/en_US.
+Generating loader.sce...
+Generating unloader.sce...
+Generating cleaner.sce...
