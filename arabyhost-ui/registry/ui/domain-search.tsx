@@ -181,7 +181,7 @@ function DomainSearch({
   return (
     <form
       role="search"
-      aria-label={words.field}
+      aria-label={words.search}
       {...props}
       data-slot="domain-search"
       noValidate

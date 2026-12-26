@@ -17,10 +17,15 @@ import { readFileSync } from "node:fs"
 import { answer } from "$HERE/scripts/serve.mjs"
 createServer({ key: readFileSync("$WORK/key.pem"), cert: readFileSync("$WORK/cert.pem") }, answer).listen(443)
 JS
-(cd "$HERE" && exec node "$WORK/https.mjs") & SERVER=$!
-trap 'kill $SERVER' EXIT
 export NODE_EXTRA_CA_CERTS=$WORK/cert.pem
-for _ in $(seq 20); do curl -sf --cacert cert.pem "https://$HOST/ui/r/registry.json" > /dev/null && break; sleep 0.5; done
+up() { curl -sf --cacert "$WORK/cert.pem" "https://$HOST/ui/r/registry.json" > /dev/null; }
+for _ in 1 2 3 4 5; do
+  (cd "$HERE" && exec node "$WORK/https.mjs") >> "$OUT/server.txt" 2>&1 & SERVER=$!
+  for _ in $(seq 20); do up && break 2; sleep 0.5; done
+  kill $SERVER 2> /dev/null
+done
+trap 'kill $SERVER' EXIT
+up || { echo "the registry could not be served:"; cat "$OUT/server.txt"; exit 1; }
 
 FAILED=0
 say() { echo "$1" | tee -a "$OUT/install.txt"; }

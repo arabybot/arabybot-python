@@ -53,7 +53,7 @@ export function toZoneFile(records: readonly DnsRecord[], domain?: string) {
 
 /** Quoted, and cut into strings of 255 bytes: the longest one DNS can hold. */
 function quote(text: string): string {
-  if (/^".*"$/s.test(text)) return text
+  if (/^"[\s\S]*"$/.test(text)) return text
   const pieces: string[] = []
   let piece = ""
   let size = 0
