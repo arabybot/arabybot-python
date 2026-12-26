@@ -5,6 +5,7 @@ answer every time.
 
 This is a test for the pages of [the previous guide](connect-page.md). `resolver` is a small DNS that knows only the records you give it:
 
+% cd: saas
 ```{code-block} python
 :caption: shops/tests.py
 

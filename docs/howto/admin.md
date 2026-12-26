@@ -37,4 +37,5 @@ If the columns of `CustomerDomainAdmin` are enough for you, one line does it: `a
 - The page of a domain shows the records with a mark for each one that was found.
 - Searching for a name in its own letters does not find it, because the search looks in the stored form: `متجر.com` is stored as
   `xn--pgbep1f.com`.
-- Changing `name` in the admin does not disconnect the domain by itself. Add a new row for a new name.
+- Changing the name of a connected domain [disconnects it](../ownership.md#another-name-is-another-domain). If you only want to help with a
+  second domain, add a new row.

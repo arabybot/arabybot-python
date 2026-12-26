@@ -58,6 +58,23 @@ False
 This is safe, because the newest proof shows who controls the DNS today. Sara's row gets a new proof at that moment, so an old TXT record that
 somebody forgot in the DNS cannot bring it back.
 
+## Another name is another domain
+
+If a row gets another name, everything starts again: it is not connected any more, and it needs a new proof. It makes no difference whether the
+name was changed in a form of yours, in the admin or with `update()`:
+
+```pycon
+>>> of_omar.name = "bank.example.com"
+>>> of_omar.save()
+>>> of_omar.is_connected
+False
+>>> ShopDomain.objects.serving("bank.example.com")
+>>> ShopDomain.objects.serving("shop.example.com")
+```
+
+Otherwise somebody could prove a domain of their own, change the name in the row, and be served under a name that they never proved. Version
+1.0.2 closed this. If your customers can change the name of an existing row, do not use an older one.
+
 ## A connected domain that stops leading to you
 
 Records get deleted by mistake, and DNS providers move. So nothing happens at once:
@@ -69,10 +86,14 @@ Records get deleted by mistake, and DNS providers move. So nothing happens at on
 | 14 days after the first problem | The domain is released: not served any more, with a new proof, and the signal `domain_released` is sent |
 
 ```pycon
->>> open("records.txt", "w").close()
->>> of_omar.check_dns()
+>>> domain = ShopDomain.objects.create(shop=omar, name="shop.example.com")
+>>> in_the_dns(f"_verify.shop.example.com TXT {domain.proof}")
+>>> domain.check_dns()
 True
->>> of_omar.failing_since is not None, of_omar.messages
+>>> open("records.txt", "w").close()
+>>> domain.check_dns()
+True
+>>> domain.failing_since is not None, domain.messages
 (True, ['shop.example.com has no record yet. Add the one below at your DNS provider.'])
 ```
 

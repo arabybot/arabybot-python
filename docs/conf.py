@@ -29,7 +29,7 @@ intersphinx_mapping = {"python": ("https://docs.python.org/3", None)}
 
 html_theme = "furo"
 html_title = "django-customer-domains"
-linkcheck_ignore = [r"http://(127\.0\.0\.1|localhost)"]
+linkcheck_ignore = [r"http://(127\.0\.0\.1|localhost)", r"(?i)https://shop\.example\.com"]
 
 html_baseurl = os.environ.get("READTHEDOCS_CANONICAL_URL", "")
 html_show_sourcelink = False

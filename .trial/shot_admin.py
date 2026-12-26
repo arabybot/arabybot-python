@@ -2,7 +2,7 @@ import os
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as p:
-    page = p.chromium.launch().new_page(viewport={"width": 1240, "height": 420}, device_scale_factor=2, color_scheme="light")
+    page = p.chromium.launch().new_page(viewport={"width": 1240, "height": 480}, device_scale_factor=2, color_scheme="light")
     page.goto("http://127.0.0.1:8000/admin/")
     page.fill("#id_username", "mona"); page.fill("#id_password", "trial-only"); page.click("[type=submit]")
     page.goto("http://127.0.0.1:8000/admin/shops/shopdomain/")

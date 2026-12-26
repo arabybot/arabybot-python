@@ -12,6 +12,7 @@ Each is sent with `domain`, the row of your model.
 
 This continues with the project of [the page where customers connect a domain](connect-page.md):
 
+% cd: saas
 ```{code-block} python
 :caption: shops/receivers.py
 

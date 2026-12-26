@@ -27,6 +27,7 @@ jobs:
           python .trial/try_docs.py docs /tmp/t1/work install.md ownership.md howto/connect-page.md howto/testing.md howto/emails.md howto/customer-pages.md howto/caddy.md howto/admin.md > ../out/howto.txt 2>&1; echo "exit $?" >> ../out/howto.txt
           python .trial/try_docs.py docs /tmp/t2/work reference/model.md reference/problems.md reference/commands.md > ../out/reference.txt 2>&1; echo "exit $?" >> ../out/reference.txt
           for t in t0 t1 t2; do cp -r /tmp/$t/real ../out/real-$t; done
+          for t in t0 t1 t2; do cp /tmp/$t/work/background.log ../out/background-$t.txt; done
           [ -f docs/images/admin.png ] || { mkdir -p docs/images; cp ../out/files/admin.png docs/images/; }
           sphinx-build -W --keep-going -b html docs ../html > ../out/build.txt 2>&1; echo "exit $?" >> ../out/build.txt
           sphinx-build -W --keep-going -b linkcheck docs ../links > ../out/links.txt 2>&1; echo "exit $?" >> ../out/links.txt

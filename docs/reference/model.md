@@ -6,7 +6,7 @@ An abstract model in `customer_domains.models`. Your own model inherits from it 
 
 ```{from-the-code} fields Field | Type | What it holds
 name: The domain, in the form the DNS uses: small letters, and `xn--` for other alphabets.
-proof: The value of the TXT record. It is made when the row is created, and again when the domain is released.
+proof: The value of the TXT record. It is made when the row is created, and again when the domain is released or gets another name.
 records: The records of the last check. A list of dictionaries with `type`, `host`, `name`, `value` and `ok`.
 problems: The problems of the last check. See [the codes](problems.md).
 created_at: When the row was made.
