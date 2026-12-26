@@ -2,9 +2,9 @@ import { chromium } from "playwright";
 import { writeFileSync } from "node:fs";
 export const OUT = process.env.OUT, BASE = "http://localhost:9001";
 export const log = (...a) => console.log(...a);
-export async function start({ theme = "default", lang } = {}) {
-  const browser = await chromium.launch({ args: ["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
-  const ctx = await browser.newContext({ viewport: { width: 1600, height: 950 }, locale: "en-US" });
+export async function start({ theme = "default", scale = 1, headless = true, width = 1600, height = 950 } = {}) {
+  const browser = await chromium.launch({ headless, args: ["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
+  const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: scale, locale: "en-US", permissions: ["clipboard-read"] });
   const page = await ctx.newPage();
   page.on("console", (m) => { const t = m.text(); if (/PROBE|plugin|error/i.test(t) && !/favicon|Content Security|app.main/.test(t)) log("[console]", m.type(), t.slice(0, 9000)); });
   page.on("pageerror", (e) => log("[pageerror]", String(e).slice(0, 600)));

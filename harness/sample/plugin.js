@@ -10,7 +10,7 @@ function text(b, chars, x, y, { size = 16, colour = C.ink, weight = "400", w = 0
   if (w) { t.resize(w, size * 1.4); t.growType = "auto-height"; }
   b.appendChild(t); t.x = b.x + x; t.y = b.y + y; return t;
 }
-function box(b, x, y, w, h, fill, r = 0, name = "Shape") { const q = penpot.createRectangle(); q.name = name; q.resize(w, h); q.fills = [{ fillColor: fill, fillOpacity: 1 }]; q.borderRadius = r; b.appendChild(q); q.x = b.x + x; q.y = b.y + y; return q; }
+function box(b, x, y, w, h, fill, r = 0, name = "Shape") { const q = penpot.createRectangle(); q.name = name; q.resize(w, h); q.fills = [{ fillColor: fill, fillOpacity: 1 }]; q.borderRadius = r; b.appendChild(q); q.x = b.x + x; q.y = b.y + y; q.sendToBack(); return q; }
 function board(name, x, y, w, h) { const b = penpot.createBoard(); b.name = name; b.x = x; b.y = y; b.resize(w, h); b.fills = [{ fillColor: C.paper, fillOpacity: 1 }]; return b; }
 function footer(b, y, year) { box(b, 0, y, b.width, 90, C.ink, 0, "Footer"); text(b, `© ${year} Nile Bakery`, 40, y + 34, { size: 14, colour: C.oat, name: "Copyright" }); }
 (async () => {
@@ -23,7 +23,7 @@ function footer(b, y, year) { box(b, 0, y, b.width, 90, C.ink, 0, "Footer"); tex
   box(h, 430, 110, 290, 260, C.oat, 16, "Photo");
   text(h, "“The best loaf in the neighbourhood.”", 40, 430, { size: 20, w: 430, f: F.head, name: "Quote" }); text(h, "John Doe, regular customer", 40, 466, { size: 14, colour: C.soft, name: "Quote by" });
   text(h, "Visit us", 40, 530, { size: 18, weight: "600" }); text(h, "123 Main Street, Zamalek", 40, 560, { size: 15, name: "Street" }); text(h, "+20 100 234 5678", 40, 584, { size: 15, name: "Phone" });
-  text(h, "www.nilebakery.com", 300, 560, { size: 15, colour: C.crust, name: "Website" }); text(h, "orders@nilebakrey.com", 300, 584, { size: 15, colour: C.crust, name: "Email" }); text(h, "nilebakery.eg@gmial.com", 300, 608, { size: 15, colour: C.crust, name: "Second email" });
+  text(h, "www.nilebakery-cairo.com", 300, 560, { size: 15, colour: C.crust, name: "Website" }); text(h, "orders@nilebakrey-cairo.com", 300, 584, { size: 15, colour: C.crust, name: "Email" }); text(h, "nilebakerycairo@gmial.com", 300, 608, { size: 15, colour: C.crust, name: "Second email" });
   footer(h, 690, 2024);
   const a = board("Home, Arabic", 840, 0, 560, 780); const R = { f: F.ar, dir: "rtl", align: "right", w: 480 };
   text(a, "مخبز النيل", 40, 28, { ...R, size: 22, weight: "700", name: "Logo" });
@@ -35,6 +35,6 @@ function footer(b, y, year) { box(b, 0, y, b.width, 90, C.ink, 0, "Footer"); tex
   text(a, "الخبز البلدي", 40, 440, { ...R, size: 18, weight: "600", name: "Product" }); text(a, "نص تجريبي", 40, 472, { ...R, size: 15, colour: C.soft, name: "Product text" }); text(a, "XX جنيه", 40, 500, { ...R, size: 15, name: "Price" });
   footer(a, 690, 2024);
   const first = penpot.currentPage; const second = penpot.createPage(); second.name = "Contact"; await penpot.openPage(second); await new Promise((r) => setTimeout(r, 800));
-  const c = board("Contact", 0, 0, 760, 480); text(c, "Write to us", 40, 60, { size: 40, f: F.head, name: "Headline" }); text(c, "hello@nilebakery.com", 40, 130, { size: 16, colour: C.crust, name: "Email" }); text(c, "Your text here", 40, 170, { size: 15, colour: C.soft, name: "Note" }); footer(c, 390, 2024);
+  const c = board("Contact", 0, 0, 760, 480); text(c, "Write to us", 40, 60, { size: 40, f: F.head, name: "Headline" }); text(c, "hello@nilebakery-cairo.com", 40, 130, { size: 16, colour: C.crust, name: "Email" }); text(c, "Your text here", 40, 170, { size: 15, colour: C.soft, name: "Note" }); footer(c, 390, 2024);
   await penpot.openPage(first); await new Promise((r) => setTimeout(r, 800)); penpot.viewport.zoomToFitAll();
 })().catch((e) => console.log("PROBE sample " + e.message));

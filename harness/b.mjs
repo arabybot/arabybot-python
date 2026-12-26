@@ -16,9 +16,11 @@ await row("Mistyped email address").getByRole("button", { name: /^Show/ }).click
 await row("Mistyped email address").getByRole("button", { name: /^Change to/ }).click(); await p.waitForTimeout(1200); await state("fixed email");
 await row("Old copyright year").getByRole("button", { name: /^Change all/ }).click(); await p.waitForTimeout(3500); await state("fixed years on two pages");
 await row("Arabic pasted").getByRole("button", { name: /^Change to/ }).click(); await p.waitForTimeout(2500); await state("fixed shapes");
-await row("Latin comma").getByRole("button", { name: /^Change to/ }).click(); await p.waitForTimeout(1500); await state("mixed styles");
+await row("نخبز من الفجر").getByRole("button", { name: /^Change to/ }).click(); await p.waitForTimeout(2500); await state("mixed styles: refused"); await shot(s, "b3-mixed");
+await row("ساخنًا").getByRole("button", { name: /^Change to/ }).click(); await p.waitForTimeout(1500); await state("question mark");
 await row("sentence set left").getByRole("button", { name: /right to left/ }).click(); await p.waitForTimeout(1500); await state("direction");
 await row("A stand-in name").getByRole("button", { name: "Ignore" }).click(); await p.waitForTimeout(800); await state("ignored"); await shot(s, "b4-after");
+await p.mouse.click(700, 930); await p.keyboard.press("Control+z"); await p.waitForTimeout(1500); await f.locator("#go").click(); await p.waitForTimeout(2500); await state("after one undo and a new check");
 await f.locator("#tab-domains").click(); await p.waitForTimeout(300); await f.locator("#ask").click(); await p.waitForTimeout(5000);
 log("domains", JSON.stringify(await f.locator("#domains li").evaluateAll((l) => l.map((x) => x.innerText.replace(/\s+/g, " "))))); await shot(s, "b5-domains");
 await f.locator("#lang").click(); await p.waitForTimeout(400); await shot(s, "b6-ar-domains"); await f.locator("#tab-findings").click(); await shot(s, "b7-ar-findings");

@@ -4,17 +4,17 @@ const IGNORED = "ignored";
 const STYLES = ["fontId", "fontVariantId", "fontSize", "fontWeight", "fontStyle", "lineHeight", "letterSpacing", "textTransform", "textDecoration", "fills"];
 let run = 0;
 
-const rest = () => new Promise((done) => setTimeout(done, 0));
+const rest = (ms = 0) => new Promise((done) => setTimeout(done, ms));
 const say = (type, data = {}) => penpot.ui.sendMessage({ type, ...data });
 
 function read(shape, page, board, id = shape.id) {
   const links = (shape.interactions ?? []).filter((i) => i.action && i.action.type === "open-url").map((i) => i.action.url ?? "");
   const text = shape.type === "text";
   if (!text && !links.length) return null;
-  return { id, page: page.id, pageName: page.name, board, name: shape.name, links, chars: text ? shape.characters : "", direction: text ? shape.direction : null };
+  return { id, page: page.id, pageName: page.name, board: board.name ?? "", at: [board.x ?? shape.x, board.y ?? shape.y, shape.y, shape.x], name: shape.name, links, chars: text ? shape.characters : "", direction: text ? shape.direction : null };
 }
 
-/** Walks the layers in the order of the page. Hidden ones are left out unless asked for, with all they contain. */
+/** Walks the layers. Hidden ones are left out unless asked for, with all they contain. */
 async function collect(scope, hidden) {
   const mine = ++run;
   const here = penpot.currentPage;
@@ -23,17 +23,17 @@ async function collect(scope, hidden) {
   let seen = 0;
   for (const page of pages) {
     const top = scope === "selection" ? penpot.selection : page.root.children;
-    const stack = [...top].reverse().map((shape) => {
+    const stack = top.map((shape) => {
       let up = shape;
       while (scope === "selection" && up.parent && up.parent.parent) up = up.parent;
-      return { shape, board: up.type === "board" ? up.name : "" };
+      return { shape, board: up.type === "board" ? up : {} };
     });
     while (stack.length) {
       const { shape, board } = stack.pop();
       if (shape.hidden && !hidden) continue;
       const item = read(shape, page, board);
       if (item) items.push(item);
-      if (shape.children) for (const child of [...shape.children].reverse()) stack.push({ shape: child, board });
+      if (shape.children) for (const child of shape.children) stack.push({ shape: child, board });
       if (++seen % 250 === 0) { say("progress", { seen }); await rest(); if (mine !== run) return; }
     }
   }
@@ -48,7 +48,8 @@ async function find({ page, id }) {
     if (!target) return null;
     await penpot.openPage(target);
     // Older versions answer before the page is there
-    for (let i = 0; i < 40 && penpot.currentPage.id !== page; i++) await new Promise((done) => setTimeout(done, 100));
+    for (let i = 0; i < 40 && penpot.currentPage.id !== page; i++) await rest(100);
+    await rest(400); // and its drawing takes a moment more
   }
   return penpot.currentPage.getShapeById(id);
 }

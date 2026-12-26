@@ -26,6 +26,12 @@ const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.crea
 const note = (text) => { $("note").textContent = text; };
 const iso = (s) => `\u2068${s}\u2069`;
 
+/** As a person reads a page: page by page, board by board from the left, then downwards. */
+function inOrder() {
+  const pages = [...new Set(items.map((i) => i.page))];
+  items.sort((a, b) => pages.indexOf(a.page) - pages.indexOf(b.page) || a.at[0] - b.at[0] || a.at[1] - b.at[1] || a.at[2] - b.at[2] || a.at[3] - b.at[3]);
+}
+
 /** The same fault in ten layers is one line with ten places. */
 function findings() {
   const groups = new Map();
@@ -60,8 +66,8 @@ function newText({ i, f }) {
   return f.text.slice(f.at, f.at + 40).trim() + (f.at + 40 < f.text.length ? "…" : "");
 }
 
-const correct = ({ i, f }) => ({ id: items[i].id, page: items[i].page, board: items[i].board, expect: items[i].chars, ...(f.text !== undefined ? { text: f.text } : {}), ...(f.direction ? { direction: f.direction } : {}) });
-const place = (i) => [items[i].board, items[i].name].filter((x, n, all) => x && all.indexOf(x) === n).map(iso).join(lang === "ar" ? " ‹ " : " › ");
+const correct = ({ i, f }) => ({ id: items[i].id, page: items[i].page, board: { name: items[i].board, x: items[i].at[0], y: items[i].at[1] }, expect: items[i].chars, ...(f.text !== undefined ? { text: f.text } : {}), ...(f.direction ? { direction: f.direction } : {}) });
+const place = (i) => [items[i].board, items[i].name].filter((x, n, all) => x && all.indexOf(x) === n).map(iso).join(" › "); // the mark turns by itself in Arabic
 
 function row(g) {
   const n = g.places.length;
@@ -170,6 +176,7 @@ function tab(name) {
     $(`tab-${t}`).tabIndex = t === name ? 0 : -1;
     $(`panel-${t}`).hidden = t !== name;
   }
+  note(say("privacy"));
 }
 
 function copy() {
@@ -206,7 +213,7 @@ addEventListener("message", (e) => {
   const m = e.data ?? {};
   if (m.type === "theme") document.documentElement.dataset.theme = m.theme;
   if (m.type === "progress") $("read").textContent = say("reading", { n: m.seen });
-  if (m.type === "items") { ({ items, scope, ignored, seen } = m); at = {}; $("go").disabled = false; draw(); }
+  if (m.type === "items") { ({ items, scope, ignored, seen } = m); at = {}; inOrder(); $("go").disabled = false; draw(); }
   if (m.type === "changed") {
     const i = items.findIndex((x) => m.item && x.id === m.item.id);
     if (i >= 0) items[i] = m.item;

@@ -1,0 +1,22 @@
+{
+  "name": "penpot-placeholder-check",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A Penpot plugin that finds leftover placeholder text, broken links and emails, and damaged Arabic before a design goes live",
+  "license": "MIT",
+  "author": "ArabyHost <support@arabyhost.com>",
+  "homepage": "https://arabyhost.com/en/guides/checklist-before-launch/",
+  "repository": "github:arabyhost/penpot-placeholder-check",
+  "scripts": {
+    "test": "node --test tests/rules.test.mjs",
+    "types": "tsc -p .",
+    "serve": "node tests/serve.mjs",
+    "penpot": "node tests/penpot.mjs"
+  },
+  "devDependencies": {
+    "@penpot/plugin-types": "^1.7.0",
+    "playwright": "^1.50.0",
+    "typescript": "^5.9.0"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "penpot-message-templates",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A Penpot plugin that writes a WhatsApp-style message template, checks it against the documented limits and draws it as editable layers",
+  "license": "MIT",
+  "author": "ArabyBot <support@arabybot.com>",
+  "homepage": "https://arabybot.com/tools/whatsapp-template-checker?lang=en",
+  "repository": "github:arabybot/penpot-message-templates",
+  "scripts": {
+    "test": "node --test tests/rules.test.mjs",
+    "types": "tsc -p .",
+    "serve": "node tests/serve.mjs",
+    "penpot": "node tests/penpot.mjs"
+  },
+  "devDependencies": {
+    "@penpot/plugin-types": "^1.7.0",
+    "playwright": "^1.50.0",
+    "typescript": "^5.9.0"
+  }
+}

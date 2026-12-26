@@ -3,7 +3,7 @@ export const WORDS = {
   en: {
     other: "العربية",
     where: "Check", page: "This page", selection: "The selection", file: "The whole file", go: "Check", again: "Check again", hidden: "Hidden layers too",
-    reading: "Reading layers: {n}", read: "{texts} texts and {links} links read.",
+    reading: "Reading layers: {n}", read: "Texts read: {texts} · links: {links}",
     nFix: "{n} to fix", nLook: "{n} to look at", clean: "Nothing left to fix.", cleanMore: "No placeholder text, example link or broken letters here. Prices, names and claims still need your eyes.",
     emptyPage: "No text here yet.", emptySelection: "Nothing is selected. Select a board, or check the page.",
     tabs: "Results", tabFindings: "Findings", tabDomains: "Domains",
@@ -36,7 +36,7 @@ export const WORDS = {
   ar: {
     other: "English",
     where: "افحص", page: "هذه الصفحة", selection: "المحدد", file: "الملف كله", go: "افحص", again: "افحص من جديد", hidden: "والطبقات المخفية",
-    reading: "الطبقات المقروءة: {n}", read: "قُرئ {texts} نصًا و{links} رابطًا.",
+    reading: "الطبقات المقروءة: {n}", read: "النصوص المقروءة: {texts} · الروابط: {links}",
     nFix: "{n} للتصحيح", nLook: "{n} للمراجعة", clean: "لم يبق شيء للتصحيح.", cleanMore: "لا نص مؤقتًا هنا ولا رابط مثال ولا حروف مكسورة. أما الأسعار والأسماء والوعود فتحتاج عينك.",
     emptyPage: "لا نصوص هنا بعد.", emptySelection: "لا شيء محدد. حدد لوحة، أو افحص الصفحة.",
     tabs: "النتائج", tabFindings: "الملاحظات", tabDomains: "الدومينات",
@@ -49,7 +49,7 @@ export const WORDS = {
     dIntro: "كل دومين مذكور في التصميم، في الروابط والبريد.", dNone: "لا رابط ولا بريد فيما قُرئ.",
     ask: "هل هي موجودة فعلًا؟", asking: "نسأل الآن…", askNote: "يرسل متصفحك هذه الأسماء وحدها إلى خدمة DNS العامة من جوجل.",
     d_ok: "موجود وله عنوان موقع", d_missing: "غير موجود: خطأ في الكتابة، أو لم يسجله أحد بعد", d_broken: "موجود لكن سجلاته لا ترد", d_nosite: "موجود بلا عنوان موقع", d_mail: "بلا خادم بريد للعناوين المكتوبة", d_example: "دومين للأمثلة", d_error: "لم ترد خدمة DNS. حاول مرة أخرى",
-    inLayers: "في {n} طبقات", inLayer: "في طبقة واحدة",
+    inLayers: "الطبقات: {n}", inLayer: "طبقة واحدة",
     made: "من عربي هوست", privacy: "نصوص تصميمك تبقى في متصفحك.",
     l_fix: "صحّح", l_look: "راجع",
     r: {

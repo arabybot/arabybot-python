@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-node@v5
         with: { node-version: 24 }
       - name: Browser
-        run: mkdir -p /tmp/pw ../out && cd /tmp/pw && npm init -y >/dev/null && npm install playwright typescript @penpot/plugin-types > /dev/null 2>&1 && npx playwright install --with-deps chromium > ../pwi.txt 2>&1
+        run: mkdir -p /tmp/pw ../out && cd /tmp/pw && npm init -y >/dev/null && npm install playwright typescript @penpot/plugin-types > /dev/null 2>&1 && npx playwright install --with-deps chromium > ../pwi.txt 2>&1; sudo apt-get install -y fonts-inter fonts-noto-core xvfb > /dev/null 2>&1; mkdir -p ~/.config/fontconfig && printf '<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "fonts.dtd"><fontconfig><alias binding="strong"><family>system-ui</family><prefer><family>Inter</family><family>Noto Sans Arabic</family></prefer></alias></fontconfig>' > ~/.config/fontconfig/fonts.conf && fc-cache -f && fc-match system-ui
       - name: Penpot from its own compose file
         run: |
           set +e
@@ -33,7 +33,7 @@ jobs:
           cp -r harness/* /tmp/pw/
           (node harness/serve.mjs > ../out/serve.txt 2>&1 &)
           sleep 1
-          cd /tmp/pw; export ROOT=$GITHUB_WORKSPACE OUT=$GITHUB_WORKSPACE/../out; for x in ${S//+/ }; do echo "=== $x"; timeout 420 node $x.mjs; done > $GITHUB_WORKSPACE/../out/run.txt 2>&1
+          cd /tmp/pw; export ROOT=$GITHUB_WORKSPACE OUT=$GITHUB_WORKSPACE/../out; for x in ${S//+/ }; do echo "=== $x"; timeout 420 xvfb-run -a node $x.mjs; done > $GITHUB_WORKSPACE/../out/run.txt 2>&1
           echo "exit $?" >> $GITHUB_WORKSPACE/../out/run.txt
           true
       - name: Report

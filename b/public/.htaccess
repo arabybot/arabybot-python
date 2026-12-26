@@ -1,0 +1,20 @@
+# https://arabyhost.com/penpot/placeholder-check/ : a Penpot plugin. Penpot (penpot.app or somebody's own server) reads the
+# manifest and the code from its page and shows index.html in a frame, so both are allowed here and only here.
+Options -Indexes
+DirectoryIndex index.html
+<IfModule mod_headers.c>
+  # Not "always": the site sets the same header on its .json files, and a doubled header is refused by browsers
+  Header set Access-Control-Allow-Origin "*"
+  Header always unset X-Frame-Options
+  Header unset X-Frame-Options
+  Header always set Content-Security-Policy "frame-ancestors *"
+  # A tool window, not a page to be found in a search
+  Header always set X-Robots-Tag "noindex, follow"
+  # The file names never change, so nobody may keep an old copy for long
+  <FilesMatch "\.(html|js|css|json|png)$">
+    Header set Cache-Control "public, max-age=300, must-revalidate"
+  </FilesMatch>
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive Off
+</IfModule>
