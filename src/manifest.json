@@ -6,7 +6,7 @@
 	"name": "Arabic Search",
 	"description": "Finds notes in Arabic however the word was typed: any spelling of hamza, teh marbuta and alef maksura, with or without vowel signs, in Franco (kahraba), or on the wrong keyboard language.",
 	"author": "ArabyBot",
-	"homepage_url": "https://arabybot.com/integrations/joplin",
+	"homepage_url": "https://arabybot.com/tools/joplin-arabic-search?lang=en",
 	"repository_url": "https://github.com/arabybot/joplin-plugin-arabic-search",
 	"keywords": ["arabic", "search", "franco", "arabizi", "rtl"],
 	"categories": ["search"],

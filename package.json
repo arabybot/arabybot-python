@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Joplin plugin that finds notes in Arabic however the word was typed: any spelling, Franco, or the wrong keyboard language.",
   "keywords": ["joplin-plugin", "joplin", "arabic", "search", "franco", "arabizi"],
-  "homepage": "https://arabybot.com/integrations/joplin",
+  "homepage": "https://arabybot.com/tools/joplin-arabic-search?lang=en",
   "repository": { "type": "git", "url": "git+https://github.com/arabybot/joplin-plugin-arabic-search.git" },
   "bugs": "https://github.com/arabybot/joplin-plugin-arabic-search/issues",
   "license": "MIT",

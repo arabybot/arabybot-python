@@ -20,13 +20,16 @@ export async function until(what, check, patience = 60000) {
   throw new Error(`Waited too long for ${what}${error ? `: ${error.message}` : ''}`);
 }
 
-/** app is Joplin's program; id the plugin's; settings go into Joplin's settings.json */
-export async function start({ app, jpl, id, settings = {}, port = 9333 }) {
+/** app is Joplin's program; id the plugin's; a new profile takes the language of the system, so that is what is set */
+export async function start({ app, jpl, id, language = 'en_GB', settings = {}, port = 9333 }) {
   const profile = fs.mkdtempSync(path.join(os.tmpdir(), 'joplin-'));
   fs.mkdirSync(path.join(profile, 'plugins'));
   fs.copyFileSync(jpl, path.join(profile, 'plugins', path.basename(jpl)));
   fs.writeFileSync(path.join(profile, 'settings.json'), JSON.stringify({ $schema: 'https://joplinapp.org/schema/settings.json', ...settings }));
-  const child = spawn(app, ['--no-sandbox', `--remote-debugging-port=${port}`, '--disable-gpu', '--no-welcome', '--profile', profile], { stdio: ['ignore', 'pipe', 'pipe'] });
+  const child = spawn(app, ['--no-sandbox', `--remote-debugging-port=${port}`, '--disable-gpu', '--no-welcome', '--profile', profile], {
+    stdio: ['ignore', 'pipe', 'pipe'],
+    env: { ...process.env, LANG: `${language}.UTF-8`, LC_ALL: `${language}.UTF-8`, LANGUAGE: language },
+  });
   let output = '';
   child.stdout.on('data', part => { output += part; });
   child.stderr.on('data', part => { output += part; });
@@ -36,6 +39,8 @@ export async function start({ app, jpl, id, settings = {}, port = 9333 }) {
     const main = await until('the main window', () => pages().find(one => /\/index\.html/.test(one.url())));
     const plugin = await until('the plugin', () => pages().find(one => one.url().includes(`pluginId=${encodeURIComponent(id)}`)));
     await until('the plugin to run', () => plugin.evaluate(() => typeof joplin !== 'undefined'));
+    // A notice of newer versions about the editor, in the way of the pictures
+    await main.getByText('Keep it enabled').click({ timeout: 1500 }).catch(() => {});
     const stop = async () => {
       await browser.close().catch(() => {});
       child.kill();

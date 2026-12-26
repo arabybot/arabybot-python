@@ -1,5 +1,6 @@
 // The packed plugin inside the real Joplin: node test/joplin.mjs <Joplin's program> [folder for pictures]
 import assert from 'node:assert';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { start, until, wait } from './desktop.mjs';
@@ -22,12 +23,16 @@ const NOTES = [
 const run = async (name, locale, body) => {
   let joplin;
   try {
-    joplin = await start({ app, jpl, id, settings: { locale, theme: 1 } });
+    joplin = await start({ app, jpl, id, language: locale, settings: { theme: 1 } });
     const folders = {};
+    let last;
     for (const [folder, title, text] of NOTES) {
       folders[folder] ??= (await joplin.post(['folders'], { title: folder })).id;
-      await joplin.post(['notes'], { title, body: text, parent_id: folders[folder] });
+      last = await joplin.post(['notes'], { title, body: text, parent_id: folders[folder] });
     }
+    await joplin.main.setViewportSize({ width: 1280, height: 800 }).catch(() => {});
+    await joplin.plugin.evaluate(one => joplin.commands.execute('openNote', one), last.id); // the button is above a note
+    await until('a note to open', async () => (await joplin.main.locator('.title-input').inputValue()) === last.title);
     await body({ ...joplin, folders });
     const errors = joplin.log().split('\n').filter(line => /error/i.test(line) && line.includes(id));
     assert.deepEqual(errors, []);
@@ -58,19 +63,18 @@ async function search(frame, typed, expected) {
 
 await run('english', 'en_GB', async joplin => {
   const { main } = joplin;
-  await main.setViewportSize({ width: 1280, height: 800 }).catch(() => {});
-  assert.equal(joplin.main.frames().length > 0, true);
   const visible = async () => { const frame = await panelOf(joplin); return frame.locator('#typed').isVisible(); };
 
   // The shortcut opens it, with the cursor in the field
-  await main.bringToFront();
-  await main.keyboard.press('Control+Shift+A');
+  // It belongs to the menu, so the key has to come from outside the page
+  try { execFileSync('xdotool', ['search', '--onlyvisible', '--name', 'Joplin', 'windowfocus', '--sync', 'key', 'ctrl+shift+a'], { timeout: 8000, stdio: 'ignore' }); } catch { /* no xdotool here */ }
   const frame = await until('the panel after the shortcut', async () => (await visible()) && panelOf(joplin), 10000)
     .catch(async () => {
       console.log('# the shortcut did not arrive, so the button is pressed');
       await main.locator('[title*="Arabic search"]').first().click();
       return until('the panel after the button', async () => (await visible()) && panelOf(joplin));
     });
+  console.log('# the panel is open');
   await until('the cursor in the field', () => frame.evaluate(() => document.hasFocus() && document.activeElement.id === 'typed'));
 
   await search(frame, 'الاهلى', ['البنك الأهلي']);
@@ -126,7 +130,6 @@ await run('english', 'en_GB', async joplin => {
 });
 
 await run('arabic', 'ar', async joplin => {
-  await joplin.main.setViewportSize({ width: 1280, height: 800 }).catch(() => {});
   await joplin.main.locator('[title*="البحث العربي"]').first().click();
   const frame = await panelOf(joplin);
   assert.equal(await frame.locator('#arabic-search').getAttribute('dir'), 'rtl');
@@ -135,8 +138,7 @@ await run('arabic', 'ar', async joplin => {
   await joplin.main.screenshot({ path: path.join(pictures, 'arabic.png') });
 });
 
-await run('dark', 'en_GB', async joplin => {
-  await joplin.main.setViewportSize({ width: 1280, height: 800 }).catch(() => {});
+await run('many', 'en_GB', async joplin => {
   await joplin.main.locator('[title*="Arabic search"]').first().click();
   const frame = await panelOf(joplin);
   await search(frame, 'fatora', ['فاتورة الكهرباء', 'اجتماع الفريق']);
