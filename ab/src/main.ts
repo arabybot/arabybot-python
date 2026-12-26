@@ -8,7 +8,7 @@ import { convertMarkdown } from "./text.ts";
 import words from "./words.txt";
 
 export default class FrancoPlugin extends Plugin {
-  settings: FrancoSettings = { ...DEFAULTS };
+  override settings: FrancoSettings = { ...DEFAULTS };
   readonly t = texts(getLanguage());
   private status: HTMLElement | null = null;
 
@@ -25,9 +25,9 @@ export default class FrancoPlugin extends Plugin {
       id: "toggle-suggestions",
       name: this.t.toggle,
       icon: "languages",
-      callback: () => this.setTyping(!this.settings.typing, true),
+      callback: () => this.toggleTyping(),
     });
-    this.addRibbonIcon("languages", this.t.ribbon, () => this.setTyping(!this.settings.typing, true));
+    this.addRibbonIcon("languages", this.t.ribbon, () => this.toggleTyping());
     this.registerEditorSuggest(new FrancoSuggest(this.app, this));
     this.registerEvent(
       this.app.workspace.on("editor-menu", (menu, editor) => {
@@ -68,15 +68,15 @@ export default class FrancoPlugin extends Plugin {
     }
   }
 
-  async setTyping(on: boolean, tell = false): Promise<void> {
-    this.settings.typing = on;
+  async change(some: Partial<FrancoSettings>): Promise<void> {
+    Object.assign(this.settings, some);
     this.showStatus();
-    if (tell) new Notice(on ? this.t.on : this.t.off);
-    await this.saveSettings();
+    await this.saveData(this.settings);
   }
 
-  async saveSettings(): Promise<void> {
-    await this.saveData(this.settings);
+  private async toggleTyping(): Promise<void> {
+    await this.change({ typing: !this.settings.typing });
+    new Notice(this.settings.typing ? this.t.on : this.t.off);
   }
 
   private showStatus(): void {

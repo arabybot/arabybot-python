@@ -177,7 +177,7 @@ function make() {
 
   /** A whole text: a list of { source, options } pieces; options is null for spaces, marks, numbers and Arabic. */
   function parse(text) {
-    var tk = String(text).match(/(?:https?:\/\/|www\.)\S+|[\w.+-]+@[\w-]+\.[\w.]+|[@#][\w.]+|[A-Za-z0-9$ḥḍṣṭẓéèêáàâāíîīóôōúûūç’‘`´'\-]+|[@#]|[^@#A-Za-z0-9$ḥḍṣṭẓéèêáàâāíîīóôōúûūç’‘`´'\-]+/g) || [], out = [], i;
+    var tk = String(text).match(/(?:https?:\/\/|www\.)\S+|[\w.+-]+@[\w-]+\.[\w.]+|[@#][\w.]+|[A-Za-z0-9$ḥḍṣṭẓéèêáàâāíîīóôōúûūç’‘`´'-]+|[@#]|[^@#A-Za-z0-9$ḥḍṣṭẓéèêáàâāíîīóôōúûūç’‘`´'-]+/g) || [], out = [], i;
     for (i = 0; i < tk.length; i++) {
       var t = tk[i], low = clean(t);
       if (/^(https?:\/\/|www\.|[@#])|\w@\w/.test(t)) { out.push({ source: t, options: null, text: t }); continue; }

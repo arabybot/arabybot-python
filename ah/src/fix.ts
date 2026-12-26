@@ -57,7 +57,7 @@ function utf8(text: string, table: Table): { text: string; guessed: number; used
   let hits = 0;
   let longest = 0;
   const lead = table === "win1256" || table === "dos720";
-  const out = text.replace(/[^\x00-\x7F]+(?:[ \t][^\x00-\x7F]+)*/g, (run) => run.split(/([ \t])/).map((word) => {
+  const out = text.replace(/[\u0080-\uFFFF]+(?:[ \t][\u0080-\uFFFF]+)*/g, (run) => run.split(/([ \t])/).map((word) => {
     const chars = [...word];
     let made = "";
     let good = 0;
@@ -65,7 +65,7 @@ function utf8(text: string, table: Table): { text: string; guessed: number; used
     let bad = 0;
     let filled = 0;
     for (let i = 0; i < chars.length; i++) {
-      const b = byteOf(table, chars[i]);
+      const b = byteOf(table, chars[i] ?? "");
       const size = b >= 0xc2 && b <= 0xdf ? 2 : b >= 0xe0 && b <= 0xef ? 3 : b >= 0xf0 && b <= 0xf4 ? 4 : 0;
       const rest = chars.slice(i + 1, i + size).map((c) => byteOf(table, c));
       if (size && rest.length === size - 1 && rest.every((r) => r >= 0x80 && r <= 0xbf)) {
@@ -91,17 +91,17 @@ function utf8(text: string, table: Table): { text: string; guessed: number; used
     return made;
   }).join(""));
   // A lone "ط،" in good text looks like one damaged letter, and a few signs can fit by chance.
-  if (!hits || (lead && longest < 2) || hits * 2 < count(text, /[^\x00-\x7F\u0600-\u06FF]/g)) return null;
+  if (!hits || (lead && longest < 2) || hits * 2 < count(text, /[\u0080-\u05FF\u0700-\uFFFF]/g)) return null;
   return { text: out, guessed, used: hits };
 }
 
 /** One-byte Arabic read as a Western table: "ÇáÓáÇã". */
 function oneByte(text: string, from: "win1256" | "iso6", as: "win1252" | "mac"): { text: string; left: number } | null {
   // In Arabic text with « » or » signs, the signs are the only thing that fits.
-  if (count(text, ARABIC) >= count(text, /[^\x00-\x7F\u0600-\u06FF]/g)) return null;
+  if (count(text, ARABIC) >= count(text, /[\u0080-\u05FF\u0700-\uFFFF]/g)) return null;
   let hits = 0;
   let left = 0;
-  const out = text.replace(/[^\x00-\x7F]+/g, (run) => {
+  const out = text.replace(/[\u0080-\uFFFF]+/g, (run) => {
     const bytes = [...run].map((c) => byteOf(as, c));
     const made = bytes.map((b) => (b < 0 ? "\0" : TABLES[from][b - 128])).join("");
     if (made.includes("\0")) { left += run.length; return run; }
@@ -109,7 +109,7 @@ function oneByte(text: string, from: "win1256" | "iso6", as: "win1252" | "mac"):
     return made;
   });
   // French and Spanish have such letters too, but always beside plain ones: "déjà", never whole words of them.
-  const words = (text.match(/[A-Za-z\u0080-\uFFFF]{2,}/g) ?? []).filter((w) => /[^\x00-\x7F]/.test(w));
+  const words = (text.match(/[A-Za-z\u0080-\uFFFF]{2,}/g) ?? []).filter((w) => /[\u0080-\uFFFF]/.test(w));
   const whole = words.filter((w) => !/[A-Za-z]/.test(w)).length;
   return hits >= 2 && whole && whole * 2 >= words.length ? { text: out, left } : null;
 }
@@ -133,17 +133,17 @@ const asUtf8 = (bytes: number[]) => {
 
 function written(text: string): { text: string; kind: "entities" | "escapes" | "percent" | "quoted" | "header" } | null {
   if (/&#(?:x0?6|1[5-7]\d\d)/i.test(text)) {
-    return { kind: "entities", text: text.replace(ENTITY, (all, d, h, n) => (d ? point(+d, all) : h ? point(parseInt(h, 16), all) : NAMED[n] ?? all)) };
+    return { kind: "entities", text: text.replace(ENTITY, (all: string, d?: string, h?: string, n = "") => (d ? point(+d, all) : h ? point(parseInt(h, 16), all) : NAMED[n] ?? all)) };
   }
   if (/(?:\\+u|%u)0?6[0-9a-f]{2}|(?:\\+u|%u)f[bde][0-9a-f]{2}/i.test(text)) {
-    return { kind: "escapes", text: text.replace(/(?:\\+u|%u)\{?([0-9a-fA-F]{4})\}?/g, (_, h) => String.fromCharCode(parseInt(h, 16))).replace(/\\+([/"])/g, "$1").replace(/\\r?n/g, "\n") };
+    return { kind: "escapes", text: text.replace(/(?:\\+u|%u)\{?([0-9a-fA-F]{4})\}?/g, (_, h: string) => String.fromCharCode(parseInt(h, 16))).replace(/\\+([/"])/g, "$1").replace(/\\r?n/g, "\n") };
   }
   if (/=\?[\w-]+\?[bq]\?/i.test(text)) {
     const made = text.replace(/\?=\s+=\?/g, "?==?").replace(/=\?([\w-]+)\?([bq])\?([^?]*)\?=/gi, (all, set: string, way: string, body: string) => {
       let bytes: number[];
       try {
         bytes = way.toLowerCase() === "b" ? [...atob(body)].map((c) => c.charCodeAt(0))
-          : [...body.replace(/_/g, " ").replace(/=([0-9a-f]{2})/gi, (_, h) => String.fromCharCode(parseInt(h, 16)))].map((c) => c.charCodeAt(0));
+          : [...body.replace(/_/g, " ").replace(/=([0-9a-f]{2})/gi, (_, h: string) => String.fromCharCode(parseInt(h, 16)))].map((c) => c.charCodeAt(0));
       } catch { return all; }
       if (/^windows-1256$/i.test(set)) return bytes.map((b) => (b < 128 ? String.fromCharCode(b) : TABLES.win1256[b - 128])).join("");
       return asUtf8(bytes) ?? all;
@@ -174,7 +174,7 @@ const FORMS: Record<string, "alone" | "last" | "first" | "middle"> = {};
   // letter → how many shapes it has in FE80..FEFC, in the order of the block
   const sizes = "ء1آ2أ2ؤ2إ2ئ4ا2ب4ة2ت4ث4ج4ح4خ4د2ذ2ر2ز2س4ش4ص4ض4ط4ظ4ع4غ4ف4ق4ك4ل4م4ن4ه4و2ى2ي4";
   let at = 0xfe80;
-  for (const [, n] of sizes.matchAll(/\D(\d)/g)) for (let i = 0; i < +n; i++) FORMS[String.fromCharCode(at++)] = (["alone", "last", "first", "middle"] as const)[i];
+  for (const [, n = "0"] of sizes.matchAll(/\D(\d)/g)) for (let i = 0; i < +n; i++) FORMS[String.fromCharCode(at++)] = (["alone", "last", "first", "middle"] as const)[i] ?? "alone";
   for (; at <= 0xfefc; at += 2) { FORMS[String.fromCharCode(at)] = "alone"; FORMS[String.fromCharCode(at + 1)] = "last"; }
 }
 
@@ -182,7 +182,7 @@ const FORMS: Record<string, "alone" | "last" | "first" | "middle"> = {};
 function backwards(text: string) {
   let yes = 0;
   let no = 0;
-  for (const word of text.match(/[\uFE80-\uFEFC\u064B-\u0652]+/g) ?? []) {
+  for (const word of text.match(/(?:[\uFE80-\uFEFC]|[\u064B-\u0652])+/g) ?? []) {
     const f = [...word].map((c) => FORMS[c]).filter(Boolean);
     for (let i = 0; i + 1 < f.length; i++) {
       const joins = (f[i] === "first" || f[i] === "middle") && (f[i + 1] === "middle" || f[i + 1] === "last");
@@ -267,7 +267,7 @@ function undo(text: string, s: Step): { text: string; guessed: number } {
 export function fixFile(text: string): Fixed {
   if (text.length < 60_000) return fix(text);
   let sample = "";
-  for (const line of text.matchAll(/[^\n]*(?:[^\x00-\x7F]|\\u0|&#|=D|%D)[^\n]*\n?/g)) {
+  for (const line of text.matchAll(/[^\n]*(?:[\u0080-\uFFFF]|\\u0|&#|=D|%D)[^\n]*\n?/g)) {
     sample += line[0].slice(0, 2000);
     if (sample.length > 60_000) break;
   }

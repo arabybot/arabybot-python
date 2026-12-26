@@ -7,7 +7,7 @@ import { DEFAULTS, RepairSettingTab } from "./settings";
 import type { RepairSettings } from "./settings";
 
 export default class ArabicTextRepair extends Plugin {
-  settings: RepairSettings = { ...DEFAULTS };
+  override settings: RepairSettings = { ...DEFAULTS };
   readonly t = texts(getLanguage());
 
   override async onload(): Promise<void> {

@@ -1,7 +1,7 @@
 mkdir -p report
 for p in ab ah; do
   ( cd $p; echo "== $p"; npm install --no-audit --no-fund --silent 2>&1 | tail -5; cp package-lock.json ../report/$p-package-lock.json
-    npm run -s build 2>&1 | tail -30; echo "build $?"; ls -la main.js; npm test 2>&1 | grep -E "^# (pass|fail)|not ok"
+    npm run -s build > b.txt 2>&1; echo "build $?"; tail -30 b.txt; ls -la main.js; npm test 2>&1 | grep -E "^# (pass|fail)|not ok"
     npx eslint src > ../report/$p-lint.txt 2>&1; echo "lint $?"; tail -4 ../report/$p-lint.txt; cp main.js ../report/$p-main.js; npm ls --depth 0 2>/dev/null )
 done
 V=1.16.2; curl -sL -o o.tgz https://github.com/obsidianmd/obsidian-releases/releases/download/v$V/obsidian-$V.tar.gz; mkdir app; tar xzf o.tgz -C app --strip-components 1; ls app | head -3

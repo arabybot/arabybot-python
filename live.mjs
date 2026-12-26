@@ -52,7 +52,7 @@ ok("no list in a code block", await page.locator(".franco-spelling").count() ===
 await page.keyboard.press("Control+End");
 await page.evaluate(() => { const e = app.workspace.activeEditor.editor; e.setValue("---\ntitle: my note\n---\n# el sho8l\n\n- [ ] kalemt Ahmed 3ala el PDF #work\n- [x] ba3at el fatoura [hena](https://example.com/hena)\n\n3ayez agarrab haga gdeeda bokra\n"); });
 await page.waitForTimeout(500); await shot("ab-before");
-await page.evaluate(() => { const e = app.workspace.activeEditor.editor; e.setSelection({ line: 0, ch: 0 }, { line: 8, ch: 60 }); });
+await page.evaluate(() => { const e = app.workspace.activeEditor.editor; e.setSelection({ line: 0, ch: 0 }, { line: e.lastLine(), ch: 0 }); });
 await run("franco-to-arabic:convert"); console.log(await text()); await page.evaluate(() => app.workspace.activeEditor.editor.setCursor({ line: 8, ch: 0 })); await page.waitForTimeout(400); await shot("ab-after");
 await run("franco-to-arabic:toggle-suggestions");
 

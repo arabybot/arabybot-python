@@ -46,7 +46,7 @@ const causeOf = (step: Step): Cause =>
 const none = (text: string): Repair => ({ text, lines: 0, causes: new Set(), guessed: 0, lost: 0, sample: null });
 
 /** True when a text can hold damage at all. Most notes stop here. */
-export const worthALook = (text: string): boolean => /[^\x00-\x7F]|\\u0|&#|%D|=D/i.test(text);
+export const worthALook = (text: string): boolean => /[\u0080-\uFFFF]|\\u0|&#|%D|=D/i.test(text);
 
 function repairPiece(piece: string, into: Repair, codes: boolean): string {
   if (!worthALook(piece)) return piece;
