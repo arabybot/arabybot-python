@@ -1,0 +1,11 @@
+// Made with ArabyBot’s designer: arabybot.com
+digraph scenario {
+    rankdir=LR
+    node [style=rounded, penwidth=2, fontname="Arial"]
+    edge [fontname="Arial", fontsize=12]
+    start [label="The customer writes: say \"hi\" #1", shape=oval, color="#0b6b43"]
+    n1 [label="1. **bold** <b>x</b> & `code`\n- a | b\\ [z] (y) {q}\n# title end", shape=box, color="#5b3fd0"]
+    open1 [label="?", shape=circle]
+    start -> n1
+    n1 -> open1 [label="…"]
+}

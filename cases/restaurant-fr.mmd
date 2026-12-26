@@ -1,0 +1,25 @@
+%% Créé avec l’outil d’ArabyBot : arabybot.com
+flowchart LR
+    start(["Le client écrit: Je peux voir la carte ?"]):::start
+    n1("Bienvenue chez Zaytouna. Que désirez-vous ?"):::say
+    n2("La carte et les prix : example.com/menu"):::say
+    n3[/"Écrivez votre commande, puis l’adresse et l’étage."/]:::ask
+    n4[/"Quel jour, quelle heure, et combien de personnes ?"/]:::ask
+    n5{{"Nous vous passons le restaurant."}}:::human
+    n6("Livraison en 45 minutes environ. Comment payez-vous ?"):::say
+    n7("Nous vérifions les tables et confirmons sous peu."):::say
+    start --> n1
+    n1 -->|"Voir la carte"| n2
+    n1 -->|"Livraison"| n3
+    n1 -->|"Réserver une table"| n4
+    n2 -->|"Commander"| n3
+    n2 -->|"Nous parler"| n5
+    n3 --> n6
+    n4 --> n7
+    n6 -->|"Espèces"| n5
+    n6 -->|"Carte"| n5
+    n7 --> n5
+    classDef start fill:#ffffff,stroke:#0b6b43,stroke-width:2px,color:#16141f
+    classDef say fill:#ffffff,stroke:#5b3fd0,stroke-width:2px,color:#16141f
+    classDef ask fill:#ffffff,stroke:#0f6f86,stroke-width:2px,color:#16141f
+    classDef human fill:#ffffff,stroke:#a8481a,stroke-width:2px,color:#16141f

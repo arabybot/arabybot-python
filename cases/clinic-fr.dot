@@ -1,0 +1,21 @@
+// Créé avec l’outil d’ArabyBot : arabybot.com
+digraph scenario {
+    rankdir=LR
+    node [style=rounded, penwidth=2, fontname="Arial"]
+    edge [fontname="Arial", fontsize=12]
+    start [label="Le client écrit: Je voudrais un\nrendez-vous", shape=oval, color="#0b6b43"]
+    n1 [label="Bienvenue à la clinique dentaire\nAl Noor. De quoi avez-vous besoin\n?", shape=box, color="#5b3fd0"]
+    n2 [label="Quel jour et quelle heure vous\nconviennent ?", shape=parallelogram, color="#0f6f86"]
+    n3 [label="Du samedi au jeudi, de midi à 21\nh, rue Tahrir à Dokki.", shape=box, color="#5b3fd0"]
+    n4 [label="Nous vous passons l’accueil.", shape=hexagon, color="#a8481a"]
+    n5 [label="Quel est votre nom complet ?", shape=parallelogram, color="#0f6f86"]
+    n6 [label="Demande notée. Nous confirmons\nl’heure sous peu.", shape=box, color="#5b3fd0"]
+    start -> n1
+    n1 -> n2 [label="Prendre rendez-vous"]
+    n1 -> n3 [label="Horaires, adresse"]
+    n1 -> n4 [label="Forte douleur"]
+    n2 -> n5
+    n3 -> n2 [label="Prendre rendez-vous"]
+    n3 -> n4 [label="Autre question"]
+    n5 -> n6
+}

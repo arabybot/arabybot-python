@@ -1,0 +1,24 @@
+// صُمم بأداة عربي بوت: arabybot.com
+digraph scenario {
+    rankdir=RL
+    node [style=rounded, penwidth=2, fontname="Arial"]
+    edge [fontname="Arial", fontsize=12]
+    start [label="العميل يكتب: السلام عليكم، أريد أن\nأطلب", shape=oval, color="#0b6b43"]
+    n1 [label="أهلًا بك في متجر ليان. كيف نساعدك؟", shape=box, color="#5b3fd0"]
+    n2 [label="المقاسات من S إلى XL، والتوصيل\nخلال 3 أيام. هل تطلب الآن؟", shape=box, color="#5b3fd0"]
+    n3 [label="اكتب رقم الطلب من رسالة التأكيد.", shape=parallelogram, color="#0f6f86"]
+    n4 [label="نحوّلك الآن إلى زميل من فريقنا.", shape=hexagon, color="#a8481a"]
+    n5 [label="اكتب اسم المنتج والمقاس وعنوان\nالتوصيل في رسالة واحدة.", shape=parallelogram, color="#0f6f86"]
+    n6 [label="شكرًا لك. نراجع الطلب ونرد عليك\nخلال ساعة.", shape=box, color="#5b3fd0"]
+    n7 [label="وصلنا طلبك. نتصل بك لتأكيده قبل\nالشحن.", shape=box, color="#5b3fd0"]
+    start -> n1
+    n1 -> n2 [label="المقاسات والأسعار"]
+    n1 -> n3 [label="أين طلبي؟"]
+    n1 -> n4 [label="أكلم موظفًا"]
+    n2 -> n5 [label="نعم، أطلب"]
+    n2 -> n4 [label="عندي سؤال"]
+    n3 -> n6
+    n5 -> n7
+    n6 -> n4
+    n7 -> n4
+}

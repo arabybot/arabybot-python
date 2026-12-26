@@ -1,0 +1,21 @@
+%% Made with ArabyBot’s designer: arabybot.com
+flowchart LR
+    start(["The customer writes: I need an appointment"]):::start
+    n1("Welcome to Al Noor Dental Clinic. What do you need?"):::say
+    n2[/"Which day and time suit you?"/]:::ask
+    n3("Saturday to Thursday, noon to 9 pm, on Tahrir Street in Dokki."):::say
+    n4{{"We are passing you to the front desk now."}}:::human
+    n5[/"What is your full name?"/]:::ask
+    n6("We noted your request and will confirm the time shortly."):::say
+    start --> n1
+    n1 -->|"Book a visit"| n2
+    n1 -->|"Hours and address"| n3
+    n1 -->|"Strong pain now"| n4
+    n2 --> n5
+    n3 -->|"Book a visit"| n2
+    n3 -->|"Another question"| n4
+    n5 --> n6
+    classDef start fill:#ffffff,stroke:#0b6b43,stroke-width:2px,color:#16141f
+    classDef say fill:#ffffff,stroke:#5b3fd0,stroke-width:2px,color:#16141f
+    classDef ask fill:#ffffff,stroke:#0f6f86,stroke-width:2px,color:#16141f
+    classDef human fill:#ffffff,stroke:#a8481a,stroke-width:2px,color:#16141f

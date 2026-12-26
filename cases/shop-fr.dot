@@ -1,0 +1,24 @@
+// Créé avec l’outil d’ArabyBot : arabybot.com
+digraph scenario {
+    rankdir=LR
+    node [style=rounded, penwidth=2, fontname="Arial"]
+    edge [fontname="Arial", fontsize=12]
+    start [label="Le client écrit: Bonjour, je\nvoudrais commander", shape=oval, color="#0b6b43"]
+    n1 [label="Bienvenue chez Layan. Comment\npouvons-nous vous aider ?", shape=box, color="#5b3fd0"]
+    n2 [label="Tailles de S à XL, livraison en 3\njours. Commander maintenant ?", shape=box, color="#5b3fd0"]
+    n3 [label="Écrivez le numéro de commande du\nmessage de confirmation.", shape=parallelogram, color="#0f6f86"]
+    n4 [label="Nous vous passons un collègue.", shape=hexagon, color="#a8481a"]
+    n5 [label="Écrivez le produit, la taille et\nl’adresse dans un seul message.", shape=parallelogram, color="#0f6f86"]
+    n6 [label="Merci. Nous vérifions et répondons\ndans l’heure.", shape=box, color="#5b3fd0"]
+    n7 [label="Commande reçue. Nous vous appelons\npour confirmer avant l’envoi.", shape=box, color="#5b3fd0"]
+    start -> n1
+    n1 -> n2 [label="Tailles et prix"]
+    n1 -> n3 [label="Où est ma commande ?"]
+    n1 -> n4 [label="Parler à quelqu’un"]
+    n2 -> n5 [label="Oui, je commande"]
+    n2 -> n4 [label="J’ai une question"]
+    n3 -> n6
+    n5 -> n7
+    n6 -> n4
+    n7 -> n4
+}

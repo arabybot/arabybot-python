@@ -1,0 +1,25 @@
+// Créé avec l’outil d’ArabyBot : arabybot.com
+digraph scenario {
+    rankdir=LR
+    node [style=rounded, penwidth=2, fontname="Arial"]
+    edge [fontname="Arial", fontsize=12]
+    start [label="Le client écrit: Je peux voir la\ncarte ?", shape=oval, color="#0b6b43"]
+    n1 [label="Bienvenue chez Zaytouna. Que\ndésirez-vous ?", shape=box, color="#5b3fd0"]
+    n2 [label="La carte et les prix :\nexample.com/menu", shape=box, color="#5b3fd0"]
+    n3 [label="Écrivez votre commande, puis\nl’adresse et l’étage.", shape=parallelogram, color="#0f6f86"]
+    n4 [label="Quel jour, quelle heure, et\ncombien de personnes ?", shape=parallelogram, color="#0f6f86"]
+    n5 [label="Nous vous passons le restaurant.", shape=hexagon, color="#a8481a"]
+    n6 [label="Livraison en 45 minutes environ.\nComment payez-vous ?", shape=box, color="#5b3fd0"]
+    n7 [label="Nous vérifions les tables et\nconfirmons sous peu.", shape=box, color="#5b3fd0"]
+    start -> n1
+    n1 -> n2 [label="Voir la carte"]
+    n1 -> n3 [label="Livraison"]
+    n1 -> n4 [label="Réserver une table"]
+    n2 -> n3 [label="Commander"]
+    n2 -> n5 [label="Nous parler"]
+    n3 -> n6
+    n4 -> n7
+    n6 -> n5 [label="Espèces"]
+    n6 -> n5 [label="Carte"]
+    n7 -> n5
+}

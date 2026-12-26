@@ -1,0 +1,21 @@
+%% Créé avec l’outil d’ArabyBot : arabybot.com
+flowchart LR
+    start(["Le client écrit: Je voudrais un rendez-vous"]):::start
+    n1("Bienvenue à la clinique dentaire Al Noor. De quoi avez-vous besoin ?"):::say
+    n2[/"Quel jour et quelle heure vous conviennent ?"/]:::ask
+    n3("Du samedi au jeudi, de midi à 21 h, rue Tahrir à Dokki."):::say
+    n4{{"Nous vous passons l’accueil."}}:::human
+    n5[/"Quel est votre nom complet ?"/]:::ask
+    n6("Demande notée. Nous confirmons l’heure sous peu."):::say
+    start --> n1
+    n1 -->|"Prendre rendez-vous"| n2
+    n1 -->|"Horaires, adresse"| n3
+    n1 -->|"Forte douleur"| n4
+    n2 --> n5
+    n3 -->|"Prendre rendez-vous"| n2
+    n3 -->|"Autre question"| n4
+    n5 --> n6
+    classDef start fill:#ffffff,stroke:#0b6b43,stroke-width:2px,color:#16141f
+    classDef say fill:#ffffff,stroke:#5b3fd0,stroke-width:2px,color:#16141f
+    classDef ask fill:#ffffff,stroke:#0f6f86,stroke-width:2px,color:#16141f
+    classDef human fill:#ffffff,stroke:#a8481a,stroke-width:2px,color:#16141f

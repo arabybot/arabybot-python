@@ -1,0 +1,25 @@
+// صُمم بأداة عربي بوت: arabybot.com
+digraph scenario {
+    rankdir=RL
+    node [style=rounded, penwidth=2, fontname="Arial"]
+    edge [fontname="Arial", fontsize=12]
+    start [label="العميل يكتب: أريد قائمة الطعام", shape=oval, color="#0b6b43"]
+    n1 [label="أهلًا بك في مطعم الزيتونة. ماذا\nتحب؟", shape=box, color="#5b3fd0"]
+    n2 [label="القائمة والأسعار هنا:\nexample.com/menu", shape=box, color="#5b3fd0"]
+    n3 [label="اكتب طلبك، ثم العنوان ورقم الشقة.", shape=parallelogram, color="#0f6f86"]
+    n4 [label="أي يوم وساعة، وكم شخصًا؟", shape=parallelogram, color="#0f6f86"]
+    n5 [label="نحوّلك الآن إلى المطعم.", shape=hexagon, color="#a8481a"]
+    n6 [label="يصلك خلال 45 دقيقة تقريبًا. كيف\nتدفع؟", shape=box, color="#5b3fd0"]
+    n7 [label="نراجع الطاولات ونؤكد الحجز بعد\nقليل.", shape=box, color="#5b3fd0"]
+    start -> n1
+    n1 -> n2 [label="قائمة الطعام"]
+    n1 -> n3 [label="توصيل"]
+    n1 -> n4 [label="حجز طاولة"]
+    n2 -> n3 [label="أطلب الآن"]
+    n2 -> n5 [label="أكلم المطعم"]
+    n3 -> n6
+    n4 -> n7
+    n6 -> n5 [label="نقدًا"]
+    n6 -> n5 [label="بطاقة"]
+    n7 -> n5
+}

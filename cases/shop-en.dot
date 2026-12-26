@@ -1,0 +1,24 @@
+// Made with ArabyBot’s designer: arabybot.com
+digraph scenario {
+    rankdir=LR
+    node [style=rounded, penwidth=2, fontname="Arial"]
+    edge [fontname="Arial", fontsize=12]
+    start [label="The customer writes: Hi, I would\nlike to order", shape=oval, color="#0b6b43"]
+    n1 [label="Welcome to Layan Store. How can we\nhelp?", shape=box, color="#5b3fd0"]
+    n2 [label="Sizes run from S to XL, with\ndelivery in 3 days. Order now?", shape=box, color="#5b3fd0"]
+    n3 [label="Write the order number from your\nconfirmation message.", shape=parallelogram, color="#0f6f86"]
+    n4 [label="We are passing you to a colleague\nnow.", shape=hexagon, color="#a8481a"]
+    n5 [label="Write the product, the size and\nthe address in one message.", shape=parallelogram, color="#0f6f86"]
+    n6 [label="Thank you. We are checking and\nwill answer within an hour.", shape=box, color="#5b3fd0"]
+    n7 [label="We have your order. We will call\nto confirm it before shipping.", shape=box, color="#5b3fd0"]
+    start -> n1
+    n1 -> n2 [label="Sizes and prices"]
+    n1 -> n3 [label="Where is my order?"]
+    n1 -> n4 [label="Talk to a person"]
+    n2 -> n5 [label="Yes, order"]
+    n2 -> n4 [label="I have a question"]
+    n3 -> n6
+    n5 -> n7
+    n6 -> n4
+    n7 -> n4
+}

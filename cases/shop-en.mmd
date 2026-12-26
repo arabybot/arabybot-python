@@ -1,0 +1,24 @@
+%% Made with ArabyBot’s designer: arabybot.com
+flowchart LR
+    start(["The customer writes: Hi, I would like to order"]):::start
+    n1("Welcome to Layan Store. How can we help?"):::say
+    n2("Sizes run from S to XL, with delivery in 3 days. Order now?"):::say
+    n3[/"Write the order number from your confirmation message."/]:::ask
+    n4{{"We are passing you to a colleague now."}}:::human
+    n5[/"Write the product, the size and the address in one message."/]:::ask
+    n6("Thank you. We are checking and will answer within an hour."):::say
+    n7("We have your order. We will call to confirm it before shipping."):::say
+    start --> n1
+    n1 -->|"Sizes and prices"| n2
+    n1 -->|"Where is my order?"| n3
+    n1 -->|"Talk to a person"| n4
+    n2 -->|"Yes, order"| n5
+    n2 -->|"I have a question"| n4
+    n3 --> n6
+    n5 --> n7
+    n6 --> n4
+    n7 --> n4
+    classDef start fill:#ffffff,stroke:#0b6b43,stroke-width:2px,color:#16141f
+    classDef say fill:#ffffff,stroke:#5b3fd0,stroke-width:2px,color:#16141f
+    classDef ask fill:#ffffff,stroke:#0f6f86,stroke-width:2px,color:#16141f
+    classDef human fill:#ffffff,stroke:#a8481a,stroke-width:2px,color:#16141f

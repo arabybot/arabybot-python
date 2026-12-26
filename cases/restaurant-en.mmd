@@ -1,0 +1,25 @@
+%% Made with ArabyBot’s designer: arabybot.com
+flowchart LR
+    start(["The customer writes: Can I see the menu?"]):::start
+    n1("Welcome to Zaytouna. What would you like?"):::say
+    n2("Menu and prices: example.com/menu"):::say
+    n3[/"Write your order, then the address and flat number."/]:::ask
+    n4[/"Which day and time, and how many people?"/]:::ask
+    n5{{"We are passing you to the restaurant now."}}:::human
+    n6("It arrives in about 45 minutes. How will you pay?"):::say
+    n7("We are checking the tables and will confirm soon."):::say
+    start --> n1
+    n1 -->|"See the menu"| n2
+    n1 -->|"Delivery"| n3
+    n1 -->|"Book a table"| n4
+    n2 -->|"Order now"| n3
+    n2 -->|"Talk to us"| n5
+    n3 --> n6
+    n4 --> n7
+    n6 -->|"Cash"| n5
+    n6 -->|"Card"| n5
+    n7 --> n5
+    classDef start fill:#ffffff,stroke:#0b6b43,stroke-width:2px,color:#16141f
+    classDef say fill:#ffffff,stroke:#5b3fd0,stroke-width:2px,color:#16141f
+    classDef ask fill:#ffffff,stroke:#0f6f86,stroke-width:2px,color:#16141f
+    classDef human fill:#ffffff,stroke:#a8481a,stroke-width:2px,color:#16141f

@@ -1,0 +1,21 @@
+%% صُمم بأداة عربي بوت: arabybot.com
+flowchart RL
+    start(["العميل يكتب: أريد حجز موعد"]):::start
+    n1("أهلًا بك في عيادة النور للأسنان. ماذا تحتاج؟"):::say
+    n2[/"أي يوم وساعة يناسبانك؟"/]:::ask
+    n3("من السبت إلى الخميس، من 12 ظهرًا إلى 9 مساءً، في شارع التحرير بالدقي."):::say
+    n4{{"نحوّلك الآن إلى موظف الاستقبال."}}:::human
+    n5[/"ما اسمك الكامل؟"/]:::ask
+    n6("سجّلنا طلبك. نؤكد الموعد في رسالة بعد قليل."):::say
+    start --> n1
+    n1 -->|"حجز موعد"| n2
+    n1 -->|"المواعيد والعنوان"| n3
+    n1 -->|"ألم شديد الآن"| n4
+    n2 --> n5
+    n3 -->|"حجز موعد"| n2
+    n3 -->|"سؤال آخر"| n4
+    n5 --> n6
+    classDef start fill:#ffffff,stroke:#0b6b43,stroke-width:2px,color:#16141f
+    classDef say fill:#ffffff,stroke:#5b3fd0,stroke-width:2px,color:#16141f
+    classDef ask fill:#ffffff,stroke:#0f6f86,stroke-width:2px,color:#16141f
+    classDef human fill:#ffffff,stroke:#a8481a,stroke-width:2px,color:#16141f

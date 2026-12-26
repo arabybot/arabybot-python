@@ -1,0 +1,25 @@
+// Made with ArabyBot’s designer: arabybot.com
+digraph scenario {
+    rankdir=LR
+    node [style=rounded, penwidth=2, fontname="Arial"]
+    edge [fontname="Arial", fontsize=12]
+    start [label="The customer writes: Can I see the\nmenu?", shape=oval, color="#0b6b43"]
+    n1 [label="Welcome to Zaytouna. What would\nyou like?", shape=box, color="#5b3fd0"]
+    n2 [label="Menu and prices: example.com/menu", shape=box, color="#5b3fd0"]
+    n3 [label="Write your order, then the address\nand flat number.", shape=parallelogram, color="#0f6f86"]
+    n4 [label="Which day and time, and how many\npeople?", shape=parallelogram, color="#0f6f86"]
+    n5 [label="We are passing you to the\nrestaurant now.", shape=hexagon, color="#a8481a"]
+    n6 [label="It arrives in about 45 minutes.\nHow will you pay?", shape=box, color="#5b3fd0"]
+    n7 [label="We are checking the tables and\nwill confirm soon.", shape=box, color="#5b3fd0"]
+    start -> n1
+    n1 -> n2 [label="See the menu"]
+    n1 -> n3 [label="Delivery"]
+    n1 -> n4 [label="Book a table"]
+    n2 -> n3 [label="Order now"]
+    n2 -> n5 [label="Talk to us"]
+    n3 -> n6
+    n4 -> n7
+    n6 -> n5 [label="Cash"]
+    n6 -> n5 [label="Card"]
+    n7 -> n5
+}

@@ -1,0 +1,24 @@
+%% Créé avec l’outil d’ArabyBot : arabybot.com
+flowchart LR
+    start(["Le client écrit: Bonjour, je voudrais commander"]):::start
+    n1("Bienvenue chez Layan. Comment pouvons-nous vous aider ?"):::say
+    n2("Tailles de S à XL, livraison en 3 jours. Commander maintenant ?"):::say
+    n3[/"Écrivez le numéro de commande du message de confirmation."/]:::ask
+    n4{{"Nous vous passons un collègue."}}:::human
+    n5[/"Écrivez le produit, la taille et l’adresse dans un seul message."/]:::ask
+    n6("Merci. Nous vérifions et répondons dans l’heure."):::say
+    n7("Commande reçue. Nous vous appelons pour confirmer avant l’envoi."):::say
+    start --> n1
+    n1 -->|"Tailles et prix"| n2
+    n1 -->|"Où est ma commande ?"| n3
+    n1 -->|"Parler à quelqu’un"| n4
+    n2 -->|"Oui, je commande"| n5
+    n2 -->|"J’ai une question"| n4
+    n3 --> n6
+    n5 --> n7
+    n6 --> n4
+    n7 --> n4
+    classDef start fill:#ffffff,stroke:#0b6b43,stroke-width:2px,color:#16141f
+    classDef say fill:#ffffff,stroke:#5b3fd0,stroke-width:2px,color:#16141f
+    classDef ask fill:#ffffff,stroke:#0f6f86,stroke-width:2px,color:#16141f
+    classDef human fill:#ffffff,stroke:#a8481a,stroke-width:2px,color:#16141f

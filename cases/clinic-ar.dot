@@ -1,0 +1,21 @@
+// صُمم بأداة عربي بوت: arabybot.com
+digraph scenario {
+    rankdir=RL
+    node [style=rounded, penwidth=2, fontname="Arial"]
+    edge [fontname="Arial", fontsize=12]
+    start [label="العميل يكتب: أريد حجز موعد", shape=oval, color="#0b6b43"]
+    n1 [label="أهلًا بك في عيادة النور للأسنان.\nماذا تحتاج؟", shape=box, color="#5b3fd0"]
+    n2 [label="أي يوم وساعة يناسبانك؟", shape=parallelogram, color="#0f6f86"]
+    n3 [label="من السبت إلى الخميس، من 12 ظهرًا\nإلى 9 مساءً، في شارع التحرير\nبالدقي.", shape=box, color="#5b3fd0"]
+    n4 [label="نحوّلك الآن إلى موظف الاستقبال.", shape=hexagon, color="#a8481a"]
+    n5 [label="ما اسمك الكامل؟", shape=parallelogram, color="#0f6f86"]
+    n6 [label="سجّلنا طلبك. نؤكد الموعد في رسالة\nبعد قليل.", shape=box, color="#5b3fd0"]
+    start -> n1
+    n1 -> n2 [label="حجز موعد"]
+    n1 -> n3 [label="المواعيد والعنوان"]
+    n1 -> n4 [label="ألم شديد الآن"]
+    n2 -> n5
+    n3 -> n2 [label="حجز موعد"]
+    n3 -> n4 [label="سؤال آخر"]
+    n5 -> n6
+}
