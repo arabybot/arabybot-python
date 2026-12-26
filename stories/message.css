@@ -1,0 +1,35 @@
+.message {
+  position: relative;
+  display: flex;
+  box-sizing: border-box;
+  max-width: 420px;
+  padding: 18px;
+  border: 1px solid #d9dde3;
+  border-radius: 10px;
+  background: #fff;
+  color: #1c2430;
+  font: 15px/1.6 Inter, 'IBM Plex Sans Arabic', sans-serif;
+}
+.message .avatar { display: grid; flex: none; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #e3ecfa; color: #1d4f91; font-weight: 600; }
+.message .body { flex: 1; min-width: 0; }
+.message header { display: flex; align-items: baseline; }
+.message time { color: #626c7a; font-size: 13px; }
+.message blockquote { margin: 6px 0; color: #555f6d; }
+.message p { margin: 0 0 12px; }
+.message footer { display: flex; align-items: center; gap: 14px; }
+.message button { display: inline-flex; align-items: center; padding: 5px 12px; border: 1px solid #c4cbd5; border-radius: 6px; background: #fff; color: inherit; font: inherit; }
+.message a { display: inline-flex; align-items: center; gap: 4px; color: #1d4f91; text-decoration: none; }
+.message .unread { position: absolute; top: -5px; width: 12px; height: 12px; border: 2px solid #fff; border-radius: 50%; background: #d23f31; }
+
+.message.physical .avatar { margin-right: 14px; }
+.message.physical time { margin-left: auto; }
+.message.physical blockquote { padding-left: 10px; border-left: 3px solid #b9c7dc; text-align: left; }
+.message.physical .unread { left: 12px; }
+.message.physical .icon-reply { margin-right: 6px; }
+
+.message.logical .avatar { margin-inline-end: 14px; }
+.message.logical time { margin-inline-start: auto; }
+.message.logical blockquote { padding-inline-start: 10px; border-inline-start: 3px solid #b9c7dc; text-align: start; }
+.message.logical .unread { inset-inline-start: 12px; }
+.message.logical .icon-reply { margin-inline-end: 6px; }
+[dir='rtl'] .message.logical svg { scale: -1 1; }

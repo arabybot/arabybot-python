@@ -1,0 +1,41 @@
+name: Storybook addon trial
+on:
+  push:
+    branches: [sbrtl-trial]
+permissions:
+  contents: write
+jobs:
+  addon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - name: Everything, with its output kept
+        run: |
+          set +e
+          O=$PWD/../out; mkdir -p $O; echo "$GITHUB_SHA" > $O/sha
+          step() { local name=$1; shift; "$@" > $O/$name.txt 2>&1 < /dev/null; echo "$name: exit $?" >> $O/summary.txt; }
+          step install npm install --no-audit --no-fund
+          cp package-lock.json $O/
+          npm ls --depth=0 > $O/versions.txt 2>&1
+          step unit npm test
+          step build npm run build
+          step types npm run types
+          step storybook npm run build-storybook
+          step browsers npx playwright install --with-deps chromium
+          sudo apt-get install -y fonts-noto-core > /dev/null 2>&1
+          step playwright npx playwright test
+          (npx vite preview --outDir storybook-static --port 6007 --strictPort > $O/serve.txt 2>&1 &)
+          sleep 4
+          step shots node trial-shots.mjs $O
+          npm pack --dry-run > $O/pack.txt 2>&1
+          ls -la dist > $O/dist.txt
+          cp dist/index.d.ts $O/index.d.ts.txt
+          true
+      - name: Report
+        run: |
+          cd ../out && git init -q -b sbrtl-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" sbrtl-report
