@@ -1,0 +1,270 @@
+WARNING: Unable to determine context for the following test targets, they will be run on the target host: cpanel
+Starting new "ansible-test-controller-kdd9yPYm" container.
+Adding "ansible-test-controller-kdd9yPYm" to container database.
+Bootstrapping Python 3.14 at: /usr/bin/python3.14
+WARNING: Unable to determine context for the following test targets, they will be run on the target host: cpanel
+Installing requirements for Python 3.14 (controller)
+Running cpanel integration test role
+
+PLAY [testhost] ****************************************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [testhost]
+
+TASK [setup_remote_tmp_dir : Make a folder for this test] **********************
+changed: [testhost]
+
+TASK [setup_remote_tmp_dir : Remember it] **************************************
+ok: [testhost]
+
+TASK [cpanel : Make a home with a website in it] *******************************
+changed: [testhost]
+
+TASK [cpanel : Copy the stand-in] **********************************************
+changed: [testhost]
+
+TASK [cpanel : Start the stand-in] *********************************************
+changed: [testhost]
+
+TASK [cpanel : Wait for it] ****************************************************
+ok: [testhost]
+
+TASK [cpanel : The account] ****************************************************
+included: /root/ansible_collections/arabyhost/cpanel/tests/output/.tmp/integration/cpanel-m4t95ig9-ÅÑŚÌβŁÈ/tests/integration/targets/cpanel/tasks/account.yml for testhost
+
+TASK [cpanel : A wrong token] **************************************************
+[ERROR]: Task failed: Module failed: The certificates could not be read: cPanel refused the username or the API token
+Origin: /root/ansible_collections/arabyhost/cpanel/tests/output/.tmp/integration/cpanel-m4t95ig9-ÅÑŚÌβŁÈ/tests/integration/targets/cpanel/tasks/account.yml:6:3
+
+4 # SPDX-License-Identifier: GPL-3.0-or-later
+5
+6 - name: A wrong token
+    ^ column 3
+
+fatal: [testhost]: FAILED! => {"changed": false, "msg": "The certificates could not be read: cPanel refused the username or the API token"}
+...ignoring
+
+TASK [cpanel : It says so] *****************************************************
+ok: [testhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [cpanel : A certificate that nobody trusts] *******************************
+[ERROR]: Task failed: Module failed: The certificates could not be read: no answer from https://localhost:28083: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1077)>
+Origin: /root/ansible_collections/arabyhost/cpanel/tests/output/.tmp/integration/cpanel-m4t95ig9-ÅÑŚÌβŁÈ/tests/integration/targets/cpanel/tasks/account.yml:18:3
+
+16       - "'cPanel refused the username or the API token' in result.msg"
+17
+18 - name: A certificate that nobody trusts
+     ^ column 3
+
+fatal: [testhost]: FAILED! => {"changed": false, "msg": "The certificates could not be read: no answer from https://localhost:28083: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1077)>"}
+...ignoring
+
+TASK [cpanel : The token does not go there] ************************************
+ok: [testhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [cpanel : The token from the environment, without the check of the certificate] ***
+ok: [testhost]
+
+TASK [cpanel : The zone] *******************************************************
+included: /root/ansible_collections/arabyhost/cpanel/tests/output/.tmp/integration/cpanel-m4t95ig9-ÅÑŚÌβŁÈ/tests/integration/targets/cpanel/tasks/dns_record.yml for testhost
+
+TASK [cpanel : Add a record in check mode] *************************************
+--- before
++++ after
+@@ -0,0 +1 @@
++shop.example.com. 14400 A 203.0.113.10
+
+changed: [testhost]
+
+TASK [cpanel : Add it] *********************************************************
+changed: [testhost]
+
+TASK [cpanel : Add it again] ***************************************************
+ok: [testhost]
+
+TASK [cpanel : Check the answers] **********************************************
+ok: [testhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [cpanel : A second address beside the first] ******************************
+[WARNING]: shop.example.com has other A records too, and visitors are spread over all of them. Set exclusive to replace them.
+changed: [testhost]
+
+TASK [cpanel : One address instead of both, with another lifetime] *************
+changed: [testhost]
+
+TASK [cpanel : Again] **********************************************************
+ok: [testhost]
+
+TASK [cpanel : Check the answers] **********************************************
+ok: [testhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [cpanel : Move the www address, which cPanel stores in its short form] ****
+changed: [testhost]
+
+TASK [cpanel : Mail goes to Google] ********************************************
+changed: [testhost]
+
+TASK [cpanel : Who may issue certificates] *************************************
+changed: [testhost]
+
+TASK [cpanel : Again] **********************************************************
+ok: [testhost]
+
+TASK [cpanel : A key that is longer than one string] ***************************
+changed: [testhost]
+
+TASK [cpanel : Again] **********************************************************
+ok: [testhost]
+
+TASK [cpanel : The key of cPanel, which is there in two strings] ***************
+ok: [testhost]
+
+TASK [cpanel : Check the answers] **********************************************
+ok: [testhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [cpanel : Another text record leaves the SPF record alone] ****************
+changed: [testhost]
+
+TASK [cpanel : Remove it] ******************************************************
+changed: [testhost]
+
+TASK [cpanel : Again] **********************************************************
+ok: [testhost]
+
+TASK [cpanel : Remove everything under a name] *********************************
+changed: [testhost]
+
+TASK [cpanel : Check the answers] **********************************************
+ok: [testhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [cpanel : What is refused] ************************************************
+ok: [testhost] => (item={'type': 'A', 'value': '203.0.113.300', 'says': 'does not appear to be an IPv4 or IPv6 address'})
+ok: [testhost] => (item={'type': 'A', 'value': '2001:db8::1', 'says': 'this address belongs in an AAAA record'})
+ok: [testhost] => (item={'type': 'MX', 'value': 'mail.example.com', 'says': 'should look like 10 mail.example.net'})
+ok: [testhost] => (item={'type': 'CNAME', 'value': 'https://example.net', 'says': 'is not a complete host name'})
+ok: [testhost] => (item={'type': 'CNAME', 'value': ['a.example.net', 'b.example.net'], 'says': 'only one CNAME'})
+ok: [testhost] => (item={'type': 'TXT', 'value': '"quoted"', 'says': 'without quotes'})
+ok: [testhost] => (item={'type': 'A', 'says': 'state is present but all of the following are missing: value'})
+ok: [testhost] => (item={'type': 'A', 'value': '203.0.113.1', 'zone': 'example.org', 'says': 'You do not have access to the zone'})
+
+TASK [cpanel : The certificates] ***********************************************
+included: /root/ansible_collections/arabyhost/cpanel/tests/output/.tmp/integration/cpanel-m4t95ig9-ÅÑŚÌβŁÈ/tests/integration/targets/cpanel/tasks/ssl_info.yml for testhost
+
+TASK [cpanel : All certificates] ***********************************************
+ok: [testhost]
+
+TASK [cpanel : Those that need a look] *****************************************
+ok: [testhost]
+
+TASK [cpanel : Check the answers] **********************************************
+ok: [testhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [cpanel : The files] ******************************************************
+included: /root/ansible_collections/arabyhost/cpanel/tests/output/.tmp/integration/cpanel-m4t95ig9-ÅÑŚÌβŁÈ/tests/integration/targets/cpanel/tasks/deploy_files.yml for testhost
+
+TASK [cpanel : Pack two versions of a site] ************************************
+changed: [testhost]
+
+TASK [cpanel : Deploy in check mode] *******************************************
+changed: [testhost]
+
+TASK [cpanel : Look at the account] ********************************************
+ok: [testhost]
+
+TASK [cpanel : Deploy] *********************************************************
+changed: [testhost]
+
+TASK [cpanel : Deploy the same files, packed at another time] ******************
+ok: [testhost]
+
+TASK [cpanel : Look at the site] ***********************************************
+ok: [testhost]
+
+TASK [cpanel : Check the answers] **********************************************
+ok: [testhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [cpanel : Deploy a zip, and keep one copy] ********************************
+changed: [testhost]
+
+TASK [cpanel : Deploy the first version again although nothing asks for a copy] ***
+changed: [testhost]
+
+TASK [cpanel : And once more by force, into a new folder too] ******************
+changed: [testhost] => (item=public_html)
+changed: [testhost] => (item=sites/shop)
+
+TASK [cpanel : Look at the account] ********************************************
+ok: [testhost]
+
+TASK [cpanel : Check the answers] **********************************************
+ok: [testhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [cpanel : What is refused] ************************************************
+ok: [testhost] => (item={'src': 'missing.tar.gz', 'says': 'There is no archive'})
+ok: [testhost] => (item={'src': 'one/index.html', 'says': 'must end in .tar.gz'})
+ok: [testhost] => (item={'src': 'bad.tar.gz', 'says': 'leads out of the folder'})
+ok: [testhost] => (item={'src': 'cut.tar.gz', 'says': 'cannot be used'})
+ok: [testhost] => (item={'src': 'one.tar.gz', 'dest': '../other', 'says': 'a folder inside the home'})
+ok: [testhost] => (item={'src': 'one.tar.gz', 'dest': '/', 'says': 'a folder inside the home'})
+
+TASK [cpanel : Put a folder where a file belongs, so that tar complains while cPanel says all is well] ***
+changed: [testhost]
+
+TASK [cpanel : Deploy over a folder that has the name of a file] ***************
+[ERROR]: Task failed: Module failed: The files were not deployed to sites/locked: tar: ./index.html: Cannot open: File exists
+Origin: /root/ansible_collections/arabyhost/cpanel/tests/output/.tmp/integration/cpanel-m4t95ig9-ÅÑŚÌβŁÈ/tests/integration/targets/cpanel/tasks/deploy_files.yml:121:3
+
+119     mode: "0755"
+120
+121 - name: Deploy over a folder that has the name of a file
+      ^ column 3
+
+fatal: [testhost]: FAILED! => {"backup_file": ".ansible-cpanel/sites_locked-7bde37-20261226-070601.tar.gz", "changed": false, "checksum": "8810c478a07cdeebc923dd7d5b4944ed3f104391d56fb7f3642202c862193bd9", "files": 2, "msg": "The files were not deployed to sites/locked: tar: ./index.html: Cannot open: File exists"}
+...ignoring
+
+TASK [cpanel : Clear the way] **************************************************
+changed: [testhost]
+
+TASK [cpanel : The next run does not believe that the work is done] ************
+changed: [testhost]
+
+TASK [cpanel : Check the answers] **********************************************
+ok: [testhost] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+PLAY RECAP *********************************************************************
+testhost                   : ok=59   changed=24   unreachable=0    failed=0    skipped=0    rescued=0    ignored=3   
+
+WARNING: Reviewing previous 1 warning(s):
+WARNING: Unable to determine context for the following test targets, they will be run on the target host: cpanel
+WARNING: Reviewing previous 1 warning(s):
+WARNING: Unable to determine context for the following test targets, they will be run on the target host: cpanel

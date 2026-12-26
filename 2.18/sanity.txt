@@ -1,0 +1,111 @@
+10.9.0: Pulling from ansible/default-test-container
+f0ca45b704de: Pulling fs layer
+5f30297aa856: Pulling fs layer
+184905ed323e: Pulling fs layer
+08961c92ee91: Pulling fs layer
+30e644f5176e: Pulling fs layer
+0448d0120e3c: Pulling fs layer
+f5f1083b65a3: Pulling fs layer
+168ca345ded2: Pulling fs layer
+9cf9cbb54f37: Pulling fs layer
+e438d24ee158: Pulling fs layer
+ea756d279801: Pulling fs layer
+cf755fb35a81: Pulling fs layer
+2f6316a126f4: Pulling fs layer
+09f837159527: Pulling fs layer
+eda6120e237e: Pulling fs layer
+c94082b1ebac: Pulling fs layer
+78e9ca1d04ec: Pulling fs layer
+2cdd6584f151: Pulling fs layer
+3bcc17263371: Pulling fs layer
+ea756d279801: Download complete
+0448d0120e3c: Download complete
+2cdd6584f151: Download complete
+08961c92ee91: Download complete
+5f30297aa856: Download complete
+30e644f5176e: Download complete
+9cf9cbb54f37: Download complete
+2f6316a126f4: Download complete
+184905ed323e: Download complete
+09f837159527: Download complete
+e438d24ee158: Download complete
+c94082b1ebac: Download complete
+eda6120e237e: Download complete
+cf755fb35a81: Download complete
+f0ca45b704de: Download complete
+168ca345ded2: Download complete
+78e9ca1d04ec: Download complete
+3bcc17263371: Download complete
+30e644f5176e: Pull complete
+eda6120e237e: Pull complete
+f5f1083b65a3: Download complete
+2cdd6584f151: Pull complete
+2f6316a126f4: Pull complete
+e438d24ee158: Pull complete
+f5f1083b65a3: Pull complete
+3bcc17263371: Pull complete
+5f30297aa856: Pull complete
+78e9ca1d04ec: Pull complete
+08961c92ee91: Pull complete
+184905ed323e: Pull complete
+09f837159527: Pull complete
+c94082b1ebac: Pull complete
+cf755fb35a81: Pull complete
+ea756d279801: Pull complete
+0448d0120e3c: Pull complete
+9cf9cbb54f37: Pull complete
+168ca345ded2: Pull complete
+f0ca45b704de: Pull complete
+Digest: sha256:f2f4323ca17d0e188cfe162f87c3e3ff6af8825db087dd5401ed99696ab6998f
+Status: Downloaded newer image for quay.io/ansible/default-test-container:10.9.0
+quay.io/ansible/default-test-container:10.9.0
+3.1.0: Pulling from ansible/ansible-test-utility-container
+b6423144d37c: Pulling fs layer
+d25f557d7f31: Pulling fs layer
+87eedc658021: Pulling fs layer
+b6423144d37c: Download complete
+d25f557d7f31: Download complete
+87eedc658021: Download complete
+d25f557d7f31: Pull complete
+87eedc658021: Pull complete
+b6423144d37c: Pull complete
+Digest: sha256:c5218080a4b7a15ea858f09960d400a9e609fe1a535a5b89ad0c552625c26129
+Status: Downloaded newer image for quay.io/ansible/ansible-test-utility-container:3.1.0
+quay.io/ansible/ansible-test-utility-container:3.1.0
+Starting new "ansible-test-controller-xpoFvfbL" container.
+Adding "ansible-test-controller-xpoFvfbL" to container database.
+Bootstrapping Python 3.13 at: /usr/bin/python3.13
+Running sanity test "action-plugin-docs"
+Running sanity test "ansible-doc"
+Running sanity test "changelog"
+Running sanity test "compile" on Python 3.8
+Running sanity test "compile" on Python 3.9
+Running sanity test "compile" on Python 3.10
+Running sanity test "compile" on Python 3.11
+Running sanity test "compile" on Python 3.12
+Running sanity test "compile" on Python 3.13
+Running sanity test "empty-init"
+Running sanity test "ignores"
+Running sanity test "import" on Python 3.8
+Running sanity test "import" on Python 3.9
+Running sanity test "import" on Python 3.10
+Running sanity test "import" on Python 3.11
+Running sanity test "import" on Python 3.12
+Running sanity test "import" on Python 3.13
+Running sanity test "line-endings"
+Running sanity test "no-assert"
+Running sanity test "no-get-exception"
+Running sanity test "no-illegal-filenames"
+Running sanity test "no-smart-quotes"
+Running sanity test "pep8"
+Running sanity test "pslint"
+Running sanity test "pylint"
+Running sanity test "replace-urlopen"
+Running sanity test "runtime-metadata"
+Running sanity test "shebang"
+Running sanity test "shellcheck"
+Running sanity test "symlinks"
+Running sanity test "use-argspec-type-path"
+Running sanity test "use-compat-six"
+Running sanity test "validate-modules"
+Running sanity test "yamllint"

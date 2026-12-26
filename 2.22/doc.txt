@@ -1,0 +1,455 @@
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/ansible/_internal/_ssh/_ssh_agent.py:17: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+> MODULE [1marabyhost.cpanel.deploy_files[0m (/home/runner/work/arabybot-python/arabybot-python/ansible_collections/arabyhost/cpanel/plugins/modules/deploy_files.py)
+
+  Uploads a `tar.gz' or `zip' archive in one request, unpacks it over
+  a folder of the account, such as `public_html', and removes the
+  archive again. It needs neither SSH nor FTP.
+  Before that it packs what the folder holds into an archive in
+  `.ansible-cpanel' in the home of the account, outside the website,
+  so that you can go back.
+  Files that the folder has and the archive lacks stay where they are.
+
+[1mOPTIONS[0m (red indicates it is required):
+
+   [1mapi_token[0m  An API token of the account. Create it in cPanel under
+              [1mSecurity[0m, [1mManage API Tokens[0m.
+              If the option is not set, the value of the environment
+              variable `CPANEL_API_TOKEN' is used.
+        type: str
+
+   backup  Whether to keep a copy of the folder as it was. The copy
+           counts in the disk space of the account.
+        default: true
+        type: bool
+
+   dest    The folder that receives the files, inside the home of the
+           account. It is created when it is missing.
+        default: public_html
+        type: str
+
+   force   Whether to deploy although the same files were deployed
+           last time.
+           Use it when somebody has changed the files on the server in
+           the meantime, because the module does not look at them.
+        default: false
+        type: bool
+
+   [1mhost[0m    The server's own name, the one in the address of your
+           cPanel.
+           Do not use a website that stands behind Cloudflare or
+           another proxy, because it does not answer on the port of
+           cPanel.
+        type: str
+
+   keep_backups  How many of these copies to keep for each folder.
+                 Older ones are deleted. Files that this module did
+                 not make are never touched.
+        default: 3
+        type: int
+
+   port    The port of cPanel.
+        default: 2083
+        type: int
+
+   [1msrc[0m     The archive, on the host that runs the module. Its name
+           ends in `.tar.gz', `.tgz' or `.zip'.
+           Its paths count from `dest'. An archive with `index.html'
+           at its top puts that file directly in `dest'.
+        type: path
+
+   timeout  Time to wait for each answer, in seconds. Packing and
+            unpacking a large site takes a while.
+        default: 300
+        type: int
+
+   [1musername[0m  The cPanel username.
+        type: str
+
+   validate_certs  Whether to check the certificate of the server. The
+                   token can do everything that the account can do, so
+                   switch this off only for a test.
+        default: true
+        type: bool
+
+[1mATTRIBUTES:[0m
+
+        [4mcheck_mode:[0m
+        description: Can run in `check_mode' and return changed status prediction without
+          modifying the target.
+        support: full
+
+        [4mdiff_mode:[0m
+        description: Will return details on what has changed when in diff mode.
+        support: none
+
+[1mNOTES:[0m
+      * The files are replaced one after the other, so a visitor
+        can meet old and new files for a moment.
+      * To go back, unpack the copy with the File Manager of
+        cPanel in the folder above `dest'.
+      * The module runs on the host of the task and talks to
+        cPanel over HTTPS. Use `connection=local' or
+        `delegate_to=localhost', as nothing can be installed on
+        a shared hosting account.
+      * This collection is not affiliated with cPanel, L.L.C.
+
+[1mAUTHOR[0m: ArabyHost (@arabyhost)
+
+[1mEXAMPLES:[0m
+- name: Pack the site that was built here
+  ansible.builtin.command: tar -czf /tmp/site.tar.gz -C dist .
+  changed_when: false
+  check_mode: false
+  delegate_to: localhost
+
+- name: Put it online
+  arabyhost.cpanel.deploy_files:
+    host: server.example.net
+    username: demo
+    api_token: "{{ cpanel_token }}"
+    src: /tmp/site.tar.gz
+  delegate_to: localhost
+  register: deploy
+
+- name: Say where the old site is
+  ansible.builtin.debug:
+    msg: "The site as it was: {{ deploy.backup_file }}"
+  when: deploy.backup_file | default(none)
+
+[1mRETURN VALUES:[0m
+
+   backup_file  The copy of the folder as it was, counted from the
+                home of the account.
+        returned: when a copy was made
+        sample: .ansible-cpanel/public_html-20261226-140300.tar.gz
+        type: str
+
+   checksum  SHA-256 of the paths, the modes and the contents in the
+             archive. It stays the same when the same files are packed
+             again at another time.
+        returned: success
+        sample: 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08
+        type: str
+
+   files   How many files the archive holds.
+        returned: success
+        sample: 128
+        type: int
+
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/ansible/_internal/_ssh/_ssh_agent.py:17: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+> MODULE [1marabyhost.cpanel.dns_record[0m (/home/runner/work/arabybot-python/arabybot-python/ansible_collections/arabyhost/cpanel/plugins/modules/dns_record.py)
+
+  Adds, changes and removes records in a DNS zone that a cPanel
+  hosting account edits in its Zone Editor.
+  It changes records only on the nameservers of the hosting company.
+  When the domain uses the nameservers of another company, such as
+  Cloudflare, nobody sees these records.
+
+[1mOPTIONS[0m (red indicates it is required):
+
+   [1mapi_token[0m  An API token of the account. Create it in cPanel under
+              [1mSecurity[0m, [1mManage API Tokens[0m.
+              If the option is not set, the value of the environment
+              variable `CPANEL_API_TOKEN' is used.
+        type: str
+
+   exclusive  Whether `value' is everything that this name and type
+              may have, so that other values are replaced or removed.
+              It is always so for `CNAME', of which a name can have
+              only one.
+              Take care with `TXT' on the domain itself, where the SPF
+              record and the verifications of other services live.
+        default: false
+        type: bool
+
+   [1mhost[0m    The server's own name, the one in the address of your
+           cPanel.
+           Do not use a website that stands behind Cloudflare or
+           another proxy, because it does not answer on the port of
+           cPanel.
+        type: str
+
+   name    Name of the record. Both `www' and `www.example.com' work,
+           and `@' is the domain itself.
+        default: '@'
+        type: str
+
+   port    The port of cPanel.
+        default: 2083
+        type: int
+
+   state   Whether the records should exist.
+        choices: [present, absent]
+        default: present
+        type: str
+
+   timeout  Time to wait for each answer, in seconds.
+        default: 60
+        type: int
+
+   ttl     Time to live in seconds.
+           Without it, new records get 14400 and existing ones keep
+           what they have.
+        default: null
+        type: int
+
+   [1mtype[0m    Type of the record.
+        choices: [A, AAAA, CAA, CNAME, MX, SRV, TXT]
+        type: str
+
+   [1musername[0m  The cPanel username.
+        type: str
+
+   validate_certs  Whether to check the certificate of the server. The
+                   token can do everything that the account can do, so
+                   switch this off only for a test.
+        default: true
+        type: bool
+
+   value   The values, as they stand in a zone file.
+           `MX' begins with the priority, `SRV' with priority, weight
+           and port, and `CAA' looks like `0 issue "letsencrypt.org"'.
+           Host names are always complete, so the dot at their end may
+           be missing.
+           `TXT' is the plain text without quotes around it. Texts of
+           more than 255 bytes are split for you.
+           Required when `state=present'. Without it, `state=absent'
+           removes every record of this name and type.
+        default: null
+        elements: str
+        type: list
+
+   [1mzone[0m    The domain that has the zone, for example `example.com'. A
+           subdomain is in the zone of its domain.
+        type: str
+
+[1mATTRIBUTES:[0m
+
+        [4mcheck_mode:[0m
+        description: Can run in `check_mode' and return changed status prediction without
+          modifying the target.
+        support: full
+
+        [4mdiff_mode:[0m
+        description: Will return details on what has changed when in diff mode.
+        support: full
+
+[1mNOTES:[0m
+      * cPanel decides separately whether mail of the domain
+        stays on the server. After you point `MX' to another
+        company, look at [1mEmail Routing[0m in cPanel too.
+      * The module runs on the host of the task and talks to
+        cPanel over HTTPS. Use `connection=local' or
+        `delegate_to=localhost', as nothing can be installed on
+        a shared hosting account.
+      * This collection is not affiliated with cPanel, L.L.C.
+
+[1mAUTHOR[0m: ArabyHost (@arabyhost)
+
+[1mEXAMPLES:[0m
+- name: Point shop.example.com to its server, and to nothing else
+  arabyhost.cpanel.dns_record:
+    host: server.example.net
+    username: demo
+    api_token: "{{ cpanel_token }}"
+    zone: example.com
+    name: shop
+    type: A
+    value: 203.0.113.10
+    exclusive: true
+  delegate_to: localhost
+
+- name: Add a verification beside the other TXT records of the domain
+  arabyhost.cpanel.dns_record:
+    host: server.example.net
+    username: demo
+    api_token: "{{ cpanel_token }}"
+    zone: example.com
+    type: TXT
+    value: google-site-verification=abc123
+  delegate_to: localhost
+
+- name: Receive mail at Google Workspace, and no longer on this server
+  arabyhost.cpanel.dns_record:
+    host: server.example.net
+    username: demo
+    api_token: "{{ cpanel_token }}"
+    zone: example.com
+    type: MX
+    value: 1 smtp.google.com
+    exclusive: true
+  delegate_to: localhost
+
+- name: Several records, with the account written once
+  module_defaults:
+    group/arabyhost.cpanel.cpanel:
+      host: server.example.net
+      username: demo
+      api_token: "{{ cpanel_token }}"
+  delegate_to: localhost
+  block:
+    - name: Only Let's Encrypt may issue certificates
+      arabyhost.cpanel.dns_record:
+        zone: example.com
+        type: CAA
+        value: 0 issue "letsencrypt.org"
+        exclusive: true
+
+    - name: The old campaign is over
+      arabyhost.cpanel.dns_record:
+        zone: example.com
+        name: summer
+        type: CNAME
+        state: absent
+
+[1mRETURN VALUES:[0m
+
+   records  The records of this name and type after the task.
+        elements: dict
+        returned: success
+        type: list
+        contains:
+
+           name  Full name of the record.
+          sample: shop.example.com
+          type: str
+
+           ttl  Time to live in seconds.
+          sample: 14400
+          type: int
+
+           type  Type of the record.
+          sample: A
+          type: str
+
+           value  The value, as it stands in a zone file.
+          sample: 203.0.113.10
+          type: str
+
+/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/ansible/_internal/_ssh/_ssh_agent.py:17: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+  from cryptography.hazmat.primitives.asymmetric.dsa import (
+> MODULE [1marabyhost.cpanel.ssl_info[0m (/home/runner/work/arabybot-python/arabybot-python/ansible_collections/arabyhost/cpanel/plugins/modules/ssl_info.py)
+
+  Lists the websites of a cPanel account that have a certificate, with
+  the day it expires and who issued it.
+  It asks cPanel which certificates are installed and does not open
+  the websites, so it also sees those that are not reachable from
+  outside.
+
+[1mOPTIONS[0m (red indicates it is required):
+
+   [1mapi_token[0m  An API token of the account. Create it in cPanel under
+              [1mSecurity[0m, [1mManage API Tokens[0m.
+              If the option is not set, the value of the environment
+              variable `CPANEL_API_TOKEN' is used.
+        type: str
+
+   expiring_within  Return only the certificates that expire within
+                    this number of days, and those that have expired.
+                    AutoSSL usually renews a certificate well before
+                    its last two weeks, so `14' finds what is stuck.
+        default: null
+        type: int
+
+   [1mhost[0m    The server's own name, the one in the address of your
+           cPanel.
+           Do not use a website that stands behind Cloudflare or
+           another proxy, because it does not answer on the port of
+           cPanel.
+        type: str
+
+   port    The port of cPanel.
+        default: 2083
+        type: int
+
+   timeout  Time to wait for each answer, in seconds.
+        default: 60
+        type: int
+
+   [1musername[0m  The cPanel username.
+        type: str
+
+   validate_certs  Whether to check the certificate of the server. The
+                   token can do everything that the account can do, so
+                   switch this off only for a test.
+        default: true
+        type: bool
+
+[1mATTRIBUTES:[0m
+
+        [4mcheck_mode:[0m
+        description: Can run in `check_mode' and return changed status prediction without
+          modifying the target.
+        support: full
+
+        [4mdiff_mode:[0m
+        description: Will return details on what has changed when in diff mode.
+        support: none
+
+[1mNOTES:[0m
+      * The module runs on the host of the task and talks to
+        cPanel over HTTPS. Use `connection=local' or
+        `delegate_to=localhost', as nothing can be installed on
+        a shared hosting account.
+      * This collection is not affiliated with cPanel, L.L.C.
+
+[1mAUTHOR[0m: ArabyHost (@arabyhost)
+
+[1mEXAMPLES:[0m
+- name: Look for certificates that nobody renewed
+  arabyhost.cpanel.ssl_info:
+    host: server.example.net
+    username: demo
+    api_token: "{{ cpanel_token }}"
+    expiring_within: 14
+  delegate_to: localhost
+  register: ssl
+
+- name: Fail when there is one
+  ansible.builtin.assert:
+    that: ssl.certificates | length == 0
+    fail_msg: "{{ ssl.certificates | map(attribute='name') | join(', ') }}"
+
+[1mRETURN VALUES:[0m
+
+   certificates  The websites with a certificate, the one that expires
+                 first at the top.
+        elements: dict
+        returned: success
+        type: list
+        contains:
+
+           autossl  Whether AutoSSL installed the certificate and
+                    renews it.
+          sample: true
+          type: bool
+
+           days_left  Full days until then. The number is negative
+                      when the certificate has expired.
+          sample: 59
+          type: int
+
+           domains  The names that the certificate covers.
+          elements: str
+          sample: [example.com, www.example.com]
+          type: list
+
+           issuer  Who issued the certificate.
+          sample: Let's Encrypt
+          type: str
+
+           name  Name of the website.
+          sample: example.com
+          type: str
+
+           not_after  When the certificate expires, in UTC.
+          sample: '2027-02-23T13:31:49Z'
+          type: str
+
+           self_signed  Whether the server signed the certificate
+                        itself, so that browsers warn about it.
+          sample: false
+          type: bool
+
