@@ -25,6 +25,21 @@ class ShopDomain(CustomerDomain):
     shop = models.ForeignKey(Shop, on_delete=models.CASCADE)
 ```
 
+The shops of the tutorial have no owner, and the new field needs one. In a practice project the simplest way is to begin again with an empty
+database:
+
+```console
+$ rm db.sqlite3 shops/migrations/0001_initial.py
+$ python manage.py makemigrations shops
+Migrations for 'shops':
+  shops/migrations/0001_initial.py
+    + Create model Shop
+    + Create model ShopDomain
+```
+
+Then `python manage.py migrate`.
+
+% run: python manage.py migrate > /dev/null
 ## The form
 
 ```{code-block} python

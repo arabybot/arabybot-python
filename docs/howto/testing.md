@@ -72,7 +72,6 @@ class ConnectTest(TestCase):
 ```
 
 ```console
-$ python manage.py makemigrations shops --name owner --noinput > /dev/null
 $ python manage.py test
 Found 4 test(s).
 Creating test database for alias 'default'...
