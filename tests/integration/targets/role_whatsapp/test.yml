@@ -30,7 +30,7 @@
           - sent[0].reference != sent[1].reference
           - "'from' not in sent[0]"
           - whatsapp_result | map(attribute='sent') == [true, true]
-          - whatsapp_result | map(attribute='id') == [1, 2]
+          - whatsapp_result | map(attribute='id') == ['1', '2']
       when: not ansible_check_mode
 
     - name: Send with a reference, twice

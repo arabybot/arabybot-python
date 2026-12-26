@@ -52,7 +52,7 @@
     whatsapp__one:
       phone: "{{ whatsapp__item.whatsapp__phone }}"
       sent: "{{ whatsapp__item.status | default(0) in [200, 202] and whatsapp__answer.success | default(false) }}"
-      id: "{{ whatsapp__answer.id | default('') }}"
+      id: "{{ whatsapp__answer.id | default('') | string }}"
       status: "{{ whatsapp__answer.status | default('') }}"
       error: >-
         {{
