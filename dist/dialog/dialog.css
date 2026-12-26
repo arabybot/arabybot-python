@@ -1,6 +1,8 @@
+/* Joplin makes the dialog as wide as this element, which is only as wide as the dialog unless told otherwise */
+#joplin-plugin-content { width: max-content; }
 .domain-expiry {
   box-sizing: border-box;
-  width: 600px; /* Joplin fits the dialog to this. Units of the window would be those of the dialog itself */
+  width: 600px; /* units of the window would be those of the dialog itself */
   padding: 4px 2px;
   line-height: 1.55;
   color: var(--joplin-color);

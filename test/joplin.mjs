@@ -68,6 +68,11 @@ const frameWith = (joplin, selector) => until(selector, async () => {
   return null;
 });
 const press = (joplin, text) => joplin.main.locator('dialog button, .modal-dialog button, .dialog-modal-layer button, button').filter({ hasText: new RegExp(`^${text}$`) }).last().click();
+// Joplin gives the frame its size a moment after the content is there
+const whole = frame => until('a dialog as wide as what is in it', () => frame.evaluate(() => {
+  const content = document.querySelector('.domain-expiry').getBoundingClientRect();
+  return content.width >= 400 && content.left >= 0 && content.right <= innerWidth + 1 && content.bottom <= innerHeight + 1;
+}));
 const rowsOf = frame => frame.locator('tbody tr').evaluateAll(rows => rows.map(row => [...row.cells].map(cell => cell.innerText.replace(/\s+/g, ' ').trim())));
 const FIELDS = ['id', 'title', 'body', 'is_todo', 'todo_due', 'todo_completed', 'updated_time'];
 const notesOf = async joplin => Object.fromEntries((await joplin.get(['folders', joplin.folder.id, 'notes'], { fields: FIELDS })).items.map(note => [note.title, note]));
@@ -83,9 +88,11 @@ async function add(joplin, text, button) {
 await run('english', 'en_GB', async joplin => {
   const { form, done } = await add(joplin, 'https://www.example.com/cart\nexample.org\nshop.co.uk\nlost.com\nnobody.com\nexample.com.eg', 'Add');
   assert.equal(await form.evaluate(() => document.activeElement.id), 'domains');
+  await whole(form);
   await joplin.main.screenshot({ path: path.join(pictures, 'add.png') });
   const table = await done();
-  await wait(600);
+  await whole(table);
+  await wait(5500); // the short message at the bottom goes away
   await joplin.main.screenshot({ path: path.join(pictures, 'result.png') });
   const rows = await rowsOf(table);
   console.log(`# ${JSON.stringify(rows)}`);
@@ -168,7 +175,7 @@ await run('english', 'en_GB', async joplin => {
   await command(joplin, 'domainExpiry.check');
   const message = await frameWith(joplin, '.domain-expiry.message');
   assert.match(await message.locator('.message').innerText(), /^No registry could be reached/);
-  await wait(400);
+  await whole(message);
   await joplin.main.screenshot({ path: path.join(pictures, 'offline.png') });
   await press(joplin, 'Close');
   assert.deepEqual(await notesOf(joplin), before);
@@ -179,10 +186,12 @@ await run('arabic', 'ar', async joplin => {
   world['example.org'] = domain(12);
   const { form, done } = await add(joplin, 'example.com\nexample.org\nمثال.com\nlost.com', 'إضافة');
   assert.equal(await form.locator('form').getAttribute('dir'), 'rtl');
+  await whole(form);
   await joplin.main.screenshot({ path: path.join(pictures, 'add-arabic.png') });
   const table = await done();
   assert.equal((await rowsOf(table)).length, 4);
-  await wait(600);
+  await whole(table);
+  await wait(5500);
   await joplin.main.screenshot({ path: path.join(pictures, 'result-arabic.png') });
   await press(joplin, 'إغلاق');
   assert.ok((await notesOf(joplin))['مثال.com'].todo_due > Date.now());
@@ -194,7 +203,7 @@ await run('arabic', 'ar', async joplin => {
   many.forEach((name, i) => { world[name] = domain(20 + i * 9); });
   const long = await (await add(joplin, many.join('\n'), 'إضافة')).done();
   assert.equal((await rowsOf(long)).length, 40);
-  await wait(600);
+  await whole(long);
   await joplin.main.screenshot({ path: path.join(pictures, 'many.png') });
   await press(joplin, 'إغلاق');
   assert.equal(Object.keys(await notesOf(joplin)).length, 44);
