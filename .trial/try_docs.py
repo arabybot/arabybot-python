@@ -12,6 +12,7 @@
     % python: command       starts the interpreter of the page with it (default: python)
     % fresh                 empties the work folder
     % skip: reason          the next block is not run
+    % line: file 9 10       the next block is the new line 9 of the file, and line 10 goes
 Writes a copy of the pages with the real answers next to the work folder, for the ones that differ.
 """
 import json
@@ -64,6 +65,7 @@ class Page:
         self.name, self.work, self.cwd = name, work, work
         self.children, self.python, self.command = [], None, [sys.executable, "-u", "-c", CHILD]
         self.failed = self.ran = 0
+        self.line = None
         self.env = {**os.environ, "PYTHONUNBUFFERED": "1", "NO_COLOR": "1", "TERM": "dumb", "COLUMNS": "120"}
 
     def shell(self, command):
@@ -114,6 +116,8 @@ class Page:
             self.cwd = self.work
         elif word == "stop":
             self.stop()
+        elif word == "line":
+            self.line = rest.split()
         elif word == "skip":
             return "skip"
         return None
@@ -227,6 +231,15 @@ class Page:
             if skip:
                 out += block
                 skip = False
+            elif self.line:
+                path, number, *gone = self.line
+                path, self.line = os.path.join(self.cwd, path), None
+                text = open(path, encoding="utf-8").read().split("\n")
+                text[int(number) - 1] = "\n".join(block)
+                text = [t for n, t in enumerate(text, 1) if str(n) not in gone]
+                open(path, "w", encoding="utf-8").write("\n".join(text))
+                print("line  %s: %s" % (self.name, number))
+                out += block
             elif info in ("console", "{code-block} console"):
                 out += self.console(block)
             elif info in ("shell", "{code-block} shell"):

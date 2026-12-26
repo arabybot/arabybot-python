@@ -69,14 +69,15 @@ the middleware reads.
 % run: caddy adapt > /dev/null
 ## Try it on your own computer
 
-`example.com` is not yours, so no authority gives you a certificate for it. Add `local_certs` to the first block, and Caddy signs them
-itself:
+`example.com` is not yours, so no authority gives you a certificate for it. Add two lines to the first block. With
+`local_certs` Caddy signs them itself, and with `skip_install_trust` it leaves the list of trusted authorities of your computer alone:
 
-% run: sed -i '0,/^{/s//{\n\tlocal_certs/' Caddyfile
+% run: sed -i '0,/^{/s//{\n\tlocal_certs\n\tskip_install_trust/' Caddyfile
 % skip: written above
 ```caddyfile
 {
 	local_certs
+	skip_install_trust
 	on_demand_tls {
 		ask http://localhost:8000/caddy/ask
 	}
@@ -97,7 +98,7 @@ curl ended with 35
 
 ## On a real server
 
-- Take `local_certs` out again.
+- Take the two lines out again.
 - Ports 80 and 443 have to be open, because the certificate authority visits your server.
 - `caddy/ask` can be open to everybody. All it tells is whether a domain is connected.
 - Let a customer's domain connect before you print its `https://` address anywhere. The first visit creates the certificate, which takes
