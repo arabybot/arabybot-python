@@ -178,7 +178,7 @@ function table(rows, words) {
   <tbody>${sorted.map(({ name, answer, note }) => {
     const left = answer.expires ? daysLeft(answer.expires, now) : null;
     const more = [note, words.states[answer.status]].filter(Boolean).map(text => `<small>${safe(text)}</small>`).join('');
-    return `<tr${left !== null && left <= 30 ? ' class="soon"' : ''}><td><bdi>${safe(name)}</bdi>${more}</td><td>${answer.expires ? safe(day(answer.expires, words)) : '–'}</td><td>${left === null ? '–' : left}</td></tr>`;
+    return `<tr${left !== null && left <= 30 ? ' class="soon"' : ''}><td><bdi>${safe(name)}</bdi>${more}</td><td>${answer.expires ? safe(day(answer.expires, words)) : '–'}</td><td>${left === null ? '–' : `<bdi dir="ltr">${left}</bdi>`}</td></tr>`;
   }).join('')}</tbody>
 </table></div></div>`;
 }
