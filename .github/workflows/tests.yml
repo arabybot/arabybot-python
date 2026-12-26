@@ -1,0 +1,32 @@
+name: MegaLinter plugin check
+on:
+  push:
+    branches: [infra-mlfinal]
+permissions:
+  contents: write
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+      - uses: actions/setup-node@v6
+        with: {node-version: '24'}
+      - name: Their own check, and a real run with the published package
+        run: |
+          set +e
+          O=$PWD/../out; mkdir -p $O; O=$(cd $O && pwd)
+          U=$(cat url.txt)
+          npx --yes mega-linter-runner@beta --check-plugin "$U" > $O/check.txt 2>&1; echo "check exit $?" >> $O/steps.txt
+          mkdir w; cp good.zone w/; cd w; git init -q .
+          printf 'PLUGINS: [%s]\nENABLE_LINTERS: [DNS_ZONE_CHECK]\nSARIF_infra-mlfinal-reportER: true\nVALIDATE_ALL_CODEBASE: true\n' "$U" > .mega-linter.yml
+          docker run --rm -v "$PWD:/tmp/lint" -e DEFAULT_WORKSPACE=/tmp/lint ghcr.io/oxsecurity/megalinter-ci_light:v10 > $O/good.txt 2>&1; echo "good exit $?" >> $O/steps.txt
+          sudo rm -rf megalinter-reports; cp ../bad.zone .
+          docker run --rm -v "$PWD:/tmp/lint" -e DEFAULT_WORKSPACE=/tmp/lint ghcr.io/oxsecurity/megalinter-ci_light:v10 > $O/bad.txt 2>&1; echo "bad exit $? (1 is right)" >> $O/steps.txt
+          cp megalinter-reports/megalinter-report.sarif $O/ 2>/dev/null; true
+      - name: Report
+        run: |
+          cd ../out && echo "$GITHUB_SHA" > sha && cat steps.txt > sum.txt; cat check.txt >> sum.txt; tail -n 20 bad.txt >> sum.txt; git init -q -b infra-mlfinal-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-mlfinal-report
