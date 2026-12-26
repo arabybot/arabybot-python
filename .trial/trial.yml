@@ -1,0 +1,54 @@
+name: Documentation trial
+on:
+  push:
+    branches: [BRANCH]
+permissions:
+  contents: write
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgresql:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: shop
+      POSTGRES: ${{ job.services.postgresql.id }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.14" }
+      - name: Run what the pages show
+        run: |
+          mkdir -p ../out && echo "$GITHUB_SHA" > ../out/sha
+          export OUT=$(realpath ../out) TRY=$PWD/.trial
+          sudo apt-get install -y sqlite3 postgresql-client > /dev/null 2>&1
+          set +e
+          python -m venv /tmp/venv && . /tmp/venv/bin/activate
+          pip install -q -r docs/requirements.txt . "psycopg[binary]" playwright 2>&1 | tail -3
+          playwright install --with-deps chromium > /dev/null 2>&1
+          (sphinx-build --version; pip list 2>/dev/null | grep -i "django\|sphinx\|myst\|furo"; psql --version; psql -d postgres -Atc "show server_version") > ../out/versions.txt 2>&1
+          sphinx-build -W --keep-going -b html docs ../html > ../out/build.txt 2>&1; echo "exit $?" >> ../out/build.txt
+          sphinx-build -W --keep-going -b linkcheck docs ../links > ../out/links.txt 2>&1; echo "exit $?" >> ../out/links.txt
+          python .trial/try_docs.py docs /tmp/t0/work tutorial.md > ../out/tutorial.txt 2>&1; echo "exit $?" >> ../out/tutorial.txt
+          python .trial/try_docs.py docs /tmp/t1/work howto/admin.md howto/unique.md howto/python.md reference/lookup.md reference/rules.md troubleshooting.md > ../out/sqlite.txt 2>&1; echo "exit $?" >> ../out/sqlite.txt
+          DATABASE=postgresql python .trial/try_docs.py docs /tmp/t2/work howto/admin.md howto/unique.md howto/python.md howto/postgresql-index.md howto/long-texts.md reference/database.md > ../out/postgresql.txt 2>&1; echo "exit $?" >> ../out/postgresql.txt
+          for t in t0 t1 t2; do cp -r /tmp/$t/real ../out/real-$t; done
+          DATABASE=postgresql python .trial/errors.py > ../out/errors.txt 2>&1
+          (cd .. && python -m http.server 8100 -d html > /dev/null 2>&1 &)
+          sleep 2
+          python .trial/shots.py ../out index.html tutorial.html reference/rules.html howto/postgresql-index.html > ../out/shots.txt 2>&1
+          cp -r ../html ../out/html
+          true
+      - name: Report
+        run: |
+          cd ../out && git init -q -b REPORT && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" REPORT
