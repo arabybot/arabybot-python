@@ -63,6 +63,7 @@ return [
         'title' => 'Domain Watch', 'domains' => 'Domains', 'domain' => 'Domain', 'state' => 'State', 'ends' => 'Registration ends', 'certificate' => 'Certificate', 'email' => 'Email', 'details' => 'Details',
         'ok' => 'Good', 'info' => 'Note', 'unknown' => 'No answer yet', 'warn' => 'Look at this', 'bad' => 'Fix now', 'checking' => 'Checking', 'not_published' => 'Not published', 'days_left' => 'Time left: {left}',
         'all_good' => 'Your domains are fine', 'all_good_text' => 'Nothing needs your attention today.', 'some_bad' => 'Something needs fixing', 'some_warn' => 'Something to look at', 'open' => 'Open {name}',
+        'add_first' => 'Watch a domain you own',
         'add' => 'Watch another domain', 'add_text' => 'A name you own that is not connected to this store, such as another ending of your brand.', 'add_label' => 'Domain name', 'add_button' => 'Add', 'remove' => 'Stop watching', 'removed' => 'Removed',
         'alerts' => 'Email alerts', 'alerts_text' => 'You get a message 30, 14, 7, 3 and 1 days before a domain ends, and when something breaks or changes.', 'alerts_on' => 'Send alerts', 'alerts_to' => 'Send to', 'save' => 'Save', 'saved' => 'Saved',
         'confirm_sent' => 'We sent a message to {email}. Alerts start when you press the button in it.', 'alerts_started' => 'Alerts are on. A first message is on its way.',

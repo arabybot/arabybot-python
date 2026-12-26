@@ -245,7 +245,7 @@ final class Checks
         $dmarc = array_values(preg_grep('/^v=DMARC1\s*(?:;|$)/i', $this->texts('_dmarc.'.$registered)));
         $policy = count($dmarc) === 1 && preg_match('/;\s*p\s*=\s*(none|quarantine|reject)\s*(?:;|$)/i', $dmarc[0], $m) ? strtolower($m[1]) : null;
         $found[] = match (true) {
-            $dmarc === [] => self::finding($inStore ? 'dmarc_none_store' : 'dmarc_none', 'warn', ['name' => $registered], [['TXT', '_dmarc', 'v=DMARC1; p=none;']]),
+            $dmarc === [] => self::finding($inStore ? 'dmarc_none_store' : 'dmarc_none', $inStore || $mx !== [] || $spf !== [] ? 'warn' : 'info', ['name' => $registered], [['TXT', '_dmarc', 'v=DMARC1; p=none;']]),
             count($dmarc) > 1 => self::finding('dmarc_two', 'bad', ['name' => $registered, 'n' => count($dmarc)]),
             $policy === null => self::finding('dmarc_broken', 'bad', ['name' => $registered, 'text' => mb_strimwidth($dmarc[0], 0, 120, '…', 'UTF-8')], [['TXT', '_dmarc', 'v=DMARC1; p=none;']]),
             $policy === 'none' => self::finding('dmarc_watch', 'ok', ['name' => $registered]),

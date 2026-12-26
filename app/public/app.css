@@ -1,7 +1,7 @@
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; }
 .name { unicode-bidi: isolate; }
-code { font: 0.8125rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; unicode-bidi: isolate; }
+code { font: 0.8125rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; unicode-bidi: isolate; width: fit-content; }
 
 /* The two pages people reach from a message, outside Shopify admin. */
 body.small { min-height: 100vh; display: grid; place-items: center; background: #f1f1f1; color: #303030; font: 1rem/1.6 -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; }

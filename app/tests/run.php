@@ -244,7 +244,7 @@ $is([$status, $data['domain']['result']['level'], count($data['domain']['result'
 $is($call('look', ['name' => 'stranger.com'])[0], 404, 'only names on the list');
 $is([$call('add', ['name' => 'no'])[1]['error'], $call('add', ['name' => 'shop.com'])[1]['error'], $call('add', ['name' => 'x.myshopify.com'])[1]['error']], ['bad_name', 'have', 'bad_name'], 'what cannot be added');
 $is($call('add', ['name' => 'https://Shop.EG/'])[1]['name'], 'shop.eg', 'adding a name');
-$is($call('date', ['name' => 'shop.eg', 'date' => '2027-02-31'])[0], 422, 'a day that does not exist');
+$is($call('date', ['name' => 'shop.eg', 'date' => '2027-02-31'])[1]['error'], 'bad_date', 'a day that does not exist');
 [, $data] = $call('date', ['name' => 'shop.eg', 'date' => $in(12)]);
 $is([$data['domain']['result']['own'], $data['domain']['result']['days']], [true, 12], 'a date of the owner');
 $is($call('date', ['name' => 'shop.eg', 'date' => ''])[1]['domain']['result']['ends'], null, 'and without it');
@@ -285,6 +285,8 @@ $is([$call('settings', ['alerts' => true, 'email' => 'friend@else.com', 'languag
 $is([$links->read('stop', $links->make('stop', 'a', 'b', time() - 500 * 86400)), $links->read('confirm', '')], [null, null], 'old and empty links');
 $letters->news($store->shop('a.myshopify.com'), W\Words::for('en'), ['shop.com' => [['kind' => 'ends', 'v' => ['name' => 'shop.com', 'date' => '2027-03-01', 'days' => 3]], ['kind' => 'found', 'v' => ['code' => 'store_none', 'level' => 'bad', 'v' => ['name' => 'shop.com']]]]]);
 $is([$letters->sent[4]['subject'], substr_count($letters->sent[4]['plain'], "\n\n")], ['shop.com: please look at this', 3], 'a message with two news');
+$letters->news($store->shop('a.myshopify.com'), W\Words::for('ar'), ['shop.com' => [['kind' => 'found', 'v' => ['code' => 'store_none', 'level' => 'bad', 'v' => ['name' => 'shop.com'], 'records' => [['A', '@', '23.227.38.65']]]]]]);
+$is([str_contains($letters->sent[5]['plain'], '  A  @  23.227.38.65'), str_contains($letters->sent[5]['html'], '>23.227.38.65</td>')], [true, true], 'a message names the records to set');
 $is(str_contains($letters->page(W\Words::for('en'), 'S', ['<b>x</b>'], [], 'B', 'https://x.example/?a=1&b="', null, null), '<b>x</b>'), false, 'nothing gets into a message as markup');
 
 // Messages from Shopify.
@@ -305,6 +307,6 @@ $store->within('a.myshopify.com', 1);
 for ($i = 0; $i < 150; $i++) {
     $store->within('a.myshopify.com', 1);
 }
-$is([$call('look', ['name' => 'shop.com'])[0], $call('look', ['name' => 'shop.com'])[1]['error']], [429, 'often'], 'a shop that asks too often');
+$is([$call('look', ['name' => 'shop.com'])[0], $call('look', ['name' => 'shop.com'])[1]['error']], [200, 'often'], 'a shop that asks too often');
 
 echo "$passed checks passed\n";

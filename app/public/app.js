@@ -43,7 +43,7 @@
     } catch {
       /* An answer that is not JSON counts as a failure below. */
     }
-    if (!answer.ok) throw Object.assign(new Error(data.error || 'failed'), { code: ui[data.error] ? data.error : 'failed' });
+    if (!answer.ok || data.error) throw Object.assign(new Error(data.error || 'failed'), { code: ui[data.error] ? data.error : 'failed' });
     return data;
   };
 
@@ -126,10 +126,10 @@
       { heading: level === 'bad' ? ui.some_bad : ui.some_warn },
       h(
         's-stack',
-        { gap: 'small' },
+        { gap: 'base' },
         list.map((one) => {
           const first = one.result.groups.flatMap((group) => group.findings).sort((a, b) => RANK[b.level] - RANK[a.level])[0];
-          return h('s-stack', { direction: 'inline', gap: 'small', alignItems: 'center' }, badge(first.level), h('s-text', {}, first.title), h('s-link', { href: '/domain?name=' + encodeURIComponent(one.name) }, ltr(one.shown)));
+          return h('s-stack', { direction: 'inline', gap: 'small-300 small', alignItems: 'center' }, badge(first.level), h('s-link', { href: '/domain?name=' + encodeURIComponent(one.name) }, ltr(one.shown)), h('s-text', {}, first.title));
         }),
       ),
     );
@@ -196,7 +196,7 @@
     };
     button.addEventListener('click', add);
     field.addEventListener('keydown', (event) => event.key === 'Enter' && add());
-    return h('s-section', { heading: ui.add }, h('s-stack', { gap: 'base' }, field, h('s-stack', { direction: 'inline' }, button)));
+    return h('s-section', { heading: state.domains.length ? ui.add : ui.add_first }, h('s-stack', { gap: 'base' }, field, h('s-stack', { direction: 'inline' }, button)));
   };
 
   const alertsCard = () => {
@@ -235,21 +235,24 @@
     }
   };
 
-  const record = ([type, name, value]) =>
-    h(
-      's-box',
-      { padding: 'small', background: 'subdued', borderRadius: 'base' },
+  const record = ([type, name, value]) => {
+    const part = (label, text) => h('s-stack', { gap: 'small-400' }, h('s-text', { color: 'subdued' }, label), h('code', { dir: 'ltr' }, text));
+    return h(
+      's-query-container',
+      {},
       h(
-        's-grid',
-        { gridTemplateColumns: '@container (inline-size <= 480px) 1fr, auto auto 1fr auto', gap: 'base', alignItems: 'center' },
-        ...[
-          [ui.record_type, type],
-          [ui.record_name, name],
-          [ui.record_value, value],
-        ].map(([label, text]) => h('s-stack', { gap: 'small-400' }, h('s-text', { color: 'subdued' }, label), h('code', { dir: 'ltr' }, text))),
-        h('s-button', { icon: 'clipboard', accessibilityLabel: ui.copy + ' ' + value, onclick: () => copy(value) }, ui.copy),
+        's-box',
+        { padding: 'small', background: 'subdued', borderRadius: 'base' },
+        h(
+          's-grid',
+          { gridTemplateColumns: '@container (inline-size > 460px) auto 1fr auto, 1fr', gap: 'small base', alignItems: 'center' },
+          h('s-stack', { direction: 'inline', gap: 'base' }, part(ui.record_type, type), part(ui.record_name, name)),
+          part(ui.record_value, value),
+          h('s-stack', { direction: 'inline' }, h('s-button', { icon: 'clipboard', accessibilityLabel: ui.copy + ' ' + value, onclick: () => copy(value) }, ui.copy)),
+        ),
       ),
     );
+  };
 
   const finding = (one) =>
     h('s-stack', { gap: 'small' }, h('s-stack', { direction: 'inline', gap: 'small', alignItems: 'center' }, badge(one.level), h('s-text', { type: 'strong' }, one.title)), h('s-paragraph', {}, one.text), one.records.map(record));
@@ -273,7 +276,7 @@
     return h('s-stack', { gap: 'base' }, field, h('s-stack', { direction: 'inline' }, button));
   };
 
-  const when = (seconds) => new Intl.DateTimeFormat({ ar: 'ar-EG-u-nu-latn', en: 'en-GB', fr: 'fr' }[state.language], { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(seconds * 1000));
+  const when = (seconds) => new Intl.DateTimeFormat({ ar: 'ar-EG-u-nu-latn', en: 'en-GB', fr: 'fr' }[state.language], { dateStyle: 'long', timeStyle: 'short' }).format(new Date(seconds * 1000));
 
   const domain = (one) => {
     const busy = looking.has(one.name);

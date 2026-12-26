@@ -67,6 +67,6 @@ await run('empty-en', { ...D, locale: 'en', host: 'emptyen.myshopify.com', steps
 // The messages and the two pages they lead to.
 const context = await browser.newContext({ viewport: { width: 640, height: 700 }, deviceScaleFactor: 2 }); const page = await context.newPage();
 const out = process.env.TRIAL_OUT; const letters = fs.readdirSync(out).filter((f) => f.startsWith('letter-')).sort();
-for (const f of letters) { const l = JSON.parse(fs.readFileSync(out + '/' + f)); say('--', f, l.to, '|', l.subject); fs.writeFileSync('report/' + f.replace('.json', '.txt'), l.subject + '\n\n' + l.plain); await page.setContent(l.html); await page.screenshot({ path: 'report/' + f.replace('.json', '.png'), fullPage: true });
+for (const f of letters) { const l = JSON.parse(fs.readFileSync(out + '/' + f)); say('--', f, l.to, '|', l.subject); fs.writeFileSync('report/' + f.replace('.json', '.txt'), l.subject + '\n\n' + l.plain); await page.goto('about:blank'); await page.setContent(l.html); await page.screenshot({ path: 'report/' + f.replace('.json', '.png'), fullPage: true });
   if (l.stop) { await page.goto(l.stop); await page.screenshot({ path: 'report/' + f.replace('.json', '-stop.png') }); } }
 await browser.close(); say(bad ? bad + ' FAILED' : 'everything passed');

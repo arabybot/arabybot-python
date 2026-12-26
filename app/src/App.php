@@ -100,6 +100,7 @@ final class App
         return self::json($this->state($shop) + ['suggest' => $row['email'] === '' ? ($this->shopify->emailOf($shop, $token) ?? '') : '']);
     }
 
+    // An answer the person can act on (a wrong name, a full list) is an ordinary answer, 200, with the word for it in "error".
     private function look(string $shop, array $in): array
     {
         $row = $this->own($shop, $in);
@@ -108,7 +109,7 @@ final class App
         }
         if ($row['result'] === null || time() - $row['checked'] > 3600 || (($in['again'] ?? false) === true && time() - $row['checked'] > 20)) {
             if (! $this->store->within($shop, self::LOOKS)) {
-                return $row['result'] === null ? self::json(['error' => 'often'], 429) : self::json(['domain' => $this->domain($shop, $row)]);
+                return $row['result'] === null ? self::json(['error' => 'often']) : self::json(['domain' => $this->domain($shop, $row)]);
             }
             $this->store->result($shop, $row['name'], $this->checks->look($row['name'], (bool) $row['in_store'], $row['own_date']));
         }
@@ -120,13 +121,13 @@ final class App
     {
         $name = Name::clean(self::text($in, 'name'));
         if ($name === null || str_ends_with($name, '.myshopify.com')) {
-            return self::json(['error' => 'bad_name'], 422);
+            return self::json(['error' => 'bad_name']);
         }
         if ($this->store->domain($shop, $name) !== null) {
-            return self::json(['error' => 'have'], 422);
+            return self::json(['error' => 'have']);
         }
         if (! $this->store->add($shop, $name)) {
-            return self::json(['error' => 'full'], 422);
+            return self::json(['error' => 'full']);
         }
 
         return self::json($this->state($shop) + ['name' => $name]);
@@ -145,7 +146,7 @@ final class App
         $date = self::text($in, 'date');
         $time = preg_match('/^\d{4}-\d\d-\d\d$/', $date) ? strtotime($date.' UTC') : false;
         if ($row === null || ($date !== '' && ($time === false || gmdate('Y-m-d', $time) !== $date || $time < time() - 366 * 86400 || $time > time() + 101 * 366 * 86400))) {
-            return self::json(['error' => 'bad_date'], 422);
+            return self::json(['error' => 'bad_date']);
         }
         $this->store->ownDate($shop, $row['name'], $date === '' ? null : $date);
         $this->store->result($shop, $row['name'], $this->checks->look($row['name'], (bool) $row['in_store'], $date === '' ? null : $date));
@@ -161,7 +162,7 @@ final class App
         $on = ($in['alerts'] ?? false) === true;
         $before = $this->store->shop($shop);
         if (($on || $email !== '') && (strlen($email) > 190 || filter_var($email, FILTER_VALIDATE_EMAIL) === false)) {
-            return self::json(['error' => 'bad_email'], 422);
+            return self::json(['error' => 'bad_email']);
         }
         // The address Shopify itself has confirmed for the person at the screen needs no second proof. Any other one does.
         $proven = strcasecmp($email, $before['email']) === 0 && $before['confirmed'] === 1;
@@ -174,7 +175,7 @@ final class App
         $said = 'saved';
         if ($on && ($before['alerts'] !== 1 || strcasecmp($email, $before['email']) !== 0)) {
             if (! $this->store->within('letters:'.$shop, self::LETTERS)) {
-                return self::json(['error' => 'often'] + $this->state($shop), 429);
+                return self::json(['error' => 'often'] + $this->state($shop));
             }
             $proven ? $this->letters->started($now, $this->words($now), $this->store->domains($shop)) : $this->letters->confirm($now, $this->words($now));
             $said = $proven ? 'alerts_started' : 'confirm_sent';
@@ -190,7 +191,7 @@ final class App
             return self::json($this->state($shop));
         }
         if (! $this->store->within('letters:'.$shop, self::LETTERS)) {
-            return self::json(['error' => 'often'], 429);
+            return self::json(['error' => 'often']);
         }
         $this->letters->confirm($row, $this->words($row));
 
