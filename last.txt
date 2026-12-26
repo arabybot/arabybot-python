@@ -1,0 +1,18 @@
+
+Running 13 tests using 2 workers
+
+  ✓   2 tests/demo.spec.ts:11:7 › en light desktop (3.9s)
+  ✓   1 tests/demo.spec.ts:11:7 › en light phone (4.5s)
+  ✓   3 tests/demo.spec.ts:11:7 › en dark desktop (3.6s)
+  ✓   4 tests/demo.spec.ts:11:7 › en dark phone (4.1s)
+  ✓   5 tests/demo.spec.ts:11:7 › ar light desktop (3.4s)
+  ✓   6 tests/demo.spec.ts:11:7 › ar light phone (3.8s)
+  ✓   7 tests/demo.spec.ts:11:7 › ar dark desktop (3.3s)
+  ✓   9 tests/demo.spec.ts:68:1 › the page can be read without JavaScript (141ms)
+  ✓   8 tests/demo.spec.ts:11:7 › ar dark phone (3.8s)
+  ✓  10 tests/states.spec.ts:5:1 › fields work by keyboard, in Arabic (2.5s)
+  ✓  12 tests/states.spec.ts:52:1 › French, and the theme button (910ms)
+  ✓  13 tests/states.spec.ts:63:1 › pictures for sharing (1.3s)
+  ✓  11 tests/states.spec.ts:31:1 › a number is verified from start to end (4.8s)
+
+  13 passed (21.8s)
