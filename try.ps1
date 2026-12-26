@@ -28,7 +28,7 @@ foreach($n in 'ArabyHost_Rack_48x48','ArabyBot_Bubbles_48x48','ArabyHost_Rack_24
   Get-Process WinRAR -ErrorAction SilentlyContinue | Stop-Process -Force
   $p=Start-Process "$W\WinRAR.exe" "`"$PWD\Project.rar`"" -PassThru; Start-Sleep 2; $p.Refresh(); $h=$p.MainWindowHandle
   [void][U]::MoveWindow($h,10,10,1000,520,$true); [void][U]::SetForegroundWindow($h); Start-Sleep -Milliseconds 500
-  Keys '%o'; if($first){ Shot 'menu' }
+  Keys '%n'; if($first){ Shot 'menu' }
   $m=Item '*hemes*'; if($m){ try{ $m.GetCurrentPattern([System.Windows.Automation.ExpandCollapsePattern]::Pattern).Expand() }catch{ $sum+="expand: $($_.Exception.Message)"; $m.SetFocus(); Keys '{RIGHT}' }; Start-Sleep -Milliseconds 600; if($first){ Shot 'menu2' }
     $x=Item "*$title*"; if($x){ try{ $x.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke() }catch{ $sum+="invoke: $($_.Exception.Message)" }; $sum+="$n picked" } else { $sum+="$n NOT in menu" } } else { $sum+="$n no Themes menu" }
   Start-Sleep 1; Shot "$n-3-archive" $h
