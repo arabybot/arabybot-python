@@ -53,6 +53,7 @@ ends with an error, because the function is not known there:
 % run: bash $TRY/sqlite_index.sh
 ```console
 $ sqlite3 catalog.sqlite3 "INSERT INTO category (name) VALUES ('كتب')"
+Error: in prepare, unknown function: django_arabic_normalize()
 ...
 ```
 

@@ -2,12 +2,16 @@
 
 You need Python 3.10 or newer, Django 5.2, 6.0 or 6.1, and PostgreSQL 14 or newer or SQLite.
 
+% fresh
 ```{literalinclude} pip-install.txt
 :language: shell
 ```
 
 Add the app to your settings. Its place in the list does not matter.
 
+% run: bash $TRY/new_project.sh shop people
+% cd: shop
+% skip: the trial project has it already
 ```python
 INSTALLED_APPS = [
     # ...
@@ -27,12 +31,14 @@ Django teaches the function to each connection.
 
 ## Check that it works
 
-```shell
-python manage.py shell -c "from arabic_search import normalize; print(normalize('أحْمَد'))"
+```console
+$ python manage.py shell -v 0 -c "from arabic_search import normalize; print(normalize('أحْمَد'))"
+احمد
 ```
 
-It prints `احمد`. In a query, use any text field of yours:
+In a query, use any text field of yours:
 
+% skip: a fragment
 ```python
 Customer.objects.filter(name__arabic__contains="احمد")
 ```

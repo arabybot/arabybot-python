@@ -60,7 +60,7 @@ $ python manage.py migrate people
 Operations to perform:
   Apply all migrations: people
 Running migrations:
-...
+  Applying arabic_search.0001_initial... OK
   Applying people.0001_initial... OK
 ```
 
@@ -86,9 +86,10 @@ operation then finds it there.
 >>> search.count()
 1
 >>> print(search.explain())
-Bitmap Heap Scan on people_person ...
-  Recheck Cond: ...
-  ->  Bitmap Index Scan on person_name_arabic ...
+Bitmap Heap Scan on people_person  (cost=...)
+  Recheck Cond: (django_arabic_normalize((name)::text) ~~ '%اسامه%'::text)
+  ->  Bitmap Index Scan on person_name_arabic  (cost=...)
+        Index Cond: (django_arabic_normalize((name)::text) ~~ '%اسامه%'::text)
 ```
 
 `Bitmap Index Scan on person_name_arabic` is the line to look for. With `Seq Scan` the whole table was read. The reason is usually one of

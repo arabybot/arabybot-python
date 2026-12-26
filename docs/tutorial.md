@@ -64,6 +64,12 @@ Migrations for 'people':
     + Create model Person
 $ python manage.py migrate
 Operations to perform:
+  Apply all migrations: admin, arabic_search, auth, contenttypes, people, sessions
+Running migrations:
+...
+  Applying arabic_search.0001_initial... OK
+...
+  Applying people.0001_initial... OK
 ...
 ```
 
@@ -171,8 +177,10 @@ python manage.py runserver
 Open <http://127.0.0.1:8000/> and type `احمد`, or ask from a second terminal:
 
 ```console
-$ curl -s --get --data-urlencode "q=احمد" http://127.0.0.1:8000/
-...
+$ curl -s --get --data-urlencode "q=احمد" http://127.0.0.1:8000/ | grep "<li"
+  <li dir="auto">أحمد علي <bdi>0100 000 0001</bdi></li>
+  <li dir="auto">احمد على <bdi>0100 000 0002</bdi></li>
+  <li dir="auto">أحْمَد عليّ <bdi>0100 000 0003</bdi></li>
 ```
 
 ## 5. The admin

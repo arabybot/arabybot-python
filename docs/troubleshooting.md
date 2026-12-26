@@ -21,7 +21,7 @@ PostgreSQL does not have the function. There are three usual reasons:
 
 If the migration ran and the message stays, the function is in a schema that is not in the connection's `search_path`.
 
-## `no such function: django_arabic_normalize`
+## `no such function: django_arabic_normalize`, or `unknown function`
 
 This is SQLite, and the connection was not opened by Django. The `sqlite3` program and Python's `sqlite3` module do not know the function.
 See [SQLite](reference/database.md#sqlite).

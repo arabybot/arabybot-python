@@ -35,6 +35,8 @@ html_title = "django-arabic-search"
 linkcheck_ignore = [r"http://127\.0\.0\.1"]
 
 html_baseurl = os.environ.get("READTHEDOCS_CANONICAL_URL", "")
+html_static_path = ["_static"]
+html_css_files = ["bidi.css"]
 html_show_sourcelink = False
 html_theme_options = {
     "source_repository": "https://github.com/arabybot/django-arabic-search/",

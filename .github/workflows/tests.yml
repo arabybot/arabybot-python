@@ -38,14 +38,14 @@ jobs:
           (sphinx-build --version; pip list 2>/dev/null | grep -i "django\|sphinx\|myst\|furo"; psql --version; psql -d postgres -Atc "show server_version") > ../out/versions.txt 2>&1
           sphinx-build -W --keep-going -b html docs ../html > ../out/build.txt 2>&1; echo "exit $?" >> ../out/build.txt
           sphinx-build -W --keep-going -b linkcheck docs ../links > ../out/links.txt 2>&1; echo "exit $?" >> ../out/links.txt
-          python .trial/try_docs.py docs /tmp/t0/work tutorial.md > ../out/tutorial.txt 2>&1; echo "exit $?" >> ../out/tutorial.txt
+          python .trial/try_docs.py docs /tmp/t0/work tutorial.md install.md > ../out/tutorial.txt 2>&1; echo "exit $?" >> ../out/tutorial.txt
           python .trial/try_docs.py docs /tmp/t1/work howto/admin.md howto/unique.md howto/python.md reference/lookup.md reference/rules.md troubleshooting.md > ../out/sqlite.txt 2>&1; echo "exit $?" >> ../out/sqlite.txt
           DATABASE=postgresql python .trial/try_docs.py docs /tmp/t2/work howto/admin.md howto/unique.md howto/python.md howto/postgresql-index.md howto/long-texts.md reference/database.md > ../out/postgresql.txt 2>&1; echo "exit $?" >> ../out/postgresql.txt
           for t in t0 t1 t2; do cp -r /tmp/$t/real ../out/real-$t; done
           DATABASE=postgresql python .trial/errors.py > ../out/errors.txt 2>&1
           (cd .. && python -m http.server 8100 -d html > /dev/null 2>&1 &)
           sleep 2
-          python .trial/shots.py ../out index.html tutorial.html reference/rules.html howto/postgresql-index.html > ../out/shots.txt 2>&1
+          python .trial/shots.py ../out index.html tutorial.html install.html howto/postgresql-index.html reference/database.html > ../out/shots.txt 2>&1
           cp -r ../html ../out/html
           true
       - name: Report
