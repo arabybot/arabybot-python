@@ -1,0 +1,40 @@
+Unable to find image 'nginx:latest' locally
+latest: Pulling from library/nginx
+5a65bce0453a: Pulling fs layer
+ab565037da21: Pulling fs layer
+147fd8b14fd0: Pulling fs layer
+95e67d9a68c4: Pulling fs layer
+d91fe17b82dc: Pulling fs layer
+220eb3f9e8fb: Pulling fs layer
+c87a3ba02c07: Pulling fs layer
+181cb2a0ac2e: Download complete
+5a65bce0453a: Download complete
+ab565037da21: Download complete
+147fd8b14fd0: Download complete
+c87a3ba02c07: Download complete
+220eb3f9e8fb: Download complete
+4ece191c0996: Download complete
+d91fe17b82dc: Download complete
+95e67d9a68c4: Download complete
+95e67d9a68c4: Pull complete
+5a65bce0453a: Pull complete
+ab565037da21: Pull complete
+5a65bce0453a: Pull complete
+ab565037da21: Pull complete
+147fd8b14fd0: Pull complete
+c87a3ba02c07: Pull complete
+220eb3f9e8fb: Pull complete
+d91fe17b82dc: Pull complete
+Digest: sha256:d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7
+Status: Downloaded newer image for nginx:latest
+e4d03ef9f80d7d7ac957d06e9106bec2fb93201a1c8fbaf7e611aa32ac566372
+2026/12/26 04:54:24 [notice] 1#1: start worker process 23
+2026/12/26 04:54:24 [notice] 1#1: start worker process 24
+guide
+$ docker run --rm fedora curl ... arabyhost.com
+3
+exit 0
+$ the same on a site of ours without a CDN
+3
+exit 0
+http_v3_module

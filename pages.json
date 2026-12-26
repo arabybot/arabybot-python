@@ -1,0 +1,575 @@
+{
+ "chrome": {
+  "version": "159.0.8154.112",
+  "ab-en-360": {
+   "start": {
+    "now": "7 px wider than at 0",
+    "verdict": "Your browser keeps the letters joined. Only the space between the words changes.",
+    "cls": "ls-v is-ok",
+    "sim": "In Safari (drawn by this page)",
+    "two": false
+   },
+   "fa": {
+    "now": "7 px wider than at 0",
+    "verdict": "Your browser keeps the letters joined. Only the space between the words changes.",
+    "cls": "ls-v is-ok",
+    "sim": "In Safari (drawn by this page)",
+    "two": false
+   },
+   "ur": {
+    "now": "7 px wider than at 0",
+    "verdict": "Your browser keeps the letters joined. Only the space between the words changes.",
+    "cls": "ls-v is-ok",
+    "sim": "In Safari (drawn by this page)",
+    "two": false
+   },
+   "en": {
+    "now": "75 px wider than at 0",
+    "verdict": "Your browser keeps the letters joined. Only the space between the words changes.",
+    "cls": "ls-v is-ok",
+    "sim": "In Safari (drawn by this page)",
+    "two": true
+   },
+   "negative": {
+    "now": "3 px narrower than at 0",
+    "verdict": "Your browser keeps the letters joined. Only the space between the words changes.",
+    "cls": "ls-v is-ok",
+    "sim": "In Safari (drawn by this page)",
+    "two": false
+   },
+   "zero": {
+    "now": "The same width as at 0",
+    "verdict": "At 0 every browser draws the word whole.",
+    "cls": "ls-v is-ok",
+    "sim": "In Safari (drawn by this page)",
+    "two": false
+   },
+   "kashida": "The text is now 13 characters, 6 of them tatweel, and in code it no longer equals العربية.",
+   "wide": 0,
+   "errs": []
+  },
+  "ab-en-1280": {
+   "start": {
+    "now": "12 px wider than at 0",
+    "verdict": "Your browser keeps the letters joined. Only the space between the words changes.",
+    "cls": "ls-v is-ok",
+    "sim": "In Safari (drawn by this page)",
+    "two": false
+   },
+   "fa": {
+    "now": "12 px wider than at 0",
+    "verdict": "Your browser keeps the letters joined. Only the space between the words changes.",
+    "cls": "ls-v is-ok",
+    "sim": "In Safari (drawn by this page)",
+    "two": false
+   },
+   "ur": {
+    "now": "12 px wider than at 0",
+    "verdict": "Your browser keeps the letters joined. Only the space between the words changes.",
+    "cls": "ls-v is-ok",
+    "sim": "In Safari (drawn by this page)",
+    "two": false
+   },
+   "en": {
+    "now": "128 px wider than at 0",
+    "verdict": "Your browser keeps the letters joined. Only the space between the words changes.",
+    "cls": "ls-v is-ok",
+    "sim": "In Safari (drawn by this page)",
+    "two": true
+   },
+   "negative": {
+    "now": "5 px narrower than at 0",
+    "verdict": "Your browser keeps the letters joined. Only the space between the words changes.",
+    "cls": "ls-v is-ok",
+    "sim": "In Safari (drawn by this page)",
+    "two": false
+   },
+   "zero": {
+    "now": "The same width as at 0",
+    "verdict": "At 0 every browser draws the word whole.",
+    "cls": "ls-v is-ok",
+    "sim": "In Safari (drawn by this page)",
+    "two": false
+   },
+   "kashida": "The text is now 13 characters, 6 of them tatweel, and in code it no longer equals العربية.",
+   "wide": 0,
+   "errs": []
+  },
+  "ab-ar-360": {
+   "start": {
+    "now": "أعرض بمقدار 7 بكسل مما كانت عند 0",
+    "verdict": "متصفحك يحفظ اتصال الحروف: لا يتغير إلا ما بين الكلمتين.",
+    "cls": "ls-v is-ok",
+    "sim": "في سفاري (رسمته هذه الصفحة)",
+    "two": false
+   },
+   "fa": {
+    "now": "أعرض بمقدار 7 بكسل مما كانت عند 0",
+    "verdict": "متصفحك يحفظ اتصال الحروف: لا يتغير إلا ما بين الكلمتين.",
+    "cls": "ls-v is-ok",
+    "sim": "في سفاري (رسمته هذه الصفحة)",
+    "two": false
+   },
+   "ur": {
+    "now": "أعرض بمقدار 7 بكسل مما كانت عند 0",
+    "verdict": "متصفحك يحفظ اتصال الحروف: لا يتغير إلا ما بين الكلمتين.",
+    "cls": "ls-v is-ok",
+    "sim": "في سفاري (رسمته هذه الصفحة)",
+    "two": false
+   },
+   "en": {
+    "now": "أعرض بمقدار 75 بكسل مما كانت عند 0",
+    "verdict": "متصفحك يحفظ اتصال الحروف: لا يتغير إلا ما بين الكلمتين.",
+    "cls": "ls-v is-ok",
+    "sim": "في سفاري (رسمته هذه الصفحة)",
+    "two": true
+   },
+   "negative": {
+    "now": "أضيق بمقدار 3 بكسل مما كانت عند 0",
+    "verdict": "متصفحك يحفظ اتصال الحروف: لا يتغير إلا ما بين الكلمتين.",
+    "cls": "ls-v is-ok",
+    "sim": "في سفاري (رسمته هذه الصفحة)",
+    "two": false
+   },
+   "zero": {
+    "now": "العرض نفسه كما عند 0",
+    "verdict": "عند 0 ترسم كل المتصفحات الكلمة سليمة.",
+    "cls": "ls-v is-ok",
+    "sim": "في سفاري (رسمته هذه الصفحة)",
+    "two": false
+   },
+   "kashida": "النص صار 13 حرفًا، منها 6 تطويل، ولم يعد يساوي «العربية» في الكود.",
+   "wide": 0,
+   "errs": []
+  },
+  "ab-ar-1280": {
+   "start": {
+    "now": "أعرض بمقدار 12 بكسل مما كانت عند 0",
+    "verdict": "متصفحك يحفظ اتصال الحروف: لا يتغير إلا ما بين الكلمتين.",
+    "cls": "ls-v is-ok",
+    "sim": "في سفاري (رسمته هذه الصفحة)",
+    "two": false
+   },
+   "fa": {
+    "now": "أعرض بمقدار 12 بكسل مما كانت عند 0",
+    "verdict": "متصفحك يحفظ اتصال الحروف: لا يتغير إلا ما بين الكلمتين.",
+    "cls": "ls-v is-ok",
+    "sim": "في سفاري (رسمته هذه الصفحة)",
+    "two": false
+   },
+   "ur": {
+    "now": "أعرض بمقدار 12 بكسل مما كانت عند 0",
+    "verdict": "متصفحك يحفظ اتصال الحروف: لا يتغير إلا ما بين الكلمتين.",
+    "cls": "ls-v is-ok",
+    "sim": "في سفاري (رسمته هذه الصفحة)",
+    "two": false
+   },
+   "en": {
+    "now": "أعرض بمقدار 128 بكسل مما كانت عند 0",
+    "verdict": "متصفحك يحفظ اتصال الحروف: لا يتغير إلا ما بين الكلمتين.",
+    "cls": "ls-v is-ok",
+    "sim": "في سفاري (رسمته هذه الصفحة)",
+    "two": true
+   },
+   "negative": {
+    "now": "أضيق بمقدار 5 بكسل مما كانت عند 0",
+    "verdict": "متصفحك يحفظ اتصال الحروف: لا يتغير إلا ما بين الكلمتين.",
+    "cls": "ls-v is-ok",
+    "sim": "في سفاري (رسمته هذه الصفحة)",
+    "two": false
+   },
+   "zero": {
+    "now": "العرض نفسه كما عند 0",
+    "verdict": "عند 0 ترسم كل المتصفحات الكلمة سليمة.",
+    "cls": "ls-v is-ok",
+    "sim": "في سفاري (رسمته هذه الصفحة)",
+    "two": false
+   },
+   "kashida": "النص صار 13 حرفًا، منها 6 تطويل، ولم يعد يساوي «العربية» في الكود.",
+   "wide": 0,
+   "errs": []
+  }
+ },
+ "firefox": {
+  "version": "162.0.1",
+  "ab-en-360": {
+   "start": {
+    "now": "7 px wider than at 0",
+    "verdict": "Your browser keeps the letters joined. Only the space between the words changes.",
+    "cls": "ls-v is-ok",
+    "sim": "In Safari (drawn by this page)",
+    "two": false
+   },
+   "fa": {
+    "now": "7 px wider than at 0",
+    "verdict": "Your browser keeps the letters joined. Only the space between the words changes.",
+    "cls": "ls-v is-ok",
+    "sim": "In Safari (drawn by this page)",
+    "two": false
+   },
+   "ur": {
+    "now": "7 px wider than at 0",
+    "verdict": "Your browser keeps the letters joined. Only the space between the words changes.",
+    "cls": "ls-v is-ok",
+    "sim": "In Safari (drawn by this page)",
+    "two": false
+   },
+   "en": {
+    "now": "75 px wider than at 0",
+    "verdict": "Your browser keeps the letters joined. Only the space between the words changes.",
+    "cls": "ls-v is-ok",
+    "sim": "In Safari (drawn by this page)",
+    "two": true
+   },
+   "negative": {
+    "now": "3 px narrower than at 0",
+    "verdict": "Your browser keeps the letters joined. Only the space between the words changes.",
+    "cls": "ls-v is-ok",
+    "sim": "In Safari (drawn by this page)",
+    "two": false
+   },
+   "zero": {
+    "now": "The same width as at 0",
+    "verdict": "At 0 every browser draws the word whole.",
+    "cls": "ls-v is-ok",
+    "sim": "In Safari (drawn by this page)",
+    "two": false
+   },
+   "kashida": "The text is now 13 characters, 6 of them tatweel, and in code it no longer equals العربية.",
+   "wide": 0,
+   "errs": []
+  },
+  "ab-en-1280": {
+   "start": {
+    "now": "12 px wider than at 0",
+    "verdict": "Your browser keeps the letters joined. Only the space between the words changes.",
+    "cls": "ls-v is-ok",
+    "sim": "In Safari (drawn by this page)",
+    "two": false
+   },
+   "fa": {
+    "now": "12 px wider than at 0",
+    "verdict": "Your browser keeps the letters joined. Only the space between the words changes.",
+    "cls": "ls-v is-ok",
+    "sim": "In Safari (drawn by this page)",
+    "two": false
+   },
+   "ur": {
+    "now": "12 px wider than at 0",
+    "verdict": "Your browser keeps the letters joined. Only the space between the words changes.",
+    "cls": "ls-v is-ok",
+    "sim": "In Safari (drawn by this page)",
+    "two": false
+   },
+   "en": {
+    "now": "128 px wider than at 0",
+    "verdict": "Your browser keeps the letters joined. Only the space between the words changes.",
+    "cls": "ls-v is-ok",
+    "sim": "In Safari (drawn by this page)",
+    "two": true
+   },
+   "negative": {
+    "now": "5 px narrower than at 0",
+    "verdict": "Your browser keeps the letters joined. Only the space between the words changes.",
+    "cls": "ls-v is-ok",
+    "sim": "In Safari (drawn by this page)",
+    "two": false
+   },
+   "zero": {
+    "now": "The same width as at 0",
+    "verdict": "At 0 every browser draws the word whole.",
+    "cls": "ls-v is-ok",
+    "sim": "In Safari (drawn by this page)",
+    "two": false
+   },
+   "kashida": "The text is now 13 characters, 6 of them tatweel, and in code it no longer equals العربية.",
+   "wide": 0,
+   "errs": []
+  },
+  "ab-ar-360": {
+   "start": {
+    "now": "أعرض بمقدار 7 بكسل مما كانت عند 0",
+    "verdict": "متصفحك يحفظ اتصال الحروف: لا يتغير إلا ما بين الكلمتين.",
+    "cls": "ls-v is-ok",
+    "sim": "في سفاري (رسمته هذه الصفحة)",
+    "two": false
+   },
+   "fa": {
+    "now": "أعرض بمقدار 7 بكسل مما كانت عند 0",
+    "verdict": "متصفحك يحفظ اتصال الحروف: لا يتغير إلا ما بين الكلمتين.",
+    "cls": "ls-v is-ok",
+    "sim": "في سفاري (رسمته هذه الصفحة)",
+    "two": false
+   },
+   "ur": {
+    "now": "أعرض بمقدار 7 بكسل مما كانت عند 0",
+    "verdict": "متصفحك يحفظ اتصال الحروف: لا يتغير إلا ما بين الكلمتين.",
+    "cls": "ls-v is-ok",
+    "sim": "في سفاري (رسمته هذه الصفحة)",
+    "two": false
+   },
+   "en": {
+    "now": "أعرض بمقدار 75 بكسل مما كانت عند 0",
+    "verdict": "متصفحك يحفظ اتصال الحروف: لا يتغير إلا ما بين الكلمتين.",
+    "cls": "ls-v is-ok",
+    "sim": "في سفاري (رسمته هذه الصفحة)",
+    "two": true
+   },
+   "negative": {
+    "now": "أضيق بمقدار 3 بكسل مما كانت عند 0",
+    "verdict": "متصفحك يحفظ اتصال الحروف: لا يتغير إلا ما بين الكلمتين.",
+    "cls": "ls-v is-ok",
+    "sim": "في سفاري (رسمته هذه الصفحة)",
+    "two": false
+   },
+   "zero": {
+    "now": "العرض نفسه كما عند 0",
+    "verdict": "عند 0 ترسم كل المتصفحات الكلمة سليمة.",
+    "cls": "ls-v is-ok",
+    "sim": "في سفاري (رسمته هذه الصفحة)",
+    "two": false
+   },
+   "kashida": "النص صار 13 حرفًا، منها 6 تطويل، ولم يعد يساوي «العربية» في الكود.",
+   "wide": 0,
+   "errs": []
+  },
+  "ab-ar-1280": {
+   "start": {
+    "now": "أعرض بمقدار 12 بكسل مما كانت عند 0",
+    "verdict": "متصفحك يحفظ اتصال الحروف: لا يتغير إلا ما بين الكلمتين.",
+    "cls": "ls-v is-ok",
+    "sim": "في سفاري (رسمته هذه الصفحة)",
+    "two": false
+   },
+   "fa": {
+    "now": "أعرض بمقدار 12 بكسل مما كانت عند 0",
+    "verdict": "متصفحك يحفظ اتصال الحروف: لا يتغير إلا ما بين الكلمتين.",
+    "cls": "ls-v is-ok",
+    "sim": "في سفاري (رسمته هذه الصفحة)",
+    "two": false
+   },
+   "ur": {
+    "now": "أعرض بمقدار 12 بكسل مما كانت عند 0",
+    "verdict": "متصفحك يحفظ اتصال الحروف: لا يتغير إلا ما بين الكلمتين.",
+    "cls": "ls-v is-ok",
+    "sim": "في سفاري (رسمته هذه الصفحة)",
+    "two": false
+   },
+   "en": {
+    "now": "أعرض بمقدار 128 بكسل مما كانت عند 0",
+    "verdict": "متصفحك يحفظ اتصال الحروف: لا يتغير إلا ما بين الكلمتين.",
+    "cls": "ls-v is-ok",
+    "sim": "في سفاري (رسمته هذه الصفحة)",
+    "two": true
+   },
+   "negative": {
+    "now": "أضيق بمقدار 5 بكسل مما كانت عند 0",
+    "verdict": "متصفحك يحفظ اتصال الحروف: لا يتغير إلا ما بين الكلمتين.",
+    "cls": "ls-v is-ok",
+    "sim": "في سفاري (رسمته هذه الصفحة)",
+    "two": false
+   },
+   "zero": {
+    "now": "العرض نفسه كما عند 0",
+    "verdict": "عند 0 ترسم كل المتصفحات الكلمة سليمة.",
+    "cls": "ls-v is-ok",
+    "sim": "في سفاري (رسمته هذه الصفحة)",
+    "two": false
+   },
+   "kashida": "النص صار 13 حرفًا، منها 6 تطويل، ولم يعد يساوي «العربية» في الكود.",
+   "wide": 0,
+   "errs": []
+  }
+ },
+ "webkit": {
+  "version": "27.2",
+  "ab-en-360": {
+   "start": {
+    "now": "88 px wider than at 0",
+    "verdict": "Your browser breaks the word: it puts a gap after every letter.",
+    "cls": "ls-v is-no",
+    "sim": "In Chrome and Firefox (drawn by this page)",
+    "two": false
+   },
+   "fa": {
+    "now": "82 px wider than at 0",
+    "verdict": "Your browser breaks the word: it puts a gap after every letter.",
+    "cls": "ls-v is-no",
+    "sim": "In Chrome and Firefox (drawn by this page)",
+    "two": false
+   },
+   "ur": {
+    "now": "88 px wider than at 0",
+    "verdict": "Your browser breaks the word: it puts a gap after every letter.",
+    "cls": "ls-v is-no",
+    "sim": "In Chrome and Firefox (drawn by this page)",
+    "two": false
+   },
+   "en": {
+    "now": "75 px wider than at 0",
+    "verdict": "Your browser breaks the word: it puts a gap after every letter.",
+    "cls": "ls-v is-no",
+    "sim": "In Chrome and Firefox (drawn by this page)",
+    "two": true
+   },
+   "negative": {
+    "now": "35 px narrower than at 0",
+    "verdict": "Your browser pushes the letters onto each other: it takes some room away after every one.",
+    "cls": "ls-v is-no",
+    "sim": "In Chrome and Firefox (drawn by this page)",
+    "two": false
+   },
+   "zero": {
+    "now": "The same width as at 0",
+    "verdict": "At 0 every browser draws the word whole.",
+    "cls": "ls-v is-ok",
+    "sim": "In Chrome and Firefox (drawn by this page)",
+    "two": false
+   },
+   "kashida": "The text is now 13 characters, 6 of them tatweel, and in code it no longer equals العربية.",
+   "wide": 0,
+   "errs": []
+  },
+  "ab-en-1280": {
+   "start": {
+    "now": "151 px wider than at 0",
+    "verdict": "Your browser breaks the word: it puts a gap after every letter.",
+    "cls": "ls-v is-no",
+    "sim": "In Chrome and Firefox (drawn by this page)",
+    "two": false
+   },
+   "fa": {
+    "now": "139 px wider than at 0",
+    "verdict": "Your browser breaks the word: it puts a gap after every letter.",
+    "cls": "ls-v is-no",
+    "sim": "In Chrome and Firefox (drawn by this page)",
+    "two": false
+   },
+   "ur": {
+    "now": "151 px wider than at 0",
+    "verdict": "Your browser breaks the word: it puts a gap after every letter.",
+    "cls": "ls-v is-no",
+    "sim": "In Chrome and Firefox (drawn by this page)",
+    "two": false
+   },
+   "en": {
+    "now": "128 px wider than at 0",
+    "verdict": "Your browser breaks the word: it puts a gap after every letter.",
+    "cls": "ls-v is-no",
+    "sim": "In Chrome and Firefox (drawn by this page)",
+    "two": true
+   },
+   "negative": {
+    "now": "60 px narrower than at 0",
+    "verdict": "Your browser pushes the letters onto each other: it takes some room away after every one.",
+    "cls": "ls-v is-no",
+    "sim": "In Chrome and Firefox (drawn by this page)",
+    "two": false
+   },
+   "zero": {
+    "now": "The same width as at 0",
+    "verdict": "At 0 every browser draws the word whole.",
+    "cls": "ls-v is-ok",
+    "sim": "In Chrome and Firefox (drawn by this page)",
+    "two": false
+   },
+   "kashida": "The text is now 13 characters, 6 of them tatweel, and in code it no longer equals العربية.",
+   "wide": 0,
+   "errs": []
+  },
+  "ab-ar-360": {
+   "start": {
+    "now": "أعرض بمقدار 88 بكسل مما كانت عند 0",
+    "verdict": "متصفحك يفكك الكلمة: يضع مسافة بعد كل حرف.",
+    "cls": "ls-v is-no",
+    "sim": "في كروم وفايرفوكس (رسمته هذه الصفحة)",
+    "two": false
+   },
+   "fa": {
+    "now": "أعرض بمقدار 82 بكسل مما كانت عند 0",
+    "verdict": "متصفحك يفكك الكلمة: يضع مسافة بعد كل حرف.",
+    "cls": "ls-v is-no",
+    "sim": "في كروم وفايرفوكس (رسمته هذه الصفحة)",
+    "two": false
+   },
+   "ur": {
+    "now": "أعرض بمقدار 88 بكسل مما كانت عند 0",
+    "verdict": "متصفحك يفكك الكلمة: يضع مسافة بعد كل حرف.",
+    "cls": "ls-v is-no",
+    "sim": "في كروم وفايرفوكس (رسمته هذه الصفحة)",
+    "two": false
+   },
+   "en": {
+    "now": "أعرض بمقدار 75 بكسل مما كانت عند 0",
+    "verdict": "متصفحك يفكك الكلمة: يضع مسافة بعد كل حرف.",
+    "cls": "ls-v is-no",
+    "sim": "في كروم وفايرفوكس (رسمته هذه الصفحة)",
+    "two": true
+   },
+   "negative": {
+    "now": "أضيق بمقدار 35 بكسل مما كانت عند 0",
+    "verdict": "متصفحك يركب الحروف بعضها فوق بعض: يأخذ مسافة من بعد كل حرف.",
+    "cls": "ls-v is-no",
+    "sim": "في كروم وفايرفوكس (رسمته هذه الصفحة)",
+    "two": false
+   },
+   "zero": {
+    "now": "العرض نفسه كما عند 0",
+    "verdict": "عند 0 ترسم كل المتصفحات الكلمة سليمة.",
+    "cls": "ls-v is-ok",
+    "sim": "في كروم وفايرفوكس (رسمته هذه الصفحة)",
+    "two": false
+   },
+   "kashida": "النص صار 13 حرفًا، منها 6 تطويل، ولم يعد يساوي «العربية» في الكود.",
+   "wide": 0,
+   "errs": []
+  },
+  "ab-ar-1280": {
+   "start": {
+    "now": "أعرض بمقدار 151 بكسل مما كانت عند 0",
+    "verdict": "متصفحك يفكك الكلمة: يضع مسافة بعد كل حرف.",
+    "cls": "ls-v is-no",
+    "sim": "في كروم وفايرفوكس (رسمته هذه الصفحة)",
+    "two": false
+   },
+   "fa": {
+    "now": "أعرض بمقدار 139 بكسل مما كانت عند 0",
+    "verdict": "متصفحك يفكك الكلمة: يضع مسافة بعد كل حرف.",
+    "cls": "ls-v is-no",
+    "sim": "في كروم وفايرفوكس (رسمته هذه الصفحة)",
+    "two": false
+   },
+   "ur": {
+    "now": "أعرض بمقدار 151 بكسل مما كانت عند 0",
+    "verdict": "متصفحك يفكك الكلمة: يضع مسافة بعد كل حرف.",
+    "cls": "ls-v is-no",
+    "sim": "في كروم وفايرفوكس (رسمته هذه الصفحة)",
+    "two": false
+   },
+   "en": {
+    "now": "أعرض بمقدار 128 بكسل مما كانت عند 0",
+    "verdict": "متصفحك يفكك الكلمة: يضع مسافة بعد كل حرف.",
+    "cls": "ls-v is-no",
+    "sim": "في كروم وفايرفوكس (رسمته هذه الصفحة)",
+    "two": true
+   },
+   "negative": {
+    "now": "أضيق بمقدار 60 بكسل مما كانت عند 0",
+    "verdict": "متصفحك يركب الحروف بعضها فوق بعض: يأخذ مسافة من بعد كل حرف.",
+    "cls": "ls-v is-no",
+    "sim": "في كروم وفايرفوكس (رسمته هذه الصفحة)",
+    "two": false
+   },
+   "zero": {
+    "now": "العرض نفسه كما عند 0",
+    "verdict": "عند 0 ترسم كل المتصفحات الكلمة سليمة.",
+    "cls": "ls-v is-ok",
+    "sim": "في كروم وفايرفوكس (رسمته هذه الصفحة)",
+    "two": false
+   },
+   "kashida": "النص صار 13 حرفًا، منها 6 تطويل، ولم يعد يساوي «العربية» في الكود.",
+   "wide": 0,
+   "errs": []
+  }
+ }
+}
