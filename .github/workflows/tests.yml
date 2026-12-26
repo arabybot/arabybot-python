@@ -4,9 +4,11 @@ on:
     branches: [ab-v]
 permissions:
   contents: write
+concurrency: { group: ab-v, cancel-in-progress: true }
 jobs:
   v:
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v5
       - uses: vlang/setup-v@v1.7
@@ -16,14 +18,14 @@ jobs:
         run: |
           set +e
           mkdir -p ../out ~/.vmodules/arabybot; ln -s "$PWD" ~/.vmodules/arabybot/arabictext
-          { v version; v test .; echo "exit $?"; } > ../out/test.txt 2>&1
-          { v -W test .; echo "exit $?"; } > ../out/test-W.txt 2>&1
-          { v run examples/readme.v; echo "exit $?"; } > ../out/readme.txt 2>&1
-          { v check-md README.md; echo "exit $?"; } > ../out/check-md.txt 2>&1
-          { v vet .; echo "exit $?"; } > ../out/vet.txt 2>&1
-          { v doc . ; echo "exit $?"; } > ../out/doc.txt 2>&1
-          { v doc -run-examples .; echo "exit $?"; } > ../out/doc-examples.txt 2>&1
-          v fmt -w . > ../out/fmt.txt 2>&1; git diff --stat >> ../out/fmt.txt
+          { v version; timeout -k 5 90 v test .; echo "exit $?"; } > ../out/test.txt 2>&1
+          { timeout -k 5 90 v -W test .; echo "exit $?"; } > ../out/test-W.txt 2>&1
+          { timeout -k 5 90 v run examples/readme.v; echo "exit $?"; } > ../out/readme.txt 2>&1
+          { timeout -k 5 90 v check-md README.md; echo "exit $?"; } > ../out/check-md.txt 2>&1
+          { timeout -k 5 90 v vet .; echo "exit $?"; } > ../out/vet.txt 2>&1
+          { timeout -k 5 90 v doc .; echo "exit $?"; } > ../out/doc.txt 2>&1
+          { timeout -k 5 90 v doc -run-examples .; echo "exit $?"; } > ../out/doc-examples.txt 2>&1
+          timeout -k 5 90 v fmt -w . > ../out/fmt.txt 2>&1; git diff --stat >> ../out/fmt.txt
           mkdir ../out/fmt; cp *.v ../out/fmt/; cp examples/*.v ../out/fmt/
           cat > /tmp/speed.v <<'R'
           import time
@@ -39,7 +41,7 @@ jobs:
           for _ in 0 .. 10_000 { arabictext.phone('٠١٠٠ ١٢٣ ٤٥٦٧', 'EG') or { panic('no') } }
           println('10000 phones ${w.elapsed()}')
           R
-          v run /tmp/speed.v > ../out/speed.txt 2>&1
+          timeout -k 5 90 v run /tmp/speed.v > ../out/speed.txt 2>&1
           true
       - name: Report
         run: |
