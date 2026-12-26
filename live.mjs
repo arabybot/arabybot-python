@@ -73,13 +73,13 @@ await page.waitForTimeout(1500);
 await run("arabic-text-repair:find"); await page.waitForTimeout(2500); await shot("ah-find");
 ok("the search finds the damaged notes", await page.locator(".arabic-repair-row").count() === 3, String(await page.locator(".arabic-repair-row").count()) + " " + await page.locator(".arabic-repair-state").innerText());
 await page.locator(".arabic-repair-tools button").click(); await page.waitForTimeout(300); await shot("ah-find-sure"); await page.locator(".arabic-repair-tools button").click(); await page.waitForTimeout(1500); const up = page.getByRole("button", { name: "Always update" }); if (await up.count()) { console.log("Obsidian asks about the links"); await up.click(); } await page.waitForTimeout(2500); await shot("ah-find-done");
-await page.keyboard.press("Escape");
+await page.keyboard.press("Escape"); await page.waitForTimeout(400); await page.keyboard.press("Escape");
 const note = readFileSync("vault/اجتماع.md", "utf8"); console.log(note);
 ok("the note is repaired and its code kept", note.startsWith("# محضر اجتماع المبيعات") && note.includes("- [x] مراجعة الأسعار الجديدة") && note.includes("`" + s("السلام") + "`") && note.includes("| الاسم | 5 |"));
 ok("the file has its name again", existsSync("vault/خطة السنة.md"), readdirSync("vault").join(" , "));
 ok("the link follows it", /\[\[خطة السنة\]\]/.test(readFileSync("vault/Links.md", "utf8")), readFileSync("vault/Links.md", "utf8"));
 // Settings and Arabic
-const settings = async (id, n) => { await page.evaluate((i) => { app.setting.open(); app.setting.openTabById(i); }, id); await page.waitForTimeout(600); await shot(n); await page.evaluate(() => app.setting.close()); };
+const settings = async (id, n) => { await page.evaluate((i) => { app.setting.open(); app.setting.openTabById(i); }, id); await page.waitForTimeout(1500); const all = context.pages(); console.log("windows", all.length); await all.at(-1).screenshot({ path: `report/${n}.png` }).catch((e) => console.log(String(e).slice(0, 100))); await page.evaluate(() => app.setting.close()); await page.waitForTimeout(400); };
 await settings("franco-to-arabic", "ab-settings"); await settings("arabic-text-repair", "ah-settings");
 await page.evaluate(() => localStorage.setItem("language", "ar")); await page.reload(); await page.waitForTimeout(6000);
 console.log("Arabic names:", await page.evaluate(() => ["franco-to-arabic:convert", "arabic-text-repair:find"].map((i) => app.commands.commands[i]?.name).join(" | ")));

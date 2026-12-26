@@ -10,6 +10,7 @@ await build({
   format: "cjs",
   target: "es2021",
   minify: true,
+  charset: "utf8",
   legalComments: "inline",
   external: ["obsidian"],
   loader: { ".txt": "text" },

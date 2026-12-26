@@ -133,7 +133,7 @@ const asUtf8 = (bytes: number[]) => {
 
 function written(text: string): { text: string; kind: "entities" | "escapes" | "percent" | "quoted" | "header" } | null {
   if (/&#(?:x0?6|1[5-7]\d\d)/i.test(text)) {
-    return { kind: "entities", text: text.replace(ENTITY, (all: string, d?: string, h?: string, n = "") => (d ? point(+d, all) : h ? point(parseInt(h, 16), all) : NAMED[n] ?? all)) };
+    return { kind: "entities", text: text.replace(ENTITY, (all: string, d?: string, h?: string, n?: string) => (d ? point(+d, all) : h ? point(parseInt(h, 16), all) : NAMED[n ?? ""] ?? all)) };
   }
   if (/(?:\\+u|%u)0?6[0-9a-f]{2}|(?:\\+u|%u)f[bde][0-9a-f]{2}/i.test(text)) {
     return { kind: "escapes", text: text.replace(/(?:\\+u|%u)\{?([0-9a-fA-F]{4})\}?/g, (_, h: string) => String.fromCharCode(parseInt(h, 16))).replace(/\\+([/"])/g, "$1").replace(/\\r?n/g, "\n") };

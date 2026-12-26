@@ -10,6 +10,7 @@ await build({
   format: "cjs",
   target: "es2021",
   minify: true,
+  charset: "utf8",
   external: ["obsidian"],
   banner: {
     js: `/*! Arabic Text Repair ${version}, by ArabyHost (https://arabyhost.com). MIT licence. Source: https://github.com/arabyhost/obsidian-arabic-text-repair */`,

@@ -61,7 +61,8 @@ export class SearchModal extends Modal {
     const { t } = this;
     const row = list.createDiv({ cls: "arabic-repair-row" });
     const about = row.createDiv({ cls: "arabic-repair-about" });
-    const link = about.createEl("a", { text: one.file.path, href: "#", attr: { dir: "auto" } });
+    const path = one.file.extension === "md" ? one.file.path.slice(0, -3) : one.file.path;
+    const link = about.createEl("a", { text: path, href: "#", attr: { dir: "auto" } });
     link.addEventListener("click", (event) => {
       event.preventDefault();
       void this.app.workspace.getLeaf("tab").openFile(one.file);

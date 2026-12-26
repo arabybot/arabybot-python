@@ -2,6 +2,10 @@
   font-variant-numeric: tabular-nums;
 }
 
+.arabic-repair-tools:not(:empty) {
+  margin-block-end: var(--size-4-4);
+}
+
 .arabic-repair-hint,
 .arabic-repair-label {
   color: var(--text-muted);
