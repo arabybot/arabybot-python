@@ -584,19 +584,19 @@ function Code({ children }: { children: string }) {
   return (
     <div
       dir="ltr"
-      className="relative rounded-xl border bg-(--stage) font-mono text-[0.875rem] leading-relaxed"
+      className="flex items-start rounded-xl border bg-(--stage) font-mono text-[0.8125rem] leading-relaxed"
     >
       <pre
         tabIndex={0}
         aria-label={t.code}
-        className="overflow-x-auto rounded-xl p-5 pe-14 outline-none focus-visible:ring-3"
+        className="min-w-0 flex-1 overflow-x-auto rounded-xl p-5 outline-none focus-visible:ring-3"
       >
         {children}
       </pre>
       <CopyIconButton
         value={children}
         label={t.copy}
-        className="absolute end-2.5 top-2.5 bg-(--stage)"
+        className="m-2.5"
       />
     </div>
   )

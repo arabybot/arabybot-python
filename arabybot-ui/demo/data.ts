@@ -29,7 +29,7 @@ export const THREADS: Record<PanelLang, ChatMessage[]> = {
     { id: "2", kind: "out", bot: true, author: "المتجر", status: "read", at: at("18:12", 25), text: "نعم، بقي زوجان. هل أحجز لك واحدًا حتى الغد؟" },
     { id: "3", kind: "in", author: "سلمى", at: at("14:31"), text: "Yes please, my number is +20 100 123 4567", quote: { author: "المتجر", text: "نعم، بقي زوجان. هل أحجز لك واحدًا حتى الغد؟" } },
     { id: "4", kind: "note", author: "عمر", at: at("14:33"), text: "اشترت من قبل، لا داعي لعربون." },
-    { id: "5", kind: "out", author: "عمر", status: "delivered", at: at("14:35"), text: "تم. الطلب 1024-88 في انتظارك، ولأي سؤال: +20 100 765 4321 (واتساب)." },
+    { id: "5", kind: "out", author: "عمر", status: "delivered", at: at("14:35"), text: "تم. الطلب 1024-88 في انتظارك، ولأي سؤال: +20 100 000 0000 (واتساب)." },
     { id: "6", kind: "out", author: "عمر", status: "delivered", at: at("14:36"), text: "للدفع: https://shop.example/pay/1024-88" },
   ],
 }

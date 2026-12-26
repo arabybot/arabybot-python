@@ -15,7 +15,7 @@ cat > https.mjs <<JS
 import { createServer } from "node:https"
 import { readFileSync } from "node:fs"
 import { answer } from "$HERE/scripts/serve.mjs"
-createServer({ key: readFileSync("$WORK/key.pem"), cert: readFileSync("$WORK/cert.pem") }, answer).listen(443)
+createServer({ key: readFileSync("$WORK/key.pem"), cert: readFileSync("$WORK/cert.pem") }, answer).listen(443, "127.0.0.1")
 JS
 export NODE_EXTRA_CA_CERTS=$WORK/cert.pem
 up() { curl -sf --cacert "$WORK/cert.pem" "https://$HOST/ui/r/registry.json" > /dev/null; }

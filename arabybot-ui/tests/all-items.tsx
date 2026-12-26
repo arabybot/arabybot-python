@@ -41,7 +41,7 @@ export default function App() {
       />
       <ChatButton to="01001234567" country="EG" locale="ar" />
       <p>
-        {showPhone("+201001234567")} {toArabicDigits("12")}{" "}
+        <bdi dir="ltr">{showPhone("+201001234567")}</bdi> {toArabicDigits("12")}{" "}
         {chatLink({ channel: "messenger", to: "page" })}{" "}
         {formatMessage("*a*")} {checkTemplate(template).length}
       </p>
