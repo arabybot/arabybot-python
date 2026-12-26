@@ -15,6 +15,7 @@ jobs:
           - { folder: arabybot-ui, host: arabybot.com, part: install }
           - { folder: arabyhost-ui, host: arabyhost.com, part: demo }
           - { folder: arabyhost-ui, host: arabyhost.com, part: install }
+          - { folder: directory, host: none, part: check }
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -24,6 +25,25 @@ jobs:
           set +e
           O=$RUNNER_TEMP/out; mkdir -p $O && echo "$GITHUB_SHA" > $O/sha
           grep -qx "${{ matrix.folder }} ${{ matrix.part }}" parts.txt || { echo "not asked for" > $O/summary.txt; exit 0; }
+          if [ "${{ matrix.folder }}" = directory ]; then
+            # Their own check, on their own repository, with our two entries added.
+            HERE=$PWD; cd $RUNNER_TEMP
+            git clone -q --depth 1 https://github.com/shadcn-ui/ui.git upstream && cd upstream && git log -1 --format='%H %cd' > $O/upstream.txt
+            node -e '
+              const fs = require("fs"), file = "apps/v4/registry/directory.json", text = fs.readFileSync(file, "utf8")
+              const list = JSON.parse(text), ours = JSON.parse(fs.readFileSync(process.argv[1], "utf8"))
+              const names = new Set(list.map((one) => one.name))
+              console.log("entries before:", list.length, "| names taken:", ours.filter((one) => names.has(one.name)).length)
+              console.log("same formatting as theirs:", JSON.stringify(list, null, 2) === text.trimEnd())
+              fs.writeFileSync(file, JSON.stringify([...list, ...ours], null, 2) + (text.endsWith("\n") ? "\n" : ""))
+            ' $HERE/entries.json > $O/summary.txt 2>&1
+            git diff --stat >> $O/summary.txt; git diff > $O/directory.diff
+            npm install -g pnpm@$(node -p "require('./package.json').packageManager.split('@')[1].split('+')[0]") > $O/pnpm.txt 2>&1
+            pnpm install --frozen-lockfile >> $O/pnpm.txt 2>&1 || echo "pnpm install FAILED" >> $O/summary.txt
+            pnpm validate:registries >> $O/summary.txt 2>&1 && echo "their validator ok" >> $O/summary.txt || echo "their validator FAILED" >> $O/summary.txt
+            npx --yes prettier@3 --check apps/v4/registry/directory.json >> $O/summary.txt 2>&1
+            exit 0
+          fi
           cd ${{ matrix.folder }}
           say() { echo "$1" | tee -a $O/summary.txt; }
           npm install --no-audit --no-fund > $O/npm.txt 2>&1 || say "npm install failed"

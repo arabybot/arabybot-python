@@ -78,7 +78,7 @@ export function Page({ lang }: { lang: PageLang }) {
       <main className="mx-auto max-w-6xl px-5 sm:px-8">
         <div className="grid grid-cols-1 gap-x-16 gap-y-10 pt-8 pb-14 sm:pt-14 lg:grid-cols-[1.45fr_1fr]">
           <div>
-            <h1 className="max-w-[16ch] text-[2.75rem] leading-[1.04] font-extrabold text-balance sm:text-6xl">
+            <h1 className="max-w-[16ch] text-[2.75rem] leading-[1.04] font-extrabold text-balance sm:text-6xl sm:leading-[1.04] rtl:leading-[1.2]">
               {t.title}
             </h1>
             <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-muted-foreground sm:text-xl">
@@ -264,7 +264,7 @@ function Section({
           dir="ltr"
           tabIndex={0}
           aria-label={t.install}
-          className="min-w-0 overflow-x-auto rounded-md py-1 font-mono text-[0.875rem] outline-none focus-visible:ring-3"
+          className="min-w-0 overflow-x-auto rounded-md py-1 font-mono text-[0.875rem] outline-none focus-visible:ring-3 max-sm:[overflow-wrap:anywhere] max-sm:whitespace-pre-wrap"
         >
           <span className="text-muted-foreground">npx shadcn@latest add </span>
           {`${HOME}/r/${id}.json`}
@@ -596,7 +596,7 @@ function Code({ children }: { children: string }) {
       <CopyIconButton
         value={children}
         label={t.copy}
-        className="absolute end-2.5 top-2.5"
+        className="absolute end-2.5 top-2.5 bg-(--stage)"
       />
     </div>
   )

@@ -41,8 +41,8 @@ export function Page({ lang }: { lang: PageLang }) {
   const shared = React.useMemo(() => ({ t, lang }), [t, lang])
   return (
     <Text.Provider value={shared}>
-      <div className="bg-band text-[#eef6f5]">
-        <header className="mx-auto flex max-w-6xl items-center gap-2 px-5 py-4 sm:px-8">
+      <header className="bg-band text-[#eef6f5]">
+        <div className="mx-auto flex max-w-6xl items-center gap-2 px-5 py-4 sm:px-8">
           <a
             href={lang === "ar" ? "/ui/ar/" : "/ui/"}
             className="me-auto flex items-center gap-2.5 rounded-md font-bold"
@@ -73,8 +73,11 @@ export function Page({ lang }: { lang: PageLang }) {
             GitHub
           </a>
           <ThemeButton label={t.theme} />
-        </header>
+        </div>
+      </header>
 
+      <main>
+        <div className="bg-band text-[#eef6f5]">
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-x-14 gap-y-10 px-5 pt-8 pb-14 sm:px-8 sm:pt-12 sm:pb-16 lg:grid-cols-[1fr_1.05fr]">
           <div>
             <h1 className="max-w-[15ch] text-[2.5rem] leading-[1.12] font-black text-balance sm:text-[3.25rem]">
@@ -86,9 +89,9 @@ export function Page({ lang }: { lang: PageLang }) {
           </div>
           <ZoneIndex />
         </div>
-      </div>
+        </div>
 
-      <main className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <PanelSection />
 
         <Section id="domain-search">
@@ -251,6 +254,7 @@ export function Page({ lang }: { lang: PageLang }) {
             ))}
           </ul>
         </section>
+        </div>
       </main>
 
       <footer className="border-t">
@@ -407,7 +411,7 @@ function Heading({
             dir="ltr"
             tabIndex={0}
             aria-label={t.install}
-            className="min-w-0 overflow-x-auto rounded-md py-1 font-mono text-[0.8125rem] outline-none focus-visible:ring-3"
+            className="min-w-0 overflow-x-auto rounded-md py-1 font-mono text-[0.8125rem] outline-none focus-visible:ring-3 max-sm:[overflow-wrap:anywhere] max-sm:whitespace-pre-wrap"
           >
             <span className="text-muted-foreground">npx shadcn@latest add </span>
             {`${HOME}/r/${id}.json`}

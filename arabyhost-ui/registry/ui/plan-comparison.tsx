@@ -199,13 +199,21 @@ function PlanComparison({
           <tbody key={group}>
             {group ? (
               <tr>
+                {/* Two columns on a narrow screen, and the rest when it is wide:
+                    one heading over all of them would keep the hidden ones open. */}
                 <th
-                  scope="colgroup"
-                  colSpan={plans.length + 1}
+                  scope="rowgroup"
+                  colSpan={2}
                   className="border-b border-foreground/25 pt-5 pb-2 text-start font-semibold"
                 >
                   {group}
                 </th>
+                {plans.length > 1 ? (
+                  <td
+                    colSpan={plans.length - 1}
+                    className="hidden border-b border-foreground/25 @3xl:table-cell"
+                  />
+                ) : null}
               </tr>
             ) : null}
             {features

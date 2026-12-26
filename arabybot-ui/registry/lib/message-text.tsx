@@ -100,7 +100,7 @@ function nodeOf(kind: Rule["kind"], inner: string, slots: Slots): React.ReactNod
     case "link":
       // An address with a hole in it cannot be opened yet.
       return SLOTS.test(inner) ? (
-        <span dir="ltr" className="break-all underline underline-offset-2">
+        <span dir="ltr" className="[overflow-wrap:anywhere] underline underline-offset-2">
           {fillSlots(inner, slots).map((piece, index) => (
             <React.Fragment key={index}>{piece}</React.Fragment>
           ))}
@@ -111,7 +111,7 @@ function nodeOf(kind: Rule["kind"], inner: string, slots: Slots): React.ReactNod
           dir="ltr"
           target="_blank"
           rel="noopener noreferrer"
-          className="break-all underline underline-offset-2"
+          className="[overflow-wrap:anywhere] underline underline-offset-2"
         >
           {inner}
         </a>

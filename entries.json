@@ -1,0 +1,16 @@
+[
+  {
+    "name": "@arabybot",
+    "homepage": "https://arabybot.com/ui",
+    "url": "https://arabybot.com/ui/r/{name}.json",
+    "description": "Chat and phone components for Arabic, English and French: threads in both directions, WhatsApp template preview, 24-hour window, Arab phone numbers and OTP.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><image width='64' height='64' href='data:image/webp;base64,UklGRo4EAABXRUJQVlA4IIIEAADwFQCdASpAAEAAPmEmj0WkIiEWDVZkQAYEswBb9e1HMMaC7gDwSNvnzx2md+gB5bnsmzLt71+SuVoe+8M/vsUsVvvs5pFfF9xwehJnXep/YK/ln9n/5h23/KMxZx4JolrO6o3iVIWR52sxKODPCpiltinNZ8I6UUbRiZP+Q+DLT9ho5WFJ5RzzOg4vivzhqtOg8423qnpqukBg5FbEM/ipMjAGS0SLaw7VvUG8sD8f9DLb4ZHWDjwAAP7/M1NFOW4YSVocm7bU+vbTjvbhCcPOollyVXNahUe4ydLzk1BGUFnG+INMfT9EkSLWqe8/nsSXwkHIOouDyoYqH/r/8PJ+QzFxzMkRx+gfm2Q9/DUBFvtZ96iLLrU5DQn+d8yfJ/+HU8/8kLG9yqCJRT8LCMt+9MVV4DcR7vgLr9ZrOrl1X59y4HRtaYLAH3GdZumJdL4wVkZKi7X/iBz7V/pIJ6qWmRqn+SadNpMq+4/aVJ6jmUsL+Xq+ykfczfuJtg4/mK2P7f9Vyim3OkrB/YIf42fcoXW9c+SWituSk+2yinnk0hQSzGOZPopOIHHQv3CqTf8O9Zy/iuHIL4YVfxgt9apd49C79pp0Svjc8TAnXI7lQx4CFEiEZLQQ453yTuffIXF7IN26sxOkKqE76zoo7GfhJtpApeSUSNOljeP/vEAj4XD/QfOqSYMYUfNodULib/82gsmhNG3U/XseQ+EWELm7/fMQnVXPJ2QICnLhtZ+/ERLs67fyNPCU+2ijXtrs5v+MXX3bJF2Ib6H41QooDff5up/8R5RhXg9f/bIlouV3EZ3ykPMOUL+JFcHvpl/OEoT6JYQOwYiGVGqe6pVS3HtpXRlc9ljr1729tYjgFB6Z8F9+LKOHGWojjRzTLA/2FtD/dLpSXXV/cD1DffEKTTpCslGPVVqYFXnI2OmRrfjYiLpla/In8hZ0qDUCkAVwGLcRfUUTMvwb3pBth/0jt8pXgVUQsnDu8G2/5et5JtHshV1tVV8LQogyLpTivb5K/V9chePlqMqUEc036TrdFG2oD7Mo9O/2MsL3w6YmEbkthQalWvm3VYZ/POtrQLmAN76GplNNb1Yz9R0eOtG2OfphNY7y77GBWNlx0fg/gadLkmqdr8kWlOOtGWvx9rT3ZQPzuwZ3BbiBTu7irjNjp711U47+pMQkt5hY3/k1f7/6/i/uUf9fB/VTRvkVLdvnR8xw8h6l9pm/9Oxia4M8RvbD063JO1U9qad+hdczu1/fwTEi3sSRTWw/UjqZbLrEiuYe+D55hvGIQUCR6SL3Qjz7NMhyXlMYmNcRX0n/HkCIhStyh8XNXeajMIZzRBAwDf83jNlzGZpmmnjUgipvuXcaTY0FI/pYLtwVS1Zy/4xGW/vsbpPQ7q7CsmB/eTt6rz0qKjk+QkIev/NU3EWEPp+NQeKXeDyGz64Z9exabTYLvd9Vp29BUIVDuy2lE/mQHuXjPIPM0TXOH0hkaYMEotLnjxT6vWz8edIZo33s4ig/FDrJ43d2LaeDaiFtkvuMbAAAAA=='/></svg>"
+  },
+  {
+    "name": "@arabyhost",
+    "homepage": "https://arabyhost.com/ui",
+    "url": "https://arabyhost.com/ui/r/{name}.json",
+    "description": "Components for hosting and domain panels, ready for right-to-left pages: domain search with Arabic names, DNS records, expiry, usage and plan comparison.",
+    "logo": "<svg xmlns='http://www.w3.org/2000/svg' viewBox='-8 0 197 197'><path fill='var(--foreground)' fill-rule='evenodd' d='M0 13Q0 0 13 0H34Q47 0 47 13V57H134V13Q134 0 147 0H168Q181 0 181 13V184Q181 197 168 197H147Q134 197 134 184V140H47V184Q47 197 34 197H13Q0 197 0 184ZM48 91H133Q139 91 139 97V98Q139 104 133 104H48Q42 104 42 98V97Q42 91 48 91Z'/><circle cx='125' cy='122' r='11' fill='var(--foreground)'/></svg>"
+  }
+]
