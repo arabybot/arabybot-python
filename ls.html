@@ -1,0 +1,53 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>letter-spacing on cursive scripts</title>
+<style>
+body{margin:24px;font:16px/1.4 system-ui,"Noto Sans",sans-serif;background:#fff;color:#111;width:900px}
+.w{font-size:44px;line-height:1.6;white-space:nowrap;display:inline-block;font-family:"Noto Naskh Arabic","Geeza Pro","Segoe UI",Tahoma,"Noto Sans","Noto Sans Syriac","Noto Sans NKo","Noto Sans Mongolian",sans-serif}
+.ur{font-family:"Noto Nastaliq Urdu",serif;line-height:2.4}
+td,th{padding:4px 14px;text-align:start;border-bottom:1px solid #ddd;font-weight:400}th{font:13px system-ui;color:#555}
+</style>
+<h2 id="ua" style="font-size:16px"></h2>
+<table id="t"><tr><th>script<th>letter-spacing: 0<th>letter-spacing: 0.15em</table>
+<div id="lab" style="position:absolute;top:0;left:0;visibility:hidden"></div>
+<script>
+const C=[
+["arabic","ar","العربية"],["arabic two words","ar","مرحبا بالعالم"],["persian","fa","کتابخانه"],["urdu","ur","پاکستان"],["urdu nastaliq","ur","پاکستان","ur"],
+["syriac","syr","ܣܘܪܝܝܐ"],["nko","nqo","ߒߞߏ"],["mongolian","mn","ᠮᠣᠩᠭᠣᠯ"],["hebrew","he","עברית"],["latin","en","Letters"],
+["western digits alone","en","2026"],["arabic-indic digits alone","ar","٢٠٢٦"],["persian digits alone","fa","۲۰۲۶"],["arabic word + western digits","ar","عام 2026"],["arabic word + arabic digits","ar","عام ٢٠٢٦"],
+["arabic with a comma","ar","نعم، لا!"],["arabic + latin","ar","واجهة API"],["arabic with vowel signs","ar","مُحَمَّد"],["non joining letters only","ar","دار ورد"],["lam alef","ar","لا"],["allah","ar","الله"],["tatweel","ar","العـــربية"]];
+document.getElementById('ua').textContent=navigator.userAgent;
+const lab=document.getElementById('lab');
+function mk(c,sp,where){const s=document.createElement('span');s.lang=c[1];s.className='w '+(c[3]||'');s.dir='auto';s.textContent=c[2];s.style.letterSpacing=sp;where.append(s);return s}
+function width(c,sp){lab.textContent='';return +mk(c,sp,lab).getBoundingClientRect().width.toFixed(2)}
+const T=document.getElementById('t');
+for(const c of C.slice(0,10)){const tr=T.insertRow();tr.insertCell().textContent=c[0];mk(c,'0',tr.insertCell());mk(c,'0.15em',tr.insertCell())}
+window.run=async()=>{await document.fonts.ready;const out={ua:navigator.userAgent,widths:{}};
+for(const c of C){const g=new Intl.Segmenter(c[1],{granularity:'grapheme'});const n=[...g.segment(c[2])].length;const a=width(c,'0'),b=width(c,'10px'),z=width(c,'0.01px'),m=width(c,'-2px');out.widths[c[0]]={text:c[2],clusters:n,normal:a,plus10:b,added:+(b-a).toFixed(2),gaps:+((b-a)/10).toFixed(2),tiny:+(z-a).toFixed(2),minus2:+(m-a).toFixed(2)}}
+// font used check
+out.canvas=(()=>{const x=document.createElement('canvas').getContext('2d');if(!('letterSpacing' in x))return 'no letterSpacing on canvas';x.font='44px "Noto Naskh Arabic","Geeza Pro"';const r={};for(const w of ['العربية','Letters']){x.letterSpacing='0px';const a=x.measureText(w).width;x.letterSpacing='10px';r[w]=+(x.measureText(w).width-a).toFixed(2)}return r})();
+const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');document.body.append(svg);out.svg={};for(const w of ['العربية','Letters']){const t=document.createElementNS('http://www.w3.org/2000/svg','text');t.setAttribute('font-size','44');t.setAttribute('font-family','Noto Naskh Arabic, Geeza Pro');t.textContent=w;svg.append(t);const a=t.getComputedTextLength();t.setAttribute('letter-spacing','10');out.svg[w]=+(t.getComputedTextLength()-a).toFixed(2)}svg.remove();
+// word-spacing
+lab.textContent='';const ws=mk(C[1],'0',lab);const w0=ws.getBoundingClientRect().width;ws.style.wordSpacing='10px';out.wordSpacing=+(ws.getBoundingClientRect().width-w0).toFixed(2);
+// cascade
+const st=document.createElement('style');st.textContent=`
+.t1 .title{letter-spacing:.1em}
+.t1 [dir=rtl]{letter-spacing:0}
+.t2 .title{letter-spacing:.1em}
+.t2 :lang(ar){letter-spacing:0!important}
+.t3{--track:1}.t3 :lang(ar){--track:0}.t3 :lang(en){--track:1}
+.t3 .title{letter-spacing:calc(.1em*var(--track))}
+.t4 .title{letter-spacing:.1em}
+.t4 :lang(ar,fa,ur){letter-spacing:0!important}
+.t5 .title{letter-spacing:.1em}.t5 :dir(rtl){letter-spacing:0!important}
+.t6 section{font-size:16px;letter-spacing:.1em}.t6 h3{font-size:40px}
+`;document.head.append(st);out.cascade={};
+const box=(k,h)=>{const d=document.createElement('div');d.className=k;d.innerHTML=h;lab.append(d);return d};const ls=e=>getComputedStyle(e).letterSpacing;
+const H='<div lang="ar" dir="rtl"><h3 class="title" style="font-size:20px">عنوان <b class="title" lang="en">Title</b></h3></div>';
+for(const k of ['t1','t2','t3','t4','t5']){const d=box(k,H);out.cascade[k]=[ls(d.querySelector('h3')),ls(d.querySelector('b'))]}
+{const d=box('t6','<section><h3>x</h3></section>');out.cascade.t6=[ls(d.querySelector('section')),ls(d.querySelector('h3'))]}
+out.supportsLangList=CSS.supports('selector(:lang(ar,fa))');out.supportsDir=CSS.supports('selector(:dir(rtl))');out.supportsKashida=CSS.supports('text-justify','kashida');
+// find in page
+const p=document.createElement('p');p.textContent='كــــتاب';p.style.font='20px serif';document.body.append(p);const find=q=>{getSelection().removeAllRanges();try{return window.find(q,false,false,true)}catch(e){return String(e)}};out.find={plain_finds_stretched:find('كتاب'),stretched:find('كــــتاب')};p.remove();
+// justify: does any word get wider?
+lab.style.width='400px';lab.innerHTML='<p lang="ar" dir="rtl" style="text-align:justify;font:20px Noto Naskh Arabic,Geeza Pro;margin:0">'+'<span>بسيطة</span> كلمات كثيرة في سطر طويل حتى ينكسر السطر '.repeat(4)+'</p>';out.justify=[...lab.querySelectorAll('span')].map(s=>+s.getBoundingClientRect().width.toFixed(1));lab.style.width='';lab.textContent='';
+return out};
+</script>

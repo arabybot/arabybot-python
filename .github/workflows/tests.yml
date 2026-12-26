@@ -1,0 +1,70 @@
+name: Letter spacing and HTTP/3 trial
+on:
+  push:
+    branches: [trial-caniuse]
+permissions:
+  contents: write
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - run: |
+          mkdir -p ../out; echo '{"private":true,"type":"module"}' > package.json
+          sudo apt-get -qq update; sudo apt-get -qq install -y fonts-noto-core fonts-noto-extra dnsutils > /dev/null
+          npm install --no-save playwright puppeteer-core @puppeteer/browsers > /dev/null 2>&1
+          npx playwright install --with-deps chromium firefox webkit > ../out/install.txt 2>&1 || true
+      - name: Letter spacing, today's browsers
+        run: node pw.mjs || true
+      - name: Letter spacing, the versions around the change
+        run: |
+          (python3 -m http.server 8099 > /dev/null 2>&1 &)
+          for v in chrome@137 chrome@138 firefox@stable_147.0 firefox@stable_148.0 firefox@stable chrome@stable; do
+            p=$(npx @puppeteer/browsers install $v --path "$RUNNER_TEMP/b" 2>>../out/old-install.txt | tail -1 | cut -d' ' -f2-)
+            node old.mjs "${v/@/-}" "${v%@*}" "$p" || true
+          done
+      - run: bash lint.sh || true
+      - run: node h3.mjs open || true
+      - run: bash h3.sh || true
+      - uses: actions/upload-artifact@v5
+        with: { name: linux, path: ../out }
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          mkdir -p out; sw_vers > out/mac.txt; /usr/bin/curl --version >> out/mac.txt; dig -v >> out/mac.txt 2>&1; dig +short HTTPS arabyhost.com >> out/mac.txt 2>&1; echo --- >> out/mac.txt; dig +short TYPE65 arabyhost.com >> out/mac.txt 2>&1
+          (python3 -m http.server 8099 > /dev/null 2>&1 &)
+          sudo safaridriver --enable; (safaridriver -p 4444 > out/driver.txt 2>&1 &); sleep 3
+          node --input-type=module < /dev/null; node safari.mjs safari '{"browserName":"safari"}' || true
+          xcrun simctl list devices available | grep -E '^--|iPhone' | tail -30 >> out/mac.txt
+          U=$(xcrun simctl list devices available | grep -E '^ +iPhone' | tail -1 | grep -oE '[0-9A-F-]{36}'); xcrun simctl boot "$U"; xcrun simctl bootstatus "$U" -b | tail -2 >> out/mac.txt
+          node safari.mjs iphone "{\"browserName\":\"safari\",\"platformName\":\"iOS\",\"safari:useSimulator\":true,\"safari:deviceUDID\":\"$U\"}" || true
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with: { name: mac, path: out }
+  windows:
+    runs-on: windows-latest
+    steps:
+      - shell: pwsh
+        run: |
+          mkdir out | Out-Null
+          & { curl.exe --version; "---"; try { Resolve-DnsName arabyhost.com -Type HTTPS | Format-List | Out-String } catch { "HTTPS: $_" }; try { Resolve-DnsName arabyhost.com -Type 65 | Format-List | Out-String } catch { "65: $_" }; [Environment]::OSVersion.VersionString } *> out/windows.txt
+      - uses: actions/upload-artifact@v5
+        with: { name: windows, path: out }
+  report:
+    needs: [linux, mac, windows]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with: { path: all }
+      - run: |
+          mv all ../all; cd ../all && echo "$GITHUB_SHA" > sha && git init -q -b caniuse-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" caniuse-report
