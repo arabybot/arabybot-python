@@ -1,0 +1,17 @@
+name: Try
+on: { push: { branches: [ui-live] } }
+permissions: { contents: write }
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - run: bash live.sh
+      - if: always()
+        run: |
+          cd out && git init -q -b ui-live-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m "${GITHUB_SHA}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" ui-live-report
