@@ -44,7 +44,7 @@ function [text, number, skipped] = %weblog_lines(bytes)
     quote = zeros(6, rows);
     if ~isempty(k) then
         r = row(k);
-        new = [%T, diff(r) > 0];
+        new = r <> [0, r(1:$ - 1)];
         begins = find(new);
         nth = (1:size(k, "*")) - begins(cumsum(bool2s(new))) + 1;
         few = nth <= 6;
@@ -66,7 +66,7 @@ function [text, number, skipped] = %weblog_lines(bytes)
     word = %weblog_first(k, r, rows);
     tail = zeros(1, rows);
     if ~isempty(k) then
-        final = [diff(r) > 0, %T];
+        final = r <> [r(2:$), 0];
         tail(r(final)) = k(final);
     end
     plain = word > 0 & tail > word;

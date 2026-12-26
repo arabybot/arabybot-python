@@ -8,6 +8,8 @@ assert_checkequal(total, [9; 8]);
 [values, hits] = weblog_top([404; 200; 200]);
 assert_checkequal([values, hits], [200, 2; 404, 1]);
 assert_checkequal(weblog_top([]), []);
+[values, hits] = weblog_top("one");
+assert_checkequal(list(values, hits), list("one", 1));
 assert_checktrue(execstr("weblog_top([1;2], 1, 1)", "errcatch") <> 0);
 
 [start, hits] = weblog_rate([10; 3; 70; 3700], 60);
