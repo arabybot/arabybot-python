@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "es2023",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "types": ["vite/client", "node"],
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUncheckedIndexedAccess": false,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "paths": {
+      "@/components/ui/button": ["./demo/shadcn/button.tsx"],
+      "@/components/ui/*": ["./registry/ui/*"],
+      "@/components/*": ["./registry/blocks/*"],
+      "@/lib/utils": ["./demo/shadcn/utils.ts"],
+      "@/lib/*": ["./registry/lib/*"]
+    }
+  },
+  "include": ["registry", "demo", "tests", "vite.config.ts"]
+}

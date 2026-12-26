@@ -1,0 +1,51 @@
+name: Registry trial
+on:
+  push:
+    branches: [trial-ui]
+permissions:
+  contents: write
+jobs:
+  ui:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { folder: arabybot-ui, host: arabybot.com, part: demo }
+          - { folder: arabybot-ui, host: arabybot.com, part: install }
+          - { folder: arabyhost-ui, host: arabyhost.com, part: demo }
+          - { folder: arabyhost-ui, host: arabyhost.com, part: install }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - name: Run
+        run: |
+          set +e
+          O=$RUNNER_TEMP/out; mkdir -p $O && echo "$GITHUB_SHA" > $O/sha
+          grep -qx "${{ matrix.folder }} ${{ matrix.part }}" parts.txt || { echo "not asked for" > $O/summary.txt; exit 0; }
+          cd ${{ matrix.folder }}
+          say() { echo "$1" | tee -a $O/summary.txt; }
+          npm install --no-audit --no-fund > $O/npm.txt 2>&1 || say "npm install failed"
+          npx shadcn build registry.json --output r > $O/build.txt 2>&1 && say "shadcn build ok" || say "shadcn build FAILED"
+          npx shadcn registry validate registry.json > $O/validate.txt 2>&1 && say "shadcn registry validate ok" || say "shadcn registry validate FAILED"
+          cp -r r $O/r
+          if [ "${{ matrix.part }}" = demo ]; then
+            npm run types > $O/types.txt 2>&1 && say "types ok" || say "types FAILED"
+            npm test > $O/test.txt 2>&1 && say "unit tests ok" || say "unit tests FAILED"
+            npm run demo > $O/demo.txt 2>&1 && say "demo build ok" || say "demo build FAILED"
+            cp -r site $O/site
+            [ -f scripts/fonts.sh ] && bash scripts/fonts.sh > $O/fonts.txt 2>&1
+            npx playwright install --with-deps chromium > $O/pw-install.txt 2>&1
+            SHOTS=$O/shots npx playwright test > $O/playwright.txt 2>&1 && say "browser tests ok" || say "browser tests FAILED"
+            npm ls --depth=0 > $O/versions.txt 2>&1
+          else
+            bash tests/install.sh ${{ matrix.host }} $O/install && say "install ok" || say "install FAILED"
+          fi
+          true
+      - name: Report
+        if: always()
+        run: |
+          cd $RUNNER_TEMP/out && git init -q -b trial-ui-report-${{ matrix.folder }}-${{ matrix.part }} && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" trial-ui-report-${{ matrix.folder }}-${{ matrix.part }}
