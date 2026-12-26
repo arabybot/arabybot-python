@@ -1,0 +1,45 @@
+<p><%= l(:text_whatsapp_about) %>
+  <%= link_to l(:label_whatsapp_guide), "https://arabybot.com/integrations/redmine?lang=#{%w[ar fr].include?(current_language.to_s) ? current_language : 'en'}" %></p>
+
+<p>
+  <label for="settings_key"><%= l(:label_whatsapp_key) %></label>
+  <% if RedmineWhatsappNotifications.key_in_file? %>
+  <%= l(:text_whatsapp_key_in_file) %>
+  <% else %>
+  <% saved = settings['key'].present? %>
+  <%= password_field_tag 'settings[key]', nil, :size => 50, :autocomplete => 'new-password', :placeholder => (saved ? l(:text_whatsapp_key_saved) : 'abk_…') %>
+  <% if saved %>
+  <label class="block"><%= check_box_tag 'settings[remove_key]', '1', false, :id => 'settings_remove_key' %> <%= l(:label_whatsapp_key_remove) %></label>
+  <% end %>
+  <em class="info"><%= l(:text_whatsapp_key_info) %></em>
+  <% end %>
+</p>
+
+<p>
+  <label for="settings_template"><%= l(:label_whatsapp_template) %></label>
+  <%= text_field_tag 'settings[template]', settings['template'], :size => 30, :dir => 'ltr' %>
+  <em class="info"><%= l(:text_whatsapp_template_info) %></em>
+</p>
+
+<pre dir="ltr">Issue update: {{1}}
+Details: {{2}}
+Sent by your Redmine.</pre>
+
+<p>
+  <label for="settings_language"><%= l(:label_whatsapp_language) %></label>
+  <%= text_field_tag 'settings[language]', settings['language'], :size => 6, :dir => 'ltr' %>
+  <em class="info"><%= l(:text_whatsapp_language_info) %></em>
+</p>
+
+<p>
+  <label for="settings_from"><%= l(:label_whatsapp_from) %></label>
+  <%= text_field_tag 'settings[from]', settings['from'], :size => 20, :dir => 'ltr' %>
+  <em class="info"><%= l(:text_whatsapp_from_info) %></em>
+</p>
+
+<% if RedmineWhatsappNotifications.key.present? %>
+<p>
+  <%= link_to l(:button_whatsapp_test), whatsapp_notifications_test_path, :method => :post %>
+  <em class="info"><%= l(:text_whatsapp_test_info) %></em>
+</p>
+<% end %>

@@ -1,0 +1,14 @@
+<%= labelled_fields_for :pref, user.pref do |f| %>
+<p>
+  <%= f.text_field :whatsapp_phone, :label => :label_whatsapp_phone, :size => 20, :maxlength => 40, :placeholder => '+201001234567', :dir => 'ltr', :autocomplete => 'tel' %>
+  <% if user.pref.whatsapp_phone.present? && RedmineWhatsappNotifications::Phone.parse(user.pref.whatsapp_phone).nil? %>
+  <em class="info" style="color: #c22;"><%= l(:text_whatsapp_phone_wrong) %></em>
+  <% else %>
+  <em class="info"><%= l(:text_whatsapp_phone_info) %></em>
+  <% end %>
+</p>
+<p>
+  <%= f.select :whatsapp_notify, RedmineWhatsappNotifications::PreferencePatch::CHOICES.map {|choice| [l("label_whatsapp_notify_#{choice}"), choice]}, :label => :label_whatsapp_notify %>
+  <em class="info"><%= l(:text_whatsapp_notify_info) %></em>
+</p>
+<% end %>
