@@ -1,0 +1,18 @@
+
+Running 13 tests using 2 workers
+
+  ✓   1 tests/demo.spec.ts:11:7 › en light desktop (4.3s)
+  ✓   2 tests/demo.spec.ts:11:7 › en light phone (4.8s)
+  ✓   3 tests/demo.spec.ts:11:7 › en dark desktop (4.1s)
+  ✓   4 tests/demo.spec.ts:11:7 › en dark phone (4.6s)
+  ✓   5 tests/demo.spec.ts:11:7 › ar light desktop (4.0s)
+  ✓   6 tests/demo.spec.ts:11:7 › ar light phone (4.3s)
+  ✓   7 tests/demo.spec.ts:11:7 › ar dark desktop (3.8s)
+  ✓   9 tests/demo.spec.ts:71:1 › the page can be read without JavaScript (162ms)
+  ✓   8 tests/demo.spec.ts:11:7 › ar dark phone (4.4s)
+  ✓  10 tests/states.spec.ts:5:1 › a domain is searched in Arabic (1.9s)
+  ✓  11 tests/states.spec.ts:17:1 › records are filtered, and a value is copied (881ms)
+  ✓  12 tests/states.spec.ts:28:1 › plans change with the keyboard, and French fits (913ms)
+  ✓  13 tests/states.spec.ts:39:1 › pictures for sharing (1.3s)
+
+  13 passed (21.0s)

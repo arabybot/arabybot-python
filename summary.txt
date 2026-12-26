@@ -1,0 +1,9 @@
+ok: npm ci --no-audit --no-fund
+ok: npm run types
+ok: npm test
+ok: npx shadcn registry validate registry.json
+ok: npm run registry
+ok: git diff --exit-code -- r
+ok: npm run demo
+ok: npx playwright install --with-deps chromium
+ok: npx playwright test
