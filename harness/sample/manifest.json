@@ -1,1 +1,1 @@
-{ "name": "Sample site", "description": "Looks at how the API behaves", "version": 2, "code": "plugin.js", "icon": "icon.png", "permissions": ["content:read", "content:write"] }
+{ "name": "Sample site", "version": 2, "description": "Used by the tests: draws a draft with ordinary mistakes", "code": "plugin.js", "icon": "../tree/icon.png", "permissions": ["content:read", "content:write"] }

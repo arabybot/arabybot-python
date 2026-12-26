@@ -16,6 +16,7 @@ let ignored = [];
 let kind = "all";
 let at = {}; // which place of a finding "Show" goes to next
 let queue = []; // corrections still to be written, one at a time
+let from = -1; // the line they were asked from
 let known = {}; // domain → what the DNS said
 let seen = 0;
 let asking = false;
@@ -85,16 +86,23 @@ function row(g) {
   const able = g.places.filter((x) => x.f.text !== undefined || x.f.direction);
   if (able.length && able.includes(p)) {
     const b = el("button", { type: "button", title: p.f.direction ? "" : newText(p) }, p.f.direction ? say("fixDirection") : `${say("fix")} `, p.f.direction ? "" : el("bdi", { textContent: newText(p) }));
-    b.onclick = () => write([correct(p)]);
+    b.onclick = () => write([correct(p)], li);
     acts.append(b);
-    if (able.length > 1) acts.append(el("button", { type: "button", textContent: say("fixAll", { n: able.length }), onclick: () => write(able.map(correct)) }));
+    if (able.length > 1) acts.append(el("button", { type: "button", textContent: say("fixAll", { n: able.length }), onclick: () => write(able.map(correct), li) }));
   }
-  acts.append(el("button", { type: "button", textContent: say("ignore"), onclick: () => { ignored = [...ignored, g.key]; send("ignore", { list: ignored }); draw(); $("chips").querySelector("button")?.focus(); } }));
+  acts.append(el("button", { type: "button", textContent: say("ignore"), onclick: () => { ignored = [...ignored, g.key]; send("ignore", { list: ignored }); from = lineOf(li); stay(); } }));
   li.append(acts);
   return li;
 }
 
-function write(list) { queue = list; next(); }
+/** The list is drawn again after a change: the keyboard goes on from the same place in it. */
+const lineOf = (li) => [...$("list").children].indexOf(li);
+function stay() {
+  draw();
+  const rows = $("list").children;
+  (rows[Math.min(from, rows.length - 1)]?.querySelector("button") ?? $("go")).focus();
+}
+function write(list, li) { queue = list; from = lineOf(li); next(); }
 function next() { const job = queue.shift(); if (job) send("fix", job); }
 
 function drawDomains() {
@@ -217,7 +225,8 @@ addEventListener("message", (e) => {
   if (m.type === "changed") {
     const i = items.findIndex((x) => m.item && x.id === m.item.id);
     if (i >= 0) items[i] = m.item;
-    draw(); note(say(m.fixed ? "fixed" : "moved")); next();
+    if (queue.length) draw(); else stay();
+    note(say(m.fixed ? "fixed" : "moved")); next();
   }
   if (m.type === "gone") { $("go").disabled = false; note(say("gone")); next(); }
   if (m.type === "mixed") { note(say("mixed")); queue = []; }

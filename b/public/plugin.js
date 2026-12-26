@@ -71,7 +71,7 @@ async function fix(m) {
   const shape = await find(m);
   if (!shape) return say("gone", m);
   if (shape.characters !== m.expect) return say("changed", { item: read(shape, penpot.currentPage, m.board) });
-  if (m.text !== undefined && STYLES.some((k) => shape[k] === "mixed")) { penpot.selection = [shape]; return say("mixed", { id: m.id }); }
+  if (m.text !== undefined && STYLES.some((k) => shape[k] === "mixed")) { await show(m); return say("mixed", { id: m.id }); }
   const block = penpot.history.undoBlockBegin();
   try {
     if (m.text !== undefined) shape.characters = m.text;
