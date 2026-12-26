@@ -111,7 +111,7 @@ placed: {
     new Intl.NumberFormat("ar-EG", { style: "currency", currency: order.currency_code }).format(order.total),
   ],
   language: (order) => (order.shipping_address.country_code === "eg" ? "ar" : "en"),
-  when: (order) => order.metadata?.whatsapp_consent === true,
+  when: (order) => order.metadata?.whatsapp_consent === true, // needs fields: ["metadata"], see below
 },
 ```
 

@@ -23,7 +23,11 @@ start() {
   for i in $(seq 90); do curl -sf http://localhost:9000/health > /dev/null && return; sleep 1; done
   echo "The shop did not start"; tail -20 $OUT/$1.txt; exit 1
 }
-stop() { pkill -f "medusa develop" || true; for i in $(seq 20); do curl -s http://localhost:9000/health > /dev/null || return 0; sleep 0.5; done; }
+stop() {
+  pkill -f "medusa develop" || true; fuser -s -k 9000/tcp || true
+  for i in $(seq 40); do curl -s http://localhost:9000/health > /dev/null || return 0; sleep 0.5; done
+  echo "The shop did not stop"; exit 1
+}
 R=0
 start server; node $HERE/buy.mjs $W $KEY > $OUT/buy.txt 2>&1 || R=$?; stop
 PLACED_TEMPLATE=not_there start refused; node $HERE/buy.mjs $W $KEY refused >> $OUT/buy.txt 2>&1 || R=$?; stop
