@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "domain-panel",
+  "title": "Domain panel",
+  "description": "One domain on one card: its name, when it ends, what its hosting uses and its DNS records.",
+  "registryDependencies": [
+    "https://arabyhost.com/ui/r/dns-records-table.json",
+    "https://arabyhost.com/ui/r/domain-expiry-badge.json",
+    "https://arabyhost.com/ui/r/usage-meter.json",
+    "https://arabyhost.com/ui/r/dns-zone.json",
+    "https://arabyhost.com/ui/r/domain-name.json"
+  ],
+  "files": [
+    {
+      "path": "registry/blocks/domain-panel.tsx",
+      "content": "import * as React from \"react\"\n\nimport { DnsRecordsTable } from \"@/components/ui/dns-records-table\"\nimport { DomainExpiryBadge } from \"@/components/ui/domain-expiry-badge\"\nimport { UsageMeter, type UsageMeterProps } from \"@/components/ui/usage-meter\"\nimport { type DnsRecord } from \"@/lib/dns-zone\"\nimport { showDomain, type Locale } from \"@/lib/domain-name\"\nimport { cn } from \"@/lib/utils\"\n\ntype DomainPanelProps = Omit<React.ComponentProps<\"section\">, \"children\"> & {\n  /** \"example.com\", or \"xn--....com\" for an Arabic name: it is shown in letters. */\n  domain: string\n  expiresAt: Date | string | number\n  autoRenew?: boolean\n  usage?: readonly Pick<\n    UsageMeterProps,\n    \"label\" | \"used\" | \"limit\" | \"unit\" | \"parts\"\n  >[]\n  records: readonly DnsRecord[]\n  /** Buttons for the top corner. */\n  actions?: React.ReactNode\n  now?: Date | string | number\n  timeZone?: string\n  digits?: \"latn\" | \"arab\"\n  locale?: Locale\n}\n\nfunction DomainPanel({\n  domain,\n  expiresAt,\n  autoRenew,\n  usage = [],\n  records,\n  actions,\n  now,\n  timeZone,\n  digits,\n  locale = \"en\",\n  className,\n  ...props\n}: DomainPanelProps) {\n  const id = React.useId()\n  const name = showDomain(domain)\n\n  return (\n    <section\n      {...props}\n      data-slot=\"domain-panel\"\n      aria-labelledby={id}\n      className={cn(\n        \"@container w-full min-w-0 rounded-xl border bg-card text-card-foreground\",\n        className\n      )}\n    >\n      <header className=\"flex flex-wrap items-center justify-between gap-3 border-b px-5 py-4\">\n        <div className=\"flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2\">\n          <h3 id={id} className=\"min-w-0 text-lg font-semibold break-all\">\n            <bdi dir=\"ltr\">{name}</bdi>\n          </h3>\n          <DomainExpiryBadge\n            expiresAt={expiresAt}\n            autoRenew={autoRenew}\n            now={now}\n            timeZone={timeZone}\n            digits={digits}\n            locale={locale}\n          />\n        </div>\n        {actions}\n      </header>\n      {usage.length ? (\n        <div className=\"grid gap-x-8 gap-y-5 border-b px-5 py-4 @2xl:grid-cols-2\">\n          {usage.map((one) => (\n            <UsageMeter key={one.label} {...one} locale={locale} digits={digits} />\n          ))}\n        </div>\n      ) : null}\n      <div className=\"px-5 py-4\">\n        <DnsRecordsTable\n          records={records}\n          domain={domain}\n          filter={false}\n          locale={locale}\n        />\n      </div>\n    </section>\n  )\n}\n\nexport { DomainPanel, type DomainPanelProps }\n",
+      "type": "registry:component"
+    }
+  ],
+  "categories": [
+    "hosting",
+    "rtl"
+  ],
+  "type": "registry:block"
+}

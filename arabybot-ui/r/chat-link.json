@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "chat-link",
+  "title": "Chat links",
+  "description": "wa.me, m.me and ig.me addresses from a phone number or a page name.",
+  "registryDependencies": [
+    "https://arabybot.com/ui/r/arab-phone.json"
+  ],
+  "files": [
+    {
+      "path": "registry/lib/chat-link.ts",
+      "content": "import { readArabPhone } from \"@/lib/arab-phone\"\n\nexport type ChatChannel = \"whatsapp\" | \"messenger\" | \"instagram\"\n\nexport type ChatLinkOptions = {\n  channel?: ChatChannel\n  /**\n   * A phone number for WhatsApp, written in any way. A page name for\n   * Messenger, a user name for Instagram.\n   */\n  to: string\n  /** For a WhatsApp number written without its calling code. */\n  country?: string\n  /** WhatsApp: the message that is already typed when the chat opens. */\n  text?: string\n  /** Messenger and Instagram: comes back in the webhook, to know the source. */\n  source?: string\n}\n\n/** The address that opens a chat. Empty when the phone number is not one. */\nexport function chatLink({\n  channel = \"whatsapp\",\n  to,\n  country,\n  text,\n  source,\n}: ChatLinkOptions): string {\n  if (channel !== \"whatsapp\") {\n    const name = encodeURIComponent(to.trim().replace(/^@/, \"\"))\n    if (!name) return \"\"\n    const base =\n      channel === \"messenger\"\n        ? `https://m.me/${name}`\n        : `https://ig.me/m/${name}`\n    return source ? `${base}?ref=${encodeURIComponent(source)}` : base\n  }\n\n  const phone = readArabPhone(to, country)\n  // A number from outside the Arab countries is used as it is when it is\n  // written in full, with a plus or 00 in front.\n  const full = /^\\s*(\\+|00)/.test(to)\n    ? to.replace(/\\D/g, \"\").replace(/^00/, \"\")\n    : \"\"\n  const number = phone.e164.slice(1) || (full.length >= 8 ? full : \"\")\n  if (!number) return \"\"\n  return `https://wa.me/${number}${text ? `?text=${encodeURIComponent(text)}` : \"\"}`\n}\n",
+      "type": "registry:lib"
+    }
+  ],
+  "categories": [
+    "chat"
+  ],
+  "type": "registry:lib"
+}

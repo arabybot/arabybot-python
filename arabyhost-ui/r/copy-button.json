@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "copy-button",
+  "title": "Copy button",
+  "description": "An icon, or an icon with words, that copies a text and says so to screen readers in Arabic, English or French.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "https://arabyhost.com/ui/r/domain-name.json"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/copy-button.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { CheckIcon, CopyIcon } from \"lucide-react\"\n\nimport { type Locale } from \"@/lib/domain-name\"\nimport { cn } from \"@/lib/utils\"\n\nconst LABELS: Record<Locale, { copy: string; copied: string; failed: string }> = {\n  en: { copy: \"Copy\", copied: \"Copied\", failed: \"Not copied\" },\n  ar: { copy: \"نسخ\", copied: \"نُسخ\", failed: \"لم يُنسخ\" },\n  fr: { copy: \"Copier\", copied: \"Copié\", failed: \"Non copié\" },\n}\n\ntype CopyButtonProps = Omit<React.ComponentProps<\"button\">, \"value\"> & {\n  /** What to copy, or a function that makes it when the button is pressed. */\n  value: string | (() => string)\n  /** What is copied, for screen readers: \"Copy the value of www\". */\n  label?: string\n  locale?: Locale\n}\n\n/** An icon alone, or an icon with the words you put inside it. */\nfunction CopyButton({\n  value,\n  label,\n  locale = \"en\",\n  className,\n  children,\n  onClick,\n  ...props\n}: CopyButtonProps) {\n  const words = LABELS[locale]\n  const [state, setState] = React.useState<\"idle\" | \"copied\" | \"failed\">(\"idle\")\n\n  React.useEffect(() => {\n    if (state === \"idle\") return\n    const timer = setTimeout(() => setState(\"idle\"), 1600)\n    return () => clearTimeout(timer)\n  }, [state])\n\n  const Icon = state === \"copied\" ? CheckIcon : CopyIcon\n\n  return (\n    <button\n      type=\"button\"\n      {...props}\n      data-slot=\"copy-button\"\n      aria-label={children ? undefined : (label ?? words.copy)}\n      onClick={async (event) => {\n        onClick?.(event)\n        try {\n          await navigator.clipboard.writeText(\n            typeof value === \"function\" ? value() : value\n          )\n          setState(\"copied\")\n        } catch {\n          setState(\"failed\")\n        }\n      }}\n      className={cn(\n        \"inline-flex shrink-0 items-center justify-center gap-1.5 rounded-md text-sm font-medium text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50\",\n        children ? \"h-8 border border-input px-2.5\" : \"size-8\",\n        className\n      )}\n    >\n      <Icon\n        aria-hidden=\"true\"\n        className={cn(\n          \"size-4\",\n          state === \"copied\" && \"text-emerald-700 dark:text-emerald-400\"\n        )}\n      />\n      {children}\n      <span role=\"status\" className=\"sr-only\">\n        {state === \"idle\" ? \"\" : words[state]}\n      </span>\n    </button>\n  )\n}\n\nexport { CopyButton, type CopyButtonProps }\n",
+      "type": "registry:ui"
+    }
+  ],
+  "categories": [
+    "rtl"
+  ],
+  "type": "registry:ui"
+}

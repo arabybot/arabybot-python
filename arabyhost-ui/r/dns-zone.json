@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dns-zone",
+  "title": "DNS zone lines",
+  "description": "DNS records as lines of a BIND zone file, with quoted and split TXT values, and what a TXT record is for: SPF, DKIM or DMARC.",
+  "files": [
+    {
+      "path": "registry/lib/dns-zone.ts",
+      "content": "export type DnsRecord = {\n  id?: string\n  /** A, AAAA, CNAME, MX, TXT, NS, SRV, CAA ... */\n  type: string\n  /** \"@\" for the domain itself, or the part before it: \"www\", \"_dmarc\". */\n  name: string\n  value: string\n  ttl?: number\n  /** For MX and SRV. */\n  priority?: number\n}\n\n/** What a TXT record is there for, when its text says so. */\nexport function recordPurpose(record: DnsRecord): string | null {\n  if (record.type.toUpperCase() !== \"TXT\") return null\n  const value = record.value.replace(/^\"/, \"\")\n  if (/^v=spf1\\b/i.test(value)) return \"SPF\"\n  if (/^v=DKIM1\\b/i.test(value) || /(^|\\.)_domainkey(\\.|$)/i.test(record.name))\n    return \"DKIM\"\n  if (/^v=DMARC1\\b/i.test(value)) return \"DMARC\"\n  return null\n}\n\n// These name another host. Without the dot at the end a zone file would add the\n// domain to them again.\nconst HOSTS = new Set([\"CNAME\", \"MX\", \"NS\", \"PTR\", \"SRV\", \"DNAME\"])\n\n/** One line of a BIND zone file. */\nexport function toZoneLine(record: DnsRecord): string {\n  const type = record.type.toUpperCase()\n  let value = record.value\n  if (type === \"TXT\") value = quote(value)\n  else if (HOSTS.has(type) && /\\.[^.]+$/.test(value)) value += \".\"\n\n  return [\n    record.name || \"@\",\n    record.ttl ?? \"\",\n    \"IN\",\n    type,\n    record.priority ?? \"\",\n    value,\n  ]\n    .filter((part) => part !== \"\")\n    .join(\"\\t\")\n}\n\n/** All of them, ready to be imported at another DNS host. */\nexport function toZoneFile(records: readonly DnsRecord[], domain?: string) {\n  const lines = records.map(toZoneLine)\n  if (domain) lines.unshift(`$ORIGIN ${domain}.`)\n  return lines.join(\"\\n\") + \"\\n\"\n}\n\n/** Quoted, and cut into strings of 255 bytes: the longest one DNS can hold. */\nfunction quote(text: string): string {\n  if (/^\"[\\s\\S]*\"$/.test(text)) return text\n  const pieces: string[] = []\n  let piece = \"\"\n  let size = 0\n  for (const char of text) {\n    const bytes = new TextEncoder().encode(char).length\n    if (size + bytes > 255) {\n      pieces.push(piece)\n      piece = \"\"\n      size = 0\n    }\n    piece += char\n    size += bytes\n  }\n  pieces.push(piece)\n  return pieces\n    .map((part) => `\"${part.replace(/([\\\\\"])/g, \"\\\\$1\")}\"`)\n    .join(\" \")\n}\n",
+      "type": "registry:lib"
+    }
+  ],
+  "categories": [
+    "hosting"
+  ],
+  "type": "registry:lib"
+}

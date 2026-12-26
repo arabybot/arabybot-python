@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "arabic-text",
+  "title": "Arabic text helpers",
+  "description": "Arabic and Persian digits to 0-9 and back, the direction of a text by its first letter, and the six Arabic plural forms.",
+  "files": [
+    {
+      "path": "registry/lib/arabic-text.ts",
+      "content": "export type Locale = \"ar\" | \"en\" | \"fr\"\n\nconst ARABIC_DIGITS = /[\\u0660-\\u0669\\u06F0-\\u06F9]/g\nconst FIRST_STRONG = /[A-Za-z\\u00C0-\\u02B8\\u0370-\\u058F]|([\\u0590-\\u08FF\\uFB1D-\\uFDFF\\uFE70-\\uFEFC])/\n\n/** Arabic (٠١٢) and Persian (۰۱۲) digits become 012. Everything else stays. */\nexport function toLatinDigits(text: string): string {\n  return text.replace(ARABIC_DIGITS, (digit) =>\n    String(digit.charCodeAt(0) & 0xf)\n  )\n}\n\n/** 012 becomes ٠١٢. */\nexport function toArabicDigits(text: string): string {\n  return text.replace(/[0-9]/g, (digit) =>\n    String.fromCharCode(0x0660 + Number(digit))\n  )\n}\n\n/** The digits of a text and nothing else, always as 0-9. */\nexport function digitsOnly(text: string): string {\n  return toLatinDigits(text).replace(/[^0-9]/g, \"\")\n}\n\n/** The direction of a text by its first letter, or the fallback when it has none. */\nexport function textDirection(\n  text: string,\n  fallback: \"ltr\" | \"rtl\" = \"ltr\"\n): \"ltr\" | \"rtl\" {\n  const match = FIRST_STRONG.exec(text)\n  if (!match) return fallback\n  return match[1] ? \"rtl\" : \"ltr\"\n}\n\n/** The plural form a language uses for a number: Arabic has six. */\nexport function pluralOf(\n  locale: Locale,\n  count: number,\n  forms: Partial<Record<Intl.LDMLPluralRule, string>> & { other: string }\n): string {\n  const form = forms[new Intl.PluralRules(locale).select(count)] ?? forms.other\n  return form.replace(\"{n}\", String(count))\n}\n",
+      "type": "registry:lib"
+    }
+  ],
+  "categories": [
+    "rtl"
+  ],
+  "type": "registry:lib"
+}

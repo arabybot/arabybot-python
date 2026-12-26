@@ -16,6 +16,8 @@ jobs:
           - { folder: arabyhost-ui, host: arabyhost.com, part: demo }
           - { folder: arabyhost-ui, host: arabyhost.com, part: install }
           - { folder: directory, host: none, part: check }
+          - { folder: arabybot-ui, host: arabybot.com, part: repo }
+          - { folder: arabyhost-ui, host: arabyhost.com, part: repo }
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -46,6 +48,21 @@ jobs:
           fi
           cd ${{ matrix.folder }}
           say() { echo "$1" | tee -a $O/summary.txt; }
+          if [ "${{ matrix.part }}" = repo ]; then
+            # The steps of the folder's own workflow, as they are written there.
+            step() { "$@" > $O/last.txt 2>&1 && say "ok: $*" || { say "FAILED: $*"; cp $O/last.txt "$O/failed-$RANDOM.txt"; }; }
+            step npm ci --no-audit --no-fund
+            step npm run types
+            step npm test
+            step npx shadcn registry validate registry.json
+            step npm run registry
+            step git diff --exit-code -- r
+            step npm run demo
+            step npx playwright install --with-deps chromium
+            SHOTS=shots step npx playwright test
+            git status --short . > $O/status.txt
+            exit 0
+          fi
           npm install --no-audit --no-fund > $O/npm.txt 2>&1 || say "npm install failed"
           npx shadcn build registry.json --output r > $O/build.txt 2>&1 && say "shadcn build ok" || say "shadcn build FAILED"
           npx shadcn registry validate registry.json > $O/validate.txt 2>&1 && say "shadcn registry validate ok" || say "shadcn registry validate FAILED"

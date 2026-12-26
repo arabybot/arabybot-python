@@ -1,4 +1,6 @@
 node_modules
+site
 .ssr
 test-results
-*.log
+shots
+out
