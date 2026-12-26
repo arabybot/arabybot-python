@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Chat Message Templates</title>
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="app.css">
+<script type="module" src="app.js"></script>
+</head>
+<body data-theme="dark">
+<form id="form" autocomplete="off" novalidate>
+  <div class="top">
+    <label for="start" data-t="start"></label>
+    <select id="start"></select>
+    <button type="button" class="ghost" id="lang" lang="ar"></button>
+  </div>
+
+  <div class="strip" id="found" hidden>
+    <span data-t="found"></span><button type="button" id="load" data-t="load"></button>
+  </div>
+
+  <section>
+    <fieldset class="seg head" id="headerKind"><legend data-t="header"></legend>
+      <label><input type="radio" name="headerKind" value="none"><span data-t="h_none"></span></label>
+      <label><input type="radio" name="headerKind" value="text"><span data-t="h_text"></span></label>
+      <label><input type="radio" name="headerKind" value="image"><span data-t="h_image"></span></label>
+    </fieldset>
+    <div class="field" id="headerField">
+      <input id="header" dir="auto" data-label="header">
+      <output class="count" id="header-count" for="header"></output>
+    </div>
+  </section>
+
+  <section>
+    <div class="row"><label for="body" class="title" data-t="body"></label>
+      <div class="tools">
+        <button type="button" id="addVar"><bdi>{{ }}</bdi> <span data-t="addVar"></span></button>
+        <button type="button" data-mark="*" data-aria="bold"><b>B</b></button>
+        <button type="button" data-mark="_" data-aria="italic"><i>I</i></button>
+        <button type="button" data-mark="~" data-aria="strike"><s>S</s></button>
+      </div>
+    </div>
+    <div class="field">
+      <textarea id="body" rows="6" dir="auto"></textarea>
+      <output class="count" id="body-count" for="body"></output>
+    </div>
+  </section>
+
+  <section id="sampleBox">
+    <h2 data-t="samples"></h2>
+    <div id="samples"></div>
+    <p class="hint" data-t="samplesHint"></p>
+  </section>
+
+  <section>
+    <label for="footer" class="title" data-t="footer"></label>
+    <div class="field">
+      <input id="footer" dir="auto">
+      <output class="count" id="footer-count" for="footer"></output>
+    </div>
+  </section>
+
+  <section>
+    <div class="row"><h2 data-t="buttons" id="buttonsTitle" tabindex="-1"></h2><button type="button" id="addButton" class="ghost" data-t="addButton"></button></div>
+    <div id="buttons"></div>
+  </section>
+
+  <section>
+    <h2 data-t="drawing"></h2>
+    <div class="pairs">
+      <fieldset class="seg"><legend data-t="as"></legend>
+        <label><input type="radio" name="as" value="bubble"><span data-t="as_bubble"></span></label>
+        <label><input type="radio" name="as" value="screen"><span data-t="as_screen"></span></label>
+      </fieldset>
+      <fieldset class="seg"><legend data-t="look"></legend>
+        <label><input type="radio" name="look" value="light"><span data-t="light"></span></label>
+        <label><input type="radio" name="look" value="dark"><span data-t="dark"></span></label>
+      </fieldset>
+      <fieldset class="seg"><legend data-t="show"></legend>
+        <label><input type="radio" name="show" value="samples"><span data-t="show_samples"></span></label>
+        <label><input type="radio" name="show" value="vars"><span data-t="show_vars"></span></label>
+      </fieldset>
+      <div class="pair"><label for="dir" data-t="dir"></label>
+        <select id="dir"><option value="auto" data-t="dir_auto"></option><option value="ltr" data-t="dir_ltr"></option><option value="rtl" data-t="dir_rtl"></option></select></div>
+      <div class="pair"><label for="font" data-t="font"></label>
+        <select id="font"><option>IBM Plex Sans Arabic</option><option>Cairo</option><option>Tajawal</option><option>Noto Sans Arabic</option><option>Work Sans</option><option>Inter</option></select></div>
+      <div class="pair" id="senderPair"><label for="sender" data-t="sender"></label><input id="sender" dir="auto"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-t="checks" id="checksTitle"></h2>
+    <ul id="checks"></ul>
+    <p class="hint" data-t="about"></p>
+    <p class="hint"><a href="https://arabybot.com/?lang=en" target="_blank" rel="noopener" data-t="made" id="made"></a></p>
+  </section>
+</form>
+
+<footer>
+  <p id="status" role="status"></p>
+  <div class="actions">
+    <button type="submit" form="form" id="place" class="primary"></button>
+    <button type="button" id="another" hidden data-t="another"></button>
+  </div>
+</footer>
+</body>
+</html>

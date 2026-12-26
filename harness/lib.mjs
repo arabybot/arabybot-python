@@ -6,7 +6,7 @@ export async function start({ theme = "default", lang } = {}) {
   const browser = await chromium.launch({ args: ["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist"] });
   const ctx = await browser.newContext({ viewport: { width: 1600, height: 950 }, locale: "en-US" });
   const page = await ctx.newPage();
-  page.on("console", (m) => { const t = m.text(); if (/PROBE|plugin|error/i.test(t) && !/favicon/.test(t)) log("[console]", m.type(), t.slice(0, 1500)); });
+  page.on("console", (m) => { const t = m.text(); if (/PROBE|plugin|error/i.test(t) && !/favicon|Content Security|app.main/.test(t)) log("[console]", m.type(), t.slice(0, 9000)); });
   page.on("pageerror", (e) => log("[pageerror]", String(e).slice(0, 600)));
   const rpc = async (name, body = {}) => {
     const r = await page.request.post(`${BASE}/api/main/methods/${name}`, { data: body, headers: { accept: "application/json", "content-type": "application/json" } });
@@ -14,7 +14,7 @@ export async function start({ theme = "default", lang } = {}) {
   };
   const me = await rpc("login-with-password", { email: "designer@example.com", password: "sample-pass-1" });
   log("login", JSON.stringify(me).slice(0, 700));
-  log("props", JSON.stringify(await rpc("update-profile-props", { props: { onboardingViewed: true, onboardingQuestionsAnswered: true, onboardingTeamId: null, releaseNotesViewed: "9.99", viewedTutorial: true, viewedWalkthrough: true, workspaceVisited: true, v2InfoShown: true, renderer: null } })).slice(0, 200));
+  log("props", JSON.stringify(await rpc("update-profile-props", { props: { onboardingViewed: true, onboardingQuestionsAnswered: true, releaseNotesViewed: "9.99", viewedTutorial: true, viewedWalkthrough: true, v2InfoShown: true } })).slice(0, 200));
   if (theme) await rpc("update-profile", { fullname: "Designer", lang: "en", theme });
   return { browser, ctx, page, rpc, me };
 }
