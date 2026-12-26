@@ -1,0 +1,13 @@
+[27-Dec-2026 01:34:44 Africa/Cairo] PHP Fatal error:  Uncaught ErrorException: Undefined array key "trouble" in /home/arabyhost/platform/opensource/shopify-domain-watch/src/Words.php:40
+Stack trace:
+#0 /home/arabyhost/platform/opensource/shopify-domain-watch/src/Words.php(40): {closure:/home/arabyhost/platform/opensource/shopify-domain-watch/tests/run.php:10}(2, 'Undefined array...', '/home/arabyhost...', 40)
+#1 /home/arabyhost/platform/opensource/shopify-domain-watch/tests/run.php(230): ArabyHost\DomainWatch\Words->finding(Array)
+#2 {main}
+  thrown in /home/arabyhost/platform/opensource/shopify-domain-watch/src/Words.php on line 40
+[27-Dec-2026 01:34:49 Africa/Cairo] PHP Fatal error:  Uncaught ErrorException: Undefined array key "name" in /home/arabyhost/platform/opensource/shopify-domain-watch/src/Words.php:40
+Stack trace:
+#0 /home/arabyhost/platform/opensource/shopify-domain-watch/src/Words.php(40): {closure:/home/arabyhost/platform/opensource/shopify-domain-watch/tests/run.php:10}(2, 'Undefined array...', '/home/arabyhost...', 40)
+#1 /home/arabyhost/platform/opensource/shopify-domain-watch/tests/run.php(230): ArabyHost\DomainWatch\Words->finding(Array)
+#2 {main}
+  thrown in /home/arabyhost/platform/opensource/shopify-domain-watch/src/Words.php on line 40
+[27-Dec-2026 01:34:58 Africa/Cairo] PHP Parse error:  syntax error, unexpected single-quoted string " THEN name ELSE excluded.name END", expecting ")" in /home/arabyhost/platform/opensource/shopify-domain-watch/src/Store.php on line 41
