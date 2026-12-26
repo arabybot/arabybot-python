@@ -30,7 +30,7 @@ jobs:
           @time findall(arabic"احمد", text)
           @time for _ in 1:10_000; tryparse(ArabPhone, "٠١٠٠ ١٢٣ ٤٥٦٧"; country="EG"); end
           println(Test.detect_ambiguities(ArabicText))
-          for name in names(ArabicText); println(name, " documented: ", Base.Docs.hasdoc(ArabicText, name)); end
+          for name in names(ArabicText); println(name, " documented: ", haskey(Base.Docs.meta(ArabicText), Base.Docs.Binding(ArabicText, name))); end
           show(stdout, "text/plain", @doc ArabicWord)
           show(stdout, "text/plain", @doc tryparse(ArabPhone, "x"))
           R

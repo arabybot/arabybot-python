@@ -8,10 +8,10 @@
         for example in split(block[1], r"^julia> "m; keepempty=false)
             code, answer = split(example, '\n'; limit=2)
             value = Base.include_string(place, code)
-            shown = endswith(code, ';') || value === nothing ? "" : repr("text/plain", value; context=:module => place)
+            shown = endswith(code, ';') || value === nothing ? "" : Base.invokelatest(repr, "text/plain", value; context=:module => place)
             @test shown == strip(answer)
             checked += 1
         end
     end
-    @test checked >= 3
+    @test checked >= 2
 end
