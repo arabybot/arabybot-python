@@ -41,18 +41,7 @@ const Tool = () => {
   );
 };
 
-/**
- * When the second frame moves on to another story, messages of the page it leaves may still be on their way. They arrive
- * without a source, and Storybook, which has no use for them, would warn about them in the console.
- */
-function dropLateMessages(event: MessageEvent): void {
-  const { source, origin, data } = event;
-  const text: unknown = typeof data === 'string' ? data : data?.key;
-  if (!source && origin === location.origin && typeof text === 'string' && text.includes('storybook-channel')) event.stopImmediatePropagation();
-}
-
 addons.register(ADDON_ID, (api) => {
-  window.addEventListener('message', dropLateMessages, true);
   api.on(STORY_CHANGED, () => update({ result: null, selected: null }));
   api.on(EVENTS.RESULT, (result: Result) => update({ result, selected: null }));
 

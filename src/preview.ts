@@ -57,8 +57,19 @@ function outline(): void {
   channel.emit(SCROLL_INTO_VIEW, outlined.selectors[0]);
 }
 
+/**
+ * Storybook listens to its own frame only. What this one says would be dropped, with a warning in the console when it
+ * arrives after the frame has moved on to another story, so it stays inside.
+ */
+async function keepEventsHere(): Promise<void> {
+  const channel = await addons.ready();
+  if (!channel.receive) return;
+  channel.emit = (type, ...args) => channel.receive({ type, args, from: ADDON_ID });
+}
+
 let rendered = false;
 if (isSecondFrame) {
+  void keepEventsHere();
   window.addEventListener('message', ({ source, origin, data }) => {
     if (source !== window.parent || origin !== location.origin || data?.type !== HIGHLIGHT_ID) return;
     outlined = data.highlight;
