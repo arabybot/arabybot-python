@@ -1,0 +1,40 @@
+name: Documentation trial
+on:
+  push:
+    branches: [BRANCH]
+permissions:
+  contents: write
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.14" }
+      - name: Run what the pages show
+        run: |
+          mkdir -p ../out/files && echo "$GITHUB_SHA" > ../out/sha
+          export OUT=$(realpath ../out) TRY=$PWD/.trial SOURCE=$PWD
+          set +e
+          python -m venv /tmp/venv && . /tmp/venv/bin/activate
+          pip install -q -r docs/requirements.txt . playwright 2>&1 | tail -3
+          playwright install --with-deps chromium > /dev/null 2>&1
+          (pip list 2>/dev/null | grep -i "django\|flask\|fastapi\|sphinx\|myst\|furo") > ../out/versions.txt 2>&1
+          python .trial/try_docs.py docs /tmp/t0/work tutorial.md > ../out/tutorial.txt 2>&1; echo "exit $?" >> ../out/tutorial.txt
+          pip install -q flask
+          for p in install practice howto/whatsapp howto/otp howto/store howto/webhooks howto/errors howto/testing; do
+            python .trial/try_docs.py docs /tmp/$(basename $p)/work $p.md > ../out/$(basename $p).txt 2>&1; echo "exit $?" >> ../out/$(basename $p).txt
+            cp /tmp/$(basename $p)/work/background.log ../out/background-$(basename $p).txt
+          done
+          sphinx-build -W --keep-going -b html docs ../html > ../out/build.txt 2>&1; echo "exit $?" >> ../out/build.txt
+          sphinx-build -W --keep-going -b linkcheck docs ../links > ../out/links.txt 2>&1; echo "exit $?" >> ../out/links.txt
+          (cd .. && python -m http.server 8100 -d html > /dev/null 2>&1 &)
+          sleep 2
+          python .trial/shots.py ../out index.html tutorial.html howto/store.html howto/webhooks.html howto/errors.html reference/client.html reference/codes.html > ../out/shots.txt 2>&1
+          true
+      - name: Report
+        run: |
+          cd ../out && git init -q -b REPORT && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" REPORT
