@@ -34,10 +34,10 @@ assert.equal(flat(en.children).filter((s) => /^Button \d/.test(s.name)).length, 
 step("the layers are real texts and boards, in the right direction");
 
 f = await w.run(`${ROOT}/public/manifest.json`, "Chat Message Templates");
-await w.page.getByText("Message template: Order 10482").first().click(); await f.locator("#load").click();
+await w.page.getByTestId("left-sidebar").getByText("Message template: Order 10482").first().click(); await f.locator("#load").click();
 assert.match(await f.locator("#body").inputValue(), /\{\{1\}\}/);
 await f.locator("#header").fill("Your order {{1}}"); await f.locator("#place").click(); await placed("Updated"); await w.shot("updated");
-assert.equal(await w.page.getByText("Message template: Your order 10482").count() > 0, true); assert.equal(await w.page.getByText("Message template: Order 10482").count(), 0);
+assert.equal(await w.page.getByTestId("left-sidebar").getByText("Message template: Your order 10482").count(), 1); assert.equal(await w.page.getByText("Message template: Order 10482").count(), 0);
 step("a placed message is read back, changed and updated in its place");
 assert.deepEqual(w.errors, []); step("Penpot reported no error from the plugin");
 await w.browser.close(); server.close();

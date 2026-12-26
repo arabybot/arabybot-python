@@ -234,6 +234,7 @@ addEventListener("message", (e) => {
 });
 
 document.documentElement.dataset.theme = params.get("theme") === "light" ? "light" : "dark";
+document.documentElement.classList.toggle("alone", parent === window); // opened outside Penpot
 speak();
 send("ready");
 check();

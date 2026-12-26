@@ -22,8 +22,8 @@ async function collect(scope, hidden) {
   const items = [];
   let seen = 0;
   for (const page of pages) {
-    /** @type {any[]} */
-    const top = scope === "selection" ? penpot.selection : page.root.children;
+    const root = /** @type {any} */ (page.root);
+    const top = scope === "selection" ? penpot.selection : root.children;
     const stack = top.map((shape) => {
       let up = shape;
       while (scope === "selection" && up.parent && up.parent.parent) up = up.parent;

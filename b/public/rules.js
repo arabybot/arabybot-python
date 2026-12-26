@@ -72,7 +72,7 @@ export function addresses(text) {
     const said = Boolean(front) || /^www\./i.test(rest);
     // "today.In": a sentence that lost its space, not an address
     if (!said && /[a-z\u0600-\u06FF]\.[A-Z][a-z]*$/.test(host)) continue;
-    const comma = !said && host.match(/^([a-z0-9-]{3,}),(com|net|org)$/i);
+    const comma = host.match(/^((?:www\.)?[a-z0-9-]{3,}),(com|net|org)$/i);
     if (comma) { host = `${comma[1]}.${comma[2]}`; wrong = "typo"; }
     if (/,/.test(host)) continue;
     if (/\.{2,}/.test(host) && (said || known(host.replace(/\.{2,}/g, ".")))) { host = host.replace(/\.{2,}/g, "."); wrong = "typo"; }

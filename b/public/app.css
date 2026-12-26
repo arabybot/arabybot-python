@@ -1,11 +1,15 @@
 /* Penpot's own colours for its two themes, so the panel looks like the program around it. */
 :root { --bg: #18181a; --bg2: #212426; --bg3: #2e3434; --line: #3a4243; --ink: #ffffff; --soft: #a9b5ba; --accent: #7efff5; --on-accent: #0b1416; --fix: #ff8a8a; --look: #ffc46b; --good: #6fe0a5; --mark: #5a4310; }
 [data-theme="light"] { --bg: #ffffff; --bg2: #f3f4f6; --bg3: #e8eaee; --line: #cfd5dc; --ink: #101214; --soft: #495e74; --accent: #6911d4; --on-accent: #ffffff; --fix: #b3172a; --look: #8a5300; --good: #0b6b43; --mark: #ffe6a3; }
-html { height: 100%; background: var(--bg); color-scheme: dark; }
-[data-theme="light"] { color-scheme: light; }
+/* The page itself stays clear: Penpot's window already has the right colour, and a browser that is given an opaque frame
+   (a background, or a colour scheme of its own, on the root) may paint a block of it below that window. */
+html { height: 100%; }
+body > * { color-scheme: dark; }
+[data-theme="light"] body > * { color-scheme: light; }
+html.alone { background: var(--bg); }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { height: 100%; margin: 0; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font: 13px/1.5 "Work Sans", system-ui, "Segoe UI", Tahoma, sans-serif; }
+body { height: 100%; margin: 0; display: flex; flex-direction: column; color: var(--ink); font: 13px/1.5 "Work Sans", system-ui, "Segoe UI", Tahoma, sans-serif; }
 [lang="ar"] body { font-family: "IBM Plex Sans Arabic", system-ui, "Segoe UI", Tahoma, sans-serif; line-height: 1.65; }
 form, #summary, .tabs, footer { flex: none; margin: 0 16px; }
 input, select, button { font: inherit; color: inherit; }

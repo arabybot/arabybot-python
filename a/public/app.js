@@ -180,6 +180,7 @@ addEventListener("message", (e) => {
 });
 
 document.documentElement.dataset.theme = params.get("theme") === "light" ? "light" : "dark";
+document.documentElement.classList.toggle("alone", parent === window); // opened outside Penpot
 form.elements.headerKind.value = "text"; form.elements.as.value = "bubble"; form.elements.look.value = "light"; form.elements.show.value = "samples";
 speak();
 put({ ...draft(), ...STARTS[lang].order });

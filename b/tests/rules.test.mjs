@@ -62,6 +62,14 @@ test("links and emails", () => {
   assert.equal(addresses("www.مخبز-النيل.com")[0].host, "www.مخبز-النيل.com");
 });
 
+test("a comma for a dot, with and without www", () => {
+  for (const [bad, good] of [["www.site,com", "www.site.com"], ["Order at mybakery,com today", "Order at mybakery.com today"]]) {
+    const [f] = inspect({ chars: bad, direction: "ltr" }, 2026);
+    assert.equal(f?.rule, "linkTypo", bad); assert.equal(f.text, good);
+  }
+  assert.deepEqual(inspect({ chars: "Bread, cakes, commerce and networks", direction: "ltr" }, 2026), []);
+});
+
 test("prototype links", () => {
   for (const u of ["", "http://", "https://", "#", "https://#"]) assert.equal(inspectLink(u)[0].rule, "linkEmpty", u);
   assert.equal(inspectLink("https://example.com/")[0].rule, "linkExample");
@@ -115,4 +123,18 @@ test("domains of the whole design", () => {
   assert.deepEqual(lookalikes(list).map((l) => [l.domain, l.usual]), [["nilebakery.net", "nilebakery.com"], ["nilebakrey.com", "nilebakery.com"]]);
   assert.equal(near("bakery", "bakrey"), true);
   assert.equal(near("bakery", "bakeries"), false);
+});
+
+test("the two languages have the same words, and a sentence and a group for every rule", async () => {
+  const { WORDS, GROUP } = await import("../public/words.js");
+  const { readFileSync } = await import("node:fs");
+  const keys = (o, at = "") => Object.entries(o).flatMap(([k, v]) => (typeof v === "string" ? [at + k] : keys(v, `${at}${k}.`))).sort();
+  assert.deepEqual(keys(WORDS.ar), keys(WORDS.en));
+  assert.deepEqual(Object.keys(GROUP).sort(), Object.keys(WORDS.en.r).sort());
+  for (const k of keys(WORDS.en)) {
+    const at = (w) => k.split(".").reduce((o, x) => o[x], w).match(/\{\w+\}/g)?.sort() ?? [];
+    assert.deepEqual(at(WORDS.ar), at(WORDS.en), k);
+  }
+  const code = readFileSync(new URL("../public/rules.js", import.meta.url), "utf8");
+  for (const r of Object.keys(GROUP)) assert.ok(r === "lookalike" || code.includes(`"${r}"`) || code.includes(`${r}:`), r);
 });
