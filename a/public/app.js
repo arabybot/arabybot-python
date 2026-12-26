@@ -13,7 +13,6 @@ let buttons = [];
 let samples = { h: {}, b: {} };
 let editing = null; // the message on the canvas that this form came from
 let selected = null; // the message that is selected on the canvas now
-let canWrite = true;
 let senderTouched = false;
 
 const say = (key, data = {}) => (key.split(".").reduce((o, k) => o[k], WORDS[lang]) ?? key).replace(/\{(\w+)\}(?!\})/g, (all, k) => (k in data ? data[k] : all));
@@ -104,8 +103,7 @@ function refresh() {
   $("place").textContent = say(editing ? "update" : "insert");
   $("another").hidden = !editing;
   $("found").hidden = !selected || selected.id === editing;
-  $("place").disabled = $("another").disabled = !canWrite || !$("body").value.trim();
-  if (!canWrite) status(say("readOnly"));
+  $("place").disabled = $("another").disabled = !$("body").value.trim();
 }
 
 function speak() {
@@ -172,8 +170,7 @@ addEventListener("message", (e) => {
   if (e.source !== parent) return;
   const m = e.data ?? {};
   if (m.type === "theme") document.body.dataset.theme = m.theme;
-  if (m.type === "ready") { canWrite = m.canWrite !== false; refresh(); }
-  if (m.type === "selected") { selected = m.message; if (editing && m.gone?.includes(editing)) editing = null; refresh(); }
+  if (m.type === "selected") { selected = m.message; refresh(); }
   if (m.type === "placed") { editing = m.id; selected = { id: m.id, draft: m.draft }; refresh(); status(say(m.updated ? "updated" : "placed") + (m.missingFont ? ` ${say("noFont", { font: m.missingFont })}` : ""), "good"); }
   if (m.type === "failed") status(say("failed", { why: m.why }), "fix");
 });

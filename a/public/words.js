@@ -19,7 +19,6 @@ export const WORDS = {
     insert: "Place on the canvas", update: "Update the message", another: "Place a new one",
     found: "The selected message was made here.", load: "Edit it",
     placed: "Placed. Every part is an ordinary layer.", updated: "Updated.", failed: "Penpot did not accept the drawing: {why}", noFont: "Penpot has no font named {font}, so the default one is used.",
-    readOnly: "You can look at this file but not change it, so nothing can be placed.",
     count: "{n} of {max} characters",
     l_fix: "Fix", l_look: "Look",
     r: {
@@ -72,7 +71,6 @@ export const WORDS = {
     insert: "ضعها على اللوحة", update: "حدّث الرسالة", another: "ضع رسالة جديدة",
     found: "الرسالة المحددة صُنعت هنا.", load: "عدّلها",
     placed: "وُضعت على اللوحة، وكل جزء فيها طبقة عادية.", updated: "تم التحديث.", failed: "لم يقبل Penpot الرسم: {why}", noFont: "لا يوجد في Penpot خط باسم {font}، فاستُخدم الخط الأساسي.",
-    readOnly: "يمكنك مشاهدة هذا الملف دون تعديله، فلا يمكن وضع شيء فيه.",
     count: "{n} من {max} حرفًا",
     l_fix: "صحّح", l_look: "راجع",
     r: {
