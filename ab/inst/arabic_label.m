@@ -223,7 +223,7 @@ endfunction
 %!  endfor
 %!endfunction
 %!# seen from the left: teh marbuta alone, reh at the end, heh in the middle, alef at the end, qaf at the beginning, lam, alef
-%!assert (arabic_label ("القاهرة"), seen ([65171, 65198, 65259 + 1, 65166, 65239, 65247, 65165]))
+%!assert (arabic_label ("القاهرة"), seen ([65171, 65198, 65259, 65166, 65240, 65247, 65165]))
 %!assert (arabic_label ("سلام"), seen ([65249, 65276, 65203]))
 %!assert (arabic_label ("لا"), seen (65275))
 %!assert (arabic_label ("Cairo 2026"), "Cairo 2026")

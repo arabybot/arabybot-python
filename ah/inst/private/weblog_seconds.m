@@ -7,7 +7,8 @@ function seconds = weblog_seconds (written)
   if (! any (good))
     return;
   endif
-  found = vertcat (found{good});
+  found = cellfun (@(c) c(:).', found(good), "UniformOutput", false);
+  found = vertcat (found{:});
   names = {"Jan", "Feb", "Mar", "Apr", "May", "Jun", ...
            "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
   [known, month] = ismember (found(:,2), names);

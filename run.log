@@ -1,0 +1,14 @@
+8db5ad8cfca9dfeb7bbd4f0c4257cb11f67a3b0b
+here
+10.3.0 arabic-text exit 0  FAIL 1  FAIL 1  PASS 45  FAIL 1  0 warnings
+10.3.0 weblog exit 0  FAIL 3  FAIL 3  PASS 29  FAIL 3  0 warnings
+10.3.0 drawing exit 1
+11.3.0 arabic-text exit 0  FAIL 1  FAIL 1  PASS 45  FAIL 1  0 warnings
+11.3.0 weblog exit 0  FAIL 3  FAIL 3  PASS 29  FAIL 3  0 warnings
+11.3.0 drawing exit 1
+6.4.0 arabic-text exit 139  2 warnings
+6.4.0 weblog exit 139  0 warnings
+8.4.0 arabic-text exit 0  FAIL 1  FAIL 1  PASS 45  FAIL 1  0 warnings
+8.4.0 weblog exit 0  FAIL 3  FAIL 3  PASS 29  FAIL 3  0 warnings
+9.4.0 arabic-text exit 0  FAIL 1  FAIL 1  PASS 45  FAIL 1  0 warnings
+9.4.0 weblog exit 0  FAIL 3  FAIL 3  PASS 29  FAIL 3  0 warnings
