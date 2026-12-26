@@ -1,0 +1,22 @@
+name: rar themes
+on:
+  push:
+    branches: [infra-rar2]
+permissions:
+  contents: write
+jobs:
+  themes:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - shell: powershell
+        run: choco install winrar -y --no-progress | Select-Object -Last 4
+      - shell: powershell
+        run: .\try.ps1
+      - shell: bash
+        if: always()
+        run: |
+          mkdir -p report; cd report; echo "${{ github.sha }}" > sha
+          git init -q -b infra-rar2-report; git add -A; git -c user.name=t -c user.email=t@example.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" infra-rar2-report
