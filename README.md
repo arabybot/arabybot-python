@@ -4,6 +4,8 @@ Checks the Arabic text of every story and lists what is wrong with it, with the 
 
 ![A story with an Arabic order card, and the panel that lists its problems](assets/panel-light.png)
 
+It follows Storybook's [dark theme](assets/panel-dark.png) too.
+
 For teams whose interface exists in Arabic and who do not all read it. A comma that curves the wrong way, a word whose dots are cut off or a font without Arabic letters is easy to miss when you cannot read the text.
 
 ## Install
