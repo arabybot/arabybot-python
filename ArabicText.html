@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="ab-crystal">
+<meta name="crystal_docs.project_name" content="arabic_text">
+
+
+
+<link href="css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="js/doc.js"></script>
+
+  <meta name="repository-name" content="arabic_text">
+  <title>ArabicText - arabic_text ab-crystal</title>
+  <script type="text/javascript">
+    CrystalDocs.base_path = "";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="index.html">
+          arabic_text
+        </a>
+      </h1>
+
+      <span class="project-version">
+        ab-crystal
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list">
+    <ul>
+  
+  <li class="parent open current" data-id="arabic_text/ArabicText" data-name="arabictext">
+      <a href="ArabicText.html">ArabicText</a>
+      
+        <ul>
+  
+  <li class=" " data-id="arabic_text/ArabicText/PhoneNumber" data-name="arabictext::phonenumber">
+      <a href="ArabicText/PhoneNumber.html">PhoneNumber</a>
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+</ul>
+
+  </div>
+</div>
+
+
+<div class="main-content">
+<h1 class="type-name">
+
+  <span class="kind">
+    module
+  </span> ArabicText
+
+</h1>
+
+
+
+
+
+  <h2>
+    <a id="overview" class="anchor" href="#overview">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Overview
+  </h2>
+
+  <p>Arabic text for search, and phone numbers of the Arab countries.</p>
+<p><code><a href="ArabicText.html#normalize%28text%3AString%2C%2A%2Cteh_marbuta%3ABool%3Dtrue%29%3AString-class-method">ArabicText.normalize</a></code> gives one spelling to words that people type in many ways, <code><a href="ArabicText.html#find%28text%3AString%2Cword%3AString%2C%2A%2Cteh_marbuta%3ABool%3Dtrue%29%3ARange%28Int32%2CInt32%29%7CNil-class-method">ArabicText.find</a></code> finds such a word
+and says where it stands in the original text, <code><a href="ArabicText.html#phone%28written%3AString%2Ccountry%3AString%7CNil%3Dnil%29%3APhoneNumber%7CNil-class-method">ArabicText.phone</a></code> turns a number as people write it into E.164.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <h2>
+    <a id="defined-in" class="anchor" href="#defined-in">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Defined in:
+  </h2>
+  
+    
+      <a href="https://github.com/arabybot/arabybot-python/blob/763e57f8261ed0f438b1bc31277a15991a526f68/src/arabic_text.cr#L9" target="_blank">
+        arabic_text.cr
+      </a>
+    
+    <br/>
+  
+    
+      <a href="https://github.com/arabybot/arabybot-python/blob/763e57f8261ed0f438b1bc31277a15991a526f68/src/arabic_text/phone.cr#L1" target="_blank">
+        arabic_text/phone.cr
+      </a>
+    
+    <br/>
+  
+    
+      <a href="https://github.com/arabybot/arabybot-python/blob/763e57f8261ed0f438b1bc31277a15991a526f68/src/arabic_text/plans.cr#L1" target="_blank">
+        arabic_text/plans.cr
+      </a>
+    
+    <br/>
+  
+    
+      <a href="https://github.com/arabybot/arabybot-python/blob/763e57f8261ed0f438b1bc31277a15991a526f68/src/arabic_text/search.cr#L1" target="_blank">
+        arabic_text/search.cr
+      </a>
+    
+    <br/>
+  
+
+
+
+  
+    <h2>
+      <a id="constant-summary" class="anchor" href="#constant-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+      Constant Summary
+    </h2>
+  
+  <dl>
+    
+      <dt class="entry-const" id="COUNTRIES">
+        <strong>COUNTRIES</strong> = <code><span class="t">PLANS</span>.keys</code>
+      </dt>
+      
+      <dd class="entry-const-doc">
+        <p>The ISO codes of the 22 countries that <code><a href="ArabicText.html#phone%28written%3AString%2Ccountry%3AString%7CNil%3Dnil%29%3APhoneNumber%7CNil-class-method">.phone</a></code> knows.</p>
+      </dd>
+      
+    
+      <dt class="entry-const" id="VERSION">
+        <strong>VERSION</strong> = <code><span class="s">&quot;1.0.0&quot;</span></code>
+      </dt>
+      
+      <dd class="entry-const-doc">
+        <p>The version of this shard.</p>
+      </dd>
+      
+    
+  </dl>
+
+
+
+  
+
+  
+  <h2>
+    <a id="class-method-summary" class="anchor" href="#class-method-summary">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Summary
+  </h2>
+  <ul class="list-summary">
+    
+      <li class="entry-summary">
+        <a href="#arabic_digits%28text%3AString%29%3AString-class-method" class="signature"><strong>.arabic_digits</strong>(text : String) : String</a>
+        
+          <div class="summary"><p>0-9 as Arabic digits.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#ascii_digits%28text%3AString%29%3AString-class-method" class="signature"><strong>.ascii_digits</strong>(text : String) : String</a>
+        
+          <div class="summary"><p>Arabic and Persian digits as 0-9, with the point and the comma of numbers.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#find%28text%3AString%2Cword%3AString%2C%2A%2Cteh_marbuta%3ABool%3Dtrue%29%3ARange%28Int32%2CInt32%29%7CNil-class-method" class="signature"><strong>.find</strong>(text : String, word : String, *, teh_marbuta : Bool = <span class="n">true</span>) : Range(Int32, Int32) | Nil</a>
+        
+          <div class="summary"><p>The first place of a word in a text, whatever the spelling of either: the characters of the original text, with the vowel signs that belong to them.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#find_all%28text%3AString%2Cword%3AString%2C%2A%2Cteh_marbuta%3ABool%3Dtrue%29%3AArray%28Range%28Int32%2CInt32%29%29-class-method" class="signature"><strong>.find_all</strong>(text : String, word : String, *, teh_marbuta : Bool = <span class="n">true</span>) : Array(Range(Int32, Int32))</a>
+        
+          <div class="summary"><p>Every place of a word in a text, as <code><a href="ArabicText.html#find%28text%3AString%2Cword%3AString%2C%2A%2Cteh_marbuta%3ABool%3Dtrue%29%3ARange%28Int32%2CInt32%29%7CNil-class-method">.find</a></code> gives the first: from left to right, without overlaps.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#includes%3F%28text%3AString%2Cword%3AString%2C%2A%2Cteh_marbuta%3ABool%3Dtrue%29%3ABool-class-method" class="signature"><strong>.includes?</strong>(text : String, word : String, *, teh_marbuta : Bool = <span class="n">true</span>) : Bool</a>
+        
+          <div class="summary"><p>Whether a word stands in a text, whatever the spelling of either.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#normalize%28text%3AString%2C%2A%2Cteh_marbuta%3ABool%3Dtrue%29%3AString-class-method" class="signature"><strong>.normalize</strong>(text : String, *, teh_marbuta : Bool = <span class="n">true</span>) : String</a>
+        
+          <div class="summary"><p>One spelling of a text, for comparing and for a search column.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#persian_digits%28text%3AString%29%3AString-class-method" class="signature"><strong>.persian_digits</strong>(text : String) : String</a>
+        
+          <div class="summary"><p>0-9 as Persian digits, which Urdu uses too.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#phone%28written%3AString%2Ccountry%3AString%7CNil%3Dnil%29%3APhoneNumber%7CNil-class-method" class="signature"><strong>.phone</strong>(written : String, country : String | Nil = <span class="n">nil</span>) : PhoneNumber | Nil</a>
+        
+          <div class="summary"><p>Reads a phone number as people write it: Arabic digits, spaces, brackets and dashes, 00 or + or nothing before the code of the country, with the 0 dialled at home or without it.</p></div>
+        
+      </li>
+    
+      <li class="entry-summary">
+        <a href="#strip_marks%28text%3AString%29%3AString-class-method" class="signature"><strong>.strip_marks</strong>(text : String) : String</a>
+        
+          <div class="summary"><p>The text without vowel signs, Quran marks and tatweel.</p></div>
+        
+      </li>
+    
+  </ul>
+
+
+  
+
+  
+
+
+  <div class="methods-inherited">
+    
+  </div>
+
+  
+
+  
+  <h2>
+    <a id="class-method-detail" class="anchor" href="#class-method-detail">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>
+    Class Method Detail
+  </h2>
+  
+    <div class="entry-detail" id="arabic_digits(text:String):String-class-method">
+      <div class="signature">
+        
+        def self.<strong>arabic_digits</strong>(text : String) : String
+
+        <a class="method-permalink" href="#arabic_digits%28text%3AString%29%3AString-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>0-9 as Arabic digits.</p>
+<pre><code class="language-crystal"><span class="t">ArabicText</span>.arabic_digits(<span class="s">&quot;2026&quot;</span>) <span class="c"># =&gt; &quot;٢٠٢٦&quot;</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/arabybot/arabybot-python/blob/763e57f8261ed0f438b1bc31277a15991a526f68/src/arabic_text/search.cr#L101" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="ascii_digits(text:String):String-class-method">
+      <div class="signature">
+        
+        def self.<strong>ascii_digits</strong>(text : String) : String
+
+        <a class="method-permalink" href="#ascii_digits%28text%3AString%29%3AString-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Arabic and Persian digits as 0-9, with the point and the comma of numbers.</p>
+<pre><code class="language-crystal"><span class="t">ArabicText</span>.ascii_digits(<span class="s">&quot;١٬٢٥٠٫٧٥&quot;</span>) <span class="c"># =&gt; &quot;1,250.75&quot;</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/arabybot/arabybot-python/blob/763e57f8261ed0f438b1bc31277a15991a526f68/src/arabic_text/search.cr#L92" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="find(text:String,word:String,*,teh_marbuta:Bool=true):Range(Int32,Int32)|Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>find</strong>(text : String, word : String, *, teh_marbuta : Bool = <span class="n">true</span>) : Range(Int32, Int32) | Nil
+
+        <a class="method-permalink" href="#find%28text%3AString%2Cword%3AString%2C%2A%2Cteh_marbuta%3ABool%3Dtrue%29%3ARange%28Int32%2CInt32%29%7CNil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>The first place of a word in a text, whatever the spelling of either: the characters of the original text, with the
+vowel signs that belong to them. The word can also be a part of one, or several words.</p>
+<pre><code class="language-crystal">text <span class="o">=</span> <span class="s">&quot;وصل طلب أحْمَد أمس&quot;</span>
+<span class="t">ArabicText</span>.find(text, <span class="s">&quot;احمد&quot;</span>)                <span class="c"># =&gt; 8..13</span>
+text[<span class="t">ArabicText</span>.find(text, <span class="s">&quot;احمد&quot;</span>).not_nil!] <span class="c"># =&gt; &quot;أحْمَد&quot;</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/arabybot/arabybot-python/blob/763e57f8261ed0f438b1bc31277a15991a526f68/src/arabic_text/search.cr#L41" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="find_all(text:String,word:String,*,teh_marbuta:Bool=true):Array(Range(Int32,Int32))-class-method">
+      <div class="signature">
+        
+        def self.<strong>find_all</strong>(text : String, word : String, *, teh_marbuta : Bool = <span class="n">true</span>) : Array(Range(Int32, Int32))
+
+        <a class="method-permalink" href="#find_all%28text%3AString%2Cword%3AString%2C%2A%2Cteh_marbuta%3ABool%3Dtrue%29%3AArray%28Range%28Int32%2CInt32%29%29-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Every place of a word in a text, as <code><a href="ArabicText.html#find%28text%3AString%2Cword%3AString%2C%2A%2Cteh_marbuta%3ABool%3Dtrue%29%3ARange%28Int32%2CInt32%29%7CNil-class-method">.find</a></code> gives the first: from left to right, without overlaps.</p>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/arabybot/arabybot-python/blob/763e57f8261ed0f438b1bc31277a15991a526f68/src/arabic_text/search.cr#L46" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="includes?(text:String,word:String,*,teh_marbuta:Bool=true):Bool-class-method">
+      <div class="signature">
+        
+        def self.<strong>includes?</strong>(text : String, word : String, *, teh_marbuta : Bool = <span class="n">true</span>) : Bool
+
+        <a class="method-permalink" href="#includes%3F%28text%3AString%2Cword%3AString%2C%2A%2Cteh_marbuta%3ABool%3Dtrue%29%3ABool-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Whether a word stands in a text, whatever the spelling of either.</p>
+<pre><code class="language-crystal"><span class="t">ArabicText</span>.includes?(<span class="s">&quot;المَدْرَسَةُ الثانوية&quot;</span>, <span class="s">&quot;مدرسه&quot;</span>) <span class="c"># =&gt; true</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/arabybot/arabybot-python/blob/763e57f8261ed0f438b1bc31277a15991a526f68/src/arabic_text/search.cr#L73" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="normalize(text:String,*,teh_marbuta:Bool=true):String-class-method">
+      <div class="signature">
+        
+        def self.<strong>normalize</strong>(text : String, *, teh_marbuta : Bool = <span class="n">true</span>) : String
+
+        <a class="method-permalink" href="#normalize%28text%3AString%2C%2A%2Cteh_marbuta%3ABool%3Dtrue%29%3AString-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>One spelling of a text, for comparing and for a search column. It is not for showing: <code>فاطمة</code> comes back as <code>فاطمه</code>.</p>
+<p>The forms of alef become <code>ا</code>, <code>ى</code> and <code>ئ</code> become <code>ي</code>, <code>ؤ</code> becomes <code>و</code>, letters of Persian and Urdu keyboards become
+the Arabic ones, joined shapes become letters, digits become 0-9. Vowel signs, Quran marks and tatweel go, several
+spaces become one. Latin letters stay as they are. With <code>teh_marbuta: false</code>, <code>ة</code> stays apart from <code>ه</code>.</p>
+<pre><code class="language-crystal"><span class="t">ArabicText</span>.normalize(<span class="s">&quot;مُحَمَّـد  أَحْمَد&quot;</span>) <span class="c"># =&gt; &quot;محمد احمد&quot;</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/arabybot/arabybot-python/blob/763e57f8261ed0f438b1bc31277a15991a526f68/src/arabic_text/search.cr#L26" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="persian_digits(text:String):String-class-method">
+      <div class="signature">
+        
+        def self.<strong>persian_digits</strong>(text : String) : String
+
+        <a class="method-permalink" href="#persian_digits%28text%3AString%29%3AString-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>0-9 as Persian digits, which Urdu uses too.</p>
+<pre><code class="language-crystal"><span class="t">ArabicText</span>.persian_digits(<span class="s">&quot;2026&quot;</span>) <span class="c"># =&gt; &quot;۲۰۲۶&quot;</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/arabybot/arabybot-python/blob/763e57f8261ed0f438b1bc31277a15991a526f68/src/arabic_text/search.cr#L110" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="phone(written:String,country:String|Nil=nil):PhoneNumber|Nil-class-method">
+      <div class="signature">
+        
+        def self.<strong>phone</strong>(written : String, country : String | Nil = <span class="n">nil</span>) : <a href="ArabicText/PhoneNumber.html">PhoneNumber</a> | Nil
+
+        <a class="method-permalink" href="#phone%28written%3AString%2Ccountry%3AString%7CNil%3Dnil%29%3APhoneNumber%7CNil-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>Reads a phone number as people write it: Arabic digits, spaces, brackets and dashes, 00 or + or nothing before the
+code of the country, with the 0 dialled at home or without it.</p>
+<p><em>country</em> is the ISO code of the country in which the number was written. Without it, only numbers that begin with +
+or 00 are understood; for those it is not used. The answer is <code>nil</code> when the text is not a number of these countries,
+or when it holds two numbers.</p>
+<pre><code class="language-crystal"><span class="t">ArabicText</span>.phone(<span class="s">&quot;٠١٠٠ ١٢٣ ٤٥٦٧&quot;</span>, <span class="s">&quot;EG&quot;</span>).to_s          <span class="c"># =&gt; &quot;+201001234567&quot;</span>
+<span class="t">ArabicText</span>.phone(<span class="s">&quot;00966 50 123 4567&quot;</span>).try(<span class="o">&amp;</span>.country)  <span class="c"># =&gt; &quot;SA&quot;</span>
+<span class="t">ArabicText</span>.phone(<span class="s">&quot;02 2391 2345&quot;</span>, <span class="s">&quot;EG&quot;</span>).try(<span class="o">&amp;</span>.mobile?) <span class="c"># =&gt; false</span>
+<span class="t">ArabicText</span>.phone(<span class="s">&quot;0100 123 456&quot;</span>, <span class="s">&quot;EG&quot;</span>)                <span class="c"># =&gt; nil</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/arabybot/arabybot-python/blob/763e57f8261ed0f438b1bc31277a15991a526f68/src/arabic_text/phone.cr#L43" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+    <div class="entry-detail" id="strip_marks(text:String):String-class-method">
+      <div class="signature">
+        
+        def self.<strong>strip_marks</strong>(text : String) : String
+
+        <a class="method-permalink" href="#strip_marks%28text%3AString%29%3AString-class-method">#</a>
+      </div>
+      
+        <div class="doc">
+          
+          <p>The text without vowel signs, Quran marks and tatweel. The letters stay as they are, so it can be shown.</p>
+<pre><code class="language-crystal"><span class="t">ArabicText</span>.strip_marks(<span class="s">&quot;الـعَـرَبِيَّة&quot;</span>) <span class="c"># =&gt; &quot;العربية&quot;</span></code></pre>
+        </div>
+      
+      <br/>
+      <div>
+        
+          [<a href="https://github.com/arabybot/arabybot-python/blob/763e57f8261ed0f438b1bc31277a15991a526f68/src/arabic_text/search.cr#L83" target="_blank">View source</a>]
+        
+      </div>
+    </div>
+  
+
+
+  
+
+  
+
+
+</div>
+
+</body>
+</html>

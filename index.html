@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="generator" content="Crystal Docs 1.21.0">
+<meta name="crystal_docs.project_version" content="ab-crystal">
+<meta name="crystal_docs.project_name" content="arabic_text">
+
+
+
+<link href="css/style.css" rel="stylesheet" type="text/css" />
+<script type="text/javascript" src="js/doc.js"></script>
+
+  <meta name="repository-name" content="arabic_text">
+  <title>arabic_text ab-crystal</title>
+  <script type="text/javascript">
+  CrystalDocs.base_path = "";
+  </script>
+</head>
+<body>
+
+<svg class="hidden">
+  <symbol id="octicon-link" viewBox="0 0 16 16">
+    <path fill="currentColor" fill-rule="evenodd" d="M4 9h1v1H4c-1.5 0-3-1.69-3-3.5S2.55 3 4 3h4c1.45 0 3 1.69 3 3.5 0 1.41-.91 2.72-2 3.25V8.59c.58-.45 1-1.27 1-2.09C10 5.22 8.98 4 8 4H4c-.98 0-2 1.22-2 2.5S3 9 4 9zm9-3h-1v1h1c1 0 2 1.22 2 2.5S13.98 12 13 12H9c-.98 0-2-1.22-2-2.5 0-.83.42-1.64 1-2.09V6.25c-1.09.53-2 1.84-2 3.25C6 11.31 7.55 13 9 13h4c1.45 0 3-1.69 3-3.5S14.5 6 13 6z"></path>
+  </symbol>
+</svg>
+<input type="checkbox" id="sidebar-btn">
+<label for="sidebar-btn" id="sidebar-btn-label">
+  <svg class="open" xmlns="http://www.w3.org/2000/svg" height="2em" width="2em" viewBox="0 0 512 512"><title>Open Sidebar</title><path fill="currentColor" d="M80 96v64h352V96H80zm0 112v64h352v-64H80zm0 112v64h352v-64H80z"></path></svg>
+  <svg class="close" xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 512 512"><title>Close Sidebar</title><path fill="currentColor" d="m118.6 73.4-45.2 45.2L210.7 256 73.4 393.4l45.2 45.2L256 301.3l137.4 137.3 45.2-45.2L301.3 256l137.3-137.4-45.2-45.2L256 210.7Z"></path></svg>
+</label>
+<div class="sidebar">
+  <div class="sidebar-header">
+    <div class="search-box">
+      <input type="search" class="search-input" placeholder="Search..." spellcheck="false" aria-label="Search">
+    </div>
+
+    <div class="project-summary">
+      <h1 class="project-name">
+        <a href="index.html">
+          arabic_text
+        </a>
+      </h1>
+
+      <span class="project-version">
+        ab-crystal
+      </span>
+    </div>
+  </div>
+
+  <div class="search-results hidden">
+    <ul class="search-list"></ul>
+  </div>
+
+  <div class="types-list">
+    <ul>
+  
+  <li class="parent " data-id="arabic_text/ArabicText" data-name="arabictext">
+      <a href="ArabicText.html">ArabicText</a>
+      
+        <ul>
+  
+  <li class=" " data-id="arabic_text/ArabicText/PhoneNumber" data-name="arabictext::phonenumber">
+      <a href="ArabicText/PhoneNumber.html">PhoneNumber</a>
+      
+    </li>
+  
+</ul>
+
+      
+    </li>
+  
+</ul>
+
+  </div>
+</div>
+
+
+<div class="main-content">
+<h1><a id="arabic-text" class="anchor" href="#arabic-text">  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>arabic_text</h1>
+<p>Finds Arabic words whatever their spelling, and turns phone numbers of the 22 Arab countries into E.164. For search boxes,
+sign-up forms and customer lists, where one person is <code>أحمد</code>, <code>احمد</code> or <code>أَحْمَد</code>, and one number is <code>0100 123 4567</code>, <code>٠١٠٠١٢٣٤٥٦٧</code> or <code>+20 100 123 4567</code>. A Crystal shard without dependencies.</p>
+<pre><code class="language-yaml">dependencies:
+  arabic_text:
+    github: arabybot/arabic_text.cr</code></pre>
+<pre><code class="language-crystal"><span class="k">require</span> <span class="s">&quot;arabic_text&quot;</span>
+
+text <span class="o">=</span> <span class="s">&quot;وصل طلب أحْمَد أمس&quot;</span>
+<span class="t">ArabicText</span>.includes?(text, <span class="s">&quot;احمد&quot;</span>) <span class="c"># =&gt; true</span>
+<span class="t">ArabicText</span>.find(text, <span class="s">&quot;احمد&quot;</span>) <span class="c"># =&gt; 8..13</span>
+
+<span class="t">ArabicText</span>.phone(<span class="s">&quot;٠١٠٠ ١٢٣ ٤٥٦٧&quot;</span>, <span class="s">&quot;EG&quot;</span>).to_s <span class="c"># =&gt; &quot;+201001234567&quot;</span></code></pre>
+<h2><a id="phone-numbers" class="anchor" href="#phone-numbers">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Phone numbers</h2>
+<p><code>phone</code> reads a number as people write it. The second argument is the country in which it was written, as an ISO code. A
+number that begins with <code>+</code> or <code>00</code> needs none.</p>
+<pre><code class="language-crystal"><span class="t">ArabicText</span>.phone(<span class="s">&quot;00966 50 123 4567&quot;</span>).try(<span class="o">&amp;</span>.country) <span class="c"># =&gt; &quot;SA&quot;</span>
+<span class="t">ArabicText</span>.phone(<span class="s">&quot;050-1234567&quot;</span>, <span class="s">&quot;AE&quot;</span>).to_s <span class="c"># =&gt; &quot;+971501234567&quot;</span>
+<span class="t">ArabicText</span>.phone(<span class="s">&quot;0100 123 4567&quot;</span>, <span class="s">&quot;EG&quot;</span>).try(<span class="o">&amp;</span>.mobile?) <span class="c"># =&gt; true</span>
+<span class="t">ArabicText</span>.phone(<span class="s">&quot;02 2391 2345&quot;</span>, <span class="s">&quot;EG&quot;</span>).try(<span class="o">&amp;</span>.mobile?) <span class="c"># =&gt; false</span>
+<span class="t">ArabicText</span>.phone(<span class="s">&quot;0100 123 456&quot;</span>, <span class="s">&quot;EG&quot;</span>) <span class="c"># =&gt; nil</span></code></pre>
+<p>The answer is <code>nil</code> when a number does not fit the numbering plan, or when the text holds two numbers. <code>mobile</code> is <code>nil</code> for
+a few ranges of Tunisia and Bahrain that the plan gives to mobiles and landlines alike. Premium-rate numbers are left out. A
+correct number is not always one that is in use.</p>
+<p>What a mobile number looks like in each country, with the networks, is in <a href="https://arabybot.com/tools/arab-phone-number-checker?lang=en">this
+table</a>. The plans come from Google's
+<a href="https://github.com/google/libphonenumber">libphonenumber</a>, version 9.0.46.</p>
+<h2><a id="words" class="anchor" href="#words">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Words</h2>
+<p><code>find</code> gives the first place as a range of characters of the original text, <code>find_all</code> gives all of them, for example to mark
+the word on a page. The search looks for a part of a word, so <code>مدرسة</code> is found in <code>المدرسة</code>. It knows nothing
+about grammar: <code>كتاب</code> does not find <code>كتب</code>.</p>
+<p><code>normalize</code> gives the spelling that the search compares. Keep it in a column of its own, do not show it:</p>
+<p>| Typed | Becomes |
+|---|---|
+| <code>أ إ آ ٱ</code> | <code>ا</code> |
+| <code>ى ئ</code> and the Persian <code>ی</code> | <code>ي</code> |
+| <code>ؤ</code> | <code>و</code> |
+| <code>ة</code> | <code>ه</code>, or stays with <code>teh_marbuta: false</code> |
+| the Persian and Urdu <code>ک ہ</code> | <code>ك ه</code> |
+| vowel signs, Quran marks, tatweel, marks of direction | nothing |
+| joined shapes from old programs and PDF files, <code>ﻣﺤﻤﺪ</code> | letters, <code>محمد</code> |
+| <code>٠١٢</code> and <code>۰۱۲</code> | <code>012</code> |</p>
+<pre><code class="language-crystal"><span class="t">ArabicText</span>.normalize(<span class="s">&quot;مُحَمَّـد  أَحْمَد&quot;</span>) <span class="c"># =&gt; &quot;محمد احمد&quot;</span>
+<span class="t">ArabicText</span>.normalize(<span class="s">&quot;مدرسة&quot;</span>, teh_marbuta: <span class="n">false</span>) <span class="c"># =&gt; &quot;مدرسة&quot;</span>
+<span class="t">ArabicText</span>.strip_marks(<span class="s">&quot;الـعَـرَبِيَّة&quot;</span>) <span class="c"># =&gt; &quot;العربية&quot;</span>
+<span class="t">ArabicText</span>.ascii_digits(<span class="s">&quot;١٬٢٥٠٫٧٥&quot;</span>) <span class="c"># =&gt; &quot;1,250.75&quot;</span>
+<span class="t">ArabicText</span>.arabic_digits(<span class="s">&quot;2026&quot;</span>) <span class="c"># =&gt; &quot;٢٠٢٦&quot;</span>
+<span class="t">ArabicText</span>.persian_digits(<span class="s">&quot;2026&quot;</span>) <span class="c"># =&gt; &quot;۲۰۲۶&quot;</span></code></pre>
+<h2><a id="tests" class="anchor" href="#tests">
+  <svg class="octicon-link" aria-hidden="true">
+    <use href="#octicon-link"/>
+  </svg>
+</a>Tests</h2>
+<p><code>crystal spec</code> runs the examples of this page, a mobile number of each country and 2,100 texts and numbers, whose answers
+come from <a href="https://github.com/arabybot/pg-arabic">the same rules in PostgreSQL</a>.</p>
+<p>Written with the help of an AI assistant. Questions and faults: open an issue.</p>
+<p>Made by <a href="https://arabybot.com/?lang=en">ArabyBot</a>, customer messages in Arabic on WhatsApp, Instagram and Messenger.</p>
+<p>MIT License. The numbering plans are under the Apache License 2.0, see <code>NOTICE</code>.</p>
+</div>
+</body>
+</html>
