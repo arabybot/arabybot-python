@@ -21,7 +21,7 @@ for (const theme of ['light', 'dark']) {
   await go('rules--cut-text', 'cut', null);
   if (theme === 'light') {
     await go('example-order-card--translated-only', 'menu', async (p) => {
-      await p.frameLocator('#storybook-preview-iframe').locator('h3').click();
+      await p.frameLocator('#storybook-preview-iframe').locator('h3').click({ force: true });
       await p.waitForTimeout(500);
     });
     await go('rules--nothing-wrong', 'nothing', null);

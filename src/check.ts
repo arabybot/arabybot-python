@@ -241,10 +241,16 @@ function checkLanguage(block: Block, root: Element, report: Report): void {
   }
 }
 
+const MARK_NAMES: Record<string, string> = { ',': 'comma', ';': 'semicolon', '?': 'question mark' };
+
 function checkWriting({ element, text }: Block, report: Report): void {
   if (!isMainlyArabic(text)) return;
   const fixed = fixPunctuation(text);
-  if (fixed) report('punctuation', element, text, `${[...new Set([...text].filter((c, i) => c !== [...fixed][i]))].join('  ')}  next to Arabic`, fixed);
+  if (fixed) {
+    const right = [...fixed];
+    const wrong = new Set([...text].filter((c, i) => c !== right[i]).map((c) => MARK_NAMES[c]));
+    report('punctuation', element, text, `Latin ${[...wrong].join(' and ')}`, fixed);
+  }
   const digits = mixedDigits(text);
   if (digits) report('digits', element, text, `${digits[0]} and ${digits[1]}`);
 }

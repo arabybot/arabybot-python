@@ -7,7 +7,7 @@ const rules = (page: Page) => page.locator('[data-rule]').evaluateAll((rows) => 
 const story = (page: Page) => page.frameLocator('#storybook-preview-iframe');
 const outlines = (page: Page) => story(page).locator('#storybook-highlights-root [data-highlight-dimensions]');
 
-const EXPECTED: Record<string, { rules: string[]; elements?: number; says?: string[] }> = {
+const EXPECTED: Record<string, { rules: string[]; elements: number; outlines?: number; says?: string[] }> = {
   'rules--direction': { rules: ['direction'], elements: 1, says: ['dir="ltr"'] },
   'rules--font': { rules: ['font'], elements: 1, says: ['h3', 'Inter'] },
   'rules--cut-text': { rules: ['cut-text'], elements: 3, says: ['at the bottom', '180px wide', 'words hidden'] },
@@ -19,7 +19,8 @@ const EXPECTED: Record<string, { rules: string[]; elements?: number; says?: stri
   'rules--italic': { rules: ['italic'], elements: 1, says: ['em'] },
   'rules--case': { rules: ['case'], elements: 1, says: ['button'] },
   'rules--justify': { rules: ['justify'], elements: 1 },
-  'rules--dialog': { rules: ['punctuation'], elements: 1, says: ['هل تريد إلغاء الطلب؟'] },
+  // Storybook 11.1 outlines nothing that a story puts in the body.
+  'rules--dialog': { rules: ['punctuation'], elements: 1, outlines: 0, says: ['هل تريد إلغاء الطلب؟'] },
 };
 
 for (const [id, expected] of Object.entries(EXPECTED)) {
@@ -28,17 +29,16 @@ for (const [id, expected] of Object.entries(EXPECTED)) {
     const panel = page.locator('[data-rule]').first();
     await expect(panel).toBeVisible();
     expect(await rules(page)).toEqual(expected.rules);
-    if (expected.elements) {
-      await expect(panel.locator('li')).toHaveCount(expected.elements);
-      await expect(outlines(page)).toHaveCount(expected.elements);
-    }
+    await expect(panel.locator('li')).toHaveCount(expected.elements);
+    await expect(outlines(page)).toHaveCount(expected.outlines ?? expected.elements);
     for (const text of expected.says ?? []) await expect(panel).toContainText(text);
   });
 }
 
 test('texts that only look like problems are left alone', async ({ page }) => {
   await openStory(page, 'rules--nothing-wrong');
-  await expect(page.getByText('Nothing wrong found')).toBeVisible();
+  await expect(page.locator('[data-rule]').or(page.getByText('Nothing wrong found')).first()).toBeVisible();
+  expect(await page.locator('[data-rule]').allInnerTexts()).toEqual([]);
   await expect(outlines(page)).toHaveCount(0);
 });
 
@@ -49,7 +49,9 @@ test('a story without Arabic says so', async ({ page }) => {
 
 test('parameters switch the check or one rule off', async ({ page }) => {
   await openStory(page, 'rules--switched-off');
-  await expect(page.getByText('The Arabic text check is off for this story')).toBeVisible();
+  await expect(page.getByRole('tab', { name: 'Controls' })).toBeVisible();
+  await expect(page.getByRole('tab', { name: 'Arabic text' })).toHaveCount(0);
+  await expect(outlines(page)).toHaveCount(0);
   await openStory(page, 'rules--rule-switched-off');
   await expect(page.getByText('Nothing wrong found')).toBeVisible();
 });
@@ -83,11 +85,12 @@ test('rows open and close, outlines go away and come back, and an outline leads 
   const toggle = page.getByRole('switch', { name: 'Highlight' });
   await expect(outlines(page).first()).toBeVisible();
   await toggle.click();
-  await expect(outlines(page).filter({ hasNot: page.locator('#none') })).toHaveCount(0, { timeout: 6000 });
+  // The element that was shown keeps blinking for some seconds.
+  await expect(outlines(page)).toHaveCount(0, { timeout: 8000 });
   await toggle.click();
   await expect(outlines(page).first()).toBeVisible();
 
-  await story(page).locator('button').first().click();
+  await story(page).locator('#storybook-root button').click({ force: true });
   await story(page).locator('#storybook-highlights-menu').getByRole('button', { name: /Latin punctuation/ }).click();
   await expect(page.locator('[data-rule="punctuation"] li').first()).toBeVisible();
 });
@@ -102,7 +105,8 @@ test('"Check again" sees what changed since the story rendered', async ({ page }
 
 test('the panel writes nothing to the console', async ({ page }) => {
   const messages: string[] = [];
-  page.on('console', (m) => ['error', 'warning'].includes(m.type()) && messages.push(m.text()));
+  // Storybook 11.1 itself uses a CSS value that Chrome has renamed.
+  page.on('console', (m) => ['error', 'warning'].includes(m.type()) && !m.text().includes('position-visibility') && messages.push(m.text()));
   page.on('pageerror', (e) => messages.push(e.message));
   await openStory(page, 'example-order-card--translated-only');
   await expect(page.locator('[data-rule]').first()).toBeVisible();

@@ -21,14 +21,10 @@ async function check(): Promise<void> {
   if (!last) return;
   const { storyId, canvas, parameters } = last;
   let result: Result = { storyId, checked: 0, findings: [] };
-  if (parameters.disable) {
-    result.disabled = true;
-  } else {
-    try {
-      result = { storyId, ...(await inspect(rootsOf(canvas), parameters.rules)) };
-    } catch (error) {
-      result.error = error instanceof Error ? error.message : String(error);
-    }
+  try {
+    if (!parameters.disable) result = { storyId, ...(await inspect(rootsOf(canvas), parameters.rules)) };
+  } catch (error) {
+    result.error = error instanceof Error ? error.message : String(error);
   }
   addons.getChannel().emit(EVENTS.RESULT, result);
 }

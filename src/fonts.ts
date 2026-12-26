@@ -50,7 +50,8 @@ function hasCharacter(context: CanvasRenderingContext2D, font: string, family: s
   let answer = known.get(key);
   if (answer === undefined) {
     context.font = `${font} ${SIZE}px "${family}", "${PROBE}"`;
-    answer = Math.abs(context.measureText(character).width - PROBE_WIDTH * SIZE) > 0.05;
+    // Some systems round the width of a letter to whole pixels.
+    answer = Math.abs(context.measureText(character).width - PROBE_WIDTH * SIZE) > 1;
     known.set(key, answer);
   }
   return answer;

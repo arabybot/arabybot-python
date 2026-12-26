@@ -1,6 +1,6 @@
-import { defineConfig } from 'tsup';
+import { defineConfig, type Options } from 'tsup';
 
-const common = {
+const common: Options = {
   format: 'esm',
   platform: 'browser',
   target: 'esnext',
@@ -8,7 +8,7 @@ const common = {
   dts: true,
   // Storybook brings these itself, so they are neither bundled nor dependencies.
   external: ['react', 'react-dom', '@storybook/icons', /^storybook\//],
-} as const;
+};
 
 export default defineConfig([
   { ...common, entry: ['src/index.ts', 'src/preview.ts'] },

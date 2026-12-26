@@ -56,7 +56,7 @@ export const RULES: Record<RuleId, Rule> = {
     level: 'warning',
     title: 'Latin punctuation in Arabic text',
     why: 'Arabic has its own comma, semicolon and question mark. The Latin ones curve the wrong way beside Arabic letters.',
-    fix: 'Write ، ؛ ؟ in the translation file.',
+    fix: 'Correct the marks where the text is kept, in the translation file or the content.',
     code: ',  →  ،\n;  →  ؛\n?  →  ؟',
   },
   digits: {

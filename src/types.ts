@@ -38,7 +38,7 @@ export interface Finding {
 }
 
 export interface ArabicTextParameters {
-  /** Switches the check off for a story, a component or the whole Storybook. */
+  /** Switches the check off and hides its panel, for a story, a component or the whole Storybook. */
   disable?: boolean;
   /** Switches single rules off: `{ digits: false }`. */
   rules?: Partial<Record<RuleId, boolean>>;
@@ -46,7 +46,6 @@ export interface ArabicTextParameters {
 
 export interface Result {
   storyId: string;
-  disabled?: boolean;
   /** How many elements with Arabic text the check looked at. */
   checked: number;
   findings: Finding[];

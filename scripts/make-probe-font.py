@@ -1,13 +1,13 @@
-"""Writes src/probe-font.ts: a font of under 2 KB in which every Latin and Arabic character is an empty box 2.713 em wide.
+"""Writes src/probe-font.ts: a font of under 2 KB in which every Latin and Arabic character is an empty box 3.17 em wide.
 
-It stands last in a font list: whatever comes out exactly 2.713 em wide was in none of the fonts before it.
+It stands last in a font list: whatever comes out that wide was in none of the fonts before it.
 Run: python3 scripts/make-probe-font.py
 """
 import base64
 import struct
 from pathlib import Path
 
-UPM, WIDTH = 1000, 2713
+UPM, WIDTH = 1000, 3170
 SEGMENTS = [(0x20, 0x7E), (0x600, 0x6FF), (0x750, 0x77F), (0x8A0, 0x8C9), (0xFFFF, 0xFFFF)]
 
 

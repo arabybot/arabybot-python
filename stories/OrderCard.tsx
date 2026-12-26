@@ -11,7 +11,7 @@ export function OrderCard({ variant }: OrderCardProps) {
   const arabic = variant === 'arabic';
   return (
     <article className={`order-card ${variant}`} {...(arabic ? { lang: 'ar', dir: 'rtl' } : {})}>
-      <p className="eyebrow">طلب جديد</p>
+      <p className="eyebrow">متجر الياسمين</p>
       <h3>{arabic ? 'طلبك خرج للتوصيل، وسيصل إليك اليوم' : 'طلبك خرج للتوصيل, وسيصل إليك اليوم'}</h3>
       <p className="note">
         {arabic

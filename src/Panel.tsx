@@ -181,9 +181,6 @@ export const Panel = () => {
     }
   }, [result, highlight, selected]);
 
-  if (result?.disabled) {
-    return <EmptyTabContent title="The Arabic text check is off for this story" description="Its parameters set arabicText.disable." />;
-  }
   if (result?.error) {
     return <EmptyTabContent title="The check stopped with an error" description={result.error} />;
   }
