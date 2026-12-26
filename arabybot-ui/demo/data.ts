@@ -116,11 +116,21 @@ export const OTP_MESSAGE: Record<PanelLang, string> = {
 
 export const PANEL: Record<
   PanelLang,
-  { phone: string; code: string; use: string; firstMessage: string }
+  {
+    phone: string
+    code: string
+    use: string
+    firstMessage: string
+    value: string
+    nothing: string
+    fine: string
+    broken: string
+    demoCode: string
+  }
 > = {
-  en: { phone: "Mobile number", code: "Code", use: "Paste it", firstMessage: "Hello, I have a question" },
-  fr: { phone: "Numéro de mobile", code: "Code", use: "Coller", firstMessage: "Bonjour, j’ai une question" },
-  ar: { phone: "رقم المحمول", code: "رمز التحقق", use: "الصقها", firstMessage: "أهلًا، عندي سؤال" },
+  en: { phone: "Mobile number", code: "Code", use: "Paste it", firstMessage: "Hello, I have a question", value: "Value", nothing: "empty until the number is complete", fine: "In order", broken: "With mistakes", demoCode: "Nothing is sent here. The code is" },
+  fr: { phone: "Numéro de mobile", code: "Code", use: "Coller", firstMessage: "Bonjour, j’ai une question", value: "Valeur", nothing: "vide tant que le numéro est incomplet", fine: "En règle", broken: "Avec des erreurs", demoCode: "Rien n’est envoyé ici. Le code est" },
+  ar: { phone: "رقم المحمول", code: "رمز التحقق", use: "الصقها", firstMessage: "أهلًا، عندي سؤال", value: "القيمة", nothing: "فارغة حتى يكتمل الرقم", fine: "قالب سليم", broken: "قالب فيه أخطاء", demoCode: "لا نرسل شيئًا هنا. الرمز هو" },
 }
 
 export const CODE: Record<string, string> = {

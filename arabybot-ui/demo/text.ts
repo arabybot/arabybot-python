@@ -21,11 +21,7 @@ export type PageText = {
   copy: string
   copied: string
   code: string
-  value: string
-  nothing: string
   tryThese: string
-  demoCode: string
-  sample: Record<"fine" | "broken", string>
   helpers: { title: string; about: string; rows: Record<string, string> }
   start: { title: string; steps: string[] }
   tools: { title: string; rows: { name: string; about: string; href: string }[] }
@@ -85,11 +81,7 @@ export const TEXT: Record<PageLang, PageText> = {
     copy: "Copy",
     copied: "Copied",
     code: "Code",
-    value: "Value",
-    nothing: "empty until the number is complete",
     tryThese: "Try",
-    demoCode: "Nothing is sent here. The code is",
-    sample: { fine: "In order", broken: "With mistakes" },
     helpers: {
       title: "Helpers",
       about:
@@ -185,11 +177,7 @@ export const TEXT: Record<PageLang, PageText> = {
     copy: "نسخ",
     copied: "نُسخ",
     code: "الكود",
-    value: "القيمة",
-    nothing: "فارغة حتى يكتمل الرقم",
     tryThese: "جرّب",
-    demoCode: "لا نرسل شيئًا هنا. الرمز هو",
-    sample: { fine: "قالب سليم", broken: "قالب فيه أخطاء" },
     helpers: {
       title: "الأدوات المساعدة",
       about:

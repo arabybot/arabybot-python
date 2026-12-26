@@ -117,7 +117,11 @@ function nodeOf(kind: Rule["kind"], inner: string, slots: Slots): React.ReactNod
         </a>
       )
     case "ltr":
-      return <bdi dir="ltr">{inner}</bdi>
+      return (
+        <bdi dir="ltr" className="whitespace-nowrap">
+          {inner}
+        </bdi>
+      )
     case "bold":
       return (
         <strong className="font-semibold">{formatMessage(inner, slots)}</strong>

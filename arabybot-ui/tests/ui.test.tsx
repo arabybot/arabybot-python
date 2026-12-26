@@ -30,7 +30,7 @@ describe("formatMessage", () => {
 
   it("keeps numbers and links in order", () => {
     expect(html(formatMessage("اتصل على +20 100 123 4567، شكرًا"))).toBe(
-      'اتصل على <bdi dir="ltr">+20 100 123 4567</bdi>، شكرًا'
+      'اتصل على <bdi dir="ltr" class="whitespace-nowrap">+20 100 123 4567</bdi>، شكرًا'
     )
     expect(html(formatMessage("شاهد https://a.example/x?y=1."))).toMatch(
       /href="https:\/\/a\.example\/x\?y=1"[^>]*>https:\/\/a\.example\/x\?y=1<\/a>\.$/

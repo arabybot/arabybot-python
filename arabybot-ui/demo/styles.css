@@ -7,11 +7,20 @@
 @import "@fontsource/zain/800.css";
 @import "@fontsource-variable/geist-mono";
 
+/* Zain draws the digits of Arabic (٠١٢٣) as 0123. They matter here. */
+@font-face {
+  font-family: "Arabic Digits";
+  font-weight: 160 700;
+  font-display: swap;
+  src: url("@fontsource-variable/readex-pro/files/readex-pro-arabic-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+660-669;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: "Zain", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "Geist Mono Variable", "Zain", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "Arabic Digits", "Zain", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Arabic Digits", "Geist Mono Variable", "Zain", ui-monospace, SFMono-Regular, Menlo, monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);

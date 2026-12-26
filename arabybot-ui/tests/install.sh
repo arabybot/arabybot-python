@@ -31,7 +31,7 @@ for project in vite-radix-rtl vite-base vite-aria next-radix; do
   cd "$WORK/$project" || exit 1
   # One by one, as people do, and then a page that uses all of them.
   for item in $ITEMS; do
-    timeout 200 npx --yes shadcn@latest add "$item" -y >> "$OUT/$project.log" 2>&1 < /dev/null || { say "$project: $item failed"; FAILED=1; }
+    timeout 200 npx --yes shadcn@latest add "$item" -y -o >> "$OUT/$project.log" 2>&1 < /dev/null || { say "$project: $item failed"; FAILED=1; }
   done
   if [ "$template" = vite ]; then PAGE=src/App.tsx; else PAGE=app/page.tsx; fi
   cp "$HERE/tests/all-items.tsx" "$PAGE"
@@ -46,6 +46,6 @@ done
 cd "$WORK/vite-base" || exit 1
 NAME=$(node -p "require('$HERE/registry.json').name")
 FIRST=$(node -p "require('$HERE/registry.json').items[0].name")
-npx --yes shadcn@latest registry add "@$NAME=https://$HOST/ui/r/{name}.json" -y > "$OUT/namespace.txt" 2>&1 < /dev/null
+npx --yes shadcn@latest registry add "@$NAME=https://$HOST/ui/r/{name}.json" > "$OUT/namespace.txt" 2>&1 < /dev/null
 if npx --yes shadcn@latest add "@$NAME/$FIRST" --dry-run >> "$OUT/namespace.txt" 2>&1 < /dev/null; then say "@$NAME/$FIRST: found"; else say "@$NAME/$FIRST: FAILED"; FAILED=1; fi
 exit $FAILED

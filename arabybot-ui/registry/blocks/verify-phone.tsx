@@ -252,7 +252,7 @@ function VerifyPhone({
         <button
           type="submit"
           disabled={!phone || busy}
-          className={cn(buttonVariants(), "w-full")}
+          className={cn(buttonVariants({ size: "lg" }), "h-10 w-full")}
         >
           {words.send}
         </button>

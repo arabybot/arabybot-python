@@ -365,7 +365,6 @@ function Direction({ dir }: { dir: "ltr" | "rtl" }) {
 }
 
 function TemplateDemo({ panel }: { panel: PanelLang }) {
-  const t = useText()
   const [kind, setKind] = React.useState<"fine" | "broken">("fine")
   return (
     <div className="grid gap-5">
@@ -377,7 +376,7 @@ function TemplateDemo({ panel }: { panel: PanelLang }) {
       <Try>
         {(["fine", "broken"] as const).map((one) => (
           <TryButton key={one} pressed={kind === one} onClick={() => setKind(one)}>
-            {t.sample[one]}
+            {PANEL[panel][one]}
           </TryButton>
         ))}
       </Try>
@@ -410,7 +409,6 @@ function WindowDemo({ panel }: { panel: PanelLang }) {
 }
 
 function PhoneDemo({ panel }: { panel: PanelLang }) {
-  const t = useText()
   const id = React.useId()
   const [sample, setSample] = React.useState(PHONE_SAMPLES[0])
   const [round, setRound] = React.useState(0)
@@ -429,7 +427,9 @@ function PhoneDemo({ panel }: { panel: PanelLang }) {
           onValueChange={setValue}
         />
       </div>
-      <Output>{value || <i className="not-italic">{t.nothing}</i>}</Output>
+      <Output label={PANEL[panel].value} empty={PANEL[panel].nothing}>
+        {value}
+      </Output>
       <Try>
         {PHONE_SAMPLES.map((one) => (
           <TryButton
@@ -473,7 +473,7 @@ function OtpDemo({ panel }: { panel: PanelLang }) {
           onValueChange={setCode}
         />
       </div>
-      <Output>{code}</Output>
+      <Output label={PANEL[panel].value}>{code}</Output>
       <Try>
         <span className="basis-full rounded-lg rounded-ss-sm bg-muted px-3.5 py-2 text-foreground sm:basis-auto">
           {OTP_MESSAGE[panel]}
@@ -492,7 +492,6 @@ function OtpDemo({ panel }: { panel: PanelLang }) {
 const pause = (ms: number) => new Promise((done) => setTimeout(done, ms))
 
 function VerifyDemo({ panel }: { panel: PanelLang }) {
-  const t = useText()
   return (
     <div className="grid gap-5">
       <VerifyPhone
@@ -503,7 +502,8 @@ function VerifyDemo({ panel }: { panel: PanelLang }) {
         checkCode={(_, code) => pause(500).then(() => code === "246810")}
       />
       <p className="text-sm text-muted-foreground">
-        {t.demoCode} <bdi className="font-mono text-foreground">246810</bdi>
+        {PANEL[panel].demoCode}{" "}
+        <bdi className="font-mono text-foreground">246810</bdi>
       </p>
     </div>
   )
@@ -530,19 +530,33 @@ function ButtonDemo({ panel }: { panel: PanelLang }) {
         <ChatButton {...link} {...shared} variant="outline" />
         <ChatButton {...link} {...shared} variant="secondary" iconOnly />
       </div>
-      <Output>{chatLink(link)}</Output>
+      <Output label={PANEL[panel].value}>{chatLink(link)}</Output>
     </div>
   )
 }
 
-function Output({ children }: { children: React.ReactNode }) {
-  const t = useText()
+function Output({
+  label,
+  empty,
+  children,
+}: {
+  label: string
+  empty?: string
+  children: string
+}) {
   return (
     <p className="flex flex-wrap items-baseline gap-x-2 text-sm text-muted-foreground">
-      <span>{t.value}</span>
-      <bdi dir="ltr" className="font-mono text-[0.9375rem] break-all text-foreground">
-        {children}
-      </bdi>
+      <span>{label}</span>
+      {children || !empty ? (
+        <bdi
+          dir="ltr"
+          className="font-mono text-[0.9375rem] break-all text-foreground"
+        >
+          {children}
+        </bdi>
+      ) : (
+        <span>{empty}</span>
+      )}
     </p>
   )
 }

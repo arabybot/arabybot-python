@@ -22,9 +22,8 @@ test("fields work by keyboard, in Arabic", async ({ page }) => {
   await otp.screenshot({ path: `${SHOTS}/state-otp-ar.png` })
 
   const template = page.locator("#template-preview")
-  for (const name of ["ltr", "rtl"]) {
-    await template.locator(`[data-panel=${name}]`).getByRole("button", { name: "قالب فيه أخطاء" }).click()
-  }
+  await template.getByRole("button", { name: "With mistakes" }).click()
+  await template.getByRole("button", { name: "قالب فيه أخطاء" }).click()
   await expect(template.getByText("سترفض ميتا هذا القالب")).toBeVisible()
   await template.screenshot({ path: `${SHOTS}/state-template-ar.png` })
 })
