@@ -1,0 +1,473 @@
+=== RUN   TestRequests
+2026-12-26T07:06:45.143Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "xmlrpc.php", "method": "GET", "path": "/xmlrpc.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.143Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "xmlrpc.php", "method": "GET", "path": "/xmlrpc.php", "client_ip": "192.0.2.1", "report_only": true}
+2026-12-26T07:06:45.143Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "xmlrpc.php", "method": "GET", "path": "//xmlrpc.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.143Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "xmlrpc.php", "method": "GET", "path": "//xmlrpc.php", "client_ip": "192.0.2.1", "report_only": true}
+2026-12-26T07:06:45.143Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "xmlrpc.php", "method": "GET", "path": "/blog/xmlrpc.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.143Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "xmlrpc.php", "method": "GET", "path": "/blog/xmlrpc.php", "client_ip": "192.0.2.1", "report_only": true}
+2026-12-26T07:06:45.143Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "xmlrpc.php", "method": "GET", "path": "/XMLRPC.PHP", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.143Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "xmlrpc.php", "method": "GET", "path": "/XMLRPC.PHP", "client_ip": "192.0.2.1", "report_only": true}
+2026-12-26T07:06:45.143Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "xmlrpc.php", "method": "GET", "path": "/xmlrpc.php/x", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.143Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "xmlrpc.php", "method": "GET", "path": "/xmlrpc.php/x", "client_ip": "192.0.2.1", "report_only": true}
+2026-12-26T07:06:45.143Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "xmlrpc.php", "method": "GET", "path": "/a/../xmlrpc.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.143Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "xmlrpc.php", "method": "GET", "path": "/a/../xmlrpc.php", "client_ip": "192.0.2.1", "report_only": true}
+2026-12-26T07:06:45.143Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "xmlrpc.php", "method": "GET", "path": "/xmlrpc.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.143Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "xmlrpc.php", "method": "GET", "path": "/xmlrpc.php", "client_ip": "192.0.2.1", "report_only": true}
+2026-12-26T07:06:45.144Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "PHP file in uploads", "method": "GET", "path": "/wp-content/uploads/2026/12/shell.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.144Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "PHP file in uploads", "method": "GET", "path": "/wp-content/uploads/2026/12/shell.php", "client_ip": "192.0.2.1", "report_only": true}
+2026-12-26T07:06:45.144Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "PHP file in uploads", "method": "GET", "path": "/wp-content/uploads/a.PhP/b.jpg", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.144Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "PHP file in uploads", "method": "GET", "path": "/wp-content/uploads/a.PhP/b.jpg", "client_ip": "192.0.2.1", "report_only": true}
+2026-12-26T07:06:45.144Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "PHP file in uploads", "method": "GET", "path": "/shop/wp-content/uploads/x.phtml", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.144Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "PHP file in uploads", "method": "GET", "path": "/shop/wp-content/uploads/x.phtml", "client_ip": "192.0.2.1", "report_only": true}
+2026-12-26T07:06:45.144Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "PHP file in uploads", "method": "GET", "path": "/wp-content/uploads/2026/12/", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.144Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "PHP file in uploads", "method": "GET", "path": "/wp-content/uploads/2026/12/", "client_ip": "192.0.2.1", "report_only": true}
+2026-12-26T07:06:45.144Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "PHP file in uploads", "method": "GET", "path": "/wp-content/uploads/cache", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.144Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "PHP file in uploads", "method": "GET", "path": "/wp-content/uploads/cache", "client_ip": "192.0.2.1", "report_only": true}
+2026-12-26T07:06:45.144Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "PHP file in uploads", "method": "GET", "path": "/wp-content/uploads/", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.144Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "PHP file in uploads", "method": "GET", "path": "/wp-content/uploads/", "client_ip": "192.0.2.1", "report_only": true}
+2026-12-26T07:06:45.145Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "private file", "method": "GET", "path": "/.env", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.145Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "private file", "method": "GET", "path": "/.env", "client_ip": "192.0.2.1", "report_only": true}
+2026-12-26T07:06:45.145Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "private file", "method": "GET", "path": "/app/.env.production", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.145Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "private file", "method": "GET", "path": "/app/.env.production", "client_ip": "192.0.2.1", "report_only": true}
+2026-12-26T07:06:45.145Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "private file", "method": "GET", "path": "/.git/config", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.145Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "private file", "method": "GET", "path": "/.git/config", "client_ip": "192.0.2.1", "report_only": true}
+2026-12-26T07:06:45.145Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "private file", "method": "GET", "path": "/.htaccess", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.145Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "private file", "method": "GET", "path": "/.htaccess", "client_ip": "192.0.2.1", "report_only": true}
+2026-12-26T07:06:45.145Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "private file", "method": "GET", "path": "/.user.ini", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.145Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "private file", "method": "GET", "path": "/.user.ini", "client_ip": "192.0.2.1", "report_only": true}
+2026-12-26T07:06:45.145Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "private file", "method": "GET", "path": "/.wp-config.php.swp", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.145Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "private file", "method": "GET", "path": "/.wp-config.php.swp", "client_ip": "192.0.2.1", "report_only": true}
+2026-12-26T07:06:45.145Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "private file", "method": "GET", "path": "/wp-config.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.146Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "private file", "method": "GET", "path": "/wp-config.php", "client_ip": "192.0.2.1", "report_only": true}
+2026-12-26T07:06:45.146Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "private file", "method": "GET", "path": "/wp-config.php.bak", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.146Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "private file", "method": "GET", "path": "/wp-config.php.bak", "client_ip": "192.0.2.1", "report_only": true}
+2026-12-26T07:06:45.146Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "private file", "method": "GET", "path": "/wp-config.php~", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.146Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "private file", "method": "GET", "path": "/wp-config.php~", "client_ip": "192.0.2.1", "report_only": true}
+2026-12-26T07:06:45.146Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "private file", "method": "GET", "path": "/wp-config.old", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.146Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "private file", "method": "GET", "path": "/wp-config.old", "client_ip": "192.0.2.1", "report_only": true}
+2026-12-26T07:06:45.146Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "private file", "method": "GET", "path": "/wp-content/debug.log", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.146Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "private file", "method": "GET", "path": "/wp-content/debug.log", "client_ip": "192.0.2.1", "report_only": true}
+2026-12-26T07:06:45.146Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "private file", "method": "GET", "path": "/backup.sql", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.146Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "private file", "method": "GET", "path": "/backup.sql", "client_ip": "192.0.2.1", "report_only": true}
+2026-12-26T07:06:45.146Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "private file", "method": "GET", "path": "/site.sql.gz", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.146Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "private file", "method": "GET", "path": "/site.sql.gz", "client_ip": "192.0.2.1", "report_only": true}
+2026-12-26T07:06:45.147Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "private file", "method": "GET", "path": "/.well-known/.env", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.147Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "private file", "method": "GET", "path": "/.well-known/.env", "client_ip": "192.0.2.1", "report_only": true}
+2026-12-26T07:06:45.147Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "list of users", "method": "GET", "path": "/", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.147Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "list of users", "method": "GET", "path": "/", "client_ip": "192.0.2.1", "report_only": true}
+2026-12-26T07:06:45.147Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "list of users", "method": "GET", "path": "/", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.147Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "list of users", "method": "GET", "path": "/", "client_ip": "192.0.2.1", "report_only": true}
+2026-12-26T07:06:45.147Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "list of users", "method": "GET", "path": "/", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.147Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "list of users", "method": "GET", "path": "/", "client_ip": "192.0.2.1", "report_only": true}
+2026-12-26T07:06:45.147Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "list of users", "method": "GET", "path": "/wp-json/wp/v2/users", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.147Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "list of users", "method": "GET", "path": "/wp-json/wp/v2/users", "client_ip": "192.0.2.1", "report_only": true}
+2026-12-26T07:06:45.147Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "list of users", "method": "GET", "path": "/wp-json/wp/v2/users/1", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.147Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "list of users", "method": "GET", "path": "/wp-json/wp/v2/users/1", "client_ip": "192.0.2.1", "report_only": true}
+2026-12-26T07:06:45.147Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "list of users", "method": "GET", "path": "/index.php/wp-json/wp/v2/users/", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.147Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "list of users", "method": "GET", "path": "/index.php/wp-json/wp/v2/users/", "client_ip": "192.0.2.1", "report_only": true}
+2026-12-26T07:06:45.147Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "list of users", "method": "GET", "path": "/", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.147Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "list of users", "method": "GET", "path": "/", "client_ip": "192.0.2.1", "report_only": true}
+2026-12-26T07:06:45.147Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "list of users", "method": "GET", "path": "/", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.147Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "list of users", "method": "GET", "path": "/", "client_ip": "192.0.2.1", "report_only": true}
+--- PASS: TestRequests (0.01s)
+=== RUN   TestAllowedXMLRPC
+2026-12-26T07:06:45.149Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "xmlrpc.php", "method": "POST", "path": "/xmlrpc.php", "client_ip": "198.51.100.1", "report_only": false}
+2026-12-26T07:06:45.149Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "xmlrpc.php", "method": "POST", "path": "/xmlrpc.php", "client_ip": "2001:db8::2", "report_only": false}
+--- PASS: TestAllowedXMLRPC (0.00s)
+=== RUN   TestLoginLimit
+2026-12-26T07:06:45.151Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.151Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+--- PASS: TestLoginLimit (0.00s)
+=== RUN   TestRightPasswordIsNotCounted
+--- PASS: TestRightPasswordIsNotCounted (0.00s)
+=== RUN   TestOwnAccountDoesNotClearTheCount
+2026-12-26T07:06:45.154Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.155Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.155Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.155Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.155Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.155Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.155Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.155Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.155Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.155Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.155Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.155Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.155Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.155Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.155Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.155Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.155Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.155Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.155Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.155Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.155Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.155Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.155Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.155Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.155Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.155Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.155Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.155Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.155Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.156Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.156Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.156Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.156Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+--- PASS: TestOwnAccountDoesNotClearTheCount (0.00s)
+=== RUN   TestSigningOutAndLostPasswordAreCounted
+2026-12-26T07:06:45.157Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+--- PASS: TestSigningOutAndLostPasswordAreCounted (0.00s)
+=== RUN   TestManyAtTheSameMoment
+2026-12-26T07:06:45.159Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.159Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.159Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.159Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.159Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.159Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.159Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.159Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.159Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.159Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.159Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.159Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.159Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.159Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.159Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.159Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.159Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.159Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.159Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.159Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.159Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.159Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.162Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.162Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.162Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.162Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.162Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.162Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.162Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.162Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.162Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.162Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.162Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.162Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.162Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.162Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.162Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.162Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.162Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.162Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.162Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.162Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.162Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.162Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.162Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.160Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.161Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.162Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.162Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.162Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.162Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.162Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.162Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.162Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.162Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+2026-12-26T07:06:45.162Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": false}
+--- PASS: TestManyAtTheSameMoment (0.00s)
+=== RUN   TestLoginSettings
+2026-12-26T07:06:45.164Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/en/my-account/", "client_ip": "192.0.2.8", "report_only": false}
+2026-12-26T07:06:45.166Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": true}
+2026-12-26T07:06:45.166Z	INFO	arabybot-python/guard.go:372	request refused	{"reason": "too many failed sign-ins", "method": "POST", "path": "/wp-login.php", "client_ip": "192.0.2.1", "report_only": true}
+--- PASS: TestLoginSettings (0.00s)
+=== RUN   TestWhatACountBelongsTo
+--- PASS: TestWhatACountBelongsTo (0.00s)
+=== RUN   TestMemoryIsBounded
+--- PASS: TestMemoryIsBounded (0.02s)
+=== RUN   TestMistakes
+=== RUN   TestMistakes/login_attempts_-1
+{"level":"info","ts":1798268805.1885238,"msg":"maxprocs: Leaving GOMAXPROCS=4: CPU quota undefined"}
+{"level":"info","ts":1798268805.188554,"msg":"GOMEMLIMIT is updated","GOMEMLIMIT":14817020313,"previous":9223372036854775807}
+{"level":"info","ts":1798268805.188565,"msg":"using config from file","file":"/tmp/3310850664"}
+{"level":"info","ts":1798268805.188575,"msg":"adapted config to JSON","adapter":"caddyfile"}
+{"level":"info","ts":1798268805.1896112,"logger":"admin","msg":"admin endpoint started","address":"localhost:2999","enforce_origin":false,"origins":["//localhost:2999","//[::1]:2999","//127.0.0.1:2999"]}
+{"level":"info","ts":1798268805.189772,"msg":"autosaved config (load with --resume flag)","file":"/home/runner/.config/caddy/autosave.json"}
+{"level":"info","ts":1798268805.1897888,"msg":"serving initial configuration"}
+{"level":"info","ts":1798268806.1877737,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"50466","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268806.1883085,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"50466","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268806.1887672,"logger":"admin.api","msg":"received request","method":"POST","host":"localhost:2999","uri":"/load","remote_ip":"127.0.0.1","remote_port":"50466","headers":{"Content-Type":["text/caddyfile"],"Accept-Encoding":["gzip"],"User-Agent":["Go-http-client/1.1"],"Content-Length":["212"]}}
+{"level":"error","ts":1798268806.189574,"logger":"admin.api","msg":"request error","error":"adapting config using caddyfile adapter: parsing caddyfile tokens for 'wordpress_guard': login_attempts must be 0 or more, not \"-1\", at Caddyfile:13","status_code":400}
+{"level":"info","ts":1798268806.189798,"msg":"caddytest: config load time took 1.217732ms"}
+=== RUN   TestMistakes/login_attempts_many
+{"level":"info","ts":1798268806.1902063,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"50466","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268806.1905708,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"50466","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268806.1909852,"logger":"admin.api","msg":"received request","method":"POST","host":"localhost:2999","uri":"/load","remote_ip":"127.0.0.1","remote_port":"50466","headers":{"Content-Type":["text/caddyfile"],"Accept-Encoding":["gzip"],"User-Agent":["Go-http-client/1.1"],"Content-Length":["214"]}}
+{"level":"error","ts":1798268806.1915672,"logger":"admin.api","msg":"request error","error":"adapting config using caddyfile adapter: parsing caddyfile tokens for 'wordpress_guard': login_attempts must be 0 or more, not \"many\", at Caddyfile:13","status_code":400}
+{"level":"info","ts":1798268806.1917326,"msg":"caddytest: config load time took 937.868µs"}
+=== RUN   TestMistakes/login_window_soon
+{"level":"info","ts":1798268806.1920362,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"50466","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268806.192363,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"50466","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268806.1927373,"logger":"admin.api","msg":"received request","method":"POST","host":"localhost:2999","uri":"/load","remote_ip":"127.0.0.1","remote_port":"50466","headers":{"Accept-Encoding":["gzip"],"User-Agent":["Go-http-client/1.1"],"Content-Length":["212"],"Content-Type":["text/caddyfile"]}}
+{"level":"error","ts":1798268806.1932197,"logger":"admin.api","msg":"request error","error":"adapting config using caddyfile adapter: parsing caddyfile tokens for 'wordpress_guard': login_window must be a time such as 10m, not \"soon\", at Caddyfile:13","status_code":400}
+{"level":"info","ts":1798268806.1933668,"msg":"caddytest: config load time took 777.701µs"}
+=== RUN   TestMistakes/login_window_10ms
+{"level":"info","ts":1798268806.1937213,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"50466","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268806.194029,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"50466","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268806.1945472,"logger":"admin.api","msg":"received request","method":"POST","host":"localhost:2999","uri":"/load","remote_ip":"127.0.0.1","remote_port":"50466","headers":{"User-Agent":["Go-http-client/1.1"],"Content-Length":["212"],"Content-Type":["text/caddyfile"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268806.2047427,"logger":"admin","msg":"admin endpoint started","address":"localhost:2999","enforce_origin":false,"origins":["//localhost:2999","//[::1]:2999","//127.0.0.1:2999"]}
+{"level":"warn","ts":1798268806.2051475,"logger":"http.auto_https","msg":"server is listening only on the HTTP port, so no automatic HTTPS will be applied to this server","server_name":"srv0","http_port":9080}
+{"level":"info","ts":1798268806.205169,"logger":"tls.cache.maintenance","msg":"started background certificate maintenance","cache":"0xc000664e80"}
+{"level":"info","ts":1798268806.2055008,"logger":"http","msg":"servers shutting down; grace period initiated","duration":0.000000001}
+{"level":"info","ts":1798268806.2055953,"logger":"tls.cache.maintenance","msg":"stopped background certificate maintenance","cache":"0xc000664e80"}
+{"level":"error","ts":1798268806.2056649,"logger":"admin.api","msg":"request error","error":"loading config: loading new config: loading http app module: provision http: server srv0: setting up route handlers: route 0: loading handler modules: position 0: loading module 'subroute': provision http.handlers.subroute: setting up subroutes: route 0: loading handler modules: position 0: loading module 'wordpress_guard': provision http.handlers.wordpress_guard: login_attempts must be 0 or more, and login_window at least 1s","status_code":400}
+{"level":"info","ts":1798268806.2058954,"msg":"caddytest: config load time took 11.660492ms"}
+=== RUN   TestMistakes/off_everything
+{"level":"info","ts":1798268806.2060218,"logger":"admin","msg":"stopped previous server","address":"localhost:2999"}
+{"level":"info","ts":1798268806.20661,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"50472","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268806.206975,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"50472","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268806.20739,"logger":"admin.api","msg":"received request","method":"POST","host":"localhost:2999","uri":"/load","remote_ip":"127.0.0.1","remote_port":"50472","headers":{"User-Agent":["Go-http-client/1.1"],"Content-Length":["209"],"Content-Type":["text/caddyfile"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268806.2111862,"logger":"admin","msg":"admin endpoint started","address":"localhost:2999","enforce_origin":false,"origins":["//localhost:2999","//[::1]:2999","//127.0.0.1:2999"]}
+{"level":"info","ts":1798268806.21143,"logger":"tls.cache.maintenance","msg":"started background certificate maintenance","cache":"0xc0003b9080"}
+{"level":"warn","ts":1798268806.211472,"logger":"http.auto_https","msg":"server is listening only on the HTTP port, so no automatic HTTPS will be applied to this server","server_name":"srv0","http_port":9080}
+{"level":"info","ts":1798268806.2117887,"logger":"http","msg":"servers shutting down; grace period initiated","duration":0.000000001}
+{"level":"info","ts":1798268806.2118664,"logger":"tls.cache.maintenance","msg":"stopped background certificate maintenance","cache":"0xc0003b9080"}
+{"level":"error","ts":1798268806.2119505,"logger":"admin.api","msg":"request error","error":"loading config: loading new config: loading http app module: provision http: server srv0: setting up route handlers: route 0: loading handler modules: position 0: loading module 'subroute': provision http.handlers.subroute: setting up subroutes: route 0: loading handler modules: position 0: loading module 'wordpress_guard': http.handlers.wordpress_guard: invalid configuration: off: there is no rule \"everything\", only xmlrpc, uploads_php, private_files, user_lists","status_code":400}
+{"level":"info","ts":1798268806.2121165,"msg":"caddytest: config load time took 4.873827ms"}
+=== RUN   TestMistakes/off
+{"level":"info","ts":1798268806.2124605,"logger":"admin","msg":"stopped previous server","address":"localhost:2999"}
+{"level":"info","ts":1798268806.2128377,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"50478","headers":{"Accept-Encoding":["gzip"],"User-Agent":["Go-http-client/1.1"]}}
+{"level":"info","ts":1798268806.2131872,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"50478","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268806.2135718,"logger":"admin.api","msg":"received request","method":"POST","host":"localhost:2999","uri":"/load","remote_ip":"127.0.0.1","remote_port":"50478","headers":{"Accept-Encoding":["gzip"],"User-Agent":["Go-http-client/1.1"],"Content-Length":["198"],"Content-Type":["text/caddyfile"]}}
+{"level":"error","ts":1798268806.2140715,"logger":"admin.api","msg":"request error","error":"adapting config using caddyfile adapter: parsing caddyfile tokens for 'wordpress_guard': wrong argument count or unexpected line ending after 'off', at Caddyfile:13","status_code":400}
+{"level":"info","ts":1798268806.214227,"msg":"caddytest: config load time took 828.108µs"}
+=== RUN   TestMistakes/report_only_yes
+{"level":"info","ts":1798268806.2145383,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"50478","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268806.214828,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"50478","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268806.2155824,"logger":"admin.api","msg":"received request","method":"POST","host":"localhost:2999","uri":"/load","remote_ip":"127.0.0.1","remote_port":"50478","headers":{"User-Agent":["Go-http-client/1.1"],"Content-Length":["210"],"Content-Type":["text/caddyfile"],"Accept-Encoding":["gzip"]}}
+{"level":"error","ts":1798268806.2167604,"logger":"admin.api","msg":"request error","error":"adapting config using caddyfile adapter: parsing caddyfile tokens for 'wordpress_guard': wrong argument count or unexpected line ending after 'yes', at Caddyfile:13","status_code":400}
+{"level":"info","ts":1798268806.216943,"msg":"caddytest: config load time took 1.910325ms"}
+=== RUN   TestMistakes/login_allow_office
+{"level":"info","ts":1798268806.2172964,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"50478","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268806.2176332,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"50478","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268806.2180204,"logger":"admin.api","msg":"received request","method":"POST","host":"localhost:2999","uri":"/load","remote_ip":"127.0.0.1","remote_port":"50478","headers":{"Content-Type":["text/caddyfile"],"Accept-Encoding":["gzip"],"User-Agent":["Go-http-client/1.1"],"Content-Length":["213"]}}
+{"level":"info","ts":1798268806.2217205,"logger":"admin","msg":"admin endpoint started","address":"localhost:2999","enforce_origin":false,"origins":["//localhost:2999","//[::1]:2999","//127.0.0.1:2999"]}
+{"level":"warn","ts":1798268806.222006,"logger":"http.auto_https","msg":"server is listening only on the HTTP port, so no automatic HTTPS will be applied to this server","server_name":"srv0","http_port":9080}
+{"level":"info","ts":1798268806.2220407,"logger":"tls.cache.maintenance","msg":"started background certificate maintenance","cache":"0xc0007a4e80"}
+{"level":"info","ts":1798268806.2223084,"logger":"http","msg":"servers shutting down; grace period initiated","duration":0.000000001}
+{"level":"info","ts":1798268806.2223797,"logger":"tls.cache.maintenance","msg":"stopped background certificate maintenance","cache":"0xc0007a4e80"}
+{"level":"error","ts":1798268806.2224557,"logger":"admin.api","msg":"request error","error":"loading config: loading new config: loading http app module: provision http: server srv0: setting up route handlers: route 0: loading handler modules: position 0: loading module 'subroute': provision http.handlers.subroute: setting up subroutes: route 0: loading handler modules: position 0: loading module 'wordpress_guard': provision http.handlers.wordpress_guard: login_allow: invalid IP address: 'office': ParseAddr(\"office\"): unable to parse IP","status_code":400}
+{"level":"info","ts":1798268806.2226434,"msg":"caddytest: config load time took 4.78801ms"}
+=== RUN   TestMistakes/login_paths_/
+{"level":"info","ts":1798268806.2229493,"logger":"admin","msg":"stopped previous server","address":"localhost:2999"}
+{"level":"info","ts":1798268806.2233686,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"50486","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268806.2237425,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"50486","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268806.2240872,"logger":"admin.api","msg":"received request","method":"POST","host":"localhost:2999","uri":"/load","remote_ip":"127.0.0.1","remote_port":"50486","headers":{"User-Agent":["Go-http-client/1.1"],"Content-Length":["208"],"Content-Type":["text/caddyfile"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268806.2286785,"logger":"admin","msg":"admin endpoint started","address":"localhost:2999","enforce_origin":false,"origins":["//127.0.0.1:2999","//localhost:2999","//[::1]:2999"]}
+{"level":"info","ts":1798268806.2289162,"logger":"tls.cache.maintenance","msg":"started background certificate maintenance","cache":"0xc000311400"}
+{"level":"warn","ts":1798268806.2289667,"logger":"http.auto_https","msg":"server is listening only on the HTTP port, so no automatic HTTPS will be applied to this server","server_name":"srv0","http_port":9080}
+{"level":"info","ts":1798268806.2292545,"logger":"http","msg":"servers shutting down; grace period initiated","duration":0.000000001}
+{"level":"info","ts":1798268806.2293184,"logger":"tls.cache.maintenance","msg":"stopped background certificate maintenance","cache":"0xc000311400"}
+{"level":"error","ts":1798268806.2293887,"logger":"admin.api","msg":"request error","error":"loading config: loading new config: loading http app module: provision http: server srv0: setting up route handlers: route 0: loading handler modules: position 0: loading module 'subroute': provision http.handlers.subroute: setting up subroutes: route 0: loading handler modules: position 0: loading module 'wordpress_guard': provision http.handlers.wordpress_guard: login_paths: \"/\" is not a page","status_code":400}
+{"level":"info","ts":1798268806.2295783,"msg":"caddytest: config load time took 5.630711ms"}
+=== RUN   TestMistakes/block_xmlrpc
+{"level":"info","ts":1798268806.229942,"logger":"admin","msg":"stopped previous server","address":"localhost:2999"}
+{"level":"info","ts":1798268806.2302074,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"50488","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268806.2305405,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"50488","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268806.2309284,"logger":"admin.api","msg":"received request","method":"POST","host":"localhost:2999","uri":"/load","remote_ip":"127.0.0.1","remote_port":"50488","headers":{"User-Agent":["Go-http-client/1.1"],"Content-Length":["207"],"Content-Type":["text/caddyfile"],"Accept-Encoding":["gzip"]}}
+{"level":"error","ts":1798268806.231413,"logger":"admin.api","msg":"request error","error":"adapting config using caddyfile adapter: parsing caddyfile tokens for 'wordpress_guard': wordpress_guard does not know \"block_xmlrpc\", at Caddyfile:13","status_code":400}
+{"level":"info","ts":1798268806.2315655,"msg":"caddytest: config load time took 795.583µs"}
+=== RUN   TestMistakes/xmlrpc_allow_192.0.2.0/33
+{"level":"info","ts":1798268806.2318964,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"50488","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268806.2321966,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"50488","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268806.232554,"logger":"admin.api","msg":"received request","method":"POST","host":"localhost:2999","uri":"/load","remote_ip":"127.0.0.1","remote_port":"50488","headers":{"User-Agent":["Go-http-client/1.1"],"Content-Length":["220"],"Content-Type":["text/caddyfile"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268806.2363367,"logger":"admin","msg":"admin endpoint started","address":"localhost:2999","enforce_origin":false,"origins":["//localhost:2999","//[::1]:2999","//127.0.0.1:2999"]}
+{"level":"warn","ts":1798268806.236626,"logger":"http.auto_https","msg":"server is listening only on the HTTP port, so no automatic HTTPS will be applied to this server","server_name":"srv0","http_port":9080}
+{"level":"info","ts":1798268806.236663,"logger":"tls.cache.maintenance","msg":"started background certificate maintenance","cache":"0xc000417e00"}
+{"level":"info","ts":1798268806.2369485,"logger":"http","msg":"servers shutting down; grace period initiated","duration":0.000000001}
+{"level":"info","ts":1798268806.2370217,"logger":"tls.cache.maintenance","msg":"stopped background certificate maintenance","cache":"0xc000417e00"}
+{"level":"error","ts":1798268806.237098,"logger":"admin.api","msg":"request error","error":"loading config: loading new config: loading http app module: provision http: server srv0: setting up route handlers: route 0: loading handler modules: position 0: loading module 'subroute': provision http.handlers.subroute: setting up subroutes: route 0: loading handler modules: position 0: loading module 'wordpress_guard': provision http.handlers.wordpress_guard: xmlrpc_allow: parsing CIDR expression: '192.0.2.0/33': netip.ParsePrefix(\"192.0.2.0/33\"): prefix length out of range","status_code":400}
+{"level":"info","ts":1798268806.237266,"msg":"caddytest: config load time took 4.873333ms"}
+--- PASS: TestMistakes (1.05s)
+    --- PASS: TestMistakes/login_attempts_-1 (1.01s)
+    --- PASS: TestMistakes/login_attempts_many (0.00s)
+    --- PASS: TestMistakes/login_window_soon (0.00s)
+    --- PASS: TestMistakes/login_window_10ms (0.01s)
+    --- PASS: TestMistakes/off_everything (0.01s)
+    --- PASS: TestMistakes/off (0.00s)
+    --- PASS: TestMistakes/report_only_yes (0.00s)
+    --- PASS: TestMistakes/login_allow_office (0.01s)
+    --- PASS: TestMistakes/login_paths_/ (0.01s)
+    --- PASS: TestMistakes/block_xmlrpc (0.00s)
+    --- PASS: TestMistakes/xmlrpc_allow_192.0.2.0/33 (0.01s)
+=== RUN   TestInCaddy
+{"level":"info","ts":1798268806.2376907,"logger":"admin","msg":"stopped previous server","address":"localhost:2999"}
+{"level":"info","ts":1798268806.238001,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"50490","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268806.2383258,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"50490","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268806.2388153,"logger":"admin.api","msg":"received request","method":"POST","host":"localhost:2999","uri":"/load","remote_ip":"127.0.0.1","remote_port":"50490","headers":{"Accept-Encoding":["gzip"],"User-Agent":["Go-http-client/1.1"],"Content-Length":["355"],"Content-Type":["text/caddyfile"]}}
+{"level":"info","ts":1798268806.245825,"logger":"admin","msg":"admin endpoint started","address":"localhost:2999","enforce_origin":false,"origins":["//localhost:2999","//[::1]:2999","//127.0.0.1:2999"]}
+{"level":"info","ts":1798268806.2461467,"logger":"tls.cache.maintenance","msg":"started background certificate maintenance","cache":"0xc0007a4d00"}
+{"level":"warn","ts":1798268806.2461789,"logger":"http.auto_https","msg":"server is listening only on the HTTP port, so no automatic HTTPS will be applied to this server","server_name":"srv0","http_port":9080}
+{"level":"info","ts":1798268806.2471316,"logger":"pki.ca.local","msg":"root certificate trust store installation disabled; unconfigured clients may show warnings","path":"storage:pki/authorities/local/root.crt"}
+{"level":"warn","ts":1798268806.2472527,"logger":"http","msg":"HTTP/2 skipped because it requires TLS","network":"tcp","addr":":9080"}
+{"level":"warn","ts":1798268806.2472668,"logger":"http","msg":"HTTP/3 skipped because it requires TLS","network":"tcp","addr":":9080"}
+{"level":"info","ts":1798268806.2472777,"logger":"http.log","msg":"server running","name":"srv0","protocols":["h1","h2","h3"]}
+{"level":"info","ts":1798268806.2474158,"msg":"autosaved config (load with --resume flag)","file":"/home/runner/.config/caddy/autosave.json"}
+{"level":"info","ts":1798268806.2474482,"logger":"admin.api","msg":"load complete"}
+{"level":"info","ts":1798268806.2476616,"msg":"caddytest: config load time took 9.077818ms"}
+{"level":"info","ts":1798268806.2480145,"logger":"tls","msg":"cleaning storage unit","storage":"FileStorage:/home/runner/.local/share/caddy"}
+{"level":"info","ts":1798268806.2484305,"logger":"tls","msg":"finished cleaning storage units"}
+{"level":"info","ts":1798268806.2493374,"logger":"admin","msg":"stopped previous server","address":"localhost:2999"}
+{"level":"info","ts":1798268806.2517571,"logger":"admin.api","msg":"received request","method":"GET","host":"localhost:2999","uri":"/config/","remote_ip":"127.0.0.1","remote_port":"50496","headers":{"User-Agent":["Go-http-client/1.1"],"Accept-Encoding":["gzip"]}}
+{"level":"info","ts":1798268806.252705,"msg":"caddytest: redirecting the dialer from localhost:9080 to 127.0.0.1:9080"}
+{"level":"info","ts":1798268806.254015,"logger":"http.handlers.wordpress_guard","msg":"request refused","reason":"xmlrpc.php","method":"POST","path":"/xmlrpc.php","client_ip":"198.51.100.1","report_only":false}
+{"level":"info","ts":1798268806.254411,"logger":"http.handlers.wordpress_guard","msg":"request refused","reason":"private file","method":"GET","path":"/.env","client_ip":"198.51.100.1","report_only":false}
+{"level":"info","ts":1798268806.259219,"logger":"http.handlers.wordpress_guard","msg":"request refused","reason":"too many failed sign-ins","method":"POST","path":"/wp-login.php","client_ip":"198.51.100.1","report_only":false}
+--- PASS: TestInCaddy (0.02s)
+=== RUN   TestAdapt
+    guard_test.go:408: warning: Caddyfile:12: : Caddyfile input is not formatted; run 'caddy fmt --overwrite' to fix inconsistencies
+--- PASS: TestAdapt (0.00s)
+=== RUN   Example
+--- PASS: Example (0.00s)
+PASS
+ok  	github.com/arabyhost/caddy-wordpress-guard	2.233s
+exit 0

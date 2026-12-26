@@ -1,0 +1,105 @@
+package wordpressguard // import "github.com/arabyhost/caddy-wordpress-guard"
+
+Package wordpressguard stops the requests that bots send to every WordPress site
+before they reach PHP.
+
+TYPES
+
+type WordPressGuard struct {
+	// Rules to turn off: `xmlrpc`, `uploads_php`, `private_files`, `user_lists`.
+	Off []string `json:"off,omitempty"`
+
+	// How many failed sign-ins one address may make in the window. The default
+	// is 10. With 0 there is no limit. An IPv6 visitor counts by their /64.
+	LoginAttempts *int `json:"login_attempts,omitempty"`
+
+	// The time after which the count starts again. The default is 10 minutes.
+	LoginWindow caddy.Duration `json:"login_window,omitempty"`
+
+	// Other sign-in pages to count beside `wp-login.php`, such as `my-account`
+	// in WooCommerce. Every form sent on such a page counts, saving an address
+	// included, so choose a higher number of attempts with it.
+	LoginPaths []string `json:"login_paths,omitempty"`
+
+	// Addresses or ranges without a sign-in limit. `private_ranges` stands for
+	// all private networks.
+	LoginAllow []string `json:"login_allow,omitempty"`
+
+	// Addresses or ranges that may still use `xmlrpc.php`, for example those of
+	// Jetpack.
+	XMLRPCAllow []string `json:"xmlrpc_allow,omitempty"`
+
+	// Lets every request pass and writes to the log what would have been refused.
+	ReportOnly bool `json:"report_only,omitempty"`
+
+	// Has unexported fields.
+}
+    WordPressGuard answers the requests that bots send to every WordPress site,
+    before PHP and the database wake up for them.
+
+    It refuses `xmlrpc.php`, PHP files inside `wp-content/uploads`,
+    private files (`.env`, `.git`, copies of `wp-config.php`, `debug.log`,
+    database dumps) and the two addresses that give usernames to visitors who
+    are not signed in. It also limits failed sign-ins: after 10 in 10 minutes
+    from one address, the next ones get the status 429 with the time to wait.
+    A right password is not counted, because the module reads from WordPress's
+    own answer whether the sign-in worked. An office where thirty people sign in
+    from one address does not lock itself out.
+
+    It needs no plugin inside WordPress, no database and no account, and works
+    with `php_fastcgi` as well as with a WordPress behind `reverse_proxy`.
+
+    In the Caddyfile:
+
+        example.com {
+        	root * /var/www/wordpress
+        	wordpress_guard
+        	php_fastcgi unix//run/php/php-fpm.sock
+        	file_server
+        }
+
+    Every setting has a default. With all of them:
+
+        wordpress_guard {
+        	login_attempts 10
+        	login_window 10m
+        	login_paths my-account
+        	login_allow 203.0.113.0/24
+        	xmlrpc_allow 192.0.2.10
+        	off user_lists
+        	report_only
+        }
+
+    On a site that is already busy, begin with `report_only`: nothing is
+    refused, and the log shows what would have been.
+
+    Behind a CDN or a load balancer, set Caddy's own `trusted_proxies`, so that
+    each visitor has their own address here.
+
+    What to do for a WordPress site besides this, step by step:
+    https://arabyhost.com/en/guides/secure-wordpress/
+
+func (WordPressGuard) CaddyModule() caddy.ModuleInfo
+    CaddyModule returns the Caddy module information.
+
+func (g *WordPressGuard) Provision(ctx caddy.Context) error
+    Provision reads the settings and fills in the defaults.
+
+func (g *WordPressGuard) ServeHTTP(w http.ResponseWriter, r *http.Request, next caddyhttp.Handler) error
+
+func (g *WordPressGuard) UnmarshalCaddyfile(d *caddyfile.Dispenser) error
+    UnmarshalCaddyfile reads the directive:
+
+        wordpress_guard [<matcher>] {
+        	login_attempts <number>
+        	login_window <duration>
+        	login_paths <paths...>
+        	login_allow <ranges...>
+        	xmlrpc_allow <ranges...>
+        	off <rules...>
+        	report_only
+        }
+
+func (g *WordPressGuard) Validate() error
+    Validate refuses the name of a rule that does not exist.
+

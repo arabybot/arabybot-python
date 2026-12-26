@@ -1,0 +1,72 @@
+Success: WordPress installed successfully.
+ok   home page 
+ok   xmlrpc.php 
+ok   xmlrpc.php, two slashes 
+ok   the .env file 
+ok   a copy of wp-config.php 
+ok   PHP in uploads 
+ok   a picture in uploads 
+ok   posts for everyone 
+ok   users, without the guard 
+ok   PHP in uploads, without the guard 
+ok   a folder in uploads, without the guard 
+ok   a folder in uploads 
+ok   users, signed out 
+ok   ?author=1 
+ok   right password, time 1 
+ok   right password, time 2 
+ok   right password, time 3 
+ok   right password, time 4 
+ok   right password, time 5 
+ok   right password, time 6 
+ok   the dashboard, signed in 
+ok   users, signed in 
+ok   wrong password, time 1 
+ok   wrong password, time 2 
+ok   wrong password, time 3 
+ok   wrong password, time 4 
+ok   the next one is stopped, even with the right password 
+     Retry-After: 17
+ok   the page still opens 
+ok   after the wait 
+"logger":"http.handlers.wordpress_guard","msg":"request refused","reason":"xmlrpc.php","method":"POST","path":"/xmlrpc.php","client_ip":"127.0.0.1","report_only":false}
+"logger":"http.handlers.wordpress_guard","msg":"request refused","reason":"xmlrpc.php","method":"POST","path":"//xmlrpc.php","client_ip":"127.0.0.1","report_only":false}
+"logger":"http.handlers.wordpress_guard","msg":"request refused","reason":"private file","method":"GET","path":"/.env","client_ip":"127.0.0.1","report_only":false}
+"logger":"http.handlers.wordpress_guard","msg":"request refused","reason":"private file","method":"GET","path":"/wp-config.php.bak","client_ip":"127.0.0.1","report_only":false}
+exit 0
+ok   caddyfile 0 
+ok   dockerfile 1 
+ok     it has the module 
+ok   caddyfile 2 
+ok   json 3 
+readme 0
+  {
+  	admin off
+  	auto_https off
+  }
+  
+  # WordPress as PHP-FPM, the usual way with Caddy
+  :8000 {
+  	root * /srv/wordpress
+  	wordpress_guard {
+  		login_attempts 4
+  		login_window 20s
+  	}
+  	php_fastcgi 127.0.0.1:9000 {
+  		root /var/www/html
+  	}
+  	file_server
+  }
+  
+  # The same site without the guard, to see that it is the guard that refuses
+  :8001 {
+  	root * /srv/wordpress
+  	php_fastcgi 127.0.0.1:9000 {
+  		root /var/www/html
+  	}
+  	file_server
+  }
+  
+PHP 8.4.29 (cli) (built: Dec 19 2026 02:24:48) (NTS)
+$wp_version = '7.2';
+exit 0
