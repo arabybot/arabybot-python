@@ -408,11 +408,11 @@ func TestAdapt(t *testing.T) {
 	caddytest.AssertAdapt(t, `example.com {
 	wordpress_guard {
 		login_attempts 20
-		login_window   5m
-		login_paths    my-account
-		login_allow    203.0.113.0/24 private_ranges
-		xmlrpc_allow   192.0.2.10
-		off            user_lists
+		login_window 5m
+		login_paths my-account
+		login_allow 203.0.113.0/24 private_ranges
+		xmlrpc_allow 192.0.2.10
+		off user_lists
 		report_only
 	}
 	reverse_proxy wordpress:80

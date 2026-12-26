@@ -236,11 +236,13 @@ class Page:
                 source = os.path.join(os.path.dirname(self.path), info.split()[1])
                 if ":language: shell" in head:
                     self.shown_only(open(source, encoding="utf-8").read().strip())
-                elif caption:
+                elif caption and os.path.exists(os.path.join(self.cwd, caption)):
                     self.same(source, os.path.join(self.cwd, caption))
+                elif caption:
+                    shutil.copy(source, os.path.join(self.cwd, caption))
             elif info in ("pycon", "{code-block} pycon"):
                 out += self.pycon(block)
-            elif caption and re.match(r"[\w./-]+\.\w+(,|$)", caption):
+            elif caption and re.match(r"([\w./-]+\.\w+|Caddyfile)(,|$)", caption):
                 self.file(caption, block)
                 out += block
             elif info.startswith("{") and "code-block" not in info:

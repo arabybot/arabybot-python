@@ -61,11 +61,11 @@ var rules = []string{ruleXMLRPC, ruleUploadsPHP, rulePrivateFiles, ruleUserLists
 //
 //	wordpress_guard {
 //		login_attempts 10
-//		login_window   10m
-//		login_paths    my-account
-//		login_allow    203.0.113.0/24
-//		xmlrpc_allow   192.0.2.10
-//		off            user_lists
+//		login_window 10m
+//		login_paths my-account
+//		login_allow 203.0.113.0/24
+//		xmlrpc_allow 192.0.2.10
+//		off user_lists
 //		report_only
 //	}
 //

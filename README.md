@@ -54,11 +54,11 @@ example.com {
 	root * /var/www/wordpress
 	wordpress_guard {
 		login_attempts 20
-		login_window   15m
-		login_paths    my-account
-		login_allow    203.0.113.0/24
-		xmlrpc_allow   192.0.2.10
-		off            user_lists
+		login_window 15m
+		login_paths my-account
+		login_allow 203.0.113.0/24
+		xmlrpc_allow 192.0.2.10
+		off user_lists
 		report_only
 	}
 	php_fastcgi unix//run/php/php-fpm.sock

@@ -24,11 +24,11 @@ func parseCaddyfile(h httpcaddyfile.Helper) (caddyhttp.MiddlewareHandler, error)
 //
 //	wordpress_guard [<matcher>] {
 //		login_attempts <number>
-//		login_window   <duration>
-//		login_paths    <paths...>
-//		login_allow    <ranges...>
-//		xmlrpc_allow   <ranges...>
-//		off            <rules...>
+//		login_window <duration>
+//		login_paths <paths...>
+//		login_allow <ranges...>
+//		xmlrpc_allow <ranges...>
+//		off <rules...>
 //		report_only
 //	}
 func (g *WordPressGuard) UnmarshalCaddyfile(d *caddyfile.Dispenser) error {
