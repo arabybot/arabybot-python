@@ -149,6 +149,8 @@ def wait_for_redmine():
             urllib.request.urlopen(SITE + "/login", timeout=5).read()
             return
         except (urllib.error.URLError, OSError):
+            if "true" not in docker("inspect", "-f", "{{.State.Running}}", "rm"):
+                check("Redmine starts", False, "it stopped")
             time.sleep(1)
     check("Redmine starts", False, "no answer in 240 seconds")
 
@@ -166,7 +168,7 @@ docker("rm", "-f", "rm")
 print(docker("run", "-d", "--name", "rm", "-p", "127.0.0.1:8086:3000", "--add-host", "host.docker.internal:host-gateway",
              "-v", f"{PLUGIN}:/usr/src/redmine/plugins/redmine_whatsapp_notifications:ro",
              "-v", f"{CONFIG.parent}:/trial:ro", "--entrypoint", "sh", f"redmine:{VERSION}", "-c",
-             "ln -s /trial/configuration.yml config/configuration.yml; exec /docker-entrypoint.sh rails server -b 0.0.0.0")[:300])
+             "cp /trial/configuration.yml config/configuration.yml; exec /docker-entrypoint.sh rails server -b 0.0.0.0")[:300])
 wait_for_redmine()
 print("Redmine", docker("exec", "rm", "sh", "-c", "sed -n '/MAJOR =/p;/MINOR =/p;/TINY  *=/p' lib/redmine/version.rb").split())
 load = docker("exec", "-e", "REDMINE_LANG=en", "rm", "bundle", "exec", "rake", "redmine:load_default_data")
