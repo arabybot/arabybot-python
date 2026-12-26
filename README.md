@@ -94,7 +94,15 @@ $data = $request->validate([
 $data['phone']; // +201001234567
 ```
 
-OUTPUT
+| Typed, with `new ArabPhone('EG')` | In the validated data, or the error |
+| --- | --- |
+| `0100 123 4567` | `+201001234567` |
+| `٠١٠٠١٢٣٤٥٦٧` | `+201001234567` |
+| `+20 (0)100 123 4567` | `+201001234567` |
+| `0020 100 1234567` | `+201001234567` |
+| `+966 50 123 4567` | `+966501234567` |
+| `02 2391 2345` | The phone must be a mobile number. |
+| `0100 123 456` | The phone is not a phone number of Egypt. Type it like 01001234567, or with its country code. |
 
 Only mobile numbers pass, unless you write `mobile: false`. With `rewrite: false` the data keeps what was typed. The
 sentences are in English and Arabic; `php artisan vendor:publish --tag=laravel-whatsapp-lang` copies them for you.
@@ -121,6 +129,7 @@ Route::arabybotWebhook('/hooks/orders');
 ```
 
 ```php
+// app/Providers/AppServiceProvider.php, in boot()
 use ArabyBot\LaravelWhatsApp\WebhookReceived;
 
 Event::listen(function (WebhookReceived $webhook) {

@@ -92,7 +92,7 @@ final readonly class PhoneNumber implements Stringable
     {
         $text = (string) preg_replace('/[\x{00AD}\x{061C}\x{200B}-\x{200F}\x{202A}-\x{202E}\x{2060}\x{2066}-\x{2069}\x{FEFF}]/u', '', mb_scrub($typed));
         foreach (['٠١٢٣٤٥٦٧٨٩', '۰۱۲۳۴۵۶۷۸۹'] as $numerals) {
-            $text = str_replace(mb_str_split($numerals), range('0', '9'), $text);
+            $text = str_replace(mb_str_split($numerals), str_split('0123456789'), $text);
         }
         // Spaces of every kind, dashes of every kind, dots, brackets and slashes only make a number easier to read.
         if (preg_match('/^[\s(]*(\+|00)?([\d\s().\/\p{Pd}\x{00A0}\x{202F}]*)$/u', $text, $parts) !== 1) {
