@@ -139,24 +139,28 @@ await run('arabic', 'ar', async joplin => {
 });
 
 await run('many', 'en_GB', async joplin => {
-  await joplin.main.locator('[title*="Arabic search"]').first().click();
-  const frame = await panelOf(joplin);
-  await search(frame, 'fatora', ['فاتورة الكهرباء', 'اجتماع الفريق']);
-
-  // Many notes
-  const many = 3000;
-  await joplin.plugin.evaluate(async ([count, parent]) => {
+  const fill = (from, count) => joplin.plugin.evaluate(async ([first, many, parent]) => {
     const words = 'اجتماع مشروع فاتورة عميل ميعاد تقرير مكتبة شارع حساب رسالة موقع سيارة مطبعة كتاب سوق مدينة عقد خطة رحلة طلب'.split(' ');
-    for (let i = 0; i < count; i++) {
+    for (let i = first; i < first + many; i++) {
       const body = Array.from({ length: 200 }, (_, k) => words[(i * 7 + k * k) % words.length] + (k % 9 ? '' : i)).join(' ');
       await joplin.data.post(['notes'], null, { title: `ملاحظة ${i}`, body, parent_id: parent });
     }
-  }, [many, joplin.folders['الشغل']]);
+  }, [from, count, joplin.folders['الشغل']]);
+  await fill(0, 3000);
   let from = Date.now();
+  await joplin.main.locator('[title*="Arabic search"]').first().click();
+  const frame = await panelOf(joplin);
   await search(frame, 'ملاحظه 2999', ['ملاحظة 2999']);
-  console.log(`# ${many} new notes read and searched in ${Date.now() - from} ms`);
+  console.log(`# 3,000 notes read and searched ${Date.now() - from} ms after the click`);
   from = Date.now();
   await frame.locator('#typed').fill('khota ta2rir');
   await until('Franco in many notes', async () => /3,000/.test(await frame.locator('#status').textContent()));
-  console.log(`# Franco in ${many} notes: ${Date.now() - from} ms, ${await frame.locator('#status').textContent()}`);
+  console.log(`# Franco in 3,000 notes: ${Date.now() - from} ms, ${await frame.locator('#status').textContent()}`);
+
+  // Notes that arrive while the panel is open show up without typing again
+  await search(frame, 'ملاحظه 3399', []);
+  await fill(3000, 400);
+  from = Date.now();
+  await until('the new notes to show', async () => (await titles(frame)).includes('ملاحظة 3399'));
+  console.log(`# 400 new notes showed ${Date.now() - from} ms after the last one was written`);
 });
