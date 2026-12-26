@@ -62,7 +62,8 @@ example.com.zone:9:22: error: The dot at the end is missing, so DNS reads mail.e
 
 The command ends with 1 when it found an error, so it can stand in front of a deployment. The
 [documentation](https://arabyhost.com/docs/dns-zone-check/) shows this for scripts, GitHub Actions and
-Git hooks. In [MegaLinter](https://megalinter.io/), add the plugin to `.mega-linter.yml`:
+pre-commit, and `--format sarif` writes a report for GitHub code scanning. In
+[MegaLinter](https://megalinter.io/), add the plugin to `.mega-linter.yml`:
 
 ```yaml
 PLUGINS:
