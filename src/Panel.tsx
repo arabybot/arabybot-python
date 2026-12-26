@@ -24,14 +24,15 @@ const Bar = styled.div(({ theme }) => ({
   top: 0,
   zIndex: 1,
   display: 'flex',
-  flexWrap: 'wrap',
   alignItems: 'center',
-  gap: 6,
+  gap: 10,
   minHeight: 40,
   padding: '5px 10px 5px 15px',
   background: theme.background.content,
   borderBottom: `1px solid ${theme.appBorderColor}`,
 }));
+
+const Actions = styled.div({ display: 'flex', flex: 'none', gap: 6 });
 
 const Summary = styled.div(({ theme }) => ({
   flexGrow: 1,
@@ -164,7 +165,7 @@ export const Panel = () => {
         id,
         priority: level === 'error' ? 1 : 0,
         selectors: [...new Set(shown.flatMap((f) => f.elements.map((e) => e.selector)))],
-        styles: { outline: OUTLINE[level], outlineOffset: '2px' },
+        styles: { outline: OUTLINE[level], outlineOffset: '1px' },
         hoverStyles: { backgroundColor: 'rgba(255, 68, 0, 0.08)' },
         // Every finding is offered, whichever outline was pressed: one element may have an error and a warning.
         menu: findings.map((f) => [
@@ -224,10 +225,12 @@ export const Panel = () => {
           {[errors && plural(errors, 'error'), findings.length - errors && plural(findings.length - errors, 'warning')].filter(Boolean).join(', ')}{' '}
           <span>in {plural(result.checked, 'Arabic text')}</span>
         </Summary>
-        <ToggleButton variant="ghost" ariaLabel={false} pressed={highlight} onClick={() => update({ highlight: !highlight })}>
-          Highlight
-        </ToggleButton>
-        {again}
+        <Actions>
+          <ToggleButton variant="ghost" ariaLabel={false} pressed={highlight} onClick={() => update({ highlight: !highlight })}>
+            Highlight
+          </ToggleButton>
+          {again}
+        </Actions>
       </Bar>
       {findings.map((finding, i) => (
         <FindingRow

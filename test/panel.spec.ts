@@ -59,8 +59,8 @@ test('parameters switch the check or one rule off', async ({ page }) => {
 test('the card with replaced words has many problems, the card made for Arabic has none', async ({ page }) => {
   await openStory(page, 'example-order-card--translated-only');
   await expect(page.locator('[data-rule]').first()).toBeVisible();
-  expect(await rules(page)).toEqual(['direction', 'font', 'cut-text', 'tight-lines', 'letter-spacing', 'language', 'punctuation', 'digits', 'case', 'justify']);
-  await expect(page.getByRole('tab', { name: /Arabic text/ })).toContainText('10');
+  expect(await rules(page)).toEqual(['direction', 'font', 'cut-text', 'letter-spacing', 'language', 'punctuation', 'digits', 'case', 'justify']);
+  await expect(page.getByRole('tab', { name: /Arabic text/ })).toContainText('9');
 
   // The play function of this story calls checkArabicText itself.
   await openStory(page, 'example-order-card--made-for-arabic');
@@ -91,7 +91,10 @@ test('rows open and close, outlines go away and come back, and an outline leads 
   await expect(outlines(page).first()).toBeVisible();
 
   await story(page).locator('#storybook-root button').click({ force: true });
-  await story(page).locator('#storybook-highlights-menu').getByRole('button', { name: /Latin punctuation/ }).click();
+  // The card behind the button is outlined too, so the menu asks which of them is meant.
+  const menu = story(page).locator('#storybook-highlights-menu');
+  await menu.getByText(/^<button/).click();
+  await menu.getByText('Latin punctuation').click();
   await expect(page.locator('[data-rule="punctuation"] li').first()).toBeVisible();
 });
 

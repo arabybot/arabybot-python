@@ -1,5 +1,6 @@
 import { createRequire } from 'node:module';
 const { chromium, firefox, webkit } = createRequire(process.cwd() + '/')('@playwright/test');
+const require0 = await import('node:fs');
 const out = process.argv[2];
 const base = 'http://localhost:6007';
 const b = await chromium.launch();
@@ -23,6 +24,10 @@ for (const theme of ['light', 'dark']) {
     await go('example-order-card--translated-only', 'menu', async (p) => {
       await p.frameLocator('#storybook-preview-iframe').locator('h3').click({ force: true });
       await p.waitForTimeout(500);
+      await p.screenshot({ path: `${out}/menu0-light.png` });
+      await p.frameLocator('#storybook-preview-iframe').locator('#storybook-highlights-menu').getByText(/^<h3/).click({ timeout: 4000 }).catch((e) => console.log(String(e).slice(0, 200)));
+      await p.waitForTimeout(500);
+      require0.writeFileSync(`${out}/menu.html`, await p.frameLocator('#storybook-preview-iframe').locator('#storybook-highlights-menu').innerHTML());
     });
     await go('rules--nothing-wrong', 'nothing', null);
     await page.setViewportSize({ width: 1440, height: 760 });

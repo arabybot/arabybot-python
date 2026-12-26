@@ -54,7 +54,7 @@ export const RULES: Record<RuleId, Rule> = {
   },
   punctuation: {
     level: 'warning',
-    title: 'Latin punctuation in Arabic text',
+    title: 'Latin punctuation',
     why: 'Arabic has its own comma, semicolon and question mark. The Latin ones curve the wrong way beside Arabic letters.',
     fix: 'Correct the marks where the text is kept, in the translation file or the content.',
     code: ',  →  ،\n;  →  ؛\n?  →  ؟',
@@ -75,7 +75,7 @@ export const RULES: Record<RuleId, Rule> = {
   },
   case: {
     level: 'warning',
-    title: 'Upper case that Arabic does not have',
+    title: 'Upper case on Arabic',
     why: 'Arabic has no capital letters, so a heading or button that stands out by its capitals in English looks like plain text here.',
     fix: 'Let another property carry the emphasis in both languages.',
     code: ':lang(ar) { font-weight: 700; }',

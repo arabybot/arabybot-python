@@ -17,7 +17,7 @@ const ARABIC_SCRIPT_LANGUAGES =
 interface Block {
   element: HTMLElement;
   text: string;
-  /** The pieces of Arabic text, with the element whose style each of them has. */
+  /** The pieces of Arabic text, code included, with the element whose style each of them has. */
   parts: { element: HTMLElement; text: string; node: Text | null }[];
 }
 
@@ -66,7 +66,8 @@ function collectBlocks(root: Element): Block[] {
       const arabic = hasArabic(text);
       if (!isVisible(element)) continue;
       const block = blockOf(element);
-      block.text += text;
+      // Commas and digits in a command or a file name are part of it.
+      block.text += element.closest(CODE) ? '…' : text;
       if (arabic) block.parts.push({ element, text, node: node as Text });
     } else if (node.nodeName === 'BR') {
       blockOf(node.parentElement!).text += '\n';
@@ -197,9 +198,8 @@ export async function inspect(
     const blocks = collectBlocks(root);
     checked += blocks.length;
     for (const block of blocks) {
-      const isCode = block.element.closest(CODE) !== null;
       checkLanguage(block, root, report);
-      if (!isCode) checkWriting(block, report);
+      checkWriting(block, report);
       checkStyle(block, root, report);
       if (context && !isForScreenReaders(block.element, root)) checkRoom(block, context, report);
       if (rules.font !== false) await checkFonts(block, root, report);
