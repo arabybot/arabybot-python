@@ -58,8 +58,8 @@ fn test_mobile_or_not() {
 }
 
 fn test_not_a_number() {
-	for written in ['0100 123 456', '0100 123 45678', '0190 123 4567', 'call me', '', '12', '0100x1234567',
-		'+44 7400 123456'] {
+	for written in ['0100 123 456', '0100 123 45678', '0190 123 4567', 'call me', '', '12',
+		'0100x1234567', '+44 7400 123456'] {
 		assert phone(written, 'EG') == none, written
 	}
 	assert phone('0100 123 4567', '') == none

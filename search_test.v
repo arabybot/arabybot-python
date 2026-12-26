@@ -40,15 +40,15 @@ fn test_spaces_and_latin_letters() {
 	assert normalize('') == ''
 }
 
-fn found(text string, word string) string {
+fn what_stands(text string, word string) string {
 	place := find(text, word) or { return '-' }
 	return text[place.start..place.end]
 }
 
 fn test_find_gives_the_place_in_the_original() {
-	assert found('وصل طلب أحْمَد أمس', 'احمد') == 'أحْمَد'
-	assert found('قال مُحَمَّـد  أَحْمَدُ لي', 'محمد احمد') == 'مُحَمَّـد  أَحْمَدُ'
-	assert found('عام ٢٠٢٦', '2026') == '٢٠٢٦'
+	assert what_stands('وصل طلب أحْمَد أمس', 'احمد') == 'أحْمَد'
+	assert what_stands('قال مُحَمَّـد  أَحْمَدُ لي', 'محمد احمد') == 'مُحَمَّـد  أَحْمَدُ'
+	assert what_stands('عام ٢٠٢٦', '2026') == '٢٠٢٦'
 }
 
 fn test_find_nothing() {
@@ -61,7 +61,8 @@ fn test_find_nothing() {
 
 fn test_find_all() {
 	text := 'مدرسة ومدرسه و مَدْرَسَةُ'
-	assert find_all(text, 'مدرسة').map(text[it.start..it.end]) == ['مدرسة', 'مدرسه', 'مَدْرَسَةُ']
+	assert find_all(text, 'مدرسة').map(text[it.start..it.end]) == ['مدرسة', 'مدرسه',
+		'مَدْرَسَةُ']
 	// One sign for the whole word, and a letter that stands in it twice
 	assert find_all('ﷲ', 'الله') == [Place{0, 3}]
 	assert find_all('ﷲ', 'ل') == [Place{0, 3}]
@@ -86,10 +87,18 @@ fn test_the_shared_cases() {
 		part := line.split('\t')
 		written, expected := part[1], part[3]
 		match part[0] {
-			'normalize' { assert normalize(written) == expected, line }
-			'strip' { assert strip_marks(written) == expected, line }
-			'ascii' { assert ascii_digits(written) == expected, line }
-			'arabic' { assert arabic_digits(written) == expected, line }
+			'normalize' {
+				assert normalize(written) == expected, line
+			}
+			'strip' {
+				assert strip_marks(written) == expected, line
+			}
+			'ascii' {
+				assert ascii_digits(written) == expected, line
+			}
+			'arabic' {
+				assert arabic_digits(written) == expected, line
+			}
 			else { continue }
 		}
 
@@ -99,7 +108,7 @@ fn test_the_shared_cases() {
 		}
 		// Every word of the normalized text is found in the original, and what stands there is that word
 		for word in expected.split(' ').filter(it != '') {
-			assert normalize(found(written, word)).contains(word), line
+			assert normalize(what_stands(written, word)).contains(word), line
 			mut last := 0
 			for place in find_all(written, word) {
 				assert place.start >= last, line

@@ -27,7 +27,10 @@ jobs:
           { timeout -k 5 90 v check-md README.md; echo "exit $?"; } > ../out/check-md.txt 2>&1
           { timeout -k 5 90 v vet .; echo "exit $?"; } > ../out/vet.txt 2>&1
           { timeout -k 5 90 v doc .; echo "exit $?"; } > ../out/doc.txt 2>&1
-          { timeout -k 5 90 v doc -run-examples .; echo "exit $?"; } > ../out/doc-examples.txt 2>&1
+          grep -h '^// Example: ' *.v | sed 's#^// Example: ##' > /tmp/ex.txt
+          { echo 'import arabybot.arabictext'; cat /tmp/ex.txt; echo "println('$(wc -l < /tmp/ex.txt) examples')"; } > /tmp/ex.v
+          { timeout -k 5 90 v run /tmp/ex.v; echo "exit $?"; } > ../out/doc-examples.txt 2>&1
+          { v fmt -verify .; echo "exit $?"; } > ../out/verify.txt 2>&1
           timeout -k 5 90 v fmt -w . > ../out/fmt.txt 2>&1; git diff --stat >> ../out/fmt.txt
           mkdir ../out/fmt; cp *.v ../out/fmt/; cp examples/*.v ../out/fmt/
           cat > /tmp/speed.v <<'R'

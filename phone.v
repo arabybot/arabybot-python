@@ -80,12 +80,16 @@ fn compile_plans() map[string]Rule {
 	for plan in plans {
 		compiled[plan.country] = Rule{
 			Plan:          plan
-			any_number:    pcre.compile(plan.any) or { panic(err) }
-			mobile_number: pcre.compile(plan.mobile) or { panic(err) }
-			other_number:  pcre.compile(plan.other) or { panic(err) }
+			any_number:    whole(plan.any)
+			mobile_number: whole(plan.mobile)
+			other_number:  whole(plan.other)
 		}
 	}
 	return compiled
+}
+
+fn whole(pattern string) pcre.Regex {
+	return pcre.compile('^(?:${pattern})$') or { panic(err) }
 }
 
 // national takes the 0 dialled at home away: 0100 123 4567 -> 100 123 4567
@@ -118,7 +122,7 @@ fn (rule Rule) first(tries []string) ?PhoneNumber {
 }
 
 fn fits(pattern &pcre.Regex, digits string) bool {
-	pattern.fullmatch(digits) or { return false }
+	pattern.find(digits) or { return false }
 	return true
 }
 
