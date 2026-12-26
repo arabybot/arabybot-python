@@ -29,13 +29,16 @@ const EN = {
   from_note: 'Only when your ArabyBot account has more than one number.',
 };
 
+// Keeps the order of what is between the braces in a sentence that runs from right to left.
+const code = text => `\u2066\`${text}\`\u2069`;
+
 const AR = {
   name: 'رسالة واتساب',
   description: 'ترسل قالبًا معتمدًا أو نصًا من رقمك، عبر عربي بوت',
   key: 'مفتاح الإرسال من عربي بوت',
-  key_note: 'من «أدوات المطورين» في عربي بوت. حتى لا يُحفظ في قاعدة البيانات اكتب `{{ $env.ARABYBOT_SEND_KEY }}` وأضف هذا المتغير إلى `FLOWS_ENV_ALLOW_LIST`.',
+  key_note: `من «أدوات المطورين» في عربي بوت. حتى لا يُحفظ في قاعدة البيانات اكتب ${code('{{ $env.ARABYBOT_SEND_KEY }}')} وأضف هذا المتغير إلى ${code('FLOWS_ENV_ALLOW_LIST')}.`,
   to: 'رقم واتساب',
-  to_note: 'مع رمز الدولة. من التدفق: `{{ $trigger.payload.phone }}`',
+  to_note: `مع رمز الدولة. من التدفق: ${code('{{ $trigger.payload.phone }}')}`,
   kind: 'ماذا ترسل',
   kind_note: 'النص يصل فقط خلال 24 ساعة من آخر رسالة أرسلها إليك الشخص.',
   kind_template: 'قالب معتمد',

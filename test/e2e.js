@@ -65,10 +65,10 @@ const string = (field, more = {}) => ({ field, type: 'string', meta: { interface
 await api('POST', '/collections', { collection: 'orders', meta: { icon: 'local_shipping' }, schema: {}, fields: [string('id', { type: 'integer', meta: { hidden: true }, schema: { is_primary_key: true, has_auto_increment: true } }), string('customer'), string('phone'), string('status')] });
 await api('POST', '/items/orders', { customer: 'Sara', phone: '0020 100 123 4567', status: 'new' });
 const story = await flow('Order shipped', 'event', { type: 'action', scope: ['items.update'], collections: ['orders'] }, [
-  { key: 'is_shipped', name: 'Is it shipped?', type: 'condition', options: { filter: { $trigger: { payload: { status: { _eq: 'shipped' } } } } }, x: 21, y: 1, resolve: 'order' },
-  { key: 'order', name: 'The order', type: 'item-read', options: { collection: 'orders', permissions: '$full', key: ['{{ $trigger.keys[0] }}'] }, x: 41, y: 1, resolve: 'whatsapp' },
-  { key: 'whatsapp', name: 'Tell the customer', type: TYPE, options: { ...template, to: '{{ order.phone }}', variables: [{ value: '{{ order.customer }}' }, { value: '{{ order.id }}' }], reference: 'order-{{ order.id }}-shipped' }, x: 61, y: 1, reject: 'reason' },
-  { key: 'reason', name: 'Not sent', type: 'log', options: { message: 'WhatsApp: {{ $last.message }}' }, x: 81, y: 17 },
+  { key: 'is_shipped', name: 'Is it shipped?', type: 'condition', options: { filter: { $trigger: { payload: { status: { _eq: 'shipped' } } } } }, x: 20, y: 1, resolve: 'order' },
+  { key: 'order', name: 'The order', type: 'item-read', options: { collection: 'orders', permissions: '$full', key: ['{{ $trigger.keys[0] }}'] }, x: 39, y: 1, resolve: 'whatsapp' },
+  { key: 'whatsapp', name: 'Tell the customer', type: TYPE, options: { ...template, to: '{{ order.phone }}', variables: [{ value: '{{ order.customer }}' }, { value: '{{ order.id }}' }], reference: 'order-{{ order.id }}-shipped' }, x: 20, y: 18, reject: 'reason' },
+  { key: 'reason', name: 'Not sent', type: 'log', options: { message: 'WhatsApp: {{ $last.message }}' }, x: 39, y: 18 },
 ]);
 const count = calls().length;
 await api('PATCH', '/items/orders/1', { customer: 'Sara' });
@@ -88,7 +88,7 @@ assert.match(run('docker', 'logs', 'directus'), /WhatsApp: The WhatsApp number h
 console.log('Every step passed.');
 
 await pictures(version, [
-  { name: 'flow', language: 'en-US', flow: story.id, height: 700 },
+  { name: 'flow', language: 'en-US', flow: story.id, height: 760 },
   { name: 'options', language: 'en-US', flow: story.id, step: story.steps.whatsapp, height: 1500 },
   { name: 'options-ar', language: 'ar-SA', flow: story.id, step: story.steps.whatsapp, height: 1500 },
   { name: 'new', language: 'en-US', flow: story.id, step: '+', height: 1000 },

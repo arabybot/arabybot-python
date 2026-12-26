@@ -1,5 +1,8 @@
 import { words } from './words.js';
 
+// The mark keeps the plus sign on the left when the Data Studio runs from right to left.
+const NUMBER = '\u200e+201001234567';
+
 const field = (name, width, texts, { type = 'string', required = false, hidden = false, ...meta } = {}) => ({
   field: name,
   name: texts[name],
@@ -32,7 +35,7 @@ export default {
     const asText = kind === 'text';
     return [
       field('key', 'full', w, { required: true, options: { masked: true, placeholder: 'abk_…' } }),
-      field('to', 'half', w, { required: true, options: { placeholder: '+201001234567' } }),
+      field('to', 'half', w, { required: true, options: { placeholder: NUMBER } }),
       {
         ...field('kind', 'half', w, { interface: 'select-dropdown', options: { choices: [{ text: w.kind_template, value: 'template' }, { text: w.kind_text, value: 'text' }] } }),
         schema: { default_value: 'template' },
@@ -44,7 +47,7 @@ export default {
       field('header', 'full', w, { hidden: asText }),
       field('buttons', 'full', w, { ...list(w), hidden: asText }),
       field('reference', 'half', w, { options: { placeholder: 'order-{{ $trigger.keys[0] }}-shipped' } }),
-      field('from', 'half', w, { options: { placeholder: '+201001234567' } }),
+      field('from', 'half', w, { options: { placeholder: NUMBER } }),
     ];
   },
 };
