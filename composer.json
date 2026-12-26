@@ -1,0 +1,60 @@
+{
+    "name": "arabybot/laravel-whatsapp",
+    "description": "WhatsApp notifications for Laravel with approved templates, a validation rule for Arab phone numbers, a route for signed webhooks, and a fake for your tests.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["laravel", "whatsapp", "laravel-notifications", "notification-channel", "whatsapp-templates", "phone-number", "e164", "validation", "arabic", "webhook"],
+    "homepage": "https://arabybot.com/guides/whatsapp-api-php?lang=en",
+    "authors": [
+        {
+            "name": "ArabyBot",
+            "email": "support@arabybot.com",
+            "homepage": "https://arabybot.com/?lang=en"
+        }
+    ],
+    "support": {
+        "email": "support@arabybot.com",
+        "docs": "https://arabybot.com/guides/whatsapp-api-php?lang=en",
+        "issues": "https://github.com/arabybot/laravel-whatsapp/issues",
+        "source": "https://github.com/arabybot/laravel-whatsapp"
+    },
+    "require": {
+        "php": "^8.2",
+        "arabybot/arabybot-php": "^1.0",
+        "illuminate/http": "^12.0 || ^13.0",
+        "illuminate/notifications": "^12.0 || ^13.0",
+        "illuminate/routing": "^12.0 || ^13.0",
+        "illuminate/support": "^12.0 || ^13.0",
+        "illuminate/validation": "^12.0 || ^13.0"
+    },
+    "require-dev": {
+        "giggsey/libphonenumber-for-php": "^9.0",
+        "larastan/larastan": "^3.0",
+        "orchestra/testbench": "^10.0 || ^11.0",
+        "phpunit/phpunit": "^11.5 || ^12.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "ArabyBot\\LaravelWhatsApp\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "ArabyBot\\LaravelWhatsApp\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "ArabyBot\\LaravelWhatsApp\\WhatsAppServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

@@ -1,0 +1,9 @@
+[26-Dec-2026 08:37:26 Africa/Cairo] PHP Fatal error:  Cannot redeclare ArabyBot\LaravelWhatsApp\PhoneNumber::digits() in ./src/PhoneNumber.php on line 91
+[26-Dec-2026 08:37:36 Africa/Cairo] PHP Fatal error:  Cannot redeclare ArabyBot\LaravelWhatsApp\PhoneNumber::digits() in src/PhoneNumber.php on line 91
+[26-Dec-2026 08:37:36 Africa/Cairo] PHP Fatal error:  Cannot redeclare ArabyBot\LaravelWhatsApp\PhoneNumber::digits() in src/PhoneNumber.php on line 91
+Stack trace:
+#0 {main}
+[26-Dec-2026 08:37:36 Africa/Cairo] PHP Fatal error:  Cannot redeclare ArabyBot\LaravelWhatsApp\PhoneNumber::digits() in /home/arabybot/arabybot-npm/laravel-whatsapp/src/PhoneNumber.php on line 91
+Stack trace:
+#0 {main}
+[26-Dec-2026 08:37:40 Africa/Cairo] PHP Fatal error:  Cannot redeclare ArabyBot\LaravelWhatsApp\PhoneNumber::digits() in src/PhoneNumber.php on line 91
