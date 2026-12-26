@@ -1,0 +1,37 @@
+module arabictext
+
+fn arabic_digits(text string) string
+fn ascii_digits(text string) string
+fn contains(text string, word string, options Options) bool
+fn countries() []string
+fn find(text string, word string, options Options) ?Place
+fn find_all(text string, word string, options Options) []Place
+fn normalize(text string, options Options) string
+fn persian_digits(text string) string
+fn phone(written string, country string) ?PhoneNumber
+fn strip_marks(text string) string
+fn Kind.from[W](input W) !Kind
+enum Kind {
+	mobile
+	other  // a landline, or a toll-free, shared-cost or company number
+	either // the plan gives the range to mobiles and landlines alike: some of Tunisia and Bahrain
+}
+@[params]
+struct Options {
+pub:
+	keep_teh_marbuta bool // keeps `ة` apart from `ه`
+}
+struct PhoneNumber {
+pub:
+	e164    string // the international form, `+201001234567`
+	country string // the ISO code of the country, `EG`
+	kind    Kind
+}
+fn (number PhoneNumber) str() string
+fn (number PhoneNumber) is_mobile() bool
+struct Place {
+pub:
+	start int
+	end   int
+}
+exit 0

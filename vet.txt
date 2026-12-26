@@ -1,0 +1,2 @@
+./plans.v:21: notice: Use a fixed array instead of a dynamic one
+exit 0
