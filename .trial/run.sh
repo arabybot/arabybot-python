@@ -1,1 +1,1 @@
-true
+bash test/run.sh
