@@ -18,15 +18,23 @@ joplin.plugins.register({
     const dialogs = joplin.views.dialogs;
     const form = await dialogs.create('domainExpiry.add');
     const result = await dialogs.create('domainExpiry.result');
-    for (const dialog of [form, result]) await dialogs.addScript(dialog, './dialog/dialog.css');
-    await dialogs.setButtons(result, [{ id: 'ok', title: words.close }]);
-    const say = message => dialogs.showMessageBox(message);
+    const message = await dialogs.create('domainExpiry.message');
+    for (const dialog of [form, result, message]) await dialogs.addScript(dialog, './dialog/dialog.css');
+    for (const dialog of [result, message]) await dialogs.setButtons(dialog, [{ id: 'ok', title: words.close }]);
+    // Not showMessageBox: that is a window of the system, and all of Joplin stands still behind it
+    const say = async text => {
+      await dialogs.setHtml(message, `<p class="domain-expiry message" dir="${words.dir}">${safe(text)}</p>`);
+      return dialogs.open(message);
+    };
 
     let running = false;
+    // One piece of work at a time. It hands back what to show, which does not keep the next one waiting
     const alone = async work => {
-      if (running) return say(words.busy);
+      if (running) return toast(words.busy);
       running = true;
-      try { return await work(); } finally { running = false; }
+      let show;
+      try { show = await work(); } finally { running = false; }
+      return show && show();
     };
 
     const show = async rows => {
@@ -49,15 +57,16 @@ joplin.plugins.register({
       iconName: 'fas fa-globe',
       execute: () => alone(async () => {
         const folder = await joplin.workspace.selectedFolder();
-        if (!folder) return say(words.noNotebook);
+        if (!folder) return () => say(words.noNotebook);
         await dialogs.setHtml(form, question(words, await joplin.settings.value('days')));
         await dialogs.setButtons(form, [{ id: 'ok', title: words.addButton }, { id: 'cancel', title: words.cancel }]);
         const given = await dialogs.open(form);
         if (given.id !== 'ok') return null;
         const names = list(given.formData && given.formData.add && given.formData.add.domains);
-        if (!names.length) return say(words.noName);
+        if (!names.length) return () => say(words.noName);
         toast(words.checking);
-        return show(await add(names, folder.id, words));
+        const rows = await add(names, folder.id, words);
+        return () => show(rows);
       }),
     });
 
@@ -68,7 +77,7 @@ joplin.plugins.register({
       execute: () => alone(async () => {
         toast(words.checking);
         const rows = await checkAll();
-        return rows.length ? show(rows) : say(fill(words.nothing, TAG));
+        return () => (rows.length ? show(rows) : say(fill(words.nothing, TAG)));
       }),
     });
 

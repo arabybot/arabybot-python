@@ -23,8 +23,30 @@
 	"platforms": [
 		"desktop"
 	],
-	"screenshots": [],
-	"icons": {},
-	"_publish_hash": "sha256:72a73dad2584ba5c05d59f5485c65e032f8223dba0c3a18be519614db7445ad5",
-	"_publish_commit": ""
+	"screenshots": [
+		{
+			"src": "images/result.png",
+			"label": "The day each domain expires, and the days left"
+		},
+		{
+			"src": "images/note.png",
+			"label": "A to-do with the facts from the registry"
+		},
+		{
+			"src": "images/add.png",
+			"label": "Paste your domains, one on each line"
+		}
+	],
+	"icons": {
+		"16": "images/icon-16.png",
+		"32": "images/icon-32.png",
+		"48": "images/icon-48.png",
+		"128": "images/icon-128.png"
+	},
+	"promo_tile": {
+		"src": "images/promo_tile.png",
+		"label": "Domain Expiry"
+	},
+	"_publish_hash": "sha256:e5012ccda4df6947cf38baf6e30b94eb5203c267c3c141ba2a01c591b5c572f5",
+	"_publish_commit": "main:6aec5c11a1c53cff6263ea13427a2f999869bc19"
 }

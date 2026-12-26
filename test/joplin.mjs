@@ -63,7 +63,8 @@ const run = async (name, locale, body, { real } = {}) => {
 
 const command = (joplin, name) => joplin.plugin.evaluate(one => { joplin.commands.execute(one); }, name);
 const frameWith = (joplin, selector) => until(selector, async () => {
-  for (const frame of joplin.main.frames()) if (await frame.locator(selector).count().catch(() => 0)) return frame;
+  // A frame that has just gone never answers
+  for (const frame of joplin.main.frames()) if (await within('a frame', 2000, frame.locator(selector).count()).catch(() => 0)) return frame;
   return null;
 });
 const press = (joplin, text) => joplin.main.locator('dialog button, .modal-dialog button, .dialog-modal-layer button, button').filter({ hasText: new RegExp(`^${text}$`) }).last().click();
@@ -111,7 +112,7 @@ await run('english', 'en_GB', async joplin => {
     await wait(400);
     const list = await rowsOf(frame);
     await press(joplin, 'Close');
-    await until('the dialog to close', async () => !(await Promise.all(joplin.main.frames().map(one => one.locator('.domain-expiry table').count().catch(() => 0)))).some(Boolean), 3000).catch(() => {});
+    await until('the dialog to close', async () => !(await Promise.all(joplin.main.frames().map(one => within('a frame', 1000, one.locator('.domain-expiry table').count()).catch(() => 0)))).some(Boolean), 3000).catch(() => {});
     return list;
   };
   await wait(1200);
@@ -165,12 +166,11 @@ await run('english', 'en_GB', async joplin => {
   await joplin.plugin.route(/^https:\/\//, route => route.fulfill({ status: 500, headers: { 'access-control-allow-origin': '*' }, body: '' }));
   const before = await notesOf(joplin);
   await command(joplin, 'domainExpiry.check');
-  await joplin.main.getByText('No registry could be reached').first().waitFor({ timeout: 10000 })
-    .catch(async () => {
-      // Before 3.1 Joplin showed messages in a window of the system, which cannot be read from here
-      const { version } = await joplin.plugin.evaluate(() => joplin.versionInfo());
-      assert.match(version, /^3\.0\./);
-    });
+  const message = await frameWith(joplin, '.domain-expiry.message');
+  assert.match(await message.locator('.message').innerText(), /^No registry could be reached/);
+  await wait(400);
+  await joplin.main.screenshot({ path: path.join(pictures, 'offline.png') });
+  await press(joplin, 'Close');
   assert.deepEqual(await notesOf(joplin), before);
 });
 

@@ -8,9 +8,43 @@
 	"author": "ArabyHost",
 	"homepage_url": "https://arabyhost.com/en/guides/domain-expiry-monitoring/",
 	"repository_url": "https://github.com/arabyhost/joplin-plugin-domain-expiry",
-	"keywords": ["domain", "expiry", "renewal", "reminder", "rdap", "whois"],
-	"categories": ["productivity", "integrations"],
-	"platforms": ["desktop"],
-	"screenshots": [],
-	"icons": {}
+	"keywords": [
+		"domain",
+		"expiry",
+		"renewal",
+		"reminder",
+		"rdap",
+		"whois"
+	],
+	"categories": [
+		"productivity",
+		"integrations"
+	],
+	"platforms": [
+		"desktop"
+	],
+	"screenshots": [
+		{
+			"src": "images/result.png",
+			"label": "The day each domain expires, and the days left"
+		},
+		{
+			"src": "images/note.png",
+			"label": "A to-do with the facts from the registry"
+		},
+		{
+			"src": "images/add.png",
+			"label": "Paste your domains, one on each line"
+		}
+	],
+	"icons": {
+		"16": "images/icon-16.png",
+		"32": "images/icon-32.png",
+		"48": "images/icon-48.png",
+		"128": "images/icon-128.png"
+	},
+	"promo_tile": {
+		"src": "images/promo_tile.png",
+		"label": "Domain Expiry"
+	}
 }
