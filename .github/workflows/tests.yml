@@ -1,0 +1,29 @@
+name: Trial
+on:
+  push:
+    branches: [directus-probe]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - run: |
+          set +e
+          mkdir -p ../out && echo "$GITHUB_SHA" > ../out/sha
+          openssl req -x509 -newkey rsa:2048 -nodes -keyout ca.key -out ca.pem -days 2 -subj /CN=test-ca
+          openssl req -newkey rsa:2048 -nodes -keyout key.pem -out c.csr -subj /CN=app.arabybot.com
+          printf 'subjectAltName=DNS:app.arabybot.com' > san
+          openssl x509 -req -in c.csr -CA ca.pem -CAkey ca.key -CAcreateserial -days 2 -extfile san -out cert.pem
+          chmod 644 *.pem
+          for v in 10.13.1 11 latest; do node run.mjs $v > ../out/log-$v.txt 2>&1; done
+          docker images > ../out/images.txt
+          true
+      - name: Report
+        run: |
+          cd ../out && git init -q -b directus-probe-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" directus-probe-report
