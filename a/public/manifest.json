@@ -1,0 +1,8 @@
+{
+  "name": "Chat Message Templates",
+  "description": "Write a WhatsApp-style message template, check it against the documented limits, and place it on the canvas as editable layers. Left to right and right to left.",
+  "version": 2,
+  "code": "plugin.js",
+  "icon": "icon.png",
+  "permissions": ["content:read", "content:write"]
+}
