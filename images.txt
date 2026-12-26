@@ -1,0 +1,14 @@
+IMAGE                                               ID             DISK USAGE   CONTENT SIZE   EXTRA
+directus/directus:10.10.0                           6b4b0b300b24        756MB          143MB        
+directus/directus:10.10.7                           9736a768e8fb        785MB          147MB        
+directus/directus:10.11.2                           8a402d838c5f        787MB          147MB        
+directus/directus:10.12.1                           c1143134788a        782MB          146MB        
+directus/directus:10.13.0                           3cb934780ba2        783MB          146MB        
+directus/directus:11.0.0                            a0045c665083        788MB          146MB   U    
+ghcr.io/dependabot/dependabot-updater-core:latest   0bbe542de11c       1.26GB          335MB        
+ghcr.io/github/gh-aw-firewall/agent:latest          c308ffd19ffe       1.56GB          394MB        
+ghcr.io/github/gh-aw-firewall/api-proxy:latest      e42eb1a59baa        535MB          129MB        
+ghcr.io/github/gh-aw-firewall/squid:latest          51d54d366103       77.5MB         22.5MB        
+ghcr.io/github/gh-aw-mcpg:latest                    a8e95addd6ee        271MB         81.6MB        
+ghcr.io/github/github-mcp-server:latest             f8ee4dedc7d5         73MB         17.9MB        
+node:24-alpine                                      deb5d6677935        244MB         63.2MB   U    
