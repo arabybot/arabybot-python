@@ -1,0 +1,7 @@
+warning: creating installation directory /usr/local/share/octave/packages
+warning: called from
+    install at line 36 column 5
+    pkg at line 568 column 9
+
+For information about changes from previous versions of the arabic-text package, run 'news arabic-text'.
+  PASS 46 of 46

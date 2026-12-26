@@ -1,0 +1,23 @@
+# >>>>>  new test file
+# ?????  no tests in file
+# !!!!!  test had an unexpected result
+# -----  test was skipped
+# *****  code for the test
+
+# Search for the unexpected results in the file
+# then page back to find the filename which caused it.
+# The result may be an unexpected failure (in which
+# case an error will be reported) or an unexpected
+# success (in which case no error will be reported).
+>>>>> processing /usr/share/octave/packages/weblog-1.0.0/weblog_is_bot.m
+>>>>> processing /usr/share/octave/packages/weblog-1.0.0/weblog_mask.m
+>>>>> processing /usr/share/octave/packages/weblog-1.0.0/weblog_peak.m
+>>>>> processing /usr/share/octave/packages/weblog-1.0.0/weblog_plot.m
+>>>>> processing /usr/share/octave/packages/weblog-1.0.0/weblog_rate.m
+>>>>> processing /usr/share/octave/packages/weblog-1.0.0/weblog_read.m
+>>>>> processing /usr/share/octave/packages/weblog-1.0.0/weblog_top.m
+>>>>> processing /usr/share/octave/packages/weblog-1.0.0/weblog_workers.m
+
+Files with no tests:
+
+

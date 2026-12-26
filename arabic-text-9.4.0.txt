@@ -1,0 +1,52 @@
+For information about changes from previous versions of the arabic-text package, run 'news arabic-text'.
+Testing functions in package 'arabic-text':
+
+Integrated test scripts:
+
+                                                                                  [ CPU    /  CLOCK ]
+  ..cal/share/octave/packages/arabic-text-1.0.0/arabic_contains.m  pass    5/5    [ 0.018s /  0.101s]
+  ..local/share/octave/packages/arabic-text-1.0.0/arabic_digits.m  pass    7/7    [ 0.013s /  0.095s]
+  ../local/share/octave/packages/arabic-text-1.0.0/arabic_label.m  pass   16/16   [ 0.050s /  0.133s]
+  ..ocal/share/octave/packages/arabic-text-1.0.0/arabic_letters.m  pass    4/4    [ 0.013s /  0.097s]
+  ..al/share/octave/packages/arabic-text-1.0.0/arabic_normalize.m  pass    8/8    [ 0.016s /  0.101s]
+  ../share/octave/packages/arabic-text-1.0.0/arabic_strip_marks.m  pass    6/6    [ 0.011s /  0.094s]
+
+Fixed test scripts:
+
+                                                        total time (CPU / CLOCK)  [   0.2s /    0.7s]
+Summary:
+
+  PASS                               46
+  FAIL                                0
+
+See the file /tmp/p/fntests.log for additional details.
+
+0 (of 6) .m files have no tests.
+
+Please help improve Octave by contributing tests for these files
+(see the list in the file /tmp/p/fntests.log).
+
+---
+Package name:
+	arabic-text
+Version:
+	1.0.0
+Short description:
+	Joins and orders Arabic so that titles, labels and legends of a  plot can be read, and makes different spellings of one Arabic word equal for  searching, grouping and joining tables. Digits, vowel signs, letter counts.  Written in m-files only, nothing to compile.
+Depends on:
+	octave >= 6.1.0
+Depended on by:
+	
+Status:
+	Loaded
+---
+Provides:
+Plots
+	arabic_label
+Comparing and searching
+	arabic_normalize
+	arabic_contains
+	arabic_strip_marks
+Numbers and counts
+	arabic_digits
+	arabic_letters

@@ -1,0 +1,50 @@
+Unable to find image 'gnuoctave/octave:11.3.0' locally
+11.3.0: Pulling from gnuoctave/octave
+5f528443f346: Pulling fs layer
+2fea6424a5de: Pulling fs layer
+f5e03f784a1c: Pulling fs layer
+982cba8e8355: Pulling fs layer
+f2c05a7795e7: Pulling fs layer
+cda21f618474: Pulling fs layer
+9d7db96ef8a1: Pulling fs layer
+31b337f6b645: Pulling fs layer
+529dbf3d3f38: Pulling fs layer
+03c21998de63: Pulling fs layer
+03e286cf3e23: Pulling fs layer
+72c054db2860: Pulling fs layer
+f0871a2b89b9: Pulling fs layer
+73e47fc7b6c5: Pulling fs layer
+68f1e0d052dc: Pulling fs layer
+31b337f6b645: Download complete
+590d123a4e4e: Download complete
+2fea6424a5de: Download complete
+9d7db96ef8a1: Download complete
+f2c05a7795e7: Download complete
+529dbf3d3f38: Download complete
+72c054db2860: Download complete
+73e47fc7b6c5: Download complete
+cda21f618474: Download complete
+03c21998de63: Download complete
+982cba8e8355: Download complete
+f5e03f784a1c: Download complete
+5f528443f346: Download complete
+5f528443f346: Pull complete
+f0871a2b89b9: Download complete
+68f1e0d052dc: Download complete
+9d7db96ef8a1: Pull complete
+03e286cf3e23: Download complete
+03e286cf3e23: Pull complete
+2fea6424a5de: Pull complete
+f5e03f784a1c: Pull complete
+f2c05a7795e7: Pull complete
+31b337f6b645: Pull complete
+72c054db2860: Pull complete
+73e47fc7b6c5: Pull complete
+cda21f618474: Pull complete
+03c21998de63: Pull complete
+529dbf3d3f38: Pull complete
+f0871a2b89b9: Pull complete
+982cba8e8355: Pull complete
+68f1e0d052dc: Pull complete
+Digest: sha256:b22abbe607c15ed821521ab9cf8a7c466dc47506730a0de9503bd554731b3e32
+Status: Downloaded newer image for gnuoctave/octave:11.3.0

@@ -1,0 +1,26 @@
+Unable to find image 'gnuoctave/octave:8.4.0' locally
+8.4.0: Pulling from gnuoctave/octave
+2e0cddb25a7f: Pulling fs layer
+47b4906eca4e: Pulling fs layer
+f63eb04151bc: Pulling fs layer
+4be5fd51a66c: Pulling fs layer
+5dfde25ffb49: Pulling fs layer
+7fe6e90ad21a: Pulling fs layer
+5c786aa96cde: Pulling fs layer
+545c07553968: Download complete
+2e0cddb25a7f: Download complete
+47b4906eca4e: Download complete
+5dfde25ffb49: Download complete
+7fe6e90ad21a: Download complete
+f63eb04151bc: Download complete
+f63eb04151bc: Pull complete
+5c786aa96cde: Download complete
+4be5fd51a66c: Download complete
+4be5fd51a66c: Pull complete
+47b4906eca4e: Pull complete
+5dfde25ffb49: Pull complete
+7fe6e90ad21a: Pull complete
+2e0cddb25a7f: Pull complete
+5c786aa96cde: Pull complete
+Digest: sha256:a24909a6da47fe3af8f162a221e046797a877af9170d3b724f09790b9717827c
+Status: Downloaded newer image for gnuoctave/octave:8.4.0

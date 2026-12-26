@@ -1,0 +1,61 @@
+For information about changes from previous versions of the weblog package, run 'news weblog'.
+Please report any issues with the weblog package at "https://arabyhost.com/en/open-source/"
+Testing functions in package 'weblog':
+
+Integrated test scripts:
+                                                                                  [ CPU    |  CLOCK ]
+  /usr/share/octave/packages/weblog-1.0.0/weblog_is_bot.m ........ pass    3/3    [ 0.011s |  0.011s]
+  /usr/share/octave/packages/weblog-1.0.0/weblog_mask.m .......... pass    3/3    [ 0.006s |  0.006s]
+  /usr/share/octave/packages/weblog-1.0.0/weblog_peak.m .......... pass    5/5    [ 0.011s |  0.010s]
+  /usr/share/octave/packages/weblog-1.0.0/weblog_plot.m .......... pass    2/2    [ 0.121s |  0.146s]
+  /usr/share/octave/packages/weblog-1.0.0/weblog_rate.m .......... pass    3/3    [ 0.005s |  0.005s]
+  /usr/share/octave/packages/weblog-1.0.0/weblog_read.m .......... pass    6/6    [ 0.021s |  0.021s]
+  /usr/share/octave/packages/weblog-1.0.0/weblog_top.m ........... pass    5/5    [ 0.008s |  0.008s]
+  /usr/share/octave/packages/weblog-1.0.0/weblog_workers.m ....... pass    5/5    [ 0.008s |  0.008s]
+
+Fixed test scripts:
+
+                                                        total time (CPU | CLOCK)  [   0.2s |    0.3s]
+Summary:
+
+  PASS                               32
+  FAIL                                0
+
+See the file /tmp/p/fntests.log for additional details.
+
+0 (of 8) .m files have no tests.
+
+Please help improve Octave by contributing tests for these files
+(see the list in the file /tmp/p/fntests.log).
+
+---
+Package name:
+	weblog
+Version (date):
+	1.0.0 (2026-12-27)
+Short description:
+	Reads the access log of Apache, Nginx or LiteSpeed into columns,  counts pages, addresses and errors, finds the busiest minute, tells robots  from people, and gives the number of PHP workers a peak needs (Erlang C).  Written in m-files only, nothing to compile.
+Package repository:
+	https://arabyhost.com/en/open-source/
+Please report any issues with the weblog package at:
+	https://arabyhost.com/en/open-source/
+Depends on:
+	octave >= 6.1.0
+Depended on by:
+	
+Status:
+	Loaded
+---
+Provides:
+Reading
+	weblog_read
+Counting
+	weblog_top
+	weblog_rate
+	weblog_peak
+	weblog_plot
+Visitors
+	weblog_is_bot
+	weblog_mask
+Capacity
+	weblog_workers

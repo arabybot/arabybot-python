@@ -1,0 +1,26 @@
+Unable to find image 'gnuoctave/octave:10.3.0' locally
+10.3.0: Pulling from gnuoctave/octave
+b40150c1c271: Pulling fs layer
+175605a25e2c: Pulling fs layer
+1896afe05317: Pulling fs layer
+efd4a831a2f5: Pulling fs layer
+bb4304079819: Pulling fs layer
+e463410c9b6a: Pulling fs layer
+8c8c7a7992f9: Pulling fs layer
+1896afe05317: Download complete
+efd4a831a2f5: Download complete
+175605a25e2c: Download complete
+9087b1b2afad: Download complete
+b40150c1c271: Download complete
+bb4304079819: Download complete
+b40150c1c271: Pull complete
+e463410c9b6a: Download complete
+8c8c7a7992f9: Download complete
+8c8c7a7992f9: Pull complete
+1896afe05317: Pull complete
+efd4a831a2f5: Pull complete
+bb4304079819: Pull complete
+e463410c9b6a: Pull complete
+175605a25e2c: Pull complete
+Digest: sha256:c06b163270f876df502f83a8043c3800939b1aa6e2ae3642f68f945a6bc1835f
+Status: Downloaded newer image for gnuoctave/octave:10.3.0
