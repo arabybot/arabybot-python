@@ -1,0 +1,16 @@
+1.15.0
+exit 0
+/home/runner/work/arabybot-python/arabybot-python/doxygen-rtl-sample/html/classInvoice__inherit__graph.dot:1: error: Problems running dot: exit code=127, command='dot', arguments='"/home/runner/work/arabybot-python/arabybot-python/doxygen-rtl-sample/html/classInvoice__inherit__graph.dot" -Tpng -o "/home/runner/work/arabybot-python/arabybot-python/doxygen-rtl-sample/html/classInvoice__inherit__graph.png"'
+/home/runner/work/arabybot-python/arabybot-python/doxygen-rtl-sample/html/classTaxInvoice__coll__graph.dot:1: error: Problems running dot: exit code=127, command='dot', arguments='"/home/runner/work/arabybot-python/arabybot-python/doxygen-rtl-sample/html/classTaxInvoice__coll__graph.dot" -Tpng -o "/home/runner/work/arabybot-python/arabybot-python/doxygen-rtl-sample/html/classTaxInvoice__coll__graph.png"'
+/home/runner/work/arabybot-python/arabybot-python/doxygen-rtl-sample/html/classTaxInvoice__inherit__graph.dot:1: error: Problems running dot: exit code=127, command='dot', arguments='"/home/runner/work/arabybot-python/arabybot-python/doxygen-rtl-sample/html/classTaxInvoice__inherit__graph.dot" -Tpng -o "/home/runner/work/arabybot-python/arabybot-python/doxygen-rtl-sample/html/classTaxInvoice__inherit__graph.png"'
+/home/runner/work/arabybot-python/arabybot-python/doxygen-rtl-sample/html/inherit_graph_1.dot:1: error: Problems running dot: exit code=127, command='dot', arguments='"/home/runner/work/arabybot-python/arabybot-python/doxygen-rtl-sample/html/inherit_graph_1.dot" -Tpng -o "/home/runner/work/arabybot-python/arabybot-python/doxygen-rtl-sample/html/inherit_graph_1.png"'
+/home/runner/work/arabybot-python/arabybot-python/doxygen-rtl-sample/html/inherit_graph_0.dot:1: error: Problems running dot: exit code=127, command='dot', arguments='"/home/runner/work/arabybot-python/arabybot-python/doxygen-rtl-sample/html/inherit_graph_0.dot" -Tpng -o "/home/runner/work/arabybot-python/arabybot-python/doxygen-rtl-sample/html/inherit_graph_0.png"'
+/home/runner/work/arabybot-python/arabybot-python/doxygen-rtl-sample/html/graph_legend.dot:1: error: Problems running dot: exit code=127, command='dot', arguments='"/home/runner/work/arabybot-python/arabybot-python/doxygen-rtl-sample/html/graph_legend.dot" -Tpng -o "/home/runner/work/arabybot-python/arabybot-python/doxygen-rtl-sample/html/graph_legend.png"'
+/home/runner/work/arabybot-python/arabybot-python/doxygen-rtl-sample/html/invoice_8h__incl.dot:1: error: Problems running dot: exit code=127, command='dot', arguments='"/home/runner/work/arabybot-python/arabybot-python/doxygen-rtl-sample/html/invoice_8h__incl.dot" -Tpng -o "/home/runner/work/arabybot-python/arabybot-python/doxygen-rtl-sample/html/invoice_8h__incl.png"'
+error: problems opening map file /home/runner/work/arabybot-python/arabybot-python/doxygen-rtl-sample/html/classInvoice__inherit__graph.map for inclusion in the docs!
+error: problems opening map file /home/runner/work/arabybot-python/arabybot-python/doxygen-rtl-sample/html/classTaxInvoice__inherit__graph.map for inclusion in the docs!
+error: problems opening map file /home/runner/work/arabybot-python/arabybot-python/doxygen-rtl-sample/html/classTaxInvoice__coll__graph.map for inclusion in the docs!
+72
+a.png
+b.png
+c.png
