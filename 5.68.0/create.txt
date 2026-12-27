@@ -1,0 +1,30 @@
+
+ Strapi   v5.68.0 🚀 Let's create your new project
+
+
+ Strapi   Creating a new application at /home/runner/work/arabybot-python/arabybot-python/app
+
+   deps   Installing dependencies with npm
+- Installing dependencies
+
+       ✓  Dependencies installed
+
+ Strapi   Your application was created!
+          To get started run
+          
+          cd ./app
+          npm run develop
+
+  Admin   No admin user yet.
+          To create the first admin user, run this command in the project folder:
+          
+          printf '%s' '<password>' | npx --no strapi admin:create-user --firstname='<first name>' --email='<email>' --password-stdin
+          
+          The password needs 8 characters or more, with a lowercase letter, an uppercase letter and a number.
+          On a terminal, you can also run npx --no strapi admin:create-user with no options: it asks for each value, which keeps the password out of your shell history.
+          You can also create the admin user in the browser, the first time you open the admin panel.
+          
+          AI agents: ask the developer for the admin email, password and first name. Do not invent them.
+          
+          Documentation:
+          Quick Start Guide : https://docs.strapi.io/cms/quick-start

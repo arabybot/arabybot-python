@@ -1,0 +1,35 @@
+[2026-12-27 01:43:36.711] [33mwarn[39m: STRAPI_DISABLE_UPDATE_NOTIFICATION is no longer supported. Instead, set logger.updates.enabled to false in your server configuration.
+[2026-12-27 01:43:37.015] [32minfo[39m: [internal migration]: migrating 5.0.0-rename-identifiers-longer-than-max-length
+[2026-12-27 01:43:37.031] [32minfo[39m: [internal migration]: migrated 5.0.0-rename-identifiers-longer-than-max-length (0.016s)
+[2026-12-27 01:43:37.031] [32minfo[39m: [internal migration]: migrating 5.0.0-02-created-document-id
+[2026-12-27 01:43:37.037] [32minfo[39m: [internal migration]: migrated 5.0.0-02-created-document-id (0.006s)
+[2026-12-27 01:43:37.038] [32minfo[39m: [internal migration]: migrating 5.0.0-03-created-locale
+[2026-12-27 01:43:37.042] [32minfo[39m: [internal migration]: migrated 5.0.0-03-created-locale (0.004s)
+[2026-12-27 01:43:37.043] [32minfo[39m: [internal migration]: migrating 5.0.0-04-created-published-at
+[2026-12-27 01:43:37.046] [32minfo[39m: [internal migration]: migrated 5.0.0-04-created-published-at (0.003s)
+[2026-12-27 01:43:37.047] [32minfo[39m: [internal migration]: migrating 5.0.0-05-drop-slug-fields-index
+[2026-12-27 01:43:37.050] [32minfo[39m: [internal migration]: migrated 5.0.0-05-drop-slug-fields-index (0.004s)
+[2026-12-27 01:43:37.050] [32minfo[39m: [internal migration]: migrating 5.0.0-06-add-document-id-indexes
+[2026-12-27 01:43:37.052] [32minfo[39m: [internal migration]: migrated 5.0.0-06-add-document-id-indexes (0.002s)
+[2026-12-27 01:43:37.052] [32minfo[39m: [internal migration]: migrating core::5.0.0-discard-drafts
+[2026-12-27 01:43:37.052] [32minfo[39m: [discard-drafts] Migration started
+[2026-12-27 01:43:37.053] [32minfo[39m: [discard-drafts] Stage 1/5 – cloning published entries into draft rows
+[2026-12-27 01:43:37.054] [32minfo[39m: [discard-drafts] Stage 1/5 complete
+[2026-12-27 01:43:37.054] [32minfo[39m: [discard-drafts] Stage 2/5 – copying relations and components to drafts
+[2026-12-27 01:43:37.054] [32minfo[39m: [discard-drafts] Stage 2/5 complete
+[2026-12-27 01:43:37.054] [32minfo[39m: [discard-drafts] Stage 3/5 – fixing existing draft relations
+[2026-12-27 01:43:37.054] [32minfo[39m: [discard-drafts] Stage 3/5 complete
+[2026-12-27 01:43:37.054] [32minfo[39m: [discard-drafts] Stage 4/5 – fixing existing draft component relations
+[2026-12-27 01:43:37.054] [32minfo[39m: [discard-drafts] Stage 4/5 complete
+[2026-12-27 01:43:37.054] [32minfo[39m: [discard-drafts] Stage 4b/5 – fixing published component relations to published targets
+[2026-12-27 01:43:37.054] [32minfo[39m: [discard-drafts] Stage 4b/5 complete
+[2026-12-27 01:43:37.054] [32minfo[39m: [discard-drafts] Stage 5/5 – updating foreign key references to draft targets
+[2026-12-27 01:43:37.054] [32minfo[39m: [discard-drafts] Stage 5/5 complete
+[2026-12-27 01:43:37.054] [32minfo[39m: [discard-drafts] Migration completed successfully
+[2026-12-27 01:43:37.055] [32minfo[39m: [internal migration]: migrated core::5.0.0-discard-drafts (0.003s)
+[2026-12-27 01:43:37.055] [32minfo[39m: [internal migration]: migrating admin::migrate-prefered-language-dk-to-da
+[2026-12-27 01:43:37.057] [32minfo[39m: [internal migration]: migrated admin::migrate-prefered-language-dk-to-da (0.002s)
+[2026-12-27 01:43:37.057] [32minfo[39m: [internal migration]: migrating upload::unsign-richtext-and-blocks-urls
+[2026-12-27 01:43:37.059] [32minfo[39m: [internal migration]: migrated upload::unsign-richtext-and-blocks-urls (0.002s)
+[2026-12-27 01:43:37.573] [33mwarn[39m: [email]: The "sendmail" email provider is still supported, but for most production setups that use a dedicated SMTP relay, consider switching to @strapi/provider-email-nodemailer (set `provider` to `"nodemailer"` in your email plugin config). This message is only shown in development.
+Successfully created new admin

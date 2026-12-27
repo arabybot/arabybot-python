@@ -1,0 +1,329 @@
+- Loading Strapi
+[2026-12-27 01:43:40.859] [33mwarn[39m: STRAPI_DISABLE_UPDATE_NOTIFICATION is no longer supported. Instead, set logger.updates.enabled to false in your server configuration.
+[2026-12-27 01:43:41.373] [33mwarn[39m: [email]: The "sendmail" email provider is still supported, but for most production setups that use a dedicated SMTP relay, consider switching to @strapi/provider-email-nodemailer (set `provider` to `"nodemailer"` in your email plugin config). This message is only shown in development.
+[2026-12-27 01:43:41.394] [32minfo[39m: The Media Library has been redesigned and is now the default. To keep the previous one, set `useLegacyMediaLibrary: true` in config/features.
+- Building build context
+✔ Building build context (41ms)
+- Creating admin
+✔ Creating admin (408ms)
+✔ Loading Strapi (1108ms)
+- Generating types
+✔ Generating types (403ms)
+
+ Project information
+
+╭────────────────────┬──────────────────────────────────────────────────╮
+│ Time               │ Sun Dec 27 2026 01:43:42 GMT+0000 (Coordinated … │
+│ Launched in        │ 1550 ms                                          │
+│ Environment        │ development                                      │
+│ Process PID        │ 3083                                             │
+│ Version            │ 5.68.0 (node v22.24.0)                           │
+│ Plan               │ Community                                        │
+│ Database           │ sqlite                                           │
+│ Database name      │ .tmp/data.db                                     │
+╰────────────────────┴──────────────────────────────────────────────────╯
+
+ Actions available
+
+Welcome back!
+To access the server ⚡️, go to:
+http://localhost:1337
+
+[2026-12-27 01:43:42.383] [32minfo[39m: Strapi started successfully
+[2026-12-27 01:43:44.401] [32mhttp[39m: GET /admin (51 ms) 200
+[2026-12-27 01:43:46.688] [32mhttp[39m: GET /admin/auth/login (209 ms) 200
+[2m1:43:48 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32m✨ new dependencies optimized: [33m@strapi/plugin-cloud/strapi-admin, @strapi/plugin-users-permissions/strapi-admin, strapi-plugin-domain-expiry/strapi-admin, strapi-plugin-whatsapp-link/strapi-admin, @strapi/strapi/admin[32m[39m
+[2m1:43:48 AM[22m [36m[1m[vite][22m[39m [90m[2m(client)[22m[39m [32m✨ optimized dependencies changed. reloading[39m
+[2026-12-27 01:43:49.123] [32mhttp[39m: GET /admin/auth/login (127 ms) 200
+[2026-12-27 01:43:50.039] [32mhttp[39m: GET /admin/project-type (2 ms) 200
+[2026-12-27 01:43:50.045] [32mhttp[39m: GET /favicon.ico (1 ms) 200
+[2026-12-27 01:43:50.286] [32mhttp[39m: GET /admin/init (3 ms) 200
+[2026-12-27 01:43:50.618] [32mhttp[39m: POST /admin/login (120 ms) 200
+[2026-12-27 01:43:50.649] [32mhttp[39m: GET /admin/users/me (16 ms) 200
+[2026-12-27 01:43:50.669] [32mhttp[39m: GET /admin/users/me/permissions (19 ms) 200
+[2026-12-27 01:43:50.678] [32mhttp[39m: GET /admin/telemetry-properties (24 ms) 204
+[2026-12-27 01:43:50.688] [32mhttp[39m: GET /admin/information (33 ms) 200
+[2026-12-27 01:43:50.695] [32mhttp[39m: GET /admin/project-settings (8 ms) 200
+[2026-12-27 01:43:50.840] [32mhttp[39m: GET /admin/guided-tour-meta (13 ms) 200
+[2026-12-27 01:43:50.862] [32mhttp[39m: GET /content-manager/homepage/count-documents (18 ms) 200
+[2026-12-27 01:43:50.870] [32mhttp[39m: GET /admin/homepage/layout (27 ms) 200
+[2026-12-27 01:43:50.876] [32mhttp[39m: GET /admin/homepage/key-statistics (13 ms) 200
+[2026-12-27 01:43:50.886] [32mhttp[39m: GET /admin/license-limit-information (44 ms) 200
+[2026-12-27 01:43:51.148] [32mhttp[39m: GET /content-manager/homepage/recent-documents?action=update (22 ms) 200
+[2026-12-27 01:43:51.162] [32mhttp[39m: GET /content-manager/homepage/recent-documents?action=publish (13 ms) 200
+[2026-12-27 01:43:51.178] [32mhttp[39m: GET /domain-expiry/dates (7 ms) 200
+[2026-12-27 01:43:54.865] [32mhttp[39m: GET /admin/settings/domain-expiry (8 ms) 200
+[2026-12-27 01:43:55.293] [32mhttp[39m: GET /admin/project-type (3 ms) 200
+[2026-12-27 01:43:55.449] [32mhttp[39m: GET /admin/init (2 ms) 200
+[2026-12-27 01:43:55.461] [32mhttp[39m: GET /admin/users/me (8 ms) 200
+[2026-12-27 01:43:55.476] [32mhttp[39m: GET /admin/users/me/permissions (14 ms) 200
+[2026-12-27 01:43:55.497] [32mhttp[39m: GET /admin/telemetry-properties (10 ms) 204
+[2026-12-27 01:43:55.498] [32mhttp[39m: GET /admin/information (20 ms) 200
+[2026-12-27 01:43:55.505] [32mhttp[39m: GET /admin/project-settings (7 ms) 200
+[2026-12-27 01:43:55.546] [32mhttp[39m: GET /admin/guided-tour-meta (7 ms) 200
+[2026-12-27 01:43:55.554] [32mhttp[39m: GET /admin/license-limit-information (7 ms) 200
+[2026-12-27 01:43:55.584] [32mhttp[39m: GET /domain-expiry/settings (9 ms) 200
+[2026-12-27 01:43:55.646] [32mhttp[39m: GET /domain-expiry/dates (8 ms) 200
+[2026-12-27 01:43:56.285] [32mhttp[39m: PUT /domain-expiry/settings (11 ms) 400
+[2026-12-27 01:43:56.497] [32mhttp[39m: PUT /domain-expiry/settings (25 ms) 200
+[2026-12-27 01:43:56.895] [32mhttp[39m: GET /domain-expiry/dates (394 ms) 200
+[2026-12-27 01:43:58.964] [32mhttp[39m: POST /domain-expiry/check (10 ms) 200
+[2026-12-27 01:44:00.490] [32mhttp[39m: GET /admin (6 ms) 200
+[2026-12-27 01:44:00.910] [32mhttp[39m: GET /admin/project-type (1 ms) 200
+[2026-12-27 01:44:01.086] [32mhttp[39m: GET /admin/init (2 ms) 200
+[2026-12-27 01:44:01.096] [32mhttp[39m: GET /admin/users/me (8 ms) 200
+[2026-12-27 01:44:01.113] [32mhttp[39m: GET /admin/users/me/permissions (16 ms) 200
+[2026-12-27 01:44:01.127] [32mhttp[39m: GET /admin/information (9 ms) 200
+[2026-12-27 01:44:01.136] [32mhttp[39m: GET /admin/telemetry-properties (8 ms) 204
+[2026-12-27 01:44:01.145] [32mhttp[39m: GET /admin/project-settings (8 ms) 200
+[2026-12-27 01:44:01.196] [32mhttp[39m: GET /admin/guided-tour-meta (9 ms) 200
+[2026-12-27 01:44:01.211] [32mhttp[39m: GET /content-manager/homepage/count-documents (12 ms) 200
+[2026-12-27 01:44:01.219] [32mhttp[39m: GET /admin/homepage/layout (21 ms) 200
+[2026-12-27 01:44:01.225] [32mhttp[39m: GET /admin/homepage/key-statistics (13 ms) 200
+[2026-12-27 01:44:01.230] [32mhttp[39m: GET /admin/license-limit-information (33 ms) 200
+[2026-12-27 01:44:01.469] [32mhttp[39m: GET /content-manager/homepage/recent-documents?action=update (16 ms) 200
+[2026-12-27 01:44:01.492] [32mhttp[39m: GET /content-manager/homepage/recent-documents?action=publish (23 ms) 200
+[2026-12-27 01:44:01.509] [32mhttp[39m: GET /domain-expiry/dates (12 ms) 200
+[2026-12-27 01:44:05.645] [32mhttp[39m: GET /domain-expiry/dates (1 ms) 401
+[2026-12-27 01:44:05.659] [32mhttp[39m: POST /domain-expiry/check (1 ms) 401
+[2026-12-27 01:44:05.670] [32mhttp[39m: GET /domain-expiry/settings (1 ms) 401
+[2026-12-27 01:44:05.680] [32mhttp[39m: PUT /domain-expiry/settings (1 ms) 401
+[2026-12-27 01:44:05.694] [32mhttp[39m: GET /admin/content-manager/collection-types/api::contact.contact/create (7 ms) 200
+[2026-12-27 01:44:06.109] [32mhttp[39m: GET /admin/project-type (2 ms) 200
+[2026-12-27 01:44:06.252] [32mhttp[39m: GET /admin/init (2 ms) 200
+[2026-12-27 01:44:06.268] [32mhttp[39m: GET /admin/users/me (14 ms) 200
+[2026-12-27 01:44:06.282] [32mhttp[39m: GET /admin/users/me/permissions (13 ms) 200
+[2026-12-27 01:44:06.301] [32mhttp[39m: GET /admin/telemetry-properties (16 ms) 204
+[2026-12-27 01:44:06.301] [32mhttp[39m: GET /admin/information (17 ms) 200
+[2026-12-27 01:44:06.309] [32mhttp[39m: GET /admin/project-settings (7 ms) 200
+[2026-12-27 01:44:06.355] [32mhttp[39m: GET /admin/guided-tour-meta (11 ms) 200
+[2026-12-27 01:44:06.366] [32mhttp[39m: GET /content-manager/init (9 ms) 200
+[2026-12-27 01:44:06.390] [32mhttp[39m: GET /content-manager/content-types-settings (23 ms) 200
+[2026-12-27 01:44:06.398] [32mhttp[39m: GET /admin/license-limit-information (42 ms) 200
+[2026-12-27 01:44:06.453] [32mhttp[39m: GET /content-manager/init (10 ms) 200
+[2026-12-27 01:44:06.483] [32mhttp[39m: GET /content-manager/content-types/api::contact.contact/configuration (8 ms) 200
+[2026-12-27 01:44:06.570] [32mhttp[39m: GET /i18n/locales (9 ms) 200
+[2026-12-27 01:44:06.587] [32mhttp[39m: GET /i18n/settings (16 ms) 200
+[2026-12-27 01:44:06.599] [32mhttp[39m: GET /i18n/ai-localization-jobs/collection-types/api::contact.contact/undefined (8 ms) 404
+[2026-12-27 01:44:07.219] [32mhttp[39m: POST /content-manager/collection-types/api::contact.contact/actions/publish (33 ms) 400
+[2026-12-27 01:44:07.231] [32mhttp[39m: GET /i18n/ai-localization-jobs/collection-types/api::contact.contact/undefined (6 ms) 404
+[2026-12-27 01:44:10.430] [32mhttp[39m: POST /content-manager/collection-types/api::contact.contact/actions/publish (27 ms) 200
+[2026-12-27 01:44:10.445] [32mhttp[39m: GET /i18n/ai-localization-jobs/collection-types/api::contact.contact/undefined (8 ms) 404
+[2026-12-27 01:44:10.486] [32mhttp[39m: GET /content-manager/collection-types/api::contact.contact/g25vmz6o91231yb5bjhhjede (22 ms) 200
+[2026-12-27 01:44:10.517] [32mhttp[39m: GET /i18n/ai-localization-jobs/collection-types/api::contact.contact/g25vmz6o91231yb5bjhhjede (8 ms) 404
+[2026-12-27 01:44:10.530] [32mhttp[39m: GET /content-manager/preview/url/api::contact.contact?documentId=g25vmz6o91231yb5bjhhjede&locale=&status=published (7 ms) 404
+[2026-12-27 01:44:10.555] [32mhttp[39m: GET /content-manager/collection-types/api::contact.contact/g25vmz6o91231yb5bjhhjede/actions/countDraftRelations (7 ms) 200
+[2026-12-27 01:44:13.061] [32mhttp[39m: GET /admin/content-manager/collection-types/api::contact.contact/g25vmz6o91231yb5bjhhjede (6 ms) 200
+[2026-12-27 01:44:13.484] [32mhttp[39m: GET /admin/project-type (1 ms) 200
+[2026-12-27 01:44:13.673] [32mhttp[39m: GET /admin/init (3 ms) 200
+[2026-12-27 01:44:13.685] [32mhttp[39m: GET /admin/users/me (10 ms) 200
+[2026-12-27 01:44:13.697] [32mhttp[39m: GET /admin/users/me/permissions (12 ms) 200
+[2026-12-27 01:44:13.720] [32mhttp[39m: GET /admin/telemetry-properties (15 ms) 204
+[2026-12-27 01:44:13.721] [32mhttp[39m: GET /admin/information (22 ms) 200
+[2026-12-27 01:44:13.728] [32mhttp[39m: GET /admin/project-settings (7 ms) 200
+[2026-12-27 01:44:13.769] [32mhttp[39m: GET /admin/guided-tour-meta (11 ms) 200
+[2026-12-27 01:44:13.780] [32mhttp[39m: GET /content-manager/init (9 ms) 200
+[2026-12-27 01:44:13.807] [32mhttp[39m: GET /content-manager/content-types-settings (26 ms) 200
+[2026-12-27 01:44:13.814] [32mhttp[39m: GET /admin/license-limit-information (44 ms) 200
+[2026-12-27 01:44:13.858] [32mhttp[39m: GET /content-manager/init (9 ms) 200
+[2026-12-27 01:44:13.889] [32mhttp[39m: GET /content-manager/content-types/api::contact.contact/configuration (9 ms) 200
+[2026-12-27 01:44:13.903] [32mhttp[39m: GET /content-manager/collection-types/api::contact.contact/g25vmz6o91231yb5bjhhjede (13 ms) 200
+[2026-12-27 01:44:13.978] [32mhttp[39m: GET /i18n/locales (9 ms) 200
+[2026-12-27 01:44:13.987] [32mhttp[39m: GET /i18n/settings (8 ms) 200
+[2026-12-27 01:44:13.995] [32mhttp[39m: GET /i18n/ai-localization-jobs/collection-types/api::contact.contact/g25vmz6o91231yb5bjhhjede (7 ms) 404
+[2026-12-27 01:44:14.003] [32mhttp[39m: GET /content-manager/preview/url/api::contact.contact?documentId=g25vmz6o91231yb5bjhhjede&locale=&status=published (6 ms) 404
+[2026-12-27 01:44:14.024] [32mhttp[39m: GET /content-manager/collection-types/api::contact.contact/g25vmz6o91231yb5bjhhjede/actions/countDraftRelations (9 ms) 200
+[2026-12-27 01:44:16.565] [32mhttp[39m: POST /content-manager/collection-types/api::contact.contact/actions/publish (16 ms) 400
+[2026-12-27 01:44:16.586] [32mhttp[39m: POST /content-manager/collection-types/api::contact.contact/actions/publish (17 ms) 200
+[2026-12-27 01:44:16.617] [32mhttp[39m: GET /admin/plugins/content-type-builder/content-types/api::contact.contact (5 ms) 200
+[2026-12-27 01:44:16.951] [32mhttp[39m: GET /admin/project-type (2 ms) 200
+[2026-12-27 01:44:17.312] [32mhttp[39m: GET /admin/init (3 ms) 200
+[2026-12-27 01:44:17.322] [32mhttp[39m: GET /admin/users/me (8 ms) 200
+[2026-12-27 01:44:17.334] [32mhttp[39m: GET /admin/users/me/permissions (12 ms) 200
+[2026-12-27 01:44:17.354] [32mhttp[39m: GET /admin/telemetry-properties (15 ms) 204
+[2026-12-27 01:44:17.354] [32mhttp[39m: GET /admin/information (16 ms) 200
+[2026-12-27 01:44:17.361] [32mhttp[39m: GET /admin/project-settings (6 ms) 200
+[2026-12-27 01:44:17.492] [32mhttp[39m: GET /content-type-builder/schema (7 ms) 200
+[2026-12-27 01:44:17.500] [32mhttp[39m: GET /content-type-builder/reserved-names (7 ms) 200
+[2026-12-27 01:44:17.506] [32mhttp[39m: GET /admin/guided-tour-meta (23 ms) 200
+[2026-12-27 01:44:17.512] [32mhttp[39m: GET /admin/license-limit-information (28 ms) 200
+[2026-12-27 01:44:29.316] [32minfo[39m: File changed: /home/runner/work/arabybot-python/arabybot-python/app/src/api/contact/content-types/contact/schema.json
+[2026-12-27 01:44:29.317] [32mhttp[39m: POST /content-type-builder/update-schema (44 ms) 200
+[2026-12-27 01:44:29.319] [32minfo[39m: Shutting down Strapi
+[2026-12-27 01:44:29.324] [32minfo[39m: Strapi has been shut down
+- Loading Strapi
+[2026-12-27 01:44:30.474] [33mwarn[39m: STRAPI_DISABLE_UPDATE_NOTIFICATION is no longer supported. Instead, set logger.updates.enabled to false in your server configuration.
+[2026-12-27 01:44:31.028] [33mwarn[39m: [email]: The "sendmail" email provider is still supported, but for most production setups that use a dedicated SMTP relay, consider switching to @strapi/provider-email-nodemailer (set `provider` to `"nodemailer"` in your email plugin config). This message is only shown in development.
+- Building build context
+✔ Building build context (31ms)
+- Creating admin
+✔ Creating admin (412ms)
+✔ Loading Strapi (1148ms)
+- Generating types
+✔ Generating types (286ms)
+
+ Project information
+
+╭────────────────────┬──────────────────────────────────────────────────╮
+│ Time               │ Sun Dec 27 2026 01:44:31 GMT+0000 (Coordinated … │
+│ Launched in        │ 1452 ms                                          │
+│ Environment        │ development                                      │
+│ Process PID        │ 3270                                             │
+│ Version            │ 5.68.0 (node v22.24.0)                           │
+│ Plan               │ Community                                        │
+│ Database           │ sqlite                                           │
+│ Database name      │ .tmp/data.db                                     │
+╰────────────────────┴──────────────────────────────────────────────────╯
+
+ Actions available
+
+Welcome back!
+To access the server ⚡️, go to:
+http://localhost:1337
+
+[2026-12-27 01:44:31.919] [32minfo[39m: Strapi started successfully
+[2026-12-27 01:44:31.982] [32mhttp[39m: GET /content-type-builder/update-schema-status (28 ms) 200
+[2026-12-27 01:44:32.014] [32mhttp[39m: GET /content-type-builder/schema (27 ms) 200
+[2026-12-27 01:44:32.026] [32mhttp[39m: GET /content-type-builder/reserved-names (7 ms) 200
+[2026-12-27 01:44:32.069] [32mhttp[39m: GET /admin/users/me/permissions (20 ms) 200
+[2026-12-27 01:44:32.100] [32mhttp[39m: GET /admin/guided-tour-meta (16 ms) 200
+[2026-12-27 01:44:32.379] [32mhttp[39m: GET /admin/plugins/content-type-builder/content-types/api::contact.contact (42 ms) 200
+[2026-12-27 01:44:33.841] [32mhttp[39m: GET /admin/project-type (2 ms) 200
+[2026-12-27 01:44:34.145] [32mhttp[39m: GET /admin/init (4 ms) 200
+[2026-12-27 01:44:34.168] [32mhttp[39m: GET /admin/users/me (21 ms) 200
+[2026-12-27 01:44:34.187] [32mhttp[39m: GET /admin/users/me/permissions (17 ms) 200
+[2026-12-27 01:44:34.205] [32mhttp[39m: GET /admin/telemetry-properties (30 ms) 204
+[2026-12-27 01:44:34.206] [32mhttp[39m: GET /admin/information (32 ms) 200
+[2026-12-27 01:44:34.217] [32mhttp[39m: GET /admin/project-settings (11 ms) 200
+[2026-12-27 01:44:34.299] [32mhttp[39m: GET /content-type-builder/schema (8 ms) 200
+[2026-12-27 01:44:34.310] [32mhttp[39m: GET /content-type-builder/reserved-names (9 ms) 200
+[2026-12-27 01:44:34.320] [32mhttp[39m: GET /admin/guided-tour-meta (32 ms) 200
+[2026-12-27 01:44:34.333] [32mhttp[39m: GET /admin/license-limit-information (43 ms) 200
+[2026-12-27 01:44:54.340] [32mhttp[39m: GET /_health (1 ms) 204
+[2026-12-27 01:44:54.466] [32mhttp[39m: PUT /admin/users/me (28 ms) 200
+[2026-12-27 01:44:54.488] [32mhttp[39m: GET /admin (15 ms) 200
+[2026-12-27 01:44:54.938] [32mhttp[39m: GET /admin/project-type (2 ms) 200
+[2026-12-27 01:44:54.970] [32mhttp[39m: GET /admin/content-manager/collection-types/api::contact.contact/create (9 ms) 200
+[2026-12-27 01:44:55.463] [32mhttp[39m: GET /admin/project-type (2 ms) 200
+[2026-12-27 01:44:55.664] [32mhttp[39m: GET /admin/init (4 ms) 200
+[2026-12-27 01:44:55.693] [32mhttp[39m: GET /admin/users/me (25 ms) 200
+[2026-12-27 01:44:55.717] [32mhttp[39m: GET /admin/users/me/permissions (23 ms) 200
+[2026-12-27 01:44:55.734] [32mhttp[39m: GET /admin/telemetry-properties (37 ms) 204
+[2026-12-27 01:44:55.735] [32mhttp[39m: GET /admin/information (40 ms) 200
+[2026-12-27 01:44:55.744] [32mhttp[39m: GET /admin/project-settings (10 ms) 200
+[2026-12-27 01:44:55.786] [32mhttp[39m: GET /admin/guided-tour-meta (10 ms) 200
+[2026-12-27 01:44:55.798] [32mhttp[39m: GET /content-manager/init (9 ms) 200
+[2026-12-27 01:44:55.818] [32mhttp[39m: GET /content-manager/content-types-settings (19 ms) 200
+[2026-12-27 01:44:55.829] [32mhttp[39m: GET /admin/license-limit-information (42 ms) 200
+[2026-12-27 01:44:55.890] [32mhttp[39m: GET /content-manager/init (8 ms) 200
+[2026-12-27 01:44:55.955] [32mhttp[39m: GET /content-manager/content-types/api::contact.contact/configuration (14 ms) 200
+[2026-12-27 01:44:56.108] [32mhttp[39m: GET /i18n/locales (18 ms) 200
+[2026-12-27 01:44:56.123] [32mhttp[39m: GET /i18n/settings (13 ms) 200
+[2026-12-27 01:44:56.140] [32mhttp[39m: GET /i18n/ai-localization-jobs/collection-types/api::contact.contact/undefined (15 ms) 404
+[2026-12-27 01:44:57.904] [32mhttp[39m: GET /admin/settings/domain-expiry (8 ms) 200
+[2026-12-27 01:44:58.328] [32mhttp[39m: GET /admin/project-type (1 ms) 200
+[2026-12-27 01:44:58.507] [32mhttp[39m: GET /admin/init (3 ms) 200
+[2026-12-27 01:44:58.524] [32mhttp[39m: GET /admin/users/me (14 ms) 200
+[2026-12-27 01:44:58.537] [32mhttp[39m: GET /admin/users/me/permissions (11 ms) 200
+[2026-12-27 01:44:58.561] [32mhttp[39m: GET /admin/telemetry-properties (10 ms) 204
+[2026-12-27 01:44:58.562] [32mhttp[39m: GET /admin/information (22 ms) 200
+[2026-12-27 01:44:58.591] [32mhttp[39m: GET /admin/project-settings (10 ms) 200
+[2026-12-27 01:44:58.635] [32mhttp[39m: GET /admin/guided-tour-meta (12 ms) 200
+[2026-12-27 01:44:58.647] [32mhttp[39m: GET /admin/license-limit-information (11 ms) 200
+[2026-12-27 01:44:58.673] [32mhttp[39m: GET /domain-expiry/settings (13 ms) 200
+[2026-12-27 01:44:58.734] [32mhttp[39m: GET /domain-expiry/dates (11 ms) 200
+[2026-12-27 01:45:01.795] [32mhttp[39m: GET /admin (5 ms) 200
+[2026-12-27 01:45:02.208] [32mhttp[39m: GET /admin/project-type (2 ms) 200
+[2026-12-27 01:45:02.418] [32mhttp[39m: GET /admin/init (3 ms) 200
+[2026-12-27 01:45:02.431] [32mhttp[39m: GET /admin/users/me (10 ms) 200
+[2026-12-27 01:45:02.445] [32mhttp[39m: GET /admin/users/me/permissions (13 ms) 200
+[2026-12-27 01:45:02.463] [32mhttp[39m: GET /admin/telemetry-properties (7 ms) 204
+[2026-12-27 01:45:02.464] [32mhttp[39m: GET /admin/information (16 ms) 200
+[2026-12-27 01:45:02.495] [32mhttp[39m: GET /admin/project-settings (9 ms) 200
+[2026-12-27 01:45:02.551] [32mhttp[39m: GET /admin/guided-tour-meta (13 ms) 200
+[2026-12-27 01:45:02.568] [32mhttp[39m: GET /content-manager/homepage/count-documents (14 ms) 200
+[2026-12-27 01:45:02.578] [32mhttp[39m: GET /admin/homepage/layout (25 ms) 200
+[2026-12-27 01:45:02.586] [32mhttp[39m: GET /admin/homepage/key-statistics (17 ms) 200
+[2026-12-27 01:45:02.594] [32mhttp[39m: GET /admin/license-limit-information (42 ms) 200
+[2026-12-27 01:45:02.845] [32mhttp[39m: GET /content-manager/homepage/recent-documents?action=update (22 ms) 200
+[2026-12-27 01:45:02.861] [32mhttp[39m: GET /content-manager/homepage/recent-documents?action=publish (15 ms) 200
+[2026-12-27 01:45:02.870] [32mhttp[39m: GET /domain-expiry/dates (9 ms) 200
+[2026-12-27 01:45:07.106] [32mhttp[39m: PUT /admin/users/me (11 ms) 200
+[2026-12-27 01:45:07.120] [32mhttp[39m: GET /admin/content-manager/collection-types/api::contact.contact/create (6 ms) 200
+[2026-12-27 01:45:07.441] [32mhttp[39m: GET /admin/project-type (2 ms) 200
+[2026-12-27 01:45:07.672] [32mhttp[39m: GET /admin/init (3 ms) 200
+[2026-12-27 01:45:07.683] [32mhttp[39m: GET /admin/users/me (9 ms) 200
+[2026-12-27 01:45:07.695] [32mhttp[39m: GET /admin/users/me/permissions (12 ms) 200
+[2026-12-27 01:45:07.724] [32mhttp[39m: GET /admin/telemetry-properties (10 ms) 204
+[2026-12-27 01:45:07.724] [32mhttp[39m: GET /admin/information (20 ms) 200
+[2026-12-27 01:45:07.736] [32mhttp[39m: GET /admin/project-settings (9 ms) 200
+[2026-12-27 01:45:07.790] [32mhttp[39m: GET /admin/guided-tour-meta (13 ms) 200
+[2026-12-27 01:45:07.801] [32mhttp[39m: GET /content-manager/init (8 ms) 200
+[2026-12-27 01:45:07.816] [32mhttp[39m: GET /content-manager/content-types-settings (15 ms) 200
+[2026-12-27 01:45:07.823] [32mhttp[39m: GET /admin/license-limit-information (32 ms) 200
+[2026-12-27 01:45:07.878] [32mhttp[39m: GET /content-manager/init (9 ms) 200
+[2026-12-27 01:45:07.917] [32mhttp[39m: GET /content-manager/content-types/api::contact.contact/configuration (14 ms) 200
+[2026-12-27 01:45:08.040] [32mhttp[39m: GET /i18n/locales (10 ms) 200
+[2026-12-27 01:45:08.050] [32mhttp[39m: GET /i18n/settings (8 ms) 200
+[2026-12-27 01:45:08.071] [32mhttp[39m: GET /i18n/ai-localization-jobs/collection-types/api::contact.contact/undefined (21 ms) 404
+[2026-12-27 01:45:09.321] [32mhttp[39m: GET /admin/settings/domain-expiry (7 ms) 200
+[2026-12-27 01:45:09.747] [32mhttp[39m: GET /admin/project-type (1 ms) 200
+[2026-12-27 01:45:09.906] [32mhttp[39m: GET /admin/init (3 ms) 200
+[2026-12-27 01:45:09.916] [32mhttp[39m: GET /admin/users/me (9 ms) 200
+[2026-12-27 01:45:09.927] [32mhttp[39m: GET /admin/users/me/permissions (11 ms) 200
+[2026-12-27 01:45:09.952] [32mhttp[39m: GET /admin/information (15 ms) 200
+[2026-12-27 01:45:09.958] [32mhttp[39m: GET /admin/telemetry-properties (8 ms) 204
+[2026-12-27 01:45:09.969] [32mhttp[39m: GET /admin/project-settings (9 ms) 200
+[2026-12-27 01:45:10.009] [32mhttp[39m: GET /admin/guided-tour-meta (8 ms) 200
+[2026-12-27 01:45:10.017] [32mhttp[39m: GET /admin/license-limit-information (8 ms) 200
+[2026-12-27 01:45:10.042] [32mhttp[39m: GET /domain-expiry/settings (8 ms) 200
+[2026-12-27 01:45:10.089] [32mhttp[39m: GET /domain-expiry/dates (6 ms) 200
+[2026-12-27 01:45:12.782] [32mhttp[39m: GET /admin/settings/domain-expiry (6 ms) 200
+[2026-12-27 01:45:13.100] [32mhttp[39m: GET /admin/project-type (2 ms) 200
+[2026-12-27 01:45:13.337] [32mhttp[39m: GET /admin/init (3 ms) 200
+[2026-12-27 01:45:13.347] [32mhttp[39m: GET /admin/users/me (9 ms) 200
+[2026-12-27 01:45:13.366] [32mhttp[39m: GET /admin/users/me/permissions (16 ms) 200
+[2026-12-27 01:45:13.385] [32mhttp[39m: GET /admin/telemetry-properties (16 ms) 204
+[2026-12-27 01:45:13.386] [32mhttp[39m: GET /admin/information (19 ms) 200
+[2026-12-27 01:45:13.395] [32mhttp[39m: GET /admin/project-settings (8 ms) 200
+[2026-12-27 01:45:13.432] [32mhttp[39m: GET /admin/guided-tour-meta (11 ms) 200
+[2026-12-27 01:45:13.441] [32mhttp[39m: GET /admin/license-limit-information (6 ms) 200
+[2026-12-27 01:45:13.460] [32mhttp[39m: GET /domain-expiry/settings (8 ms) 200
+[2026-12-27 01:45:13.514] [32mhttp[39m: GET /domain-expiry/dates (7 ms) 200
+[2026-12-27 01:45:15.185] [32mhttp[39m: PUT /domain-expiry/settings (14 ms) 200
+[2026-12-27 01:45:15.462] [32mhttp[39m: GET /domain-expiry/dates (273 ms) 200
+[2026-12-27 01:45:21.615] [32mhttp[39m: GET /admin (7 ms) 200
+[2026-12-27 01:45:22.087] [32mhttp[39m: GET /admin/project-type (1 ms) 200
+[2026-12-27 01:45:22.269] [32mhttp[39m: GET /admin/init (3 ms) 200
+[2026-12-27 01:45:22.281] [32mhttp[39m: GET /admin/users/me (9 ms) 200
+[2026-12-27 01:45:22.295] [32mhttp[39m: GET /admin/users/me/permissions (14 ms) 200
+[2026-12-27 01:45:22.306] [32mhttp[39m: GET /admin/information (10 ms) 200
+[2026-12-27 01:45:22.316] [32mhttp[39m: GET /admin/telemetry-properties (12 ms) 204
+[2026-12-27 01:45:22.332] [32mhttp[39m: GET /admin/project-settings (11 ms) 200
+[2026-12-27 01:45:22.380] [32mhttp[39m: GET /admin/guided-tour-meta (9 ms) 200
+[2026-12-27 01:45:22.391] [32mhttp[39m: GET /content-manager/homepage/count-documents (7 ms) 200
+[2026-12-27 01:45:22.402] [32mhttp[39m: GET /admin/homepage/layout (19 ms) 200
+[2026-12-27 01:45:22.409] [32mhttp[39m: GET /admin/homepage/key-statistics (17 ms) 200
+[2026-12-27 01:45:22.415] [32mhttp[39m: GET /admin/license-limit-information (34 ms) 200
+[2026-12-27 01:45:22.717] [32mhttp[39m: GET /content-manager/homepage/recent-documents?action=update (17 ms) 200
+[2026-12-27 01:45:22.730] [32mhttp[39m: GET /content-manager/homepage/recent-documents?action=publish (12 ms) 200
+[2026-12-27 01:45:22.739] [32mhttp[39m: GET /domain-expiry/dates (9 ms) 200
+[2026-12-27 01:45:26.154] [32mhttp[39m: PUT /admin/users/me (10 ms) 200
+[2026-12-27 01:45:26.169] [32mhttp[39m: GET /admin (7 ms) 200
+[2026-12-27 01:45:26.686] [32mhttp[39m: GET /admin/project-type (2 ms) 200
+[2026-12-27 01:45:26.839] [32mhttp[39m: GET /admin/init (3 ms) 200
+[2026-12-27 01:45:26.850] [32mhttp[39m: GET /admin/users/me (9 ms) 200
+[2026-12-27 01:45:26.862] [32mhttp[39m: GET /admin/users/me/permissions (12 ms) 200
+[2026-12-27 01:45:26.888] [32mhttp[39m: GET /admin/telemetry-properties (8 ms) 204
+[2026-12-27 01:45:26.888] [32mhttp[39m: GET /admin/information (21 ms) 200
+[2026-12-27 01:45:26.905] [32mhttp[39m: GET /admin/project-settings (8 ms) 200
+[2026-12-27 01:45:26.961] [32mhttp[39m: GET /admin/guided-tour-meta (10 ms) 200
+[2026-12-27 01:45:26.979] [32mhttp[39m: GET /content-manager/homepage/count-documents (14 ms) 200
+[2026-12-27 01:45:26.985] [32mhttp[39m: GET /admin/homepage/layout (21 ms) 200
+[2026-12-27 01:45:26.992] [32mhttp[39m: GET /admin/homepage/key-statistics (13 ms) 200
+[2026-12-27 01:45:26.998] [32mhttp[39m: GET /admin/license-limit-information (36 ms) 200
+[2026-12-27 01:45:27.245] [32mhttp[39m: GET /content-manager/homepage/recent-documents?action=update (18 ms) 200
+[2026-12-27 01:45:27.262] [32mhttp[39m: GET /content-manager/homepage/recent-documents?action=publish (15 ms) 200
+[2026-12-27 01:45:27.268] [32mhttp[39m: GET /domain-expiry/dates (6 ms) 200
+[2026-12-27 01:45:30.731] [32minfo[39m: Shutting down Strapi
+[2026-12-27 01:45:30.737] [32minfo[39m: Strapi has been shut down

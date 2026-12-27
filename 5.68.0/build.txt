@@ -1,0 +1,11 @@
+
+> app@0.1.0 build
+> strapi build
+
+- Building build context
+
+[2026-12-27 01:43:13.560] [33mwarn[39m: STRAPI_DISABLE_UPDATE_NOTIFICATION is no longer supported. Instead, set logger.updates.enabled to false in your server configuration.
+✔ Building build context (279ms)
+- Building admin panel
+
+✔ Building admin panel (21571ms)

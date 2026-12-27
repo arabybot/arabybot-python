@@ -1,0 +1,113 @@
+ab build ok
+ab verify ok
+ab tests ok
+[2mdist/admin/[22m[36mindex.mjs           [39m[1m[2m  0.07 kB[22m[1m[22m[2m │ gzip:  0.09 kB[22m
+[2mdist/admin/[22m[36men-CYYVCSK9.mjs     [39m[1m[2m  1.21 kB[22m[1m[22m[2m │ gzip:  0.54 kB[22m
+[2mdist/admin/[22m[36mfr-BwOYEhR_.mjs     [39m[1m[2m  1.31 kB[22m[1m[22m[2m │ gzip:  0.62 kB[22m
+[2mdist/admin/[22m[36mar-BktobHRr.mjs     [39m[1m[2m  1.46 kB[22m[1m[22m[2m │ gzip:  0.64 kB[22m
+[2mdist/admin/[22m[36mindex-C67FPoQU.mjs  [39m[1m[2m 10.57 kB[22m[1m[22m[2m │ gzip:  3.73 kB[22m
+[2mdist/admin/[22m[36mInput-0OGRD77D.mjs  [39m[1m[2m108.10 kB[22m[1m[22m[2m │ gzip: 30.05 kB[22m
+[2mdist/admin/[22m[36mindex.js           [39m[1m[2m  0.20 kB[22m[1m[22m[2m │ gzip:  0.18 kB[22m
+[2mdist/admin/[22m[36men-EAaS4b7n.js     [39m[1m[2m  1.34 kB[22m[1m[22m[2m │ gzip:  0.62 kB[22m
+[2mdist/admin/[22m[36mfr-DtK_3vBY.js     [39m[1m[2m  1.45 kB[22m[1m[22m[2m │ gzip:  0.69 kB[22m
+[2mdist/admin/[22m[36mar-BZWUWNZw.js     [39m[1m[2m  1.60 kB[22m[1m[22m[2m │ gzip:  0.73 kB[22m
+[2mdist/admin/[22m[36mindex-BUkMLa9E.js  [39m[1m[2m 10.81 kB[22m[1m[22m[2m │ gzip:  3.76 kB[22m
+[2mdist/admin/[22m[36mInput-BX2xSlBx.js  [39m[1m[2m108.47 kB[22m[1m[22m[2m │ gzip: 30.10 kB[22m
+[2mdist/server/[22m[36mindex.mjs  [39m[1m[2m0.73 kB[22m[1m[22m[2m │ gzip: 0.42 kB[22m
+[2mdist/server/[22m[36mindex.js  [39m[1m[2m0.85 kB[22m[1m[22m[2m │ gzip: 0.48 kB[22m
+npm notice 1.1kB LICENSE
+npm notice 4.9kB README.md
+npm notice 1.5kB dist/admin/ar-BktobHRr.mjs
+npm notice 1.6kB dist/admin/ar-BZWUWNZw.js
+npm notice 1.2kB dist/admin/en-CYYVCSK9.mjs
+npm notice 1.3kB dist/admin/en-EAaS4b7n.js
+npm notice 1.3kB dist/admin/fr-BwOYEhR_.mjs
+npm notice 1.4kB dist/admin/fr-DtK_3vBY.js
+npm notice 10.8kB dist/admin/index-BUkMLa9E.js
+npm notice 10.6kB dist/admin/index-C67FPoQU.mjs
+npm notice 108.1kB dist/admin/Input-0OGRD77D.mjs
+npm notice 108.5kB dist/admin/Input-BX2xSlBx.js
+npm notice 2.1kB package.json
+npm notice filename: strapi-plugin-whatsapp-link-1.0.0.tgz
+npm notice package size: 74.3 kB
+npm notice unpacked size: 256.3 kB
+npm notice total files: 17
+strapi-plugin-whatsapp-link-1.0.0.tgz
+ah build ok
+ah verify ok
+ah tests ok
+[2mdist/admin/[22m[36mindex.mjs                 [39m[1m[2m0.09 kB[22m[1m[22m[2m │ gzip: 0.10 kB[22m
+[2mdist/admin/[22m[36mWidget-CQetxCXV.mjs       [39m[1m[2m0.98 kB[22m[1m[22m[2m │ gzip: 0.47 kB[22m
+[2mdist/admin/[22m[36men-CfRFhm1H.mjs           [39m[1m[2m1.44 kB[22m[1m[22m[2m │ gzip: 0.65 kB[22m
+[2mdist/admin/[22m[36mfr-DtDSjA7S.mjs           [39m[1m[2m1.60 kB[22m[1m[22m[2m │ gzip: 0.76 kB[22m
+[2mdist/admin/[22m[36mar-DUEXgXkw.mjs           [39m[1m[2m1.81 kB[22m[1m[22m[2m │ gzip: 0.82 kB[22m
+[2mdist/admin/[22m[36mindex-C32tcddN.mjs        [39m[1m[2m2.41 kB[22m[1m[22m[2m │ gzip: 1.09 kB[22m
+[2mdist/admin/[22m[36mDomainTable-uamY00Qw.mjs  [39m[1m[2m2.53 kB[22m[1m[22m[2m │ gzip: 1.00 kB[22m
+[2mdist/admin/[22m[36mSettings-YII9x6l2.mjs     [39m[1m[2m5.71 kB[22m[1m[22m[2m │ gzip: 1.79 kB[22m
+[2mdist/admin/[22m[36mindex.js                 [39m[1m[2m0.23 kB[22m[1m[22m[2m │ gzip: 0.19 kB[22m
+[2mdist/admin/[22m[36mWidget-Cs00PSsS.js       [39m[1m[2m1.12 kB[22m[1m[22m[2m │ gzip: 0.53 kB[22m
+[2mdist/admin/[22m[36men-PM6Tdkc3.js           [39m[1m[2m1.70 kB[22m[1m[22m[2m │ gzip: 0.74 kB[22m
+[2mdist/admin/[22m[36mfr-TUWiNWcc.js           [39m[1m[2m1.85 kB[22m[1m[22m[2m │ gzip: 0.85 kB[22m
+[2mdist/admin/[22m[36mar-5keDcpwH.js           [39m[1m[2m2.06 kB[22m[1m[22m[2m │ gzip: 0.93 kB[22m
+[2mdist/admin/[22m[36mindex-BstY7Xtk.js        [39m[1m[2m2.60 kB[22m[1m[22m[2m │ gzip: 1.11 kB[22m
+[2mdist/admin/[22m[36mDomainTable-BYv1RfsY.js  [39m[1m[2m2.84 kB[22m[1m[22m[2m │ gzip: 1.00 kB[22m
+[2mdist/admin/[22m[36mSettings-B6c3UkKP.js     [39m[1m[2m6.44 kB[22m[1m[22m[2m │ gzip: 1.83 kB[22m
+[2mdist/server/[22m[36mindex.mjs  [39m[1m[2m10.01 kB[22m[1m[22m[2m │ gzip: 3.60 kB[22m
+[2mdist/server/[22m[36mindex.js  [39m[1m[2m10.13 kB[22m[1m[22m[2m │ gzip: 3.68 kB[22m
+npm notice 1.1kB LICENSE
+npm notice 3.9kB README.md
+npm notice 2.1kB dist/admin/ar-5keDcpwH.js
+npm notice 1.8kB dist/admin/ar-DUEXgXkw.mjs
+npm notice 2.8kB dist/admin/DomainTable-BYv1RfsY.js
+npm notice 2.5kB dist/admin/DomainTable-uamY00Qw.mjs
+npm notice 1.4kB dist/admin/en-CfRFhm1H.mjs
+npm notice 1.7kB dist/admin/en-PM6Tdkc3.js
+npm notice 1.6kB dist/admin/fr-DtDSjA7S.mjs
+npm notice 1.9kB dist/admin/fr-TUWiNWcc.js
+npm notice 2.6kB dist/admin/index-BstY7Xtk.js
+npm notice 2.4kB dist/admin/index-C32tcddN.mjs
+npm notice 6.4kB dist/admin/Settings-B6c3UkKP.js
+npm notice 5.7kB dist/admin/Settings-YII9x6l2.mjs
+npm notice 1.1kB dist/admin/Widget-Cs00PSsS.js
+npm notice 10.1kB dist/server/index.js
+npm notice 10.0kB dist/server/index.mjs
+npm notice 2.1kB package.json
+npm notice filename: strapi-plugin-domain-expiry-1.0.0.tgz
+npm notice package size: 20.2 kB
+npm notice unpacked size: 62.6 kB
+npm notice total files: 21
+strapi-plugin-domain-expiry-1.0.0.tgz
+5.68.0: design system copies: 1, react-intl copies: 1
+5.68.0: admin build ok
+5.68.0 ok   login
+5.68.0 ok   homepage box before any name
+5.68.0 ok   a wrong name is said
+5.68.0 ok   dates read :: badssl.com MarkMonitor Inc. Apr 7, 2027 IN 101 DAYS ; wikipedia.org MarkMonitor Inc. Jan 13, 2028 IN 382 DAYS ; w3.org Gandi SAS Jul 5, 2029 IN 921 DAYS ; strapi.io NO DATE PUBLISHED ; example.eg NO DATE PUBLISHED
+5.68.0 ok   names saved :: "www.wikipedia.org\nstrapi.io\nw3.org\nexpired.badssl.com\nexample.eg"
+5.68.0 ok   homepage box with dates
+5.68.0 ok   no access without signing in :: 401,401,401,401
+5.68.0 ok   an unfinished number is not saved :: http://127.0.0.1:1337/admin/content-manager/collection-types/api::contact.contact/create
+5.68.0 ok   link :: https://wa.me/201001234567?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%B7%D9%84%D8%A8%20%D8%B1%D9%82%D9%85%2012
+5.68.0 ok   the number stays as typed
+5.68.0 ok   no country: asks for +
+5.68.0 ok   the old refusal is gone after the correction
+5.68.0 ok   saved :: [{"chat":"https://wa.me/201001234567?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%B7%D9%84%D8%A8%20%D8%B1%D9%82%D9%85%2012","abroad":"https://wa.me/971501234567","published_at":null},{"chat":"https://wa.me/201001234567?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%B7%D9%84%D8%A8%20%D8%B1%D9%82%D9%85%2012
+5.68.0 ok   comes back after a reload :: +201001234567
+5.68.0 ok   message removed
+5.68.0 ok   number removed
+5.68.0 ok   the server refuses anything but a chat link :: 400 {"data":null,"error":{"status":400,"name":"ValidationError","message":"chat must match the following: \"/^https:\\/\\/wa\\.me\\/\\d{7,15}(\\?text=\\S+)?$/\"","d | 200 {"data":{"id":4,"documentId":"jxwvs0
+5.68.0 ok   made in the Content-Type Builder :: {"type":"customField","customField":"plugin::whatsapp-link.link","options":{"country":"EG"}}
+5.68.0 ok   our pattern is not written into the project :: {"type":"customField","customField":"plugin::whatsapp-link.link","options":{"country":"EG"}}
+5.68.0 ok   Arabic pictures
+5.68.0 ok   pictures for the README
+5.68.0 ok   no console error of ours
+      1 [2026-12-27 01:43:40.859] [33mwarn[39m: STRAPI_DISABLE_UPDATE_NOTIFICATION is no longer supported. Instead, set logger.updates.enabled to false in your server configuration.
+      1 [2026-12-27 01:43:41.373] [33mwarn[39m: [email]: The "sendmail" email provider is still supported, but for most production setups that use a dedicated SMTP relay, consider switching to @strapi/provider-email-nodemailer (set `provider` to `"nodemailer"` in your email plugin config). This message is only shown in development.
+      1 [2026-12-27 01:44:30.474] [33mwarn[39m: STRAPI_DISABLE_UPDATE_NOTIFICATION is no longer supported. Instead, set logger.updates.enabled to false in your server configuration.
+      1 [2026-12-27 01:44:31.028] [33mwarn[39m: [email]: The "sendmail" email provider is still supported, but for most production setups that use a dedicated SMTP relay, consider switching to @strapi/provider-email-nodemailer (set `provider` to `"nodemailer"` in your email plugin config). This message is only shown in development.
+ab files 17 LICENSE README.md package.json
+ah files 21 LICENSE README.md package.json
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
