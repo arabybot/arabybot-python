@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"  standalone="no"?>
+<svg 
+ width="800" height="450"
+ viewBox="0 0 800 450"
+ xmlns="http://www.w3.org/2000/svg"
+ xmlns:xlink="http://www.w3.org/1999/xlink"
+>
+
+<title>Gnuplot</title>
+<desc>Produced by GNUPLOT 6.0 patchlevel 2 </desc>
+
+<g id="gnuplot_canvas">
+
+<rect x="0" y="0" width="800" height="450" fill="none"/>
+<defs>
+
+	<circle id='gpDot' r='0.5' stroke-width='0.5' stroke='currentColor'/>
+	<path id='gpPt0' stroke-width='0.167' stroke='currentColor' d='M-1,0 h2 M0,-1 v2'/>
+	<path id='gpPt1' stroke-width='0.167' stroke='currentColor' d='M-1,-1 L1,1 M1,-1 L-1,1'/>
+	<path id='gpPt2' stroke-width='0.167' stroke='currentColor' d='M-1,0 L1,0 M0,-1 L0,1 M-1,-1 L1,1 M-1,1 L1,-1'/>
+	<rect id='gpPt3' stroke-width='0.167' stroke='currentColor' x='-1' y='-1' width='2' height='2'/>
+	<rect id='gpPt4' stroke-width='0.167' stroke='currentColor' fill='currentColor' x='-1' y='-1' width='2' height='2'/>
+	<circle id='gpPt5' stroke-width='0.167' stroke='currentColor' cx='0' cy='0' r='1'/>
+	<use xlink:href='#gpPt5' id='gpPt6' fill='currentColor' stroke='none'/>
+	<path id='gpPt7' stroke-width='0.167' stroke='currentColor' d='M0,-1.33 L-1.33,0.67 L1.33,0.67 z'/>
+	<use xlink:href='#gpPt7' id='gpPt8' fill='currentColor' stroke='none'/>
+	<use xlink:href='#gpPt7' id='gpPt9' stroke='currentColor' transform='rotate(180)'/>
+	<use xlink:href='#gpPt9' id='gpPt10' fill='currentColor' stroke='none'/>
+	<use xlink:href='#gpPt3' id='gpPt11' stroke='currentColor' transform='rotate(45)'/>
+	<use xlink:href='#gpPt11' id='gpPt12' fill='currentColor' stroke='none'/>
+	<path id='gpPt13' stroke-width='0.167' stroke='currentColor' d='M0,1.330 L1.265,0.411 L0.782,-1.067 L-0.782,-1.076 L-1.265,0.411 z'/>
+	<use xlink:href='#gpPt13' id='gpPt14' fill='currentColor' stroke='none'/>
+	<filter id='textbox' filterUnits='objectBoundingBox' x='0' y='0' height='1' width='1'>
+	  <feFlood flood-color='white' flood-opacity='1' result='bgnd'/>
+	  <feComposite in='SourceGraphic' in2='bgnd' operator='atop'/>
+	</filter>
+	<filter id='greybox' filterUnits='objectBoundingBox' x='0' y='0' height='1' width='1'>
+	  <feFlood flood-color='lightgrey' flood-opacity='1' result='grey'/>
+	  <feComposite in='SourceGraphic' in2='grey' operator='atop'/>
+	</filter>
+</defs>
+<g fill="none" color="white" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="black" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='gray' stroke-dasharray='2,4' class="gridline"  d='M72.80,402.00 L766.39,402.00  '/></g>
+<g fill="none" color="gray" stroke="gray" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M72.80,402.00 L84.80,402.00 M766.39,402.00 L754.39,402.00  '/>	<g transform="translate(61.60,407.20)" stroke="none" fill="black" font-family="IBM Plex Sans Arabic" font-size="16.00"  text-anchor="end">
+		<text><tspan font-family="IBM Plex Sans Arabic" > 0</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="black" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='gray' stroke-dasharray='2,4' class="gridline"  d='M72.80,354.86 L766.39,354.86  '/></g>
+<g fill="none" color="gray" stroke="gray" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M72.80,354.86 L84.80,354.86 M766.39,354.86 L754.39,354.86  '/>	<g transform="translate(61.60,360.06)" stroke="none" fill="black" font-family="IBM Plex Sans Arabic" font-size="16.00"  text-anchor="end">
+		<text><tspan font-family="IBM Plex Sans Arabic" > 100</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="black" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='gray' stroke-dasharray='2,4' class="gridline"  d='M72.80,307.72 L766.39,307.72  '/></g>
+<g fill="none" color="gray" stroke="gray" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M72.80,307.72 L84.80,307.72 M766.39,307.72 L754.39,307.72  '/>	<g transform="translate(61.60,312.92)" stroke="none" fill="black" font-family="IBM Plex Sans Arabic" font-size="16.00"  text-anchor="end">
+		<text><tspan font-family="IBM Plex Sans Arabic" > 200</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="black" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='gray' stroke-dasharray='2,4' class="gridline"  d='M72.80,260.58 L766.39,260.58  '/></g>
+<g fill="none" color="gray" stroke="gray" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M72.80,260.58 L84.80,260.58 M766.39,260.58 L754.39,260.58  '/>	<g transform="translate(61.60,265.78)" stroke="none" fill="black" font-family="IBM Plex Sans Arabic" font-size="16.00"  text-anchor="end">
+		<text><tspan font-family="IBM Plex Sans Arabic" > 300</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="black" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='gray' stroke-dasharray='2,4' class="gridline"  d='M72.80,213.43 L766.39,213.43  '/></g>
+<g fill="none" color="gray" stroke="gray" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M72.80,213.43 L84.80,213.43 M766.39,213.43 L754.39,213.43  '/>	<g transform="translate(61.60,218.63)" stroke="none" fill="black" font-family="IBM Plex Sans Arabic" font-size="16.00"  text-anchor="end">
+		<text><tspan font-family="IBM Plex Sans Arabic" > 400</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="black" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='gray' stroke-dasharray='2,4' class="gridline"  d='M72.80,166.29 L766.39,166.29  '/></g>
+<g fill="none" color="gray" stroke="gray" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M72.80,166.29 L84.80,166.29 M766.39,166.29 L754.39,166.29  '/>	<g transform="translate(61.60,171.49)" stroke="none" fill="black" font-family="IBM Plex Sans Arabic" font-size="16.00"  text-anchor="end">
+		<text><tspan font-family="IBM Plex Sans Arabic" > 500</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="black" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='gray' stroke-dasharray='2,4' class="gridline"  d='M72.80,119.15 L766.39,119.15  '/></g>
+<g fill="none" color="gray" stroke="gray" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M72.80,119.15 L84.80,119.15 M766.39,119.15 L754.39,119.15  '/>	<g transform="translate(61.60,124.35)" stroke="none" fill="black" font-family="IBM Plex Sans Arabic" font-size="16.00"  text-anchor="end">
+		<text><tspan font-family="IBM Plex Sans Arabic" > 600</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="black" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="gray" stroke="currentColor" stroke-width="0.50" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='gray' stroke-dasharray='2,4' class="gridline"  d='M72.80,72.01 L766.39,72.01  '/></g>
+<g fill="none" color="gray" stroke="gray" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M72.80,72.01 L84.80,72.01 M766.39,72.01 L754.39,72.01  '/>	<g transform="translate(61.60,77.21)" stroke="none" fill="black" font-family="IBM Plex Sans Arabic" font-size="16.00"  text-anchor="end">
+		<text><tspan font-family="IBM Plex Sans Arabic" > 700</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M113.60,402.00 L113.60,390.00 M113.60,72.01 L113.60,84.01  '/>	<g transform="translate(113.60,431.20)" stroke="none" fill="black" font-family="IBM Plex Sans Arabic" font-size="16.00"  text-anchor="middle">
+		<text><tspan font-family="IBM Plex Sans Arabic" >السبت</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M215.60,402.00 L215.60,390.00 M215.60,72.01 L215.60,84.01  '/>	<g transform="translate(215.60,431.20)" stroke="none" fill="black" font-family="IBM Plex Sans Arabic" font-size="16.00"  text-anchor="middle">
+		<text><tspan font-family="IBM Plex Sans Arabic" >الأحد</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M317.60,402.00 L317.60,390.00 M317.60,72.01 L317.60,84.01  '/>	<g transform="translate(317.60,431.20)" stroke="none" fill="black" font-family="IBM Plex Sans Arabic" font-size="16.00"  text-anchor="middle">
+		<text><tspan font-family="IBM Plex Sans Arabic" >الاثنين</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M419.60,402.00 L419.60,390.00 M419.60,72.01 L419.60,84.01  '/>	<g transform="translate(419.60,431.20)" stroke="none" fill="black" font-family="IBM Plex Sans Arabic" font-size="16.00"  text-anchor="middle">
+		<text><tspan font-family="IBM Plex Sans Arabic" >الثلاثاء</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M521.59,402.00 L521.59,390.00 M521.59,72.01 L521.59,84.01  '/>	<g transform="translate(521.59,431.20)" stroke="none" fill="black" font-family="IBM Plex Sans Arabic" font-size="16.00"  text-anchor="middle">
+		<text><tspan font-family="IBM Plex Sans Arabic" >الأربعاء</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M623.59,402.00 L623.59,390.00 M623.59,72.01 L623.59,84.01  '/>	<g transform="translate(623.59,431.20)" stroke="none" fill="black" font-family="IBM Plex Sans Arabic" font-size="16.00"  text-anchor="middle">
+		<text><tspan font-family="IBM Plex Sans Arabic" >الخميس</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M725.59,402.00 L725.59,390.00 M725.59,72.01 L725.59,84.01  '/>	<g transform="translate(725.59,431.20)" stroke="none" fill="black" font-family="IBM Plex Sans Arabic" font-size="16.00"  text-anchor="middle">
+		<text><tspan font-family="IBM Plex Sans Arabic" >الجمعة</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M72.80,72.01 L72.80,402.00 L766.39,402.00 L766.39,72.01 L72.80,72.01 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+	<g id="gnuplot_plot_1" ><title>"week.dat" using 0:2:xtic(1)</title>
+<g fill="none" color="white" stroke="black" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb( 91,  43, 214)'  d='M113.60,251.15 L215.60,208.72 L317.60,220.51 L419.60,185.15 L521.59,194.58 L623.59,123.87 L725.59,303.00  '/>	<use xlink:href='#gpPt6' transform='translate(113.60,251.15) scale(6.00)' color='rgb( 91,  43, 214)'/>
+	<use xlink:href='#gpPt6' transform='translate(215.60,208.72) scale(6.00)' color='rgb( 91,  43, 214)'/>
+	<use xlink:href='#gpPt6' transform='translate(317.60,220.51) scale(6.00)' color='rgb( 91,  43, 214)'/>
+	<use xlink:href='#gpPt6' transform='translate(419.60,185.15) scale(6.00)' color='rgb( 91,  43, 214)'/>
+	<use xlink:href='#gpPt6' transform='translate(521.59,194.58) scale(6.00)' color='rgb( 91,  43, 214)'/>
+	<use xlink:href='#gpPt6' transform='translate(623.59,123.87) scale(6.00)' color='rgb( 91,  43, 214)'/>
+	<use xlink:href='#gpPt6' transform='translate(725.59,303.00) scale(6.00)' color='rgb( 91,  43, 214)'/>
+</g>
+	</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="black" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M72.80,72.01 L72.80,402.00 L766.39,402.00 L766.39,72.01 L72.80,72.01 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(419.59,41.21)" stroke="none" fill="black" font-family="IBM Plex Sans Arabic" font-size="16.00"  text-anchor="middle">
+		<text><tspan font-family="IBM Plex Sans Arabic" >‫أرسلنا 590 رسالة على WhatsApp (الخميس).‬</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+</g>
+</svg>
+

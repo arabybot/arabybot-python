@@ -1,0 +1,29 @@
+431116 Amiri.ttf
+235924 Plex.ttf
+-- without the locale
+
+set locale "ar_EG.UTF-8"
+                        ^
+"noloc.gp" line 2: Locale not available
+Generation complete.
+-- week
+-- bars
+-- right
+-- months
+-- digits
+-- svg0
+-- svg1
+-- lat0
+-- lat1
+-- pdf
+-- gd
+-- nofont
+-- LC_ALL=C
+"enc.gp" line 1: warning: iconv failed to convert degree sign
+"week.gp" line 1: warning: iconv failed to convert degree sign
+gnuplot 6.0 patchlevel 2
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+VTTYDK+IBMPlexSansArabic-Regular     TrueType          WinAnsi          yes yes yes      7  0
+VPSMAT+IBMPlexSansArabic-Regular     CID TrueType      Identity-H       yes yes yes      8  0
+bars.png digits.png enc.png gd.png lat0.png lat1.png months.png noenc.png nofont.png pdf-1.png right.png svg0.png svg0.svg svg1.png svg1.svg week.pdf week.png 
