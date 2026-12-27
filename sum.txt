@@ -1,0 +1,18 @@
+431116 Amiri.ttf
+235924 Plex.ttf
+-- matplotlib
+matplotlib 3.11.2
+-- pymupdf_text
+pymupdf_text 2.3
+-- reportlab
+reportlab 5.2.0
+-- borb
+borb 3.1.0
+['ByFont', 'ByFontColor', 'ByFontSize', 'CompositeFont', 'Font', 'GoogleTrueTypeFont', 'HorizontalBreak', 'MapOfTheContiguousUnitedStatesOfAmerica', 'SimpleFont', 'Standard14Fonts', 'TableOfContents',
+-- canvas
+Unable to revert mtime: /usr/share/fonts/truetype/liberation
+Unable to revert mtime: /usr/share/fonts/truetype/noto
+-- satori
+satori satori 0.67.1
+-- jspdf_sym
+borb.pdf borb.png canvas.png chrome_canvas.png jspdf_sym.pdf jspdf_sym.png matplotlib.png pymupdf_text.pdf pymupdf_text.png reportlab.pdf reportlab.png satori.png satori.svg satori_rtl.png 
