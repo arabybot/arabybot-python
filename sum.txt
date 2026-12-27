@@ -1,0 +1,28 @@
+No match for argument: google-noto-sans-arabic-vf-fonts
+== almalinux:8
+sh: convert: command not found
+sh: convert: command not found
+sh: convert: command not found
+
+Complete!
+== almalinux:9
+Version: ImageMagick 6.9.13-63 Q16 x86_64 20042 https://legacy.imagemagick.org
+Delegates (built-in): bzlib cairo djvu fontconfig freetype gslib gvc jbig jng jp2 jpeg lcms lqr ltdl lzma openexr pangocairo png ps raqm raw rsvg tiff webp wmf x xml zlib
+
+Complete!
+== almalinux:10
+Version: ImageMagick 7.1.2-38 Q16-HDRI x86_64 25643 https://imagemagick.org
+Delegates (built-in): bzlib cairo djvu fftw fontconfig freetype gslib gvc heic jbig jng jp2 jpeg jxl lcms lqr ltdl lzma openexr pangocairo png ps raqm raw rsvg tiff webp wmf x xml zip zlib zstd
+https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-39/ImageMagick-7.1.2-39-x86_64.AppImage
+AppRun
+imagemagick.desktop
+imagemagick.png
+usr
+Version: ImageMagick 7.1.2-39 Q16-HDRI x86_64 c3c401152:20261225 https://imagemagick.org
+Delegates (built-in): bzlib djvu fontconfig freetype heic jbig jng jp2 jpeg lcms lqr lzma openexr png raqm tiff webp x xml zlib
+magick: no decode delegate for this image format `مرحبا بكم 125' @ error/constitute.c/ReadImageInternal/923.
+appimage.png
+crb-almalinux-10.png
+crb-almalinux-9.png
+p-almalinux-10.png
+p-almalinux-9.png
