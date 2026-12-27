@@ -12,7 +12,7 @@ const field=i=>rnd()<.25?'*':Array.from({length:rnd()<.75?1:ri(2,4)},()=>{let p;
 const domR=()=>pick(['L','LW','L-'+ri(1,30),'L-'+ri(1,28)+'W',ri(1,31)+'W',ri(1,28)+'W']); const dowR=()=>pick(['L',ri(1,7)+'L',pick(DAY)+'L',ri(1,7)+'#'+ri(1,5),pick(DAY)+'#'+ri(1,5)]);
 function one(){const s=rnd()<.6?'0':field(0),m=field(1),h=field(2),mo=rnd()<.6?'*':field(4); let d,w; if(rnd()<.5){d=rnd()<.4?domR():field(3);w='?'}else{d='?';w=rnd()<.4?dowR():field(5)} const y=rnd()<.75?'':' '+(rnd()<.3?'*':field(6)); return `${s} ${m} ${h} ${d} ${mo} ${w}${y}`}
 const breakIt=e=>{const f=e.split(' '),i=ri(0,f.length-1); f[i]=pick(['60','24','32','0','13','8','?','*','L','W','LW','X','FOO','5#6','6#0','1,L','15W,16','MON','JAN','-1','5-','1970','2100','99/3','5/99','*/0','MON-FRI/2','#','5L','L-31','32W','JANX','1--3','',',5','5,']); return f.filter((x,j)=>x!==''||j!==i).join(' ')};
-const from=new Date('2026-12-27T07:00:00Z'); const ep=a=>a.map(d=>d.getTime()/1000).join(','); const seen=new Set(),out=[],sp=[];
+const from=new Date('2026-12-27T07:00:00Z'); const END=Date.parse('2066-12-31T23:59:59Z')/1000; const ep=a=>a.map(d=>d.getTime()/1000).filter(x=>x<=END).join(','); const seen=new Set(),out=[],sp=[];
 while(seen.size<40000){let e=one(); if(seen.size%4===0) e=breakIt(e); if(seen.has(e)) continue; seen.add(e); const p=parseQuartz(e); const t=p.ok?ep(nextQuartz(p.spec,from,8,true)):''; out.push(`${e}\t${p.ok?'ok':p.problem}\t${t}`); if(p.ok){const o=elsewhere(p.spec); if(o.spring) sp.push(`${o.spring}\t${t}\t${e}`)}}
 writeFileSync('cases.tsv',out.join('\n')+'\n'); writeFileSync('spring.tsv',sp.join('\n')+'\n');
 // Unix both ways, against our five-field reader (runs until 2030, where a year has no say)

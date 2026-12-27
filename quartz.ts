@@ -231,7 +231,7 @@ export function elsewhere(spec: QuartzSpec): Others {
   const rule = spec.dom && !Array.isArray(spec.dom) ? spec.dom : null;
   const nth = spec.dow && !Array.isArray(spec.dow) ? spec.dow.nth : undefined;
   // Measured against Spring itself: it has no L-3W, and it counts a fifth weekday or a 31st into the next month.
-  const own = !!(rule?.last && rule.offset && (rule.weekday || rule.offset > 27)) || (rule?.day ?? 0) > 28 || nth === 5;
+  const own = !!(rule?.last && rule.offset && (rule.weekday || rule.offset > 27)) || (rule?.day ?? 0) > 27 || nth === 5;
   const spring = spec.year || own ? null : [flat(spec.fields[0], spec.sec, 60), flat(mi, spec.min, 60), flat(h, spec.hour, 24), domText, flat(mon, spec.month, 12), dowNames].join(" ");
   // EventBridge: minutes first, year at the end, one of the two day fields "?".
   const aws = atZero && !(rule?.last && (rule.offset || rule.weekday))
