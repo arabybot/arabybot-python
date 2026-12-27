@@ -1,0 +1,38 @@
+== 2.2.6-8.3-latest-n.txt
+      1 webtrees 2.2.6
+      1 72 checks, 0 wrong
+      1 exit 0
+      1 PHP Warning:  parse_ini_file(/home/runner/work/arabybot-python/arabybot-python/t/webtrees/app/../data/config.ini.php): Failed to open stream: No such file or directory in /home/runner/work/arabybot-python/arabybot-python/t/webtrees/app/Cli/Console.php on line 69
+      7 ok
+      1 exit 0
+== 2.2.6-8.3-latest-w.txt
+      1 webtrees 2.2.6
+      1 855 checks, 0 wrong
+      1 exit 0
+      1 PHP Warning:  parse_ini_file(/home/runner/work/arabybot-python/arabybot-python/t/webtrees/app/../data/config.ini.php): Failed to open stream: No such file or directory in /home/runner/work/arabybot-python/arabybot-python/t/webtrees/app/Cli/Console.php on line 69
+      9 ok
+      1 exit 0
+== latest-8.4-latest-n.txt
+      1 webtrees 2.2.8
+      1 72 checks, 0 wrong
+      1 exit 0
+      7 ok
+      1 exit 0
+== latest-8.4-latest-w.txt
+      1 webtrees 2.2.8
+      1 855 checks, 0 wrong
+      1 exit 0
+      9 ok
+      1 exit 0
+== latest-8.5-latest-n.txt
+      1 webtrees 2.2.8
+      1 72 checks, 0 wrong
+      1 exit 0
+      7 ok
+      1 exit 0
+== latest-8.5-latest-w.txt
+      1 webtrees 2.2.8
+      1 855 checks, 0 wrong
+      1 exit 0
+      9 ok
+      1 exit 0

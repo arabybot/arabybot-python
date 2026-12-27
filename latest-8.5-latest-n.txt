@@ -1,0 +1,13 @@
+webtrees 2.2.8
+72 checks, 0 wrong
+exit 0
+  0/12 [>---------------------------] 0% 10.0 MiB, < 1 ms elapsed
+ 12/12 [============================] 100% 10.0 MiB, < 1 ms elapsed 768/768 [====================] 100%, 14.0 MiB, < 1 ms elapsed, < 1 ms remainingok     visitor: the son is alive, his name stays hidden
+ok     visitor: a father and his father, both dead
+ok     owner: a daughter, her father and grandfather
+ok     an adopted child gets no lineage from the family
+ok     names in Latin letters
+ok     settings page
+ok     one father, no family name
+ok     the other spelling
+exit 0
