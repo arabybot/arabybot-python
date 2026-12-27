@@ -1,0 +1,84 @@
+== 4.1.0.4 8.3
+40748add9f4f: Download complete
+808572366593: Download complete
+c55a03501639: Download complete
+40748add9f4f: Pull complete
+6ec57f1a7e9a: Pull complete
+c12acd0b4623: Pull complete
+b0cf9eff56df: Pull complete
+4933cfa62e21: Pull complete
+d9c43d9b7824: Pull complete
+4ccbd579b597: Pull complete
+048db937f412: Pull complete
+808572366593: Pull complete
+cbabfaa5e420: Pull complete
+a4fec2011f60: Pull complete
+c55a03501639: Pull complete
+72ceb4dbf408: Pull complete
+796e63784a20: Pull complete
+Digest: sha256:5d805b6aefe067d12e010424e4fa2fb9642f5c6bd3821a43b246be88fe63188d
+Status: Downloaded newer image for tiago2/cap:4
+ok 4.1.0.4: uploaded and installed from the admin
+ok 4.1.0.4: wrong keys and a wrong address are not saved
+ok 4.1.0.4: offered in the store settings
+ok 4.1.0.4: no check, no account
+ok 4.1.0.4: a wrong field, corrected and sent again: account made
+ok 4.1.0.4: no check, no return request
+ok 4.1.0.4: refused by the service, no account
+ok 4.1.0.4: a review is accepted
+ok 4.1.0.4: hCaptcha: a message is sent
+ok 4.1.0.4: Cap on a server of its own: saved, a message is sent, no check or a wrong secret and it is not
+      1 2026-12-27 03:08:35 - Turnstile and hCaptcha: cap does not accept the secret key
+== 3.0.5.1 8.3
+
+ok 3.0.5.1: uploaded and installed from the admin
+ok 3.0.5.1: wrong keys and a wrong address are not saved
+ok 3.0.5.1: offered in the store settings
+ok 3.0.5.1: no check, no account
+ok 3.0.5.1: a wrong field, corrected and sent again: account made
+ok 3.0.5.1: no check, no return request
+ok 3.0.5.1: refused by the service, no account
+ok 3.0.5.1: a review is accepted
+ok 3.0.5.1: hCaptcha: a message is sent
+ok 3.0.5.1: Cap on a server of its own: saved, a message is sent, no check or a wrong secret and it is not
+      1 2026-12-27 3:09:08 - Turnstile and hCaptcha: cap does not accept the secret key
+Unable to find image 'php:7.4-cli' locally
+7.4-cli: Pulling from library/php
+fb5a4c8af82f: Pulling fs layer
+d3e4898bfd25: Pulling fs layer
+c428f1a49423: Pulling fs layer
+972155ae644b: Pulling fs layer
+c77004105467: Pulling fs layer
+a8e3b94fe6c1: Pulling fs layer
+156740b07ef8: Pulling fs layer
+a603fa5e3b41: Pulling fs layer
+30f377be4678: Pulling fs layer
+c428f1a49423: Download complete
+fb5a4c8af82f: Download complete
+d3e4898bfd25: Download complete
+30f377be4678: Download complete
+a8e3b94fe6c1: Download complete
+972155ae644b: Download complete
+a603fa5e3b41: Download complete
+c77004105467: Download complete
+156740b07ef8: Download complete
+c428f1a49423: Pull complete
+a603fa5e3b41: Pull complete
+fb5a4c8af82f: Pull complete
+a8e3b94fe6c1: Pull complete
+972155ae644b: Pull complete
+156740b07ef8: Pull complete
+d3e4898bfd25: Pull complete
+c77004105467: Pull complete
+30f377be4678: Pull complete
+Digest: sha256:620a6b9f4d4feef2210026172570465e9d0c1de79766418d3affd09190a7fda5
+Status: Downloaded newer image for php:7.4-cli
+      1 No syntax errors detected in opencart-3/upload/admin/controller/extension/captcha/turnstile_hcaptcha.php
+      1 No syntax errors detected in opencart-3/upload/admin/language/ar/extension/captcha/turnstile_hcaptcha.php
+      1 No syntax errors detected in opencart-3/upload/admin/language/en-gb/extension/captcha/turnstile_hcaptcha.php
+      1 No syntax errors detected in opencart-3/upload/admin/language/fr-fr/extension/captcha/turnstile_hcaptcha.php
+      1 No syntax errors detected in opencart-3/upload/catalog/controller/extension/captcha/turnstile_hcaptcha.php
+      1 No syntax errors detected in opencart-3/upload/catalog/language/ar/extension/captcha/turnstile_hcaptcha.php
+      1 No syntax errors detected in opencart-3/upload/catalog/language/en-gb/extension/captcha/turnstile_hcaptcha.php
+      1 No syntax errors detected in opencart-3/upload/catalog/language/fr-fr/extension/captcha/turnstile_hcaptcha.php
+done
