@@ -31,4 +31,10 @@ plex, bold = Font('ibmplexsanscondensed/IBMPlexSansCondensed-Medium.ttf', 'plex-
 ascii_ = [chr(i) for i in range(33, 127)] + ['–', '…', '·', '✓']
 ah = {'medium': {c: plex.draw(c)[:2] for c in ascii_ if ord(c) in plex.tt.getBestCmap()}, 'bold': {c: bold.draw(c)[:2] for c in ascii_ if ord(c) in bold.tt.getBestCmap()}}
 json.dump(ab, open('../out/ab.json', 'w'), ensure_ascii=False, separators=(',', ':')); json.dump(ah, open('../out/ah.json', 'w'), ensure_ascii=False, separators=(',', ':'))
+gsub = zain.tt['GSUB'].table; tags = sorted({f.FeatureTag for f in gsub.FeatureList.FeatureRecord}); print('features', tags, [g for g in zain.order if 'ar' in g.lower() and any(d in g.lower() for d in ('zero', 'one', 'two', 'three', '066'))][:20])
+for tag in tags:
+    if tag.startswith(('ss', 'cv', 'locl', 'salt')) and zain.draw('٣', **{tag: True})[1] != zain.draw('3')[1]: print('real digits with', tag)
+other = Font('almarai/Almarai-Bold.ttf', 'almarai-b.ttf'); print(other.owner, '|', (other.licence or '')[:90])
+ab['east'] = {c: other.draw(c) for c in '٠١٢٣٤٥٦٧٨٩'}; print(ab['east']['٣'][1] != other.draw('3')[1], {c: v[0] for c, v in ab['east'].items()}, {c: v[2] for c, v in ab['east'].items()})
+json.dump(ab, open('../out/ab.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print('ab', len(open('../out/ab.json').read()), 'ah', len(open('../out/ah.json').read())); print(zain.owner, '|', zain.licence); print(plex.owner, '|', plex.licence); print(ab['months'][3][2], ab['art']['كَتَبَ'][2], ah['bold']['W'][0])
