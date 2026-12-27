@@ -1,0 +1,82 @@
+##### ab-Linux.txt
+2026:12:27 14:05:01  IMG-20261227-WA0013.jpg  (chat export)
+2026:12:27 14:05:00  IMG-20261227-WA0012.jpg  (chat export)
+2026:12:27 12:00:04  VID-20261227-WA0004.mp4  (file name, day only)
+2025:11:05 09:56:01  WhatsApp Image 1447-05-14 at 09.56.01_988375b7.jpg  (file name)
+2026:12:27 12:00:03  STK-20261227-WA0003.webp  (file name, day only)
+2026:12:27 12:00:05  PTT-20261227-WA0005.opus  (file name, day only)
+2026:12:27 12:00:08  IMG-20261227-WA0008.jpg  (file name, day only)
+2026:12:27 12:00:06  AUD-20261227-WA0006.m4a  (file name, day only)
+2026:12:27 12:00:02  IMG-20261227-WA0002.png  (file name, day only)
+2021:06:28 12:01:14  IMG-20210628-WA0074.jpg  (file name, day only)
+2026:12:27 14:05:33  WhatsApp Image 2026-12-27 at 2.05.33 PM.jpeg  (file name)
+    3 directories scanned
+    1 files failed condition
+    7 image files updated
+    3 directories scanned
+    2 image files updated
+    3 directories scanned
+    1 image files updated
+ok    IMG-20210628-WA0074.jpg  DateTimeOriginal  2021-06-28 12:01:14
+ok    IMG-20261227-WA0002.png  DateTimeOriginal  2026-12-27 12:00:02
+ok    STK-20261227-WA0003.webp  CreateDate  2026-12-27 12:00:03
+ok    VID-20261227-WA0004.mp4  TrackCreateDate  2026-12-27 12:00:04
+ok    PTT-20261227-WA0005.opus  FileModifyDate  2026-12-27 12:00:05
+ok    AUD-20261227-WA0006.m4a  CreateDate  2026-12-27 12:00:06
+ok    WhatsApp Image 2026-12-27 at 2.05.33 PM.jpeg  DateTimeOriginal  2026-12-27 14:05:33
+ok    WhatsApp Image 1447-05-14 at 09.56.01_988375b7.jpg  DateTimeOriginal  2025-11-05 09:56:01
+ok    IMG-20261227-WA0008.jpg  DateTimeOriginal  2019-01-02 03:04:05
+ok    IMG-20261227-WA0012.jpg  DateTimeOriginal  2026-12-27 14:05:00
+ok    IMG-20261227-WA0013.jpg  DateTimeOriginal  2026-12-27 14:05:01
+##### ab-Windows.txt
+2026:12:27 14:05:00  IMG-20261227-WA0012.jpg  (chat export)
+2026:12:27 14:05:01  IMG-20261227-WA0013.jpg  (chat export)
+2026:12:27 12:00:06  AUD-20261227-WA0006.m4a  (file name, day only)
+2021:06:28 12:01:14  IMG-20210628-WA0074.jpg  (file name, day only)
+2026:12:27 12:00:02  IMG-20261227-WA0002.png  (file name, day only)
+2026:12:27 12:00:08  IMG-20261227-WA0008.jpg  (file name, day only)
+2026:12:27 12:00:05  PTT-20261227-WA0005.opus  (file name, day only)
+2026:12:27 12:00:03  STK-20261227-WA0003.webp  (file name, day only)
+2026:12:27 12:00:04  VID-20261227-WA0004.mp4  (file name, day only)
+2025:11:05 09:56:01  WhatsApp Image 1447-05-14 at 09.56.01_988375b7.jpg  (file name)
+2026:12:27 14:05:33  WhatsApp Image 2026-12-27 at 2.05.33 PM.jpeg  (file name)
+    3 directories scanned
+    1 files failed condition
+    7 image files updated
+    3 directories scanned
+    2 image files updated
+    3 directories scanned
+    1 image files updated
+ok    IMG-20210628-WA0074.jpg  DateTimeOriginal  2021-06-28 12:01:14
+ok    IMG-20261227-WA0002.png  DateTimeOriginal  2026-12-27 12:00:02
+ok    STK-20261227-WA0003.webp  CreateDate  2026-12-27 12:00:03
+ok    VID-20261227-WA0004.mp4  TrackCreateDate  2026-12-27 12:00:04
+ok    PTT-20261227-WA0005.opus  FileModifyDate  2026-12-27 12:00:05
+ok    AUD-20261227-WA0006.m4a  CreateDate  2026-12-27 12:00:06
+ok    WhatsApp Image 2026-12-27 at 2.05.33 PM.jpeg  DateTimeOriginal  2026-12-27 14:05:33
+ok    WhatsApp Image 1447-05-14 at 09.56.01_988375b7.jpg  DateTimeOriginal  2025-11-05 09:56:01
+ok    IMG-20261227-WA0008.jpg  DateTimeOriginal  2019-01-02 03:04:05
+ok    IMG-20261227-WA0012.jpg  DateTimeOriginal  2026-12-27 14:05:00
+ok    IMG-20261227-WA0013.jpg  DateTimeOriginal  2026-12-27 14:05:01
+##### ah-Linux.txt
+/tmp/tmp.GRxdIT9KtZ/aimark.jpg: place 30.04440, 31.23570
+/tmp/tmp.GRxdIT9KtZ/serial.jpg: serial number 00482913
+/tmp/tmp.GRxdIT9KtZ/motion.jpg: short video inside
+/tmp/tmp.GRxdIT9KtZ/prompt.png: AI prompt "a red chair on a beach, photo Steps: 20, Sampler: Euler a, Seed: 1"
+/tmp/tmp.GRxdIT9KtZ/cropped.jpg: uncropped small copy
+/tmp/tmp.GRxdIT9KtZ/people.jpg: people "Omar"
+/tmp/tmp.GRxdIT9KtZ/phone.webp: iPhone 17, 2026:12:27 14:05:33
+/tmp/tmp.GRxdIT9KtZ/xmp-place.jpg: place -33.92490, -18.42410
+/tmp/tmp.GRxdIT9KtZ/place.jpg: place 30.04440, 31.23570
+all right
+##### ah-Windows.txt
+C:/Users/RUNNER~1/AppData/Local/Temp/tmp.A6IZ9ADEW7/aimark.jpg: place 30.04440, 31.23570
+C:/Users/RUNNER~1/AppData/Local/Temp/tmp.A6IZ9ADEW7/cropped.jpg: uncropped small copy
+C:/Users/RUNNER~1/AppData/Local/Temp/tmp.A6IZ9ADEW7/motion.jpg: short video inside
+C:/Users/RUNNER~1/AppData/Local/Temp/tmp.A6IZ9ADEW7/people.jpg: people "Omar"
+C:/Users/RUNNER~1/AppData/Local/Temp/tmp.A6IZ9ADEW7/phone.webp: iPhone 17, 2026:12:27 14:05:33
+C:/Users/RUNNER~1/AppData/Local/Temp/tmp.A6IZ9ADEW7/place.jpg: place 30.04440, 31.23570
+C:/Users/RUNNER~1/AppData/Local/Temp/tmp.A6IZ9ADEW7/prompt.png: AI prompt "a red chair on a beach, photo Steps: 20, Sampler: Euler a, Seed: 1"
+C:/Users/RUNNER~1/AppData/Local/Temp/tmp.A6IZ9ADEW7/serial.jpg: serial number 00482913
+C:/Users/RUNNER~1/AppData/Local/Temp/tmp.A6IZ9ADEW7/xmp-place.jpg: place -33.92490, -18.42410
+all right
