@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fo:root xmlns:fo="http://www.w3.org/1999/XSL/Format" font-family="Amiri" font-size="12pt" language="ar">
+  <fo:layout-master-set>
+    <fo:simple-page-master master-name="a4" page-width="210mm" page-height="297mm" margin="18mm" writing-mode="rl-tb">
+      <fo:region-body margin-bottom="14mm"/>
+      <fo:region-after extent="10mm"/>
+    </fo:simple-page-master>
+  </fo:layout-master-set>
+
+  <!-- writing-mode turns the text, the table columns and the page around;
+       format="&#x0661;" writes the page numbers as ١ ٢ ٣ -->
+  <fo:page-sequence master-reference="a4" writing-mode="rl-tb" format="&#x0661;">
+    <fo:static-content flow-name="xsl-region-after">
+      <fo:block text-align="center" font-size="10pt">صفحة <fo:page-number/></fo:block>
+    </fo:static-content>
+    <fo:flow flow-name="xsl-region-body">
+      <fo:block font-size="24pt" font-weight="bold">فاتورة</fo:block>
+      <fo:block space-after="8mm">رقم الفاتورة: INV-2031 — التاريخ: 27/12/2026</fo:block>
+      <fo:block font-weight="bold">شركة النخيل للتجارة</fo:block>
+      <fo:block space-after="8mm">شارع التحرير، الدقي، الجيزة — هاتف <fo:bidi-override direction="ltr" unicode-bidi="embed">+20 100 000 0000</fo:bidi-override></fo:block>
+
+      <fo:table table-layout="fixed" width="100%" border-collapse="collapse">
+        <fo:table-column column-width="proportional-column-width(5)"/>
+        <fo:table-column column-width="proportional-column-width(2)"/>
+        <fo:table-column column-width="proportional-column-width(2)"/>
+        <fo:table-column column-width="proportional-column-width(2)"/>
+        <fo:table-header font-weight="bold" background-color="#e8eef2">
+          <fo:table-row>
+            <fo:table-cell padding="2mm" border="0.5pt solid #8a99a5"><fo:block>الصنف</fo:block></fo:table-cell>
+            <fo:table-cell padding="2mm" border="0.5pt solid #8a99a5"><fo:block>الكمية</fo:block></fo:table-cell>
+            <fo:table-cell padding="2mm" border="0.5pt solid #8a99a5"><fo:block>السعر</fo:block></fo:table-cell>
+            <fo:table-cell padding="2mm" border="0.5pt solid #8a99a5"><fo:block>الإجمالي</fo:block></fo:table-cell>
+          </fo:table-row>
+        </fo:table-header>
+        <fo:table-body>
+          <fo:table-row>
+            <fo:table-cell padding="2mm" border="0.5pt solid #8a99a5"><fo:block>ورق طباعة A4 (80 جم)</fo:block></fo:table-cell>
+            <fo:table-cell padding="2mm" border="0.5pt solid #8a99a5"><fo:block>10</fo:block></fo:table-cell>
+            <fo:table-cell padding="2mm" border="0.5pt solid #8a99a5"><fo:block>250.00</fo:block></fo:table-cell>
+            <fo:table-cell padding="2mm" border="0.5pt solid #8a99a5"><fo:block>2,500.00</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row>
+            <fo:table-cell padding="2mm" border="0.5pt solid #8a99a5"><fo:block>حبر طابعة HP 85A</fo:block></fo:table-cell>
+            <fo:table-cell padding="2mm" border="0.5pt solid #8a99a5"><fo:block>2</fo:block></fo:table-cell>
+            <fo:table-cell padding="2mm" border="0.5pt solid #8a99a5"><fo:block>1,150.00</fo:block></fo:table-cell>
+            <fo:table-cell padding="2mm" border="0.5pt solid #8a99a5"><fo:block>2,300.00</fo:block></fo:table-cell>
+          </fo:table-row>
+          <fo:table-row font-weight="bold">
+            <fo:table-cell padding="2mm" border="0.5pt solid #8a99a5" number-columns-spanned="3"><fo:block>المجموع (جنيه مصري)</fo:block></fo:table-cell>
+            <fo:table-cell padding="2mm" border="0.5pt solid #8a99a5"><fo:block>4,800.00</fo:block></fo:table-cell>
+          </fo:table-row>
+        </fo:table-body>
+      </fo:table>
+
+      <fo:block space-before="10mm">شكرًا لتعاملكم معنا.</fo:block>
+    </fo:flow>
+  </fo:page-sequence>
+</fo:root>
