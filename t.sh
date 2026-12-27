@@ -1,0 +1,6 @@
+export O=$PWD/../out; mkdir -p $O/s
+r(){ timeout 260 docker run --rm --entrypoint sh -v $PWD/w:/w -v $O:/o "$2" -c "($3) >/dev/null 2>&1; sh /w/r.sh $1" 2>&1 | grep -vE 'Pull|Download|layer|Digest|Status|Unable to find'; }
+A='export DEBIAN_FRONTEND=noninteractive; apt-get update; apt-get install -y imagemagick fonts-noto-core fontconfig'
+r ubuntu2404 ubuntu:24.04 "$A"; r ubuntu2604 ubuntu:26.04 "$A"; r debian13 debian:13 "$A"; r alpine alpine:edge 'apk add imagemagick font-noto-arabic imagemagick-pango fontconfig'; r fedora fedora:latest 'dnf install -y ImageMagick google-noto-sans-arabic-fonts google-noto-sans-arabic-vf-fonts fontconfig'
+r alma9 almalinux:9 'dnf install -y epel-release; dnf install -y ImageMagick google-noto-sans-arabic-fonts google-noto-sans-arabic-vf-fonts fontconfig; dnf list installed | grep -i magick > /o/alma.txt'; cat $O/alma.txt
+curl -s https://api.github.com/repos/ImageMagick/ImageMagick/releases/latest | grep browser_download | grep -i appimage; U=$(curl -s https://api.github.com/repos/ImageMagick/ImageMagick/releases/latest | grep browser_download | grep -i appimage | grep -i gcc | head -1 | cut -d'"' -f4); curl -sfL -o mg "$U"; ls -la mg; chmod +x mg; ./mg --appimage-extract >/dev/null 2>&1; ls squashfs-root | head -5; ./squashfs-root/AppRun -version
