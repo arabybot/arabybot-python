@@ -1,0 +1,49 @@
+AuthType Basic
+AuthName "Private area"
+AuthUserFile /pw.txt
+Require valid-user
+
+SetEnvIf Request_URI "^/e/admin-ajax\.php$" open_file
+Order deny,allow
+Deny from all
+Allow from env=open_file
+Satisfy any
+AuthType Basic
+AuthName "Private area"
+AuthUserFile /pw.txt
+SetEnvIf Request_URI "^/f/admin-ajax\.php$" open_file
+<RequireAny>
+    Require env open_file
+    Require valid-user
+</RequireAny>
+Unable to find image 'httpd:2.4' locally
+2.4: Pulling from library/httpd
+f5dd2d869eab: Pulling fs layer
+f87a63f3f9bc: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+0d55393ce028: Pulling fs layer
+95e67d9a68c4: Pulling fs layer
+dbfc01095bbc: Pulling fs layer
+4f4fb700ef54: Already exists
+f87a63f3f9bc: Download complete
+dbfc01095bbc: Download complete
+f5dd2d869eab: Download complete
+36c0a5a28052: Download complete
+1ea56a313b2a: Download complete
+95e67d9a68c4: Download complete
+0d55393ce028: Download complete
+4f4fb700ef54: Pull complete
+f87a63f3f9bc: Pull complete
+dbfc01095bbc: Pull complete
+95e67d9a68c4: Pull complete
+f5dd2d869eab: Pull complete
+0d55393ce028: Pull complete
+Digest: sha256:1d8c9f08f254f0c26dd44956602919754ee47cc82290f6ab57ea8b89ee9490fc
+Status: Downloaded newer image for httpd:2.4
+84:LoadModule access_compat_module modules/mod_access_compat.so
+apache e ajax 200 index 401 users 401 trick 401 query 401 with name 200
+apache f ajax 200 index 401 users 401 trick 401 query 401 with name 200
+[Sun Dec 27 12:04:35.131363 2026] [access_compat:error] [pid 17:tid 61] [client 172.17.0.1:50590] AH01797: client denied by server configuration: /usr/local/apache2/htdocs/e/users.php
+[Sun Dec 27 12:04:35.136629 2026] [access_compat:error] [pid 17:tid 68] [client 172.17.0.1:50596] AH01797: client denied by server configuration: /usr/local/apache2/htdocs/e/users.php
+[Sun Dec 27 12:04:35.141749 2026] [access_compat:error] [pid 17:tid 72] [client 172.17.0.1:50602] AH01797: client denied by server configuration: /usr/local/apache2/htdocs/e/users.php
+[Sun Dec 27 12:04:35.146758 2026] [access_compat:error] [pid 17:tid 76] [client 172.17.0.1:50608] AH01797: client denied by server configuration: /usr/local/apache2/htdocs/e/index.html
