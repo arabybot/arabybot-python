@@ -1,0 +1,26 @@
+431116 Amiri.ttf
+235924 Plex.ttf
+ar_EG.utf8
+gnuplot 6.0 patchlevel 2
+block cairolatex canvas cgm context domterm dpu414 dumb dxf emf epscairo epslatex epson epson epson fig gif hp500c hpdj hpgl hpljii jpeg kittycairo kittygd lua nec okidata pbm pcl5 pdfcairo pict2e png pngcairo postscript pslatex pstex pstricks sixelgd sixeltek starc svg tandy tek410x texdraw tikz tkcanvas unknown vttek webp xterm 
+== a1.gp
+== a2.gp
+== a3.gp
+== a4.gp
+== a5.gp
+== a6.gp
+== a7.gp
+== b-gdpng.gp
+== b-pdf.gp
+== b-svg.gp
+573:%  EncodeUnicode() converts an ASCII text string to Unicode and returns the
+577:%  The format of the EncodeUnicode function is:
+579:%      unicode=EncodeUnicode(const unsigned char *text,size_t count)
+583:%    o unicode:  EncodeUnicode() returns a pointer to an unsigned short array
+643:static magick_code_point_t *EncodeUnicode(const char *text,size_t *count)
+1336:        text=EncodeUnicode(draw_info->text,&length);
+1351:                text=EncodeUnicode(draw_info->text,&length);
+1393:      glyph.id=FT_Get_Char_Index(face,text[i]);
+1399:          (void) FT_Get_Kerning(face,last_glyph.id,glyph.id,ft_kerning_default,&kerning);
+1404:      ft_status=FT_Load_Glyph(face,glyph.id,FT_LOAD_DEFAULT);
+a1.png a2.png a3.png a4.png a5.png a6.png a7.png b-gdpng.png b-pdf-pdf-1.png b-pdf.pdf b-svg-svg.png b-svg.svg 
