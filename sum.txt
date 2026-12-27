@@ -1,0 +1,27 @@
+431116 Amiri.ttf
+235924 Plex.ttf
+go-fpdf <nil>
+go-fpdf_rtl <nil>
+<nil>
+<nil>
+gopdf <nil>
+openpdf0 ok
+openpdf1 ok
+openpdf2 ok
+itext ok
+java 25.0.5.1
+java2d ok
+jfreechart ok
+pdfbox 3.0.8
+pdfbox ok
+itext ok
+openpdf new package
+openpdf ok
+pdfbox:jar:3.0.8
+openpdf:jar:3.0.8
+jfreechart:jar:1.5.6
+kernel:jar:9.8.2
+openpdf:jar:3.0.8
+kernel:jar:9.8.2
+bool(true)
+dompdf.pdf dompdf.png go-fpdf_rtl.pdf go-fpdf_rtl.png go-gg.png go-gopdf.pdf go-gopdf.png itext.pdf itext.png java2d.png jfreechart.png openpdf.pdf openpdf.png openpdf_layout.pdf openpdf_layout.png openpdf_rtl.pdf openpdf_rtl.png pdfbox.pdf pdfbox.png tex_lualatex.pdf tex_lualatex.png tex_xelatex.pdf tex_xelatex.png 
