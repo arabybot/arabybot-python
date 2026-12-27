@@ -46,8 +46,9 @@ class OwnCodes(SphinxDirective):
 
     def run(self):
         text = dict(line.split(": ", 1) for line in self.content if line.strip())
-        source = "".join(p.read_text(encoding="utf-8") for p in Path(arabybot.__file__).parent.glob("*.py"))
-        code = set(re.findall(r'ArabyBotError\((?:[^"]|"(?![A-Z_]+")[^"]*")*"([A-Z_]+)"', source)) - {"ERROR"}
+        # File by file: a match must not run from the end of one file into the next.
+        sources = [p.read_text(encoding="utf-8") for p in Path(arabybot.__file__).parent.glob("*.py")]
+        code = {c for s in sources for c in re.findall(r'ArabyBotError\((?:[^"]|"(?![A-Z_]+")[^"]*")*"([A-Z_]+)"', s)} - {"ERROR"}
         if set(text) != code:
             raise self.error(f"the page and the code differ in {sorted(set(text) ^ code)}")
         return self.parse_text_to_nodes("\n".join(["| `code` | What happened |", "| --- | --- |"] + [f"| `{k}` | {v} |" for k, v in text.items()]))
