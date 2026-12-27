@@ -83,5 +83,8 @@
     "type": "git",
     "url": "git+https://github.com/arabybot/grafana-hijri-calendar.git"
   },
-  "private": true
+  "private": true,
+  "overrides": {
+    "parse5": "^8.1.1"
+  }
 }

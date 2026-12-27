@@ -19,12 +19,15 @@ describe('hijri', () => {
     expect(hijri(day('2026-12-27'), 'islamic-umalqura', -1).day).toBe(17);
   });
 
-  it.each<Reckoning>(['islamic-umalqura', 'islamic-civil'])('finds the start of every month again (%s)', (reckoning) => {
-    for (let at = day('2020-01-01'); at < day('2040-01-01'); at += 13) {
-      const date = hijri(at, reckoning);
-      expect(monthStart(date.year, date.month, reckoning) + date.day - 1).toBe(at);
+  it.each<Reckoning>(['islamic-umalqura', 'islamic-civil'])(
+    'finds the start of every month again (%s)',
+    (reckoning) => {
+      for (let at = day('2020-01-01'); at < day('2040-01-01'); at += 13) {
+        const date = hijri(at, reckoning);
+        expect(monthStart(date.year, date.month, reckoning) + date.day - 1).toBe(at);
+      }
     }
-  });
+  );
 });
 
 describe('dayAt', () => {

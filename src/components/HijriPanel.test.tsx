@@ -32,7 +32,9 @@ it('shows the month in both calendars', () => {
 
 it('counts the days until Ramadan', () => {
   show({ view: 'countdown', occasion: 'ramadan' });
-  expect(screen.getByTestId('hijri-countdown')).toHaveTextContent('Until Ramadan43days1 Ramadan 1448 AHMonday 8 February 2027');
+  expect(screen.getByTestId('hijri-countdown')).toHaveTextContent(
+    'Until Ramadan43days1 Ramadan 1448 AHMonday 8 February 2027'
+  );
 });
 
 it('says so on the day itself', () => {
@@ -57,7 +59,11 @@ it('lets the digits be chosen', () => {
 it.each(Object.keys(words) as Language[])('has all words in %s and draws every size', (language) => {
   expect(words[language].months).toHaveLength(12);
   for (const view of ['today', 'month', 'countdown'] as const) {
-    for (const size of [{ width: 60, height: 40 }, { width: 300, height: 900 }, { width: 1800, height: 1000 }]) {
+    for (const size of [
+      { width: 60, height: 40 },
+      { width: 300, height: 900 },
+      { width: 1800, height: 1000 },
+    ]) {
       const { unmount, container } = show({ view, language }, size);
       expect(container.innerHTML).not.toMatch(/NaN|undefined|null/);
       expect(container.firstElementChild).toHaveAttribute('dir', isRtl(language) ? 'rtl' : 'ltr');
@@ -67,7 +73,14 @@ it.each(Object.keys(words) as Language[])('has all words in %s and draws every s
 });
 
 it('draws a thin moon on the first night and a full one on the fifteenth', () => {
-  expect(litPath(1)).toMatch(/^M0 -48A48 48 0 0 1 0 48A47\.\d+ 48 0 0 0 0 -48Z$/);
-  expect(litPath(15)).toMatch(/A47\.\d+ 48 0 0 1 0 -48Z$/);
-  expect(litPath(29)).toMatch(/^M0 -48A48 48 0 0 0 0 48A4\d\.\d+ 48 0 0 1 0 -48Z$/);
+  const [first, half, full, last] = [1, 7, 15, 29].map(
+    (day) => litPath(day).match(/^M0 -48A48 48 0 0 ([01]) 0 48A([\d.]+) 48 0 0 ([01]) 0 -48Z$/)!
+  );
+  // Which side is lit, and whether the inner edge bends towards it or away from it
+  expect([first[1], first[3]]).toEqual(['1', '0']);
+  expect([full[1], full[3]]).toEqual(['0', '0']);
+  expect([last[1], last[3]]).toEqual(['0', '1']);
+  expect(Number(first[2])).toBeGreaterThan(40);
+  expect(Number(half[2])).toBeLessThan(8);
+  expect(Number(full[2])).toBeGreaterThan(47);
 });

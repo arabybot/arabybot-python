@@ -1,9 +1,7 @@
 {
   "title": "Hijri Calendar",
   "uid": "hijri-calendar",
-  "tags": [
-    "hijri"
-  ],
+  "tags": ["hijri"],
   "timezone": "browser",
   "schemaVersion": 41,
   "editable": true,

@@ -11,7 +11,8 @@ import { Today } from './Today';
 import { useNow } from './useNow';
 import { type Scene } from './scene';
 
-const zoneOf = (timeZone: string) => (timeZone === 'browser' || !timeZone ? undefined : timeZone === 'utc' ? 'UTC' : timeZone);
+const zoneOf = (timeZone: string) =>
+  timeZone === 'browser' || !timeZone ? undefined : timeZone === 'utc' ? 'UTC' : timeZone;
 
 export function HijriPanel({ options, width, height, timeZone }: PanelProps<Options>) {
   const theme = useTheme2();

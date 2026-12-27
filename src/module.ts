@@ -65,7 +65,8 @@ export const plugin = new PanelPlugin<Options>(HijriPanel).setPanelOptions((buil
     .addSelect({
       path: 'reckoning',
       name: 'Calendar',
-      description: 'Umm al-Qura is the official calendar of Saudi Arabia. The tabular one follows a fixed rule of 30 years.',
+      description:
+        'Umm al-Qura is the official calendar of Saudi Arabia. The tabular one follows a fixed rule of 30 years.',
       defaultValue: defaults.reckoning,
       settings: {
         options: [

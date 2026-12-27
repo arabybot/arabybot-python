@@ -1,9 +1,7 @@
 {
   "title": "التقويم الهجري",
   "uid": "hijri-calendar-ar",
-  "tags": [
-    "hijri"
-  ],
+  "tags": ["hijri"],
   "timezone": "browser",
   "schemaVersion": 41,
   "editable": true,

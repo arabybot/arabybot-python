@@ -2,9 +2,12 @@ import React, { useId } from 'react';
 
 const R = 48;
 
-/** The lit part of the moon in the night of a day of the lunar month, as an SVG path around 0,0 */
+/**
+ * The lit part of the moon in the night of a day of the lunar month, as an SVG path around 0,0.
+ * The first and the last crescent are drawn a little wider than they are, or nobody would see them on a screen.
+ */
 export function litPath(day: number, r = R): string {
-  const phase = Math.min(Math.max((day - 0.5) / 29.53, 0.02), 0.98);
+  const phase = Math.min(Math.max(day / 29.53, 0.065), 0.935);
   const bend = Math.cos(2 * Math.PI * phase);
   const waxing = phase < 0.5;
   const edge = waxing ? 1 : 0;
@@ -31,7 +34,14 @@ interface Props {
 export function Moon({ day, size, dark, light }: Props) {
   const id = useId();
   return (
-    <svg width={size} height={size} viewBox="-50 -50 100 100" aria-hidden="true" data-testid="hijri-moon" style={{ flex: 'none' }}>
+    <svg
+      width={size}
+      height={size}
+      viewBox="-50 -50 100 100"
+      aria-hidden="true"
+      data-testid="hijri-moon"
+      style={{ flex: 'none' }}
+    >
       <clipPath id={id}>
         <path d={litPath(day)} />
       </clipPath>

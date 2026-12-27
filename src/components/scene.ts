@@ -16,4 +16,5 @@ export interface Scene {
 }
 
 /** The font size at which a text stays within a width. Letters are about 0.56 of their size wide. */
-export const fit = (text: string, size: number, width: number) => Math.min(size, width / (Math.max([...text].length, 1) * 0.56));
+export const fit = (text: string, size: number, width: number) =>
+  Math.min(size, width / (Math.max([...text].length, 1) * 0.56));

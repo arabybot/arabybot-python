@@ -24,6 +24,7 @@ jobs:
           ls -la dist dist/img
           ID=$(jq -r .id dist/plugin.json); V=$(jq -r .info.version dist/plugin.json)
           s e2e; npx playwright install chromium > /dev/null 2>&1
+          sudo apt-get install -y -qq fonts-noto-core > /dev/null 2>&1; mkdir -p ~/.config/fontconfig; echo '<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "fonts.dtd"><fontconfig><alias><family>sans-serif</family><prefer><family>Noto Sans</family><family>Noto Sans Arabic</family></prefer></alias></fontconfig>' > ~/.config/fontconfig/fonts.conf; fc-cache -f
           for G in 12.4.18 13.4.1; do
             GRAFANA_VERSION=$G ANONYMOUS_AUTH_ENABLED=true docker compose up -d --build > /tmp/dc.log 2>&1 || tail -20 /tmp/dc.log
             for i in $(seq 60); do curl -sf localhost:3000/api/health > /dev/null && break; sleep 2; done

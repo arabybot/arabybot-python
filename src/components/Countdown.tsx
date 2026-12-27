@@ -14,7 +14,10 @@ export function Countdown({ options, words, write, today, width, height, colors 
   const when = `${write.weekday(noon(day))} ${write.gregorian(noon(day))}`;
   const full = `${write.number(date.day)} ${words.months[date.month - 1]} ${write.number(date.year)} ${words.era}`;
   const wide = width > height * 1.35;
-  const unit = Math.min(height / (9.2 + (options.gregorian ? 1.4 : 0) + (options.moon && !wide ? 6 : 0)), width / (options.moon && wide ? 21 : 14));
+  const unit = Math.min(
+    height / (9.2 + (options.gregorian ? 1.4 : 0) + (options.moon && !wide ? 6 : 0)),
+    width / (options.moon && wide ? 21 : 14)
+  );
   const moon = options.moon ? Math.min(unit * (wide ? 6.4 : 5.2), width * 0.34) : 0;
   const room = width - (wide && moon ? moon + unit * 1.6 : 0);
   const big = left ? write.number(left) : words.today;
@@ -34,7 +37,16 @@ export function Countdown({ options, words, write, today, width, height, colors 
       <div style={{ minWidth: 0, whiteSpace: 'nowrap' }}>
         <div style={{ fontSize: fit(title, unit * 1.5, room), fontWeight: 600 }}>{title}</div>
         <div style={{ display: 'flex', alignItems: 'baseline', gap: unit * 0.5 }}>
-          <span style={{ fontSize: fit(big, unit * 4.4, room * 0.75), lineHeight: 1.15, fontWeight: 600, color: colors.accent }}>{big}</span>
+          <span
+            style={{
+              fontSize: fit(big, unit * 4.4, room * 0.75),
+              lineHeight: 1.15,
+              fontWeight: 600,
+              color: colors.accent,
+            }}
+          >
+            {big}
+          </span>
           {left > 0 && <span style={{ fontSize: unit * 1.5, color: colors.soft }}>{write.days(left)}</span>}
         </div>
         <div style={{ fontSize: fit(full, unit * 1.1, room), color: colors.soft }}>{full}</div>

@@ -6,10 +6,13 @@ export function useNow(step: number): Date {
   useEffect(() => {
     let timer: number;
     const wait = () => {
-      timer = window.setTimeout(() => {
-        setNow(new Date());
-        wait();
-      }, step - (Date.now() % step) + 5);
+      timer = window.setTimeout(
+        () => {
+          setNow(new Date());
+          wait();
+        },
+        step - (Date.now() % step) + 5
+      );
     };
     wait();
     return () => window.clearTimeout(timer);

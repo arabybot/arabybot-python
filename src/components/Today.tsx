@@ -10,7 +10,8 @@ export function Today({ options, words, write, now, zone, today, width, height, 
   const month = words.months[date.month - 1];
   const weekday = write.weekday(noon(today));
   const wide = width > height * 1.15;
-  const lines = 6.6 + (options.gregorian ? 1.5 : 0) + (options.time === 'none' ? 0 : 1.5) + (options.moon && !wide ? 6.4 : 0);
+  const lines =
+    6.6 + (options.gregorian ? 1.5 : 0) + (options.time === 'none' ? 0 : 1.5) + (options.moon && !wide ? 6.4 : 0);
   const unit = Math.min(height / lines, width / (options.moon && wide ? 19 : 12.5));
   const moon = options.moon ? Math.min(unit * (wide ? 6.4 : 5.6), width * 0.34) : 0;
   const room = width - (wide && moon ? moon + unit * 1.6 : 0);
@@ -33,14 +34,18 @@ export function Today({ options, words, write, now, zone, today, width, height, 
       <div style={{ minWidth: 0 }}>
         <div style={{ fontSize: fit(weekday, unit * 1.15, room), color: colors.soft }}>{weekday}</div>
         <div style={{ display: 'flex', alignItems: 'center', gap: unit * 0.7, margin: `${unit * 0.15}px 0` }}>
-          <span style={{ fontSize: number, lineHeight: 1, fontWeight: 600, color: colors.accent }}>{write.number(date.day)}</span>
+          <span style={{ fontSize: number, lineHeight: 1, fontWeight: 600, color: colors.accent }}>
+            {write.number(date.day)}
+          </span>
           <span style={{ whiteSpace: 'nowrap' }}>
             <span style={{ display: 'block', fontSize: fit(month, unit * 2, beside), fontWeight: 600 }}>{month}</span>
             <span style={{ display: 'block', fontSize: unit * 1.25, color: colors.soft }}>{third}</span>
           </span>
         </div>
         {options.gregorian && (
-          <div style={{ fontSize: fit(write.gregorian(noon(today)), unit * 1.15, room), color: colors.soft }}>{write.gregorian(noon(today))}</div>
+          <div style={{ fontSize: fit(write.gregorian(noon(today)), unit * 1.15, room), color: colors.soft }}>
+            {write.gregorian(noon(today))}
+          </div>
         )}
         {options.time !== 'none' && (
           <div data-testid="hijri-time" style={{ fontSize: unit * 1.15, fontVariantNumeric: 'tabular-nums' }}>

@@ -25,18 +25,18 @@ Add a panel to a dashboard and choose **Hijri Calendar** as its visualization. I
 
 ![The options of the panel](https://raw.githubusercontent.com/arabybot/grafana-hijri-calendar/main/src/img/options.png)
 
-| Option | What it does |
-| --- | --- |
-| **Show** | **Today**, **Month** or **Countdown** |
-| **Count down to** | Ramadan, Eid al-Fitr, the Day of Arafah, Eid al-Adha, the Hijri New Year, Ashura, Mawlid, or whatever comes next |
-| **Language** and **Digits** | Names and direction follow the language. The digits can be chosen apart from it |
-| **Calendar** | Umm al-Qura or tabular |
-| **Correction** | Moves the Hijri date by one or two days, in both directions |
-| **Gregorian date** | Shows or hides the other calendar |
-| **Moon** | The shape of the moon in that night, seen from the northern half of the earth |
-| **Time** | A clock under the date of today, in the time zone of the dashboard |
-| **The week begins on** | Saturday, Sunday or Monday, for the view of the month |
-| **Color** | The color of today and of the large numbers |
+| Option                      | What it does                                                                                                     |
+| --------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| **Show**                    | **Today**, **Month** or **Countdown**                                                                            |
+| **Count down to**           | Ramadan, Eid al-Fitr, the Day of Arafah, Eid al-Adha, the Hijri New Year, Ashura, Mawlid, or whatever comes next |
+| **Language** and **Digits** | Names and direction follow the language. The digits can be chosen apart from it                                  |
+| **Calendar**                | Umm al-Qura or tabular                                                                                           |
+| **Correction**              | Moves the Hijri date by one or two days, in both directions                                                      |
+| **Gregorian date**          | Shows or hides the other calendar                                                                                |
+| **Moon**                    | The shape of the moon in that night, seen from the northern half of the earth                                    |
+| **Time**                    | A clock under the date of today, in the time zone of the dashboard                                               |
+| **The week begins on**      | Saturday, Sunday or Monday, for the view of the month                                                            |
+| **Color**                   | The color of today and of the large numbers                                                                      |
 
 ## Good to know
 
