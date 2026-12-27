@@ -2,7 +2,7 @@
 
 A panel for the Hijri date. It shows today with the moon of tonight, the whole month in both calendars, or the number of days that are left until Ramadan, Eid and other occasions.
 
-![Three panels: the date of today with the moon, the days until Ramadan, and the month](https://gitlab.com/arabybot/grafana-hijri-calendar/-/raw/main/src/img/dashboard.png)
+![Three panels: the date of today with the moon, the days until Ramadan, and the month](https://raw.githubusercontent.com/arabybot/grafana-hijri-calendar/main/src/img/dashboard.png)
 
 - **Six languages**: Arabic, English, French, Indonesian, Turkish and Urdu. Arabic and Urdu run from right to left.
 - **Digits as you read them**: 0123 or ٠١٢٣, whatever the language.
@@ -11,7 +11,7 @@ A panel for the Hijri date. It shows today with the moon of tonight, the whole m
 - **Fits every size**, from a small tile to a screen on the wall, in the dark and in the light theme.
 - **Needs no data source** and sends nothing anywhere. The dates come from the calendar tables that every browser carries.
 
-![The same dashboard in Arabic, running from right to left](https://gitlab.com/arabybot/grafana-hijri-calendar/-/raw/main/src/img/arabic.png)
+![The same dashboard in Arabic, running from right to left](https://raw.githubusercontent.com/arabybot/grafana-hijri-calendar/main/src/img/arabic.png)
 
 ## Requirements
 
@@ -23,7 +23,7 @@ Add a panel to a dashboard and choose **Hijri Calendar** as its visualization. I
 
 ## Options
 
-![The options of the panel](https://gitlab.com/arabybot/grafana-hijri-calendar/-/raw/main/src/img/options.png)
+![The options of the panel](https://raw.githubusercontent.com/arabybot/grafana-hijri-calendar/main/src/img/options.png)
 
 | Option                      | What it does                                                                                                     |
 | --------------------------- | ---------------------------------------------------------------------------------------------------------------- |
@@ -45,4 +45,4 @@ Add a panel to a dashboard and choose **Hijri Calendar** as its visualization. I
 
 ## Help
 
-Questions, corrections of a translation and wishes for another language are welcome in the [issues](https://gitlab.com/arabybot/grafana-hijri-calendar/-/issues). The [documentation](https://arabybot.com/grafana/) shows more examples. Written by [ArabyBot](https://arabybot.com/?lang=en) and published under the Apache License 2.0.
+Questions, corrections of a translation and wishes for another language are welcome in the [issues](https://github.com/arabybot/grafana-hijri-calendar/issues). The [documentation](https://arabybot.com/grafana/) shows more examples. Written by [ArabyBot](https://arabybot.com/?lang=en) and published under the Apache License 2.0.

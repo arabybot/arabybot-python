@@ -17,8 +17,8 @@
     },
     "links": [
       { "name": "Documentation", "url": "https://arabybot.com/grafana/" },
-      { "name": "Source code", "url": "https://gitlab.com/arabybot/grafana-hijri-calendar" },
-      { "name": "Report a problem", "url": "https://gitlab.com/arabybot/grafana-hijri-calendar/-/issues" }
+      { "name": "Source code", "url": "https://github.com/arabybot/grafana-hijri-calendar" },
+      { "name": "Report a problem", "url": "https://github.com/arabybot/grafana-hijri-calendar/issues" }
     ],
     "screenshots": [
       { "name": "Today, the month and a countdown on one dashboard", "path": "img/dashboard.png" },

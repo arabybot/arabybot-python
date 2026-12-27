@@ -81,7 +81,7 @@
   "description": "Grafana panel for the Hijri date, month and countdowns",
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/arabybot/grafana-hijri-calendar.git"
+    "url": "git+https://github.com/arabybot/grafana-hijri-calendar.git"
   },
   "private": true,
   "overrides": {
