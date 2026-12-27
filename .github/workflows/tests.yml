@@ -1,0 +1,49 @@
+name: Grafana data source
+on:
+  push:
+    branches: [infra-graf-ah]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with: {node-version: 24}
+      - uses: actions/setup-go@v7
+        with: {go-version: "1.27.x", cache: false}
+      - run: |
+          set +e; O=$PWD/../out; mkdir -p $O; exec > >(tee $O/sum.txt) 2>&1
+          s() { echo "== $1"; }
+          s tidy; go mod tidy 2>&1 | tail -5; cp go.mod go.sum $O/
+          s "go test"; go vet ./... 2>&1 | tail -20; go test -race ./... 2>&1 | tail -40
+          s golangci; curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/HEAD/install.sh | sh -s -- -b /tmp/bin > /dev/null 2>&1; /tmp/bin/golangci-lint run ./... 2>&1 | tail -40
+          s npm; npm ci --no-audit --no-fund 2>&1 | tail -5
+          s typecheck; npm run typecheck 2>&1 | tail -20
+          s prettier; npx prettier --write . > /dev/null 2>&1; git diff --stat; git diff > $O/prettier.diff
+          s lint; npm run lint 2>&1 | tail -30
+          s jest; npm run test:ci 2>&1 | tail -40
+          s build; npm run build 2>&1 | tail -25
+          s mage; go install github.com/magefile/mage@latest; $(go env GOPATH)/bin/mage -v buildAll 2>&1 | grep -v "^exec: go" | tail -20; ls -la dist
+          ID=$(jq -r .id dist/plugin.json); V=$(jq -r .info.version dist/plugin.json)
+          s e2e; npx playwright install chromium > /dev/null 2>&1
+          for G in 12.4.18 13.4.1; do
+            GRAFANA_VERSION=$G ANONYMOUS_AUTH_ENABLED=true docker compose up -d --build > /tmp/dc.log 2>&1 || tail -20 /tmp/dc.log
+            for i in $(seq 60); do curl -sf localhost:3000/api/health > /dev/null && break; sleep 2; done
+            s "Grafana $(curl -s localhost:3000/api/health | jq -r .version)"
+            CI=1 npx playwright test --reporter=line 2>&1 | tail -60 | cut -c1-300
+            curl -s localhost:3000/api/prometheus/grafana/api/v1/rules | jq -c '.data.groups[].rules[]|{name,state,health,lastError,alerts:[.alerts[]?|{s:.state,l:.labels.name,c:.labels.check,a:.annotations.summary}]}' | cut -c1-1800
+            mkdir -p $O/shots-$G; cp trial-shots.mjs shots.tmp.mjs; node shots.tmp.mjs $O/shots-$G
+            docker compose logs 2>&1 | grep -iE "level=(error|warn)" | grep -i "domainexpiry" | tail -8 | cut -c1-300
+            docker compose down -v > /dev/null 2>&1
+          done
+          s zip; rm -rf /tmp/z; mkdir /tmp/z; cp -r dist /tmp/z/$ID; (cd /tmp/z; zip -qr $O/$ID-$V.zip $ID); ls -la $O/*.zip; unzip -l $O/$ID-$V.zip | tail -45
+          s validator; docker run --pull=always --rm -v $O/$ID-$V.zip:/archive.zip:ro -v $PWD:/src:ro grafana/plugin-validator-cli -sourceCodeUri file:///src /archive.zip 2>&1 | tail -60
+          true
+      - name: Report
+        run: |
+          cd ../out && echo "$GITHUB_SHA" > sha; git init -q -b infra-graf-ah-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-graf-ah-report

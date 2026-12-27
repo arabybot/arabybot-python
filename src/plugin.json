@@ -1,0 +1,41 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
+  "type": "datasource",
+  "name": "Domain Expiry",
+  "id": "arabyhost-domainexpiry-datasource",
+  "metrics": true,
+  "alerting": true,
+  "backend": true,
+  "executable": "gpx_domain_expiry",
+  "info": {
+    "description": "Shows when domain names and TLS certificates expire, and lets alert rules warn before they do. Asks the registries themselves, without an account or a key.",
+    "author": {
+      "name": "ArabyHost",
+      "url": "https://arabyhost.com/en/"
+    },
+    "keywords": ["domain", "expiry", "certificate", "tls", "ssl", "rdap", "whois"],
+    "logos": {
+      "small": "img/logo.svg",
+      "large": "img/logo.svg"
+    },
+    "links": [
+      { "name": "Documentation", "url": "https://arabyhost.com/grafana/" },
+      { "name": "Source code", "url": "https://github.com/arabyhost/grafana-domain-expiry" },
+      { "name": "Report a problem", "url": "https://github.com/arabyhost/grafana-domain-expiry/issues" }
+    ],
+    "screenshots": [
+      { "name": "Every domain and certificate with the days that are left", "path": "img/dashboard.png" },
+      { "name": "The query editor", "path": "img/query.png" },
+      { "name": "The settings of the data source", "path": "img/settings.png" }
+    ],
+    "version": "%VERSION%",
+    "updated": "%TODAY%"
+  },
+  "includes": [
+    { "type": "dashboard", "name": "Domains and certificates", "path": "dashboards/domains.json", "addToNav": false }
+  ],
+  "dependencies": {
+    "grafanaDependency": ">=12.3.0",
+    "plugins": []
+  }
+}

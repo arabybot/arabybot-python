@@ -1,0 +1,20 @@
+apiVersion: 1
+
+datasources:
+  - name: Domain Expiry
+    uid: domain-expiry
+    type: arabyhost-domainexpiry-datasource
+    access: proxy
+    isDefault: true
+    editable: true
+    jsonData:
+      cacheHours: 6
+      names: |
+        arabyhost.com
+        example.com
+        wikipedia.org
+        python.org
+        kernel.org
+        bbc.co.uk
+        sentry.io
+        expired.badssl.com
