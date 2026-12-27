@@ -1,0 +1,40 @@
+v2.5.0
+2026-09-12
+1.9.8: 1.9.8 (c2fe5c3e4986974eb2a97608b24086683502f07f)
+o-1.9.8-rtl exit 0 94 files
+1.12.0: 1.12.0 (c73f5d30f9e8b1df5ba15a1d064ff2067cbb8267)
+o-1.12.0-rtl exit 0 97 files
+1.15.0: 1.15.0 (7cca38ba5185457e6d9495bf963d4cdeacebc25a)
+o-1.15.0-rtl exit 0 65 files
+1.18.0: 1.18.0 (8e760943e5d9581a444cf327f43a0b4d20d29482)
+o-1.18.0-rtl exit 0 64 files
+o-1.18.0-plain exit 0 63 files
+o-1.18.0-plain-flat exit 0 48 files
+o-1.18.0-rtl-flat exit 0 49 files
+o-awesome exit 0 65 files
+chrome 159.0.8154.58
+after errors 0
+before errors 0
+rtl { x: 28, y: 424.09375, width: 686, height: 52 }
+plain { x: 41, y: 423.1875, width: 686, height: 53.1875 }
+c-1.9.8 errors 0
+c-1.12.0 errors 0
+c-1.15.0 errors 0
+c-1.18.0 errors 0
+awesome errors 0
+awesome-i errors 0
+Mozilla Firefox 162.0
+after.png
+awesome-i.png
+awesome.png
+before.png
+c-1.12.0.png
+c-1.15.0.png
+c-1.18.0.png
+c-1.9.8.png
+code-plain.png
+code-rtl.png
+f-1.12.0.png
+f-1.15.0.png
+f-1.18.0.png
+f-1.9.8.png
