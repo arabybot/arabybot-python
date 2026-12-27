@@ -1,0 +1,19 @@
+431116 Amiri.ttf
+235924 Plex.ttf
+-- dompdf
+/home/runner/work/arabybot-python/arabybot-python/p.php:4:
+bool(true)
+-- arphp_gd
+arphp_gd khaled.alshamaa/ar-php v7.5.0
+-- ffmpeg
+-- gnuplot
+-- plantuml
+-- bokeh
+ERROR:bokeh.core.validation.check:E-1001 (BAD_COLUMN_NAME): Glyph refers to nonexistent column name. This could either be due to a misspelling or typo, or due to an expected column being missing. : text_font='Amiri' [no close matches] {renderer: GlyphRenderer(id='p1046', ...)}
+ERROR:bokeh.core.validation.check:E-1001 (BAD_COLUMN_NAME): Glyph refers to nonexistent column name. This could either be due to a misspelling or typo, or due to an expected column being missing. : text_font='Amiri' [no close matches] {renderer: GlyphRenderer(id='p1093', ...)}
+-- R
+ggplot2 4.0.2 
+ragg 1.5.2 
+systemfonts 1.3.2 
+textshaping 1.0.5 
+arphp_gd.png bokeh.png bokeh_rle.png dompdf.pdf dompdf.png ffmpeg_drawtext_r.png ffmpeg_drawtext_t.png ffmpeg_sub_enc-1.png ffmpeg_sub_enc0.png ffmpeg_sub_enc1.png gnuplot_png.png gnuplot_pngcairo.png gnuplot_svg_r.png gnuplot_svg_t.png go-fpdf.pdf go-fpdf.png go-fpdf_rtl.pdf go-fpdf_rtl.png graphviz_svg_r.png graphviz_svg_t.png itext.pdf itext.png openpdf.pdf openpdf.png openpdf_layout.pdf openpdf_layout.png openpdf_rtl.pdf openpdf_rtl.png plantuml_svg_r.png r_cairo_r.png r_cairo_t.png r_ragg_r.png r_ragg_t.png typst_auto.pdf typst_auto.png typst_lang.pdf typst_lang.png typst_rtl.pdf typst_rtl.png 
