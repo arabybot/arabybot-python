@@ -12,7 +12,7 @@ OUT, NAME, LANG = os.environ['OUT'], os.environ['PLUGIN'], os.environ['UI']
 failed, passed = [], [0]
 
 
-def check(what, got, want):
+def check(what, got, want=True):
     if got == want:
         passed[0] += 1
     else:
@@ -29,7 +29,10 @@ def wait(seconds):
 
 def shot(name, widget=None):
     wait(0.8)
-    (widget or iface.mainWindow()).grab().save(os.path.join(OUT, name + '-' + LANG + '.png'))
+    path = os.path.join(OUT, name + '-' + LANG + '.png')
+    (widget or iface.mainWindow()).grab().save(path)
+    if name.startswith('canvas-'):
+        check('a map is in the picture ' + name, os.path.getsize(path) > 300000)
 
 
 def tidy():
@@ -120,16 +123,28 @@ def label(target, expression, color='#0f3d44', size=11):
 
 
 def zoom(box):
+    """QGIS takes the reference system of the first layer a moment after that layer came in, and moves the view with it: so both are set until they stay"""
     canvas = iface.mapCanvas()
-    QgsProject.instance().setCrs(QgsCoordinateReferenceSystem('EPSG:3857'))
-    change = QgsCoordinateTransform(QgsCoordinateReferenceSystem('EPSG:4326'), QgsCoordinateReferenceSystem('EPSG:3857'), QgsProject.instance())
-    for seconds in (1, 4):  # the canvas moves its view when the project changes its reference system
+    wanted = QgsCoordinateReferenceSystem('EPSG:3857')
+    for turn in range(8):
         wait(1)
-        canvas.setExtent(change.transformBoundingBox(QgsRectangle(*box)))
-        canvas.refresh()
+        QgsProject.instance().setCrs(wanted)
+        canvas.setDestinationCrs(wanted)
+        change = QgsCoordinateTransform(QgsCoordinateReferenceSystem('EPSG:4326'), wanted, QgsProject.instance())
+        target = change.transformBoundingBox(QgsRectangle(*box))
+        there = canvas.extent()
+        stays = turn > 0 and canvas.mapSettings().destinationCrs() == wanted and there.contains(target.scaled(0.98)) and there.width() < 2 * target.width()
+        if stays and turn > 1:
+            break
+        if not stays:
+            canvas.setExtent(target)
+            canvas.refresh()
         canvas.waitWhileRendering()
-        wait(seconds)
-        canvas.waitWhileRendering()
+    canvas.refresh()
+    canvas.waitWhileRendering()
+    wait(4)
+    canvas.waitWhileRendering()
+    check('the view is where we want it', (QgsProject.instance().crs().authid(), canvas.extent().contains(target.scaled(0.98))), ('EPSG:3857', True))
 
 
 def run(work):

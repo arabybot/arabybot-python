@@ -71,7 +71,7 @@ class WhatsAppLinks:
     def action(self, *_):
         layer = self.iface.activeLayer()
         button = self.iface.mainWindow().findChild(QAction, "mActionFeatureAction")  # QGIS's own, for its name in the user's language
-        tool = button.text().replace("&", "") if button else "Run Feature Action"
+        tool = button.text().replace("&", "") if button else "Feature Action"
         window = AddAction(layer if isinstance(layer, QgsVectorLayer) else None, tool, self.iface.mainWindow())
         if window.layer.currentLayer() is None:
             self.iface.messageBar().pushInfo(say("plugin"), say("no_layer"))

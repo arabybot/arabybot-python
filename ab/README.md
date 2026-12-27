@@ -15,7 +15,7 @@ Open a WhatsApp chat from a feature on the map, add chat links to a whole layer,
 
 Numbers may be written in any usual way: `0100 123 4567`, `+20 100 123 4567`, `0020 100…` or `٠١٠٠١٢٣٤٥٦٧`. The message can hold fields and expressions, as in a print layout: `Hello [% "name" %], order [% "order_no" %]`. A link to the place of each feature can follow it, whatever the reference system of the layer.
 
-**Open chats from the map** adds an action to a layer. Choose *Run Feature Action* in the toolbar, click a feature, and its chat opens with your message already written. The action also shows in the attribute form.
+**Open chats from the map** adds an action to a layer. Choose *Feature Action* in the toolbar, click a feature, and its chat opens with your message already written. The action also shows in the attribute form.
 
 **Share a place on WhatsApp** is a map tool. Click a feature or any point: you get a message with the name of the place, your note and a link to Google Maps or OpenStreetMap. Open it in WhatsApp and choose the chat there, or copy it.
 
