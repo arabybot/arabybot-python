@@ -1,0 +1,21 @@
+name: Reachability
+on:
+  push:
+    branches: [infra-ood2]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "26"
+      - run: mkdir -p ../out; bash t.sh > ../out/sum.txt 2>&1; true
+      - name: Report
+        run: |
+          cd ../out && echo "$GITHUB_SHA" > sha; git init -q -b infra-ood2-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-ood2-report
