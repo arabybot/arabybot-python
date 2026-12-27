@@ -102,19 +102,23 @@ read_entries <- function(text, wrong) {
   entries[!vapply(entries, is.null, NA)]
 }
 
+# The bytes of each line, with the sign that ends it. Works on bytes, so no version of R minds what they mean.
+split_lines <- function(raw) split(raw, cumsum(c(0L, raw[-length(raw)] == as.raw(10L))))
+
+line_as_utf8 <- function(raw) {
+  text <- rawToChar(raw)
+  if (!validUTF8(text)) return(iconv(list(raw), "latin1", "UTF-8"))
+  Encoding(text) <- "UTF-8"
+  text
+}
+
 # The records of one zone as a list, with everything that the checks need.
 parse_zone <- function(text, origin = NULL) {
   faults <- list()
   wrong <- function(line, message) faults[[length(faults) + 1L]] <<- list(line = line, code = "syntax", message = message)
   text <- paste(enc2utf8(as.character(text)), collapse = "\n")
   # Old files can hold lines in Latin-1. They are no valid UTF-8, and the text functions of R stop there.
-  if (!validUTF8(text)) {
-    text <- strsplit(text, "\n", fixed = TRUE, useBytes = TRUE)[[1]]
-    Encoding(text) <- "UTF-8"
-    odd <- !validUTF8(text)
-    text[odd] <- iconv(text[odd], "latin1", "UTF-8")
-    text <- paste(text, collapse = "\n")
-  }
+  if (!validUTF8(text)) text <- paste(vapply(split_lines(charToRaw(text)), line_as_utf8, ""), collapse = "")
   text <- sub("^\ufeff", "", text)
   origin <- if (length(origin) && !is.na(origin)) tolower(gsub("^\\.+|\\.+$", "", origin)) else ""
   if (!nzchar(origin)) origin <- unknown_origin

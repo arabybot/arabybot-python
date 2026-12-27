@@ -113,6 +113,7 @@ mistake("www \u0663 A 192.0.2.1", 1, "syntax", "\u201c\u0663\u201d is not a reco
 # lines in Latin-1 between lines in UTF-8, as one text and as a file
 old <- c(charToRaw(paste0(head, "b")), as.raw(0xfc), charToRaw("cher A 192.0.2.1\n"), charToRaw(enc2utf8("\u0645\u062a\u062c\u0631 A 192.0.2.1\n")))
 f <- check_zone(text = rawToChar(old))
+if (!identical(f$line, 6:7)) { print(f); print(Encoding(f$message)); print(l10n_info()) }
 stopifnot(identical(f$line, 6:7), all(f$code == "not-ascii"), grepl("xn--bcher-kva", f$message[1], fixed = TRUE), grepl("xn--pgbep1f", f$message[2], fixed = TRUE))
 path <- tempfile(fileext = ".zone")
 writeBin(old, path)
