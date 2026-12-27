@@ -1,0 +1,113 @@
+Unable to find image 'almalinux:8' locally
+8: Pulling from library/almalinux
+451a768cf333: Pulling fs layer
+451a768cf333: Download complete
+ad8b9a05bca8: Download complete
+fe1bf7d49846: Download complete
+451a768cf333: Pull complete
+Digest: sha256:768bedc30fe0a536adb0a65d2eddb7caad364e514fbddd0ae9e026975f590342
+Status: Downloaded newer image for almalinux:8
+##### alma8
+AlmaLinux 8.10 (Cerulean Leopard)
+gpg (GnuPG) 2.2.20
+libgcrypt 1.8.5
+PHP 8.2.37 (cli) (built: Dec 15 2026 11:42:48) (NTS gcc x86_64)
+no PECL gnupg
+== the pair is made on the PC
+gpg: key E213E544B710F360 marked as ultimately trusted
+gpg: directory '/tmp/tmp.oPPE9VAzjV/pc/openpgp-revocs.d' created
+gpg: revocation certificate stored as '/tmp/tmp.oPPE9VAzjV/pc/openpgp-revocs.d/73B46F4989DFFDFD676BA07DE213E544B710F360.rev'
+gpg: checking the trustdb
+gpg: marginals needed: 3  completes needed: 1  trust model: pgp
+gpg: depth: 0  valid:   1  signed:   0  trust: 0-, 0q, 0n, 0m, 0f, 1u
+gpg: next trustdb check due at 2028-12-26
+fpr 73B46F4989DFFDFD676BA07DE213E544B710F360
+/tmp/tmp.oPPE9VAzjV/pc/pubring.kbx
+----------------------------------
+pub   rsa2048 2026-12-27 [SC] [expires: 2028-12-26]
+      73B46F4989DFFDFD676BA07DE213E544B710F360
+uid           [ultimate] Site backup <backup@example.com>
+sub   rsa2048 2026-12-27 [E]
+
+== import on the server
+gpg: keybox '/tmp/tmp.oPPE9VAzjV/srv/pubring.kbx' created
+gpg: /tmp/tmp.oPPE9VAzjV/srv/trustdb.gpg: trustdb created
+gpg: key E213E544B710F360: public key "Site backup <backup@example.com>" imported
+gpg: Total number processed: 1
+gpg:               imported: 1
+== without trust-model
+gpg: 666F9143AA1A57EB: There is no assurance this key belongs to the named user
+gpg: [stdin]: encryption failed: Unusable public key
+exit 2
+== php
+ok   file encrypted, 31 MB
+ok   mode 600
+ok   text encrypted
+unknown key   : gpg: gpg: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA: skipped: No public key
+gpg: [stdin]: encryption failed: No public key
+ok   no half file left
+== decrypt on the server must fail
+gpg: encrypted with 2048-bit RSA key, ID 666F9143AA1A57EB, created 2026-12-27
+      "Site backup <backup@example.com>"
+gpg: decryption failed: No secret key
+exit 2
+== decrypt on the PC
+gpg: encrypted with 2048-bit RSA key, ID 666F9143AA1A57EB, created 2026-12-27
+      "Site backup <backup@example.com>"
+SAME
+سطر عربي
+and a second line
+== backup pipe
+exit 0
+-rw-------
+create table a(b int);
+== second run, file exists
+gpg: [stdin]: encryption failed: File exists
+exit 2
+== open home folder
+gpg: WARNING: unsafe permissions on homedir '/tmp/tmp.oPPE9VAzjV/srv'
+exit 0
+== home not there
+gpg: keyblock resource '/nonexistent/x/pubring.kbx': No such file or directory
+gpg: 73B46F4989DFFDFD676BA07DE213E544B710F360: skipped: No public key
+gpg: [stdin]: encryption failed: No public key
+exit 2
+== signatures: the right key, another key in the ring
+gpg: Signature made Sun Dec 27 22:45:21 2026 UTC
+gpg:                using RSA key E5D1E3F011DD5FC68C78D0F8F722D02A5ECBD23C
+gpg: Good signature from "Somebody else <else@example.com>" [unknown]
+gpg: WARNING: This key is not certified with a trusted signature!
+gpg:          There is no indication that the signature belongs to the owner.
+Primary key fingerprint: E5D1 E3F0 11DD 5FC6 8C78  D0F8 F722 D02A 5ECB D23C
+plain exit code for a stranger's signature: 0
+f.sig ok
+g.sig ok
+changed file ok
+== expired key
+gpg: 4CAE90F41696656E4761A792ACE4924EADE72587: skipped: Unusable public key
+gpg: [stdin]: encryption failed: Unusable public key
+exit 2
+== new date on the PC, import again
+gpg: key ACE4924EADE72587: "Old <old@example.com>" 2 new signatures
+gpg: Total number processed: 1
+gpg:         new signatures: 2
+exit 0
+== long home path
+gpg: keybox '/tmp/tmp.oPPE9VAzjV/llllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll/pubring.kbx' created
+gpg: /tmp/tmp.oPPE9VAzjV/llllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll/trustdb.gpg: trustdb created
+gpg: key E213E544B710F360: public key "Site backup <backup@example.com>" imported
+gpg: can't connect to the agent: File name too long
+gpg: Total number processed: 1
+gpg:               imported: 1
+exit 0
+== no HOME at all
+gpg: directory '/root/.gnupg' created
+gpg: keybox '/root/.gnupg/pubring.kbx' created
+gpg: 73B46F4989DFFDFD676BA07DE213E544B710F360: skipped: No public key
+gpg: [stdin]: encryption failed: No public key
+exit 2
+== signing with a password protected key, no terminal
+gpg: signing failed: No pinentry
+gpg: signing failed: No pinentry
+exit 2
+exit 0

@@ -1,0 +1,114 @@
+Unable to find image 'fedora:latest' locally
+latest: Pulling from library/fedora
+8e1cce5a4d4b: Pulling fs layer
+8e1cce5a4d4b: Download complete
+4c4b1e79eb2f: Download complete
+68dc595a1976: Download complete
+8e1cce5a4d4b: Pull complete
+Digest: sha256:a7d72ba2745b100a3351087472e5ee7b2450af7cf331e7673007e3817612839c
+Status: Downloaded newer image for fedora:latest
+##### fedora
+Fedora Linux 45 (Container Image)
+gpg (GnuPG) 2.4.9
+libgcrypt 1.12.2-unknown
+PHP 8.5.14 (cli) (built: Dec 15 2026 22:01:04) (NTS gcc x86_64)
+no PECL gnupg
+== the pair is made on the PC
+gpg: /tmp/tmp.BswZ3eDqca/pc/trustdb.gpg: trustdb created
+gpg: directory '/tmp/tmp.BswZ3eDqca/pc/openpgp-revocs.d' created
+gpg: revocation certificate stored as '/tmp/tmp.BswZ3eDqca/pc/openpgp-revocs.d/096D766537224B40BC8DFB9B87F9BE1C9F0F42C8.rev'
+gpg: checking the trustdb
+gpg: marginals needed: 3  completes needed: 1  trust model: pgp
+gpg: depth: 0  valid:   1  signed:   0  trust: 0-, 0q, 0n, 0m, 0f, 1u
+gpg: next trustdb check due at 2028-12-26
+fpr 096D766537224B40BC8DFB9B87F9BE1C9F0F42C8
+/tmp/tmp.BswZ3eDqca/pc/pubring.kbx
+----------------------------------
+pub   ed25519 2026-12-27 [SC] [expires: 2028-12-26]
+      096D766537224B40BC8DFB9B87F9BE1C9F0F42C8
+uid           [ultimate] Site backup <backup@example.com>
+sub   cv25519 2026-12-27 [E]
+
+== import on the server
+gpg: keybox '/tmp/tmp.BswZ3eDqca/srv/pubring.kbx' created
+gpg: /tmp/tmp.BswZ3eDqca/srv/trustdb.gpg: trustdb created
+gpg: key 87F9BE1C9F0F42C8: public key "Site backup <backup@example.com>" imported
+gpg: Total number processed: 1
+gpg:               imported: 1
+== without trust-model
+gpg: 83F80C6ECDF93087: There is no assurance this key belongs to the named user
+gpg: [stdin]: encryption failed: Unusable public key
+exit 2
+== php
+ok   file encrypted, 31 MB
+ok   mode 600
+ok   text encrypted
+unknown key   : gpg: gpg: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA: skipped: No public key
+gpg: [stdin]: encryption failed: No public key
+ok   no half file left
+== decrypt on the server must fail
+      "Site backup <backup@example.com>"
+gpg: public key decryption failed: No secret key
+gpg: decryption failed: No secret key
+exit 2
+== decrypt on the PC
+gpg: encrypted with cv25519 key, ID 83F80C6ECDF93087, created 2026-12-27
+      "Site backup <backup@example.com>"
+SAME
+سطر عربي
+and a second line
+== backup pipe
+exit 0
+-rw-------
+create table a(b int);
+== second run, file exists
+gpg: [stdin]: encryption failed: File exists
+exit 2
+== open home folder
+gpg: WARNING: unsafe permissions on homedir '/tmp/tmp.BswZ3eDqca/srv'
+exit 0
+== home not there
+gpg: keyblock resource '/nonexistent/x/pubring.kbx': No such file or directory
+gpg: 096D766537224B40BC8DFB9B87F9BE1C9F0F42C8: skipped: No public key
+gpg: [stdin]: encryption failed: No public key
+exit 2
+== signatures: the right key, another key in the ring
+gpg: Signature made Sun Dec 27 22:45:38 2026 UTC
+gpg:                using EDDSA key 4E706D58CBB357205355B96210FB320CCE276ABB
+gpg: Good signature from "Somebody else <else@example.com>" [unknown]
+gpg: WARNING: This key is not certified with a trusted signature!
+gpg:          There is no indication that the signature belongs to the owner.
+Primary key fingerprint: 4E70 6D58 CBB3 5720 5355  B962 10FB 320C CE27 6ABB
+plain exit code for a stranger's signature: 0
+f.sig ok
+g.sig ok
+changed file ok
+== expired key
+gpg: B94049D156F585B369A1B36FF42666C89412A380: skipped: Unusable public key
+gpg: [stdin]: encryption failed: Unusable public key
+exit 2
+== new date on the PC, import again
+gpg: key F42666C89412A380: "Old <old@example.com>" 2 new signatures
+gpg: Total number processed: 1
+gpg:         new signatures: 2
+exit 0
+== long home path
+gpg: keybox '/tmp/tmp.BswZ3eDqca/llllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll/pubring.kbx' created
+gpg: /tmp/tmp.BswZ3eDqca/llllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll/trustdb.gpg: trustdb created
+gpg: key 87F9BE1C9F0F42C8: public key "Site backup <backup@example.com>" imported
+gpg: error running '/usr/bin/gpg-agent': exit status 2
+gpg: failed to start gpg-agent '/usr/bin/gpg-agent': General error
+gpg: can't connect to the gpg-agent: General error
+gpg: Total number processed: 1
+gpg:               imported: 1
+exit 0
+== no HOME at all
+gpg: directory '/root/.gnupg' created
+gpg: 096D766537224B40BC8DFB9B87F9BE1C9F0F42C8: skipped: No public key
+gpg: [stdin]: encryption failed: No public key
+exit 2
+== signing with a password protected key, no terminal
+gpg: signing failed: No pinentry
+gpg: signing failed: No pinentry
+exit 2
+exit 0

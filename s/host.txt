@@ -1,0 +1,103 @@
+##### host
+Ubuntu 26.04.1 LTS
+gpg (GnuPG) 2.4.8
+libgcrypt 1.12.0
+PHP 8.5.4 (cli) (built: Dec  6 2026 23:31:12) (NTS)
+no PECL gnupg
+== the pair is made on the PC
+gpg: /tmp/tmp.nDSv0Y4LNW/pc/trustdb.gpg: trustdb created
+gpg: directory '/tmp/tmp.nDSv0Y4LNW/pc/openpgp-revocs.d' created
+gpg: revocation certificate stored as '/tmp/tmp.nDSv0Y4LNW/pc/openpgp-revocs.d/73AC394CCC07B59AC5C9CF5683FF5F057E1396C3.rev'
+gpg: checking the trustdb
+gpg: marginals needed: 3  completes needed: 1  trust model: pgp
+gpg: depth: 0  valid:   1  signed:   0  trust: 0-, 0q, 0n, 0m, 0f, 1u
+gpg: next trustdb check due at 2028-12-26
+fpr 73AC394CCC07B59AC5C9CF5683FF5F057E1396C3
+/tmp/tmp.nDSv0Y4LNW/pc/pubring.kbx
+----------------------------------
+pub   ed25519 2026-12-27 [SC] [expires: 2028-12-26]
+      73AC394CCC07B59AC5C9CF5683FF5F057E1396C3
+uid           [ultimate] Site backup <backup@example.com>
+sub   cv25519 2026-12-27 [E]
+
+== import on the server
+gpg: keybox '/tmp/tmp.nDSv0Y4LNW/srv/pubring.kbx' created
+gpg: /tmp/tmp.nDSv0Y4LNW/srv/trustdb.gpg: trustdb created
+gpg: key 83FF5F057E1396C3: public key "Site backup <backup@example.com>" imported
+gpg: Total number processed: 1
+gpg:               imported: 1
+== without trust-model
+gpg: 88143899484A8D30: There is no assurance this key belongs to the named user
+gpg: [stdin]: encryption failed: Unusable public key
+exit 2
+== php
+ok   file encrypted, 31 MB
+ok   mode 600
+ok   text encrypted
+unknown key   : gpg: gpg: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA: skipped: No public key
+gpg: [stdin]: encryption failed: No public key
+ok   no half file left
+== decrypt on the server must fail
+      "Site backup <backup@example.com>"
+gpg: public key decryption failed: No secret key
+gpg: decryption failed: No secret key
+exit 2
+== decrypt on the PC
+gpg: encrypted with cv25519 key, ID 88143899484A8D30, created 2026-12-27
+      "Site backup <backup@example.com>"
+SAME
+سطر عربي
+and a second line
+== backup pipe
+exit 0
+-rw-------
+create table a(b int);
+== second run, file exists
+gpg: [stdin]: encryption failed: File exists
+exit 2
+== open home folder
+gpg: WARNING: unsafe permissions on homedir '/tmp/tmp.nDSv0Y4LNW/srv'
+exit 0
+== home not there
+gpg: keyblock resource '/nonexistent/x/pubring.kbx': No such file or directory
+gpg: 73AC394CCC07B59AC5C9CF5683FF5F057E1396C3: skipped: No public key
+gpg: [stdin]: encryption failed: No public key
+exit 2
+== signatures: the right key, another key in the ring
+gpg: Signature made Sun Dec 27 22:44:32 2026 UTC
+gpg:                using EDDSA key 67E4ACAA44843EC2C415BCCC72F978FFF17C3E67
+gpg: Good signature from "Somebody else <else@example.com>" [unknown]
+gpg: WARNING: This key is not certified with a trusted signature!
+gpg:          There is no indication that the signature belongs to the owner.
+Primary key fingerprint: 67E4 ACAA 4484 3EC2 C415  BCCC 72F9 78FF F17C 3E67
+plain exit code for a stranger's signature: 0
+f.sig ok
+g.sig ok
+changed file ok
+== expired key
+gpg: 64FEE4452E64EB4E1B773F3184BB5E5648757F88: skipped: Unusable public key
+gpg: [stdin]: encryption failed: Unusable public key
+exit 2
+== new date on the PC, import again
+gpg: key 84BB5E5648757F88: "Old <old@example.com>" 2 new signatures
+gpg: Total number processed: 1
+gpg:         new signatures: 2
+exit 0
+== long home path
+gpg: keybox '/tmp/tmp.nDSv0Y4LNW/llllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll/pubring.kbx' created
+gpg: /tmp/tmp.nDSv0Y4LNW/llllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll/trustdb.gpg: trustdb created
+gpg: key 83FF5F057E1396C3: public key "Site backup <backup@example.com>" imported
+gpg: Total number processed: 1
+gpg:               imported: 1
+exit 0
+== no HOME at all
+gpg: directory '/home/runner/.gnupg' created
+gpg: keybox '/home/runner/.gnupg/pubring.kbx' created
+gpg: 73AC394CCC07B59AC5C9CF5683FF5F057E1396C3: skipped: No public key
+gpg: [stdin]: encryption failed: No public key
+exit 2
+== signing with a password protected key, no terminal
+gpg: signing failed: Inappropriate ioctl for device
+gpg: signing failed: Inappropriate ioctl for device
+exit 2
+exit 0
