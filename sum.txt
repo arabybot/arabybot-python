@@ -1,0 +1,36 @@
+mpl 3.11.2 3.13.18
+before []
+after ['The offset_string attribute was deprecated in Matplotlib 3.11 and will be removed in 3.13. Use get_offset() instead.']
+arab-digits ['The offset_string attribute was deprecated in Matplotlib 3.11 and will be removed in 3.13. Use get_offset() instead.']
+keepx ['The offset_string attribute was deprecated in Matplotlib 3.11 and will be removed in 3.13. Use get_offset() instead.']
+hijri ticks ['2025-11-22', '2025-12-21', '2026-01-20', '2026-02-18'] ['2026-02-18', '2027-02-08']
+hijri []
+old []
+font-DejaVu []
+font-IBM []
+weekdays True
+يناير
+after.pdf
+after.png
+after.svg
+arab-digits.pdf
+arab-digits.png
+arab-digits.svg
+before.pdf
+before.png
+before.svg
+font-DejaVu.pdf
+font-DejaVu.png
+font-DejaVu.svg
+font-IBM.pdf
+font-IBM.png
+font-IBM.svg
+hijri.pdf
+hijri.png
+hijri.svg
+keepx.pdf
+keepx.png
+keepx.svg
+old.pdf
+old.png
+old.svg
