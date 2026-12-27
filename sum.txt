@@ -1,0 +1,89 @@
+== on the Mac
+  split  Größe.png 0308 00DF
+  split  año.jpg 0303
+  split  résumé.pdf 0301 0301
+  split  آراء.txt 0627 0653 0631 0627 0621
+  split  أسعار.pdf 0627 0654 0633 0639 0627 0631
+  split  إعلان.jpg 0627 0655 0639 0644 0627 0646
+  split  رئيسي.html 0631 064A 0654 064A 0633 064A
+  same   فاتورة.pdf 0641 0627 062A 0648 0631 0629
+  same   مرحبا.txt 0645 0631 062D 0628 0627
+  split  مؤسسة.png 0645 0648 0654 0633 0633 0629
+🍺  /opt/homebrew/Cellar/rsync/3.5.2: 14 files, 1.3MB
+which after install: /opt/homebrew/bin/rsync
+rsync  version 3.5.2  protocol version 33
+== push, no option
+  split  Größe.png 0308 00DF
+  split  año.jpg 0303
+  split  résumé.pdf 0301 0301
+  split  آراء.txt 0627 0653 0631 0627 0621
+  split  أسعار.pdf 0627 0654 0633 0639 0627 0631
+  split  إعلان.jpg 0627 0655 0639 0644 0627 0646
+  split  رئيسي.html 0631 064A 0654 064A 0633 064A
+  same   فاتورة.pdf 0641 0627 062A 0648 0631 0629
+  same   مرحبا.txt 0645 0631 062D 0628 0627
+  split  مؤسسة.png 0645 0648 0654 0633 0633 0629
+== push with --iconv=utf-8-mac,utf-8
+sending incremental file list
+./
+Größe.png
+año.jpg
+résumé.pdf
+آراء.txt
+أسعار.pdf
+إعلان.jpg
+رئيسي.html
+فاتورة.pdf
+مؤسسة.png
+مرحبا.txt
+
+sent 764 bytes  received 229 bytes  1,986.00 bytes/sec
+total size is 10  speedup is 0.01
+  NFC    Größe.png 00F6 00DF
+  NFC    año.jpg 00F1
+  NFC    résumé.pdf 00E9 00E9
+  NFC    آراء.txt 0622 0631 0627 0621
+  NFC    أسعار.pdf 0623 0633 0639 0627 0631
+  NFC    إعلان.jpg 0625 0639 0644 0627 0646
+  NFC    رئيسي.html 0631 0626 064A 0633 064A
+  same   فاتورة.pdf 0641 0627 062A 0648 0631 0629
+  NFC    مؤسسة.png 0645 0624 0633 0633 0629
+  same   مرحبا.txt 0645 0631 062D 0628 0627
+== run it again: is anything sent twice?
+sending incremental file list
+
+sent 297 bytes  received 12 bytes  618.00 bytes/sec
+total size is 10  speedup is 0.03
+== pull back with the same option
+  split  Größe.png 0308 00DF
+  split  año.jpg 0303
+  split  résumé.pdf 0301 0301
+  split  آراء.txt 0627 0653 0631 0627 0621
+  split  أسعار.pdf 0627 0654 0633 0639 0627 0631
+  split  إعلان.jpg 0627 0655 0639 0644 0627 0646
+  split  رئيسي.html 0631 064A 0654 064A 0633 064A
+  same   فاتورة.pdf 0641 0627 062A 0648 0631 0629
+  same   مرحبا.txt 0645 0631 062D 0628 0627
+  split  مؤسسة.png 0645 0648 0654 0633 0633 0629
+same list
+== the order turned round
+  split  Größe.png 0308 00DF
+  split  año.jpg 0303
+  split  résumé.pdf 0301 0301
+  split  آراء.txt 0627 0653 0631 0627 0621
+== Apple's rsync pushing
+  split  Größe.png 0308 00DF
+  split  año.jpg 0303
+  split  résumé.pdf 0301 0301
+== on the Mac a page finds the file either way
+أسعار.pdf typed: True split: True
+résumé.pdf typed: True split: True
+== zip from Finder's own command, for the server test
+== sftp
+sftp> put -r /tmp/a /tmp/far/sftp
+Entering /tmp/a/
+  split  Größe.png 0308 00DF
+  split  año.jpg 0303
+  split  résumé.pdf 0301 0301
+== curl's upload and a browser's file name
+['Größe.png', 'año.jpg', 'résumé.pdf']
