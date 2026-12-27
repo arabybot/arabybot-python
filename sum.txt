@@ -1,0 +1,20 @@
+== ubuntu-latest-4.1.txt
+      1 + Rscript -e 'library(arabicnames); set.seed(1); d <- name_spellings$latin; n <- paste(sample(d, 2000), sample(d, 2000)); t <- system.time(m <- match_names(n[1:500], sample(n))); cat("TIME 500 x 2000 names:", round(t[["elapsed"]], 1), "s, found themselves:", mean(m$similarity > 0.999), "\n")'
+      1 Status: OK
+      1 TIME 500 x 2000 names: 18.7 s, found themselves: 1 
+      1 exit 0
+== ubuntu-latest-devel.txt
+      1 + Rscript -e 'library(arabicnames); set.seed(1); d <- name_spellings$latin; n <- paste(sample(d, 2000), sample(d, 2000)); t <- system.time(m <- match_names(n[1:500], sample(n))); cat("TIME 500 x 2000 names:", round(t[["elapsed"]], 1), "s, found themselves:", mean(m$similarity > 0.999), "\n")'
+      1 Status: OK
+      1 TIME 500 x 2000 names: 12.1 s, found themselves: 1 
+      1 exit 0
+== ubuntu-latest-release.txt
+      1 + Rscript -e 'library(arabicnames); set.seed(1); d <- name_spellings$latin; n <- paste(sample(d, 2000), sample(d, 2000)); t <- system.time(m <- match_names(n[1:500], sample(n))); cat("TIME 500 x 2000 names:", round(t[["elapsed"]], 1), "s, found themselves:", mean(m$similarity > 0.999), "\n")'
+      1 Status: OK
+      1 TIME 500 x 2000 names: 20.9 s, found themselves: 1 
+      1 exit 0
+== windows-latest-release.txt
+      1 + Rscript -e 'library(arabicnames); set.seed(1); d <- name_spellings$latin; n <- paste(sample(d, 2000), sample(d, 2000)); t <- system.time(m <- match_names(n[1:500], sample(n))); cat("TIME 500 x 2000 names:", round(t[["elapsed"]], 1), "s, found themselves:", mean(m$similarity > 0.999), "\n")'
+      1 Status: OK
+      1 TIME 500 x 2000 names: 22.7 s, found themselves: 1 
+      1 exit 0

@@ -1,0 +1,108 @@
+Installing packages into ‘/home/runner/work/_temp/Library’
+(as ‘lib’ is unspecified)
+also installing the dependencies ‘cli’, ‘fs’, ‘R6’, ‘rappdirs’, ‘base64enc’, ‘cachem’, ‘fastmap’, ‘lifecycle’, ‘memoise’, ‘mime’, ‘rlang’, ‘sass’, ‘digest’, ‘evaluate’, ‘highr’, ‘xfun’, ‘yaml’, ‘bslib’, ‘fontawesome’, ‘htmltools’, ‘jquerylib’, ‘jsonlite’, ‘tinytex’
+
+trying URL 'https://packagemanager.posit.co/cran/__linux__/resolute/latest/src/contrib/cli_3.6.6.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/resolute/latest/src/contrib/fs_2.1.0.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/resolute/latest/src/contrib/R6_2.6.1.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/resolute/latest/src/contrib/rappdirs_0.3.4.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/resolute/latest/src/contrib/base64enc_0.1-6.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/resolute/latest/src/contrib/cachem_1.1.0.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/resolute/latest/src/contrib/fastmap_1.2.0.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/resolute/latest/src/contrib/lifecycle_1.0.5.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/resolute/latest/src/contrib/memoise_2.0.1.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/resolute/latest/src/contrib/mime_0.13.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/resolute/latest/src/contrib/rlang_1.3.0.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/resolute/latest/src/contrib/sass_0.5.0.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/resolute/latest/src/contrib/digest_0.6.39.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/resolute/latest/src/contrib/evaluate_1.0.5.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/resolute/latest/src/contrib/highr_0.12.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/resolute/latest/src/contrib/xfun_0.64.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/resolute/latest/src/contrib/yaml_2.3.12.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/resolute/latest/src/contrib/bslib_0.12.0.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/resolute/latest/src/contrib/fontawesome_0.5.3.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/resolute/latest/src/contrib/htmltools_0.5.9.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/resolute/latest/src/contrib/jquerylib_0.1.4.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/resolute/latest/src/contrib/jsonlite_2.1.0.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/resolute/latest/src/contrib/tinytex_0.62.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/resolute/latest/src/contrib/knitr_1.53.tar.gz'
+trying URL 'https://packagemanager.posit.co/cran/__linux__/resolute/latest/src/contrib/rmarkdown_2.33.tar.gz'
+* installing *binary* package ‘cli’ ...
+* package ‘cli’ successfully unpacked and SHA256 sums checked
+* DONE (cli)
+* installing *binary* package ‘fs’ ...
+* package ‘fs’ successfully unpacked and SHA256 sums checked
+* DONE (fs)
+* installing *binary* package ‘R6’ ...
+* package ‘R6’ successfully unpacked and SHA256 sums checked
+* DONE (R6)
+* installing *binary* package ‘rappdirs’ ...
+* package ‘rappdirs’ successfully unpacked and SHA256 sums checked
+* DONE (rappdirs)
+* installing *binary* package ‘base64enc’ ...
+* package ‘base64enc’ successfully unpacked and SHA256 sums checked
+* DONE (base64enc)
+* installing *binary* package ‘fastmap’ ...
+* package ‘fastmap’ successfully unpacked and SHA256 sums checked
+* DONE (fastmap)
+* installing *binary* package ‘mime’ ...
+* package ‘mime’ successfully unpacked and SHA256 sums checked
+* DONE (mime)
+* installing *binary* package ‘rlang’ ...
+* package ‘rlang’ successfully unpacked and SHA256 sums checked
+* DONE (rlang)
+* installing *binary* package ‘digest’ ...
+* package ‘digest’ successfully unpacked and SHA256 sums checked
+* DONE (digest)
+* installing *binary* package ‘evaluate’ ...
+* package ‘evaluate’ successfully unpacked and SHA256 sums checked
+* DONE (evaluate)
+* installing *binary* package ‘xfun’ ...
+* package ‘xfun’ successfully unpacked and SHA256 sums checked
+* DONE (xfun)
+* installing *binary* package ‘yaml’ ...
+* package ‘yaml’ successfully unpacked and SHA256 sums checked
+* DONE (yaml)
+* installing *binary* package ‘jsonlite’ ...
+* package ‘jsonlite’ successfully unpacked and SHA256 sums checked
+* DONE (jsonlite)
+* installing *binary* package ‘cachem’ ...
+* package ‘cachem’ successfully unpacked and SHA256 sums checked
+* DONE (cachem)
+* installing *binary* package ‘lifecycle’ ...
+* package ‘lifecycle’ successfully unpacked and SHA256 sums checked
+* DONE (lifecycle)
+* installing *binary* package ‘highr’ ...
+* package ‘highr’ successfully unpacked and SHA256 sums checked
+* DONE (highr)
+* installing *binary* package ‘htmltools’ ...
+* package ‘htmltools’ successfully unpacked and SHA256 sums checked
+* DONE (htmltools)
+* installing *binary* package ‘tinytex’ ...
+* package ‘tinytex’ successfully unpacked and SHA256 sums checked
+* DONE (tinytex)
+* installing *binary* package ‘memoise’ ...
+* package ‘memoise’ successfully unpacked and SHA256 sums checked
+* DONE (memoise)
+* installing *binary* package ‘sass’ ...
+* package ‘sass’ successfully unpacked and SHA256 sums checked
+* DONE (sass)
+* installing *binary* package ‘fontawesome’ ...
+* package ‘fontawesome’ successfully unpacked and SHA256 sums checked
+* DONE (fontawesome)
+* installing *binary* package ‘jquerylib’ ...
+* package ‘jquerylib’ successfully unpacked and SHA256 sums checked
+* DONE (jquerylib)
+* installing *binary* package ‘knitr’ ...
+* package ‘knitr’ successfully unpacked and SHA256 sums checked
+* DONE (knitr)
+* installing *binary* package ‘bslib’ ...
+* package ‘bslib’ successfully unpacked and SHA256 sums checked
+* DONE (bslib)
+* installing *binary* package ‘rmarkdown’ ...
+* package ‘rmarkdown’ successfully unpacked and SHA256 sums checked
+* DONE (rmarkdown)
+
+The downloaded source packages are in
+	‘/tmp/RtmpYvUotq/downloaded_packages’
+Loading required namespace: rmarkdown

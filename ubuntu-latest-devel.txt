@@ -1,0 +1,139 @@
++ mkdir -p data
++ Rscript data-raw/make.R
++ ls -la data
+total 84
+drwxr-xr-x  2 runner runner  4096 Dec 27 04:12 .
+drwxr-xr-x 12 runner runner  4096 Dec 27 04:14 ..
+-rw-r--r--  1 runner runner 77692 Dec 27 04:14 name_spellings.rda
++ rm -rf src
++ mkdir src
++ for f in DESCRIPTION NAMESPACE LICENSE NEWS.md R man data tests vignettes inst .Rbuildignore
++ cp -r DESCRIPTION src/
++ for f in DESCRIPTION NAMESPACE LICENSE NEWS.md R man data tests vignettes inst .Rbuildignore
++ cp -r NAMESPACE src/
++ for f in DESCRIPTION NAMESPACE LICENSE NEWS.md R man data tests vignettes inst .Rbuildignore
++ cp -r LICENSE src/
++ for f in DESCRIPTION NAMESPACE LICENSE NEWS.md R man data tests vignettes inst .Rbuildignore
++ cp -r NEWS.md src/
++ for f in DESCRIPTION NAMESPACE LICENSE NEWS.md R man data tests vignettes inst .Rbuildignore
++ cp -r R src/
++ for f in DESCRIPTION NAMESPACE LICENSE NEWS.md R man data tests vignettes inst .Rbuildignore
++ cp -r man src/
++ for f in DESCRIPTION NAMESPACE LICENSE NEWS.md R man data tests vignettes inst .Rbuildignore
++ cp -r data src/
++ for f in DESCRIPTION NAMESPACE LICENSE NEWS.md R man data tests vignettes inst .Rbuildignore
++ cp -r tests src/
++ for f in DESCRIPTION NAMESPACE LICENSE NEWS.md R man data tests vignettes inst .Rbuildignore
++ cp -r vignettes src/
++ for f in DESCRIPTION NAMESPACE LICENSE NEWS.md R man data tests vignettes inst .Rbuildignore
++ cp -r inst src/
++ for f in DESCRIPTION NAMESPACE LICENSE NEWS.md R man data tests vignettes inst .Rbuildignore
++ cp -r .Rbuildignore src/
++ R CMD build src
+* checking for file ‘src/DESCRIPTION’ ... OK
+* preparing ‘arabicnames’:
+* checking DESCRIPTION meta-information ... OK
+* installing the package (it is needed to build vignettes)
+* creating vignettes ... OK
+* checking for LF line-endings in source and make files and shell scripts
+* checking for empty or unneeded directories
+* building ‘arabicnames_1.0.0.tar.gz’
+
+++ '[' Linux = Linux ']'
+++ command -v pdflatex
+++ echo --no-manual
++ R CMD check --as-cran --no-manual arabicnames_1.0.0.tar.gz
+* using log directory ‘/home/runner/work/arabybot-python/arabybot-python/arabicnames.Rcheck’
+* using R Under development (unstable) (2026-12-24 r91153)
+* using platform: x86_64-pc-linux-gnu
+* R was compiled by
+    gcc (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+    GNU Fortran (Ubuntu 15.2.0-16ubuntu1) 15.2.0
+* running under: Ubuntu 26.04.1 LTS
+* using session charset: UTF-8
+* current time: 2026-12-27 04:14:29 UTC
+* using options ‘--no-manual --as-cran’
+* checking for file ‘arabicnames/DESCRIPTION’ ... OK
+* this is package ‘arabicnames’ version ‘1.0.0’
+* package encoding: UTF-8
+* checking CRAN incoming feasibility ... OK
+* checking package namespace information ... OK
+* checking package dependencies ... OK
+* checking if this is a source package ... OK
+* checking if there is a namespace ... OK
+* checking for executable files ... OK
+* checking for hidden files and directories ... OK
+* checking for portable file names ... OK
+* checking for sufficient/correct file permissions ... OK
+* checking serialization versions ... OK
+* checking whether package ‘arabicnames’ can be installed ... OK
+* checking installed package size ... OK
+* checking package directory ... OK
+* checking for future file timestamps ... OK
+* checking ‘build’ directory ... OK
+* checking DESCRIPTION meta-information ... OK
+* checking top-level files ... OK
+* checking for left-over files ... OK
+* checking index information ... OK
+* checking package subdirectories ... OK
+* checking code files for non-ASCII characters ... OK
+* checking R files for syntax errors ... OK
+* checking whether the package can be loaded ... OK
+* checking whether the package can be loaded with stated dependencies ... OK
+* checking whether the package can be unloaded cleanly ... OK
+* checking whether the namespace can be loaded with stated dependencies ... OK
+* checking whether the namespace can be unloaded cleanly ... OK
+* checking loading without being on the library search path ... OK
+* checking use of S3 registration ... OK
+* checking dependencies in R code ... OK
+* checking S3 generic/method consistency ... OK
+* checking replacement functions ... OK
+* checking foreign function calls ... OK
+* checking R code for possible problems ... OK
+* checking Rd files ... OK
+* checking Rd metadata ... OK
+* checking Rd line widths ... OK
+* checking Rd cross-references ... OK
+* checking for missing documentation entries ... OK
+* checking for code/documentation mismatches ... OK
+* checking Rd \usage sections ... OK
+* checking Rd contents ... OK
+* checking for unstated dependencies in examples ... OK
+* checking contents of ‘data’ directory ... OK
+* checking data for non-ASCII characters ... OK
+* checking LazyData ... OK
+* checking data for ASCII and uncompressed saves ... OK
+* checking installed files from ‘inst/doc’ ... OK
+* checking files in ‘vignettes’ ... OK
+* checking examples ... OK
+* checking for unstated dependencies in ‘tests’ ... OK
+* checking tests ...
+  Running ‘names.R’
+  Running ‘reference.R’
+  Running ‘spellings.R’
+ OK
+* checking for unstated dependencies in vignettes ... OK
+* checking package vignettes ... OK
+* checking re-building of vignette outputs ... OK
+* checking for non-standard things in the check directory ... OK
+* checking for detritus in the temp directory ... OK
+* DONE
+
+Status: OK
+
++ S=0
++ cat 'arabicnames.Rcheck/tests/*.fail'
++ cat arabicnames.Rcheck/00install.out
++ tail -5
+** installing vignettes
+** testing if installed package can be loaded from temporary location
+** testing if installed package can be loaded from final location
+** testing if installed package keeps a record of temporary installation path
+* DONE (arabicnames)
++ R CMD INSTALL arabicnames_1.0.0.tar.gz
++ Rscript -e 'library(arabicnames); set.seed(1); d <- name_spellings$latin; n <- paste(sample(d, 2000), sample(d, 2000)); t <- system.time(m <- match_names(n[1:500], sample(n))); cat("TIME 500 x 2000 names:", round(t[["elapsed"]], 1), "s, found themselves:", mean(m$similarity > 0.999), "\n")'
+TIME 500 x 2000 names: 12.1 s, found themselves: 1 
++ mkdir -p vig
++ cp arabicnames.Rcheck/arabicnames/doc/index.html arabicnames.Rcheck/arabicnames/doc/matching.html arabicnames.Rcheck/arabicnames-manual.pdf vig/
++ exit 0
+exit 0
