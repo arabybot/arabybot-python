@@ -1,0 +1,205 @@
+== npm 15:07:32
+npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated glob@13.0.7: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 1087 packages in 8s
+== typecheck 15:07:40
+
+> grafana-hijri-calendar@1.0.0 typecheck
+> tsc --noEmit
+
+== prettier 15:07:42
+ .github/workflows/tests.yml |  2 +-
+ trial-shots.mjs             | 40 +++++++++++++++++++++++++++++++---------
+ 2 files changed, 32 insertions(+), 10 deletions(-)
+== lint 15:07:43
+
+> grafana-hijri-calendar@1.0.0 lint
+> eslint --cache .
+
+== jest 15:07:46
+
+> grafana-hijri-calendar@1.0.0 test:ci
+> jest --passWithNoTests --maxWorkers 4 --forceExit
+
+PASS src/hijri.test.ts
+PASS src/components/HijriPanel.test.tsx
+A worker process has failed to exit gracefully and has been force exited. This is likely caused by tests leaking due to improper teardown. Try running with --detectOpenHandles to find leaks. Active timers can also cause this, ensure that .unref() was called on them.
+
+Test Suites: 2 passed, 2 total
+Tests:       26 passed, 26 total
+Snapshots:   0 total
+Time:        2.378 s
+Ran all test suites.
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+== build 15:07:49
+  asset [1m[32mREADME.md[39m[22m 3.88 KiB [1m[32m[emitted][39m[22m [from: README.md] [1m[32m[copied][39m[22m
+  asset [1m[32mCHANGELOG.md[39m[22m 219 bytes [1m[32m[emitted][39m[22m [from: ../CHANGELOG.md] [1m[32m[copied][39m[22m
+asset [1m[32mmodule.js[39m[22m 17.6 KiB [1m[32m[emitted][39m[22m [1m[32m[minimized][39m[22m (name: module) 1 related asset
+asset [1m[32mLICENSE[39m[22m 11.1 KiB [1m[32m[emitted][39m[22m [from: ../LICENSE] [1m[32m[copied][39m[22m
+asset [1m[32mplugin.json[39m[22m 1.91 KiB [1m[32m[emitted][39m[22m [from: plugin.json] [1m[32m[copied][39m[22m
+orphan modules 31.1 KiB [1m[33m[orphan][39m[22m 11 modules
+runtime modules 850 bytes 5 modules
+built modules 37.5 KiB [1m[33m[built][39m[22m
+  modules by path [1mexternal "@grafana/[39m[22m 84 bytes
+    [1mexternal "@grafana/data"[39m[22m 42 bytes [1m[33m[built][39m[22m [1m[33m[code generated][39m[22m
+    [1mexternal "@grafana/ui"[39m[22m 42 bytes [1m[33m[built][39m[22m [1m[33m[code generated][39m[22m
+  [1m./module.ts + 11 modules[39m[22m 37.3 KiB [1m[33m[built][39m[22m [1m[33m[code generated][39m[22m
+  [1mexternal "module"[39m[22m 42 bytes [1m[33m[built][39m[22m [1m[33m[code generated][39m[22m
+  [1mexternal "react"[39m[22m 42 bytes [1m[33m[built][39m[22m [1m[33m[code generated][39m[22m
+
+[1m[33mWARNING[39m[22m[WARN_WEBPACK_ASSETS_OVER_SIZE_LIMIT] in [1masset size limit: The following asset(s) exceed the recommended size limit (244 KiB).
+This can impact web performance.
+Assets: 
+  img/dashboard.png (389 KiB)[39m[22m
+
+[1m[33mWARNING[39m[22m[WARN_WEBPACK_NO_ASYNC_CHUNKS] in [1mwebpack performance recommendations: 
+You can limit the size of your bundles by using import() or require.ensure to lazy load some parts of your application.
+For more info visit https://webpack.js.org/guides/code-splitting/[39m[22m
+
+webpack 5.114.4 compiled with [1m[33m2 warnings[39m[22m in 366 ms
+dist:
+total 112
+drwxr-xr-x  3 runner runner  4096 Dec 27 15:07 .
+drwxr-xr-x 10 runner runner  4096 Dec 27 15:07 ..
+-rw-r--r--  1 runner runner   219 Dec 27 15:07 CHANGELOG.md
+-rw-r--r--  1 runner runner 11337 Dec 27 15:07 LICENSE
+-rw-r--r--  1 runner runner  3971 Dec 27 15:07 README.md
+drwxr-xr-x  2 runner runner  4096 Dec 27 15:07 img
+-rw-r--r--  1 runner runner 18001 Dec 27 15:07 module.js
+-rw-r--r--  1 runner runner 53821 Dec 27 15:07 module.js.map
+-rw-r--r--  1 runner runner  1950 Dec 27 15:07 plugin.json
+
+dist/img:
+total 848
+drwxr-xr-x 2 runner runner   4096 Dec 27 15:07 .
+drwxr-xr-x 3 runner runner   4096 Dec 27 15:07 ..
+-rw-r--r-- 1 runner runner 222712 Dec 27 15:07 arabic.png
+-rw-r--r-- 1 runner runner 398824 Dec 27 15:07 dashboard.png
+-rw-r--r-- 1 runner runner    462 Dec 27 15:07 logo.svg
+-rw-r--r-- 1 runner runner 228161 Dec 27 15:07 options.png
+== e2e 15:07:51
+== Grafana 12.4.18 15:08:21
+
+Running 4 tests using 2 workers
+
+[1/4] [auth] › node_modules/@grafana/plugin-e2e/dist/auth/auth.setup.js:5:7 › authenticate
+[2/4] [chromium] › tests/panel.spec.ts:3:1 › the panel draws itself without a data source
+[3/4] [chromium] › tests/panel.spec.ts:8:1 › the options change the panel
+[chromium] › tests/panel.spec.ts:3:1 › the panel draws itself without a data source
+@grafana/plugin-e2e: using vendored selectors for Grafana 12.4.18.
+
+[chromium] › tests/panel.spec.ts:8:1 › the options change the panel
+@grafana/plugin-e2e: using vendored selectors for Grafana 12.4.18.
+
+[4/4] [chromium] › tests/panel.spec.ts:18:1 › both sample dashboards are drawn
+  4 passed (5.8s)
+arabybot-hijricalendar-panel  | logger=plugin.signature.validator t=2026-12-27T15:08:20.48225712Z level=warn msg="Permitting unsigned plugin. This is not recommended" pluginId=arabybot-hijricalendar-panel
+arabybot-hijricalendar-panel  | logger=secret-migrator t=2026-12-27T15:08:20.531836116Z level=warn msg="Skipping migration: Already executed, but not recorded in migration log" id="drop my_row_id and add primary key with columns namespace,name,version to table secret_encrypted_value if my_row_id exi
+arabybot-hijricalendar-panel  | logger=resource-migrator t=2026-12-27T15:08:20.576684846Z level=warn msg="Skipping migration: Already executed, but not recorded in migration log" id="drop my_row_id and add primary key with columns group,resource to table resource_version if my_row_id exists (auto-ge
+arabybot-hijricalendar-panel  | logger=storage.unified.migrations t=2026-12-27T15:08:20.589296074Z level=warn msg="Failed to check if migration exists" migration=folders-dashboards error="failed to check migration existence: SQL logic error: no such table: unifiedstorage_migration_log (1)"
+arabybot-hijricalendar-panel  | logger=storage.unified.migrations t=2026-12-27T15:08:20.589374322Z level=warn msg="Failed to check if migration exists" migration=folders-dashboards error="failed to check migration existence: SQL logic error: no such table: unifiedstorage_migration_log (1)"
+arabybot-hijricalendar-panel  | logger=provisioning.datasources t=2026-12-27T15:08:21.009832791Z level=error msg="can't read datasource provisioning files from directory" path=/etc/grafana/provisioning/datasources error="open /etc/grafana/provisioning/datasources: no such file or directory"
+arabybot-hijricalendar-panel  | logger=provisioning.plugins t=2026-12-27T15:08:21.010301659Z level=error msg="Failed to read plugin provisioning files from directory" path=/etc/grafana/provisioning/plugins error="open /etc/grafana/provisioning/plugins: no such file or directory"
+arabybot-hijricalendar-panel  | logger=provisioning.alerting t=2026-12-27T15:08:21.010335851Z level=error msg="can't read alerting provisioning files from directory" path=/etc/grafana/provisioning/alerting error="open /etc/grafana/provisioning/alerting: no such file or directory"
+== Grafana 13.4.1 15:09:19
+
+Running 4 tests using 2 workers
+
+[1/4] [auth] › node_modules/@grafana/plugin-e2e/dist/auth/auth.setup.js:5:7 › authenticate
+[2/4] [chromium] › tests/panel.spec.ts:3:1 › the panel draws itself without a data source
+[3/4] [chromium] › tests/panel.spec.ts:8:1 › the options change the panel
+[chromium] › tests/panel.spec.ts:3:1 › the panel draws itself without a data source
+@grafana/plugin-e2e: using runtime selectors from http://localhost:3000/public/build/e2e-selectors.json.
+
+[chromium] › tests/panel.spec.ts:8:1 › the options change the panel
+@grafana/plugin-e2e: using runtime selectors from http://localhost:3000/public/build/e2e-selectors.json.
+
+[4/4] [chromium] › tests/panel.spec.ts:18:1 › both sample dashboards are drawn
+  4 passed (7.8s)
+arabybot-hijricalendar-panel  | logger=resource-migrator t=2026-12-27T15:09:17.739939149Z level=warn msg="Skipping migration: Already executed, but not recorded in migration log" id="drop my_row_id and add primary key with columns group,resource to table resource_version if my_row_id exists (auto-ge
+arabybot-hijricalendar-panel  | logger=provisioning.datasources t=2026-12-27T15:09:18.406050198Z level=error msg="can't read datasource provisioning files from directory" path=/etc/grafana/provisioning/datasources error="open /etc/grafana/provisioning/datasources: no such file or directory"
+arabybot-hijricalendar-panel  | logger=provisioning.plugins t=2026-12-27T15:09:18.406698828Z level=error msg="Failed to read plugin provisioning files from directory" path=/etc/grafana/provisioning/plugins error="open /etc/grafana/provisioning/plugins: no such file or directory"
+arabybot-hijricalendar-panel  | logger=provisioning.alerting t=2026-12-27T15:09:18.406750046Z level=error msg="can't read alerting provisioning files from directory" path=/etc/grafana/provisioning/alerting error="open /etc/grafana/provisioning/alerting: no such file or directory"
+arabybot-hijricalendar-panel  | logger=grafana-apiserver t=2026-12-27T15:09:27.022901073Z level=error msg="Unhandled Error" err="apiserver was unable to write a application/json response: http: Handler timeout" logger=UnhandledError
+arabybot-hijricalendar-panel  | logger=grafana-apiserver t=2026-12-27T15:09:27.022960823Z level=error msg="Unhandled Error" err="apiserver received an error that is not an metav1.Status: &errors.errorString{s:\"http: Handler timeout\"}: http: Handler timeout" logger=UnhandledError
+arabybot-hijricalendar-panel  | logger=grafana-apiserver t=2026-12-27T15:09:27.02449397Z level=error msg="Unhandled Error" err="apiserver was unable to write a fallback application/json response: http: Handler timeout" logger=UnhandledError
+arabybot-hijricalendar-panel  | logger=grafana-apiserver t=2026-12-27T15:09:27.024597887Z level=error msg="Post-timeout activity" logger=UnhandledError timeElapsed=1.844508ms method=GET path=/apis/userstorage.grafana.app/v0alpha1/namespaces/default/user-storage/grafana-page-history:dg8jrneueh340a re
+== zip 15:09:57
+-rw-r--r-- 1 runner runner 869398 Dec 27 15:09 /home/runner/work/arabybot-python/arabybot-python/../out/arabybot-hijricalendar-panel-1.0.0.zip
+Archive:  /home/runner/work/arabybot-python/arabybot-python/../out/arabybot-hijricalendar-panel-1.0.0.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+        0  2026-12-27 15:09   arabybot-hijricalendar-panel/
+     3971  2026-12-27 15:09   arabybot-hijricalendar-panel/README.md
+        0  2026-12-27 15:09   arabybot-hijricalendar-panel/img/
+   222712  2026-12-27 15:09   arabybot-hijricalendar-panel/img/arabic.png
+   228161  2026-12-27 15:09   arabybot-hijricalendar-panel/img/options.png
+   398824  2026-12-27 15:09   arabybot-hijricalendar-panel/img/dashboard.png
+      462  2026-12-27 15:09   arabybot-hijricalendar-panel/img/logo.svg
+      219  2026-12-27 15:09   arabybot-hijricalendar-panel/CHANGELOG.md
+    53821  2026-12-27 15:09   arabybot-hijricalendar-panel/module.js.map
+    18001  2026-12-27 15:09   arabybot-hijricalendar-panel/module.js
+     1950  2026-12-27 15:09   arabybot-hijricalendar-panel/plugin.json
+    11337  2026-12-27 15:09   arabybot-hijricalendar-panel/LICENSE
+---------                     -------
+   939458                     12 files
+== validator 15:09:57
+1.7M	/tmp/src
+latest: Pulling from grafana/plugin-validator-cli
+e6393926b0d1: Pulling fs layer
+690722e8f1df: Pulling fs layer
+72f614bf3966: Pulling fs layer
+ec5d024830a4: Pulling fs layer
+9f2118ea6240: Pulling fs layer
+f575c7fd261c: Pulling fs layer
+54efec459ad1: Pulling fs layer
+84a6ca5025ad: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+e8c82a73ca87: Pulling fs layer
+4a41c053cfff: Pulling fs layer
+4f4fb700ef54: Already exists
+72f614bf3966: Download complete
+9f2118ea6240: Download complete
+e8c82a73ca87: Download complete
+ec5d024830a4: Download complete
+e6393926b0d1: Download complete
+72f614bf3966: Pull complete
+44136fa355b3: Already exists
+1adfe32f755d: Download complete
+84a6ca5025ad: Download complete
+54efec459ad1: Download complete
+f575c7fd261c: Download complete
+690722e8f1df: Download complete
+4a41c053cfff: Download complete
+4f4fb700ef54: Pull complete
+9f2118ea6240: Pull complete
+690722e8f1df: Pull complete
+ec5d024830a4: Pull complete
+4a41c053cfff: Pull complete
+f575c7fd261c: Pull complete
+84a6ca5025ad: Pull complete
+e8c82a73ca87: Pull complete
+e6393926b0d1: Pull complete
+54efec459ad1: Pull complete
+Digest: sha256:5d0c7a2eab7b1c618c1fbfcbb4b11dd676c0749a20df10ef062e240d393614f8
+Status: Downloaded newer image for grafana/plugin-validator-cli:latest
+2026/12/27 15:10:33 Starting filesystem walk for root: /
+2026/12/27 15:10:33 INFO Scanned /src/package-lock.json file and found 1056 packages
+2026/12/27 15:10:33 End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 84.644765ms elapsed, 84.644826ms wall time
+warning: README.md: possible broken link: https://raw.githubusercontent.com/arabybot/grafana-hijri-calendar/main/src/img/options.png (404 Not Found)
+detail: README.md might contain broken links. Check that all links are valid and publicly accessible.
+warning: README.md: possible broken link: https://raw.githubusercontent.com/arabybot/grafana-hijri-calendar/main/src/img/arabic.png (404 Not Found)
+detail: README.md might contain broken links. Check that all links are valid and publicly accessible.
+warning: README.md: possible broken link: https://raw.githubusercontent.com/arabybot/grafana-hijri-calendar/main/src/img/dashboard.png (404 Not Found)
+detail: README.md might contain broken links. Check that all links are valid and publicly accessible.
+warning: plugin.json: possible broken link: https://github.com/arabybot/grafana-hijri-calendar/issues (404 Not Found)
+detail: README.md might contain broken links. Check that all links are valid and publicly accessible.
+warning: README.md: possible broken link: https://github.com/arabybot/grafana-hijri-calendar/issues (404 Not Found)
+detail: README.md might contain broken links. Check that all links are valid and publicly accessible.
+warning: plugin.json: possible broken link: https://github.com/arabybot/grafana-hijri-calendar (404 Not Found)
+detail: README.md might contain broken links. Check that all links are valid and publicly accessible.
+warning: unsigned plugin
+detail: This is a new (unpublished) plugin. This is expected during the initial review process. Please allow the review to continue, and a member of our team will inform you when your plugin can be signed.
+
