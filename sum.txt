@@ -1,0 +1,64 @@
+431116 Amiri.ttf
+235924 Plex.ttf
+E: Unable to locate package r-cran-showtext
+Your requirements could not be resolved to an installable set of packages.
+-- mpdf_amiri
+PHP Fatal error:  Uncaught Error: Failed opening required 'vendor/autoload.php' (include_path='.:/usr/share/php') in /home/runner/work/arabybot-python/arabybot-python/p.php:2
+Stack trace:
+  thrown in /home/runner/work/arabybot-python/arabybot-python/p.php on line 2
+-- mpdf_plex
+PHP Fatal error:  Uncaught Error: Failed opening required 'vendor/autoload.php' (include_path='.:/usr/share/php') in /home/runner/work/arabybot-python/arabybot-python/p.php:2
+Stack trace:
+  thrown in /home/runner/work/arabybot-python/arabybot-python/p.php on line 2
+-- mpdf_auto
+PHP Fatal error:  Uncaught Error: Failed opening required 'vendor/autoload.php' (include_path='.:/usr/share/php') in /home/runner/work/arabybot-python/arabybot-python/p.php:2
+Stack trace:
+  thrown in /home/runner/work/arabybot-python/arabybot-python/p.php on line 2
+-- tcpdf
+PHP Fatal error:  Uncaught Error: Failed opening required 'vendor/autoload.php' (include_path='.:/usr/share/php') in /home/runner/work/arabybot-python/arabybot-python/p.php:2
+Stack trace:
+  thrown in /home/runner/work/arabybot-python/arabybot-python/p.php on line 2
+-- tcpdf_dejavu
+PHP Fatal error:  Uncaught Error: Failed opening required 'vendor/autoload.php' (include_path='.:/usr/share/php') in /home/runner/work/arabybot-python/arabybot-python/p.php:2
+Stack trace:
+  thrown in /home/runner/work/arabybot-python/arabybot-python/p.php on line 2
+go-fpdf <nil>
+go-fpdf_rtl <nil>
+openpdf0 ok
+openpdf1 ok
+openpdf2 ok
+itext ok
+/home/runner/work/arabybot-python/arabybot-python/cs/Program.cs(6,110): error CS0104: 'Color' is an ambiguous reference between 'SixLabors.ImageSharp.Color' and 'QuestPDF.Infrastructure.Color' [/home/runner/work/arabybot-python/arabybot-python/cs/cs.csproj]
+/home/runner/work/arabybot-python/arabybot-python/cs/Program.cs(6,101): error CS1503: Argument 1: cannot convert from 'int' to 'SixLabors.ImageSharp.Configuration' [/home/runner/work/arabybot-python/arabybot-python/cs/cs.csproj]
+/home/runner/work/arabybot-python/arabybot-python/cs/Program.cs(6,224): error CS0104: 'Color' is an ambiguous reference between 'SixLabors.ImageSharp.Color' and 'QuestPDF.Infrastructure.Color' [/home/runner/work/arabybot-python/arabybot-python/cs/cs.csproj]
+/home/runner/work/arabybot-python/arabybot-python/cs/Program.cs(6,211): error CS1061: 'IImageProcessingContext' does not contain a definition for 'DrawText' and no accessible extension method 'DrawText' accepting a first argument of type 'IImageProcessingConte
+
+The build failed. Fix the build errors and run again.
+-- imagemagick
+t.sh: line 7: magick: command not found
+t.sh: line 7: magick: command not found
+-- plantuml
+https://github.com/plantuml/plantuml/releases/download/v1.2026.10/plantuml-1.2026.10.jar
+-- R
+timeout: failed to execute process: No such file or directory (os error 2)
+-- octave
+/usr/bin/xvfb-run: 200: octave-cli: not found
+-- tex
+grep: tex_lualatex_lb.log: No such file or directory
+grep: tex_xelatex_pl.log: No such file or directory
+grep: tex_lualatex_pl.log: No such file or directory
+grep: tex_xelatex_po.log: No such file or directory
+grep: tex_xelatex_xb.log: No such file or directory
+-- typst
+-- graphviz svg
+t.sh: line 21: dot: command not found
+t.sh: line 22: pdftoppm: command not found
+t.sh: line 22: pdftoppm: command not found
+t.sh: line 22: pdftoppm: command not found
+t.sh: line 22: pdftoppm: command not found
+t.sh: line 22: pdftoppm: command not found
+t.sh: line 22: pdftoppm: command not found
+t.sh: line 22: pdftoppm: command not found
+t.sh: line 22: pdftoppm: command not found
+t.sh: line 22: pdftoppm: command not found
+go-fpdf.pdf go-fpdf_rtl.pdf itext.pdf openpdf.pdf openpdf_layout.pdf openpdf_rtl.pdf plantuml_png.png plantuml_svg.png typst_auto.pdf typst_lang.pdf typst_rtl.pdf 
