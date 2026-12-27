@@ -1,0 +1,16 @@
+
+> searchable-arabic-pdf@1.0.0 test
+> node test/pages.mjs
+
+ok   the words can be found (384 of 399, missing: بأهليتهما الجمهورية لبيع انتهائه بشهرين الشهرية شهر الخامس كتابية المحاكم ينشأ تلاوته 84200 المبنى التي انتهت)
+ok   the numbers can be found (12 of 13)
+ok   the pages look exactly as before
+ok   the file hardly grows (1463 KB, then 1474 KB)
+ok   a finished file is left as it is
+     1.5 s a page, certainty 88, 90, 92, 88
+ok   broken file: refused with "broken"
+ok   broken photo: refused with "broken"
+ok   two PDFs: refused with "one"
+ok   photos become pages
+ok   stopping keeps the pages that are done
+ok   no errors in the page

@@ -1,0 +1,17 @@
+Ready in public/ocr
+dist/assets:
+index-aurD89Pd.js
+
+dist/ocr:
+Arabic.traineddata
+ara.traineddata
+arabic-digits.js
+arabic-ocr.js
+digits.json
+eng.traineddata
+tesseract-core-lstm.wasm.js
+tesseract-core-relaxedsimd-lstm.wasm.js
+tesseract-core-simd-lstm.wasm.js
+tesseract.min.js
+worker.min.js
+imports on a server too
