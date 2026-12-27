@@ -4,6 +4,11 @@ from common import *
 import processing
 from urllib.parse import quote
 
+try:
+    from qgis.PyQt.QtGui import QAction
+except ImportError:
+    from qgis.PyQt.QtWidgets import QAction
+
 SHOPS = [('Al Noor Pharmacy', '0100 123 4567', 31.2357, 30.0444, 'A-101'), ('Nile Bookshop', '+20 100 123 4567', 31.2194, 30.0626, 'A-102'),
          ('Heliopolis Flowers', '٠١٠٠١٢٣٤٥٦٧', 31.3260, 30.0910, 'A-103'), ('Maadi Bakery', '0100123456', 31.2569, 29.9602, 'A-104'),
          ('Mokattam Repairs', None, 31.3030, 30.0110, 'A-105'), ('Riyadh Office', '00966 51 234 5678', 31.2880, 30.0720, 'A-106')]
@@ -96,6 +101,12 @@ def work(plugin):
     context.setFeature(first)
     check('action address', QgsExpression.replaceExpressionText(actions[0].command(), context), 'https://wa.me/201001234567?text=' + quote(hello + 'A-101\nhttps://maps.google.com/?q=30.044400,31.235700', safe=''))
     asked.close()
+
+    # the names that QGIS itself gives to what our guide mentions
+    print('  QGIS names', json.dumps({name: thing.title() if hasattr(thing, 'title') else thing.text() for name, thing in {
+        'web': iface.webMenu(), 'vector': iface.vectorMenu(), 'plugins': iface.pluginMenu(), 'edit': iface.actionToggleEditing(), 'feature action': iface.actionFeatureAction(),
+        'layer properties': iface.actionLayerProperties(), 'manage': iface.actionManagePlugins(), 'table': iface.actionOpenTable(), 'undo': iface.mainWindow().findChild(QAction, 'mActionUndo') or iface.actionToggleEditing()}.items()}, ensure_ascii=False))
+    print('  QGIS words', json.dumps([QApplication.translate(where, word) for where, word in (('ProcessingPlugin', 'Processing Toolbox'), ('ProcessingToolbox', 'Processing Toolbox'), ('QgsVectorLayerPropertiesBase', 'Actions'), ('QgsVectorLayerPropertiesBase', 'Source'), ('QgsVectorLayerPropertiesBase', 'Data source encoding'), ('QgsPluginManagerBase', 'Installed'), ('QgisApp', 'Layers'), ('QgisApp', 'Attribute Table'))], ensure_ascii=False))
 
     # a click on the map
     label(shops, '"name"', '#5b21b6')

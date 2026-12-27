@@ -123,11 +123,13 @@ def zoom(box):
     canvas = iface.mapCanvas()
     QgsProject.instance().setCrs(QgsCoordinateReferenceSystem('EPSG:3857'))
     change = QgsCoordinateTransform(QgsCoordinateReferenceSystem('EPSG:4326'), QgsCoordinateReferenceSystem('EPSG:3857'), QgsProject.instance())
-    canvas.setExtent(change.transformBoundingBox(QgsRectangle(*box)))
-    canvas.refresh()
-    canvas.waitWhileRendering()
-    wait(4)
-    canvas.waitWhileRendering()
+    for seconds in (1, 4):  # the canvas moves its view when the project changes its reference system
+        wait(1)
+        canvas.setExtent(change.transformBoundingBox(QgsRectangle(*box)))
+        canvas.refresh()
+        canvas.waitWhileRendering()
+        wait(seconds)
+        canvas.waitWhileRendering()
 
 
 def run(work):

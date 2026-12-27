@@ -2,7 +2,7 @@
 
 Turns Arabic attributes that show as symbols back into Arabic.
 
-![The same layer before and after](docs/before-after.png)
+![The same layer before and after](docs/before-after.jpg)
 
 | in the attribute table | after |
 | --- | --- |

@@ -2,7 +2,7 @@
 
 Open a WhatsApp chat from a feature on the map, add chat links to a whole layer, and share a place in two clicks.
 
-![A place on the map with the message that will be shared](docs/map.png)
+![A place on the map with the message that will be shared](docs/map.jpg)
 
 ## What it does
 
