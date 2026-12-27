@@ -63,6 +63,7 @@ export class Registries {
   /** WHOIS: IANA knows which server answers for an ending; the answer is text for people. */
   async #old(parts) {
     const ending = parts.at(-1);
+    if (CLOSED.has(ending)) return nothing('none');
     if (!this.#whois.has(ending)) {
       const said = await this.talk('whois.iana.org', ending);
       if (said === null) return nothing('silent');
@@ -74,7 +75,7 @@ export class Registries {
     const take = parts.length > 2 && /^(?:com|net|org|edu|gov|gob|mil|ac|co|or|ne|go|info|name|biz|web|sch|k12|nom|firm|gen|ltd|plc|me|ind|press)$/.test(parts.at(-2)) ? 3 : 2;
     const name = parts.slice(-take).join('.');
     const said = await this.talk(server, name);
-    return said === null ? nothing('silent') : { ...text(said), name };
+    return said === null ? nothing('silent') : { ...text(said, ending), name };
   }
 }
 
@@ -91,19 +92,25 @@ function judge(states, ends) {
   return bad ? bad[0] : ends ? (ends < Date.now() ? 'expired' : 'ok') : 'none';
 }
 
+// These registries write 05-06-2027 for the fifth of June.
+const DAY_FIRST = new Set(['il', 'hk', 'bd', 'im']);
+// Spain's registry answers only to computers that were registered with it.
+const CLOSED = new Set(['es']);
 const MONTH = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 
-/** 2027-03-01, 2027.03.01, 2027/03/01, 01.03.2027, 01/03/2027, 1-Mar-2027, 20270301. A day and a month that could be either way round are left out. */
-export function day(text) {
+/** 2027-03-01, 2027.03.01, 2027/03/01, 2027-Mar-01, 01.03.2027, 01/03/2027, 1-Mar-2027, 20270301. A day and a month that could be either way round are left out, unless the registry is known to write the day first. */
+export function day(text, dayFirst = false) {
   const t = text.trim();
   let m = t.match(/^(\d{4})[-./ ]?(\d{2})[-./ ]?(\d{2})(?!\d)/);
   if (m) return time(m[1], m[2], m[3]);
+  m = t.match(/^(\d{4})-([a-z]{3})[a-z]*-(\d{1,2})(?!\d)/i);
+  if (m) return time(m[1], MONTH.indexOf(m[2].toLowerCase()) + 1, m[3]);
   m = t.match(/^(\d{1,2})[-. /]([a-z]{3})[a-z]*[-. /,]+(\d{4})/i);
   if (m) return time(m[3], MONTH.indexOf(m[2].toLowerCase()) + 1, m[1]);
   m = t.match(/^(?:[a-z]{3},? )?([a-z]{3})[a-z]* +(\d{1,2})\b.*?\b(20\d{2})/i);
   if (m) return time(m[3], MONTH.indexOf(m[1].toLowerCase()) + 1, m[2]);
   m = t.match(/^(\d{1,2})\.\s?(\d{1,2})\.\s?(\d{4})/) ?? t.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
-  if (m && (t.includes('.') || Number(m[1]) > 12 || m[1] === m[2])) return time(m[3], m[2], m[1]);
+  if (m && (dayFirst || /^\d+\./.test(t) || Number(m[1]) > 12 || m[1] === m[2])) return time(m[3], m[2], m[1]);
   return 0;
 }
 function time(year, month, date) {
@@ -111,12 +118,16 @@ function time(year, month, date) {
   return month >= 1 && month <= 12 && date >= 1 && date <= 31 && year >= 1990 && year < 2150 ? at : 0;
 }
 
-export function text(said) {
+/** What a WHOIS answer says; the ending tells how its registry writes a date */
+export function text(said, ending = '') {
   if (/^\W*(?:no match|not found|no entries found|no data found|no object found|domain not found|no information available|object does not exist|nothing found|the queried object does not exist)|\bis (?:free|available)\b|status:\s*(?:free|available)\b|no (?:entries|data|object)s? found/im.test(said)) return nothing('free');
-  const line = words => said.match(new RegExp(`^[ \\t%#*[]*(?:${words})[\\]:.\\t ]+(\\S.*)$`, 'im'))?.[1].trim() ?? '';
-  const ends = day(line('registry expiry date|registrar registration expiration date|expiry date|expiration date|expiration time|expire date|expires on|expires at|expires|expire|exp(?:iry)? date|expiry|paid-till|renewal date|valid until|validity|record expires on|domain expires|date d.expiration|data de expiração|domain expiration date|registered until'));
+  // "Registrar: X", "Expires on......: X", "[Registrar] X". The words must be the whole name of the line: "Registrar WHOIS Server" is another one.
+  const line = (words, gap = '[ \\t.]*(?::|\\])') => said.match(new RegExp(`^[ \\t%#*[]*(?:${words})${gap}[ \\t]*([^\\s:].*)$`, 'im'))?.[1].trim() ?? '';
+  const words = 'registry expiry date|registrar registration expiration date|expiry date|expiration date|expiration time|expire[ -]date|expires on|expires at|expires|expire|exp(?:iry)? date|expiry|paid-till|renewal date|valid until|validity|record expires on|domain expires|date d.expiration|data de expiração|domain expiration date|registered until|有効期限';
+  // Japan puts the date of a company's domain behind its state: [State] Connected (2027/03/31)
+  const ends = day(line(words) || line(words, '[ \\t]+(?=\\d)') || (said.match(/^\[(?:State|状態)\].*\((\d{4}\/\d{2}\/\d{2})\)/m)?.[1] ?? ''), DAY_FIRST.has(ending));
   const states = [...said.matchAll(/^\s*(?:domain )?status:\s*(.+)$/gim)].map(one => one[1].replace(/([a-z])([A-Z])/g, '$1 $2').replace(/https?:.*/, '').trim().toLowerCase());
-  return { state: judge(states, ends), name: '', ends, registrar: line('registrar name|registrar organization|registrar|sponsoring registrar').slice(0, 80) };
+  return { state: judge(states, ends), name: '', ends, registrar: line('registrar name|registrar organization|registrar|sponsoring registrar|current registrar').slice(0, 80) };
 }
 
 /** { status, data }; the status is 0 when there was no answer */

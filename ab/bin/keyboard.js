@@ -33,7 +33,7 @@ function table(layout) {
   return { forward, back };
 }
 const TABLES = { windows: table(WINDOWS), mac: table(MAC) };
-const SYSTEM = process.platform === 'darwin' ? 'mac' : 'windows';
+const SYSTEM = globalThis.process?.platform === 'darwin' ? 'mac' : 'windows';
 
 export function toArabic(typed, keyboard) {
   const { forward } = TABLES[keyboard] ?? TABLES[SYSTEM];
