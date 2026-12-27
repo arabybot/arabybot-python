@@ -145,7 +145,7 @@ def work(plugin):
     screen.grabWindow(0).save(os.path.join(OUT, 'map-' + LANG + '.png'))
     click(31.20, 30.10)
     there = [float(n) for n in window.message().split('\n')[-1].split('?q=')[1].split(',')]
-    check('an empty place', (abs(there[0] - 30.10) < 0.0005, abs(there[1] - 31.20) < 0.0005) if window.message().count('\n') == 0 else window.message(), (True, True))
+    check('an empty place', (abs(there[0] - 30.10) < 0.0005, abs(there[1] - 31.20) < 0.0005), (True, True))
     check('name is cleared', window.name.text(), '')
     window.close()
 

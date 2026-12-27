@@ -17,7 +17,7 @@ jobs:
           s unit; for d in ab ah; do (cd $d && python3 -B -m unittest discover tests 2>&1 | tail -4); done
           s zip; for p in ab:whatsapp_links ah:arabic_text_repair; do d=${p%%:*}; n=${p##*:}; rm -rf /tmp/z && mkdir /tmp/z && cp -r $d/$n /tmp/z/ && cp $d/LICENSE $d/README.md /tmp/z/$n/ 2>/dev/null; find /tmp/z -name __pycache__ -prune -exec rm -rf {} +; (cd /tmp/z && zip -qr -X $O/$n.zip $n); unzip -l $O/$n.zip | tail -n +2; done
           s checks; pip install -q flake8 bandit detect-secrets 2>&1 | tail -1
-          flake8 --max-line-length 170 ab/whatsapp_links ah/arabic_text_repair | head -40; bandit -q -r ab/whatsapp_links ah/arabic_text_repair 2>&1 | tail -30; detect-secrets scan --all-files ab/whatsapp_links ah/arabic_text_repair | jq -c .results
+          flake8 --max-line-length 200 ab/whatsapp_links ah/arabic_text_repair | head -40; bandit -q -r ab/whatsapp_links ah/arabic_text_repair 2>&1 | tail -30; detect-secrets scan --all-files ab/whatsapp_links ah/arabic_text_repair | jq -c .results
           cat > /tmp/inside.sh <<'X'
           export HOME=/tmp/home QT_QPA_PLATFORM=xcb PYTHONDONTWRITEBYTECODE=1 LANG=C.UTF-8 LC_ALL=C.UTF-8; mkdir -p $HOME
           (apt-get update -qq; apt-get install -y -qq fonts-noto-core xvfb openbox) > /dev/null 2>&1

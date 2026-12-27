@@ -42,7 +42,7 @@ Letters that were replaced by question marks (`????`) are gone, and no tool can 
 - QGIS 3.34 or later, QGIS 4 included. Everything is plain Python, with nothing else to install.
 - It repairs Persian and Urdu letters as well.
 
-A longer guide with pictures is at [arabyhost.com/en/qgis](https://arabyhost.com/qgis/).
+A longer guide with pictures is at [arabyhost.com/qgis](https://arabyhost.com/qgis/).
 
 ## Working on the code
 
