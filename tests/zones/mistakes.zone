@@ -1,0 +1,40 @@
+; Each line with a mistake ends with the codes that it has to give.
+$ORIGIN example.com.
+$TTL 1h
+@       IN  SOA   ns1.example.net. hostmaster.example.com 42 2h 1h 2w 1h ; expect: missing-dot
+@       IN  NS    ns1.example.net.
+@       IN  NS    ns2.example.net.
+@       IN  CNAME shops.example.net. ; expect: cname-not-alone
+@       IN  MX    10 mail.example.com ; expect: missing-dot
+@       IN  MX    20 203.0.113.10 ; expect: points-to-address
+@       IN  MX    30 2001:db8::10 ; expect: points-to-address
+@       IN  MX    40 relay ; expect: mx-to-cname
+@       IN  MX    mail ; expect: mx-incomplete
+@       IN  TXT   "v=spf1 mx include:_spf.example.net ~all"
+@       IN  TXT   "v=spf1 include:newsletter.example.org ~all" ; expect: two-spf
+@       IN  TXT   "v=DMARC1; p=none" ; expect: dmarc-place
+_dmarc  IN  TXT   v=DMARC1; p=quarantine ; expect: txt-unquoted
+
+mail    IN  A     203.0.113.11
+        IN  A     203.0.113.12
+MAIL    IN  A     203.0.113.11 ; expect: duplicate
+relay   IN  CNAME relay.example.net.
+www     IN  CNAME example.com ; expect: cname-not-alone, missing-dot
+www     IN  A     203.0.113.10
+blog    IN  CNAME blogs.example.net. ; expect: cname-not-alone
+blog    IN  TXT   "verification=1"
+two     IN  CNAME one.example.net.
+two     IN  CNAME two.example.net. ; expect: cname-not-alone
+ip      IN  CNAME 203.0.113.10 ; expect: points-to-address
+shop.example.com IN A 203.0.113.10 ; expect: missing-dot
+متجر    IN  A     203.0.113.10 ; expect: not-ascii
+
+news    IN  TXT   "v=spf1 a mx include:_spf.example.com include:o.example.net -all" ; expect: spf-lookups
+_spf    IN  TXT ( "v=spf1 include:s1.example.net include:s2.example.net include:s3.example.net"
+                  " include:s4.example.net include:s5.example.net include:s6.example.net"
+                  " include:s7.example.net ~all" )
+_dmarc.a IN TXT   "v=DMARC1; p=block" ; expect: dmarc-syntax
+_dmarc.b IN TXT   "v=DMARC1; p=none"
+_dmarc.b IN TXT   "v=DMARC1; p=reject" ; expect: two-dmarc
+loose   IN  TXT   two words ; expect: txt-unquoted
+www     IN  ADRESS 203.0.113.10 ; expect: syntax

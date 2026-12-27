@@ -1,0 +1,111 @@
+---
+title: "Looking after DNS zones"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Looking after DNS zones}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+options(width = 100)
+```
+
+Whoever looks after more than a few domains has the same questions again and again. Which domains still point to the old
+server? Which have no DMARC record? What changed since last week? The answers are in the zone files, which every name server
+keeps and most DNS providers export. This package turns them into data frames.
+
+```{r}
+library(zonefile)
+```
+
+## One zone
+
+The package comes with a small zone that has several mistakes:
+
+```{r}
+file <- system.file("extdata", "example.com.db", package = "zonefile")
+cat(readLines(file), sep = "\n")
+```
+
+`read_zone()` gives one row for each record. Names are complete, as DNS reads them:
+
+```{r}
+zone <- read_zone(file)
+zone[, c("name", "ttl", "type", "data")]
+```
+
+Look at the MX record: mail goes to `mail.example.com.example.com.`, a server that does not exist. The dot at the end is missing
+in the file. `check_zone()` finds this, and three more mistakes:
+
+```{r}
+found <- check_zone(file)
+found[, c("line", "code")]
+```
+
+```{r, results = "asis"}
+cat(paste0("- Line ", found$line, ": ", found$message), sep = "\n")
+```
+
+## Many zones
+
+Both functions take any number of files. Zones that do not say their own name often have it in the name of the file, and
+`origin = "file"` takes it from there. For this example, we write three small zones to a folder:
+
+```{r}
+folder <- file.path(tempdir(), "zones")
+dir.create(folder, showWarnings = FALSE)
+write_zone <- function(name, ...) writeLines(c("$TTL 1h", ...), file.path(folder, paste0(name, ".db")))
+write_zone("example.com", "@ A 203.0.113.10", "@ MX 10 mail", "mail A 203.0.113.11", "_dmarc TXT \"v=DMARC1; p=reject\"")
+write_zone("example.net", "@ A 198.51.100.7", "www CNAME @", "_dmarc TXT \"v=DMARC1; p=none\"")
+write_zone("example.org", "@ A 203.0.113.10", "www CNAME example.org")
+
+files <- list.files(folder, full.names = TRUE)
+zones <- read_zone(files, origin = "file")
+zones$file <- basename(zones$file)
+```
+
+Which domains still point to the old server?
+
+```{r}
+subset(zones, type == "A" & data == "203.0.113.10", select = c(file, name))
+```
+
+Which have no DMARC record?
+
+```{r}
+with_dmarc <- unique(zones$file[zones$type == "TXT" & startsWith(zones$name, "_dmarc.")])
+setdiff(basename(files), with_dmarc)
+```
+
+And what is wrong in all of them?
+
+```{r}
+found <- check_zone(files, origin = "file")
+data.frame(file = basename(found$file), found[, c("line", "code")])
+```
+
+The same lines work for the folder of a name server, such as `/var/named` of 'BIND', or for a folder of exports.
+
+## Before a domain moves
+
+When a domain moves to other name servers, its records have to be there first. Export the zone at the old place and at the new
+one, and compare:
+
+```{r}
+old <- read_zone(text = c("$ORIGIN example.com.", "@ 1h A 203.0.113.10", "www 1h CNAME @",
+                          "@ 1h TXT \"v=spf1 mx -all\"", "shop 1h CNAME shops.example.net."))
+new <- read_zone(text = c("$ORIGIN example.com.", "www 5m CNAME example.com.", "@ 5m A 198.51.100.7",
+                          "@ 5m TXT \"v=spf1 mx -all\""))
+compare_zones(old, new)
+```
+
+The address changed, as it should, but `shop` was forgotten. The order of the records, the way names are written and the
+lifetimes do not matter here; `ttl = TRUE` compares the lifetimes too.
+
+## What it does not do
+
+Nothing here asks a DNS server. The package reads what the files say, not what the world sees, and it cannot know whether an
+address is the right one. For a single file and without R, the same checks run in the browser at
+[Zone file checker](https://arabyhost.com/en/tools/zone-file-checker/).

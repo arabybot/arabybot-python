@@ -1,0 +1,6 @@
+bibentry("Manual",
+  title = "zonefile: Read, Check and Compare DNS Zone Files",
+  author = person("ArabyHost"),
+  year = "2026",
+  note = "R package version 1.0.0",
+  url = "https://arabyhost.com/en/tools/zone-file-checker/")

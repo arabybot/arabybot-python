@@ -1,0 +1,20 @@
+Package: zonefile
+Title: Read, Check and Compare DNS Zone Files
+Version: 1.0.0
+Date: 2026-12-27
+Authors@R: person("ArabyHost", role = c("aut", "cre", "cph"), email = "support@arabyhost.com")
+Description: Reads the zone files of the Domain Name System (DNS), in the format of RFC 1035
+    <doi:10.17487/RFC1035> that name servers and DNS providers export, into data
+    frames with one row per record. read_zone() understands directives, brackets
+    over several lines, escapes and relative names, for one file or for many.
+    check_zone() finds the mistakes that break web sites and mail, such as a missing
+    dot at the end of a name, a 'CNAME' beside other records, two 'SPF' records or a
+    'DMARC' record in the wrong place, and says for each what to change.
+    compare_zones() lists what changed between two versions. No DNS server is asked.
+License: MIT + file LICENSE
+URL: https://arabyhost.com/en/tools/zone-file-checker/
+Encoding: UTF-8
+Language: en-GB
+Depends: R (>= 4.1.0)
+Suggests: knitr, rmarkdown
+VignetteBuilder: knitr
