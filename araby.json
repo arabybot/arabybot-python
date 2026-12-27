@@ -1,0 +1,6 @@
+{
+  "to": "14155550123",
+  "template": "dolphinscheduler_alert",
+  "language": "en",
+  "variables": ["${msg}"]
+}
