@@ -1,0 +1,25 @@
+name: Compare the cron reader
+on:
+  push:
+    branches: [infra-cron6]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with: {node-version: 24}
+      - run: |
+          set +e
+          mkdir -p ../out
+          timeout 90 npm i cron-parser croner --no-audit --no-fund > ../out/npm.txt 2>&1
+          (npm ls; timeout 200 node check.mjs) > ../out/sum.txt 2>&1
+          true
+      - name: Report
+        run: |
+          cd ../out && echo "$GITHUB_SHA" > sha; git init -q -b infra-cron6-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-cron6-report
