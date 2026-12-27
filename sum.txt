@@ -1,0 +1,141 @@
+font /usr/share/fonts/truetype/noto/NotoSansArabic-Regular.ttf
+total 752
+drwxr-xr-x 2 runner runner   4096 Dec 27 19:20 .
+drwxr-xr-x 5 runner runner   4096 Dec 27 19:20 ..
+-rw-r--r-- 1 runner runner 244072 Dec 27 19:20 ar.ttf
+-rw-r--r-- 1 runner runner 512672 Dec 27 19:20 la.ttf
+Unable to find image 'ubuntu:22.04' locally
+22.04: Pulling from library/ubuntu
+c9d5474fbbdf: Pulling fs layer
+c9d5474fbbdf: Download complete
+41c38a337f2a: Download complete
+c9d5474fbbdf: Pull complete
+Digest: sha256:f8094bc50f643efc04935a4bc01e4050c7e117cfaefc6653c8215aa876f7762f
+Status: Downloaded newer image for ubuntu:22.04
+== ubuntu2204: Version: ImageMagick 6.9.11-60 Q16 x86_64 2021-01-25 https:/ | raqm: 0 pango: 1
+Unable to find image 'ubuntu:24.04' locally
+24.04: Pulling from library/ubuntu
+973cd1c1109b: Pulling fs layer
+973cd1c1109b: Download complete
+88657e69aee8: Download complete
+973cd1c1109b: Pull complete
+Digest: sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
+Status: Downloaded newer image for ubuntu:24.04
+== ubuntu2404: Version: ImageMagick 6.9.12-98 Q16 x86_64 18038 https://lega | raqm: 0 pango: 1
+Unable to find image 'ubuntu:26.04' locally
+26.04: Pulling from library/ubuntu
+9598104fee80: Download complete
+Digest: sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
+Status: Downloaded newer image for ubuntu:26.04
+== ubuntu2604: Version: ImageMagick 7.1.2-18 Q16 x86_64 23822 https://image | raqm: 0 pango: 1
+Unable to find image 'debian:12' locally
+12: Pulling from library/debian
+7a0f09ed50fc: Pulling fs layer
+7a0f09ed50fc: Download complete
+f585701d295d: Download complete
+7a0f09ed50fc: Pull complete
+Digest: sha256:b67460dbc208490b4a9bc304fbf64bdbba683ac535343686e2fe5639eeffd9e6
+Status: Downloaded newer image for debian:12
+== debian12: Version: ImageMagick 6.9.11-60 Q16 x86_64 2021-01-25 https:/ | raqm: 0 pango: 1
+Unable to find image 'debian:13' locally
+13: Pulling from library/debian
+b0a8c25fcc4a: Pulling fs layer
+b0a8c25fcc4a: Download complete
+864b5297b46d: Download complete
+b0a8c25fcc4a: Pull complete
+Digest: sha256:db311a288aef4e4e0a3c2c1de9a948150774c7a16ac449fc117c899faff8902c
+Status: Downloaded newer image for debian:13
+== debian13: Version: ImageMagick 7.1.1-43 Q16 x86_64 22550 https://image | raqm: 0 pango: 1
+Unable to find image 'alpine:edge' locally
+edge: Pulling from library/alpine
+b1395aca598b: Pulling fs layer
+b1395aca598b: Download complete
+2e749973be0b: Download complete
+4e80ef119542: Download complete
+b1395aca598b: Pull complete
+Digest: sha256:2dea97a48e36f00d50cb2bb9dda99384da355affd1e2041e85dcf20321d9cc83
+Status: Downloaded newer image for alpine:edge
+== alpine: Version: ImageMagick 7.1.2-38 Q16-HDRI x86_64 25643 https:// | raqm: 1 pango: 1
+Unable to find image 'fedora:latest' locally
+latest: Pulling from library/fedora
+8e1cce5a4d4b: Pulling fs layer
+8e1cce5a4d4b: Download complete
+4c4b1e79eb2f: Download complete
+68dc595a1976: Download complete
+8e1cce5a4d4b: Pull complete
+Digest: sha256:a7d72ba2745b100a3351087472e5ee7b2450af7cf331e7673007e3817612839c
+Status: Downloaded newer image for fedora:latest
+== fedora: Version: ImageMagick 7.1.2-38 Q16-HDRI x86_64 25643 https:// | raqm: 1 pango: 1
+Unable to find image 'archlinux:latest' locally
+latest: Pulling from library/archlinux
+ad824bf90649: Pulling fs layer
+844c1e93f594: Pulling fs layer
+844c1e93f594: Download complete
+72c0ccfdf8d3: Download complete
+54bacfda9d55: Download complete
+ad824bf90649: Download complete
+844c1e93f594: Pull complete
+ad824bf90649: Pull complete
+Digest: sha256:ff915a70e9b20e35d4bd0b596df4d5955ad252c3df03b9fcc8f71890ea5ae334
+Status: Downloaded newer image for archlinux:latest
+== arch: Version: ImageMagick 7.1.2-39 Q16-HDRI x86_64 c3c401152:2026 | raqm: 1 pango: 1
+ef535f2a6c41: Pulling fs layer
+e96ac8cb05fc: Download complete
+ef535f2a6c41: Download complete
+605e4c15f3ff: Download complete
+ef535f2a6c41: Pull complete
+Digest: sha256:02df05719ef287ebd0df0a1eedb9172a00bd70703aed7b25660e426b8e0d6047
+Status: Downloaded newer image for almalinux:9
+== alma9: /w/in.sh: line 1: convert: command not found | raqm: 0 pango: 0
+/w/in.sh: line 3: convert: command not found
+/w/in.sh: line 4: convert: command not found
+/w/in.sh: line 5: convert: command not found
+/w/in.sh: line 6: convert: command not found
+/w/in.sh: line 7: convert: command not found
+/w/in.sh: line 8: convert: command not found
+/w/in.sh: line 9: convert: command not found
+/w/in.sh: line 10: convert: command not found
+/w/in.sh: line 11: convert: command not found
+/w/in.sh: line 12: convert: command not found
+/w/in.sh: line 13: convert: command not found
+/w/in.sh: line 14: convert: command not found
+/w/in.sh: line 15: convert: command not found
+/w/in.sh: line 16: convert: command not found
+/w/in.sh: line 17: convert: command not found
+/w/in.sh: line 18: convert: command not found
+Unable to find image 'dpokidov/imagemagick:latest' locally
+latest: Pulling from dpokidov/imagemagick
+1e0924527102: Pulling fs layer
+bd1b97a95a10: Pulling fs layer
+6af593e51555: Pulling fs layer
+1e0924527102: Download complete
+42aab078d77d: Download complete
+bd1b97a95a10: Download complete
+6af593e51555: Download complete
+bd1b97a95a10: Pull complete
+1e0924527102: Pull complete
+6af593e51555: Pull complete
+Digest: sha256:87998ec1b8127b2f73f626f74f7b05e8827f9d7605fa52da5370588f7e53cee1
+Status: Downloaded newer image for dpokidov/imagemagick:latest
+== dpokidov: Version: ImageMagick 7.1.2-12 Q16-HDRI x86_64 2c08c2311:2025 | raqm: 0 pango: 0
+magick: no decode delegate for this image format `أهلًا بكم في المعرض، الدخول مجاني من التاسعة صباحًا حتى العاشرة مساءً.' @ error/constitute.c/ReadImage/752.
+t.sh
+w
+== appimage: /home/runner/work/arabybot-python/arabybot-python/bin/magick | raqm: 0 pango: 0
+/home/runner/work/arabybot-python/arabybot-python/bin/magick: 2: exec: /home/runner/work/arabybot-python/arabybot-python/squashfs-root/AppRun: not found
+/home/runner/work/arabybot-python/arabybot-python/bin/magick: 2: exec: /home/runner/work/arabybot-python/arabybot-python/squashfs-root/AppRun: not found
+/home/runner/work/arabybot-python/arabybot-python/bin/magick: 2: exec: /home/runner/work/arabybot-python/arabybot-python/squashfs-root/AppRun: not found
+/home/runner/work/arabybot-python/arabybot-python/bin/magick: 2: exec: /home/runner/work/arabybot-python/arabybot-python/squashfs-root/AppRun: not found
+/home/runner/work/arabybot-python/arabybot-python/bin/magick: 2: exec: /home/runner/work/arabybot-python/arabybot-python/squashfs-root/AppRun: not found
+/home/runner/work/arabybot-python/arabybot-python/bin/magick: 2: exec: /home/runner/work/arabybot-python/arabybot-python/squashfs-root/AppRun: not found
+/home/runner/work/arabybot-python/arabybot-python/bin/magick: 2: exec: /home/runner/work/arabybot-python/arabybot-python/squashfs-root/AppRun: not found
+/home/runner/work/arabybot-python/arabybot-python/bin/magick: 2: exec: /home/runner/work/arabybot-python/arabybot-python/squashfs-root/AppRun: not found
+/home/runner/work/arabybot-python/arabybot-python/bin/magick: 2: exec: /home/runner/work/arabybot-python/arabybot-python/squashfs-root/AppRun: not found
+/home/runner/work/arabybot-python/arabybot-python/bin/magick: 2: exec: /home/runner/work/arabybot-python/arabybot-python/squashfs-root/AppRun: not found
+/home/runner/work/arabybot-python/arabybot-python/bin/magick: 2: exec: /home/runner/work/arabybot-python/arabybot-python/squashfs-root/AppRun: not found
+/home/runner/work/arabybot-python/arabybot-python/bin/magick: 2: exec: /home/runner/work/arabybot-python/arabybot-python/squashfs-root/AppRun: not found
+/home/runner/work/arabybot-python/arabybot-python/bin/magick: 2: exec: /home/runner/work/arabybot-python/arabybot-python/squashfs-root/AppRun: not found
+/home/runner/work/arabybot-python/arabybot-python/bin/magick: 2: exec: /home/runner/work/arabybot-python/arabybot-python/squashfs-root/AppRun: not found
+/home/runner/work/arabybot-python/arabybot-python/bin/magick: 2: exec: /home/runner/work/arabybot-python/arabybot-python/squashfs-root/AppRun: not found
+/home/runner/work/arabybot-python/arabybot-python/bin/magick: 2: exec: /home/runner/work/arabybot-python/arabybot-python/squashfs-root/AppRun: not found
+143

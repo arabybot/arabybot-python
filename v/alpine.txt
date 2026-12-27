@@ -1,0 +1,6 @@
+Version: ImageMagick 7.1.2-38 Q16-HDRI x86_64 25643 https://imagemagick.org
+Copyright: (C) 1999 ImageMagick Studio LLC
+License: https://imagemagick.org/license/
+Features: Cipher DPC HDRI Modules OpenMP(4.5) 
+Delegates (built-in): bzlib cairo fftw fontconfig freetype gslib heic jng jp2 jpeg jxl lcms ltdl openexr pangocairo png ps raqm raw rsvg tiff webp x xml zlib zstd
+Compiler: gcc (15.2)
