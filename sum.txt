@@ -1,0 +1,48 @@
+Note: switching to 'fda5d6d7f463e21690268269284ee0501f2a26e5'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+ar-php fda5d6d 2026-12-18
+
+== ubuntu2404 PHP 8.3.6 imagick 3.7.0
+  card ok
+  par ok
+  pango ok
+  gd ok
+
+== debian13 PHP 8.4.29 imagick 3.8.0
+  card ok
+  par ok
+  pango ok
+  gd ok
+
+== debian13noextra PHP 8.4.29 imagick 3.8.0
+  card ok
+  par ok
+  pango: no decode delegate for this image format `' @ error/constitute.c/ReadImage/752
+  gd ok
+
+== docker PHP 8.5.14 imagick 3.8.1
+  card ok
+  par ok
+  pango ok
+  gd ok
+
+== alpine PHP 8.4.29 imagick 3.8.1
+  card ok
+  par ok
+  pango ok
+  gd ok
