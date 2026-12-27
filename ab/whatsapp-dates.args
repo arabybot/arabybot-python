@@ -1,0 +1,66 @@
+# Writes the date back into everything in FOLDER that was saved from WhatsApp.
+# exiftool -config whatsapp.config -@ whatsapp-dates.args -common_args FOLDER
+#
+# A file that still has its own date is left alone. ExifTool keeps each original as
+# NAME_original; "exiftool -restore_original -r FOLDER" puts them back.
+#
+# 1. Photos: the date goes into the picture itself
+-charset
+filename=utf8
+-r
+-m
+-if
+$WhatsAppDate and not $DateTimeOriginal and not $CreateDate
+-ext
+jpg
+-ext
+jpeg
+-ext
+png
+-ext
+webp
+-EXIF:DateTimeOriginal<WhatsAppDate
+-EXIF:CreateDate<WhatsAppDate
+-FileModifyDate<WhatsAppDate
+-execute
+# 2. Videos: these keep their dates in universal time, ExifTool converts them
+-charset
+filename=utf8
+-r
+-m
+-api
+QuickTimeUTC=1
+-if
+$WhatsAppDate and not $DateTimeOriginal and (not $QuickTime:CreateDate or $QuickTime:CreateDate =~ /^0000/)
+-ext
+mp4
+-ext
+mov
+-ext
+3gp
+-ext
+m4a
+-QuickTime:CreateDate<WhatsAppDate
+-QuickTime:ModifyDate<WhatsAppDate
+-QuickTime:TrackCreateDate<WhatsAppDate
+-QuickTime:TrackModifyDate<WhatsAppDate
+-QuickTime:MediaCreateDate<WhatsAppDate
+-QuickTime:MediaModifyDate<WhatsAppDate
+-FileModifyDate<WhatsAppDate
+-execute
+# 3. Voice notes, stickers, documents: only the date of the file, which file lists sort by
+-charset
+filename=utf8
+-r
+-m
+-if
+$WhatsAppDate and not $DateTimeOriginal
+--ext
+jpg
+--ext
+jpeg
+--ext
+png
+--ext
+webp
+-FileModifyDate<WhatsAppDate

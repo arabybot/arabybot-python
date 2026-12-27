@@ -1,0 +1,11 @@
+# Shows the dates that whatsapp-dates.args would write. Changes nothing.
+# exiftool -config whatsapp.config -@ whatsapp-look.args -common_args FOLDER
+-charset
+filename=utf8
+-r
+-q
+-m
+-if
+$WhatsAppDate
+-p
+$WhatsAppDate  $FileName  ($WhatsAppDateFrom)

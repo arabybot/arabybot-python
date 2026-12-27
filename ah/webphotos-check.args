@@ -1,0 +1,27 @@
+# Lists the photos that tell more than they should, and what they tell. Changes nothing.
+# exiftool -config webphotos.config -@ webphotos-check.args -common_args FOLDER
+-charset
+filename=utf8
+-r
+-q
+-m
+-ext
+jpg
+-ext
+jpeg
+-ext
+png
+-ext
+webp
+-ext
+tif
+-ext
+tiff
+-ext
+heic
+-ext
+avif
+-if
+$PhotoTells
+-p
+$Directory/$FileName: $PhotoTells

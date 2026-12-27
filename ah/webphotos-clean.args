@@ -1,0 +1,69 @@
+# Takes out of the photos in FOLDER what webphotos-check.args complained about, and leaves
+# photos that tell nothing untouched.
+# exiftool -config webphotos.config -@ webphotos-clean.args -common_args FOLDER
+#
+# ExifTool keeps each original as NAME_original. Do not leave those on the web server:
+# "exiftool -delete_original -r FOLDER" removes them once you have looked at the result,
+# "exiftool -restore_original -r FOLDER" puts them back.
+-charset
+filename=utf8
+-r
+-m
+-ext
+jpg
+-ext
+jpeg
+-ext
+png
+-ext
+webp
+-ext
+tif
+-ext
+tiff
+-ext
+heic
+-ext
+avif
+-if
+$PhotoTells
+# everything goes, with videos and other things hung behind the picture, except the colour profile
+-all=
+-trailer:all=
+--icc_profile:all
+# and this comes back from the original
+-tagsFromFile
+@
+-EXIF:Orientation
+-EXIF:ColorSpace
+-EXIF:Copyright
+-EXIF:Artist
+-EXIF:ImageDescription
+-IPTC:By-line
+-IPTC:Credit
+-IPTC:Source
+-IPTC:CopyrightNotice
+-IPTC:ObjectName
+-IPTC:Headline
+-IPTC:Caption-Abstract
+-IPTC:Keywords
+-IPTC:CodedCharacterSet
+-XMP-dc:Creator
+-XMP-dc:Rights
+-XMP-dc:Title
+-XMP-dc:Description
+-XMP-dc:Subject
+-XMP-photoshop:Credit
+-XMP-photoshop:Source
+-XMP-photoshop:Headline
+-XMP-xmpRights:all
+-XMP-plus:Licensor
+-XMP-iptcCore:AltTextAccessibility
+-XMP-iptcCore:ExtDescrAccessibility
+# the mark "made by AI", also where only the content credentials (C2PA) have it
+-XMP-iptcExt:DigitalSourceType<ActionsDigitalSourceType
+-XMP-iptcExt:DigitalSourceType
+-PNG:Copyright
+-PNG:Author
+-PNG:Title
+-PNG:Description
