@@ -1,0 +1,67 @@
+PHP 8.5.4 (cli) (built: Dec  6 2026 23:31:12) (NTS)
+313 checks passed
+== list-enw
+  ok a name typed in opens its report: example.net
+  ok a name typed in opens its report: example.org
+  saved home-en-700
+[["S-SECTION","Something needs fixing",0,0,0,0],["S-SECTION","",0,0,0,0],["S-TABLE","",0,0,0,0],["S-SECTION","Watch another domain",0,0,0,0],["S-SECTION","Email alerts are off",0,0,0,0],["S-SECTION","",0,0,0,0]]
+  ok the console stays quiet
+== good-enw
+  saved good-en-700
+[["S-SECTION","",0,0,0,0],["S-SECTION","Registration",0,0,0,0],["S-SECTION","Your store",0,0,0,0],["S-SECTION","Certificate",0,0,0,0],["S-SECTION","Email",0,0,0,0]]
+  ok the console stays quiet
+== fix-enw
+  saved fix-en-700
+[["S-SECTION","",0,0,0,0],["S-SECTION","Registration",0,0,0,0],["S-SECTION","Your store",0,0,0,0],["S-SECTION","Certificate",0,0,0,0],["S-SECTION","Email",0,0,0,0]]
+  saved settings-en-700
+[["S-SECTION","Email alerts",0,0,0,0],["S-SECTION","Language",0,0,0,0],["S-SECTION","What an alert looks like",0,0,0,0]]
+  ok the console stays quiet
+== list-enn
+  ok a name typed in opens its report: example.net
+  ok a name typed in opens its report: example.org
+  saved home-en-390
+[["S-SECTION","Something needs fixing",0,0,0,0],["S-SECTION","",0,0,0,0],["S-TABLE","",0,0,0,0],["S-SECTION","Watch another domain",0,0,0,0],["S-SECTION","Email alerts are off",0,0,0,0],["S-SECTION","",0,0,0,0]]
+  ok the console stays quiet
+== good-enn
+  saved good-en-390
+[["S-SECTION","",0,0,0,0],["S-SECTION","Registration",0,0,0,0],["S-SECTION","Your store",0,0,0,0],["S-SECTION","Certificate",0,0,0,0],["S-SECTION","Email",0,0,0,0]]
+  ok the console stays quiet
+== fix-enn
+  saved fix-en-390
+[["S-SECTION","",0,0,0,0],["S-SECTION","Registration",0,0,0,0],["S-SECTION","Your store",0,0,0,0],["S-SECTION","Certificate",0,0,0,0],["S-SECTION","Email",0,0,0,0]]
+  saved settings-en-390
+[["S-SECTION","Email alerts",0,0,0,0],["S-SECTION","Language",0,0,0,0],["S-SECTION","What an alert looks like",0,0,0,0]]
+  ok the console stays quiet
+== list-arn
+  ok a name typed in opens its report: example.net
+  ok a name typed in opens its report: example.org
+  saved home-ar-390
+[["S-SECTION","يوجد ما يجب إصلاحه",0,0,0,0],["S-SECTION","",0,0,0,0],["S-TABLE","",0,0,0,0],["S-SECTION","راقب دومينًا آخر",0,0,0,0],["S-SECTION","تنبيهات البريد متوقفة",0,0,0,0],["S-SECTION","",0,0,0,0]]
+  ok the console stays quiet
+== good-arn
+  saved good-ar-390
+[["S-SECTION","",0,0,0,0],["S-SECTION","التسجيل",0,0,0,0],["S-SECTION","متجرك",0,0,0,0],["S-SECTION","شهادة الأمان",0,0,0,0],["S-SECTION","البريد",0,0,0,0]]
+  ok the console stays quiet
+== fix-arn
+  saved fix-ar-390
+[["S-SECTION","",0,0,0,0],["S-SECTION","التسجيل",0,0,0,0],["S-SECTION","متجرك",0,0,0,0],["S-SECTION","شهادة الأمان",0,0,0,0],["S-SECTION","البريد",0,0,0,0]]
+  saved settings-ar-390
+[["S-SECTION","تنبيهات بالبريد",0,0,0,0],["S-SECTION","اللغة",0,0,0,0],["S-SECTION","شكل التنبيه",0,0,0,0]]
+  ok the console stays quiet
+== list-frn
+  ok a name typed in opens its report: example.net
+  ok a name typed in opens its report: example.org
+  saved home-fr-390
+[["S-SECTION","Quelque chose est à corriger",0,0,0,0],["S-SECTION","",0,0,0,0],["S-TABLE","",0,0,0,0],["S-SECTION","Surveiller un autre domaine",0,0,0,0],["S-SECTION","Les alertes par e-mail sont dé",0,0,0,0],["S-SECTION","",0,0,0,0]]
+  ok the console stays quiet
+== good-frn
+  saved good-fr-390
+[["S-SECTION","",0,0,0,0],["S-SECTION","Enregistrement",0,0,0,0],["S-SECTION","Votre boutique",0,0,0,0],["S-SECTION","Certificat",0,0,0,0],["S-SECTION","E-mail",0,0,0,0]]
+  ok the console stays quiet
+== fix-frn
+  saved fix-fr-390
+[["S-SECTION","",0,0,0,0],["S-SECTION","Enregistrement",0,0,0,0],["S-SECTION","Votre boutique",0,0,0,0],["S-SECTION","Certificat",0,0,0,0],["S-SECTION","E-mail",0,0,0,0]]
+  saved settings-fr-390
+[["S-SECTION","Alertes par e-mail",0,0,0,0],["S-SECTION","Langue",0,0,0,0],["S-SECTION","À quoi ressemble une alerte",0,0,0,0]]
+  ok the console stays quiet
+everything passed
