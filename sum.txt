@@ -1,0 +1,11 @@
+arabybot-python@ /home/runner/work/arabybot-python/arabybot-python
+├── cron-parser@5.12.0
+└── croner@11.2.1
+
+cron-parser refuses 30 29-49/4 8 2-3,*/15,*/13 * */2 Error: CronDayOfMonth Validation error, duplicate values found: 1
+cron-parser refuses */4,*/14 1-5 * * * Error: CronMinute Validation error, duplicate values found: 0
+cron-parser refuses */15 14-50,*/21 12-17 * * * Error: CronMinute Validation error, duplicate values found: 21
+cron-parser refuses 57 */24,*/10,32 * * * * Error: CronMinute Validation error, duplicate values found: 0
+cron-parser refuses 13 13 1,0-7 * * * Error: CronHour Validation error, duplicate values found: 1
+cron-parser same 4061 refused 1682 differs with a field that starts with */ 257 other 0
+croner same 5571 refused 0 differs with a field that starts with */ 429 other 0
