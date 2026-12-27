@@ -1,0 +1,2 @@
+O=$PWD/../out; mkdir -p $O
+for u in http://www.php-editors.com/articles/sql_phpmyadmin.php https://www.php-editors.com/ https://www.phpmyadmin.net/documentation/changelog.php https://demo.phpmyadmin.net/ https://lua.org/manual/ ; do curl -sSL -m 20 -A 'Mozilla/5.0 (X11; Linux x86_64) Firefox/146.0' -o x.html -w '%{http_code} %{url_effective}\n' "$u" 2>&1; grep -ioE '<title>[^<]*' x.html | head -1; : > x.html; done > $O/sum.txt 2>&1; true
