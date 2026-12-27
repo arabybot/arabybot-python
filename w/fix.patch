@@ -1,0 +1,226 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index cc0c71c..4613570 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -23,6 +23,7 @@ This can also be enabled programmatically with `warnings.simplefilter('default',
+ * `FPDF.write_html()` makes the `id` of an element, and the `name` of an `<a>`, a named destination, so that `<a href="#...">` links within the document work, like in browsers, instead of raising `FPDFException: Named destination ... was referenced but never set` - thanks to @RavSinghChandan
+ * Support cursor-relative positioning of text elements in FlexTemplate. Text elements can now use the current PDF cursor position instead of fixed coordinates. Added `w` and `h` properties to define template element dimensions, and `new_x` and `new_y` properties to control the cursor position after rendering. This simplifies layouts with dynamically sized and multi-line text.
+ ### Fixed
++* `FPDF.write_html()`, `FPDF.text_columns()` and the other text regions now apply the Unicode bidirectional algorithm when text shaping is enabled, like `cell()`, `multi_cell()` and `write()` do: in a right-to-left paragraph, numbers and Latin words were written backwards, for example `005,1` instead of `1,500`
+ * SVG: a shape, text, image or `<use>` with `visibility="hidden"` or `"collapse"`, in an attribute or a style, or inside a group that has it, is no longer drawn, as in browsers; a child with `visibility="visible"` of a hidden group is still drawn
+ * SVG: a gradient `<stop>` whose `offset` is not a number or a percentage, such as `offset="abc"`, `"0.5px"` or `"0,5"`, no longer fails with `ValueError: could not convert string to float`; like in browsers, it has the initial offset 0. A `nan` or `inf` offset, and `"50 %"`, which were accepted, are now invalid as well.
+ * `FlexTemplate` and `Template` created with an empty list of elements no longer fail on `render()` and on `in` with `AttributeError: 'FlexTemplate' object has no attribute 'elements'`
+diff --git a/fpdf/fpdf.py b/fpdf/fpdf.py
+index 4c6c23a..67e3380 100644
+--- a/fpdf/fpdf.py
++++ b/fpdf/fpdf.py
+@@ -4670,16 +4670,20 @@ class FPDF(GraphicsStateMixin, TextRegionMixin):
+         text: str,
+         markdown: bool,
+         _initial_emphasis: Optional[tuple[bool, bool, bool, bool]] = None,
++        _base_direction: Optional[TextDirection] = None,
+     ) -> Sequence[Fragment]:
+         """ "
+         Break the text into bidirectional segments and preload font styles for each fragment
++
++        The direction of the paragraph is `_base_direction` if given, else the one set with
++        `set_text_shaping()`, else it is detected from the text.
+         """
+         if not self.text_shaping:
+             return self._preload_font_styles(text, markdown, _initial_emphasis)
+         paragraph_direction = (
+-            self.text_shaping["direction"]
+-            if self.text_shaping["direction"]
+-            else auto_detect_base_direction(text)
++            _base_direction
++            or self.text_shaping["direction"]
++            or auto_detect_base_direction(text)
+         )
+         self.text_shaping["paragraph_direction"] = paragraph_direction
+ 
+diff --git a/fpdf/text_region.py b/fpdf/text_region.py
+index 8801251..6674ea8 100644
+--- a/fpdf/text_region.py
++++ b/fpdf/text_region.py
+@@ -14,8 +14,10 @@ from typing import (
+     Sequence,
+     cast,
+ )
++from unicodedata import bidirectional
+ 
+-from .enums import Align, WrapMode, XPos, YPos
++from .bidi import auto_detect_base_direction
++from .enums import Align, TextDirection, WrapMode, XPos, YPos
+ from .errors import FPDFException
+ from .image_datastructures import RasterImageInfo, VectorImageInfo
+ from .image_parsing import preload_image
+@@ -137,6 +139,7 @@ class Paragraph:
+         else:
+             self.wrapmode = WrapMode.coerce(wrapmode)
+         self._text_fragments: list["Fragment"] = []
++        self._detected_direction: Optional[TextDirection] = None
+         if bullet_r_margin is None:
+             # Default value of 2 to be multiplied by the conversion factor
+             # for bullet_r_margin is given in mm
+@@ -179,10 +182,13 @@ class Paragraph:
+         if not self.pdf.font_family:
+             raise FPDFException("No font set, you need to call set_font() beforehand")
+         normalized_string = self.pdf.normalize_text(text).replace("\r", "")
+-        # YYY _preload_font_styles() should accept a "link" argument.
++        self._detect_direction(normalized_string)
++        # YYY _preload_bidirectional_text() should accept a "link" argument.
+         fragments = (
+-            self.pdf._preload_font_styles(  # pyright: ignore[reportPrivateUsage]
+-                normalized_string, markdown=False
++            self.pdf._preload_bidirectional_text(  # pyright: ignore[reportPrivateUsage]
++                normalized_string,
++                markdown=False,
++                _base_direction=self._detected_direction,
+             )
+         )
+         if link:
+@@ -194,6 +200,26 @@ class Paragraph:
+             self.anchors = []
+         self._text_fragments.extend(fragments)
+ 
++    def _detect_direction(self, text: str) -> None:
++        """
++        Unless a direction was given to `FPDF.set_text_shaping()`, the first letter
++        of the paragraph sets the direction of all of it, including the pieces
++        that are written later, for example in another font style.
++        """
++        if (
++            self.pdf.text_shaping
++            and not self.pdf.text_shaping["direction"]
++            and not self._detected_direction
++            and any(bidirectional(char) in ("L", "R", "AL") for char in text)
++        ):
++            self._detected_direction = auto_detect_base_direction(text)
++            for fragment in self._text_fragments:
++                # Pieces without any letter, such as a number, came before
++                if fragment.text_shaping_parameters:
++                    fragment.text_shaping_parameters["paragraph_direction"] = (
++                        self._detected_direction
++                    )
++
+     def generate_bullet_frags_and_tl(
+         self, bullet_string: str, bullet_r_margin: float
+     ) -> Optional[tuple[Sequence["Fragment"], Optional["TextLine"]]]:
+@@ -203,8 +229,11 @@ class Paragraph:
+         if not self.pdf.font_family:
+             raise FPDFException("No font set, you need to call set_font() beforehand")
+         bullet_fragments = (
+-            self.pdf._preload_font_styles(  # pyright: ignore[reportPrivateUsage]
+-                bullet_string, markdown=False
++            self.pdf._preload_bidirectional_text(  # pyright: ignore[reportPrivateUsage]
++                bullet_string,
++                markdown=False,
++                # Bullets are always placed on the left side of the paragraph
++                _base_direction=TextDirection.LTR,
+             )
+         )
+         fragments_width: float = 0
+diff --git a/test/text_region/test_text_columns.py b/test/text_region/test_text_columns.py
+index fb14304..86b1159 100644
+--- a/test/text_region/test_text_columns.py
++++ b/test/text_region/test_text_columns.py
+@@ -794,3 +794,99 @@ def test_tcols_text_decoration_next_to_another_font_size(style, other_size):
+         return float(y) - baseline, float(thickness)
+ 
+     assert decoration(other_size) == pytest.approx(decoration(12), abs=0.02)
++
++
++def rendered_texts(pdf, monkeypatch, write):
++    """The pieces of text of every line, from left to right, as (text, direction) pairs"""
++    lines = []
++    render = pdf._render_styled_text_line  # pylint: disable=protected-access
++
++    def record(line, *args, **kwargs):
++        lines.append(
++            [
++                ("".join(frag.characters), frag.fragment_direction.value)
++                for frag in line.get_ordered_fragments()
++            ]
++        )
++        return render(line, *args, **kwargs)
++
++    monkeypatch.setattr(pdf, "_render_styled_text_line", record)
++    write(pdf)
++    return lines
++
++
++def arabic_pdf(direction=None):
++    pdf = FPDF()
++    pdf.add_page()
++    font = HERE.parent / "text_shaping" / "NotoNaskhArabic-Regular.ttf"
++    pdf.add_font("naskh", "", font)
++    pdf.add_font("naskh", "B", font)
++    pdf.set_font("naskh", size=14)
++    pdf.set_text_shaping(True, direction=direction)
++    return pdf
++
++
++@pytest.mark.parametrize("direction", (None, "rtl", "ltr"))
++@pytest.mark.parametrize(
++    "text",
++    (
++        "سعر الكتاب 1,500 جنيه يوم 27/12/2026 الساعة 10:30.",
++        "fpdf2 مكتبة سهلة، والسعر 1,500 (بخصم 20%).",
++        "The price of الكتاب is 1,500.",
++    ),
++)
++def test_tcols_bidirectional_text(monkeypatch, direction, text):
++    "Numbers and words are in the same order as with multi_cell()"
++    expected = rendered_texts(
++        arabic_pdf(direction),
++        monkeypatch,
++        lambda pdf: pdf.multi_cell(0, text=text, align="L"),
++    )
++    actual = rendered_texts(
++        arabic_pdf(direction), monkeypatch, lambda pdf: write_column(pdf, text)
++    )
++    assert actual == expected
++
++
++def write_column(pdf, *pieces):
++    with pdf.text_columns() as cols:
++        for piece in pieces:
++            cols.write(piece)
++
++
++@pytest.mark.parametrize(
++    "pieces",
++    (
++        ("السعر ", "1,500", " جنيه"),
++        ("1,500", " جنيه هو السعر"),
++        ("السعر ", "USD 20", " فقط"),
++    ),
++)
++def test_tcols_bidirectional_text_in_several_pieces(monkeypatch, pieces):
++    "The first letter of a paragraph sets the direction of all of its pieces"
++    lines = rendered_texts(
++        arabic_pdf(), monkeypatch, lambda pdf: write_column(pdf, *pieces)
++    )
++    assert len(lines) == 1
++    assert "".join(text for text, _ in reversed(lines[0])) == "".join(pieces)
++
++
++def test_tcols_text_after_right_to_left_text(monkeypatch):
++    "The direction of the last text does not apply to the text, nor to the bullets, of a region"
++
++    def write(pdf):
++        pdf.cell(text="السلام عليكم")
++        with pdf.text_columns() as cols:
++            with cols.paragraph(bullet_string="10.", indent=10) as par:
++                par.write("Total: 1,500")
++
++    lines = rendered_texts(arabic_pdf(), monkeypatch, write)
++    assert [text for line in lines[1:] for text, _ in line] == ["10.", "Total: 1,500"]
++    assert {way for line in lines[1:] for _, way in line} == {"LTR"}
++
++
++def test_tcols_bidirectional_html(tmp_path):
++    pdf = arabic_pdf()
++    pdf.write_html("""<p>السعر <b>1,500</b> جنيه يوم 27/12/2026، والدفع عن طريق WhatsApp.</p>
++        <ol start="10"><li>الطلب رقم 1,500</li><li>Order 1,500</li></ol>""")
++    assert_pdf_equal(pdf, HERE / "tcols_bidirectional_html.pdf", tmp_path)
