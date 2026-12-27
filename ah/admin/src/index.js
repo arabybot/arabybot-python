@@ -1,4 +1,5 @@
 import { Earth } from '@strapi/icons';
+import { framed } from './direction.js';
 import { allowed, key, PLUGIN } from './plugin.js';
 
 export default {
@@ -31,7 +32,7 @@ export default {
       locales.map(async locale => {
         try {
           const { default: words } = await import(`./translations/${locale}.json`);
-          return { locale, data: Object.fromEntries(Object.entries(words).map(([id, text]) => [key(id), text])) };
+          return { locale, data: Object.fromEntries(Object.entries(words).map(([id, text]) => [key(id), framed(locale, text)])) };
         } catch {
           // This language has no translation yet: the English words are shown.
           return { locale, data: {} };

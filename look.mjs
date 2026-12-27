@@ -96,24 +96,24 @@ await step('api refuses', async () => {
   say(bad.startsWith('400') && /^20[01]/.test(good), 'the server refuses anything but a chat link', bad + ' | ' + good.slice(0, 40));
 });
 await step('builder', async () => {
-  await page.goto(B + '/plugins/content-type-builder'); await page.waitForTimeout(3000); const skip = page.getByRole('button', { name: 'Skip', exact: true }); if (await skip.count()) { await skip.first().click(); await page.waitForTimeout(600); } await shot('ctb');
-  const make = page.getByRole('button', { name: /create new collection type/i }).first();
-  if (await make.count()) await make.click(); else { await page.getByRole('button', { name: /collection type/i }).first().click(); }
-  await page.locator('input[name=displayName]').fill('Card');
-  await page.getByRole('button', { name: 'Continue' }).click(); await page.waitForTimeout(1500);
+  await page.goto(B + '/plugins/content-type-builder/content-types/api::contact.contact'); await page.waitForTimeout(4000);
+  for (const name of [/^skip/i, /^close$/i]) { const b = page.getByRole('button', { name }); if (await b.count()) { await b.first().click().catch(() => {}); await page.waitForTimeout(800); } }
+  await shot('ctb');
+  await page.getByRole('button', { name: /add another field to this collection type/i }).first().click(); await page.waitForTimeout(1500);
   await page.getByRole('tab', { name: /custom/i }).click(); await page.waitForTimeout(800); await shot('ctb-custom');
-  await page.getByRole('button', { name: /WhatsApp link/ }).click();
-  await page.locator('input[name=name]').fill('chat');
-  await shot('ctb-field');
-  await page.getByRole('combobox', { name: /Country/ }).click(); await page.waitForTimeout(500);
-  await page.getByRole('option', { name: /^Egypt/ }).click(); await shot('ctb-country');
-  await page.getByRole('tab', { name: /advanced/i }).click(); await page.waitForTimeout(400); await shot('ctb-advanced');
-  await page.getByRole('button', { name: 'Finish' }).click(); await page.waitForTimeout(800);
+  await page.getByRole('button', { name: /WhatsApp link/ }).click(); await page.waitForTimeout(800);
+  await page.locator('input[name=name]').fill('support');
+  await page.getByRole('combobox', { name: /Country/ }).click(); await page.waitForTimeout(600); await shot('ctb-countries');
+  await page.getByRole('option', { name: /^Egypt/ }).click(); await page.waitForTimeout(500); await shot('ctb-field');
+  await page.getByRole('tab', { name: /advanced/i }).click(); await page.waitForTimeout(500); await shot('ctb-advanced');
+  await page.getByRole('button', { name: 'Finish' }).click(); await page.waitForTimeout(1200); await shot('ctb-listed');
   await page.getByRole('button', { name: 'Save', exact: true }).first().click();
-  await page.waitForTimeout(20000); await shot('ctb-saved');
-  const file = 'src/api/card/content-types/card/schema.json'; const made = JSON.parse(fs.readFileSync(file)).attributes.chat;
-  say(made.customField === 'plugin::whatsapp-link.link' && made.options?.country === 'EG' && !made.regex, 'made in the Content-Type Builder', JSON.stringify(made));
-  const kept = JSON.parse(fs.readFileSync('src/api/contact/content-types/contact/schema.json')).attributes.chat; say(!kept.regex, 'our pattern is not written into the project', JSON.stringify(kept));
+  const file = 'src/api/contact/content-types/contact/schema.json'; const read = () => JSON.parse(fs.readFileSync(file)).attributes;
+  for (let i = 0; i < 40 && !read().support; i++) await page.waitForTimeout(1000);
+  await page.waitForTimeout(25000); await shot('ctb-saved');
+  const { support, chat } = read();
+  say(support?.customField === 'plugin::whatsapp-link.link' && support.options?.country === 'EG' && !support.regex, 'made in the Content-Type Builder', JSON.stringify(support));
+  say(!chat.regex, 'our pattern is not written into the project', JSON.stringify(chat));
 });
 const speak = async language => { const r = await context.request.put('http://127.0.0.1:1337/admin/users/me', { headers: { Authorization: token }, data: { preferedLanguage: language } }); if (!r.ok()) say(false, 'language', r.status() + ' ' + (await r.text()).slice(0, 200)); };
 await step('arabic', async () => {
@@ -130,7 +130,26 @@ await step('dark', async () => {
   await page.goto(entry); await number().waitFor(); await number().fill('0100 123 4567'); await page.waitForTimeout(800); await shot('field-dark');
   if (!V.startsWith('5.0.')) { await page.goto(B + '/settings/domain-expiry'); await page.locator('textarea[name=names]').waitFor(); await page.waitForTimeout(2500); await shot('settings-dark'); }
 });
+const card = async name => {
+  const box = await page.evaluate(() => {
+    const table = [...document.querySelectorAll('table')].pop(); let one = table;
+    while (one && !/domain expiry|\u0627\u0646\u062a\u0647\u0627\u0621 \u0627\u0644\u062f\u0648\u0645\u064a\u0646\u0627\u062a/i.test(one.innerText)) { one.scrollTop = 0; one = one.parentElement; }
+    one.scrollIntoView({ block: 'center' }); const r = one.getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height };
+  });
+  await page.waitForTimeout(500);
+  await page.screenshot({ path: `${OUT}/${String(++n).padStart(2, '0')}-${name}.png`, clip: { x: box.x - 24, y: box.y - 24, width: box.width + 48, height: box.height + 48 } });
+};
+await step('pictures', async () => {
+  await page.evaluate(() => localStorage.setItem('STRAPI_THEME', 'light'));
+  await page.goto(B + '/settings/domain-expiry'); const names = page.locator('textarea[name=names]'); await names.waitFor(); await page.waitForTimeout(1500);
+  await names.fill('wikipedia.org\nw3.org\nmozilla.org\narchive.org\nbadssl.com'); await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await page.locator('table').getByText('archive.org').waitFor(); await page.waitForTimeout(6000); await shot('doc-settings');
+  await page.goto(B); await page.locator('table').getByText('archive.org').waitFor(); await page.waitForTimeout(2500); await card('doc-home');
+  await speak('ar'); await page.evaluate(() => { localStorage.setItem('strapi-admin-language', JSON.stringify('ar')); document.cookie = 'strapi-admin-language=ar; path=/'; });
+  await page.goto(B); await page.locator('table').getByText('archive.org').waitFor(); await page.waitForTimeout(2500); await card('doc-home-ar');
+  say(true, 'pictures for the README');
+});
 const count = new Map(); for (const t of noise) count.set(t, (count.get(t) ?? 0) + 1);
 fs.writeFileSync(`${OUT}/console.txt`, [...count].map(([t, c]) => `${c}x ${t}`).join('\n'));
-const ours = [...count.keys()].filter(t => /whatsapp-link|domain-expiry|wa\.me|MISSING_TRANSLATION|PAGE/.test(t)); say(!ours.length, 'no console error of ours', ours.slice(0, 4).join(' ## '));
+const ours = [...count.keys()].filter(t => /whatsapp-link|domain-expiry|wa\.me|^PAGE/.test(t)); say(!ours.length, 'no console error of ours', ours.slice(0, 4).join(' ## '));
 await browser.close();

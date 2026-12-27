@@ -1,5 +1,6 @@
 import { FieldIcon } from './components/FieldIcon.jsx';
 import { countries } from './countries.js';
+import { framed } from './direction.js';
 import { namesIn } from './names.js';
 import { key, PLUGIN } from './plugin.js';
 
@@ -67,7 +68,7 @@ export default {
         const data = Object.fromEntries(countries().map(({ id, code }) => [key(`country.${id}`), `${names(id)} (\u2066+${code}\u2069)`]));
         try {
           const { default: words } = await import(`./translations/${locale}.json`);
-          for (const [id, text] of Object.entries(words)) data[key(id)] = text;
+          for (const [id, text] of Object.entries(words)) data[key(id)] = framed(locale, text);
         } catch {
           // This language has no translation yet: the English words are shown.
         }
