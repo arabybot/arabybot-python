@@ -1,0 +1,56 @@
+{
+  "id": "arabizi",
+  "name": "Arabizi (Franco Arabic)",
+  "license": "mit",
+  "isRTL": true,
+  "authorName": "ArabyBot",
+  "authorEmail": "support@arabybot.com",
+  "description": "<p>Type Arabic with Latin letters and the digits 2, 3, 5, 6, 7, 8 and 9, the way it is written in chats: 3 is ع and 7 is ح. Each key writes one Arabic letter, and the hamza finds its seat by itself. It is for people who write Arabizi, also called Franco Arabic, and want the Arabic script without learning a new layout.</p>",
+  "languages": {
+    "ar": {
+      "examples": [],
+      "languageName": "Arabic",
+      "displayName": "Arabic"
+    },
+    "arz": {
+      "examples": [],
+      "languageName": "Arabic, Egyptian",
+      "displayName": "Arabic, Egyptian"
+    },
+    "apc": {
+      "examples": [],
+      "languageName": "Arabic, Levantine",
+      "displayName": "Arabic, Levantine"
+    },
+    "afb": {
+      "examples": [],
+      "languageName": "Arabic, Gulf",
+      "displayName": "Arabic, Gulf"
+    }
+  },
+  "lastModifiedDate": "2026-12-27T13:24:33.000Z",
+  "packageFilename": "arabizi.kmp",
+  "packageFileSize": 14667,
+  "jsFilename": "arabizi.js",
+  "jsFileSize": 36515,
+  "packageIncludes": [
+    "visualKeyboard",
+    "welcome",
+    "documentation"
+  ],
+  "version": "1.0",
+  "encodings": [
+    "unicode"
+  ],
+  "platformSupport": {
+    "windows": "full",
+    "macos": "full",
+    "linux": "full",
+    "desktopWeb": "full",
+    "ios": "full",
+    "android": "full",
+    "mobileWeb": "full"
+  },
+  "minKeymanVersion": "15.0",
+  "helpLink": "https://help.keyman.com/keyboard/arabizi"
+}

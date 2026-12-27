@@ -1,0 +1,115 @@
+
+added 63 packages in 4s
+18.0.255
+arabizi.kpj - info KM05002: Building arabizi/arabizi.kpj
+arabizi.kmn - info KM05002: Building arabizi/source/arabizi.kmn
+arabizi.kmn - info KM05006: arabizi/source/arabizi.kmn built successfully.
+arabizi.kps - info KM05002: Building arabizi/source/arabizi.kps
+arabizi.kps - info KM05006: arabizi/source/arabizi.kps built successfully.
+arabizi.kpj - info KM05002: Building arabizi/arabizi.kpj
+arabizi.kpj - info KM05006: arabizi/arabizi.kpj built successfully.
+arabizi.kpj - info KM0500B: Project arabizi/arabizi.kpj built successfully.
+
+total 88
+-rw-r--r-- 1 runner runner 36515 Dec 27 13:25 arabizi.js
+-rw-r--r-- 1 runner runner  1581 Dec 27 13:25 arabizi.keyboard_info
+-rw-r--r-- 1 runner runner 14667 Dec 27 13:25 arabizi.kmp
+-rw-r--r-- 1 runner runner 26612 Dec 27 13:25 arabizi.kmx
+-rw-r--r-- 1 runner runner  1576 Dec 27 13:25 arabizi.kvk
+active Keyboard_arabizi
+ok   7bibi -> حبيبي 
+ok   slam -> سلام 
+ok   mktb -> مكتب 
+ok   mdrsa' -> مدرسة 
+ok   shrka' -> شركة 
+ok   so2al -> سؤال 
+ok   3rby -> عربي 
+ok   3'aly -> غالي 
+ok   5yr -> خير 
+ok   5la9 -> خلاص 
+ok   6b3a -> طبعا 
+ok   6'rf -> ظرف 
+ok   7sab -> حساب 
+ok   8aly -> غالي 
+ok   ghryb -> غريب 
+ok   9ba7 -> صباح 
+ok   9'yf -> ضيف 
+ok   mshkwr -> مشكور 
+ok   gamd -> جامد 
+ok   jhaz -> جهاز 
+ok   ktyr -> كتير 
+ok   kteer -> كتير 
+ok   mwgwd -> موجود 
+ok   el -> ال 
+ok   elsa3a' -> الساعة 
+ok   enta -> انتا 
+ok   2nta -> أنتا 
+ok   2nt -> أنت 
+ok   2na -> أنا 
+ok   aakhr -> آخر 
+ok   ana aakhr -> انا آخر 
+ok   ra2y -> رأي 
+ok   msa2 -> مساء 
+ok   r2is -> رئيس 
+ok   r2ys -> رئيس 
+ok   2islam -> إسلام 
+ok   el2islam -> الإسلام 
+ok   el2hly -> الأهلي 
+ok   la2 -> لاء 
+ok   la22 -> لأ 
+ok   l2 -> لأ 
+ok   l2n -> لأن 
+ok   s2l -> سأل 
+ok   mr2a -> مرأ 
+ok   mr2a' -> مرأة 
+ok   qra2a' -> قراءة 
+ok   shy2 -> شيء 
+ok   shy2an -> شيئان 
+ok   by2a' -> بيئة 
+ok   mo2tmr -> مؤتمر 
+ok   swy2 -> سويء 
+ok   sw2 -> سوء 
+ok   da2em -> دائم 
+ok   3a2ela' -> عائلة 
+ok   nha2ii -> نهائي 
+ok   ta2keed -> تأكيد 
+ok   s`hl -> سهل 
+ok   shhr -> شهر 
+ok   3ndhm -> عندهم 
+ok   bytha -> بيتها 
+ok   chkoun -> شكون 
+ok   mstshfy' -> مستشفى 
+ok   hd'a -> هذا 
+ok   t'lath -> ثلاته 
+ok   {Shift+S}ba7 -> صباح 
+ok   {Shift+H}sab -> حساب 
+ok   {Shift+Z}rf -> ظرف 
+ok   10 -> 10 
+ok   1,500 -> 1,500 
+ok   {AltRight+2}027 -> 2027 
+ok   {AltRight+Shift+3} -> ٣ 
+ok   mr7ba, ezyk{Shift+Slash} -> مرحبا، ازيك؟ 
+ok   b{AltRight+a} -> بَ 
+ok   wa7d -> واحد 
+ok   wyn -> وين 
+ok   shoof -> شوف 
+ok   laziz -> لازيز 
+ok   9' -> ض 
+ok   9'' -> ص 
+ok   bab{Backspace}t -> بات 
+ok   {Shift+A}7md -> أحمد 
+ok   {Shift+Y} -> ى 
+ok   {Shift+W} -> ؤ 
+ok   {Shift+P} -> پ 
+ok   {Shift+C} -> ش 
+ok   10{Shift+Semicolon}30 -> 10:30 
+ok   {AltRight+5}5 -> 55 
+ok   mdrsa'{Enter}aa5r -> مدرسة
+آخر 
+ok   mthm -> متهم 
+ok   3ndha -> عندها 
+90 cases, 0 bad
+phone keys default-U_0031 default-K_2 default-K_3 default-U_0034 default-K_5 default-K_6 default-K_7 default-K_8 default-K_9 default-U_0030 default-K_Q default-K_W default-K_E default-K_R default-K_T default-K_Y default-K_U default-K_I default-K_O default-K_P default-K_A default-K_S default-K_D default-K_F default-K_G default-K_H default-K_J default-K_K default-K_L default-K_QUOTE default-K_SHIFT default-K_Z default-K_X default-K_C default-K_V default-K_B default-K_N default-K_M default-K_BKSP default-K_NUMERALS default-U_060C default-K_LOPT default-K_SPACE default-U_002E default-U_061F default-K_ENTER
+phone typed حبيبي
+phone shift typed حبيبيص
+phone number typed حبيبيص3
