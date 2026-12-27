@@ -1,0 +1,2 @@
+cat: /home/runner/.config/praat/Preferences.txt: No such file or directory
+rieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
