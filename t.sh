@@ -3,8 +3,8 @@ code() { curl -s -o /dev/null -w '%{http_code}' "$@"; }
 mk() { mkdir -p w/$1; echo in > w/$1/index.html; echo ajax > w/$1/admin-ajax.php; echo users > w/$1/users.php; }
 mk e; mk f
 H='AuthType Basic\nAuthName "Private area"\nAuthUserFile /pw.txt\n'
-printf "$H"'Require valid-user\n\nSetEnvIf Request_URI "/admin-ajax\\.php$" open_file\nOrder deny,allow\nDeny from all\nAllow from env=open_file\nSatisfy any\n' > w/e/.htaccess
-printf "$H"'SetEnvIf Request_URI "/admin-ajax\\.php$" open_file\n<RequireAny>\n    Require env open_file\n    Require valid-user\n</RequireAny>\n' > w/f/.htaccess
+printf "$H"'Require valid-user\n\nSetEnvIf Request_URI "^/e/admin-ajax\\.php$" open_file\nOrder deny,allow\nDeny from all\nAllow from env=open_file\nSatisfy any\n' > w/e/.htaccess
+printf "$H"'SetEnvIf Request_URI "^/f/admin-ajax\\.php$" open_file\n<RequireAny>\n    Require env open_file\n    Require valid-user\n</RequireAny>\n' > w/f/.htaccess
 cat w/e/.htaccess w/f/.htaccess
 chmod -R a+rX w pw.txt
 docker run -d --name web1 -p 8081:80 -v "$D/w:/usr/local/apache2/htdocs:ro" -v "$D/pw.txt:/pw.txt:ro" httpd:2.4 sh -c "sed -i 's/AllowOverride None/AllowOverride All/' conf/httpd.conf; httpd-foreground" > /dev/null
