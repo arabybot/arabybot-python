@@ -57,14 +57,14 @@
 #write th, #write td,
 #write summary, #write figcaption,
 #write .md-toc-item,
-#write .md-def-footnote,
+#write .md-def-footnote, #write .footnote-line,
 #write .md-def-link {
   unicode-bidi: plaintext;
   text-align: start;
 }
 
 /* Typora's own boxes inside a cell or a line: same rule, and the alignment the writer chose stays. */
-#write .td-span, #write .md-line { unicode-bidi: plaintext; text-align: inherit; }
+#write .td-span, #write .md-line, #write .md-toc-inner { unicode-bidi: plaintext; text-align: inherit; }
 
 /* A formula, a piece of code and a key never turn round. */
 #write code, #write kbd, #write samp, #write tt,
@@ -115,7 +115,6 @@
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-#write ol ol > li > p:first-of-type::before { content: counter(list-item, lower-alpha) !important; }
 
 /* An item that opens with something else than text keeps the ordinary bullet. */
 #write li:not(:has(> p)) { list-style: disc; }
@@ -214,7 +213,7 @@ html, body { background: var(--bg-color); color: var(--text-color); font-family:
   padding: 0 1.2rem;
   border: 0;
   color: inherit;
-  background: repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--line) - 1px), var(--quote-rule) calc(var(--line) - 1px), var(--quote-rule) var(--line));
+  background: linear-gradient(to top, var(--quote-rule) 1px, transparent 1px) top left / 100% var(--line) repeat-y;
 }
 #write blockquote:not(.md-alert) p { margin: 0 0 var(--line); line-height: var(--line); }
 #write blockquote:not(.md-alert) > :last-child { margin-bottom: 0; }
@@ -261,7 +260,7 @@ html, body { background: var(--bg-color); color: var(--text-color); font-family:
 #write .md-toc-item a:hover { color: var(--pen); }
 #write .md-toc-h1 .md-toc-inner { margin: 0; font-weight: 600; }
 #write .md-toc-h2 { padding: .1rem 1.3rem; } #write .md-toc-h3 { padding: .1rem 2.6rem; } #write .md-toc-h4 { padding: .1rem 3.9rem; } #write .md-toc-h5 { padding: .1rem 5.2rem; } #write .md-toc-h6 { padding: .1rem 6.5rem; }
-#write .md-toc-inner { margin: 0; }
+#write .md-toc-inner { display: block; width: auto; margin: 0; }
 
 #write sup.md-footnote { background: none; color: var(--pen); padding: 0 .15em; font-weight: 600; }
 #write .md-def-footnote { font-size: .9rem; color: var(--soft); }
