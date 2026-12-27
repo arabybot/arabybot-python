@@ -1,0 +1,125 @@
+diff --git a/Makefile.in b/Makefile.in
+index 40b8ed4..a7aab9b 100644
+--- a/Makefile.in
++++ b/Makefile.in
+@@ -6358,6 +6358,7 @@ TESTS_TESTS = \
+   tests/cli-colors.tap \
+   tests/cli-colorspace.tap \
+   tests/cli-compose-formulas.tap \
++  tests/cli-direction.tap \
+   tests/cli-distort.tap \
+   tests/cli-djvu.tap \
+   tests/cli-dpx.tap \
+diff --git a/coders/caption.c b/coders/caption.c
+index c20bde2..227e4a4 100644
+--- a/coders/caption.c
++++ b/coders/caption.c
+@@ -354,10 +354,13 @@ static Image *ReadCAPTIONImage(const ImageInfo *image_info,
+      (draw_info->gravity == NorthWestGravity) ||
+      (draw_info->gravity == WestGravity) ||
+      (draw_info->gravity == SouthWestGravity)) ? MagickTrue : MagickFalse;
++  if ((draw_info->direction == RightToLeftDirection) &&
++      (draw_info->gravity == UndefinedGravity))
++    draw_info->align=RightAlign;
+   (void) FormatLocaleString(geometry,MagickPathExtent,"%+g%+g",
+-    (draw_info->direction == RightToLeftDirection ? (double) image->columns-
+-    (draw_info->gravity == UndefinedGravity ? metrics.bounds.x2 : 0.0) :
+-    (left_bearing != MagickFalse ? metrics.bounds.x1 : 0.0)),
++    (draw_info->align == RightAlign ? (double) image->columns-
++    metrics.bounds.x1 : (left_bearing != MagickFalse ? metrics.bounds.x1 :
++    0.0)),
+     (draw_info->gravity == UndefinedGravity ?
+     MagickMax(metrics.ascent,metrics.bounds.y2) : 0.0));
+   (void) CloneString(&draw_info->geometry,geometry);
+diff --git a/coders/label.c b/coders/label.c
+index 228a9e2..889b923 100644
+--- a/coders/label.c
++++ b/coders/label.c
+@@ -326,10 +326,13 @@ static Image *ReadLABELImage(const ImageInfo *image_info,
+      (draw_info->gravity == NorthWestGravity) ||
+      (draw_info->gravity == WestGravity) ||
+      (draw_info->gravity == SouthWestGravity)) ? MagickTrue : MagickFalse;
++  if ((draw_info->direction == RightToLeftDirection) &&
++      (draw_info->gravity == UndefinedGravity))
++    draw_info->align=RightAlign;
+   (void) FormatLocaleString(geometry,MagickPathExtent,"%+g%+g",
+-    (draw_info->direction == RightToLeftDirection ? (double) image->columns-
+-    (draw_info->gravity == UndefinedGravity ? metrics.bounds.x2 : 0.0) :
+-    (left_bearing != MagickFalse ? metrics.bounds.x1 : 0.0)),
++    (draw_info->align == RightAlign ? (double) image->columns-
++    metrics.bounds.x1 : (left_bearing != MagickFalse ? metrics.bounds.x1 :
++    0.0)),
+     (draw_info->gravity == UndefinedGravity ?
+     MagickMax(metrics.ascent,metrics.bounds.y2) : 0.0));
+   (void) CloneString(&draw_info->geometry,geometry);
+diff --git a/tests/Makefile.am b/tests/Makefile.am
+index 343bbb3..73d5ece 100644
+--- a/tests/Makefile.am
++++ b/tests/Makefile.am
+@@ -56,6 +56,7 @@ TESTS_TESTS = \
+   tests/cli-colors.tap \
+   tests/cli-colorspace.tap \
+   tests/cli-compose-formulas.tap \
++  tests/cli-direction.tap \
+   tests/cli-distort.tap \
+   tests/cli-djvu.tap \
+   tests/cli-dpx.tap \
+diff --git a/tests/cli-direction.tap b/tests/cli-direction.tap
+new file mode 100755
+index 0000000..c107f89
+--- /dev/null
++++ b/tests/cli-direction.tap
+@@ -0,0 +1,53 @@
++#!/bin/sh
++#
++#  Copyright 1999 ImageMagick Studio LLC, a non-profit organization
++#  dedicated to making software imaging solutions freely available.
++#
++#  You may not use this file except in compliance with the License.  You may
++#  obtain a copy of the License at
++#
++#    https://imagemagick.org/license/
++#
++#  Unless required by applicable law or agreed to in writing, software
++#  distributed under the License is distributed on an "AS IS" BASIS,
++#  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++#  See the License for the specific language governing permissions and
++#  limitations under the License.
++#
++#  Regression tests for right-to-left text.
++#
++. ./common.shi
++. ${srcdir}/tests/common.shi
++echo "1..12"
++
++# The text must stay inside of the image and look the same as left-to-right
++# text. Latin letters do not depend on RAQM or on the coverage of the font.
++if ${MAGICK} -pointsize 24 label:Rose direction_out.miff 2>/dev/null; then
++  for type in label caption; do
++    for gravity in West Center East NorthEast SouthWest; do
++      ${MAGICK} -size 200x60 -pointsize 24 -gravity $gravity $type:Rose \
++        direction_ltr_out.miff
++      ${MAGICK} -size 200x60 -pointsize 24 -gravity $gravity \
++        -direction right-to-left $type:Rose direction_rtl_out.miff
++      actual=`${MAGICK} compare -metric AE direction_ltr_out.miff \
++        direction_rtl_out.miff null: 2>&1`
++      [ "X$actual" = "X0 (0)" ] && echo "ok" || \
++        echo "not ok # $type $gravity: $actual"
++    done
++    # Without a gravity the text starts at the right edge.
++    ${MAGICK} -size 200x60 -pointsize 24 $type:Rose -trim +repage \
++      direction_ltr_out.miff
++    ${MAGICK} -size 200x60 -pointsize 24 -direction right-to-left $type:Rose \
++      -trim +repage direction_rtl_out.miff
++    actual=`${MAGICK} compare -metric AE direction_ltr_out.miff \
++      direction_rtl_out.miff null: 2>&1`
++    [ "X$actual" = "X0 (0)" ] && echo "ok" || echo "not ok # $type: $actual"
++  done
++else
++  for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
++    echo "ok # skip no font"
++  done
++fi
++
++rm -f direction_out.miff direction_ltr_out.miff direction_rtl_out.miff
++:
