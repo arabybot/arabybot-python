@@ -1,0 +1,33 @@
+Unable to find image 'httpd:2.4' locally
+2.4: Pulling from library/httpd
+0d55393ce028: Pulling fs layer
+95e67d9a68c4: Pulling fs layer
+f5dd2d869eab: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+dbfc01095bbc: Pulling fs layer
+f87a63f3f9bc: Pulling fs layer
+4f4fb700ef54: Already exists
+f87a63f3f9bc: Download complete
+f5dd2d869eab: Download complete
+dbfc01095bbc: Download complete
+0d55393ce028: Download complete
+1ea56a313b2a: Download complete
+95e67d9a68c4: Download complete
+36c0a5a28052: Download complete
+4f4fb700ef54: Pull complete
+f87a63f3f9bc: Pull complete
+95e67d9a68c4: Pull complete
+dbfc01095bbc: Pull complete
+f5dd2d869eab: Pull complete
+0d55393ce028: Pull complete
+Digest: sha256:1d8c9f08f254f0c26dd44956602919754ee47cc82290f6ab57ea8b89ee9490fc
+Status: Downloaded newer image for httpd:2.4
+56eb32fcf0b0678ef3c6ca5ec0df97f72b715c576415fd21383ad70770704143
+AH00558: httpd: Could not reliably determine the server's fully qualified domain name, using 172.17.0.2. Set the 'ServerName' directive globally to suppress this message
+AH00558: httpd: Could not reliably determine the server's fully qualified domain name, using 172.17.0.2. Set the 'ServerName' directive globally to suppress this message
+[Sun Dec 27 12:00:04.584979 2026] [mpm_event:notice] [pid 8:tid 8] AH00489: Apache/2.4.72 (Unix) configured -- resuming normal operations
+[Sun Dec 27 12:00:04.585184 2026] [core:notice] [pid 8:tid 8] AH00094: Command line: 'httpd -D FOREGROUND'
+httpd bcrypt right=200 wrong=401
+httpd apr1 right=200 wrong=401
+httpd sha right=200 wrong=401
+httpd open page out none=401
