@@ -1,0 +1,44 @@
+Version: ImageMagick 7.1.2-38 Q16-HDRI aarch64 2de4aad3f:20261213 https://imagemagick.org
+Copyright: (C) 1999 ImageMagick Studio LLC
+License: https://imagemagick.org/license/
+Features: Cipher DPC HDRI Modules 
+Delegates (built-in): bzlib freetype heic jng jpeg lcms ltdl lzma png tiff webp xml zlib zstd
+Compiler: clang (21.0.0)
+[32m==>[0m [1mimagemagick[0m: stable 7.1.2-38 (bottled), HEAD
+Tools and libraries to manipulate images in select formats
+[4mhttps://imagemagick.org[24m
+Aliases: imagemagick@7
+Installed (on request)
+From: [4mhttps://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/i/imagemagick.rb[24m
+License: ImageMagick
+[34m==>[0m [1mInstalled Versions[0m
+imagemagick 7.1.2-38 (683 files, 29.9MB) [Linked]
+[34m==>[0m [1mDependencies[0m
+Required (10): freetype, jpeg-turbo, libheif, libpng, libtiff, libtool, little-cms2, webp, xz, zstd
+Recursive Runtime (18): all installed [32m✔[0m
+[32m==>[0m [1mimagemagick-full[0m: stable 7.1.2-38 (bottled), HEAD [keg-only]
+Tools and libraries to manipulate images in many formats
+[4mhttps://imagemagick.org[24m
+Not installed
+From: [4mhttps://github.com/Homebrew/homebrew-core/blob/HEAD/Formula/i/imagemagick-full.rb[24m
+License: ImageMagick
+[34m==>[0m [1mDependencies[0m
+Required (26): cairo, fontconfig, freetype, ghostscript, glib, jpeg-turbo, jpeg-xl, libheif, liblqr, libpng, libraw, librsvg, libtiff, libtool, libultrahdr, libzip, little-cms2, openexr, openjpeg, webp, xz, zstd, gdk-pixbuf, gettext, imath, libomp
+-rw-r--r--  1 runner  staff  234892 Dec 27 19:31 ar.ttf
+magick: no decode delegate for this image format `أهلًا بكم في المعرض، الدخول مجاني.' @ error/constitute.c/ReadImageInternal/776.
+FULL
+Version: ImageMagick 7.1.2-38 Q16-HDRI aarch64 2de4aad3f:20261213 https://imagemagick.org
+Copyright: (C) 1999 ImageMagick Studio LLC
+License: https://imagemagick.org/license/
+Features: Cipher DPC HDRI Modules OpenMP(5.1) 
+Delegates (built-in): bzlib cairo fontconfig freetype gslib heic jng jp2 jpeg jxl lcms lqr ltdl lzma openexr png ps raw rsvg tiff uhdr webp xml zip zlib zstd
+Compiler: clang (21.0.0)
+magick: no decode delegate for this image format `أهلًا بكم في المعرض، الدخول مجاني.' @ error/constitute.c/ReadImageInternal/776.
+m-1.png
+m-3.png
+m-3n.png
+m-4.png
+m-geeza.png
+mf-1.png
+mf-3.png
+mf-4.png
