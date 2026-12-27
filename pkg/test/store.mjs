@@ -33,10 +33,16 @@ try {
   await save(); await page.getByText('This is not a secret key').waitFor(); ok('wrong keys are not saved');
   await page.fill(field('key'), '1x00000000000000000000AA'); await page.fill(field('secret'), '1x0000000000000000000000000000000AA');
   if (four) await page.check('#input-status'); else await page.selectOption('#input-status', '1');
-  await shot(page, 'admin'); await save(); await page.locator('.alert-success').first().waitFor();
+  await save(); await page.locator('.alert-success').first().waitFor();
+  if (shots) { await go(four ? 'extension/turnstile_hcaptcha/captcha/turnstile_hcaptcha' : 'extension/captcha/turnstile_hcaptcha'); await page.waitForTimeout(600); await shot(page, 'admin'); }
   assert.equal(sql("SELECT value FROM oc_setting WHERE `key`='captcha_turnstile_hcaptcha_status'"), '1');
   await go('setting/setting'); assert.equal(await page.locator('#input-captcha option[value="turnstile_hcaptcha"], select[name="config_captcha"] option[value="turnstile_hcaptcha"]').count(), 1); ok('offered in the store settings');
-  set('config_captcha', 'turnstile_hcaptcha'); set('config_captcha_page', ['register', 'guest', 'review', 'return', 'returns', 'contact']); set('config_mail_engine', '');
+  if (shots && V === '4.1.0.4') {
+    await page.locator('a[href="#tab-option"]').click(); await page.locator('button[data-bs-target="#collapse-captcha"]').click(); await page.selectOption('[name=config_captcha]', 'turnstile_hcaptcha');
+    for (const one of ['register', 'review', 'returns', 'contact']) await page.locator(`[name="config_captcha_page[]"][value="${one}"]`).check();
+    await page.locator('button[data-bs-target="#collapse-captcha"]').scrollIntoViewIfNeeded(); await page.waitForTimeout(900); await shot(page, 'setting');
+  }
+  set('config_captcha', 'turnstile_hcaptcha'); set('config_captcha_page', ['register', 'guest', 'review', 'return', 'returns', 'contact']); set('config_mail_engine', four ? '' : 'mail');
 
   // The visitor
   const visitor = async () => { page = await (await browser.newContext({ viewport: { width: 1200, height: 860 } })).newPage(); return page; };
@@ -58,6 +64,9 @@ try {
   await visitor(); await page.goto(U + 'index.php?route=account/register'); await solved(); await register('abc'); await page.locator('#input-captcha, .cf-turnstile, [id^="captcha-"]').first().scrollIntoViewIfNeeded(); await shot(page, 'register');
   await send(); await page.locator('#error-password, .text-danger').filter({ hasText: /password/i }).waitFor(); await solved(); await register('long-enough-1'); await send();
   await page.waitForURL(/success/, { timeout: 20000 }); assert.equal(customers(), before + 1); ok('a wrong field, corrected and sent again: account made'); before++;
+
+  await visitor(); await page.route('https://challenges.cloudflare.com/**', (r) => r.abort());
+  await page.goto(`${U}index.php?route=${four ? 'account/returns.add' : 'account/return/add'}`); await send(); await said('The check is not complete'); ok('no check, no return request');
 
   set('captcha_turnstile_hcaptcha_secret', '2x0000000000000000000000000000000AA');
   await visitor(); await page.goto(U + 'index.php?route=account/register'); await solved(); await register('long-enough-1'); await send(); await said('The check is not complete');

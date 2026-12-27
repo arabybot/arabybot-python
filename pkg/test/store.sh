@@ -6,7 +6,7 @@ curl -sSfL -o "$W/oc.zip" "https://github.com/opencart/opencart/releases/downloa
 UP=$(dirname "$(find "$W/src" -path '*/upload/index.php' | head -1)"); cp "$UP/config-dist.php" "$UP/config.php"; cp "$UP/admin/config-dist.php" "$UP/admin/config.php"; chmod -R a+rwX "$UP"
 docker build -q -t ocphp:$PHP - > /dev/null <<D
 FROM php:$PHP-cli
-RUN (apt-get update -qq || (sed -i 's#deb.debian.org#archive.debian.org#;s#security.debian.org#archive.debian.org#' /etc/apt/sources.list && apt-get update -qq -o Acquire::Check-Valid-Until=false)) && apt-get install -y -qq libpng-dev libjpeg-dev libzip-dev > /dev/null && docker-php-ext-configure gd --with-jpeg > /dev/null && docker-php-ext-install mysqli gd zip > /dev/null
+RUN apt-get update -qq && apt-get install -y -qq libpng-dev libjpeg-dev libzip-dev > /dev/null && docker-php-ext-configure gd --with-jpeg > /dev/null && docker-php-ext-install mysqli gd zip > /dev/null
 D
 docker network create oc > /dev/null 2>&1 || true
 docker rm -f db web > /dev/null 2>&1 || true
