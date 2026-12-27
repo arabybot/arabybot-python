@@ -1,0 +1,290 @@
++ O=/home/runner/work/arabybot-python/arabybot-python/../out
++ R=/home/runner/work/arabybot-python/arabybot-python
++ node -v
+v24.24.0
++ mkdir -p /tmp/t/logs
++ cd /tmp/t
++ openssl req -x509 -newkey rsa:2048 -nodes -days 2 -keyout k.pem -out c.pem -subj /CN=app.arabybot.com -addext subjectAltName=DNS:app.arabybot.com,DNS:graph.facebook.com
++ chmod 644 k.pem
++ python3 blocks.py
++ cat /tmp/t/profiles.yaml
+name: default_ip_remediation
+#debug: true
+filters:
+ - Alert.Remediation == true && Alert.GetScope() == "Ip"
+decisions:
+ - type: ban
+   duration: 4h
+#duration_expr: Sprintf('%dh', (GetDecisionsCount(Alert.GetValue()) + 1) * 4)
+notifications:
+  - http_default
+on_success: break
++ docker network create n1
+2c00f9fb49c77587bd87af01d16a57a3282482b41690b021e0fb94eb1e86a945
++ docker run -d --name fake --network n1 --network-alias app.arabybot.com --network-alias graph.facebook.com -v /tmp/t:/tmp/t -v /home/runner/work/arabybot-python/arabybot-python/fake.py:/fake.py python:3.13-slim python /fake.py
+Unable to find image 'python:3.13-slim' locally
+3.13-slim: Pulling from library/python
+44740977dfa3: Pulling fs layer
+4eff9693f143: Pulling fs layer
+95e67d9a68c4: Pulling fs layer
+6412bac4b93d: Pulling fs layer
+44740977dfa3: Download complete
+4eff9693f143: Download complete
+6412bac4b93d: Download complete
+95e67d9a68c4: Download complete
+745ddc684fd3: Download complete
+5e8388030393: Download complete
+95e67d9a68c4: Pull complete
+44740977dfa3: Pull complete
+4eff9693f143: Pull complete
+6412bac4b93d: Pull complete
+Digest: sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+Status: Downloaded newer image for python:3.13-slim
+1f0b06ca900d16ec6b9b1362fef6f5e6ba1f4dab156042abbb5963cbdb498e68
++ :
++ printf 'filenames:\n  - /logs/auth.log\nlabels:\n  type: syslog\n'
++ docker run -d --name cs --network n1 -e COLLECTIONS=crowdsecurity/sshd -e DISABLE_ONLINE_API=true -v csdata:/var/lib/crowdsec/data -v /tmp/t/logs:/logs -v /tmp/t/acquis.yaml:/etc/crowdsec/acquis.yaml crowdsecurity/crowdsec:latest
+Unable to find image 'crowdsecurity/crowdsec:latest' locally
+latest: Pulling from crowdsecurity/crowdsec
+0eb28a4e1941: Pulling fs layer
+07c52833e468: Pulling fs layer
+590e4565acc3: Pulling fs layer
+a075c5dda350: Pulling fs layer
+7de8060e6a45: Pulling fs layer
+19c8b1055745: Pulling fs layer
+4e24f33e614d: Pulling fs layer
+459743c61bba: Pulling fs layer
+a075c5dda350: Download complete
+0eb28a4e1941: Download complete
+19c8b1055745: Download complete
+459743c61bba: Download complete
+590e4565acc3: Download complete
+07c52833e468: Download complete
+44136fa355b3: Already exists
+0eb28a4e1941: Pull complete
+4e24f33e614d: Download complete
+764fe889b2ef: Download complete
+7de8060e6a45: Download complete
+a075c5dda350: Pull complete
+19c8b1055745: Pull complete
+590e4565acc3: Pull complete
+7de8060e6a45: Pull complete
+459743c61bba: Pull complete
+4e24f33e614d: Pull complete
+07c52833e468: Pull complete
+Digest: sha256:37c8e8120838a18e1e27e1cd175764018143121972f3934ae801129fcc3c3c42
+Status: Downloaded newer image for crowdsecurity/crowdsec:latest
+b8d470e7aea6e2968971facbfac1f3841db6788320b13b10c00258c59b91433f
+++ seq 25
++ for i in $(seq 25)
++ docker exec cs cscli lapi status
++ sleep 2
++ for i in $(seq 25)
++ docker exec cs cscli lapi status
++ sleep 2
++ for i in $(seq 25)
++ docker exec cs cscli lapi status
++ sleep 2
++ for i in $(seq 25)
++ docker exec cs cscli lapi status
++ sleep 2
++ for i in $(seq 25)
++ docker exec cs cscli lapi status
++ break
++ docker ps -a --format '{{.Names}} {{.Status}}'
+cs Up 8 seconds
+fake Up 12 seconds
++ docker logs cs
++ tail -25
++ cut -c1-300
+time="2026-12-27T16:23:51Z" level=info msg="Loaded 1 parser nodes" file=/etc/crowdsec/postoverflows/s01-whitelist/google-special-crawlers-whitelist.yaml stage=s01-whitelist
+time="2026-12-27T16:23:51Z" level=info msg="Loaded 1 parser nodes" file=/etc/crowdsec/postoverflows/s01-whitelist/seo-bots-whitelist.yaml stage=s01-whitelist
+time="2026-12-27T16:23:51Z" level=info msg="Loaded 4 nodes from 2 stages"
+time="2026-12-27T16:23:51Z" level=info msg="Loading 6 scenario files"
+time="2026-12-27T16:23:51Z" level=info msg="Adding conditional bucket" cfg=twilight-meadow name=crowdsecurity/ssh-time-based-bf
+time="2026-12-27T16:23:51Z" level=info msg="Adding conditional bucket" cfg=misty-brook name=crowdsecurity/ssh-time-based-bf_user-enum
+time="2026-12-27T16:23:51Z" level=info msg="Adding leaky bucket" cfg=still-frog name=crowdsecurity/ssh-cve-2024-6387
+time="2026-12-27T16:23:51Z" level=info msg="Adding trigger bucket" cfg=purple-fire name=crowdsecurity/ssh-generic-test
+time="2026-12-27T16:23:51Z" level=info msg="Adding leaky bucket" cfg=winter-tree name=crowdsecurity/ssh-bf
+time="2026-12-27T16:23:51Z" level=info msg="Adding leaky bucket" cfg=old-snow name=crowdsecurity/ssh-bf_user-enum
+time="2026-12-27T16:23:51Z" level=info msg="Adding leaky bucket" cfg=polished-cherry name=crowdsecurity/ssh-slow-bf
+time="2026-12-27T16:23:51Z" level=info msg="Adding leaky bucket" cfg=cold-field name=crowdsecurity/ssh-slow-bf_user-enum
+time="2026-12-27T16:23:51Z" level=info msg="Adding trigger bucket" cfg=bold-tree name=crowdsecurity/ssh-refused-conn
+time="2026-12-27T16:23:51Z" level=info msg="Loaded 9 scenarios"
+time="2026-12-27T16:23:51Z" level=info msg="127.0.0.1 - [Sun, 27 Dec 2026 16:23:51 UTC] \"POST /v1/watchers/login HTTP/1.1 200 57.367706ms \"crowdsec/v1.8.3-8a7a1774-docker\" \"" module=lapi
+time="2026-12-27T16:23:51Z" level=info msg="loading acquisition file : /etc/crowdsec/acquis.yaml"
+time="2026-12-27T16:23:51Z" level=info msg="Configuring datasource" module=acquisition.file type=file
+time="2026-12-27T16:23:51Z" level=info msg="Adding file /logs/auth.log to datasources" module=acquisition.file type=file
+time="2026-12-27T16:23:51Z" level=info msg="Starting parser routine" idx=0
+time="2026-12-27T16:23:51Z" level=info msg="Starting bucket routine" idx=0
+time="2026-12-27T16:23:51Z" level=info msg="Starting output routine" idx=0
+time="2026-12-27T16:23:51Z" level=info msg="Starting processing data"
+time="2026-12-27T16:23:51Z" level=info msg="Starting tail (offset: 0, whence: 2)" file=/logs/auth.log module=acquisition.file type=file
+time="2026-12-27T16:23:51Z" level=info msg="127.0.0.1 - [Sun, 27 Dec 2026 16:23:51 UTC] \"POST /v1/usage-metrics HTTP/1.1 201 2.463686ms \"crowdsec/v1.8.3-8a7a1774-docker\" \"" module=lapi
+time="2026-12-27T16:23:52Z" level=info msg="127.0.0.1 - [Sun, 27 Dec 2026 16:23:52 UTC] \"POST /v1/watchers/login HTTP/1.1 200 57.026658ms \"crowdsec/v1.8.3-8a7a1774-docker\" \"" module=lapi
++ docker inspect -f '{{.State.Running}}' cs
++ grep -q true
++ docker exec cs cscli version
++ head -2
+version: v1.8.3-8a7a1774
+Codename: alphaga
++ docker exec -i cs sh -c 'cat >> /etc/ssl/certs/ca-certificates.crt'
++ docker cp /tmp/t/profiles.yaml cs:/etc/crowdsec/profiles.yaml
++ for n in meta araby
++ echo '=== meta'
+=== meta
++ docker cp /tmp/t/meta.yaml cs:/etc/crowdsec/notifications/http.yaml
++ docker exec cs cscli notifications test http_default
++ tail -4
+level=info msg="killing all plugins"
+level=debug msg="received EOF, stopping recv loop" err="rpc error: code = Unavailable desc = error reading from server: EOF" module=plugin
+level=info msg="plugin process exited" id=443 module=plugin plugin=/usr/local/lib/crowdsec/plugins/notification-http
+level=debug msg="plugin exited" module=plugin
++ docker restart cs
+++ seq 25
++ for i in $(seq 25)
++ docker exec cs cscli lapi status
++ sleep 2
++ for i in $(seq 25)
++ docker exec cs cscli lapi status
++ sleep 2
++ for i in $(seq 25)
++ docker exec cs cscli lapi status
++ break
++ sleep 5
++ '[' meta = meta ']'
++ ip=198.51.100.7
+++ seq 9
++ for i in $(seq 9)
+++ date '+%b %d %H:%M:%S'
++ echo 'Dec 27 16:24:03 web1 sshd[121]: Failed password for invalid user admin1 from 198.51.100.7 port 4 ssh2'
++ for i in $(seq 9)
+++ date '+%b %d %H:%M:%S'
++ echo 'Dec 27 16:24:03 web1 sshd[122]: Failed password for invalid user admin2 from 198.51.100.7 port 4 ssh2'
++ for i in $(seq 9)
+++ date '+%b %d %H:%M:%S'
++ echo 'Dec 27 16:24:03 web1 sshd[123]: Failed password for invalid user admin3 from 198.51.100.7 port 4 ssh2'
++ for i in $(seq 9)
+++ date '+%b %d %H:%M:%S'
++ echo 'Dec 27 16:24:03 web1 sshd[124]: Failed password for invalid user admin4 from 198.51.100.7 port 4 ssh2'
++ for i in $(seq 9)
+++ date '+%b %d %H:%M:%S'
++ echo 'Dec 27 16:24:03 web1 sshd[125]: Failed password for invalid user admin5 from 198.51.100.7 port 4 ssh2'
++ for i in $(seq 9)
+++ date '+%b %d %H:%M:%S'
++ echo 'Dec 27 16:24:03 web1 sshd[126]: Failed password for invalid user admin6 from 198.51.100.7 port 4 ssh2'
++ for i in $(seq 9)
+++ date '+%b %d %H:%M:%S'
++ echo 'Dec 27 16:24:03 web1 sshd[127]: Failed password for invalid user admin7 from 198.51.100.7 port 4 ssh2'
++ for i in $(seq 9)
+++ date '+%b %d %H:%M:%S'
++ echo 'Dec 27 16:24:03 web1 sshd[128]: Failed password for invalid user admin8 from 198.51.100.7 port 4 ssh2'
++ for i in $(seq 9)
+++ date '+%b %d %H:%M:%S'
++ echo 'Dec 27 16:24:03 web1 sshd[129]: Failed password for invalid user admin9 from 198.51.100.7 port 4 ssh2'
++ sleep 20
++ tail -6
++ docker exec cs cscli alerts list
++----+-----------------+--------------------------------+---------+----+-----------+----------------------+----------+
+| ID |      value      |             reason             | country | as | decisions |      created_at      |   kind   |
++----+-----------------+--------------------------------+---------+----+-----------+----------------------+----------+
+| 2  | Ip:198.51.100.7 | crowdsecurity/ssh-bf           |         |    | ban:1     | 2026-12-27T16:24:03Z | crowdsec |
+| 1  | Ip:198.51.100.7 | crowdsecurity/ssh-bf_user-enum |         |    | ban:1     | 2026-12-27T16:24:03Z | crowdsec |
++----+-----------------+--------------------------------+---------+----+-----------+----------------------+----------+
++ for n in meta araby
++ echo '=== araby'
+=== araby
++ docker cp /tmp/t/araby.yaml cs:/etc/crowdsec/notifications/http.yaml
++ docker exec cs cscli notifications test http_default
++ tail -4
+level=info msg="killing all plugins"
+level=debug msg="received EOF, stopping recv loop" err="rpc error: code = Unavailable desc = error reading from server: EOF" module=plugin
+level=info msg="plugin process exited" id=405 module=plugin plugin=/usr/local/lib/crowdsec/plugins/notification-http
+level=debug msg="plugin exited" module=plugin
++ docker restart cs
+++ seq 25
++ for i in $(seq 25)
++ docker exec cs cscli lapi status
++ sleep 2
++ for i in $(seq 25)
++ docker exec cs cscli lapi status
++ sleep 2
++ for i in $(seq 25)
++ docker exec cs cscli lapi status
++ break
++ sleep 5
++ '[' araby = meta ']'
++ ip=203.0.113.9
+++ seq 9
++ for i in $(seq 9)
+++ date '+%b %d %H:%M:%S'
++ echo 'Dec 27 16:24:33 web1 sshd[121]: Failed password for invalid user admin1 from 203.0.113.9 port 4 ssh2'
++ for i in $(seq 9)
+++ date '+%b %d %H:%M:%S'
++ echo 'Dec 27 16:24:33 web1 sshd[122]: Failed password for invalid user admin2 from 203.0.113.9 port 4 ssh2'
++ for i in $(seq 9)
+++ date '+%b %d %H:%M:%S'
++ echo 'Dec 27 16:24:33 web1 sshd[123]: Failed password for invalid user admin3 from 203.0.113.9 port 4 ssh2'
++ for i in $(seq 9)
+++ date '+%b %d %H:%M:%S'
++ echo 'Dec 27 16:24:33 web1 sshd[124]: Failed password for invalid user admin4 from 203.0.113.9 port 4 ssh2'
++ for i in $(seq 9)
+++ date '+%b %d %H:%M:%S'
++ echo 'Dec 27 16:24:33 web1 sshd[125]: Failed password for invalid user admin5 from 203.0.113.9 port 4 ssh2'
++ for i in $(seq 9)
+++ date '+%b %d %H:%M:%S'
++ echo 'Dec 27 16:24:33 web1 sshd[126]: Failed password for invalid user admin6 from 203.0.113.9 port 4 ssh2'
++ for i in $(seq 9)
+++ date '+%b %d %H:%M:%S'
++ echo 'Dec 27 16:24:33 web1 sshd[127]: Failed password for invalid user admin7 from 203.0.113.9 port 4 ssh2'
++ for i in $(seq 9)
+++ date '+%b %d %H:%M:%S'
++ echo 'Dec 27 16:24:33 web1 sshd[128]: Failed password for invalid user admin8 from 203.0.113.9 port 4 ssh2'
++ for i in $(seq 9)
+++ date '+%b %d %H:%M:%S'
++ echo 'Dec 27 16:24:33 web1 sshd[129]: Failed password for invalid user admin9 from 203.0.113.9 port 4 ssh2'
++ sleep 20
++ tail -6
++ docker exec cs cscli alerts list
++----+-----------------+--------------------------------+---------+----+-----------+----------------------+----------+
+| 4  | Ip:203.0.113.9  | crowdsecurity/ssh-bf_user-enum |         |    | ban:1     | 2026-12-27T16:24:33Z | crowdsec |
+| 3  | Ip:203.0.113.9  | crowdsecurity/ssh-bf           |         |    | ban:1     | 2026-12-27T16:24:33Z | crowdsec |
+| 2  | Ip:198.51.100.7 | crowdsecurity/ssh-bf           |         |    | ban:1     | 2026-12-27T16:24:03Z | crowdsec |
+| 1  | Ip:198.51.100.7 | crowdsecurity/ssh-bf_user-enum |         |    | ban:1     | 2026-12-27T16:24:03Z | crowdsec |
++----+-----------------+--------------------------------+---------+----+-----------+----------------------+----------+
++ echo '=== wrong key'
+=== wrong key
++ sed s/abk_right/abk_wrong/ /tmp/t/araby.yaml
++ docker cp /tmp/t/w.yaml cs:/etc/crowdsec/notifications/http.yaml
++ docker exec cs cscli notifications test http_default
++ tail -4
+level=info msg="killing all plugins"
+level=debug msg="received EOF, stopping recv loop" err="rpc error: code = Unavailable desc = error reading from server: EOF" module=plugin
+level=info msg="plugin process exited" id=404 module=plugin plugin=/usr/local/lib/crowdsec/plugins/notification-http
+level=debug msg="plugin exited" module=plugin
++ docker logs cs
++ grep -iE 'http_default|notif|whatsapp|error'
++ cut -c1-300
++ tail -12
+time="2026-12-27T16:23:56Z" level=debug msg="starting plugin" args="[/usr/local/lib/crowdsec/plugins/notification-http]" module=plugin path=/usr/local/lib/crowdsec/plugins/notification-http
+time="2026-12-27T16:23:56Z" level=debug msg="plugin started" module=plugin path=/usr/local/lib/crowdsec/plugins/notification-http pid=355
+time="2026-12-27T16:23:56Z" level=debug msg="waiting for RPC address" module=plugin plugin=/usr/local/lib/crowdsec/plugins/notification-http
+time="2026-12-27T16:23:56Z" level=info msg="registered plugin http_default"
+time="2026-12-27T16:24:04Z" level=info msg="received signal for http_default config" @module=http-plugin module=plugin
+time="2026-12-27T16:24:04Z" level=info msg="received signal for http_default config" @module=http-plugin module=plugin
+time="2026-12-27T16:24:27Z" level=debug msg="starting plugin" args="[/usr/local/lib/crowdsec/plugins/notification-http]" module=plugin path=/usr/local/lib/crowdsec/plugins/notification-http
+time="2026-12-27T16:24:27Z" level=debug msg="plugin started" module=plugin path=/usr/local/lib/crowdsec/plugins/notification-http pid=355
+time="2026-12-27T16:24:27Z" level=debug msg="waiting for RPC address" module=plugin plugin=/usr/local/lib/crowdsec/plugins/notification-http
+time="2026-12-27T16:24:27Z" level=info msg="registered plugin http_default"
+time="2026-12-27T16:24:35Z" level=info msg="received signal for http_default config" @module=http-plugin module=plugin
+time="2026-12-27T16:24:35Z" level=info msg="received signal for http_default config" @module=http-plugin module=plugin
++ echo FAKE
+FAKE
++ docker logs fake
++ tail -20
+graph.facebook.com /v26.0/106540352242922/messages 200 {"messaging_product": "whatsapp", "contacts": [{"input": "14155550123", "wa_id": "14155550123"}], "messages": [{"id": "wamid.x"}]} {"messaging_product": "whatsapp", "to": "14155550123", "type": "template", "template": {"name": "crowdsec_alert", "language": {"code": "en"}, "components": [{"type": "body", "parameters": [{"type": "text", "text": "10.10.10.10 will get ban for next 4h for triggering test alert. "}]}]}}
+graph.facebook.com /v26.0/106540352242922/messages 200 {"messaging_product": "whatsapp", "contacts": [{"input": "14155550123", "wa_id": "14155550123"}], "messages": [{"id": "wamid.x"}]} {"messaging_product": "whatsapp", "to": "14155550123", "type": "template", "template": {"name": "crowdsec_alert", "language": {"code": "en"}, "components": [{"type": "body", "parameters": [{"type": "text", "text": "198.51.100.7 will get ban for next 4h for triggering crowdsecurity/ssh-bf_user-enum. "}]}]}}
+graph.facebook.com /v26.0/106540352242922/messages 200 {"messaging_product": "whatsapp", "contacts": [{"input": "14155550123", "wa_id": "14155550123"}], "messages": [{"id": "wamid.x"}]} {"messaging_product": "whatsapp", "to": "14155550123", "type": "template", "template": {"name": "crowdsec_alert", "language": {"code": "en"}, "components": [{"type": "body", "parameters": [{"type": "text", "text": "198.51.100.7 will get ban for next 4h for triggering crowdsecurity/ssh-bf. "}]}]}}
+app.arabybot.com /api/v1/messages/template 200 {"success": true, "id": 1} {"to": "14155550123", "template": "crowdsec_alert", "language": "en", "variables": ["10.10.10.10 will get ban for next 4h for triggering test alert. "]}
+app.arabybot.com /api/v1/messages/template 200 {"success": true, "id": 1} {"to": "14155550123", "template": "crowdsec_alert", "language": "en", "variables": ["203.0.113.9 will get ban for next 4h for triggering crowdsecurity/ssh-bf. "]}
+app.arabybot.com /api/v1/messages/template 200 {"success": true, "id": 1} {"to": "14155550123", "template": "crowdsec_alert", "language": "en", "variables": ["203.0.113.9 will get ban for next 4h for triggering crowdsecurity/ssh-bf_user-enum. "]}
