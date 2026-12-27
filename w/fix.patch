@@ -1,0 +1,415 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 1a5c43a..093ca01 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -23,6 +23,7 @@ This can also be enabled programmatically with `warnings.simplefilter('default',
+ * `FPDF.write_html()` makes the `id` of an element, and the `name` of an `<a>`, a named destination, so that `<a href="#...">` links within the document work, like in browsers, instead of raising `FPDFException: Named destination ... was referenced but never set` - thanks to @RavSinghChandan
+ * Support cursor-relative positioning of text elements in FlexTemplate. Text elements can now use the current PDF cursor position instead of fixed coordinates. Added `w` and `h` properties to define template element dimensions, and `new_x` and `new_y` properties to control the cursor position after rendering. This simplifies layouts with dynamically sized and multi-line text.
+ ### Fixed
++* `FPDF.write_html()`, `FPDF.text_columns()` and the other text regions now apply the Unicode bidirectional algorithm when text shaping is enabled, like `cell()`, `multi_cell()` and `write()` do: in a right-to-left paragraph, numbers and Latin words were written backwards, for example `005,1` instead of `1,500`
+ * SVG: a `stop-color` of `currentColor` in a gradient, as in `<stop stop-color="currentColor"/>`, is now the `color` of the stop, inherited from the gradient or the SVG, instead of the stop being ignored with a warning, which left the gradient with the other stops only - thanks to @RavSinghChandan
+ * SVG: a shape, text, image or `<use>` with `visibility="hidden"` or `"collapse"`, in an attribute or a style, or inside a group that has it, is no longer drawn, as in browsers; a child with `visibility="visible"` of a hidden group is still drawn
+ * SVG: a gradient `<stop>` whose `offset` is not a number or a percentage, such as `offset="abc"`, `"0.5px"` or `"0,5"`, no longer fails with `ValueError: could not convert string to float`; like in browsers, it has the initial offset 0. A `nan` or `inf` offset, and `"50 %"`, which were accepted, are now invalid as well.
+diff --git a/fpdf/fpdf.py b/fpdf/fpdf.py
+index 4c6c23a..67e3380 100644
+--- a/fpdf/fpdf.py
++++ b/fpdf/fpdf.py
+@@ -4670,16 +4670,20 @@ class FPDF(GraphicsStateMixin, TextRegionMixin):
+         text: str,
+         markdown: bool,
+         _initial_emphasis: Optional[tuple[bool, bool, bool, bool]] = None,
++        _base_direction: Optional[TextDirection] = None,
+     ) -> Sequence[Fragment]:
+         """ "
+         Break the text into bidirectional segments and preload font styles for each fragment
++
++        The direction of the paragraph is `_base_direction` if given, else the one set with
++        `set_text_shaping()`, else it is detected from the text.
+         """
+         if not self.text_shaping:
+             return self._preload_font_styles(text, markdown, _initial_emphasis)
+         paragraph_direction = (
+-            self.text_shaping["direction"]
+-            if self.text_shaping["direction"]
+-            else auto_detect_base_direction(text)
++            _base_direction
++            or self.text_shaping["direction"]
++            or auto_detect_base_direction(text)
+         )
+         self.text_shaping["paragraph_direction"] = paragraph_direction
+ 
+diff --git a/fpdf/text_region.py b/fpdf/text_region.py
+index 8801251..3129c07 100644
+--- a/fpdf/text_region.py
++++ b/fpdf/text_region.py
+@@ -14,8 +14,10 @@ from typing import (
+     Sequence,
+     cast,
+ )
++from unicodedata import bidirectional
+ 
+-from .enums import Align, WrapMode, XPos, YPos
++from .bidi import auto_detect_base_direction
++from .enums import Align, TextDirection, WrapMode, XPos, YPos
+ from .errors import FPDFException
+ from .image_datastructures import RasterImageInfo, VectorImageInfo
+ from .image_parsing import preload_image
+@@ -137,6 +139,7 @@ class Paragraph:
+         else:
+             self.wrapmode = WrapMode.coerce(wrapmode)
+         self._text_fragments: list["Fragment"] = []
++        self._detected_direction: Optional[TextDirection] = None
+         if bullet_r_margin is None:
+             # Default value of 2 to be multiplied by the conversion factor
+             # for bullet_r_margin is given in mm
+@@ -179,10 +182,13 @@ class Paragraph:
+         if not self.pdf.font_family:
+             raise FPDFException("No font set, you need to call set_font() beforehand")
+         normalized_string = self.pdf.normalize_text(text).replace("\r", "")
+-        # YYY _preload_font_styles() should accept a "link" argument.
++        self._detect_direction(normalized_string)
++        # YYY _preload_bidirectional_text() should accept a "link" argument.
+         fragments = (
+-            self.pdf._preload_font_styles(  # pyright: ignore[reportPrivateUsage]
+-                normalized_string, markdown=False
++            self.pdf._preload_bidirectional_text(  # pyright: ignore[reportPrivateUsage]
++                normalized_string,
++                markdown=False,
++                _base_direction=self._detected_direction,
+             )
+         )
+         if link:
+@@ -194,6 +200,26 @@ class Paragraph:
+             self.anchors = []
+         self._text_fragments.extend(fragments)
+ 
++    def _detect_direction(self, text: str) -> None:
++        """
++        Unless a direction was given to `FPDF.set_text_shaping()`, the first letter
++        of the paragraph sets the direction of all of it, including the pieces
++        that are written later, for example in another font style.
++        """
++        if (
++            self.pdf.text_shaping
++            and not self.pdf.text_shaping["direction"]
++            and not self._detected_direction
++            and any(bidirectional(char) in ("L", "R", "AL") for char in text)
++        ):
++            self._detected_direction = auto_detect_base_direction(text)
++            for fragment in self._text_fragments:
++                # Pieces without any letter, such as a number, came before
++                if fragment.text_shaping_parameters:
++                    fragment.text_shaping_parameters["paragraph_direction"] = (
++                        self._detected_direction
++                    )
++
+     def generate_bullet_frags_and_tl(
+         self, bullet_string: str, bullet_r_margin: float
+     ) -> Optional[tuple[Sequence["Fragment"], Optional["TextLine"]]]:
+@@ -202,10 +228,11 @@ class Paragraph:
+         bullet_string = self.pdf.normalize_text(bullet_string)
+         if not self.pdf.font_family:
+             raise FPDFException("No font set, you need to call set_font() beforehand")
+-        bullet_fragments = (
+-            self.pdf._preload_font_styles(  # pyright: ignore[reportPrivateUsage]
+-                bullet_string, markdown=False
+-            )
++        bullet_fragments = self.pdf._preload_bidirectional_text(  # pyright: ignore[reportPrivateUsage]
++            bullet_string,
++            markdown=False,
++            # Bullets are always placed on the left side of the paragraph
++            _base_direction=TextDirection.LTR,
+         )
+         fragments_width: float = 0
+         for frag in bullet_fragments:
+diff --git a/test/text_region/tcols_bidirectional_html.pdf b/test/text_region/tcols_bidirectional_html.pdf
+new file mode 100644
+index 0000000000000000000000000000000000000000..bdd8d21b0f8f1a06c190af3224dac8a4553071b4
+GIT binary patch
+literal 11756
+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
+N1_t8elTnie{RaRotk(bl
+
+literal 0
+HcmV?d00001
+
+diff --git a/test/text_region/test_text_columns.py b/test/text_region/test_text_columns.py
+index fb14304..e0a9168 100644
+--- a/test/text_region/test_text_columns.py
++++ b/test/text_region/test_text_columns.py
+@@ -794,3 +794,101 @@ def test_tcols_text_decoration_next_to_another_font_size(style, other_size):
+         return float(y) - baseline, float(thickness)
+ 
+     assert decoration(other_size) == pytest.approx(decoration(12), abs=0.02)
++
++
++def rendered_texts(pdf, monkeypatch, write):
++    """The pieces of text of every line, from left to right, as (text, direction) pairs"""
++    lines = []
++    render = pdf._render_styled_text_line  # pylint: disable=protected-access
++
++    def record(line, *args, **kwargs):
++        lines.append(
++            [
++                ("".join(frag.characters), frag.fragment_direction.value)
++                for frag in line.get_ordered_fragments()
++            ]
++        )
++        return render(line, *args, **kwargs)
++
++    monkeypatch.setattr(pdf, "_render_styled_text_line", record)
++    write(pdf)
++    return lines
++
++
++def arabic_pdf(direction=None):
++    pdf = FPDF()
++    pdf.add_page()
++    font = HERE.parent / "text_shaping" / "NotoNaskhArabic-Regular.ttf"
++    pdf.add_font("naskh", "", font)
++    pdf.add_font("naskh", "B", font)
++    pdf.set_font("naskh", size=14)
++    pdf.set_text_shaping(True, direction=direction)
++    return pdf
++
++
++@pytest.mark.parametrize("direction", (None, "rtl", "ltr"))
++@pytest.mark.parametrize(
++    "text",
++    (
++        "سعر الكتاب 1,500 جنيه يوم 27/12/2026 الساعة 10:30.",
++        "fpdf2 مكتبة سهلة، والسعر 1,500 (بخصم 20%).",
++        "The price of الكتاب is 1,500.",
++    ),
++)
++def test_tcols_bidirectional_text(monkeypatch, direction, text):
++    "Numbers and words are in the same order as with multi_cell()"
++    expected = rendered_texts(
++        arabic_pdf(direction),
++        monkeypatch,
++        lambda pdf: pdf.multi_cell(0, text=text, align="L"),
++    )
++    actual = rendered_texts(
++        arabic_pdf(direction), monkeypatch, lambda pdf: write_column(pdf, text)
++    )
++    assert actual == expected
++
++
++def write_column(pdf, *pieces):
++    with pdf.text_columns() as cols:
++        for piece in pieces:
++            cols.write(piece)
++
++
++@pytest.mark.parametrize(
++    "pieces",
++    (
++        ("السعر ", "1,500", " جنيه"),
++        ("1,500", " جنيه هو السعر"),
++        ("السعر ", "USD 20", " فقط"),
++    ),
++)
++def test_tcols_bidirectional_text_in_several_pieces(monkeypatch, pieces):
++    "The first letter of a paragraph sets the direction of all of its pieces"
++    lines = rendered_texts(
++        arabic_pdf(), monkeypatch, lambda pdf: write_column(pdf, *pieces)
++    )
++    assert len(lines) == 1
++    assert "".join(text for text, _ in reversed(lines[0])) == "".join(pieces)
++
++
++def test_tcols_text_after_right_to_left_text(monkeypatch):
++    "The direction of the last text does not apply to the text, nor to the bullets, of a region"
++
++    def write(pdf):
++        pdf.cell(text="السلام عليكم")
++        with pdf.text_columns() as cols:
++            with cols.paragraph(bullet_string="10.", indent=10) as par:
++                par.write("Total: 1,500")
++
++    lines = rendered_texts(arabic_pdf(), monkeypatch, write)
++    assert [text for line in lines[1:] for text, _ in line] == ["10.", "Total: 1,500"]
++    assert {way for line in lines[1:] for _, way in line} == {"LTR"}
++
++
++def test_tcols_bidirectional_html(tmp_path):
++    pdf = arabic_pdf()
++    pdf.write_html(
++        """<p>السعر <b>1,500</b> جنيه يوم 27/12/2026، والدفع عن طريق WhatsApp.</p>
++        <ol start="10"><li>الطلب رقم 1,500</li><li>Order 1,500</li></ol>"""
++    )
++    assert_pdf_equal(pdf, HERE / "tcols_bidirectional_html.pdf", tmp_path)
