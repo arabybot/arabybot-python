@@ -1,0 +1,21 @@
+Search in database
+
+Words or values to search for (wildcard: "%"):
+
+Find:
+ at least one of the words 
+ all of the words 
+ the exact phrase as substring
+ the exact phrase as whole field
+ as regular expression 
+Inside tables:
+
+Select all / Unselect all
+
+customers
+orders
+products
+
+Inside column:
+
+

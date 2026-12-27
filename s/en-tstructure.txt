@@ -1,0 +1,48 @@
+ Table structure
+ Relation view
+	#	Name	Type	Collation	Attributes	Null	Default	Comments	Extra	Action
+	1	id 	int(10)		UNSIGNED	No	None		AUTO_INCREMENT	 Change	 Drop	
+More
+
+	2	name	varchar(120)	utf8mb4_unicode_ci		No	None			 Change	 Drop	
+More
+
+	3	price	decimal(10,2)			No	None			 Change	 Drop	
+More
+
+	4	stock	int(11)			No	0			 Change	 Drop	
+More
+
+	5	created_at	datetime			No	current_timestamp()			 Change	 Drop	
+More
+  Check all With selected:  Browse  Change  Drop  Primary  Unique  Index  Spatial  Fulltext
+ Print  Propose table structure   Move columns  Normalize
+  Add  column(s)   
+at beginning of table
+after id
+after name
+after price
+after stock
+after created_at
+ 
+Indexes 
+Action	Keyname	Type	Unique	Packed	Column	Cardinality	Collation	Null	Comment
+ Edit	 Rename	 Drop	PRIMARY	BTREE	Yes	No	id	5	A	No	
+Create an index on  columns 
+Partitions 
+ No partitioning defined!
+Information
+Space usage
+Data	16.0	KiB
+Index	0	B
+Overhead	0	B
+Effective	16.0	KiB
+Total	16.0	KiB
+ Optimize table
+Row statistics
+Format	dynamic
+Collation	utf8mb4_unicode_ci
+Next autoindex	6
+Creation	Dec 27, 2026 at 11:03 PM
+Last update	Dec 27, 2026 at 11:03 PM
+Last check	Dec 27, 2026 at 11:04 PM

@@ -1,0 +1,16 @@
+Run SQL query/queries on table shop.products: 
+1
+SELECT * FROM `products` WHERE 1
+Bind parameters 
+Columns
+id
+name
+price
+stock
+created_at
+Delimiter
+Delimiter
+Show this query here again
+Retain query box
+Rollback when finished
+Enable foreign key checks

@@ -1,0 +1,28 @@
+Filters
+Containing the word:
+	Table 	Action	Rows 	Type	Collation	Size	Overhead
+	customers	 	 Browse	 Structure	 Search	 Insert	 Empty	 Drop	4	InnoDB	utf8mb4_unicode_ci	32.0 KiB	-
+	orders	 	 Browse	 Structure	 Search	 Insert	 Empty	 Drop	6	InnoDB	utf8mb4_unicode_ci	48.0 KiB	-
+	products	 	 Browse	 Structure	 Search	 Insert	 Empty	 Drop	5	InnoDB	utf8mb4_unicode_ci	16.0 KiB	-
+	3 tables	Sum	15	InnoDB	utf8mb4_unicode_ci	96.0 KiB	0 B
+  Check all 
+With selected:
+Copy table
+Show create
+Export
+Empty
+Drop
+Analyze table
+Check table
+Checksum table
+Optimize table
+Repair table
+Add prefix to table
+Replace table prefix
+Copy table with prefix
+
+ Print  Data dictionary
+
+ Create new table
+Table name
+Number of columns

@@ -1,0 +1,77 @@
+  Add user account
+Login Information
+User name:
+Any user
+Use text field
+Host name:
+Any host
+Local
+This host
+Use host table
+Use text field
+Password:
+No password
+Use text field
+Strength:
+Re-type:
+ 
+Authentication plugin
+ 
+Native MySQL authentication
+Unix Socket based authentication
+Generate password:
+Database for user account
+ Create database with same name and grant all privileges.
+ Grant all privileges on wildcard name (username\_%).
+
+Global privileges  Check all
+
+Note: MySQL privilege names are expressed in English.
+
+ Data
+ SELECT
+ INSERT
+ UPDATE
+ DELETE
+ FILE
+ Structure
+ CREATE
+ ALTER
+ INDEX
+ DROP
+ CREATE TEMPORARY TABLES
+ SHOW VIEW
+ CREATE ROUTINE
+ ALTER ROUTINE
+ EXECUTE
+ CREATE VIEW
+ EVENT
+ TRIGGER
+ Administration
+ GRANT
+ SUPER
+ PROCESS
+ RELOAD
+ SHUTDOWN
+ SHOW DATABASES
+ LOCK TABLES
+ REFERENCES
+ REPLICATION CLIENT
+ REPLICATION SLAVE
+ CREATE USER
+Resource limits
+
+Note: Setting these options to 0 (zero) removes the limit.
+
+MAX QUERIES PER HOUR 
+MAX UPDATES PER HOUR 
+MAX CONNECTIONS PER HOUR 
+MAX USER_CONNECTIONS 
+SSL
+ REQUIRE NONE
+ REQUIRE SSL
+ REQUIRE X509
+ SPECIFIED
+REQUIRE CIPHER 
+REQUIRE ISSUER 
+REQUIRE SUBJECT 

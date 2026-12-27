@@ -1,0 +1,126 @@
+تصدير الجداول من قاعدة المعطيات "shop"
+طريقة التصدير:
+Quick - display only the minimal options
+Custom - display all possible options
+الصيغة:
+CodeGen
+CSV
+CSV for MS Excel
+JSON
+LaTeX
+MediaWiki Table
+Microsoft Word 2000
+OpenDocument Spreadsheet
+OpenDocument Text
+PDF
+PHP array
+SQL
+Texy! text
+XML
+YAML
+جداول :
+	جداول	بناء	بيانات
+	تحديد الكل		
+	customers		
+	orders		
+	products		
+Output:
+Rename exported databases/tables/columns
+استخدم عبارة LOCK TABLES
+عرض الخرج كنص
+إحفظ الخرج في ملف
+قالب اسم الملف: 
+Use this for future exports
+ترميز الأحرف للملف:
+iso-8859-1
+iso-8859-2
+iso-8859-3
+iso-8859-4
+iso-8859-5
+iso-8859-6
+iso-8859-7
+iso-8859-8
+iso-8859-9
+iso-8859-10
+iso-8859-11
+iso-8859-12
+iso-8859-13
+iso-8859-14
+iso-8859-15
+windows-1250
+windows-1251
+windows-1252
+windows-1256
+windows-1257
+koi8-r
+big5
+gb2312
+utf-16
+utf-8
+utf-7
+x-user-defined
+euc-jp
+ks_c_5601-1987
+tis-620
+SHIFT_JIS
+SJIS
+SJIS-win
+الضغظ:
+لا شيء
+مضغوط
+مضغوط: gzipped
+صدر الجداول في ملفات منفصلة
+Skip tables larger than:
+The size is measured in MiB.
+إعدادات الصيغة المخصصة:
+Display comments (includes info such as export timestamp, PHP version, and server version)
+Additional custom header comment (\n splits lines):
+Include a timestamp of when databases were created, last updated, and last checked
+تضمين التصدير في العملية
+تعطيل التحقق من المفتاح الغريب
+تصدير العروض كجداول
+Export metadata
+Database system or older MySQL server to maximize output compatibility with:
+NONE
+ANSI
+DB2
+MAXDB
+MYSQL323
+MYSQL40
+MSSQL
+ORACLE
+TRADITIONAL
+Object creation options
+إضافة بيانات:
+إضافة عبارة CREATE DATABASE / USE
+إضافة عبارة DROP TABLE / VIEW / PROCEDURE / FUNCTION / EVENT / TRIGGER
+إضافة عبارة CREATE TABLE
+IF NOT EXISTS (less efficient as indexes will be generated during table creation)
+قيمة AUTO_INCREMENT
+إضافة عبارة CREATE VIEW
+Use simple view export
+استبعاد تعريف المستخدم الحالي
+عرض OR REPLACE
+إضافة عبارة CREATE PROCEDURE / FUNCTION / EVENT
+إضافة عبارة CREATE TRIGGER
+Enclose table and column names with backquotes (Protects column and table names formed with special characters or keywords)
+Data creation options
+Truncate table before insert
+INSERT DELAYED statements
+INSERT IGNORE statements
+Function to use when dumping data:
+INSERT
+UPDATE
+REPLACE
+Syntax to use when inserting data:
+include column names in every INSERT statement
+      Example: INSERT INTO tbl_name (col_A,col_B,col_C) VALUES (1,2,3)
+insert multiple rows in every INSERT statement
+      Example: INSERT INTO tbl_name VALUES (1,2,3), (4,5,6), (7,8,9)
+both of the above
+      Example: INSERT INTO tbl_name (col_A,col_B,col_C) VALUES (1,2,3), (4,5,6), (7,8,9)
+neither of the above
+      Example: INSERT INTO tbl_name VALUES (1,2,3)
+أقصى طول للإستعلام المنشئ
+Dump binary columns in hexadecimal notation (for example, "abc" becomes 0x616263)
+Dump TIMESTAMP columns in UTC (enables TIMESTAMP columns to be dumped and reloaded between servers in different time zones)

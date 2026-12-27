@@ -1,0 +1,46 @@
+Untitled *
+v		shop customers
+
+ id : int(10) unsigned
+
+
+ name : varchar(120)
+
+
+ city : varchar(60)
+
+
+ email : varchar(190)
+v		shop orders
+
+ id : int(10) unsigned
+
+
+ customer_id : int(10) unsigned
+
+
+ product_id : int(10) unsigned
+
+
+ quantity : int(11)
+
+
+ status : enum('new','paid','shipped','cancelled')
+
+
+ ordered_at : date
+v		shop products
+
+ id : int(10) unsigned
+
+
+ name : varchar(120)
+
+
+ price : decimal(10,2)
+
+
+ stock : int(11)
+
+
+ created_at : datetime

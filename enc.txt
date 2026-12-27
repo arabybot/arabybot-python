@@ -1,0 +1,40 @@
+== 1 latin1 column gets Arabic
+id	title	HEX(title)
+1	?????	3F3F3F3F3F
+== strict mode
+--------------
+INSERT INTO latin_table(title) VALUES('مرحبا')
+--------------
+
+ERROR 1366 (22007) at line 1: Incorrect string value: '\xD9\x85\xD8\xB1\xD8\xAD...' for column `old_site`.`latin_table`.`title` at row 1
+== 2 convert, then insert
+id	title
+1	?????
+2	مرحبا
+== 3 double encoded
+id	title
+1	Ù…Ø±Ø­Ø¨Ø§ Ø¨ÙƒÙ…
+id	fixed
+1	مرحبا بكم
+id	title
+1	مرحبا بكم
+--------------
+UPDATE mixed_table SET title = CONVERT(CAST(CONVERT(title USING latin1) AS BINARY) USING utf8mb4)
+--------------
+
+ERROR 1977 (HY000) at line 1: Cannot convert 'utf8mb4' character 0xD985 to 'latin1'
+== 4 like
+name
+قهوة عربية محمصة 250 جم
+فناجين قهوة، طقم 6
+name
+سارة محمود
+== 5 alter database only
+*************************** 1. row ***************************
+       Table: a
+Create Table: CREATE TABLE `a` (
+  `t` varchar(20) DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=latin1 COLLATE=latin1_swedish_ci
+== 6 hamza
+hamza_unicode	hamza_general	tashkeel	taa
+0	0	1	0

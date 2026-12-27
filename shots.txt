@@ -1,0 +1,38 @@
+en home ok 127.0.0.1:8080 / db | phpMyAdmin 5.2.3
+en databases ok 127.0.0.1:8080 / db | phpMyAdmin 5.2.3
+en structure ok 127.0.0.1:8080 / db / shop | phpMyAdmin 5.2.3
+en create ok 127.0.0.1:8080 / db / shop / coupons | phpMyAdmin 5.2.3
+en browse ok 127.0.0.1:8080 / db / shop / products | phpMyAdmin 5.2.3
+en insert ok 127.0.0.1:8080 / db / shop / products | phpMyAdmin 5.2.3
+en tstructure ok 127.0.0.1:8080 / db / shop / products | phpMyAdmin 5.2.3
+en sql ok 127.0.0.1:8080 / db / shop | phpMyAdmin 5.2.3
+simulate button false
+en simulate ok 127.0.0.1:8080 / db / shop / products | phpMyAdmin 5.2.3
+en export ok 127.0.0.1:8080 / db / shop | phpMyAdmin 5.2.3
+en export-custom ok 127.0.0.1:8080 / db / shop | phpMyAdmin 5.2.3
+en import ok 127.0.0.1:8080 / db / shop | phpMyAdmin 5.2.3
+en operations ok 127.0.0.1:8080 / db / shop | phpMyAdmin 5.2.3
+en toperations ok 127.0.0.1:8080 / db / shop / products | phpMyAdmin 5.2.3
+en search ok 127.0.0.1:8080 / db / shop | phpMyAdmin 5.2.3
+en designer ok 127.0.0.1:8080 / db / shop | phpMyAdmin 5.2.3
+en adduser ok 127.0.0.1:8080 / db | phpMyAdmin 5.2.3
+en relation ok 127.0.0.1:8080 / db / shop / orders | phpMyAdmin 5.2.3
+ar home ok 127.0.0.1:8080 / db | phpMyAdmin 5.2.3
+ar databases ok 127.0.0.1:8080 / db | phpMyAdmin 5.2.3
+ar structure ok 127.0.0.1:8080 / db / shop | phpMyAdmin 5.2.3
+ar create ok 127.0.0.1:8080 / db / shop / coupons | phpMyAdmin 5.2.3
+ar browse ok 127.0.0.1:8080 / db / shop / products | phpMyAdmin 5.2.3
+ar insert ok 127.0.0.1:8080 / db / shop / products | phpMyAdmin 5.2.3
+ar tstructure ok 127.0.0.1:8080 / db / shop / products | phpMyAdmin 5.2.3
+ar sql ok 127.0.0.1:8080 / db / shop | phpMyAdmin 5.2.3
+simulate button false
+ar simulate ok 127.0.0.1:8080 / db / shop / products | phpMyAdmin 5.2.3
+ar export ok 127.0.0.1:8080 / db / shop | phpMyAdmin 5.2.3
+ar export-custom ok 127.0.0.1:8080 / db / shop | phpMyAdmin 5.2.3
+ar import ok 127.0.0.1:8080 / db / shop | phpMyAdmin 5.2.3
+ar operations ok 127.0.0.1:8080 / db / shop | phpMyAdmin 5.2.3
+ar toperations ok 127.0.0.1:8080 / db / shop / products | phpMyAdmin 5.2.3
+ar search ok 127.0.0.1:8080 / db / shop | phpMyAdmin 5.2.3
+ar designer ok 127.0.0.1:8080 / db / shop | phpMyAdmin 5.2.3
+ar adduser ok 127.0.0.1:8080 / db | phpMyAdmin 5.2.3
+ar relation ok 127.0.0.1:8080 / db / shop / orders | phpMyAdmin 5.2.3

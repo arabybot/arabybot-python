@@ -1,0 +1,20 @@
+Exporting tables from "shop" database
+Export method:
+Quick - display only the minimal options
+Custom - display all possible options
+Format:
+CodeGen
+CSV
+CSV for MS Excel
+JSON
+LaTeX
+MediaWiki Table
+Microsoft Word 2000
+OpenDocument Spreadsheet
+OpenDocument Text
+PDF
+PHP array
+SQL
+Texy! text
+XML
+YAML

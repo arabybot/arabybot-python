@@ -1,0 +1,126 @@
+Exporting tables from "shop" database
+Export method:
+Quick - display only the minimal options
+Custom - display all possible options
+Format:
+CodeGen
+CSV
+CSV for MS Excel
+JSON
+LaTeX
+MediaWiki Table
+Microsoft Word 2000
+OpenDocument Spreadsheet
+OpenDocument Text
+PDF
+PHP array
+SQL
+Texy! text
+XML
+YAML
+Tables:
+	Tables	Structure	Data
+	Select all		
+	customers		
+	orders		
+	products		
+Output:
+Rename exported databases/tables/columns
+Use LOCK TABLES statement
+View output as text
+Save output to a file
+File name template: 
+Use this for future exports
+Character set of the file:
+iso-8859-1
+iso-8859-2
+iso-8859-3
+iso-8859-4
+iso-8859-5
+iso-8859-6
+iso-8859-7
+iso-8859-8
+iso-8859-9
+iso-8859-10
+iso-8859-11
+iso-8859-12
+iso-8859-13
+iso-8859-14
+iso-8859-15
+windows-1250
+windows-1251
+windows-1252
+windows-1256
+windows-1257
+koi8-r
+big5
+gb2312
+utf-16
+utf-8
+utf-7
+x-user-defined
+euc-jp
+ks_c_5601-1987
+tis-620
+SHIFT_JIS
+SJIS
+SJIS-win
+Compression:
+None
+zipped
+gzipped
+Export tables as separate files
+Skip tables larger than:
+The size is measured in MiB.
+Format-specific options:
+Display comments (includes info such as export timestamp, PHP version, and server version)
+Additional custom header comment (\n splits lines):
+Include a timestamp of when databases were created, last updated, and last checked
+Enclose export in a transaction
+Disable foreign key checks
+Export views as tables
+Export metadata
+Database system or older MySQL server to maximize output compatibility with:
+NONE
+ANSI
+DB2
+MAXDB
+MYSQL323
+MYSQL40
+MSSQL
+ORACLE
+TRADITIONAL
+Object creation options
+Add statements:
+Add CREATE DATABASE / USE statement
+Add DROP TABLE / VIEW / PROCEDURE / FUNCTION / EVENT / TRIGGER statement
+Add CREATE TABLE statement
+IF NOT EXISTS (less efficient as indexes will be generated during table creation)
+AUTO_INCREMENT value
+Add CREATE VIEW statement
+Use simple view export
+Exclude definition of current user
+OR REPLACE view
+Add CREATE PROCEDURE / FUNCTION / EVENT statement
+Add CREATE TRIGGER statement
+Enclose table and column names with backquotes (Protects column and table names formed with special characters or keywords)
+Data creation options
+Truncate table before insert
+INSERT DELAYED statements
+INSERT IGNORE statements
+Function to use when dumping data:
+INSERT
+UPDATE
+REPLACE
+Syntax to use when inserting data:
+include column names in every INSERT statement
+      Example: INSERT INTO tbl_name (col_A,col_B,col_C) VALUES (1,2,3)
+insert multiple rows in every INSERT statement
+      Example: INSERT INTO tbl_name VALUES (1,2,3), (4,5,6), (7,8,9)
+both of the above
+      Example: INSERT INTO tbl_name (col_A,col_B,col_C) VALUES (1,2,3), (4,5,6), (7,8,9)
+neither of the above
+      Example: INSERT INTO tbl_name VALUES (1,2,3)
+Maximal length of created query
+Dump binary columns in hexadecimal notation (for example, "abc" becomes 0x616263)
+Dump TIMESTAMP columns in UTC (enables TIMESTAMP columns to be dumped and reloaded between servers in different time zones)

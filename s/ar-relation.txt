@@ -1,0 +1,113 @@
+ بنية الجدول
+ Relation view
+قيود المفاتيح الأجنبية
+Actions	خواص القيد	عمود 	قيد المفتاح الأجنبي (INNODB)
+			قاعدة البيانات	الجدول	عمود
+ سقّط	
+ON DELETE
+CASCADE
+SET NULL
+NO ACTION
+RESTRICT
+ON UPDATE
+CASCADE
+SET NULL
+NO ACTION
+RESTRICT
+	
+customer_id
+id
+ordered_at
+product_id
+quantity
+status
++ إضافة عمود
+	
+empty_db
+information_schema
+lat
+mysql
+old_site
+performance_schema
+shop
+sys
+	
+customers
+orders
+products
+	
+id
+email
+
+ سقّط	
+ON DELETE
+CASCADE
+SET NULL
+NO ACTION
+RESTRICT
+ON UPDATE
+CASCADE
+SET NULL
+NO ACTION
+RESTRICT
+	
+customer_id
+id
+ordered_at
+product_id
+quantity
+status
++ إضافة عمود
+	
+empty_db
+information_schema
+lat
+mysql
+old_site
+performance_schema
+shop
+sys
+	
+customers
+orders
+products
+	
+id
+
+	
+ON DELETE
+CASCADE
+SET NULL
+NO ACTION
+RESTRICT
+ON UPDATE
+CASCADE
+SET NULL
+NO ACTION
+RESTRICT
+	
+customer_id
+id
+ordered_at
+product_id
+quantity
+status
++ إضافة عمود
+	
+empty_db
+information_schema
+lat
+mysql
+old_site
+performance_schema
+shop
+sys
+	
+customers
+orders
+products
+	
+
+
++ إضافة قيود
+ 

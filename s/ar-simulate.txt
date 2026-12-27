@@ -1,0 +1,16 @@
+Run SQL query/queries on table shop.products: 
+1
+SELECT * FROM `products` WHERE 1
+ربط المعلمات 
+أعمدة
+id
+name
+price
+stock
+created_at
+Delimiter
+Delimiter
+أعرض هذا الاستعلام هنا مرة أخرى
+إحتفظ بصندوق الإستعلام
+Rollback when finished
+تمكين عمليات التحقق من المفتاح الخارجي

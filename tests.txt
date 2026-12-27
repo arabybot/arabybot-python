@@ -1,0 +1,88 @@
+quick name shop.sql
+
+import text Importing into the database "empty_db"
+File to import:
+
+File may be compressed (gzip, bzip2, zip) or uncompressed.
+A compressed file's name must end in .[format].[compression]. Example: .sql.zip
+
+Browse your computer: (Max: 2,048KiB)
+
+You may also drag and drop a file on any page.
+
+Character set of the file:
+iso-8859-1
+iso-8859-2
+iso-8859-3
+iso-8859-4
+iso-8859-5
+iso-8859-6
+iso-8859-7
+iso-8859-8
+iso-8859-9
+iso-8859-10
+iso-8859-11
+iso-8859-12
+iso-8859-13
+iso-8859-14
+iso-8859-15
+windows-1250
+windows-1251
+windows-1252
+windows-1256
+windows-1257
+koi8-r
+big5
+gb2312
+utf-16
+utf-8
+utf-7
+x-user-defined
+euc-jp
+ks_c_5601-1987
+tis-620
+SHIFT_JIS
+SJIS
+SJIS-win
+Partial import:
+Allow the interruption of an import in case the script detects it is close to the PHP timeout limit.
+This might be a good way to import large files, however it can break transactions.
+Skip this number of queries (for SQL) starting 
+
+import result Importing into the database "empty_db"
+ Import has been successfully finished, 24 queries executed. (quick-db.sql)
+[ Back ]
+
+big result ← Recent Favorites New empty_db New customers orders products information_schema lat mysql old_site performance_schema shop New customers orders products sys Server: db Database: empty_db Structure SQL Search Query Export Import (current) Operations Privileges More Console ascending descending Order: Debug SQL Execution order Time taken Order by: Group queries Some error occurred while getting SQL debug info. Options Set default Always expand query messages Show query history at start Show current browsing query Execute queries on Enter and insert new line with Shift+Enter. To make this permanent, view settings. Switch to dark theme Importing into the database "empty_db" Import has been successfully finished, 24 queries executed. (quick-db.sql) [ Back ]
+
+ops text  The phpMyAdmin configuration storage has been deactivated. Find out why.
+ Create new table
+Table name
+Number of columns
+ Rename database to
+New database name
+Adjust privileges 
+ Remove database
+Drop the database (DROP) 
+ Copy database to
+Database name
+Structure only
+Structure and data
+Data only
+CREATE DATABASE before copying
+Add DROP TABLE / DROP VIEW
+Add AUTO_INCREMENT value
+Add constraints
+Adjust privileges 
+Switch to copied database
+ Collation
+Collation
+binary
+Change all tables collations
+
+ | ShowDatabasesNavigationAsTree#ShowDatabasesNavigationAsTree, NavigationLinkWithMainPanel#NavigationLinkWithMainPanel, NavigationDisplayLogo#NavigationDisplayLogo, NavigationLogoLinkWindow#NavigationLogoLinkWindow, NavigationTreePointerEnable#NavigationTreePointerEnable, NavigationTreeEnableGrouping#NavigationTreeEnableGrouping, NavigationTreeEnableExpansion#NavigationTreeEnableExpansion, NavigationTreeShowTables#NavigationTreeShowTables, NavigationTreeShowViews#NavigationTreeShowViews, NavigationTreeShowFunctions#NavigationTreeShowFunctions, NavigationTreeShowProcedures#NavigationTreeShowProcedures, NavigationTreeShowEvents#NavigationTreeShowEvents, NavigationTreeAutoexpandSingleDb#NavigationTreeAutoexpandSingleDb, NavigationDisplayServers#NavigationDisplayServers, DisplayServersList#DisplayServersList, NavigationTreeDefaultTabTable#NavigationTreeDefaultTabTable, NavigationTreeDefaultTabTable2#NavigationTreeDefaultTabTable2
+ | 
+createTableMinimalForm | 
+rename_db_form | adjust_privileges#checkbox_adjust_privileges
+copy_db_form | create_database_before_copying#checkbox_create_database_before_copying, drop_if_exists#checkbox_drop, sql_auto_increment#checkbox_auto_increment, add_constraints#checkbox_constraints, adjust_privileges#checkbox_privileges, switch_to_new#checkbox_switch
+change_db_charset_form | db_collation#select_db_collation, change_all_tables_collations#checkbox_change_all_tables_collations, change_all_tables_columns_collations#checkbox_change_all_tables_columns_collations

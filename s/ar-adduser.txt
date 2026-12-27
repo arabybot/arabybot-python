@@ -1,0 +1,77 @@
+  Add user account
+بيانات الدخول
+اسم المستخدم:
+أي مستخدم
+استخدم حقل نص
+اسم المضيف:
+أي مزود
+محلي
+This host
+Use host table
+استخدم حقل نص
+كلمة المرور:
+No password
+استخدم حقل نص
+قوة:
+إعادة الكتابة:
+ 
+Authentication plugin
+ 
+Native MySQL authentication
+Unix Socket based authentication
+توليد كلمة مرور:
+Database for user account
+ Create database with same name and grant all privileges.
+ Grant all privileges on wildcard name (username\_%).
+
+صلاحيات عامة  تحقق من الكل
+
+ملاحظة: يتم التعبير عن أسماء امتيازات MySQL باللغة الإنجليزية.
+
+ بيانات
+ SELECT
+ INSERT
+ UPDATE
+ DELETE
+ FILE
+ بناء
+ CREATE
+ ALTER
+ INDEX
+ DROP
+ CREATE TEMPORARY TABLES
+ SHOW VIEW
+ CREATE ROUTINE
+ ALTER ROUTINE
+ EXECUTE
+ CREATE VIEW
+ EVENT
+ TRIGGER
+ إدارة
+ GRANT
+ SUPER
+ PROCESS
+ RELOAD
+ SHUTDOWN
+ SHOW DATABASES
+ LOCK TABLES
+ REFERENCES
+ REPLICATION CLIENT
+ REPLICATION SLAVE
+ CREATE USER
+حدود المصادر
+
+ملاحظة: تغيير هذه الخيارات للرقم 0 )صفر( يلغي الحد.
+
+MAX QUERIES PER HOUR 
+MAX UPDATES PER HOUR 
+MAX CONNECTIONS PER HOUR 
+MAX USER_CONNECTIONS 
+SSL
+ REQUIRE NONE
+ REQUIRE SSL
+ REQUIRE X509
+ SPECIFIED
+REQUIRE CIPHER 
+REQUIRE ISSUER 
+REQUIRE SUBJECT 
