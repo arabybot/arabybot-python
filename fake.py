@@ -12,4 +12,4 @@ class H(BaseHTTPRequestHandler):
         print(s.path,code,json.dumps(b),json.dumps(d,ensure_ascii=False),flush=True)
         o=json.dumps(b).encode(); s.send_response(code); s.send_header('Content-Type','application/json'); s.send_header('Content-Length',str(len(o))); s.end_headers(); s.wfile.write(o)
     def log_message(*a): pass
-h=HTTPServer(('0.0.0.0',443),H); c=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER); c.load_cert_chain('/tmp/t/c.pem','/tmp/t/k.pem'); h.socket=c.wrap_socket(h.socket,server_side=True); h.serve_forever()
+h=HTTPServer((sys.argv[2] if len(sys.argv)>2 else '0.0.0.0',443),H); c=ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER); c.load_cert_chain('/tmp/t/c.pem','/tmp/t/k.pem'); h.socket=c.wrap_socket(h.socket,server_side=True); h.serve_forever()
