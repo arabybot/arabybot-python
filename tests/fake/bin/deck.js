@@ -27,12 +27,11 @@ class Place {
   done() { this.#send('showOk'); }
   alert() { this.#send('showAlert'); }
   save(settings) { this.settings = settings; this.#send('setSettings', settings); }
-  tell(message) { this.#deck.send({ event: 'sendToPropertyInspector', action: this.action, context: this.context, payload: message }); }
 }
 
 /**
- * actions: { 'com.example.plugin.action': handler }. A handler may have: show, hide, change, press, turn, tap, ask; each gets the place.
- * show: it came on screen. change: its settings changed. press: key or dial pressed. turn: dial turned. tap: touch strip. ask: a message from the settings pane.
+ * actions: { 'com.example.plugin.action': handler }. A handler may have: show, hide, change, press, turn, tap; each gets the place.
+ * show: it came on screen. change: its settings changed. press: key or dial pressed. turn: dial turned. tap: touch strip.
  */
 export class Deck {
   #socket;
@@ -85,7 +84,7 @@ export class Deck {
     if (payload?.settings) place.settings = payload.settings;
     const [name, more] = {
       willAppear: ['show'], willDisappear: ['hide'], didReceiveSettings: ['change'], keyDown: ['press'], dialDown: ['press'],
-      dialRotate: ['turn', payload?.ticks], touchTap: ['tap', payload?.hold === true], sendToPlugin: ['ask', payload],
+      dialRotate: ['turn', payload?.ticks], touchTap: ['tap', payload?.hold === true],
     }[event] ?? [];
     if (event === 'willDisappear') this.places.delete(context);
     if (!name || !handler[name]) return;

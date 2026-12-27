@@ -66,7 +66,8 @@ function twoLines(words, look, y) {
 export function key(kind, name, answer, { warn = 30, now = Date.now(), place = '' } = {}) {
   const look = LOOKS[level(answer, warn, now)];
   const said = count(kind, answer, now);
-  const dot = name.lastIndexOf('.');
+  // co.uk and com.eg stay together
+  const dot = name.search(/\.(?:(?:com|net|org|co|gov|edu|ac)\.)?[^.]+$/);
   const parts = [`<rect width="144" height="144" fill="${look.back}"/>`];
   if (name) parts.push(line(short(name.slice(0, dot), 19, 126), { x: 72, y: 25, size: 21, room: 128, fill: look.ink }), line(short(name.slice(dot), 17, 126) + (place && `  ${place}`), { x: 72, y: 43, size: 16, room: 128, fill: look.soft, face: 'medium' }));
   if (said.words) parts.push(twoLines(said.words, look, name ? 88 : 72));
@@ -83,13 +84,14 @@ const bar = ({ ends }, now, room) => Math.max(0, Math.min(room, Math.round(left(
 export function strip(name, answer, { warn = 30, now = Date.now(), at = 1, all = 1 } = {}) {
   const look = LOOKS[level(answer, warn, now)];
   const said = count('domain', answer, now);
-  const parts = [`<rect width="200" height="100" fill="${look.back}"/>`, line(short(name || 'type your domains', 20, 172), { x: 14, y: 28, size: 20, room: 172, fill: look.ink, left: true })];
+  const which = all > 1 ? `${at}/${all}` : '', room = 172 - (which ? wide(which, 'medium') * 15 + 10 : 0);
+  const parts = [`<rect width="200" height="100" fill="${look.back}"/>`, line(short(name || 'type your domains', 20, room), { x: 14, y: 28, size: 20, room, fill: look.ink, left: true })];
   if (said.words) parts.push(name ? line(said.words, { x: 14, y: 65, size: 26, room: 172, fill: look.ink, left: true }) : '');
   else {
     const size = Math.min(46, 100 / wide(said.number, 'bold'));
     parts.push(line(said.number, { x: 13, y: 74, size, room: 100, fill: look.ink, left: true }), line(said.unit, { x: 20 + wide(said.number, 'bold') * size, y: 74, size: 17, room: 80, fill: look.soft, face: 'medium', left: true }));
     parts.push(`<rect x="14" y="86" width="172" height="5" rx="2.5" fill="${look.track}"/><rect x="14" y="86" width="${bar(answer, now, 172)}" height="5" rx="2.5" fill="${look.mark}"/>`);
   }
-  if (all > 1) { const text = `${at}/${all}`; parts.push(line(text, { x: 186 - wide(text, 'medium') * 15, y: 52, size: 15, room: 60, fill: look.soft, face: 'medium', left: true })); }
+  if (which) parts.push(line(which, { x: 186 - wide(which, 'medium') * 15, y: 27, size: 15, room: 60, fill: look.soft, face: 'medium', left: true }));
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100" width="200" height="100">${parts.join('')}</svg>`;
 }

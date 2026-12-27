@@ -1,6 +1,6 @@
 // ah-host.mjs: ArabyHost's plugin against the stand-in, with invented registries and sites
-import { host, is, sum } from './host.mjs';
-const ID = 'com.arabyhost.domain-expiry-watch', plugin = new URL('./fake-ah/bin/plugin.js', import.meta.url).pathname;
+import { fileURLToPath } from 'node:url'; import { host, is, sum } from './host.mjs';
+const ID = 'com.arabyhost.domain-expiry-watch', plugin = fileURLToPath(new URL('./fake-ah/bin/plugin.js', import.meta.url));
 let h = await host(plugin, ID, { memory: { 'domain old.com': { state: 'ok', ends: Date.now() + 200 * 86400000, registrar: 'R', name: 'old.com', at: Date.now() - 3600000 } } });
 const pic = async c => h.picture(await h.next(m => m.event === 'setImage' && m.context === c)), calm = '#062b30', warn = '#ffc24b', bad = '#ff8370', dim = '#1b2a2c';
 const last = c => h.picture(h.heard.filter(m => m.event === 'setImage' && m.context === c).at(-1)); const pause = ms => new Promise(go => setTimeout(go, ms));

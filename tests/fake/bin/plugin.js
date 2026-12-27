@@ -14,7 +14,7 @@ const Franco = createRequire(import.meta.url)('./franco.cjs');
 /** Franco to Arabic, with the word list read at the first press. */
 function franco(text) {
   if (!/[a-z]/i.test(text)) return null;
-  if (!Franco.ready()) Franco.load(readFileSync(new URL('./words.txt', import.meta.url), 'utf8').trimEnd());
+  if (!Franco.ready()) Franco.load(readFileSync(new URL('./words.txt', import.meta.url), 'utf8').replace(/\r/g, '').trimEnd());
   return Franco.convert(text);
 }
 
@@ -32,25 +32,22 @@ function amount(text, { money = 'EGP', frame = true, keep = false }) {
 const change = tool => ({
   show() { clipboard.warm(); },
   async press(place) {
-    let own = place.settings.work !== 'copied', text;
+    const own = place.settings.work !== 'copied';
     try {
-      text = await (own ? clipboard.copy() : clipboard.get());
+      const text = await (own ? clipboard.copy() : clipboard.get());
+      if (!text?.trim()) return refuse(place, 'There was no text.');
+      const made = tool(text, place.settings);
+      if (made === null) return refuse(place, 'This text has nothing for this key to change.');
+      await (own ? clipboard.paste(made) : clipboard.set(made));
+      place.done();
     } catch (wrong) {
       if (!(wrong instanceof Refused)) throw wrong;
-      if (wrong.why === 'nothing') return refuse(place, 'No text was selected.');
-      // The Mac has not allowed the presses yet. The copied text still works.
-      place.tell({ help: 'mac' });
-      deck.log(wrong);
-      own = false;
-      text = await clipboard.get();
+      refuse(place, wrong.why === 'mac' ? MAC : 'No text was selected.');
     }
-    if (!text?.trim()) return refuse(place, 'There was no text.');
-    const made = tool(text, place.settings);
-    if (made === null) return refuse(place, 'This text has nothing for this key to change.');
-    await (own ? clipboard.paste(made) : clipboard.set(made));
-    place.done();
   },
 });
+
+const MAC = 'macOS has not allowed Stream Deck to copy and paste yet: System Settings, Privacy & Security, Accessibility.';
 
 function refuse(place, why) {
   deck.log(why);
@@ -64,17 +61,13 @@ const date = {
   change: show,
   async press(place) {
     const text = write(today(place.settings.move), place.settings);
-    if (place.settings.after === 'copy') await clipboard.set(text);
-    else {
-      try {
-        await clipboard.paste(text);
-      } catch (wrong) {
-        if (!(wrong instanceof Refused)) throw wrong;
-        place.tell({ help: 'mac' });
-        deck.log(wrong);
-      }
+    try {
+      await (place.settings.after === 'copy' ? clipboard.set(text) : clipboard.paste(text));
+      place.done();
+    } catch (wrong) {
+      if (!(wrong instanceof Refused)) throw wrong;
+      refuse(place, `${MAC} The date is copied.`);
     }
-    place.done();
   },
 };
 

@@ -39,6 +39,10 @@ async function look(kind, name, now = false) {
   return asking.get(id);
 }
 
+// Somebody is typing: ask when the name has stood still for a moment, not about every half of it.
+const typing = new Map();
+const later = (place, go) => { clearTimeout(typing.get(place.context)); typing.set(place.context, setTimeout(() => { typing.delete(place.context); go(); }, 1200)); };
+
 const days = (place, usual) => { const set = Number(place.settings.warn ?? usual); return Number.isFinite(set) ? set : usual; };
 
 const single = (kind, usual) => {
@@ -48,7 +52,7 @@ const single = (kind, usual) => {
     draw,
     names: place => [name(place)],
     show(place) { draw(place); look(kind, name(place)); },
-    change(place) { draw(place); look(kind, name(place)); },
+    change(place) { draw(place); later(place, () => look(kind, name(place))); },
     async press(place) {
       if (!name(place)) return place.alert();
       if (place.settings.press === 'site') return deck.open(`https://${ascii(name(place))}/`);
@@ -76,7 +80,7 @@ const listed = {
   },
   names: place => list(place.settings.names).slice(0, 50),
   show(place) { this.draw(place); this.names(place).forEach(name => look('domain', name)); },
-  change(place) { this.show(place); },
+  change(place) { this.draw(place); later(place, () => this.names(place).forEach(name => look('domain', name))); },
   hide(place) { shown.delete(place.context); },
   turn(place, ticks) {
     const { names, at } = current(place);

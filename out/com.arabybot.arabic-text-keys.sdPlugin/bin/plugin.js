@@ -14,7 +14,7 @@ const Franco = createRequire(import.meta.url)('./franco.cjs');
 /** Franco to Arabic, with the word list read at the first press. */
 function franco(text) {
   if (!/[a-z]/i.test(text)) return null;
-  if (!Franco.ready()) Franco.load(readFileSync(new URL('./words.txt', import.meta.url), 'utf8').trimEnd());
+  if (!Franco.ready()) Franco.load(readFileSync(new URL('./words.txt', import.meta.url), 'utf8').replace(/\r/g, '').trimEnd());
   return Franco.convert(text);
 }
 
