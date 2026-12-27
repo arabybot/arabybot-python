@@ -1,0 +1,3 @@
+export O=$PWD/../out; mkdir -p $O/s; lsb_release -ds; dpkg -l | grep -i fuse | awk '{print $2,$3}'
+curl -sfLO https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-39/ImageMagick-7.1.2-39-x86_64.AppImage; mv ImageMagick*.AppImage magick; chmod +x magick; echo direct; ./magick -version | sed -n '1p;/Deleg/p'; ./magick -background white -font IBMPlexSansArabic-Regular.ttf -pointsize 40 label:'مرحبا بكم 125' $O/s/a.png; echo $?
+for i in ubuntu:24.04 debian:13; do echo "== $i"; docker run --rm -v $PWD:/w -w /w $i sh -c './magick -version 2>&1 | head -4; echo; ./magick --appimage-extract-and-run -version 2>&1 | head -3' 2>&1 | grep -vE 'Pull|Download|layer|Digest|Status|Unable to find'; done; ls -la $O/s; true
