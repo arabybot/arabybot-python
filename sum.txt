@@ -1,0 +1,58 @@
+e1a1976 2026-12-27
+applies 0
+== raqm im make 0
+FAIL: tests/cli-direction.tap 1 # label West: 308.624 (0.0257186)
+FAIL: tests/cli-direction.tap 2 # label Center: 308.624 (0.0257186)
+FAIL: tests/cli-direction.tap 3 # label East: 308.624 (0.0257186)
+FAIL: tests/cli-direction.tap 4 # label NorthEast: 308.624 (0.0257186)
+FAIL: tests/cli-direction.tap 5 # label SouthWest: 308.624 (0.0257186)
+FAIL: tests/cli-direction.tap 6 # label: 14x18 1, expected 68x18 1
+FAIL: tests/cli-direction.tap 7 # caption West: 308.624 (0.0257186)
+FAIL: tests/cli-direction.tap 8 # caption Center: 308.624 (0.0257186)
+FAIL: tests/cli-direction.tap 9 # caption East: 308.624 (0.0257186)
+FAIL: tests/cli-direction.tap 10 # caption NorthEast: 308.624 (0.0257186)
+FAIL: tests/cli-direction.tap 11 # caption SouthWest: 308.624 (0.0257186)
+FAIL: tests/cli-direction.tap 12 # caption: 14x18 1, expected 68x18 1
+== raqm im1 make 0
+PASS: tests/cli-direction.tap 1
+PASS: tests/cli-direction.tap 2
+PASS: tests/cli-direction.tap 3
+PASS: tests/cli-direction.tap 4
+PASS: tests/cli-direction.tap 5
+PASS: tests/cli-direction.tap 6
+PASS: tests/cli-direction.tap 7
+PASS: tests/cli-direction.tap 8
+PASS: tests/cli-direction.tap 9
+PASS: tests/cli-direction.tap 10
+PASS: tests/cli-direction.tap 11
+PASS: tests/cli-direction.tap 12
+== plain im make 0
+FAIL: tests/cli-direction.tap 1 # label West: 308.624 (0.0257186)
+FAIL: tests/cli-direction.tap 2 # label Center: 308.624 (0.0257186)
+FAIL: tests/cli-direction.tap 3 # label East: 308.624 (0.0257186)
+FAIL: tests/cli-direction.tap 4 # label NorthEast: 308.624 (0.0257186)
+FAIL: tests/cli-direction.tap 5 # label SouthWest: 308.624 (0.0257186)
+FAIL: tests/cli-direction.tap 6 # label: 14x18 1, expected 68x18 1
+FAIL: tests/cli-direction.tap 7 # caption West: 308.624 (0.0257186)
+FAIL: tests/cli-direction.tap 8 # caption Center: 308.624 (0.0257186)
+FAIL: tests/cli-direction.tap 9 # caption East: 308.624 (0.0257186)
+FAIL: tests/cli-direction.tap 10 # caption NorthEast: 308.624 (0.0257186)
+FAIL: tests/cli-direction.tap 11 # caption SouthWest: 308.624 (0.0257186)
+FAIL: tests/cli-direction.tap 12 # caption: 14x18 1, expected 68x18 1
+== plain im1 make 0
+PASS: tests/cli-direction.tap 1
+PASS: tests/cli-direction.tap 2
+PASS: tests/cli-direction.tap 3
+PASS: tests/cli-direction.tap 4
+PASS: tests/cli-direction.tap 5
+PASS: tests/cli-direction.tap 6
+PASS: tests/cli-direction.tap 7
+PASS: tests/cli-direction.tap 8
+PASS: tests/cli-direction.tap 9
+PASS: tests/cli-direction.tap 10
+PASS: tests/cli-direction.tap 11
+PASS: tests/cli-direction.tap 12
+all raqm-im1 0
+# TOTAL: 494 # PASS:  473 # SKIP:  21 # FAIL:  0 # ERROR: 0 
+all plain-im1 0
+# TOTAL: 494 # PASS:  473 # SKIP:  21 # FAIL:  0 # ERROR: 0 

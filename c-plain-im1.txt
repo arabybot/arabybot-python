@@ -1,0 +1,45 @@
+make  check-am
+make[1]: Entering directory '/home/runner/work/arabybot-python/arabybot-python/b-plain-im1'
+make  tests/validate tests/drawtest tests/wandtest tests/resize-filter-pixels tests/guided-filter 
+make[2]: Entering directory '/home/runner/work/arabybot-python/arabybot-python/b-plain-im1'
+  CC       tests/validate-validate.o
+  CCLD     tests/validate
+  CC       tests/drawtest-drawtest.o
+  CCLD     tests/drawtest
+  CC       tests/wandtest-wandtest.o
+  CCLD     tests/wandtest
+  CC       tests/resize_filter_pixels-resize-filter-pixels.o
+  CCLD     tests/resize-filter-pixels
+  CC       tests/guided_filter-guided-filter.o
+  CCLD     tests/guided-filter
+make[2]: Leaving directory '/home/runner/work/arabybot-python/arabybot-python/b-plain-im1'
+make  check-TESTS check-local
+make[2]: Entering directory '/home/runner/work/arabybot-python/arabybot-python/b-plain-im1'
+make[3]: Entering directory '/home/runner/work/arabybot-python/arabybot-python/b-plain-im1'
+PASS: tests/cli-direction.tap 1
+PASS: tests/cli-direction.tap 2
+PASS: tests/cli-direction.tap 3
+PASS: tests/cli-direction.tap 4
+PASS: tests/cli-direction.tap 5
+PASS: tests/cli-direction.tap 6
+PASS: tests/cli-direction.tap 7
+PASS: tests/cli-direction.tap 8
+PASS: tests/cli-direction.tap 9
+PASS: tests/cli-direction.tap 10
+PASS: tests/cli-direction.tap 11
+PASS: tests/cli-direction.tap 12
+============================================================================
+Testsuite summary for ImageMagick 7.1.2-40
+============================================================================
+# TOTAL: 12
+# PASS:  12
+# SKIP:  0
+# XFAIL: 0
+# FAIL:  0
+# XPASS: 0
+# ERROR: 0
+============================================================================
+make[3]: Leaving directory '/home/runner/work/arabybot-python/arabybot-python/b-plain-im1'
+make[2]: Nothing to be done for 'check-local'.
+make[2]: Leaving directory '/home/runner/work/arabybot-python/arabybot-python/b-plain-im1'
+make[1]: Leaving directory '/home/runner/work/arabybot-python/arabybot-python/b-plain-im1'

@@ -1,0 +1,53 @@
+make  check-am
+make[1]: Entering directory '/home/runner/work/arabybot-python/arabybot-python/b-plain-im'
+make  tests/validate tests/drawtest tests/wandtest tests/resize-filter-pixels tests/guided-filter 
+make[2]: Entering directory '/home/runner/work/arabybot-python/arabybot-python/b-plain-im'
+  CC       tests/validate-validate.o
+  CCLD     tests/validate
+  CC       tests/drawtest-drawtest.o
+  CCLD     tests/drawtest
+  CC       tests/wandtest-wandtest.o
+  CCLD     tests/wandtest
+  CC       tests/resize_filter_pixels-resize-filter-pixels.o
+  CCLD     tests/resize-filter-pixels
+  CC       tests/guided_filter-guided-filter.o
+  CCLD     tests/guided-filter
+make[2]: Leaving directory '/home/runner/work/arabybot-python/arabybot-python/b-plain-im'
+make  check-TESTS check-local
+make[2]: Entering directory '/home/runner/work/arabybot-python/arabybot-python/b-plain-im'
+make[3]: Entering directory '/home/runner/work/arabybot-python/arabybot-python/b-plain-im'
+FAIL: tests/cli-direction.tap 1 # label West: 308.624 (0.0257186)
+FAIL: tests/cli-direction.tap 2 # label Center: 308.624 (0.0257186)
+FAIL: tests/cli-direction.tap 3 # label East: 308.624 (0.0257186)
+FAIL: tests/cli-direction.tap 4 # label NorthEast: 308.624 (0.0257186)
+FAIL: tests/cli-direction.tap 5 # label SouthWest: 308.624 (0.0257186)
+FAIL: tests/cli-direction.tap 6 # label: 14x18 1, expected 68x18 1
+FAIL: tests/cli-direction.tap 7 # caption West: 308.624 (0.0257186)
+FAIL: tests/cli-direction.tap 8 # caption Center: 308.624 (0.0257186)
+FAIL: tests/cli-direction.tap 9 # caption East: 308.624 (0.0257186)
+FAIL: tests/cli-direction.tap 10 # caption NorthEast: 308.624 (0.0257186)
+FAIL: tests/cli-direction.tap 11 # caption SouthWest: 308.624 (0.0257186)
+FAIL: tests/cli-direction.tap 12 # caption: 14x18 1, expected 68x18 1
+============================================================================
+Testsuite summary for ImageMagick 7.1.2-40
+============================================================================
+# TOTAL: 12
+# PASS:  0
+# SKIP:  0
+# XFAIL: 0
+# FAIL:  12
+# XPASS: 0
+# ERROR: 0
+============================================================================
+See ./test-suite.log for debugging.
+Some test(s) failed.  Please report this to https://github.com/ImageMagick/ImageMagick/issues,
+together with the test-suite.log file (gzipped) and your system
+information.  Thanks.
+============================================================================
+make[3]: *** [Makefile:12909: test-suite.log] Error 1
+make[3]: Leaving directory '/home/runner/work/arabybot-python/arabybot-python/b-plain-im'
+make[2]: *** [Makefile:13044: check-TESTS] Error 2
+make[2]: Leaving directory '/home/runner/work/arabybot-python/arabybot-python/b-plain-im'
+make[1]: *** [Makefile:13268: check-am] Error 2
+make[1]: Leaving directory '/home/runner/work/arabybot-python/arabybot-python/b-plain-im'
+make: *** [Makefile:13270: check] Error 2

@@ -1,0 +1,522 @@
+make  check-am
+make[1]: Entering directory '/home/runner/work/arabybot-python/arabybot-python/b-plain-im1'
+make  tests/validate tests/drawtest tests/wandtest tests/resize-filter-pixels tests/guided-filter 
+make[2]: Entering directory '/home/runner/work/arabybot-python/arabybot-python/b-plain-im1'
+make[2]: 'tests/validate' is up to date.
+make[2]: 'tests/drawtest' is up to date.
+make[2]: 'tests/wandtest' is up to date.
+make[2]: 'tests/resize-filter-pixels' is up to date.
+make[2]: 'tests/guided-filter' is up to date.
+make[2]: Leaving directory '/home/runner/work/arabybot-python/arabybot-python/b-plain-im1'
+make  check-TESTS check-local
+make[2]: Entering directory '/home/runner/work/arabybot-python/arabybot-python/b-plain-im1'
+make[3]: Entering directory '/home/runner/work/arabybot-python/arabybot-python/b-plain-im1'
+PASS: tests/cli-ase.tap 1
+PASS: tests/cli-alpha-export.tap 1
+PASS: tests/cli-alpha-export.tap 2
+PASS: tests/cli-alpha-export.tap 3
+PASS: tests/cli-alpha-export.tap 4
+PASS: tests/cli-alpha-export.tap 5
+PASS: tests/cli-alpha-export.tap 6
+PASS: tests/cli-alpha-export.tap 7
+PASS: tests/cli-alpha-export.tap 8
+PASS: tests/cli-alpha-export.tap 9
+PASS: tests/cli-alpha-export.tap 10
+PASS: tests/cli-alpha-export.tap 11
+PASS: tests/cli-alpha-export.tap 12
+PASS: tests/cli-alpha-export.tap 13
+PASS: tests/cli-alpha-export.tap 14
+PASS: tests/cli-alpha-export.tap 15
+PASS: tests/cli-alpha-export.tap 16
+PASS: tests/cli-alpha-export.tap 17
+PASS: tests/cli-alpha-export.tap 18
+PASS: tests/cli-alpha-export.tap 19
+PASS: tests/cli-alpha-export.tap 20
+PASS: tests/cli-alpha-export.tap 21
+PASS: tests/cli-alpha-export.tap 22
+PASS: tests/cli-alpha-export.tap 23
+PASS: tests/cli-alpha-export.tap 24
+PASS: tests/cli-alpha-export.tap 25
+PASS: tests/cli-alpha-export.tap 26
+PASS: tests/cli-alpha-export.tap 27
+PASS: tests/cli-alpha-export.tap 28
+PASS: tests/cli-alpha-export.tap 29
+PASS: tests/cli-alpha-export.tap 30
+PASS: tests/cli-alpha-export.tap 31
+PASS: tests/cli-alpha-export.tap 32
+PASS: tests/cli-alpha-export.tap 33
+PASS: tests/cli-alpha-export.tap 34
+PASS: tests/cli-alpha-export.tap 35
+PASS: tests/cli-alpha-export.tap 36
+PASS: tests/cli-alpha-export.tap 37
+PASS: tests/cli-alpha-export.tap 38
+PASS: tests/cli-alpha-export.tap 39
+PASS: tests/cli-alpha-export.tap 40
+PASS: tests/cli-alpha-export.tap 41
+PASS: tests/cli-alpha-export.tap 42
+PASS: tests/cli-alpha-export.tap 43
+PASS: tests/cli-alpha-export.tap 44
+PASS: tests/cli-alpha-export.tap 45
+PASS: tests/cli-alpha-export.tap 46
+PASS: tests/cli-alpha-export.tap 47
+PASS: tests/cli-alpha-export.tap 48
+PASS: tests/cli-alpha-export.tap 49
+PASS: tests/cli-alpha-export.tap 50
+PASS: tests/cli-bgr.tap 1
+PASS: tests/cli-bgr.tap 2
+PASS: tests/cli-bgr.tap 3
+PASS: tests/cli-bgr.tap 4
+PASS: tests/cli-bgr.tap 5
+PASS: tests/cli-bgr.tap 6
+PASS: tests/cli-bgr.tap 7
+PASS: tests/cli-bgr.tap 8
+PASS: tests/cli-bgr.tap 9
+PASS: tests/cli-bgr.tap 10
+PASS: tests/cli-bgr.tap 11
+PASS: tests/cli-bgr.tap 12
+PASS: tests/cli-bgr.tap 13
+PASS: tests/cli-bgr.tap 14
+PASS: tests/cli-bgr.tap 15
+PASS: tests/cli-bgr.tap 16
+PASS: tests/cli-bmp.tap 1
+PASS: tests/cli-bmp.tap 2
+PASS: tests/cli-bmp.tap 3
+PASS: tests/cli-bmp.tap 4
+PASS: tests/cli-bmp.tap 5
+PASS: tests/cli-bmp.tap 6
+PASS: tests/cli-colors.tap 1
+PASS: tests/cli-colors.tap 2
+PASS: tests/cli-colors.tap 3
+PASS: tests/cli-colors.tap 4
+PASS: tests/cli-colors.tap 5
+PASS: tests/cli-colors.tap 6
+PASS: tests/cli-colors.tap 7
+PASS: tests/cli-colors.tap 8
+PASS: tests/cli-colorspace.tap 1
+PASS: tests/cli-colorspace.tap 2
+PASS: tests/cli-colorspace.tap 3
+PASS: tests/cli-colorspace.tap 4
+PASS: tests/cli-colorspace.tap 5
+PASS: tests/cli-colorspace.tap 6
+PASS: tests/cli-colorspace.tap 7
+PASS: tests/cli-colorspace.tap 8
+PASS: tests/cli-colorspace.tap 9
+PASS: tests/cli-colorspace.tap 10
+PASS: tests/cli-colorspace.tap 11
+PASS: tests/cli-colorspace.tap 12
+PASS: tests/cli-colorspace.tap 13
+PASS: tests/cli-colorspace.tap 14
+PASS: tests/cli-colorspace.tap 15
+PASS: tests/cli-colorspace.tap 16
+PASS: tests/cli-colorspace.tap 17
+PASS: tests/cli-colorspace.tap 18
+PASS: tests/cli-colorspace.tap 19
+PASS: tests/cli-colorspace.tap 20
+PASS: tests/cli-colorspace.tap 21
+PASS: tests/cli-colorspace.tap 22
+PASS: tests/cli-colorspace.tap 23
+PASS: tests/cli-colorspace.tap 24
+PASS: tests/cli-colorspace.tap 25
+PASS: tests/cli-colorspace.tap 26
+PASS: tests/cli-colorspace.tap 27
+PASS: tests/cli-colorspace.tap 28
+PASS: tests/cli-compose-formulas.tap 1
+PASS: tests/cli-compose-formulas.tap 2
+PASS: tests/cli-compose-formulas.tap 3
+PASS: tests/cli-direction.tap 1
+PASS: tests/cli-direction.tap 2
+PASS: tests/cli-direction.tap 3
+PASS: tests/cli-direction.tap 4
+PASS: tests/cli-direction.tap 5
+PASS: tests/cli-direction.tap 6
+PASS: tests/cli-direction.tap 7
+PASS: tests/cli-direction.tap 8
+PASS: tests/cli-direction.tap 9
+PASS: tests/cli-direction.tap 10
+PASS: tests/cli-direction.tap 11
+PASS: tests/cli-direction.tap 12
+PASS: tests/cli-distort.tap 1
+SKIP: tests/cli-djvu.tap - DJVU decoder or timeout unavailable
+PASS: tests/cli-dpx.tap 1
+PASS: tests/cli-dpx.tap 2
+PASS: tests/cli-dpx.tap 3
+PASS: tests/cli-dpx.tap 4
+PASS: tests/cli-dpx.tap 5
+PASS: tests/cli-dpx.tap 6
+PASS: tests/cli-dpx.tap 7
+PASS: tests/cli-dpx.tap 8
+PASS: tests/cli-dpx.tap 9
+PASS: tests/cli-dpx.tap 10
+PASS: tests/cli-encoder-stream.tap 1 - a gzip file gets the image
+PASS: tests/cli-encoder-stream.tap 2 - a bzip2 file gets the image
+PASS: tests/cli-encoder-stream.tap 3 - a pipe gets the image
+PASS: tests/cli-encoder-stream.tap 4 - each image gets its own bzip2 file
+PASS: tests/cli-encoder-stream.tap 5 - the title of a document is the name of its file
+SKIP: tests/cli-exif.tap - JPEG coder unavailable
+PASS: tests/cli-exif-color.tap 1 - Gamma is read as the reciprocal of the EXIF exponent
+PASS: tests/cli-exif-color.tap 2 - WhitePoint and PrimaryChromaticities are read
+PASS: tests/cli-exif-color.tap 3 - EXIF:Gamma can still be read after it is applied
+PASS: tests/cli-exif-color.tap 4 - exif:sync-image=false leaves the gamma alone
+PASS: tests/cli-exif-color.tap 5 - Gamma with a 32-bit denominator
+PASS: tests/cli-exif-color.tap 6 - WhitePoint with 32-bit denominators
+PASS: tests/cli-exif-color.tap 7 - out of range Gamma is ignored
+PASS: tests/cli-exif-color.tap 8 - zero denominator and short PrimaryChromaticities are ignored
+PASS: tests/cli-exif-color.tap 9 - negative Gamma is ignored
+PASS: tests/cli-exif-color.tap 10 - long WhitePoint and out of bounds PrimaryChromaticities ignored
+PASS: tests/cli-exif-color.tap 11 - Gamma is updated when the image is saved
+PASS: tests/cli-exif-color.tap 12 - WhitePoint and PrimaryChromaticities are saved
+PASS: tests/cli-exif-color.tap 13 - unexpected Gamma and WhitePoint types are preserved
+SKIP: tests/cli-exr.tap - EXR coder unsupported
+PASS: tests/cli-fx.tap 1
+PASS: tests/cli-fx.tap 2
+PASS: tests/cli-fx.tap 3
+PASS: tests/cli-fx.tap 4
+PASS: tests/cli-fx.tap 5
+PASS: tests/cli-fx.tap 6
+PASS: tests/cli-fx.tap 7
+PASS: tests/cli-fx.tap 8
+PASS: tests/cli-fx.tap 9
+PASS: tests/cli-fx.tap 10
+PASS: tests/cli-fx.tap 11
+PASS: tests/cli-fx.tap 12
+PASS: tests/cli-fx.tap 13
+PASS: tests/cli-fx.tap 14
+PASS: tests/cli-gif.tap 1
+PASS: tests/cli-gif.tap 2
+PASS: tests/cli-gif.tap 3
+PASS: tests/cli-gzip.tap 1 - gzip-compressed images decode
+PASS: tests/cli-gzip.tap 2 - a GIMP image saved as .xcf.gz decodes
+SKIP: tests/cli-gzip.tap 3 - gzip-compressed documents decode # SKIP Ghostscript unavailable
+PASS: tests/cli-gzip.tap 4 - the pages keep the name, the size, and the date of the gzip file
+PASS: tests/cli-gzip.tap 5 - a gzip-compressed image decodes from standard input
+PASS: tests/cli-gray.tap 1
+PASS: tests/cli-gray.tap 2
+PASS: tests/cli-gray.tap 3
+PASS: tests/cli-gray.tap 4
+PASS: tests/cli-gray.tap 5
+PASS: tests/cli-gray.tap 6
+PASS: tests/cli-hdr.tap 1
+PASS: tests/cli-hdr.tap 2
+PASS: tests/cli-hdr.tap 3
+PASS: tests/cli-hdr.tap 4
+PASS: tests/cli-hdr.tap 5
+PASS: tests/cli-hdr.tap 6
+PASS: tests/cli-hdr.tap 7
+PASS: tests/cli-hdr.tap 8
+PASS: tests/cli-hdr.tap 9
+PASS: tests/cli-hdr.tap 10
+SKIP: tests/cli-heic.tap - AVIF coder unavailable
+PASS: tests/cli-icon.tap 1
+PASS: tests/cli-icon.tap 2
+PASS: tests/cli-icon.tap 3
+PASS: tests/cli-icon.tap 4
+SKIP: tests/cli-jpeg.tap - JPEG coder unavailable
+PASS: tests/cli-mogrify.tap 1
+PASS: tests/cli-mogrify.tap 2
+PASS: tests/cli-mogrify.tap 3
+PASS: tests/cli-mogrify.tap 4
+PASS: tests/cli-mogrify.tap 5
+PASS: tests/cli-mogrify.tap 6
+PASS: tests/cli-morphology.tap 1
+PASS: tests/cli-morphology.tap 2
+PASS: tests/cli-morphology.tap 3
+PASS: tests/cli-morphology.tap 4
+PASS: tests/cli-morphology.tap 5
+PASS: tests/cli-morphology.tap 6
+PASS: tests/cli-morphology.tap 7
+PASS: tests/cli-morphology.tap 8
+PASS: tests/cli-miff.tap 1
+PASS: tests/cli-miff.tap 2
+PASS: tests/cli-miff.tap 3
+PASS: tests/cli-miff.tap 4
+PASS: tests/cli-palm.tap 1
+PASS: tests/cli-palm.tap 2
+PASS: tests/cli-palm.tap 3
+PASS: tests/cli-palm.tap 4
+PASS: tests/cli-palm.tap 5
+PASS: tests/cli-palm.tap 6
+PASS: tests/cli-palm.tap 7
+PASS: tests/cli-palm.tap 8
+PASS: tests/cli-pam.tap 1
+PASS: tests/cli-pam.tap 2
+PASS: tests/cli-pam.tap 3
+PASS: tests/cli-pcx.tap 1
+PASS: tests/cli-pcx.tap 2
+PASS: tests/cli-pcx.tap 3
+PASS: tests/cli-pdb.tap 1
+PASS: tests/cli-pdb.tap 2
+PASS: tests/cli-pdb.tap 3
+PASS: tests/cli-pdb.tap 4
+PASS: tests/cli-pdb.tap 5
+PASS: tests/cli-pdb.tap 6
+PASS: tests/cli-pdb.tap 7
+PASS: tests/cli-pdb.tap 8
+PASS: tests/cli-pict.tap 1
+PASS: tests/cli-pict.tap 2
+PASS: tests/cli-pict.tap 3
+PASS: tests/cli-pict.tap 4
+PASS: tests/cli-pict.tap 5
+PASS: tests/cli-pict.tap 6
+PASS: tests/cli-pict.tap 7
+PASS: tests/cli-pict.tap 8
+PASS: tests/cli-pict.tap 9
+PASS: tests/cli-pict.tap 10
+PASS: tests/cli-pict.tap 11
+PASS: tests/cli-pict.tap 12
+PASS: tests/cli-pict.tap 13
+PASS: tests/cli-pipe.tap 1
+PASS: tests/cli-pipe.tap 2
+PASS: tests/cli-pipe.tap 3
+PASS: tests/cli-pipe.tap 4
+PASS: tests/cli-pipe.tap 5
+PASS: tests/cli-pipe.tap 6
+PASS: tests/cli-pipe.tap 7
+PASS: tests/cli-pipe.tap 8
+PASS: tests/cli-pipe.tap 9
+PASS: tests/cli-pnm.tap 1
+PASS: tests/cli-pnm.tap 2
+PASS: tests/cli-pnm.tap 3
+PASS: tests/cli-pnm.tap 4
+PASS: tests/cli-pnm.tap 5
+PASS: tests/cli-pnm.tap 6
+PASS: tests/cli-pnm.tap 7
+PASS: tests/cli-pnm.tap 8
+PASS: tests/cli-png.tap 1
+PASS: tests/cli-png.tap 2
+PASS: tests/cli-png.tap 3
+PASS: tests/cli-png.tap 4
+PASS: tests/cli-png.tap 5 - compressed iTXt
+SKIP: tests/cli-png.tap 6 - APNG variable delays # SKIP FFmpeg APNG muxer or ffprobe unavailable
+SKIP: tests/cli-png.tap 7 - APNG equal delays # SKIP FFmpeg APNG muxer or ffprobe unavailable
+PASS: tests/cli-policy.tap 1
+PASS: tests/cli-policy.tap 2
+PASS: tests/cli-policy.tap 3
+PASS: tests/cli-policy.tap 4 - user policy cannot grant delegate rights
+PASS: tests/cli-policy.tap 5 - user policy cannot grant coder rights
+PASS: tests/cli-policy.tap 6 - user policy cannot grant path rights
+PASS: tests/cli-policy.tap 7 - user policy cannot raise a limit
+PASS: tests/cli-policy.tap 8 - empty value cannot lift a limit
+PASS: tests/cli-policy.tap 9 - missing value cannot lift a limit
+PASS: tests/cli-policy.tap 10 - user policy can lower a limit
+PASS: tests/cli-policy.tap 11 - lowered limit is otherwise usable
+PASS: tests/cli-policy.tap 12 - user policy can deny rights
+PASS: tests/cli-policy.tap 13 - last match wins within the user policy
+PASS: tests/cli-policy.tap 14 - included policy is enforced
+PASS: tests/cli-policy.tap 15 - included policy denies only what it names
+PASS: tests/cli-policy.tap 16 - policy included by absolute path is enforced
+PASS: tests/cli-policy.tap 17 - nested include is relative to the including file
+PASS: tests/cli-policy.tap 18 - user policy cannot grant rights with an include
+PASS: tests/cli-policy.tap 19 - missing include fails closed
+PASS: tests/cli-policy.tap 20 - recursive include fails closed
+PASS: tests/cli-policy.tap 21 - missing include in the user policy fails closed
+PASS: tests/cli-property.tap 1
+PASS: tests/cli-property.tap 2
+PASS: tests/cli-property.tap 3
+SKIP: tests/cli-ps.tap 1 - a page keeps its first row and its last column # SKIP Ghostscript or PNG unavailable
+SKIP: tests/cli-ps.tap 2 - the size of a page depends on the density # SKIP Ghostscript or PNG unavailable
+SKIP: tests/cli-ps.tap 3 - a page has the requested size # SKIP Ghostscript or PNG unavailable
+SKIP: tests/cli-ps.tap 4 - a page has the size to fit in # SKIP Ghostscript or PNG unavailable
+PASS: tests/cli-ps.tap 5 - the bounding box of a document contains all of its pages
+PASS: tests/cli-psd.tap 1
+PASS: tests/cli-psd.tap 2
+PASS: tests/cli-psd.tap 3
+PASS: tests/cli-psd.tap 4
+PASS: tests/cli-psd.tap 5
+PASS: tests/cli-psd.tap 6
+PASS: tests/cli-psd.tap 7
+PASS: tests/cli-psd.tap 8
+PASS: tests/cli-psd.tap 9
+PASS: tests/cli-psd.tap 10
+PASS: tests/cli-psd.tap 11
+PASS: tests/cli-psd.tap 12
+PASS: tests/cli-psd.tap 13
+PASS: tests/cli-psd.tap 14
+PASS: tests/cli-psd.tap 15
+PASS: tests/cli-psd.tap 16
+PASS: tests/cli-psd.tap 17
+PASS: tests/cli-psd.tap 18
+PASS: tests/cli-psd.tap 19
+PASS: tests/cli-psd.tap 20
+PASS: tests/cli-psd.tap 21
+PASS: tests/cli-psd.tap 22
+PASS: tests/cli-psd.tap 23
+PASS: tests/cli-psd.tap 24
+PASS: tests/cli-psd.tap 25
+PASS: tests/cli-psd.tap 26
+PASS: tests/cli-reader-blob-size.tap 1 - Farbfeld impossible dimensions rejected before pixel cache
+PASS: tests/cli-reader-blob-size.tap 2 - FL32 RGBA impossible dimensions rejected before pixel cache
+PASS: tests/cli-reader-blob-size.tap 3 - FL32 multispectral impossible dimensions rejected before pixel cache
+PASS: tests/cli-reader-blob-size.tap 4 - VIPS impossible dimensions rejected before pixel cache
+PASS: tests/cli-reader-blob-size.tap 5 - QOI sRGB impossible dimensions rejected before pixel cache
+PASS: tests/cli-reader-blob-size.tap 6 - QOI linear impossible dimensions rejected before pixel cache
+PASS: tests/cli-reader-blob-size.tap 7 - HDR impossible dimensions rejected before pixel cache
+PASS: tests/cli-reader-blob-size.tap 8 - ART impossible dimensions rejected before pixel cache
+PASS: tests/cli-reader-blob-size.tap 9 - MONO impossible dimensions rejected before pixel cache
+PASS: tests/cli-reader-blob-size.tap 10 - DDS uncompressed impossible dimensions rejected before pixel cache
+PASS: tests/cli-reader-blob-size.tap 11 - DDS DXT1 impossible dimensions rejected before pixel cache
+PASS: tests/cli-reader-blob-size.tap 12 - valid disk round-trips for all 8 formats
+PASS: tests/cli-reader-blob-size.tap 13 - stdin and fd:0 pipe streaming work
+PASS: tests/cli-reader-blob-size.tap 14 - bzip2-compressed Farbfeld file decodes cleanly
+PASS: tests/cli-reader-blob-size.tap 15 - HDR metadata and non-default primaries preserved on decode and ping
+PASS: tests/cli-reader-blob-size.tap 16 - QOI linear metadata preserved on decode and ping
+PASS: tests/cli-reader-blob-size.tap 17 - multispectral FL32 decodes and pings cleanly
+PASS: tests/cli-reader-blob-size.tap 18 - PALM impossible dimensions rejected before pixel cache
+PASS: tests/cli-reader-blob-size.tap 19 - PALM RLE impossible dimensions rejected before pixel cache
+PASS: tests/cli-reader-blob-size.tap 20 - PALM scanline impossible dimensions rejected before pixel cache
+PASS: tests/cli-reader-blob-size.tap 21 - DPX impossible dimensions rejected before pixel cache
+PASS: tests/cli-reader-blob-size.tap 22 - PALM decodes all compressions and pings cleanly
+PASS: tests/cli-reader-blob-size.tap 23 - DPX decodes and pings cleanly
+PASS: tests/cli-reader-blob-size.tap 24 - CUT impossible dimensions rejected before pixel cache
+PASS: tests/cli-reader-blob-size.tap 25 - XBM impossible dimensions rejected before pixel cache
+PASS: tests/cli-reader-blob-size.tap 26 - XPM impossible dimensions rejected before pixel cache
+PASS: tests/cli-reader-blob-size.tap 27 - CUT, XBM, and XPM decode and ping cleanly
+PASS: tests/cli-reader-blob-size.tap 28 - SGI verbatim impossible dimensions rejected before pixel cache
+PASS: tests/cli-reader-blob-size.tap 29 - PCX impossible dimensions rejected before pixel cache
+PASS: tests/cli-reader-blob-size.tap 30 - RLA impossible dimensions rejected before pixel cache
+PASS: tests/cli-reader-blob-size.tap 31 - SGI verbatim and RLE files decode cleanly
+PASS: tests/cli-reader-blob-size.tap 32 - PCX files decode cleanly
+PASS: tests/cli-reader-blob-size.tap 33 - RLA decodes and pings cleanly
+PASS: tests/cli-reader-blob-size.tap 34 - images decode from a pipe
+PASS: tests/cli-reader-blob-size.tap 35 - gzip-compressed images decode
+PASS: tests/cli-reader-size-overflows.tap 1 - SCT 64-bit separations product overflow
+PASS: tests/cli-reader-size-overflows.tap 2 - valid CMYK SCT decode and ping
+PASS: tests/cli-reader-size-overflows.tap 3 - SUN 64-bit depth product overflow
+PASS: tests/cli-reader-size-overflows.tap 4 - SUN uncompressed bounds rejected before pixel cache
+PASS: tests/cli-reader-size-overflows.tap 5 - SUN RLE bounds rejected before pixel cache
+PASS: tests/cli-reader-size-overflows.tap 6 - valid SUN uncompressed and RT_ENCODED RLE decode
+PASS: tests/cli-reader-size-overflows.tap 7 - IPL 32-bit z*time product overflow
+PASS: tests/cli-reader-size-overflows.tap 8 - IPL channels and time extent check
+PASS: tests/cli-reader-size-overflows.tap 9 - valid multi-scene IPL round-trip
+PASS: tests/cli-svg.tap 1
+PASS: tests/cli-svg.tap 2
+PASS: tests/cli-svg.tap 3
+PASS: tests/cli-svg.tap 4
+PASS: tests/cli-svg.tap 5
+PASS: tests/cli-svg.tap 6
+PASS: tests/cli-svg.tap 7
+PASS: tests/cli-svg.tap 8
+PASS: tests/cli-svg.tap 9
+SKIP: tests/cli-svg.tap 10 # SKIP RSVG coder 2.52 or newer unavailable
+PASS: tests/cli-svg.tap 11
+PASS: tests/cli-svg.tap 12
+PASS: tests/cli-svg.tap 13
+PASS: tests/cli-svg.tap 14
+PASS: tests/cli-retinex.tap 1
+PASS: tests/cli-retinex.tap 2
+PASS: tests/cli-retinex.tap 3
+PASS: tests/cli-retinex.tap 4
+PASS: tests/cli-retinex.tap 5
+PASS: tests/cli-retinex.tap 6
+PASS: tests/cli-retinex.tap 7
+PASS: tests/cli-retinex.tap 8
+PASS: tests/cli-retinex.tap 9
+PASS: tests/cli-retinex.tap 10
+PASS: tests/cli-retinex.tap 11
+PASS: tests/cli-retinex.tap 12
+PASS: tests/cli-retinex.tap 13
+PASS: tests/cli-retinex.tap 14
+PASS: tests/cli-retinex.tap 15
+PASS: tests/cli-retinex.tap 16
+PASS: tests/cli-retinex.tap 17
+PASS: tests/cli-retinex.tap 18
+PASS: tests/cli-retinex.tap 19
+PASS: tests/cli-retinex.tap 20
+PASS: tests/cli-retinex.tap 21
+PASS: tests/cli-retinex.tap 22
+PASS: tests/cli-retinex.tap 23
+PASS: tests/cli-retinex.tap 24
+PASS: tests/cli-rla.tap 1
+PASS: tests/cli-similarity.tap 1
+PASS: tests/cli-similarity.tap 2
+PASS: tests/cli-similarity.tap 3
+PASS: tests/cli-similarity.tap 4
+PASS: tests/cli-sixel.tap 1
+PASS: tests/cli-statistic.tap 1
+PASS: tests/cli-statistic.tap 2
+PASS: tests/cli-statistic.tap 3
+PASS: tests/cli-statistic.tap 4
+PASS: tests/cli-sun.tap 1
+PASS: tests/cli-sun.tap 2
+PASS: tests/cli-sun.tap 3
+PASS: tests/cli-sun.tap 4
+PASS: tests/cli-sun.tap 5
+PASS: tests/cli-sun.tap 6
+PASS: tests/cli-sun.tap 7
+PASS: tests/cli-sun.tap 8
+PASS: tests/cli-sun.tap 9
+PASS: tests/cli-sun.tap 10
+PASS: tests/cli-sun.tap 11
+PASS: tests/cli-sun.tap 12
+PASS: tests/cli-sun.tap 13
+PASS: tests/cli-sun.tap 14
+PASS: tests/cli-sun.tap 15
+PASS: tests/cli-sun.tap 16
+PASS: tests/cli-sun.tap 17
+SKIP: tests/cli-tiff.tap - TIFF coder unavailable
+SKIP: tests/cli-uhdr.tap - UHDR coder unavailable
+SKIP: tests/cli-uhdr-encoder.tap - JPEG or UHDR coder unavailable
+SKIP: tests/cli-uhdr-resize-filter.tap - JPEG or UHDR coder unavailable
+SKIP: tests/cli-webp-animation.tap - animated WebP unsupported
+SKIP: tests/cli-webp.tap - WebP coder unsupported
+PASS: tests/cli-xcf.tap 1
+PASS: tests/cli-xcf.tap 2
+PASS: tests/cli-xcf.tap 3
+PASS: tests/cli-xcf.tap 4
+PASS: tests/cli-xcf.tap 5
+PASS: tests/cli-xmp.tap 1 - slash in skipped attribute
+PASS: tests/cli-xmp.tap 2 - single quoted delimiters in skipped attribute
+PASS: tests/cli-xmp.tap 3 - greater than in skipped attribute
+PASS: tests/cli-xmp.tap 4 - slash in skipped RDF attribute
+PASS: tests/cli-xmp.tap 5 - greater than in skipped opening tag
+PASS: tests/cli-xmp.tap 6 - quoted slash outside skipped container
+PASS: tests/cli-xmp.tap 7 - unterminated quoted attribute
+PASS: tests/cli-xmp.tap 8 - missing tag terminator
+SKIP: tests/cli-video.tap - ffmpeg unavailable
+PASS: tests/validate-colorspace.tap 1
+PASS: tests/validate-compare.tap 1
+PASS: tests/validate-composite.tap 1
+PASS: tests/validate-convert.tap 1
+PASS: tests/validate-formats-disk.tap 1
+PASS: tests/validate-formats-map.tap 1
+PASS: tests/validate-formats-memory.tap 1
+PASS: tests/validate-identify.tap 1
+PASS: tests/validate-import.tap 1
+PASS: tests/validate-magick.tap 1
+PASS: tests/validate-montage.tap 1
+PASS: tests/validate-stream.tap 1
+PASS: tests/drawtest.tap 1
+PASS: tests/guided-filter.tap 1 - identity as epsilon -> 0
+PASS: tests/guided-filter.tap 2 - explicit color guide equal to input is near identity
+PASS: tests/guided-filter.tap 3 - flat region noise is reduced 4x or more
+PASS: tests/guided-filter.tap 4 - noise in the flats of a step is reduced
+PASS: tests/guided-filter.tap 5 - step edge is preserved (better than a blur)
+PASS: tests/guided-filter.tap 6 - constant image is unchanged (with subsampling)
+PASS: tests/guided-filter.tap 7 - fast guided filter (s=2) approximates the exact filter
+PASS: tests/guided-filter.tap 8 - -channel R filters red only
+PASS: tests/guided-filter.tap 9 - mismatched guide size is rejected
+PASS: tests/guided-filter.tap 10 - gray guide image smooths the input
+PASS: tests/guided-filter.tap 11 - color guidance mode with subsampling
+PASS: tests/guided-filter.tap 12 - alpha is filtered and hidden colors do not bleed
+PASS: tests/guided-filter.tap 13 - MagickGuidedFilterImage self-guided
+PASS: tests/guided-filter.tap 14 - MagickGuidedFilterImage with a guide wand
+PASS: tests/guided-filter.tap 15 - -guided-filter identity as epsilon -> 0
+PASS: tests/guided-filter.tap 16 - -guided-filter subsampling syntax
+PASS: tests/guided-filter.tap 17 - -define guided-filter:guide size mismatch is rejected
+PASS: tests/guided-filter.tap 18 - mogrify and convert accept -guided-filter
+SKIP: tests/resize-filter-pixels.tap - Q16 non-HDRI build required
+PASS: tests/wandtest.tap 1
+============================================================================
+Testsuite summary for ImageMagick 7.1.2-40
+============================================================================
+# TOTAL: 494
+# PASS:  473
+# SKIP:  21
+# XFAIL: 0
+# FAIL:  0
+# XPASS: 0
+# ERROR: 0
+============================================================================
+make[3]: Leaving directory '/home/runner/work/arabybot-python/arabybot-python/b-plain-im1'
+make[2]: Nothing to be done for 'check-local'.
+make[2]: Leaving directory '/home/runner/work/arabybot-python/arabybot-python/b-plain-im1'
+make[1]: Leaving directory '/home/runner/work/arabybot-python/arabybot-python/b-plain-im1'
