@@ -1,0 +1,180 @@
+== sbolint araby-pixel-font
+Unable to find image 'aclemons/sbo-maintainer-tools:0.9.11' locally
+0.9.11: Pulling from aclemons/sbo-maintainer-tools
+7f151dc3b24e: Pulling fs layer
+d027b23aebda: Pulling fs layer
+3e7c6ab67366: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+44136fa355b3: Already exists
+4f4fb700ef54: Already exists
+5631ef881a94: Download complete
+d027b23aebda: Download complete
+3e7c6ab67366: Download complete
+3e7c6ab67366: Pull complete
+d027b23aebda: Pull complete
+4f4fb700ef54: Pull complete
+7f151dc3b24e: Download complete
+7f151dc3b24e: Pull complete
+Digest: sha256:ffe91b452c35307c67f42d14541002d274af8586cc5143855fd3d697ec0a4a1b
+Status: Downloaded newer image for aclemons/sbo-maintainer-tools:0.9.11
+sbolint: araby-pixel-font checks out OK
+exit 0
+== sbolint rack-kufi-font
+sbolint: rack-kufi-font checks out OK
+exit 0
+Unable to find image 'aclemons/slackware:15.0-full' locally
+15.0-full: Pulling from aclemons/slackware
+129eba5e7f8d: Pulling fs layer
+4eb63730e94e: Pulling fs layer
+da1a37aa65a3: Pulling fs layer
+da1a37aa65a3: Download complete
+44136fa355b3: Already exists
+33bfd2419ce9: Download complete
+129eba5e7f8d: Download complete
+da1a37aa65a3: Pull complete
+129eba5e7f8d: Pull complete
+4eb63730e94e: Download complete
+4eb63730e94e: Pull complete
+Digest: sha256:be6e72762a62c113e20ba227c7b2644bf29a4ad87d2a1791acaec720ab10058a
+Status: Downloaded newer image for aclemons/slackware:15.0-full
+Slackware 15.0
+######## araby-pixel-font
+ArabyPixel-1.000.zip: OK
+build exit 0
+drwxr-xr-x root/root         0 2026-12-27 18:32 ./
+drwxr-xr-x root/root         0 2026-12-27 18:32 install/
+-rw-r--r-- root/root       194 2026-12-27 18:32 install/doinst.sh
+-rw-r--r-- root/root      1053 2026-12-27 18:32 install/slack-desc
+drwxr-xr-x root/root         0 2026-12-27 18:32 usr/
+drwxr-xr-x root/root         0 2026-12-27 18:32 usr/doc/
+drwxr-xr-x root/root         0 2026-12-27 18:32 usr/doc/araby-pixel-font-1.000/
+-rw-r--r-- root/root      4350 2026-12-27 18:32 usr/doc/araby-pixel-font-1.000/OFL.txt
+-rw-r--r-- root/root      2377 2026-12-27 18:32 usr/doc/araby-pixel-font-1.000/araby-pixel-font.SlackBuild
+-rw-r--r-- root/root       537 2026-12-27 18:32 usr/doc/araby-pixel-font-1.000/readme.txt
+drwxr-xr-x root/root         0 2026-12-27 18:32 usr/share/
+drwxr-xr-x root/root         0 2026-12-27 18:32 usr/share/fonts/
+drwxr-xr-x root/root         0 2026-12-27 18:32 usr/share/fonts/TTF/
+-rw-r--r-- root/root     42144 2026-12-27 18:32 usr/share/fonts/TTF/ArabyPixel-Regular.ttf
+Verifying package araby-pixel-font-1.000-noarch-1_SBo.tgz.
+Installing package araby-pixel-font-1.000-noarch-1_SBo.tgz:
+PACKAGE DESCRIPTION:
+# araby-pixel-font (Arabic and Latin pixel typeface)
+#
+# Araby Pixel is a pixel typeface for Arabic and Latin, drawn on one
+# grid. The Arabic letters join in all their forms, lam-alef is a letter
+# of its own, and vowel marks are placed by the font. Made for game
+# menus, chat screens and small displays.
+#
+# Homepage: https://arabybot.com/tools/arabic-pixel-font?lang=en
+#
+Executing install script for araby-pixel-font-1.000-noarch-1_SBo.tgz.
+Package araby-pixel-font-1.000-noarch-1_SBo.tgz installed.
+/usr/share/fonts/TTF/ArabyPixel-Regular.ttf: Araby Pixel:style=Regular
+ArabyPixel-Regular.ttf -misc-araby pixel-medium-r-normal--0-0-0-0-p-0-iso10646-1
+ArabyPixel-Regular.ttf -misc-araby pixel-medium-r-normal--0-0-0-0-p-0-iso8859-1
+ArabyPixel-Regular.ttf -misc-araby pixel-medium-r-normal--0-0-0-0-p-0-iso8859-15
+######## rack-kufi-font
+RackKufi-1.000.zip: OK
+build exit 0
+drwxr-xr-x root/root         0 2026-12-27 18:32 ./
+drwxr-xr-x root/root         0 2026-12-27 18:32 install/
+-rw-r--r-- root/root       194 2026-12-27 18:32 install/doinst.sh
+-rw-r--r-- root/root      1048 2026-12-27 18:32 install/slack-desc
+drwxr-xr-x root/root         0 2026-12-27 18:32 usr/
+drwxr-xr-x root/root         0 2026-12-27 18:32 usr/doc/
+drwxr-xr-x root/root         0 2026-12-27 18:32 usr/doc/rack-kufi-font-1.000/
+-rw-r--r-- root/root      4352 2026-12-27 18:32 usr/doc/rack-kufi-font-1.000/OFL.txt
+-rw-r--r-- root/root      2368 2026-12-27 18:32 usr/doc/rack-kufi-font-1.000/rack-kufi-font.SlackBuild
+-rw-r--r-- root/root       507 2026-12-27 18:32 usr/doc/rack-kufi-font-1.000/readme.txt
+drwxr-xr-x root/root         0 2026-12-27 18:32 usr/share/
+drwxr-xr-x root/root         0 2026-12-27 18:32 usr/share/fonts/
+drwxr-xr-x root/root         0 2026-12-27 18:32 usr/share/fonts/TTF/
+-rw-r--r-- root/root     52068 2026-12-27 18:32 usr/share/fonts/TTF/RackKufi-Regular.ttf
+Verifying package rack-kufi-font-1.000-noarch-1_SBo.tgz.
+Installing package rack-kufi-font-1.000-noarch-1_SBo.tgz:
+PACKAGE DESCRIPTION:
+# rack-kufi-font (heavy square Kufi for Arabic and Latin)
+#
+# Rack Kufi is a heavy square Kufi typeface for Arabic, with a Latin of
+# the same build. Every stroke and every gap is two cells of one grid.
+# The letters join in all their forms and vowel marks are placed by the
+# font. Made for headlines, logos, posters and large numbers.
+#
+# Homepage: https://arabyhost.com/en/tools/kufi-text/
+#
+Executing install script for rack-kufi-font-1.000-noarch-1_SBo.tgz.
+Package rack-kufi-font-1.000-noarch-1_SBo.tgz installed.
+/usr/share/fonts/TTF/RackKufi-Regular.ttf: Rack Kufi:style=Regular
+/usr/share/fonts/TTF/ArabyPixel-Regular.ttf: Araby Pixel:style=Regular
+ArabyPixel-Regular.ttf -misc-araby pixel-medium-r-normal--0-0-0-0-p-0-iso10646-1
+ArabyPixel-Regular.ttf -misc-araby pixel-medium-r-normal--0-0-0-0-p-0-iso8859-1
+ArabyPixel-Regular.ttf -misc-araby pixel-medium-r-normal--0-0-0-0-p-0-iso8859-15
+/usr/bin/pango-view
+/usr/bin/hb-view
+/usr/bin/convert
+ap 0
+rk 0
+0
+== sbopkglint
+Using tests from /usr/share/sbo-maintainer-tools/sbopkglint.d
+Exploding /out/araby-pixel-font-1.000-noarch-1_SBo.tgz to /tmp/SBo/sbopkglint.Nnf7BK ...OK
+Running pre-doinst test...OK
+Installing /out/araby-pixel-font-1.000-noarch-1_SBo.tgz to /tmp/SBo/sbopkglint.Nnf7BK ...OK
+Running test: 05-basic-sanity...OK
+Running test: 10-docs...OK
+Running test: 15-noarch...OK
+Running test: 20-arch...OK
+Running test: 25-lafiles...OK
+Running test: 30-manpages...OK
+Running test: 35-desktop...OK
+Running test: 40-newconfig...OK
+Running test: 45-doinst...OK
+Running test: 50-icons...OK
+Running test: 60-usr_info...OK
+Running test: 65-python...OK
+Running test: 70-tmp_path...OK
+Running test: 75-static_libs...OK
+Running test: 85-perl...OK
+Running test: 90-terminfo...OK
+Running test: 95-pkgconfig...OK
+=== araby-pixel-font-1.000-noarch-1_SBo.tgz: All tests passed
+/out/araby-pixel-font-1.000-noarch-1_SBo.tgz exit 0
+Using tests from /usr/share/sbo-maintainer-tools/sbopkglint.d
+Exploding /out/rack-kufi-font-1.000-noarch-1_SBo.tgz to /tmp/SBo/sbopkglint.5Scz2Z ...OK
+Running pre-doinst test...OK
+Installing /out/rack-kufi-font-1.000-noarch-1_SBo.tgz to /tmp/SBo/sbopkglint.5Scz2Z ...OK
+Running test: 05-basic-sanity...OK
+Running test: 10-docs...OK
+Running test: 15-noarch...OK
+Running test: 20-arch...OK
+Running test: 25-lafiles...OK
+Running test: 30-manpages...OK
+Running test: 35-desktop...OK
+Running test: 40-newconfig...OK
+Running test: 45-doinst...OK
+Running test: 50-icons...OK
+Running test: 60-usr_info...OK
+Running test: 65-python...OK
+Running test: 70-tmp_path...OK
+Running test: 75-static_libs...OK
+Running test: 85-perl...OK
+Running test: 90-terminfo...OK
+Running test: 95-pkgconfig...OK
+=== rack-kufi-font-1.000-noarch-1_SBo.tgz: All tests passed
+/out/rack-kufi-font-1.000-noarch-1_SBo.tgz exit 0
+error: unexpected argument '-3' found
+
+  tip: to pass '-3' as a value, use '-- -3'
+
+Usage: tail [OPTION]... [FILE]...
+
+For more information, try '--help'.
+total 72
+drwxr-xr-x 2 runner runner  4096 Dec 27 18:32 .
+drwxr-xr-x 3 runner runner  4096 Dec 27 18:28 ..
+-rw-r--r-- 1 runner root     859 Dec 27 18:32 ap.png
+-rw-r--r-- 1 runner root   18742 Dec 27 18:32 araby-pixel-font-1.000-noarch-1_SBo.tgz
+-rw-r--r-- 1 runner root    1243 Dec 27 18:32 araby-pixel-font-build.log
+-rw-r--r-- 1 runner root   20927 Dec 27 18:32 rack-kufi-font-1.000-noarch-1_SBo.tgz
+-rw-r--r-- 1 runner root    1221 Dec 27 18:32 rack-kufi-font-build.log
+-rw-r--r-- 1 runner root    6636 Dec 27 18:32 rk.png
