@@ -1,0 +1,23 @@
+== plain extras
+INFO: This is taking longer than usual. You might need to provide the dependency resolver with stricter constraints to reduce runtime. See https://pip.pypa.io/warnings/backtracking for guidance. If you want to abort this run, press Ctrl + C.
+WARNING: reportlab 4.3.1 does not provide the extra 'bidi'
+Would install chardet-7.8.0 pillow-13.0.0 reportlab-4.3.1
+== with --only 5.2.0
+ERROR: Could not find a version that satisfies the requirement rlbidi; extra == "bidi" (from reportlab[bidi]) (from versions: none)
+ERROR: No matching distribution found for rlbidi; extra == "bidi"
+== shaping extra
+Would install charset-normalizer-3.5.3 pillow-13.0.0 reportlab-5.2.0 uharfbuzz-0.57.0
+ runner 431116 Dec 27 20:55 a.ttf
+ runner 599548 Dec 27 20:55 c.ttf
+ runner 247336 Dec 27 20:55 n.ttf
+reportlab 5.2.0
+w/IBMPlexSansArabic-Regular.ttf isolated/joined forms missing: [] lam-alef True
+n.ttf isolated/joined forms missing: [] lam-alef True
+a.ttf isolated/joined forms missing: [] lam-alef True
+c.ttf isolated/joined forms missing: ['0xfe8d', '0xfe8f', '0xfe93', '0xfe95', '0xfe99', '0xfe9d', '0xfea1', '0xfea5'] lam-alef True
+r2-amiri-1.png
+r2-amiri.pdf
+r2-naskh-1.png
+r2-naskh.pdf
+r2-plex-1.png
+r2-plex.pdf
