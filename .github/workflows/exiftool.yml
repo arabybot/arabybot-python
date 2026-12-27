@@ -1,0 +1,26 @@
+name: ExifTool settings
+
+on:
+  push:
+    paths: ["exiftool/**", ".github/workflows/exiftool.yml"]
+  pull_request:
+    paths: ["exiftool/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libimage-exiftool-perl
+      - if: runner.os == 'Windows'
+        run: choco install exiftool -y --no-progress
+      - shell: bash
+        run: bash exiftool/tests/test.sh
