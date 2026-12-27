@@ -34,7 +34,7 @@ try {
   await save(); await page.getByText('This is not a secret key').waitFor();
   assert.equal(await page.locator('#input-server').isVisible(), false); await page.selectOption('#input-service', 'cap'); await page.fill('#input-server', 'cap.test');
   await save(); await page.getByText('This is not an address').waitFor(); assert.equal(await page.locator('#input-server').isVisible(), true); await shot(page, 'cap-admin');
-  await page.selectOption('#input-service', 'turnstile'); await page.fill('#input-server', ''); ok('wrong keys and a wrong address are not saved');
+  await page.fill('#input-server', ''); await page.selectOption('#input-service', 'turnstile'); ok('wrong keys and a wrong address are not saved');
   await page.fill(field('key'), '1x00000000000000000000AA'); await page.fill(field('secret'), '1x0000000000000000000000000000000AA');
   if (four) await page.check('#input-status'); else await page.selectOption('#input-status', '1');
   await save(); await page.locator('.alert-success').first().waitFor();
