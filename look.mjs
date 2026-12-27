@@ -144,9 +144,9 @@ await step('pictures', async () => {
   await page.goto(B + '/settings/domain-expiry'); const names = page.locator('textarea[name=names]'); await names.waitFor(); await page.waitForTimeout(1500);
   await names.fill('wikipedia.org\nw3.org\nmozilla.org\narchive.org\nbadssl.com'); await page.getByRole('button', { name: 'Save', exact: true }).click();
   await page.locator('table').getByText('archive.org').waitFor(); await page.waitForTimeout(6000); await shot('doc-settings');
-  await page.goto(B); await page.locator('table').getByText('archive.org').waitFor(); await page.waitForTimeout(2500); await card('doc-home');
+  await page.goto(B); await page.locator('table').getByText('w3.org').waitFor(); await page.waitForTimeout(2500); await card('doc-home');
   await speak('ar'); await page.evaluate(() => { localStorage.setItem('strapi-admin-language', JSON.stringify('ar')); document.cookie = 'strapi-admin-language=ar; path=/'; });
-  await page.goto(B); await page.locator('table').getByText('archive.org').waitFor(); await page.waitForTimeout(2500); await card('doc-home-ar');
+  await page.goto(B); await page.locator('table').getByText('w3.org').waitFor(); await page.waitForTimeout(2500); await card('doc-home-ar');
   say(true, 'pictures for the README');
 });
 const count = new Map(); for (const t of noise) count.set(t, (count.get(t) ?? 0) + 1);
