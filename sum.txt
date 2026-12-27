@@ -1,0 +1,244 @@
+== tidy 15:11:17
+go: downloading github.com/go-openapi/swag/stringutils v0.29.2
+go: downloading github.com/go-openapi/swag/typeutils v0.29.3
+go: downloading github.com/go-openapi/swag/yamlutils v0.29.3
+go: downloading github.com/andybalholm/brotli v1.2.8
+go: downloading github.com/go-openapi/swag/pools v0.29.3
+== go test 15:11:22
+?   	gitlab.com/arabyhost/grafana-domain-expiry/pkg	[no test files]
+ok  	gitlab.com/arabyhost/grafana-domain-expiry/pkg/certificate	1.066s
+ok  	gitlab.com/arabyhost/grafana-domain-expiry/pkg/plugin	1.248s
+ok  	gitlab.com/arabyhost/grafana-domain-expiry/pkg/registry	2.161s
+== golangci 15:12:54
+0 issues.
+== npm 15:13:01
+npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated glob@13.0.7: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+
+added 1087 packages in 12s
+== typecheck 15:13:13
+
+> grafana-domain-expiry@1.0.0 typecheck
+> tsc --noEmit
+
+== prettier 15:13:15
+ .github/workflows/tests.yml |  4 ++--
+ trial-shots.mjs             | 47 +++++++++++++++++++++++++++++++++------------
+ 2 files changed, 37 insertions(+), 14 deletions(-)
+== lint 15:13:16
+
+> grafana-domain-expiry@1.0.0 lint
+> eslint --cache .
+
+== jest 15:13:20
+
+> grafana-domain-expiry@1.0.0 test:ci
+> jest --passWithNoTests --maxWorkers 4 --forceExit
+
+PASS src/components/editors.test.tsx
+  ConfigEditor
+    ✓ shows and saves the list of names (40 ms)
+    ✓ saves the hours as a number (8 ms)
+  QueryEditor
+    ✓ starts with both checks in a table (28 ms)
+    ✓ asks again after a choice (14 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       4 passed, 4 total
+Snapshots:   0 total
+Time:        1.747 s
+Ran all test suites.
+Force exiting Jest: Have you considered using `--detectOpenHandles` to detect async operations that kept running after all tests finished?
+== build 15:13:22
+asset [1m[32mdashboards/domains.json[39m[22m 5.62 KiB [1m[32m[emitted][39m[22m [from: dashboards/domains.json] [1m[32m[copied][39m[22m
+asset [1m[32mplugin.json[39m[22m 2.16 KiB [1m[32m[emitted][39m[22m [from: plugin.json] [1m[32m[copied][39m[22m
+orphan modules 10.6 KiB [1m[33m[orphan][39m[22m 5 modules
+runtime modules 850 bytes 5 modules
+built modules 11.2 KiB [1m[33m[built][39m[22m
+  modules by path [1mexternal "@grafana/[39m[22m 126 bytes
+    [1mexternal "@grafana/data"[39m[22m 42 bytes [1m[33m[built][39m[22m [1m[33m[code generated][39m[22m
+    [1mexternal "@grafana/ui"[39m[22m 42 bytes [1m[33m[built][39m[22m [1m[33m[code generated][39m[22m
+    [1mexternal "@grafana/runtime"[39m[22m 42 bytes [1m[33m[built][39m[22m [1m[33m[code generated][39m[22m
+  [1m./module.ts + 5 modules[39m[22m 11 KiB [1m[33m[built][39m[22m [1m[33m[code generated][39m[22m
+  [1mexternal "module"[39m[22m 42 bytes [1m[33m[built][39m[22m [1m[33m[code generated][39m[22m
+  [1mexternal "react"[39m[22m 42 bytes [1m[33m[built][39m[22m [1m[33m[code generated][39m[22m
+
+[1m[33mWARNING[39m[22m[WARN_WEBPACK_ASSETS_OVER_SIZE_LIMIT] in [1masset size limit: The following asset(s) exceed the recommended size limit (244 KiB).
+This can impact web performance.
+Assets: 
+  img/dashboard.png (421 KiB)
+  img/query.png (348 KiB)
+  img/settings.png (258 KiB)[39m[22m
+
+[1m[33mWARNING[39m[22m[WARN_WEBPACK_NO_ASYNC_CHUNKS] in [1mwebpack performance recommendations: 
+You can limit the size of your bundles by using import() or require.ensure to lazy load some parts of your application.
+For more info visit https://webpack.js.org/guides/code-splitting/[39m[22m
+
+webpack 5.114.4 compiled with [1m[33m2 warnings[39m[22m in 375 ms
+== mage 15:13:25
+Running target: BuildAll
+Running dependency: github.com/grafana/grafana-plugin-sdk-go/build.Build.LinuxARM-fm
+Running dependency: github.com/grafana/grafana-plugin-sdk-go/build.Build.Darwin-fm
+Running dependency: github.com/grafana/grafana-plugin-sdk-go/build.Build.Linux-fm
+Running dependency: github.com/grafana/grafana-plugin-sdk-go/build.Build.DarwinARM64-fm
+Running dependency: github.com/grafana/grafana-plugin-sdk-go/build.Build.Windows-fm
+Running dependency: github.com/grafana/grafana-plugin-sdk-go/build.Build.LinuxARM64-fm
+total 157084
+drwxr-xr-x  4 runner runner     4096 Dec 27 15:16 .
+drwxr-xr-x 11 runner runner     4096 Dec 27 15:13 ..
+-rw-r--r--  1 runner runner      261 Dec 27 15:13 CHANGELOG.md
+-rw-r--r--  1 runner runner    11338 Dec 27 15:13 LICENSE
+-rw-r--r--  1 runner runner     5919 Dec 27 15:13 README.md
+drwxr-xr-x  2 runner runner     4096 Dec 27 15:13 dashboards
+-rwxr-xr-x  1 runner runner     1061 Dec 27 15:16 go_plugin_build_manifest
+-rwxr-xr-x  1 runner runner 28039552 Dec 27 15:16 gpx_domain_expiry_darwin_amd64
+-rwxr-xr-x  1 runner runner 26278818 Dec 27 15:16 gpx_domain_expiry_darwin_arm64
+-rwxr-xr-x  1 runner runner 27226272 Dec 27 15:14 gpx_domain_expiry_linux_amd64
+-rwxr-xr-x  1 runner runner 25886880 Dec 27 15:16 gpx_domain_expiry_linux_arm
+-rwxr-xr-x  1 runner runner 25362592 Dec 27 15:16 gpx_domain_expiry_linux_arm64
+-rwxr-xr-x  1 runner runner 27969536 Dec 27 15:16 gpx_domain_expiry_windows_amd64.exe
+drwxr-xr-x  2 runner runner     4096 Dec 27 15:13 img
+-rw-r--r--  1 runner runner     6678 Dec 27 15:13 module.js
+-rw-r--r--  1 runner runner    14204 Dec 27 15:13 module.js.map
+-rw-r--r--  1 runner runner     2207 Dec 27 15:13 plugin.json
+== e2e 15:16:09
+== Grafana 12.4.18 15:16:42
+
+Running 5 tests using 2 workers
+
+[1/5] [auth] › node_modules/@grafana/plugin-e2e/dist/auth/auth.setup.js:5:7 › authenticate
+[2/5] [chromium] › tests/plugin.spec.ts:5:1 › the settings are saved and tested
+[3/5] [chromium] › tests/plugin.spec.ts:12:1 › a wrong name in the settings is reported
+[chromium] › tests/plugin.spec.ts:5:1 › the settings are saved and tested
+@grafana/plugin-e2e: using vendored selectors for Grafana 12.4.18.
+
+[chromium] › tests/plugin.spec.ts:12:1 › a wrong name in the settings is reported
+@grafana/plugin-e2e: using vendored selectors for Grafana 12.4.18.
+
+[4/5] [chromium] › tests/plugin.spec.ts:19:1 › a table shows the domain and the certificate
+[5/5] [chromium] › tests/plugin.spec.ts:29:1 › the sample dashboard has no errors
+  5 passed (8.8s)
+{"name":"A domain or a certificate ends within 14 days","state":"inactive","health":"ok","lastError":null,"alerts":[]}
+arabyhost-domainexpiry-datasource  | logger=plugins.signature t=2026-12-27T15:16:41.953013825Z level=warn msg="Plugin is unsigned" id=arabyhost-domainexpiry-datasource err="plugin is unsigned: could not find a MANIFEST.txt"
+arabyhost-domainexpiry-datasource  | logger=plugin.signature.validator t=2026-12-27T15:16:41.95304999Z level=warn msg="Permitting unsigned plugin. This is not recommended" pluginId=arabyhost-domainexpiry-datasource
+arabyhost-domainexpiry-datasource  | logger=secret-migrator t=2026-12-27T15:16:42.013691628Z level=warn msg="Skipping migration: Already executed, but not recorded in migration log" id="drop my_row_id and add primary key with columns namespace,name,version to table secret_encrypted_value if my_row_i
+arabyhost-domainexpiry-datasource  | logger=resource-migrator t=2026-12-27T15:16:42.070175244Z level=warn msg="Skipping migration: Already executed, but not recorded in migration log" id="drop my_row_id and add primary key with columns group,resource to table resource_version if my_row_id exists (au
+arabyhost-domainexpiry-datasource  | logger=storage.unified.migrations t=2026-12-27T15:16:42.086529286Z level=warn msg="Failed to check if migration exists" migration=folders-dashboards error="failed to check migration existence: SQL logic error: no such table: unifiedstorage_migration_log (1)"
+arabyhost-domainexpiry-datasource  | logger=storage.unified.migrations t=2026-12-27T15:16:42.086680474Z level=warn msg="Failed to check if migration exists" migration=folders-dashboards error="failed to check migration existence: SQL logic error: no such table: unifiedstorage_migration_log (1)"
+arabyhost-domainexpiry-datasource  | logger=provisioning.plugins t=2026-12-27T15:16:42.648242791Z level=error msg="Failed to read plugin provisioning files from directory" path=/etc/grafana/provisioning/plugins error="open /etc/grafana/provisioning/plugins: no such file or directory"
+arabyhost-domainexpiry-datasource  | logger=resource-client-auth-interceptor t=2026-12-27T15:16:50.002445707Z level=warn msg="calling resource store as the service without id token or marking it as the service identity" subject=:0 uid=:0
+== Grafana 13.4.1 15:18:24
+
+Running 5 tests using 2 workers
+
+[1/5] [auth] › node_modules/@grafana/plugin-e2e/dist/auth/auth.setup.js:5:7 › authenticate
+[2/5] [chromium] › tests/plugin.spec.ts:12:1 › a wrong name in the settings is reported
+[3/5] [chromium] › tests/plugin.spec.ts:5:1 › the settings are saved and tested
+[chromium] › tests/plugin.spec.ts:12:1 › a wrong name in the settings is reported
+@grafana/plugin-e2e: using runtime selectors from http://localhost:3000/public/build/e2e-selectors.json.
+
+[chromium] › tests/plugin.spec.ts:5:1 › the settings are saved and tested
+@grafana/plugin-e2e: using runtime selectors from http://localhost:3000/public/build/e2e-selectors.json.
+
+[4/5] [chromium] › tests/plugin.spec.ts:19:1 › a table shows the domain and the certificate
+[5/5] [chromium] › tests/plugin.spec.ts:29:1 › the sample dashboard has no errors
+  5 passed (12.3s)
+{"name":"A domain or a certificate ends within 14 days","state":"inactive","health":"ok","lastError":null,"alerts":[]}
+arabyhost-domainexpiry-datasource  | logger=migrator t=2026-12-27T15:18:21.133051113Z level=warn msg="Skipping migration: Already executed, but not recorded in migration log" id="drop my_row_id and add primary key to file table if my_row_id exists (auto-generated mysql column)"
+arabyhost-domainexpiry-datasource  | logger=migrator t=2026-12-27T15:18:21.139860803Z level=warn msg="Skipping migration: Already executed, but not recorded in migration log" id="drop my_row_id and add primary key to file_meta table if my_row_id exists (auto-generated mysql column)"
+arabyhost-domainexpiry-datasource  | logger=migrator t=2026-12-27T15:18:21.298507716Z level=warn msg="Skipping migration: Already executed, but not recorded in migration log" id="drop my_row_id and add primary key with columns snapshot_uid,resource_type,partition_number to table cloud_migration_snap
+arabyhost-domainexpiry-datasource  | logger=secret-migrator t=2026-12-27T15:18:21.51365296Z level=warn msg="Skipping migration: Already executed, but not recorded in migration log" id="drop my_row_id and add primary key with columns namespace,name,version to table secret_encrypted_value if my_row_id
+arabyhost-domainexpiry-datasource  | logger=plugins.signature t=2026-12-27T15:18:21.576131321Z level=warn msg="Plugin is unsigned" id=arabyhost-domainexpiry-datasource err="plugin is unsigned: could not find a MANIFEST.txt"
+arabyhost-domainexpiry-datasource  | logger=plugin.signature.validator t=2026-12-27T15:18:21.576159664Z level=warn msg="Permitting unsigned plugin. This is not recommended" pluginId=arabyhost-domainexpiry-datasource
+arabyhost-domainexpiry-datasource  | logger=resource-migrator t=2026-12-27T15:18:22.617565141Z level=warn msg="Skipping migration: Already executed, but not recorded in migration log" id="drop my_row_id and add primary key with columns group,resource to table resource_version if my_row_id exists (au
+arabyhost-domainexpiry-datasource  | logger=provisioning.plugins t=2026-12-27T15:18:23.376880789Z level=error msg="Failed to read plugin provisioning files from directory" path=/etc/grafana/provisioning/plugins error="open /etc/grafana/provisioning/plugins: no such file or directory"
+== zip 15:19:48
+-rw-r--r-- 1 runner runner 56743403 Dec 27 15:19 /home/runner/work/arabybot-python/arabybot-python/../out/arabyhost-domainexpiry-datasource-1.0.0.zip
+Archive:  /home/runner/work/arabybot-python/arabybot-python/../out/arabyhost-domainexpiry-datasource-1.0.0.zip
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+        0  2026-12-27 15:19   arabyhost-domainexpiry-datasource/
+ 26278818  2026-12-27 15:19   arabyhost-domainexpiry-datasource/gpx_domain_expiry_darwin_arm64
+ 27226272  2026-12-27 15:19   arabyhost-domainexpiry-datasource/gpx_domain_expiry_linux_amd64
+     5919  2026-12-27 15:19   arabyhost-domainexpiry-datasource/README.md
+     1061  2026-12-27 15:19   arabyhost-domainexpiry-datasource/go_plugin_build_manifest
+        0  2026-12-27 15:19   arabyhost-domainexpiry-datasource/img/
+   431379  2026-12-27 15:19   arabyhost-domainexpiry-datasource/img/dashboard.png
+      604  2026-12-27 15:19   arabyhost-domainexpiry-datasource/img/logo.svg
+   264006  2026-12-27 15:19   arabyhost-domainexpiry-datasource/img/settings.png
+   356785  2026-12-27 15:19   arabyhost-domainexpiry-datasource/img/query.png
+      261  2026-12-27 15:19   arabyhost-domainexpiry-datasource/CHANGELOG.md
+    14204  2026-12-27 15:19   arabyhost-domainexpiry-datasource/module.js.map
+     6678  2026-12-27 15:19   arabyhost-domainexpiry-datasource/module.js
+ 27969536  2026-12-27 15:19   arabyhost-domainexpiry-datasource/gpx_domain_expiry_windows_amd64.exe
+ 25886880  2026-12-27 15:19   arabyhost-domainexpiry-datasource/gpx_domain_expiry_linux_arm
+ 28039552  2026-12-27 15:19   arabyhost-domainexpiry-datasource/gpx_domain_expiry_darwin_amd64
+        0  2026-12-27 15:19   arabyhost-domainexpiry-datasource/dashboards/
+     5756  2026-12-27 15:19   arabyhost-domainexpiry-datasource/dashboards/domains.json
+     2207  2026-12-27 15:19   arabyhost-domainexpiry-datasource/plugin.json
+ 25362592  2026-12-27 15:19   arabyhost-domainexpiry-datasource/gpx_domain_expiry_linux_arm64
+    11338  2026-12-27 15:19   arabyhost-domainexpiry-datasource/LICENSE
+---------                     -------
+161863848                     21 files
+== validator 15:19:55
+2.1M	/tmp/src
+latest: Pulling from grafana/plugin-validator-cli
+e6393926b0d1: Pulling fs layer
+9f2118ea6240: Pulling fs layer
+690722e8f1df: Pulling fs layer
+84a6ca5025ad: Pulling fs layer
+ec5d024830a4: Pulling fs layer
+f575c7fd261c: Pulling fs layer
+54efec459ad1: Pulling fs layer
+e8c82a73ca87: Pulling fs layer
+4a41c053cfff: Pulling fs layer
+72f614bf3966: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Already exists
+e6393926b0d1: Download complete
+72f614bf3966: Download complete
+9f2118ea6240: Download complete
+e8c82a73ca87: Download complete
+1adfe32f755d: Download complete
+ec5d024830a4: Download complete
+44136fa355b3: Already exists
+72f614bf3966: Pull complete
+84a6ca5025ad: Download complete
+54efec459ad1: Download complete
+690722e8f1df: Download complete
+f575c7fd261c: Download complete
+4a41c053cfff: Download complete
+4f4fb700ef54: Pull complete
+9f2118ea6240: Pull complete
+690722e8f1df: Pull complete
+ec5d024830a4: Pull complete
+4a41c053cfff: Pull complete
+f575c7fd261c: Pull complete
+e8c82a73ca87: Pull complete
+84a6ca5025ad: Pull complete
+e6393926b0d1: Pull complete
+54efec459ad1: Pull complete
+Digest: sha256:5d0c7a2eab7b1c618c1fbfcbb4b11dd676c0749a20df10ef062e240d393614f8
+Status: Downloaded newer image for grafana/plugin-validator-cli:latest
+2026/12/27 15:21:35 Starting filesystem walk for root: /
+2026/12/27 15:21:35 INFO Scanned /src/go.mod file and found 78 packages
+2026/12/27 15:21:35 End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 336.127µs elapsed, 336.187µs wall time
+2026/12/27 15:21:35 Starting filesystem walk for root: /
+2026/12/27 15:21:36 INFO Scanned /src/package-lock.json file and found 1056 packages
+2026/12/27 15:21:36 End status: 0 dirs visited, 1 inodes visited, 1 Extract calls, 148.246123ms elapsed, 148.246184ms wall time
+warning: README.md: possible broken link: https://raw.githubusercontent.com/arabyhost/grafana-domain-expiry/main/src/img/query.png (404 Not Found)
+detail: README.md might contain broken links. Check that all links are valid and publicly accessible.
+warning: README.md: possible broken link: https://raw.githubusercontent.com/arabyhost/grafana-domain-expiry/main/src/img/dashboard.png (404 Not Found)
+detail: README.md might contain broken links. Check that all links are valid and publicly accessible.
+warning: README.md: possible broken link: https://raw.githubusercontent.com/arabyhost/grafana-domain-expiry/main/src/img/settings.png (404 Not Found)
+detail: README.md might contain broken links. Check that all links are valid and publicly accessible.
+warning: README.md: possible broken link: https://github.com/arabyhost/grafana-domain-expiry/issues (404 Not Found)
+detail: README.md might contain broken links. Check that all links are valid and publicly accessible.
+warning: plugin.json: possible broken link: https://github.com/arabyhost/grafana-domain-expiry/issues (404 Not Found)
+detail: README.md might contain broken links. Check that all links are valid and publicly accessible.
+warning: plugin.json: possible broken link: https://github.com/arabyhost/grafana-domain-expiry (404 Not Found)
+detail: README.md might contain broken links. Check that all links are valid and publicly accessible.
+warning: unsigned plugin
+detail: This is a new (unpublished) plugin. This is expected during the initial review process. Please allow the review to continue, and a member of our team will inform you when your plugin can be signed.
+
