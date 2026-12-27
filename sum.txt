@@ -1,0 +1,71 @@
+.......................................................................  [100%]
+71 passed in 1.66s
+E501 Line too long (133 > 130)
+  --> build/lib/mpl_arabic/numbers.py:19:131
+   |
+17 |     Write the numbers in a text with Arabic digits: ``1,250.5`` becomes ``١٬٢٥٠٫٥`` and ``20%`` becomes ``٢٠٪``.
+18 |
+19 |     Minus and percent signs get the invisible mark that Unicode's locale data (CLDR) gives them, so that they stand on the right side
+   |                                                                                                                                   ^^^
+20 |     of the number: the minus to its right, the percent sign to its left.
+   |
+
+E501 Line too long (133 > 130)
+  --> src/mpl_arabic/numbers.py:19:131
+   |
+17 |     Write the numbers in a text with Arabic digits: ``1,250.5`` becomes ``١٬٢٥٠٫٥`` and ``20%`` becomes ``٢٠٪``.
+18 |
+19 |     Minus and percent signs get the invisible mark that Unicode's locale data (CLDR) gives them, so that they stand on the right side
+   |                                                                                                                                   ^^^
+20 |     of the number: the minus to its right, the percent sign to its left.
+   |
+
+Found 2 errors.
+22 files already formatted
+removing build/bdist.linux-x86_64/wheel
+Successfully built mpl_arabic-1.0.0.tar.gz and mpl_arabic-1.0.0-py3-none-any.whl
+Checking dist/mpl_arabic-1.0.0-py3-none-any.whl: [32mPASSED[0m
+Checking dist/mpl_arabic-1.0.0.tar.gz: [32mPASSED[0m
+mpl_arabic-1.0.0/
+mpl_arabic-1.0.0/LICENSE
+mpl_arabic-1.0.0/PKG-INFO
+mpl_arabic-1.0.0/README.md
+mpl_arabic-1.0.0/pyproject.toml
+mpl_arabic-1.0.0/setup.cfg
+mpl_arabic-1.0.0/src/
+mpl_arabic-1.0.0/src/mpl_arabic/
+mpl_arabic-1.0.0/src/mpl_arabic/__init__.py
+mpl_arabic-1.0.0/src/mpl_arabic/dates.py
+mpl_arabic-1.0.0/src/mpl_arabic/layout.py
+mpl_arabic-1.0.0/src/mpl_arabic/numbers.py
+mpl_arabic-1.0.0/src/mpl_arabic/text.py
+mpl_arabic-1.0.0/src/mpl_arabic.egg-info/
+mpl_arabic-1.0.0/src/mpl_arabic.egg-info/PKG-INFO
+mpl_arabic-1.0.0/src/mpl_arabic.egg-info/SOURCES.txt
+mpl_arabic-1.0.0/src/mpl_arabic.egg-info/dependency_links.txt
+mpl_arabic-1.0.0/src/mpl_arabic.egg-info/requires.txt
+mpl_arabic-1.0.0/src/mpl_arabic.egg-info/top_level.txt
+mpl_arabic-1.0.0/tests/
+mpl_arabic-1.0.0/tests/test_dates.py
+mpl_arabic-1.0.0/tests/test_layout.py
+mpl_arabic-1.0.0/tests/test_numbers.py
+mpl_arabic-1.0.0/tests/test_text.py
+DejaVu Sans
+DejaVu Sans
+DejaVu Sans Mono
+DejaVu Sans Mono
+Last Resort High-Efficiency
+total 1808
+drwxr-xr-x 2 runner runner    4096 Dec 27 20:25 .
+drwxr-xr-x 3 runner runner    4096 Dec 27 20:25 ..
+-rw-r--r-- 1 root   root     34497 Dec 27 20:25 bars-before.png
+-rw-r--r-- 1 root   root     34303 Dec 27 20:25 bars.png
+-rw-r--r-- 1 root   root     47444 Dec 27 20:25 digits-before.png
+-rw-r--r-- 1 root   root     40394 Dec 27 20:25 digits.png
+-rw-r--r-- 1 root   root   1338730 Dec 27 20:25 docs.tgz
+-rw-r--r-- 1 root   root     38453 Dec 27 20:25 months.png
+-rw-r--r-- 1 root   root     65867 Dec 27 20:25 notes-before.png
+-rw-r--r-- 1 root   root     65858 Dec 27 20:25 notes.png
+-rw-r--r-- 1 root   root     20403 Dec 27 20:25 old-recipe.png
+-rw-r--r-- 1 root   root     65801 Dec 27 20:25 ramadan-before.png
+-rw-r--r-- 1 root   root     65603 Dec 27 20:25 ramadan.png
