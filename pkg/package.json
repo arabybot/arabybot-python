@@ -1,0 +1,19 @@
+{
+  "name": "whatsapp-link-guard",
+  "version": "1.0.0",
+  "description": "Hands out a WhatsApp link only after Cloudflare Turnstile or hCaptcha has accepted the visitor, so the number is never in the page",
+  "homepage": "https://arabybot.com/integrations/whatsapp-captcha",
+  "repository": { "type": "git", "url": "git+https://github.com/arabybot/whatsapp-link-guard.git" },
+  "bugs": "https://github.com/arabybot/whatsapp-link-guard/issues",
+  "author": "ArabyBot <support@arabybot.com>",
+  "license": "MIT",
+  "keywords": ["whatsapp", "wa.me", "turnstile", "hcaptcha", "cloudflare-workers", "captcha", "spam"],
+  "type": "module",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "exports": { ".": { "types": "./index.d.ts", "default": "./index.js" }, "./browser": "./browser/guard.js" },
+  "files": ["index.js", "index.d.ts", "browser", "php"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test test/guard.test.mjs && php test/guard.php", "test:browser": "node test/browser.mjs" },
+  "devDependencies": { "playwright-core": "^1.60.0" }
+}
