@@ -1,0 +1,171 @@
+openjdk version "17.0.21.1" 2026-11-17
+hb-view (HarfBuzz) 12.3.2
+pdftotext version 26.01.0
+-rwxr-xr-x 1 runner runner 7679 Oct 13 14:00 /tmp/fop-2.12/fop/fop
+== FONTS
+-- Amiri
+      6 Dec 27, 2026 5:41:53 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 Dec 27, 2026 5:41:53 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      1 WARNING: coverage set class table not yet supported
+-- AmiriBold
+      6 Dec 27, 2026 5:41:54 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 Dec 27, 2026 5:41:54 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      1 WARNING: coverage set class table not yet supported
+-- NotoNaskhArabic
+      6 Dec 27, 2026 5:41:54 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 Dec 27, 2026 5:41:54 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      1 WARNING: coverage set class table not yet supported
+-- NotoSansArabic
+      6 Dec 27, 2026 5:41:55 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 Dec 27, 2026 5:41:55 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      1 WARNING: coverage set class table not yet supported
+-- NotoKufiArabic
+      6 Dec 27, 2026 5:41:55 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 Dec 27, 2026 5:41:55 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      1 WARNING: coverage set class table not yet supported
+-- Cairo
+      6 Dec 27, 2026 5:41:56 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 Dec 27, 2026 5:41:56 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      1 WARNING: coverage set class table not yet supported
+-- Tajawal
+     14 Dec 27, 2026 5:41:56 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 WARNING: Glyph "چ" (0x686, afii57507) not available in font "Tajawal-Regular".
+      1 WARNING: Glyph "ڈ" (0x688, afii57512) not available in font "Tajawal-Regular".
+      1 WARNING: Glyph "ژ" (0x698, afii57508) not available in font "Tajawal-Regular".
+      1 WARNING: Glyph "ک" (0x6a9) not available in font "Tajawal-Regular".
+      1 WARNING: Glyph "گ" (0x6af, afii57509) not available in font "Tajawal-Regular".
+-- Almarai
+      6 Dec 27, 2026 5:41:57 PM org.apache.fop.apps.FOUserAgent processEvent
+-- IBMPlexSansArabic
+      2 Dec 27, 2026 5:41:57 PM org.apache.fop.apps.FOUserAgent processEvent
+      4 Dec 27, 2026 5:41:58 PM org.apache.fop.apps.FOUserAgent processEvent
+-- ScheherazadeNew
+      6 Dec 27, 2026 5:41:58 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 Dec 27, 2026 5:41:58 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      1 WARNING: coverage set class table not yet supported
+-- Lateef
+      1 Dec 27, 2026 5:41:58 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      6 Dec 27, 2026 5:41:59 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 WARNING: coverage set class table not yet supported
+-- Harmattan
+      6 Dec 27, 2026 5:41:59 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 Dec 27, 2026 5:41:59 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      1 WARNING: coverage set class table not yet supported
+-- MarkaziText
+      6 Dec 27, 2026 5:42:00 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 Dec 27, 2026 5:42:00 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      1 WARNING: coverage set class table not yet supported
+-- ElMessiri
+      6 Dec 27, 2026 5:42:00 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 Dec 27, 2026 5:42:00 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      1 WARNING: coverage set class table not yet supported
+-- Changa
+      6 Dec 27, 2026 5:42:01 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 Dec 27, 2026 5:42:01 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      1 WARNING: coverage set class table not yet supported
+-- ReadexPro
+     14 Dec 27, 2026 5:42:01 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 Dec 27, 2026 5:42:01 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      1 WARNING: Glyph "پ" (0x67e, afii57506) not available in font "ReadexPro-Regular".
+      1 WARNING: Glyph "چ" (0x686, afii57507) not available in font "ReadexPro-Regular".
+      1 WARNING: Glyph "ژ" (0x698, afii57508) not available in font "ReadexPro-Regular".
+      1 WARNING: Glyph "ک" (0x6a9) not available in font "ReadexPro-Regular".
+-- Vazirmatn
+      6 Dec 27, 2026 5:42:02 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 Dec 27, 2026 5:42:02 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      1 WARNING: coverage set class table not yet supported
+-- ReemKufi
+      6 Dec 27, 2026 5:42:02 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 Dec 27, 2026 5:42:02 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      1 Dec 27, 2026 5:42:02 PM org.apache.fop.fonts.truetype.TTFFile handleCharacterSpacing
+      1 WARNING: Encountered format constraint violation in advanced (typographic) table (AT) in font 'Reem Kufi', ignoring AT data: Reached EOF, file size=127152 offset=128455
+      1 WARNING: coverage set class table not yet supported
+-- Alexandria
+      6 Dec 27, 2026 5:42:03 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 Dec 27, 2026 5:42:03 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      1 WARNING: coverage set class table not yet supported
+-- ArefRuqaa
+      1 Dec 27, 2026 5:42:03 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      6 Dec 27, 2026 5:42:04 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 WARNING: coverage set class table not yet supported
+-- Mada
+      7 Dec 27, 2026 5:42:04 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 Dec 27, 2026 5:42:04 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      1 WARNING: The contents of fo:region-body on page 6 exceed its viewport by 33222 millipoints. (See position 2:184)
+      1 WARNING: coverage set class table not yet supported
+-- Lalezar
+      6 Dec 27, 2026 5:42:05 PM org.apache.fop.apps.FOUserAgent processEvent
+-- NotoNastaliqUrdu
+      6 Dec 27, 2026 5:42:05 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 Dec 27, 2026 5:42:05 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      1 WARNING: coverage set class table not yet supported
+-- TajawalBold
+     14 Dec 27, 2026 5:42:06 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 WARNING: Glyph "چ" (0x686, afii57507) not available in font "Tajawal-Bold".
+      1 WARNING: Glyph "ڈ" (0x688, afii57512) not available in font "Tajawal-Bold".
+      1 WARNING: Glyph "ژ" (0x698, afii57508) not available in font "Tajawal-Bold".
+      1 WARNING: Glyph "ک" (0x6a9) not available in font "Tajawal-Bold".
+      1 WARNING: Glyph "گ" (0x6af, afii57509) not available in font "Tajawal-Bold".
+-- IBMPlexSansArabicBold
+      6 Dec 27, 2026 5:42:06 PM org.apache.fop.apps.FOUserAgent processEvent
+-- AlmaraiBold
+      6 Dec 27, 2026 5:42:07 PM org.apache.fop.apps.FOUserAgent processEvent
+== BEFORE
+Amiri 54%(722x123/723x123) 57%(549x117/588x117) 128%(536x134/494x146) 104%(454x95/452x91) 
+AmiriBold 49%(724x124/725x124) 53%(551x118/590x118) 115%(537x135/495x146) 93%(456x97/454x93) 
+NotoNaskhArabic 7%(841x80/841x80) 147%(512x89/543x80) 94%(579x109/580x104) 15%(454x74/453x74) 
+NotoSansArabic 58%(889x83/883x84) 147%(594x97/605x91) 69%(642x118/637x116) 15%(466x83/465x83) 
+NotoKufiArabic 10%(1006x92/1006x92) 139%(702x94/722x90) 51%(705x120/707x121) 22%(528x96/527x96) 
+Cairo 84%(918x84/904x84) 18%(631x96/630x96) 83%(637x104/637x98) 9%(507x82/507x81) 
+Tajawal 16%(914x79/913x79) 74%(642x95/642x89) 75%(666x99/667x94) 231%(475x68/290x68) 
+Almarai 17%(899x83/899x82) 128%(635x89/632x106) 13%(660x121/655x116) 11%(482x84/482x84) 
+IBMPlexSansArabic 22%(802x91/803x90) 17%(572x84/571x84) 12%(626x116/626x116) 23%(404x86/409x86) 
+ScheherazadeNew 198%(1244x108/840x101) 183%(826x105/597x114) 190%(792x109/576x121) 198%(747x100/497x108) 
+Lateef 180%(768x75/582x70) 163%(511x78/417x80) 167%(499x73/393x81) 170%(441x69/331x64) 
+Harmattan 204%(1069x84/712x73) 198%(693x73/450x85) 193%(678x86/506x75) 156%(571x74/439x72) 
+MarkaziText 70%(737x70/731x70) 23%(464x73/460x73) 115%(516x103/510x108) 17%(391x69/392x68) 
+ElMessiri 15%(939x87/939x87) 16%(661x79/660x78) 106%(651x102/651x91) 14%(495x80/495x79) 
+Changa 15%(952x89/953x89) 13%(667x115/667x114) 21%(752x101/751x101) 16%(522x88/522x87) 
+ReadexPro 11%(1023x93/1022x94) 158%(662x105/630x97) 19%(728x114/728x113) 209%(656x71/581x71) 
+Vazirmatn 15%(902x86/903x86) 27%(611x90/612x90) 15%(660x112/661x112) 7%(484x83/484x83) 
+ReemKufi 161%(1078x170/812x86) 176%(1087x175/442x103) 199%(943x170/573x123) 146%(959x84/586x84) 
+Alexandria 13%(1008x101/1006x98) 7%(697x109/697x108) 95%(721x123/720x116) 7%(546x100/546x100) 
+ArefRuqaa 211%(1073x86/611x106) 165%(672x94/552x88) 199%(713x83/471x120) 198%(619x100/365x103) 
+Mada 16%(836x79/835x79) 127%(527x76/482x80) 40%(581x115/582x112) 172%(457x115/458x80) 
+Lalezar 56%(772x82/763x82) 106%(539x79/504x80) 88%(585x95/567x92) 53%(425x83/406x89) 
+NotoNastaliqUrdu 162%(593x152/677x176) 155%(498x106/507x125) 117%(548x151/557x151) 151%(344x144/397x155) 
+TajawalBold 12%(987x94/987x93) 93%(699x100/699x89) 17%(726x103/725x102) 265%(471x73/300x74) 
+IBMPlexSansArabicBold 12%(856x96/856x95) 6%(605x87/605x87) 8%(671x123/671x123) 27%(431x91/440x90) 
+AlmaraiBold 8%(941x85/941x85) 116%(659x90/656x106) 25%(693x126/688x120) 13%(507x87/507x86) 
+== PATCHED
+Note: GlyphTable.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+GlyphTable$ChainedClassSequenceRule.class
+GlyphTable$ChainedCoverageSequenceRule.class
+GlyphTable$ChainedGlyphSequenceRule.class
+Amiri 54%(722x123/723x123) 57%(549x117/588x117) 128%(536x134/494x146) 104%(454x95/452x91) 
+AmiriBold 49%(724x124/725x124) 53%(551x118/590x118) 115%(537x135/495x146) 93%(456x97/454x93) 
+NotoNaskhArabic 7%(841x80/841x80) 147%(512x89/543x80) 94%(579x109/580x104) 15%(454x74/453x74) 
+NotoSansArabic 58%(889x83/883x84) 147%(594x97/605x91) 69%(642x118/637x116) 15%(466x83/465x83) 
+NotoKufiArabic 10%(1006x92/1006x92) 139%(702x94/722x90) 51%(705x120/707x121) 22%(528x96/527x96) 
+Cairo 84%(918x84/904x84) 18%(631x96/630x96) 83%(637x104/637x98) 9%(507x82/507x81) 
+Tajawal 16%(914x79/913x79) 74%(642x95/642x89) 75%(666x99/667x94) 231%(475x68/290x68) 
+Almarai 17%(899x83/899x82) 20%(631x106/632x106) 13%(660x121/655x116) 11%(482x84/482x84) 
+IBMPlexSansArabic 22%(802x91/803x90) 17%(572x84/571x84) 12%(626x116/626x116) 23%(404x86/409x86) 
+ScheherazadeNew 153%(846x112/840x101) 149%(611x101/597x114) 151%(603x118/576x121) 24%(497x107/497x108) 
+Lateef 131%(579x78/582x70) 126%(425x70/417x80) 127%(405x77/393x81) 4%(331x64/331x64) 
+Harmattan 160%(724x92/712x73) 102%(459x82/450x85) 145%(528x83/506x75) 51%(432x72/439x72) 
+MarkaziText 70%(737x70/731x70) 23%(464x73/460x73) 174%(586x85/510x108) 17%(391x69/392x68) 
+ElMessiri 15%(939x87/939x87) 16%(661x79/660x78) 12%(651x91/651x91) 14%(495x80/495x79) 
+Changa 15%(952x89/953x89) 13%(667x115/667x114) 21%(752x101/751x101) 16%(522x88/522x87) 
+ReadexPro 11%(1023x93/1022x94) 5%(630x97/630x97) 19%(728x114/728x113) 209%(656x71/581x71) 
+Vazirmatn 15%(902x86/903x86) 27%(611x90/612x90) 15%(660x112/661x112) 7%(484x83/484x83) 
+ReemKufi 161%(1078x170/812x86) 176%(1087x175/442x103) 199%(943x170/573x123) 146%(959x84/586x84) 
+Alexandria 13%(1008x101/1006x98) 7%(697x109/697x108) 95%(721x123/720x116) 7%(546x100/546x100) 
+ArefRuqaa 126%(673x109/611x106) 137%(699x88/552x88) 157%(504x105/471x120) 139%(447x106/365x103) 
+Mada 16%(836x79/835x79) 127%(527x76/482x80) 40%(581x115/582x112) 172%(457x115/458x80) 
+Lalezar 56%(772x82/763x82) 106%(539x79/504x80) 88%(585x95/567x92) 53%(425x83/406x89) 
+NotoNastaliqUrdu 162%(593x152/677x176) 155%(498x106/507x125) 117%(548x151/557x151) 151%(344x144/397x155) 
+TajawalBold 12%(987x94/987x93) 93%(699x100/699x89) 17%(726x103/725x102) 265%(471x73/300x74) 
+IBMPlexSansArabicBold 12%(856x96/856x95) 6%(605x87/605x87) 8%(671x123/671x123) 27%(431x91/440x90) 
+AlmaraiBold 8%(941x85/941x85) 10%(656x107/656x106) 25%(693x126/688x120) 13%(507x87/507x86) 
