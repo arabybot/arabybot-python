@@ -1,5 +1,6 @@
 // When a domain ends. Asked of its own registry, first over RDAP, the public service that replaced WHOIS, and for the country endings that have none over WHOIS.
 import { connect } from 'node:net';
+import { resolveNs } from 'node:dns/promises';
 
 const LIST = 'https://data.iana.org/rdap/dns.json';
 const PATIENCE = 12000;
@@ -16,14 +17,20 @@ export class Registries {
   #servers = null;
   #whois = new Map();
   #last = Promise.resolve();
-  constructor(get = download, talk = ask) { this.get = get; this.talk = talk; }
+  constructor(get = download, talk = ask, inUse = delegated) { this.get = get; this.talk = talk; this.inUse = inUse; }
 
   /** { state: ok, expired, hold, redemption, deleted, none (no public date), free (nobody has it), silent; name: the registered part; ends: a time or 0; registrar } */
   read(name) {
     // One after the other, because registries slow down who asks too fast.
-    const turn = this.#last.then(() => this.#look(name)).catch(() => nothing('silent'));
+    const turn = this.#last.then(() => this.#sure(name)).catch(() => nothing('silent'));
     this.#last = turn.then(() => new Promise(go => setTimeout(go, PAUSE)));
     return turn;
+  }
+
+  // Some registries (.ng) say "not found" about names that exist. A name with name servers in the DNS belongs to somebody.
+  async #sure(name) {
+    const found = await this.#look(name);
+    return found.state === 'free' && await this.inUse(name) ? nothing('none') : found;
   }
 
   async #look(name) {
@@ -150,4 +157,13 @@ function ask(server, question) {
     line.on('error', () => {});
     line.on('close', () => done(said.length ? said.toString('utf8') : null));
   });
+}
+
+/** Whether the name, or the two or three last parts of it, has name servers of its own */
+async function delegated(name) {
+  const parts = name.split('.');
+  for (let take = Math.min(parts.length, 3); take >= 2; take--) {
+    try { if ((await resolveNs(parts.slice(-take).join('.'))).length) return true; } catch { /* no such name */ }
+  }
+  return false;
 }
