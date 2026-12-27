@@ -39,6 +39,6 @@ jobs:
           path: report
           merge-multiple: true
       - run: |
-          cd report; for f in *.txt; do echo "##### $f"; cat "$f"; done > sum.txt; echo "${{ github.sha }}" > sha
+          cd report; for f in *.txt; do echo "##### $f"; cat "$f"; done > ../sum.all; mv ../sum.all sum.txt; echo "${{ github.sha }}" > sha
           git init -q -b infra-exif2-report; git add -A; git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" infra-exif2-report
