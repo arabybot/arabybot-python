@@ -1,0 +1,81 @@
++ O=/home/runner/work/arabybot-python/arabybot-python/../out
++ cd d
++ npm ci --no-audit --no-fund
++ tail -2
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
++ npx vitepress build
++ tail -6
+
+- building client + server bundles...
+[32m✓[0m building client + server bundles...
+- rendering pages...
+[32m✓[0m rendering pages...
+build complete in 6.75s.
++ ls .vitepress/dist/guide/notifications/arabybot.html .vitepress/dist/zh/guide/notifications/arabybot.html
+.vitepress/dist/guide/notifications/arabybot.html
+.vitepress/dist/zh/guide/notifications/arabybot.html
++ cp .vitepress/dist/guide/notifications/arabybot.html /home/runner/work/arabybot-python/arabybot-python/../out/en.html
++ cp .vitepress/dist/zh/guide/notifications/arabybot.html /home/runner/work/arabybot-python/arabybot-python/../out/zh.html
++ cp .vitepress/dist/guide/notifications/index.html /home/runner/work/arabybot-python/arabybot-python/../out/index.html
++ cd ..
++ mkdir -p /tmp/t
++ cd /tmp/t
++ openssl req -x509 -newkey rsa:2048 -nodes -days 2 -keyout k.pem -out c.pem -subj /CN=app.arabybot.com -addext subjectAltName=DNS:app.arabybot.com
++ chmod 644 k.pem
++ cd -
+/home/runner/work/arabybot-python/arabybot-python
++ docker network create n1
+59878ae122814b1850902d4f78428dfd747f67bc069ac5ee7ff2d13299cf4e3b
++ docker run -d --name fake --network n1 --network-alias app.arabybot.com -v /tmp/t:/tmp/t -v /home/runner/work/arabybot-python/arabybot-python/fake.py:/fake.py python:3.13-slim python /fake.py 0
+Unable to find image 'python:3.13-slim' locally
+3.13-slim: Pulling from library/python
+95e67d9a68c4: Pulling fs layer
+4eff9693f143: Pulling fs layer
+44740977dfa3: Pulling fs layer
+6412bac4b93d: Pulling fs layer
+4eff9693f143: Download complete
+44740977dfa3: Download complete
+745ddc684fd3: Download complete
+6412bac4b93d: Download complete
+5e8388030393: Download complete
+95e67d9a68c4: Download complete
+95e67d9a68c4: Pull complete
+44740977dfa3: Pull complete
+4eff9693f143: Pull complete
+6412bac4b93d: Pull complete
+Digest: sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+Status: Downloaded newer image for python:3.13-slim
+5c4d53642596b115427308a6f3f8b2e81d329267406d8a3ae23e38e4d33d95b0
++ docker run -d --name bz --network n1 -p 8090:8090 -e SSL_CERT_FILE=/tmp/t/c.pem -e USER_EMAIL=a@example.com -e USER_PASSWORD=trial-only-12345 -v /tmp/t:/tmp/t henrygd/beszel:latest
+Unable to find image 'henrygd/beszel:latest' locally
+latest: Pulling from henrygd/beszel
+a282c04d6f17: Pulling fs layer
+1175c0efd402: Pulling fs layer
+a282c04d6f17: Download complete
+1175c0efd402: Download complete
+44136fa355b3: Already exists
+26fae49ad8ae: Download complete
+e76ad3825e7e: Download complete
+a282c04d6f17: Pull complete
+1175c0efd402: Pull complete
+Digest: sha256:b0be90bd4aee2993fde763032a5098ce4386fba43cfe5031ec017b8d9e8c97a2
+Status: Downloaded newer image for henrygd/beszel:latest
+f7a34945e3649cff694c0747167bd7791a1fe51b0ead5f97bc310897b942acb2
++ sleep 12
++ docker logs bz
++ tail -5
+2026/12/27 15:29:58 Server started at http://0.0.0.0:8090
+> Dashboard: http://0.0.0.0:8090/_/
+> REST API:  http://0.0.0.0:8090/api/
++ docker exec bz /beszel --version
+beszel version 0.21.2
+++ curl -s localhost:8090/api/collections/users/auth-with-password -H 'content-type: application/json' -d '{"identity":"a@example.com","password":"trial-only-12345"}'
+++ python3 -c 'import json,sys; print(json.load(sys.stdin)["token"])'
++ T=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJjb2xsZWN0aW9uSWQiOiJfcGJfdXNlcnNfYXV0aF8iLCJleHAiOjE3OTg4MTc0MDksImlkIjoiY3N2ZnJpemk2d3RtZzlmIiwicmVmcmVzaGFibGUiOnRydWUsInR5cGUiOiJhdXRoIn0.8Qv717MBvcbgQJQupaBJP5VF1GgR2nefjGFJKiPViB4
++ set +x
+{"err":false}
+{"err":"sending message: generic: failed to send notification to generic webhook: server returned unexpected response status code: 401 Unauthorized"}
+FAKE
+/api/v1/messages/template 200 {"success": true, "id": 1} {"header": "Test Alert", "language": "en", "template": "server_alert", "to": "14155550123", "variables": "This is a notification from Beszel.\n\nhttp://localhost:8090"}
+/api/v1/messages/template 401 {"success": false, "error_code": "INVALID_KEY", "message_en": "This key does not work."} {"header": "Test Alert", "language": "en", "template": "server_alert", "to": "14155550123", "variables": "This is a notification from Beszel.\n\nhttp://localhost:8090"}
