@@ -1,0 +1,16 @@
+[["Export-charset","Export-charset","",34],["what","plugins","sql",15],["charset","select_charset","utf-8",33]]
+excel-quick.csv products.csv 346 arabic utf8: false question marks: true first bytes 22696422
+excel-quick done
+csv-quick.csv products.csv 403 arabic utf8: true question marks: false first bytes 22696422
+csv-quick done
+ods.ods products.ods 2949 arabic utf8: false question marks: false first bytes 504b0304
+ods content arabic: true question marks: false
+ods-quick done
+[["Export-charset","Export-charset","",34],["what","plugins","excel",15],["charset","select_charset","windows-1252",33]]
+charsets windows-1252,iso-8859-1,iso-8859-2,iso-8859-3,iso-8859-4,iso-8859-5,iso-8859-6,iso-8859-7,iso-8859-8,iso-8859-9,iso-8859-10,iso-8859-11,iso-8859-12,iso-8859-13,iso-8859-14,iso-8859-15,windows-1250,windows-1251,windows-1252,windows-1256,windows-1257,koi8-r,big5,gb2312,utf-16,utf-8,utf-7,x-user-defined,euc-jp,ks_c_5601-1987,tis-620,SHIFT_JIS,SJIS,SJIS-win
+excel-custom.csv products.csv 346 arabic utf8: false question marks: true first bytes 22696422
+excel-custom-utf8.csv products.csv 409 arabic utf8: true question marks: false first bytes 22696422
+excel-custom done
+excel-1256.csv products.csv 346 arabic utf8: false question marks: false first bytes 22696422
+1256 readable: true
+excel-1256 done

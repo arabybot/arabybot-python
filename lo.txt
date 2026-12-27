@@ -1,0 +1,5 @@
+convert /home/runner/work/arabybot-python/out/s/ods.ods as a Calc document -> /home/runner/work/arabybot-python/out/s/conv/ods.xlsx using filter : Calc Office Open XML
+convert /home/runner/work/arabybot-python/out/s/excel-1256.csv as a Calc document -> /home/runner/work/arabybot-python/out/s/conv/excel-1256.xlsx using filter : Calc Office Open XML
+total 16
+-rw-r--r-- 1 runner runner 5801 Dec 27 23:27 excel-1256.xlsx
+-rw-r--r-- 1 runner runner 6045 Dec 27 23:27 ods.xlsx
