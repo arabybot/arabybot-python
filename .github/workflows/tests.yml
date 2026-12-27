@@ -1,0 +1,27 @@
+name: Scaffold
+on:
+  push:
+    branches: [infra-scaf]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with: {node-version: 24}
+      - run: |
+          set +e; mkdir -p ../out ../w; cd ../w
+          { npx -y @grafana/create-plugin@10.2.2 --plugin-name="hijri calendar" --org-name="arabybot" --plugin-type="panel" --no-backend
+          npx -y @grafana/create-plugin@10.2.2 --plugin-name="domain expiry" --org-name="arabyhost" --plugin-type="datasource" --backend; } > ../out/log.txt 2>&1 < /dev/null
+          ls -la >> ../out/log.txt
+          for d in arabybot-hijricalendar-panel arabyhost-domainexpiry-datasource; do [ -d $d ] || continue; (cd $d; npm install --package-lock-only --ignore-scripts >> ../../out/log.txt 2>&1); rm -rf $d/node_modules $d/.git; done
+          [ -d arabyhost-domainexpiry-datasource ] && (cd arabyhost-domainexpiry-datasource; go version; go mod tidy) >> ../out/log.txt 2>&1
+          tar czf ../out/scaf.tgz .; tail -40 ../out/log.txt > ../out/sum.txt; true
+      - name: Report
+        run: |
+          cd ../out && echo "$GITHUB_SHA" > sha; git init -q -b infra-scaf-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-scaf-report
