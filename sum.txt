@@ -1,0 +1,47 @@
+ar-php 2730afc 2026-12-27
+w/ar/src/Arabic.php:20: * as published by the Free Software Foundation; either version 3
+w/ar/src/Arabic.php:21: * of the License, or (at your option) any later version.
+w/ar/src/Arabic.php:54: * @version   7.5.0 released in Dec 18, 2026
+
+== ubuntu2404 PHP 8.3.6
+  pango formats 1
+
+== ubuntu2604 PHP 8.5.4
+  pango formats 1
+
+== debian13 PHP 8.4.29
+  pango formats 1
+
+== docker PHP 8.5.14
+  pango formats 1
+
+Deprecated: Creating images with zero rows is deprecated. If you think you need to do this, please open an issue at https://phpimagick.com/issues in /w/a.php on line 7
+
+Deprecated: Creating images with zero rows is deprecated. If you think you need to do this, please open an issue at https://phpimagick.com/issues in /w/a.php on line 7
+
+Deprecated: Creating images with zero rows is deprecated. If you think you need to do this, please open an issue at https://phpimagick.com/issues in /w/a.php on line 7
+
+Deprecated: Creating images with zero rows is deprecated. If you think you need to do this, please open an issue at https://phpimagick.com/issues in /w/a.php on line 7
+
+Deprecated: Creating images with zero rows is deprecated. If you think you need to do this, please open an issue at https://phpimagick.com/issues in /w/a.php on line 7
+
+Deprecated: Creating images with zero rows is deprecated. If you think you need to do this, please open an issue at https://phpimagick.com/issues in /w/a.php on line 7
+
+Deprecated: Creating images with zero rows is deprecated. If you think you need to do this, please open an issue at https://phpimagick.com/issues in /w/a.php on line 7
+
+Deprecated: Creating images with zero rows is deprecated. If you think you need to do this, please open an issue at https://phpimagick.com/issues in /w/a.php on line 7
+
+Deprecated: Creating images with zero rows is deprecated. If you think you need to do this, please open an issue at https://phpimagick.com/issues in /w/a.php on line 7
+
+Deprecated: Creating images with zero rows is deprecated. If you think you need to do this, please open an issue at https://phpimagick.com/issues in /w/a.php on line 7
+
+Deprecated: Creating images with zero rows is deprecated. If you think you need to do this, please open an issue at https://phpimagick.com/issues in /w/a.php on line 7
+
+Deprecated: Creating images with zero rows is deprecated. If you think you need to do this, please open an issue at https://phpimagick.com/issues in /w/a.php on line 7
+
+Deprecated: Creating images with zero rows is deprecated. If you think you need to do this, please open an issue at https://phpimagick.com/issues in /w/a.php on line 7
+
+Deprecated: Creating images with zero rows is deprecated. If you think you need to do this, please open an issue at https://phpimagick.com/issues in /w/a.php on line 9
+
+== alpine PHP 8.4.29
+  pango formats 1
