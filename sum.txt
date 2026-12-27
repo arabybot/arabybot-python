@@ -1,0 +1,60 @@
+1.9.16 checksum ok
+1.10.18 checksum ok
+JAVA_HOME_11_X64=/usr/lib/jvm/temurin-11-jdk-amd64
+JAVA_HOME_25_X64=/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-2/x64
+JAVA_HOME=/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/8.0.514-1/x64
+JAVA_HOME_8_X64=/opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/8.0.514-1/x64
+JAVA_HOME_21_X64=/usr/lib/jvm/temurin-21-jdk-amd64
+JAVA_HOME_17_X64=/usr/lib/jvm/temurin-17-jdk-amd64
+Apache Ant(TM) version 1.10.18 compiled on September 3 2026
+Buildfile: /home/runner/work/arabybot-python/arabybot-python/build.xml
+
+jar:
+    [mkdir] Created dir: /home/runner/work/arabybot-python/arabybot-python/build/classes
+    [javac] Compiling 3 source files to /home/runner/work/arabybot-python/arabybot-python/build/classes
+     [copy] Copying 1 file to /home/runner/work/arabybot-python/arabybot-python/build/classes
+      [jar] Building jar: /home/runner/work/arabybot-python/arabybot-python/build/ant-whatsapp.jar
+
+BUILD SUCCESSFUL
+Total time: 0 seconds
+Archive:  build/ant-whatsapp.jar
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+        0  2026-12-27 13:48   META-INF/
+      203  2026-12-27 13:48   META-INF/MANIFEST.MF
+        0  2026-12-27 13:48   com/
+        0  2026-12-27 13:48   com/arabybot/
+        0  2026-12-27 13:48   com/arabybot/ant/
+      574  2026-12-27 13:48   com/arabybot/ant/Message$NotSent.class
+    10064  2026-12-27 13:48   com/arabybot/ant/Message.class
+     5347  2026-12-27 13:48   com/arabybot/ant/WhatsAppListener.class
+      871  2026-12-27 13:48   com/arabybot/ant/WhatsAppTask$Variable.class
+     3253  2026-12-27 13:48   com/arabybot/ant/WhatsAppTask.class
+      129  2026-12-27 13:48   com/arabybot/ant/antlib.xml
+     1065  2026-12-27 13:48   META-INF/LICENSE
+---------                     -------
+    21506                     12 files
+=== ant 1.9.16 java /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/8.0.514-1/x64
+............
+----------------------------------------------------------------------
+Ran 12 tests in 7.489s
+
+OK
+=== ant 1.9.16 java /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-2/x64
+............
+----------------------------------------------------------------------
+Ran 12 tests in 10.732s
+
+OK
+=== ant 1.10.18 java /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/8.0.514-1/x64
+............
+----------------------------------------------------------------------
+Ran 12 tests in 8.363s
+
+OK
+=== ant 1.10.18 java /opt/hostedtoolcache/Java_Temurin-Hotspot_jdk/25.0.5-2/x64
+............
+----------------------------------------------------------------------
+Ran 12 tests in 8.263s
+
+OK
