@@ -1,0 +1,37 @@
+/c/Program Files/ImageMagick-7.1.2-Q16-HDRI/magick
+Version: ImageMagick 7.1.2-25 Q16-HDRI x64 04a04ea:20260604 https://imagemagick.org
+Copyright: (C) 1999 ImageMagick Studio LLC
+License: https://imagemagick.org/license/
+Features: Channel-masks(64-bit) Cipher DPC HDRI Modules OpenCL OpenMP(2.0) 
+
+Warnings:
+ - imagemagick - imagemagick v7.1.2.2500 already installed.
+ Use --force to reinstall, specify a version to install, or try upgrade.
+/c/Program Files/ImageMagick-7.1.2-Q16-HDRI/magick.exe
+Version: ImageMagick 7.1.2-25 Q16-HDRI x64 04a04ea:20260604 https://imagemagick.org
+Copyright: (C) 1999 ImageMagick Studio LLC
+License: https://imagemagick.org/license/
+Features: Channel-masks(64-bit) Cipher DPC HDRI Modules OpenCL OpenMP(2.0) 
+Delegates (built-in): bzlib cairo freetype gslib heic jng jp2 jpeg jxl lcms lqr lzma openexr pangocairo png ps raqm raw rsvg tiff webp xml zip zlib
+Compiler: Visual Studio 2026 (195136244)
+-rw-r--r-- 1 runneradmin 197121 234892 Dec 27 19:20 ar.ttf
+magick.exe: unable to read font `arial.ttf' @ warning/annotate.c/RenderType/1026.
+At D:\a\arabybot-python\arabybot-python\a.ps1:3 char:148
++ ... ft label:"ÙØ§ØªÙˆØ±Ø© Ø±Ù‚Ù… 125 Ø¨Ù…Ø¨Ù„Øº 1,500 Ø¬Ù†ÙŠÙ‡." ps3.png
++                                                                 ~~~~~~~~~
+The string is missing the terminator: ".
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : TerminatorExpectedAtEndOfString
+ 
+ps1.png
+ps3.png
+w-bash1.png
+w-cmd.png
+w-cmd65001.png
+w-file1.png
+w-file3.png
+w-file3n.png
+w-file4.png
+w-pango.png
+w-psA1.png
+w-psA3.png
