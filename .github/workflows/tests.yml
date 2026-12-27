@@ -24,7 +24,7 @@ jobs:
       - if: runner.os == 'Linux'
         run: sudo apt-get update -q && sudo apt-get install -y -q cmake libuv1-dev libcurl4-openssl-dev > /dev/null
       - run: |
-          mkdir -p out; echo 'print(.libPaths()); install.packages(c("knitr","rmarkdown")); stopifnot(requireNamespace("rmarkdown"))' > i.R
+          mkdir -p out; echo 'if (.Platform$OS.type == "windows") options(repos = "https://cloud.r-project.org"); install.packages(c("knitr","rmarkdown")); stopifnot(requireNamespace("rmarkdown"))' > i.R
           Rscript i.R > "out/install-${{ matrix.os }}-${{ matrix.r }}.log" 2>&1 || tail -40 out/install-*.log; rm i.R
       - if: runner.os == 'Linux' && matrix.r == 'release'
         run: sudo apt-get update -q && sudo apt-get install -y -q texlive-latex-base texlive-latex-recommended texlive-fonts-recommended texlive-fonts-extra texinfo tidy qpdf
