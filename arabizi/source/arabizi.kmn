@@ -122,6 +122,7 @@ c The backquote keeps them apart: s`hl
 
 c ---- Dots, and a' for the teh marbuta at the end of a word: mdrsa'
 'ا' + "'" > 'ة'
+'أ' + "'" > 'أة'
 any(plain) + "'" > index(dotted, 1)
 any(plain) any(hidden) + "'" > index(dotted, 1)
 
