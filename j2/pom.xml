@@ -1,0 +1,6 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.0</modelVersion><groupId>t</groupId><artifactId>t</artifactId><version>1</version><properties><maven.compiler.release>21</maven.compiler.release><project.build.sourceEncoding>UTF-8</project.build.sourceEncoding></properties><dependencies>
+<dependency><groupId>org.apache.pdfbox</groupId><artifactId>pdfbox</artifactId><version>[3.0,3.1)</version></dependency>
+<dependency><groupId>com.github.librepdf</groupId><artifactId>openpdf</artifactId><version>[2.0,4.0)</version></dependency>
+<dependency><groupId>org.jfree</groupId><artifactId>jfreechart</artifactId><version>[1.5,1.6)</version></dependency>
+<dependency><groupId>com.itextpdf</groupId><artifactId>kernel</artifactId><version>[9.0,10.0)</version></dependency><dependency><groupId>com.itextpdf</groupId><artifactId>layout</artifactId><version>[9.0,10.0)</version></dependency><dependency><groupId>com.itextpdf</groupId><artifactId>io</artifactId><version>[9.0,10.0)</version></dependency>
+<dependency><groupId>org.slf4j</groupId><artifactId>slf4j-nop</artifactId><version>2.0.16</version></dependency></dependencies></project>
