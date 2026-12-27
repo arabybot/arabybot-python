@@ -8,6 +8,12 @@ for P in $(ls -d ah ab 2>/dev/null); do
   run install npm install --no-audit --no-fund || continue
   run init npx convex init
   [ $P = ab ] && npx convex env set ARABYBOT_SEND_KEY not-a-real-key > $ROOT/report/ab-env.txt 2>&1
+  if [ ! -d example/convex/_generated ]; then
+    # The very first run: the app's config reads its own generated names, so they start as untyped ones.
+    mkdir -p example/convex/_generated
+    printf 'import { anyApi, componentsGeneric } from "convex/server";\nexport const api = anyApi;\nexport const internal = anyApi;\nexport const components = componentsGeneric();\n' > example/convex/_generated/api.js
+    printf 'export { queryGeneric as query, mutationGeneric as mutation, actionGeneric as action, internalMutationGeneric as internalMutation, internalActionGeneric as internalAction, internalQueryGeneric as internalQuery } from "convex/server";\n' > example/convex/_generated/server.js
+  fi
   run codegen npx convex codegen --component-dir ./src/component
   run build npm run build
   run push npx convex dev --once --typecheck-components
