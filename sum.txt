@@ -1,0 +1,21 @@
+Move table to (database.table) || خيارات الجدول || Copy table to (database.table) || صيانة الجدول || حذف البيانات او الجدول
+red: إفراغ الجدول (TRUNCATE) || Empty the table (DELETE FROM) || إسقاط الجدول (DROP)
+ops-ar done
+Move table to (database.table) || Table options || Copy table to (database.table) || Table maintenance || Delete data or table
+red: Empty the table (TRUNCATE) || Empty the table (DELETE FROM) || Delete the table (DROP)
+ops-en done
+moveTableForm:customers,tableOptionsForm:customers,copyTable:customers
+ Table customers has been renamed to clients.
+rename done
+modal: 
+ MySQL returned an empty result set (i.e. zero rows). (Query took 0.0033 seconds.) || MySQL returned an empty result set (i.e. zero rows). (Query took 0.0033 seconds.)
+truncate done
+CodeGen, CSV, CSV for MS Excel, JSON, LaTeX, MediaWiki Table, Microsoft Word 2000, OpenDocument Spreadsheet, OpenDocument Text, PDF, PHP array, SQL, Texy! text, XML, YAML
+products.csv 226964223b226e616d65223b227072696365223b2273746f636b223b22637265617465645f6174220d0a2231223b223f3f3f3f203f3f3f3f3f203f3f
+csv done
+Tables_in_shop
+clients
+orders
+products
+COUNT(*)
+0
