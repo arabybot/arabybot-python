@@ -1,0 +1,318 @@
+/* Sutoor 1.0.0 (night), a Typora theme by ArabyBot. https://arabybot.com/tools/typora-arabic-theme
+   MIT licence. Fonts: IBM Plex, SIL Open Font License 1.1. */
+
+:root {
+  --bg-color: #161c23;
+  --side-bar-bg-color: #11161c;
+  --text-color: #d7dee5;
+  --soft: #97a5b2;
+  --rule: #33404c;
+  --quote-rule: #2c3b4a;
+  --tint: #1d252e;
+  --pen: #ff8d80;
+  --link: #8fc0f5;
+  --select-text-bg-color: #2f4d6d;
+  --mark: #6b5a12;
+  --mark-text: #fff6cf;
+  --md-char-color: #63727f;
+  --meta-content-color: #97a5b2;
+  --primary-color: #8fc0f5;
+  --primary-btn-border-color: #8fc0f5;
+  --primary-btn-text-color: #11161c;
+  --window-border: 1px solid #2a343e;
+  --active-file-bg-color: #26313c;
+  --active-file-text-color: #ffffff;
+  --active-file-border-color: #ff8d80;
+  --item-hover-bg-color: #212b35;
+  --item-hover-text-color: #ffffff;
+  --control-text-color: #97a5b2;
+  --control-text-hover-color: #ffffff;
+  --blur-text-color: #56636f;
+  --field: #0f141a;
+  --shadow: 0 6px 24px rgba(0, 0, 0, .55);
+  --c-key: #e6a3d0; --c-str: #94d3a8; --c-num: #f3b783; --c-com: #8b99a6; --c-def: #8fc0f5; --c-tag: #ff9c92;
+  --note: #8fc0f5; --tip: #94d3a8; --important: #c8a9f2; --warning: #ecc06a; --caution: #ff9c92;
+  --box-off: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='2.75' y='2.75' width='14.5' height='14.5' rx='2.5' fill='none' stroke='%2397a5b2' stroke-width='1.5'/%3E%3C/svg%3E");
+  --box-on: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect x='2.75' y='2.75' width='14.5' height='14.5' rx='2.5' fill='none' stroke='%2397a5b2' stroke-width='1.5'/%3E%3Cpath d='M6 10.2l3 3 5.4-6.4' fill='none' stroke='%23ff8d80' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+html { color-scheme: dark; }
+
+/* ==========================================================================
+   Direction: every paragraph, heading, list item, table cell and quote starts
+   from the side its own language starts from. Nothing to switch.
+   The first letter decides, as Unicode's rule for paragraphs says.
+   ========================================================================== */
+
+:root {
+  --step: 1.8em;              /* indent of one list level, the same on both sides */
+  --marker-color: currentColor;
+  --marker-1: "•";
+  --marker-2: "◦";
+  --marker-3: "▪";
+}
+
+#write p,
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6,
+#write li,
+#write blockquote,
+#write th, #write td,
+#write summary, #write figcaption,
+#write .md-toc-item,
+#write .md-def-footnote,
+#write .md-def-link {
+  unicode-bidi: plaintext;
+  text-align: start;
+}
+
+/* A formula, a piece of code and a key never turn round. */
+#write code, #write kbd, #write samp, #write tt,
+#write .md-inline-math, #write .md-math-block, #write .mathjax-block, #write mjx-container {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+#write pre, #write .md-fences, #write .md-meta-block, #write .md-htmlblock-container pre {
+  direction: ltr;
+  text-align: left;
+}
+
+/* --- Lists -----------------------------------------------------------------
+   The browser hangs bullets on the side of the list, not of the text. So the
+   bullet is drawn as the first thing in the paragraph and goes where the
+   paragraph starts. Both sides are indented, so both have room for it. */
+#write ul, #write ol {
+  list-style: none;
+  padding: 0 var(--step);
+  margin-left: 0;
+  margin-right: 0;
+}
+#write li { position: relative; }
+#write li > p { margin-left: 0; margin-right: 0; }
+
+#write li > p:first-of-type { text-indent: calc(-1 * var(--step)); }
+#write li > p:first-of-type > * { text-indent: 0; }
+#write li > p:first-of-type::before {
+  content: var(--marker-1);
+  display: inline-block;
+  width: var(--step);
+  text-indent: 0;
+  text-align: center;
+  unicode-bidi: isolate;
+  color: var(--marker-color);
+  font-weight: inherit;
+}
+#write ul ul > li > p:first-of-type::before,
+#write ol ul > li > p:first-of-type::before { content: var(--marker-2); }
+#write ul ul ul > li > p:first-of-type::before,
+#write ol ul ul > li > p:first-of-type::before,
+#write ul ol ul > li > p:first-of-type::before,
+#write ol ol ul > li > p:first-of-type::before { content: var(--marker-3); }
+
+/* Numbers come from the list itself, so a list that starts at 5 starts at 5. */
+#write ol > li > p:first-of-type::before {
+  content: counter(list-item) !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+#write ol ol > li > p:first-of-type::before { content: counter(list-item, lower-alpha) !important; }
+
+/* An item that opens with something else than text keeps the ordinary bullet. */
+#write li:not(:has(> p)) { list-style: disc; }
+
+/* --- Check boxes -------------------------------------------------------------
+   The box is drawn in the text. The real one lies over both margins, unseen,
+   so a click on the drawn box reaches it whichever side it is on. */
+#write li.md-task-list-item, #write li.task-list-item { padding: 0; }
+#write li.md-task-list-item > input,
+#write li.task-list-item > input {
+  -webkit-appearance: none;
+  appearance: none;
+  position: absolute;
+  top: 0;
+  left: calc(-1 * var(--step));
+  width: calc(100% + 2 * var(--step));
+  height: 1.9em;
+  margin: 0;
+  opacity: 0;
+  z-index: 1;
+  cursor: pointer;
+  clip-path: polygon(0 0, var(--step) 0, var(--step) 100%, calc(100% - var(--step)) 100%, calc(100% - var(--step)) 0, 100% 0, 100% 100%, 0 100%);
+}
+#write li.md-task-list-item > p:first-of-type::before,
+#write li.task-list-item > p:first-of-type::before {
+  content: "" !important;
+  height: 1.1em;
+  vertical-align: -.2em;
+  background: var(--box-off) center / 1.05em 1.05em no-repeat;
+}
+#write li.md-task-list-item > input:checked ~ p:first-of-type::before,
+#write li.task-list-item > input:checked ~ p:first-of-type::before { background-image: var(--box-on); }
+
+/* --- Tables --------------------------------------------------------------------
+   Columns run from the left. When the first column is right-aligned in the
+   Markdown itself ( | ---: | ), they run from the right. */
+#write table { direction: ltr; }
+#write table:has(thead th:first-child[style*="right"]) { direction: rtl; }
+
+/* --- The side panel --- */
+.outline-item, .outline-label, .file-list-item, .file-node-title, .file-list-item-summary, .file-list-item-file-name {
+  unicode-bidi: plaintext;
+}
+.outline-item { text-align: start; }
+
+/* ==========================================================================
+   Look: ink on ruled paper, corrections in red pen.
+   IBM Plex has Arabic and Latin letters drawn to go together, so a line that
+   mixes both keeps one height and one weight.
+   ========================================================================== */
+
+@font-face { font-family: "Sutoor Arabic"; font-weight: 400; src: url("sutoor/IBMPlexSansArabic-Regular.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: "Sutoor Arabic"; font-weight: 600 700; src: url("sutoor/IBMPlexSansArabic-SemiBold.woff2") format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: "Sutoor Latin"; font-weight: 400; src: url("sutoor/IBMPlexSans-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Sutoor Latin"; font-weight: 400; font-style: italic; src: url("sutoor/IBMPlexSans-Italic.woff2") format("woff2"); }
+@font-face { font-family: "Sutoor Latin"; font-weight: 600 700; src: url("sutoor/IBMPlexSans-SemiBold.woff2") format("woff2"); }
+@font-face { font-family: "Sutoor Latin"; font-weight: 600 700; font-style: italic; src: url("sutoor/IBMPlexSans-SemiBoldItalic.woff2") format("woff2"); }
+@font-face { font-family: "Sutoor Mono"; font-weight: 400; src: url("sutoor/IBMPlexMono-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Sutoor Mono"; font-weight: 600 700; src: url("sutoor/IBMPlexMono-SemiBold.woff2") format("woff2"); }
+
+:root {
+  --text: "Sutoor Arabic", "Sutoor Latin", "Segoe UI", "Geeza Pro", system-ui, sans-serif;
+  --monospace: "Sutoor Mono", "Sutoor Arabic", Consolas, Menlo, monospace;
+  --line: 1.85rem;
+  --marker-color: var(--pen);
+}
+
+html { font-size: 17px; }
+html, body { background: var(--bg-color); color: var(--text-color); font-family: var(--text); -webkit-font-smoothing: antialiased; }
+#write { max-width: 46rem; margin: 0 auto; padding: 2.4rem 2.2rem 6rem; line-height: var(--line); }
+@media (min-width: 1500px) { #write { max-width: 52rem; } }
+
+#write p { margin: 0 0 1rem; }
+#write h1, #write h2, #write h3, #write h4, #write h5, #write h6 { font-weight: 600; line-height: 1.5; break-after: avoid; }
+#write h1 { font-size: 2rem; line-height: 1.4; margin: 1.4rem 0 1.4rem; padding-bottom: .55rem; border-bottom: 2px solid var(--text-color); }
+#write h2 { font-size: 1.45rem; margin: 2.3rem 0 .9rem; padding-bottom: .35rem; border-bottom: 1px solid var(--rule); }
+#write h3 { font-size: 1.18rem; margin: 1.9rem 0 .6rem; }
+#write h4 { font-size: 1rem; margin: 1.6rem 0 .5rem; }
+#write h5, #write h6 { font-size: .92rem; margin: 1.4rem 0 .4rem; color: var(--soft); }
+#write > h1:first-child, #write > h2:first-child { margin-top: 0; }
+
+#write a { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .28em; }
+#write a:hover { text-decoration-thickness: 2px; }
+#write strong, #write b { font-weight: 600; }
+#write em { font-style: italic; }
+#write mark { background: var(--mark); color: var(--mark-text); padding: .1em .2em; border-radius: 2px; }
+#write hr { height: 0; border: 0; border-top: 1px solid var(--rule); background: none; margin: 2.2rem 0; }
+
+#write ul, #write ol { margin-top: 0; margin-bottom: 1rem; }
+#write li > ul, #write li > ol { margin-bottom: 0; }
+#write li > p { margin-bottom: .3rem; }
+#write li.task-list-done > p, #write li.md-task-list-item > input:checked ~ p { color: var(--soft); }
+
+/* Quotes are written on ruled lines. */
+#write blockquote:not(.md-alert) {
+  margin: 1.4rem 0;
+  padding: 0 1.2rem;
+  border: 0;
+  color: inherit;
+  background: repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--line) - 1px), var(--quote-rule) calc(var(--line) - 1px), var(--quote-rule) var(--line));
+}
+#write blockquote:not(.md-alert) p { margin: 0 0 var(--line); line-height: var(--line); }
+#write blockquote:not(.md-alert) > :last-child { margin-bottom: 0; }
+#write blockquote:not(.md-alert) blockquote { margin: 0 0 var(--line); background: none; color: var(--soft); }
+
+/* Notes: > [!NOTE] */
+#write .md-alert { margin: 1.4rem 0; padding: .8rem 1.2rem; border: 1px solid var(--note); border-radius: 4px; background: var(--tint); color: inherit; }
+#write .md-alert p:last-child { margin-bottom: 0; }
+#write .md-alert-text { color: var(--note); font-weight: 600; }
+#write .md-alert-tip { border-color: var(--tip); } #write .md-alert-text-tip { color: var(--tip); }
+#write .md-alert-important { border-color: var(--important); } #write .md-alert-text-important { color: var(--important); }
+#write .md-alert-warning { border-color: var(--warning); } #write .md-alert-text-warning { color: var(--warning); }
+#write .md-alert-caution { border-color: var(--caution); } #write .md-alert-text-caution { color: var(--caution); }
+
+#write figure { margin: 0; overflow-x: auto; }
+#write table { width: 100%; border-collapse: collapse; margin: 1.2rem 0 1.4rem; font-size: .94rem; font-variant-numeric: tabular-nums; }
+#write th, #write td { border: 0; border-bottom: 1px solid var(--rule); padding: .5rem .8rem; vertical-align: top; }
+#write thead th { font-weight: 600; border-bottom: 2px solid var(--text-color); }
+#write tr { break-inside: avoid; background: none; }
+#write thead { display: table-header-group; background: none; }
+
+#write code, #write tt { font-family: var(--monospace); font-size: .88em; background: var(--tint); border: 1px solid var(--rule); border-radius: 3px; padding: .08em .35em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+#write kbd { font-family: var(--monospace); font-size: .82em; color: inherit; background: var(--bg-color); border: 1px solid var(--soft); border-bottom-width: 2px; border-radius: 4px; padding: .1em .45em; box-shadow: none; }
+#write .md-fences { font-family: var(--monospace); font-size: .88rem; line-height: 1.7; background: var(--tint); border: 1px solid var(--rule); border-radius: 4px; padding: .9rem 1rem; margin: 1.2rem 0 1.4rem; }
+#write .CodeMirror-gutters { background: transparent; border-right: 1px solid var(--rule); }
+#write .CodeMirror-linenumber { color: var(--soft); }
+#write pre.md-meta-block { font-family: var(--monospace); font-size: .85rem; color: var(--soft); background: transparent; border: 0; border-bottom: 1px dashed var(--rule); padding: 0 0 .8rem; }
+
+.cm-s-inner, .cm-s-inner .cm-variable, .cm-s-inner .cm-operator, .cm-s-inner .cm-property { color: var(--text-color); }
+.cm-s-inner .cm-keyword, .cm-s-inner .cm-builtin { color: var(--c-key); }
+.cm-s-inner .cm-string, .cm-s-inner .cm-string-2 { color: var(--c-str); }
+.cm-s-inner .cm-number, .cm-s-inner .cm-atom { color: var(--c-num); }
+.cm-s-inner .cm-comment { color: var(--c-com); }
+.cm-s-inner .cm-def, .cm-s-inner .cm-variable-2, .cm-s-inner .cm-variable-3, .cm-s-inner .cm-header, .cm-s-inner .cm-link { color: var(--c-def); }
+.cm-s-inner .cm-tag, .cm-s-inner .cm-attribute, .cm-s-inner .cm-meta, .cm-s-inner .cm-qualifier { color: var(--c-tag); }
+.cm-s-inner .cm-error { color: var(--caution); background: none; }
+.CodeMirror div.CodeMirror-cursor { border-left: 1px solid var(--text-color); }
+.CodeMirror-selected, .cm-s-inner .CodeMirror-selectedtext, .CodeMirror-selectedtext { background: var(--select-text-bg-color) !important; color: inherit !important; }
+
+#write .md-toc { margin: 1.2rem 0 2rem; }
+#write .md-toc-content { margin: 0; }
+#write .md-toc-item { display: block; color: inherit; padding: .1rem 0; }
+#write .md-toc-item a { color: inherit; text-decoration: none; }
+#write .md-toc-item a:hover { color: var(--pen); }
+#write .md-toc-h1 .md-toc-inner { margin: 0; font-weight: 600; }
+#write .md-toc-h2 { padding: .1rem 1.3rem; } #write .md-toc-h3 { padding: .1rem 2.6rem; } #write .md-toc-h4 { padding: .1rem 3.9rem; } #write .md-toc-h5 { padding: .1rem 5.2rem; } #write .md-toc-h6 { padding: .1rem 6.5rem; }
+#write .md-toc-inner { margin: 0; }
+
+#write sup.md-footnote { background: none; color: var(--pen); padding: 0 .15em; font-weight: 600; }
+#write .md-def-footnote { font-size: .9rem; color: var(--soft); }
+#write .md-image > .md-meta { color: var(--soft); background: transparent; }
+#write img { max-width: 100%; }
+.md-inline-math script, .md-comment { color: var(--soft); }
+.md-search-hit { background: var(--mark); } .md-search-hit * { color: var(--mark-text); }
+::selection, *.in-text-selection { background: var(--select-text-bg-color); text-shadow: none; }
+
+/* --- The window --- */
+body, button, input, select, textarea, div.code-tooltip-content { color: var(--text-color); font-family: var(--text); }
+#typora-sidebar { border-right: var(--window-border); background: var(--side-bar-bg-color); font-size: .88rem; }
+.outline-item:hover, .file-list-item:hover { background: var(--item-hover-bg-color); color: var(--item-hover-text-color); }
+.outline-item-active > .outline-item { color: var(--pen); font-weight: 600; }
+.file-library-node.active > .file-node-background, .file-list-item.active { background: var(--active-file-bg-color); }
+.context-menu, .dropdown-menu, #spell-check-panel, #footer-word-count-info, .auto-suggest-container, #typora-quick-open, .modal-content, .megamenu-content, .megamenu-opened header, #sidebar-files-menu, .ty-table-edit, div.code-tooltip, #write div.md-toc-tooltip, .md-table-resize-popover, .popover, #md-notification, #md-searchpanel {
+  background: var(--bg-color); color: var(--text-color); border-color: var(--rule);
+}
+.context-menu, .dropdown-menu, .auto-suggest-container, #typora-quick-open, .modal-content, .popover { box-shadow: var(--shadow); }
+.dropdown-menu > li > a, .context-menu > li > a, .megamenu-menu-panel .dropdown-menu > li > a { color: inherit; }
+.dropdown-menu > li > a:hover, .context-menu > li > a:hover, .dropdown-menu > li.active > a, .typora-quick-open-item.active, .typora-quick-open-item:hover, .auto-suggest-container > .active { background: var(--item-hover-bg-color); color: var(--item-hover-text-color); }
+.dropdown-menu .divider, .context-menu.dropdown-menu .divider { background: var(--rule); opacity: 1; }
+#typora-quick-open input, #md-searchpanel input, .modal-content input, .ty-preferences input[type="search"], .ty-preferences select { background: var(--field); color: inherit; border: 1px solid var(--rule); }
+.modal-content .input-group-addon, .modal-header, .modal-footer, .popover-title { background: transparent; color: inherit; border-color: var(--rule); }
+.btn, .btn-default { background: transparent; color: inherit; }
+.btn-default:hover, .btn-default:focus, .btn:hover { background: var(--item-hover-bg-color); color: var(--item-hover-text-color); }
+.btn-primary { background: var(--primary-color); color: var(--primary-btn-text-color); }
+.megamenu-menu-panel h1, .megamenu-menu-panel h2, .megamenu-menu-panel table td:nth-child(1), .long-btn { color: inherit; }
+#recent-file-panel tbody tr:nth-child(2n-1) { background: transparent !important; }
+.ty-preferences .nav-group-item.active, .export-item.active, .export-items-list-control, .export-detail { background: var(--item-hover-bg-color); color: inherit; }
+footer.ty-footer { background: var(--bg-color); color: var(--soft); border-color: var(--rule); }
+.footer-item:hover, .sidebar-footer-item:hover, #footer-word-count:hover { background: var(--item-hover-bg-color); color: var(--item-hover-text-color); }
+#top-titlebar, #top-titlebar * { color: var(--text-color); }
+#ty-tooltip { background: var(--text-color); color: var(--bg-color); }
+::-webkit-scrollbar-thumb { background: var(--rule); }
+::-webkit-scrollbar-thumb:hover { background: var(--soft); }
+
+/* --- Focus mode --- */
+.on-focus-mode .md-end-block:not(.md-focus):not(.md-focus-container) *,
+.on-focus-mode li[cid]:not(.md-focus-container),
+.on-focus-mode li:not(.md-focus-container) > p:first-of-type::before { color: var(--blur-text-color) !important; }
+
+/* --- Source mode --- */
+#typora-source { font-family: var(--monospace); color: var(--text-color); }
+#typora-source .cm-header { color: var(--pen); font-weight: 600; }
+#typora-source .CodeMirror-gutters { background: transparent; border-color: var(--rule); }
+
+/* --- PDF and print --- */
+@media print {
+  html { font-size: 11.5pt; }
+  #write { max-width: none; padding: 0; }
+  #write .md-fences, #write blockquote, #write .md-alert, #write figure, #write img { break-inside: avoid; }
+  #write p { orphans: 2; widows: 2; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
