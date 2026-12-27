@@ -1,0 +1,46 @@
+name: Stream Deck keys
+on:
+  push:
+    branches: [infra-deck]
+permissions:
+  contents: write
+jobs:
+  real:
+    strategy:
+      fail-fast: false
+      matrix: {os: [windows-latest, macos-latest]}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with: {node-version: 24}
+      - shell: bash
+        run: |
+          set +e; mkdir -p out-r; node --version > out-r/${{ matrix.os }}.txt
+          node tests/words.mjs >> out-r/${{ matrix.os }}.txt 2>&1
+          node real/real.mjs out/com.arabybot.arabic-text-keys.sdPlugin/bin/plugin.js >> out-r/${{ matrix.os }}.txt 2>&1
+          node tests/ah-host.mjs >> out-r/${{ matrix.os }}.txt 2>&1
+          true
+      - uses: actions/upload-artifact@v7
+        with: {name: "r-${{ matrix.os }}", path: out-r}
+  build:
+    needs: real
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with: {node-version: 24}
+      - uses: actions/download-artifact@v8
+        with: {path: ../r, merge-multiple: true}
+      - run: |
+          set +e
+          mkdir -p ../out; { node real/whois.mjs; echo "exit $?"; } > ../out/whois.txt 2>&1
+          cd out; for p in com.arabybot.arabic-text-keys com.arabyhost.domain-expiry-watch; do npx -y @elgato/cli@1.10.8 validate $p.sdPlugin --no-update-check; npx -y @elgato/cli@1.10.8 pack $p.sdPlugin --output ../../out --force --no-update-check; done > ../../out/pack.txt 2>&1; cd ..
+          (for f in ../r/*.txt; do echo "== $f"; cat $f; done; echo "== pack"; cat ../out/pack.txt; echo "== whois"; cat ../out/whois.txt) > ../out/sum.txt; ls -la ../out >> ../out/sum.txt; true
+      - name: Report
+        run: |
+          cd ../out && echo "$GITHUB_SHA" > sha; git init -q -b infra-deck-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-deck-report

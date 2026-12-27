@@ -1,0 +1,20 @@
+// ab-host.mjs: the whole plugin against the stand-in, with stand-ins for the Mac's programs (this server is neither Windows nor a Mac)
+import { host, is, sum } from './host.mjs'; import { writeFileSync, readFileSync } from 'node:fs';
+const T = process.env.BOARD, ID = 'com.arabybot.arabic-text-keys', put = t => writeFileSync(T + '/board', t), got = () => readFileSync(T + '/board', 'utf8'), select = t => writeFileSync(T + '/selected', t);
+const h = await host(new URL('./fake/bin/plugin.js', import.meta.url).pathname, ID); const on = (c, a = 'ok') => h.next(m => m.context === c && m.event === (a === 'ok' ? 'showOk' : 'showAlert'));
+const press = async (action, c, settings, selected, result = 'ok') => { select(selected); h.event('willAppear', action, c, { settings }); h.event('keyDown', action, c, { settings }); await on(c, result); return got(); };
+is('keyboard', await press('fix-keyboard-layout', 'a', { keyboard: 'windows' }, 'hgsghl ugd;l') === 'السلام عليكم', got());
+is('franco', await press('franco-to-arabic', 'b', {}, 'ezayak 3amel eh ya sa7by') === 'ازيك عامل ايه يا صاحبي' || /عامل/.test(got()), got()); console.log(got());
+is('amount', await press('amount-in-words', 'c', { money: 'SAR' }, '1,250') === 'فقط ألف ومائتان وخمسون ريالًا سعوديًا لا غير', got());
+is('amount keep', await press('amount-in-words', 'd', { money: 'SAR', keep: true, frame: false }, ' 3 ') === '3 (ثلاثة ريالات سعودية)', got());
+is('clean', await press('clean-arabic-text', 'e', {}, 'مُحَمَّد') === 'محمد', got());
+put('hgsghl'); await press('fix-keyboard-layout', 'f', { work: 'copied', keyboard: 'windows' }, 'other'); is('copied only', got() === 'السلام', got());
+put('stay'); await press('clean-arabic-text', 'g', {}, '', 'no'); is('nothing selected', got() === 'stay', got());
+await press('amount-in-words', 'i', {}, 'hello', 'no'); is('no number', got() === 'hello', got());
+h.event('willAppear', 'hijri-date', 'j', { settings: {} }); const p = h.picture(await h.next(m => m.event === 'setImage' && m.context === 'j')); is('picture', p.startsWith('<svg') && p.includes('<path'));
+h.event('didReceiveSettings', 'hijri-date', 'j', { settings: { digits: 'arabic' } }); const q = h.picture(await h.next(m => m.event === 'setImage' && m.context === 'j')); is('other digits', q !== p);
+h.event('keyDown', 'hijri-date', 'j', { settings: { form: 'numbers' } }); await on('j'); is('date', /^14\d\d\/\d\d\/\d\d$/.test(got()), got());
+writeFileSync(T + '/refuse', '1'); put('hgsghl'); h.event('keyDown', 'fix-keyboard-layout', 'a', { settings: { keyboard: 'windows' } }); await on('a', 'no'); is('Mac without the permission: nothing changes', got() === 'hgsghl', got()); is('says why in the log', h.heard.some(m => m.event === 'logMessage' && /Accessibility/.test(m.payload.message)));
+h.event('keyDown', 'hijri-date', 'j', { settings: { form: 'hijri' } }); await on('j', 'no'); is('the date is copied all the same', /هـ$/.test(got()), got());
+h.event('willAppear', 'hijri-date', 'k', { settings: {}, isInMultiAction: true }); h.event('willDisappear', 'hijri-date', 'j'); h.send({ event: 'systemDidWakeUp' }); h.event('keyDown', 'unknown', 'z'); is('ends with the program', await h.end() === 0, h.errors.join('')); is('quiet', !h.errors.length, h.errors.join(''));
+sum();

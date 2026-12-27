@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings</title>
+<script src="sdpi-components.js"></script>
+<style>.mac, .note { margin: 0 11px 10px 106px; color: #c8c8c8; font: 9pt/1.4 "Segoe UI", Arial, sans-serif; }</style>
+</head>
+<body>
+<sdpi-item label="When pressed"><sdpi-select setting="after" default="paste"><option value="paste">Write the date</option><option value="copy">Only copy the date</option></sdpi-select></sdpi-item><sdpi-item label="Date"><sdpi-select setting="form" default="both"><option value="both">Hijri and Gregorian</option><option value="hijri">Hijri</option><option value="gregorian">Gregorian</option><option value="numbers">Hijri in numbers: 1448/07/18</option></sdpi-select></sdpi-item><sdpi-item label="Weekday"><div><sdpi-checkbox setting="weekday" label="Write its name too" default="true"></sdpi-checkbox></div></sdpi-item><sdpi-item label="Digits"><sdpi-select setting="digits" default="latin"><option value="latin">1 2 3</option><option value="arabic">١ ٢ ٣</option></sdpi-select></sdpi-item><sdpi-item label="Month names"><sdpi-select setting="months" default="egypt"><option value="egypt">يناير، فبراير (Egypt, Gulf)</option><option value="levant">كانون الثاني، شباط (Levant, Iraq)</option><option value="algeria">جانفي، فيفري (Algeria, Tunisia)</option><option value="morocco">يناير، غشت (Morocco)</option></sdpi-select></sdpi-item><sdpi-item label="Move Hijri day"><sdpi-select setting="move" default="0"><option value="-2">2 days back</option><option value="-1">1 day back</option><option value="0">As in Umm al-Qura</option><option value="1">1 day on</option><option value="2">2 days on</option></sdpi-select></sdpi-item><p class="mac" id="mac" hidden>macOS asks once: allow Stream Deck under Privacy &amp; Security, Accessibility.</p>
+<sdpi-item><sdpi-button id="help">Help</sdpi-button></sdpi-item>
+<script>
+document.getElementById('help').addEventListener('click', function () { SDPIComponents.streamDeckClient.send('openUrl', { url: 'https://arabybot.com/stream-deck/guide/#hijri-date' }); });
+var mac = document.getElementById('mac'); if (mac) mac.hidden = !/Mac/.test(navigator.platform);
+</script>
+</body>
+</html>

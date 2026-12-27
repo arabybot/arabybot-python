@@ -1,0 +1,14 @@
+Arabic Text Keys for Stream Deck, by ArabyBot (https://arabybot.com/stream-deck/)
+
+The code: MIT licence, copyright (c) 2026 ArabyBot.
+
+bin/words.txt: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
+  Made from a list of colloquial words written by ArabyBot and from the Arabic word list of FrequencyWords by Hermit Dave
+  (https://github.com/hermitdave/FrequencyWords, content/2018, CC BY-SA 4.0), which counts words in OpenSubtitles 2018.
+  Changes: marks removed, the 32,000 most frequent words kept, counts turned into one weight letter per word.
+
+bin/letters.json and the letters in the pictures: shapes from the font Zain, copyright 2024 The Zain Project Authors
+  (https://github.com/googlefonts/zain), SIL Open Font License 1.1.
+
+ui/sdpi-components.js: sdpi-components v4.0.1, copyright Corsair Memory Inc. and other contributors (https://sdpi-components.dev), MIT licence;
+  contains Lit, copyright 2019 Google LLC, BSD-3-Clause.
