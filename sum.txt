@@ -1,0 +1,61 @@
+......................................................................   [100%]
+70 passed in 1.08s
+2 |
+  - from .dates import ArabicDateFormatter, ArabicConciseDateFormatter, HijriDateFormatter, HijriLocator
+3 + from .dates import ArabicConciseDateFormatter, ArabicDateFormatter, HijriDateFormatter, HijriLocator
+4 | from .layout import rtl
+  |
+
+PLR0912 Too many branches (13 > 12)
+  --> src/mpl_arabic/layout.py:19:5
+   |
+19 | def rtl(target, *, x=True, columns=True, digits=False, country="EG"):
+   |     ^^^
+20 |     """
+21 |     Turn a finished chart into one that reads from right to left. Call it last, just before ``savefig`` or ``show``.
+   |
+
+SIM102 Use a single `if` statement instead of nested `if` statements
+   --> src/mpl_arabic/layout.py:216:5
+    |
+214 |       if changed != content:
+215 |           text.set_text(changed)
+216 | /     if "\n" in changed and has_arabic(changed) and text._multialignment in (None, "left"):
+217 | |         # Several lines hang together on the right, unless they are centred.
+218 | |         if text.get_horizontalalignment() != "center":
+    | |______________________________________________________^
+219 |               text.set_multialignment("right")
+    |
+help: Combine `if` statements using `and`
+
+Found 7 errors.
+[*] 2 fixable with `--fix`.
+--- examples/notes.py
++++ examples/notes.py
+@@ -8,7 +8,9 @@
+ fig, ax = plt.subplots(figsize=(7.5, 3.6), layout="constrained")
+ ax.plot(hours, [21, 19, 24, 33, 35, 28, 22], color="#d1495b", label="اليوم")
+ ax.plot(hours, [18, 17, 21, 27, 29, 24, 19], color="#5b6c8f", linestyle="--", label="أمس")
+-ax.annotate("الذروة 35 درجة\nفي الرابعة عصرًا", (16, 35), xytext=(14, -34), textcoords="offset points", arrowprops={"arrowstyle": "-"})
++ax.annotate(
++    "الذروة 35 درجة\nفي الرابعة عصرًا", (16, 35), xytext=(14, -34), textcoords="offset points", arrowprops={"arrowstyle": "-"}
++)
+ ax.set_xticks(hours)
+ ax.set_xlabel("الساعة", loc="right")
+ ax.set_title("درجات الحرارة في القاهرة", loc="left")
+
+1 file would be reformatted, 20 files already formatted
+3.11.2
+total 500
+drwxr-xr-x 2 runner runner  4096 Dec 27 20:22 .
+drwxr-xr-x 3 runner runner  4096 Dec 27 20:22 ..
+-rw-r--r-- 1 root   root   34497 Dec 27 20:22 bars-before.png
+-rw-r--r-- 1 root   root   34303 Dec 27 20:22 bars.png
+-rw-r--r-- 1 root   root   47444 Dec 27 20:22 digits-before.png
+-rw-r--r-- 1 root   root   40410 Dec 27 20:22 digits.png
+-rw-r--r-- 1 root   root   38453 Dec 27 20:22 months.png
+-rw-r--r-- 1 root   root   66006 Dec 27 20:22 notes-before.png
+-rw-r--r-- 1 root   root   66366 Dec 27 20:22 notes.png
+-rw-r--r-- 1 root   root   20403 Dec 27 20:22 old-recipe.png
+-rw-r--r-- 1 root   root   67027 Dec 27 20:22 ramadan-before.png
+-rw-r--r-- 1 root   root   67227 Dec 27 20:22 ramadan.png
