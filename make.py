@@ -35,6 +35,6 @@ gsub = zain.tt['GSUB'].table; tags = sorted({f.FeatureTag for f in gsub.FeatureL
 for tag in tags:
     if tag.startswith(('ss', 'cv', 'locl', 'salt')) and zain.draw('٣', **{tag: True})[1] != zain.draw('3')[1]: print('real digits with', tag)
 other = Font('almarai/Almarai-Bold.ttf', 'almarai-b.ttf'); print(other.owner, '|', (other.licence or '')[:90])
-ab['east'] = {c: other.draw(c) for c in '٠١٢٣٤٥٦٧٨٩'}; print(ab['east']['٣'][1] != other.draw('3')[1], {c: v[0] for c, v in ab['east'].items()}, {c: v[2] for c, v in ab['east'].items()})
+ab['sets'] = {s: {c: zain.draw(c, **{s: True}) for c in '٠١٢٣٤٥٦٧٨٩'} for s in ('ss01', 'ss02', 'ss03')}; ab['east'] = {c: other.draw(c) for c in '٠١٢٣٤٥٦٧٨٩'}; print(ab['east']['٣'][1] != other.draw('3')[1], {c: v[0] for c, v in ab['east'].items()}, {c: v[2] for c, v in ab['east'].items()})
 json.dump(ab, open('../out/ab.json', 'w'), ensure_ascii=False, separators=(',', ':'))
 print('ab', len(open('../out/ab.json').read()), 'ah', len(open('../out/ah.json').read())); print(zain.owner, '|', zain.licence); print(plex.owner, '|', plex.licence); print(ab['months'][3][2], ab['art']['كَتَبَ'][2], ah['bold']['W'][0])
