@@ -1,0 +1,24 @@
+<fieldset>
+  <legend>{{ text_captcha }}</legend>
+  <div class="form-group required">
+    <div{% if checkout %} id="input-payment-captcha"{% else %} class="col-sm-10 col-sm-offset-2"{% endif %}>
+      <div id="{{ id }}"></div>
+      {% if error_captcha %}<div class="text-danger">{{ error_captcha }}</div>{% endif %}
+    </div>
+  </div>
+</fieldset>
+<script>
+(function () {
+  var place = document.getElementById('{{ id }}'), name = '{{ service }}';
+  function draw() {
+    window[name].render(place, name === 'hcaptcha' ? { sitekey: '{{ site_key }}', theme: '{{ theme }}', hl: '{{ language }}' } : { sitekey: '{{ site_key }}', theme: '{{ theme }}', language: '{{ language }}', size: 'flexible' });
+  }
+  if (window[name] && window[name].render) return draw();
+  if (window.captchaWaiting) return window.captchaWaiting.push(draw);
+  window.captchaWaiting = [draw];
+  window.captchaLoaded = function () { window.captchaWaiting.forEach(function (one) { one(); }); window.captchaWaiting = null; };
+  var api = document.createElement('script');
+  api.src = (name === 'hcaptcha' ? 'https://js.hcaptcha.com/1/api.js?recaptchacompat=off&' : 'https://challenges.cloudflare.com/turnstile/v0/api.js?') + 'render=explicit&onload=captchaLoaded';
+  document.head.appendChild(api);
+})();
+</script>

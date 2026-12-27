@@ -1,0 +1,7 @@
+{
+  "name": "Turnstile and hCaptcha for forms",
+  "description": "Asks Cloudflare Turnstile or hCaptcha before an account, a message, a review or a return is accepted.",
+  "version": "1.0.0",
+  "author": "ArabyHost",
+  "link": "https://arabyhost.com"
+}

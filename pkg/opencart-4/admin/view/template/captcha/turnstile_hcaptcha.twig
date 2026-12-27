@@ -1,0 +1,62 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="float-end">
+        <button type="submit" form="form-captcha" data-bs-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fa-solid fa-save"></i></button>
+        <a href="{{ back }}" data-bs-toggle="tooltip" title="{{ button_back }}" class="btn btn-light"><i class="fa-solid fa-reply"></i></a></div>
+      <h1>{{ heading_title }}</h1>
+      <ol class="breadcrumb">
+        {% for breadcrumb in breadcrumbs %}
+          <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+  <div class="container-fluid">
+    <div class="card">
+      <div class="card-header"><i class="fa-solid fa-pencil"></i> {{ text_edit }}</div>
+      <div class="card-body">
+        <form id="form-captcha" action="{{ save }}" method="post" data-oc-toggle="ajax">
+          <div class="alert alert-info">{{ text_help }}</div>
+          <div class="row mb-3">
+            <label for="input-service" class="col-sm-2 col-form-label">{{ entry_service }}</label>
+            <div class="col-sm-10">
+              <select name="captcha_turnstile_hcaptcha_service" id="input-service" class="form-select"><option value="turnstile"{% if service == 'turnstile' %} selected{% endif %}>{{ text_turnstile }}</option><option value="hcaptcha"{% if service == 'hcaptcha' %} selected{% endif %}>{{ text_hcaptcha }}</option></select>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <label for="input-key" class="col-sm-2 col-form-label">{{ entry_key }}</label>
+            <div class="col-sm-10">
+              <input type="text" name="captcha_turnstile_hcaptcha_key" value="{{ key }}" id="input-key" class="form-control" dir="ltr" autocomplete="off" spellcheck="false"/>
+              <div id="error-key" class="invalid-feedback"></div>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <label for="input-secret" class="col-sm-2 col-form-label">{{ entry_secret }}</label>
+            <div class="col-sm-10">
+              <input type="text" name="captcha_turnstile_hcaptcha_secret" value="{{ secret }}" id="input-secret" class="form-control" dir="ltr" autocomplete="off" spellcheck="false"/>
+              <div id="error-secret" class="invalid-feedback"></div>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <label for="input-theme" class="col-sm-2 col-form-label">{{ entry_theme }}</label>
+            <div class="col-sm-10">
+              <select name="captcha_turnstile_hcaptcha_theme" id="input-theme" class="form-select"><option value="light"{% if theme == 'light' %} selected{% endif %}>{{ text_light }}</option><option value="dark"{% if theme == 'dark' %} selected{% endif %}>{{ text_dark }}</option></select>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <label for="input-status" class="col-sm-2 col-form-label">{{ entry_status }}</label>
+            <div class="col-sm-10">
+              <div class="form-check form-switch form-switch-lg">
+                <input type="hidden" name="captcha_turnstile_hcaptcha_status" value="0"/>
+                <input type="checkbox" name="captcha_turnstile_hcaptcha_status" value="1" id="input-status" class="form-check-input"{% if status %} checked{% endif %}/>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{{ footer }}
