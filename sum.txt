@@ -1,0 +1,5 @@
+applied
+21:01:47 [mkdocs.commands.build] Documentation built in 20.94 seconds
+34:21:01:26 [mkdocs.plugins.mkdocs_git_revision_date_localized_plugin.util] mkdocs_git_revision_date_localized_plugin: '/home/runner/work/arabybot-python/arabybot-python/r/docs/Tutorial-ar.md' has no git logs, using current timestamp
+76:21:01:35 [mkdocs.with-pdf] Page skipped: [الدليل التعليمي بالعربية](Tutorial-ar.html)
+id=arabic-text
