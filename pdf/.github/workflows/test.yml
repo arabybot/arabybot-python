@@ -1,0 +1,35 @@
+name: Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '23 5 * * 3'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pages:
+    name: Four pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium-headless-shell
+      - run: npm run files
+      - run: npm test
+      - name: Another program finds the words too
+        run: |
+          sudo apt-get install -y --no-install-recommends poppler-utils > /dev/null
+          pdftotext test/out/pages.pdf - | tee test/out/pages.txt | head -20
+          test "$(wc -w < test/out/pages.txt)" -gt 400
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: finished-file
+          path: test/out

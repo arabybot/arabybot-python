@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>arabic-ocr: نص من صورة</title>
+<style>
+  body { max-width: 60rem; margin: 0 auto; padding: 2rem 1rem; font: 1.05rem/1.9 system-ui, "Segoe UI", Tahoma, sans-serif; color: #1c1a24; background: #fff; }
+  h1 { font-size: 1.5rem; margin: 0 0 1rem; }
+  .parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.5rem; margin-top: 1rem; }
+  canvas { max-width: 100%; border: 1px solid #cfcad9; }
+  #text p { margin: 0 0 .8rem; }
+  mark { background: #ffe58a; color: inherit; }
+</style>
+</head>
+<body>
+<h1>نص من صورة</h1>
+<input type="file" id="file" accept="image/*" aria-label="اختر صورة">
+<p id="say" role="status">اختر صورة. لا تغادر جهازك.</p>
+<div class="parts"><div><canvas id="picture" width="1" height="1" role="img" aria-label="الصورة بعد تجهيزها"></canvas></div><div id="text"></div></div>
+
+<script src="files/tesseract.min.js"></script>
+<script src="files/arabic-digits.js"></script>
+<script src="files/arabic-ocr.js"></script>
+<script>
+  const at = (id) => document.getElementById(id);
+  at('file').addEventListener('change', async (event) => {
+    const file = event.target.files[0]; if (!file) return;
+    try {
+      const picture = await createImageBitmap(file);
+      const result = await ArabicOcr.read(picture, picture.width, picture.height, {
+        base: 'files/',
+        progress: (part, stage) => { at('say').textContent = `${stage} ${Math.round(part * 100)}%`; },
+      });
+      // The prepared picture, with a frame around every word that is worth a look.
+      const canvas = at('picture'), from = result.prepared.canvas, pen = canvas.getContext('2d');
+      canvas.width = from.width; canvas.height = from.height; pen.drawImage(from, 0, 0);
+      pen.strokeStyle = '#c77700'; pen.lineWidth = 3;
+      at('text').replaceChildren();
+      let paragraph = null;
+      for (const line of result.lines) {
+        if (!paragraph || line.gap) at('text').append(paragraph = document.createElement('p')); else paragraph.append(document.createElement('br'));
+        for (const word of line.words) {
+          const piece = document.createElement(word.sure < 80 ? 'mark' : 'span'); piece.textContent = word.text; paragraph.append(piece, ' ');
+          if (word.sure < 80) pen.strokeRect(...word.box);
+        }
+      }
+      at('say').textContent = result.lines.length ? `تم. متوسط الثقة ${Math.round(result.sure)}%` : 'لم أجد نصًا في هذه الصورة.';
+    } catch (error) { at('say').textContent = 'تعذّر فتح هذا الملف.'; console.error(error); }
+  });
+</script>
+</body>
+</html>

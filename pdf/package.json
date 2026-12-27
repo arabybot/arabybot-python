@@ -1,0 +1,32 @@
+{
+  "name": "searchable-arabic-pdf",
+  "version": "1.0.0",
+  "description": "Makes a scanned Arabic PDF searchable inside the browser: Tesseract reads the pages, an invisible text layer is laid over them, and their look stays the same.",
+  "keywords": ["arabic", "pdf", "ocr", "searchable-pdf", "scanned-pdf", "tesseract", "tesseract.js", "pdf.js", "pdf-lib", "rtl", "browser", "arabyhost"],
+  "homepage": "https://arabyhost.com/en/tools/searchable-arabic-pdf/",
+  "repository": { "type": "git", "url": "git+https://github.com/arabyhost/searchable-arabic-pdf.git" },
+  "bugs": "https://github.com/arabyhost/searchable-arabic-pdf/issues",
+  "author": "ArabyHost <support@arabyhost.com> (https://arabyhost.com/en/)",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": { "types": "./src/index.d.ts", "default": "./src/index.mjs" },
+    "./searchable-pdf.js": "./src/searchable-pdf.js",
+    "./package.json": "./package.json"
+  },
+  "bin": { "searchable-arabic-pdf-files": "bin/files.mjs" },
+  "files": ["src", "bin"],
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "files": "node bin/files.mjs demo/files",
+    "test": "node test/pages.mjs"
+  },
+  "dependencies": {
+    "arabic-ocr": "github:arabybot/arabic-ocr#v1.0.0",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "~6.5.438"
+  },
+  "devDependencies": { "playwright": "^1.57.0" }
+}

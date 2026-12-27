@@ -1,0 +1,5 @@
+node_modules/
+demo/files/
+training/fonts/
+training/signs.*
+test/report.json

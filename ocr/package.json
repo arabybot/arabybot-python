@@ -1,0 +1,30 @@
+{
+  "name": "arabic-ocr",
+  "version": "1.0.0",
+  "description": "Arabic text from a picture, in the browser: Tesseract with the steps Arabic needs around it, and a small reader for the digits ٠-٩.",
+  "keywords": ["arabic", "ocr", "tesseract", "tesseract.js", "arabic-ocr", "image-to-text", "arabic-numerals", "rtl", "browser", "arabybot"],
+  "homepage": "https://arabybot.com/tools/arabic-image-to-text?lang=en",
+  "repository": { "type": "git", "url": "git+https://github.com/arabybot/arabic-ocr.git" },
+  "bugs": "https://github.com/arabybot/arabic-ocr/issues",
+  "author": "ArabyBot <support@arabybot.com> (https://arabybot.com/?lang=en)",
+  "license": "MIT",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": { "types": "./src/index.d.ts", "default": "./src/index.mjs" },
+    "./arabic-ocr.js": "./src/arabic-ocr.js",
+    "./arabic-digits.js": "./src/arabic-digits.js",
+    "./digits.json": "./src/digits.json",
+    "./package.json": "./package.json"
+  },
+  "bin": { "arabic-ocr-files": "bin/files.mjs" },
+  "files": ["src", "bin"],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "files": "node bin/files.mjs demo/files",
+    "test": "node test/read.mjs"
+  },
+  "dependencies": { "tesseract.js": "^7.0.0" },
+  "devDependencies": { "playwright": "^1.57.0" }
+}
