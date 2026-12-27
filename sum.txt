@@ -1,0 +1,62 @@
++ O=/home/runner/work/arabybot-python/arabybot-python/../out
++ R=/home/runner/work/arabybot-python/arabybot-python
++ git clone -q --depth 1 https://github.com/crowdsecurity/crowdsec-docs.git full
++ cd full/crowdsec-docs
++ git log -1 --format=%h
+2a55ed5
++ cp /home/runner/work/arabybot-python/arabybot-python/whatsapp.md docs/local_api/notification_plugins/
++ cp /home/runner/work/arabybot-python/arabybot-python/sidebars.ts sidebars.ts
++ git status --short
+ M sidebars.ts
+?? docs/local_api/notification_plugins/whatsapp.md
++ git diff --stat
+ crowdsec-docs/sidebars.ts | 1 +
+ 1 file changed, 1 insertion(+)
++ npm ci --no-audit --no-fund
++ tail -2
+
+added 1702 packages in 19s
++ npm run lint
++ tail -8
+    278 │ .dropdown__link:hover {
+    279 │ 	color: var(--cs-orange) !important;
+  
+  i Descending specificity selector may not be applied. Consider rearranging the order of the selectors. See MDN web docs for more details.
+  
+
+Checked 95 files in 73ms. No fixes applied.
+Found 16 warnings.
++ npm run check-versioned-docs
++ tail -4
+             },
+             "local_api/notification_plugins/email",
+
+versioned_docs/version-v1.8 and its sidebars must stay identical to docs/ and sidebars.ts, which are the reference: copy your change over.
++ NODE_OPTIONS=--max-old-space-size=7000
++ npm run build
++ echo 'build exit 0'
+build exit 0
++ grep -iE 'whatsapp|error|success|broken' /home/runner/work/arabybot-python/arabybot-python/../out/build.log
++ head -10
+[WARNING] The `siteConfig.onBrokenMarkdownLinks` config option is deprecated and will be removed in Docusaurus v4.
+Please migrate and move this option to `siteConfig.markdown.hooks.onBrokenMarkdownLinks` instead.
+[WARNING] The `siteConfig.onBrokenMarkdownLinks` config option is deprecated and will be removed in Docusaurus v4.
+Please migrate and move this option to `siteConfig.markdown.hooks.onBrokenMarkdownLinks` instead.
+TypeError: unsupported file type: undefined
+TypeError: unsupported file type: undefined
+TypeError: unsupported file type: undefined
+TypeError: unsupported file type: undefined
+TypeError: unsupported file type: undefined
+  - [HTML minifier diagnostic - error] No "p" element in scope but a "p" end tag seen - {"primary_spans":[{"end":56970,"start":56966}],"span_labels":[]}
+++ find build -path '*whatsapp*' -name index.html
+++ head -3
++ f='build/docs/next/local_api/notification_plugins/whatsapp/index.html
+build/docs/next/notification_plugins/whatsapp/index.html'
++ echo 'build/docs/next/local_api/notification_plugins/whatsapp/index.html
+build/docs/next/notification_plugins/whatsapp/index.html'
+build/docs/next/local_api/notification_plugins/whatsapp/index.html
+build/docs/next/notification_plugins/whatsapp/index.html
+++ echo 'build/docs/next/local_api/notification_plugins/whatsapp/index.html
+build/docs/next/notification_plugins/whatsapp/index.html'
+++ head -1
++ cp build/docs/next/local_api/notification_plugins/whatsapp/index.html /home/runner/work/arabybot-python/arabybot-python/../out/whatsapp.html
