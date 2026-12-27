@@ -1,0 +1,6 @@
+O=$PWD/../out; mkdir -p $O
+docker run -d --name my -e MYSQL_ROOT_PASSWORD=test mysql:8.4 > /dev/null 2>&1; M="docker exec -i my mysql -uroot -ptest --default-character-set=utf8mb4"
+for i in $(seq 1 60); do $M -h127.0.0.1 -e "select 1" > /dev/null 2>&1 && break; sleep 2; done; sleep 3
+{ $M -e "SELECT VERSION(); SELECT 'مَرحبا' COLLATE utf8mb4_unicode_ci LIKE '%مرحبا%' AS ulike, 'مَرحبا' COLLATE utf8mb4_unicode_ci = 'مرحبا' AS ueq, 'مَرحبا' COLLATE utf8mb4_0900_ai_ci LIKE '%مرحبا%' AS nlike, 'أحمد' COLLATE utf8mb4_0900_ai_ci LIKE '%احمد%' AS nhamza, 'أحمد' COLLATE utf8mb4_0900_ai_ci = 'احمد' AS nhamza_eq, 'مدرسة' COLLATE utf8mb4_0900_ai_ci LIKE '%مدرسه%' AS ntaa"
+$M -e "CREATE DATABASE d CHARACTER SET utf8mb4; CREATE TABLE d.m(id int, title varchar(200)); INSERT INTO d.m VALUES (1, CONVERT(CAST(CONVERT('مرحبا بكم' USING utf8mb4) AS BINARY) USING latin1)); SELECT title, CONVERT(CAST(CONVERT(title USING latin1) AS BINARY) USING utf8mb4) AS fixed FROM d.m; UPDATE d.m SET title=CONVERT(CAST(CONVERT(title USING latin1) AS BINARY) USING utf8mb4); SELECT * FROM d.m"
+$M -e "UPDATE d.m SET title=CONVERT(CAST(CONVERT(title USING latin1) AS BINARY) USING utf8mb4)"; $M -e "SELECT * FROM d.m"; } 2>&1 | grep -v 'password on the command' > $O/sum.txt; true
