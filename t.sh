@@ -1,0 +1,7 @@
+export O=$PWD/../out; mkdir -p $O/s; sudo apt-get update -qq >/dev/null 2>&1; sudo apt-get install -y -qq fonts-noto-core doxygen >/dev/null 2>&1; npm i playwright-core >/dev/null 2>&1; git clone -q --depth 1 https://github.com/jothepro/doxygen-awesome-css aw
+unzip -q doxygen-rtl-sample.zip; cd doxygen-rtl-sample; doxygen -v; doxygen > l 2>&1; echo "exit $?"; grep -iE 'warning|error' l | grep -v 'has not been' | head; ls html | wc -l; cp ../aw/doxygen-awesome.css .; { cat Doxyfile; echo 'HTML_EXTRA_STYLESHEET = doxygen-awesome.css doxygen-rtl.css'; echo HTML_OUTPUT=html2; } > D2; doxygen D2 >/dev/null 2>&1; cd ..
+cat > p.mjs <<'E'
+import {createRequire} from 'module'; const {chromium}=createRequire(process.cwd()+'/x.js')('playwright-core'); const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--allow-file-access-from-files']});
+for (const [h,n,sch] of [['html','a','light'],['html2','b','light'],['html2','c','dark']]) { const x=await b.newContext({viewport:{width:1000,height:800},colorScheme:sch}); const g=await x.newPage(); await g.goto('file://'+process.cwd()+'/doxygen-rtl-sample/'+h+'/classInvoice.html'); await g.waitForTimeout(600); await g.evaluate(()=>{const d=document.querySelector('#doc-content'); d.scrollTop=1100}); await g.waitForTimeout(300); await g.screenshot({path:process.env.O+'/s/'+n+'.png'}); await x.close(); } await b.close();
+E
+node p.mjs; ls $O/s
