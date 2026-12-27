@@ -1,0 +1,104 @@
+
+[33m │  [1mMaterial for MkDocs reaches end of life on May 5, 2027.[0m
+[33m │[0m  Critical fixes and security updates continue until that date.
+[33m │[0m
+[33m │[0m  Zensical is its maintained successor, built by the same team.
+[33m │[0m  Try it alongside MkDocs with your existing mkdocs.yml:
+[33m │[0m  [36m[4mhttps://zensical.org/docs/compatibility/mkdocs/migration/[0m
+[33m │[0m
+[33m │[0m  A third-party plugin may print a separate notice recommending
+[33m │[0m  ProperDocs. That notice is not from the Material for MkDocs
+[33m │[0m  team and does not represent a recommendation from us.
+
+[90m  To disable this warning, set NO_MKDOCS_2_WARNING=1.[0m
+
+----------------------------------------------------------------
+
+[31m[1mWARNING[0m: MkDocs may break support for all existing plugins and themes soon!
+
+The owner of MkDocs has completely abandoned maintenance of the project, and instead is planning to publish a "version 2" which will not support any existing themes, plugins or even your configuration files. This v2 may eventually replace what you download with [33m[1m`pip install mkdocs`[0m, suddenly breaking the build of your existing site.
+
+To avoid these risks, switch to [1mProperDocs[0m, a continuation of MkDocs 1.x and a drop-in replacement that supports your current MkDocs setup.
+Simply install it with [33m[1m`pip install properdocs`[0m and build your site with [33m[1m`properdocs build`[0m instead of the MkDocs equivalents.
+
+Alternatively, to just skip this warning in the future, you can set the environment variable [33m[1m`DISABLE_MKDOCS_2_WARNING=true`[0m.
+
+For more info visit [1mhttps://github.com/ProperDocs/properdocs/discussions/33[0m and [1mhttps://properdocs.org/[0m
+
+(This warning was initiated by one of the plugins that you depend on.)
+
+----------------------------------------------------------------
+20:57:02 [mkdocs.commands.build] Cleaning site directory
+20:57:02 [mkdocs.commands.build] Building documentation to directory: /home/runner/work/arabybot-python/arabybot-python/r/public
+20:57:02 [mkdocs.structure.files] Excluding 'README.md' from the site because it conflicts with 'index.md'.
+20:57:03 [mkdocs.plugins.mkdocs_git_revision_date_localized_plugin.util] mkdocs_git_revision_date_localized_plugin: '/home/runner/work/arabybot-python/arabybot-python/r/docs/Tutorial-ar.md' has no git logs, using current timestamp
+20:57:03 [mkdocs.plugins.mkdocs_git_revision_date_localized_plugin.util] mkdocs_git_revision_date_localized_plugin: '/home/runner/work/arabybot-python/arabybot-python/r/docs/notebook.ipynb' has no git logs, using current timestamp
+20:57:03 [mkdocs.material.privacy] Downloading external file: https://unpkg.com/mermaid@11/dist/mermaid.min.js
+20:57:03 [mkdocs.structure.nav] The following pages exist in the docs directory, but are not included in the "nav" configuration:
+  - CombineWithPyPDF2.md
+  - overrides/README.md
+20:57:03 [mkdocs.material.privacy] Downloading external file: https://img.shields.io/pypi/v/fpdf2.svg
+20:57:03 [mkdocs.material.privacy] Downloading external file: https://colab.research.google.com/assets/colab-badge.svg
+20:57:03 [mkdocs.material.privacy] Downloading external file: https://img.shields.io/badge/Open_In-nbviewer-blue?logo=jupyter
+20:57:03 [mkdocs.material.privacy] Downloading external file: https://api.star-history.com/svg?repos=py-pdf/fpdf2
+20:57:03 [mkdocs.material.privacy] Downloading external file: https://user-images.githubusercontent.com/925560/265462163-069ee203-a0d4-47ae-a90b-033ff47bf169.svg
+20:57:05 [mkdocs.material.privacy] Downloading external file: https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback
+20:57:05 [mkdocs.material.privacy] Downloading external file: https://fonts.gstatic.com/s/roboto/v51/KFO5CnqEu92Fr1Mu53ZEC9_Vu3r1gIhOszmkC3kaWzU.woff2
+20:57:05 [mkdocs.material.privacy] Downloading external file: https://fonts.gstatic.com/s/roboto/v51/KFO5CnqEu92Fr1Mu53ZEC9_Vu3r1gIhOszmkAnkaWzU.woff2
+20:57:05 [mkdocs.material.privacy] Downloading external file: https://fonts.gstatic.com/s/roboto/v51/KFO5CnqEu92Fr1Mu53ZEC9_Vu3r1gIhOszmkCnkaWzU.woff2
+20:57:06 [mkdocs.material.privacy] Downloading external file: https://fonts.gstatic.com/s/roboto/v51/KFO5CnqEu92Fr1Mu53ZEC9_Vu3r1gIhOszmkBXkaWzU.woff2
+20:57:06 [mkdocs.material.privacy] Downloading external file: https://fonts.gstatic.com/s/roboto/v51/KFO5CnqEu92Fr1Mu53ZEC9_Vu3r1gIhOszmkenkaWzU.woff2
+20:57:06 [mkdocs.material.privacy] Downloading external file: https://fonts.gstatic.com/s/roboto/v51/KFO5CnqEu92Fr1Mu53ZEC9_Vu3r1gIhOszmkaHkaWzU.woff2
+20:57:06 [mkdocs.material.privacy] Downloading external file: https://fonts.gstatic.com/s/roboto/v51/KFO5CnqEu92Fr1Mu53ZEC9_Vu3r1gIhOszmkCXkaWzU.woff2
+20:57:06 [mkdocs.material.privacy] Downloading external file: https://fonts.gstatic.com/s/roboto/v51/KFO5CnqEu92Fr1Mu53ZEC9_Vu3r1gIhOszmkCHkaWzU.woff2
+20:57:06 [mkdocs.material.privacy] Downloading external file: https://fonts.gstatic.com/s/roboto/v51/KFO5CnqEu92Fr1Mu53ZEC9_Vu3r1gIhOszmkBnka.woff2
+20:57:06 [mkdocs.material.privacy] Downloading external file: https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3GUBGEe.woff2
+20:57:06 [mkdocs.material.privacy] Downloading external file: https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3iUBGEe.woff2
+20:57:06 [mkdocs.material.privacy] Downloading external file: https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3CUBGEe.woff2
+20:57:06 [mkdocs.material.privacy] Downloading external file: https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3-UBGEe.woff2
+20:57:06 [mkdocs.material.privacy] Downloading external file: https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMawCUBGEe.woff2
+20:57:06 [mkdocs.material.privacy] Downloading external file: https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMaxKUBGEe.woff2
+20:57:06 [mkdocs.material.privacy] Downloading external file: https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3OUBGEe.woff2
+20:57:06 [mkdocs.material.privacy] Downloading external file: https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3KUBGEe.woff2
+20:57:06 [mkdocs.material.privacy] Downloading external file: https://fonts.gstatic.com/s/robotomono/v31/L0x7DF4xlVMF-BfR8bXMIjhOm3CWWoKC.woff2
+20:57:06 [mkdocs.material.privacy] Downloading external file: https://fonts.gstatic.com/s/roboto/v51/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBA.woff2
+20:57:06 [mkdocs.material.privacy] Downloading external file: https://fonts.gstatic.com/s/robotomono/v31/L0x7DF4xlVMF-BfR8bXMIjhOm3mWWoKC.woff2
+20:57:06 [mkdocs.material.privacy] Downloading external file: https://fonts.gstatic.com/s/robotomono/v31/L0x7DF4xlVMF-BfR8bXMIjhOm36WWoKC.woff2
+20:57:06 [mkdocs.material.privacy] Downloading external file: https://fonts.gstatic.com/s/robotomono/v31/L0x7DF4xlVMF-BfR8bXMIjhOm3KWWoKC.woff2
+20:57:07 [mkdocs.material.privacy] Downloading external file: https://fonts.gstatic.com/s/robotomono/v31/L0x7DF4xlVMF-BfR8bXMIjhOm3OWWoKC.woff2
+20:57:07 [mkdocs.material.privacy] Downloading external file: https://fonts.gstatic.com/s/robotomono/v31/L0x7DF4xlVMF-BfR8bXMIjhOm32WWg.woff2
+20:57:07 [mkdocs.material.privacy] Downloading external file: https://fonts.gstatic.com/s/robotomono/v31/L0x5DF4xlVMF-BfR8bXMIjhGq3-OXg.woff2
+20:57:07 [mkdocs.material.privacy] Downloading external file: https://fonts.gstatic.com/s/robotomono/v31/L0x5DF4xlVMF-BfR8bXMIjhPq3-OXg.woff2
+20:57:07 [mkdocs.material.privacy] Downloading external file: https://fonts.gstatic.com/s/robotomono/v31/L0x5DF4xlVMF-BfR8bXMIjhIq3-OXg.woff2
+20:57:07 [mkdocs.material.privacy] Downloading external file: https://fonts.gstatic.com/s/robotomono/v31/L0x5DF4xlVMF-BfR8bXMIjhEq3-OXg.woff2
+20:57:07 [mkdocs.material.privacy] Downloading external file: https://fonts.gstatic.com/s/robotomono/v31/L0x5DF4xlVMF-BfR8bXMIjhFq3-OXg.woff2
+20:57:07 [mkdocs.material.privacy] Downloading external file: https://fonts.gstatic.com/s/robotomono/v31/L0x5DF4xlVMF-BfR8bXMIjhLq38.woff2
+20:57:11 [mkdocs.with-pdf] Page skipped: [الدليل التعليمي بالعربية](Tutorial-ar.html)
+20:57:11 [mkdocs.with-pdf] Page skipped: [বাংলা](Tutorial-bn.html)
+20:57:12 [mkdocs.with-pdf] Page skipped: [Tutorial auf Deutsch](Tutorial-de.html)
+20:57:12 [mkdocs.with-pdf] Page skipped: [Tutorial en español](Tutorial-es.html)
+20:57:12 [mkdocs.with-pdf] Page skipped: [Tutorial en français](Tutorial-fr.html)
+20:57:12 [mkdocs.with-pdf] Page skipped: [Φροντιστήριο στα ελληνικά](Tutorial-gr.html)
+20:57:12 [mkdocs.with-pdf] Page skipped: [מדריך בעברית](Tutorial-he.html)
+20:57:12 [mkdocs.with-pdf] Page skipped: [हिंदी में ट्यूटोरियल](Tutorial-hi.html)
+20:57:12 [mkdocs.with-pdf] Page skipped: [Panduan dalam Bahasa Indonesia](Tutorial-id.html)
+20:57:12 [mkdocs.with-pdf] Page skipped: [Tutorial in italiano](Tutorial-it.html)
+20:57:12 [mkdocs.with-pdf] Page skipped: [日本語チュートリアル](Tutorial-ja.html)
+20:57:12 [mkdocs.with-pdf] Page skipped: [ភាសខ្មែរ](Tutorial-km.html)
+20:57:12 [mkdocs.with-pdf] Page skipped: [Handleiding in Dutch](Tutorial-nl.html)
+20:57:12 [mkdocs.with-pdf] Page skipped: [ਪੰਜਾਬੀ ਟਿਊਟੋਰੀਅਲ](Tutorial-pa.html)
+20:57:12 [mkdocs.with-pdf] Page skipped: [Poradnik w języku polskim](Tutorial-pl.html)
+20:57:12 [mkdocs.with-pdf] Page skipped: [Tutorial em português](Tutorial-pt.html)
+20:57:13 [mkdocs.with-pdf] Page skipped: [Учебник на русском языке](Tutorial-ru.html)
+20:57:13 [mkdocs.with-pdf] Page skipped: [Vodnik po uporabi knjižnice](Tutorial-sl.html)
+20:57:13 [mkdocs.with-pdf] Page skipped: [Türkçe Kılavuz](Tutorial-tr.html)
+20:57:13 [mkdocs.with-pdf] Page skipped: [简体中文教程](Tutorial-zh.html)
+20:57:14 [mkdocs.material.privacy] Downloading external file: https://cdnjs.cloudflare.com/ajax/libs/jquery/2.0.3/jquery.min.js
+20:57:15 [mkdocs.with-pdf] Number headings up to level 3.
+20:57:15 [mkdocs.with-pdf] Generate a table of contents up to heading level 2.
+20:57:15 [mkdocs.with-pdf] Generate a cover page with "default_cover.html.j2".
+20:57:15 [mkdocs.with-pdf] Converting <img> alignment(workaround).
+20:57:16 [mkdocs.with-pdf] Rendering for PDF.
+20:57:26 [mkdocs.with-pdf] Output a PDF to "/home/runner/work/arabybot-python/arabybot-python/r/public/fpdf2-manual.pdf".
+20:57:28 [mkdocs.with-pdf] Converting 77 articles to PDF took 19.3s
+20:57:28 [mkdocs.commands.build] Documentation built in 26.24 seconds

@@ -1,0 +1,21 @@
+== black on master
+All done! ✨ 🍰 ✨
+39 files would be left unchanged.
+
+All done! ✨ 🍰 ✨
+2 files reformatted, 1 file left unchanged.
+
+------------------------------------
+Your code has been rated at 10.00/10
+
+applied
+20:57:15 [mkdocs.with-pdf] Converting <img> alignment(workaround).
+20:57:16 [mkdocs.with-pdf] Rendering for PDF.
+20:57:26 [mkdocs.with-pdf] Output a PDF to "/home/runner/work/arabybot-python/arabybot-python/r/public/fpdf2-manual.pdf".
+20:57:28 [mkdocs.with-pdf] Converting 77 articles to PDF took 19.3s
+20:57:28 [mkdocs.commands.build] Documentation built in 26.24 seconds
+34:20:57:03 [mkdocs.plugins.mkdocs_git_revision_date_localized_plugin.util] mkdocs_git_revision_date_localized_plugin: '/home/runner/work/arabybot-python/arabybot-python/r/docs/Tutorial-ar.md' has no git logs, using current timestamp
+76:20:57:11 [mkdocs.with-pdf] Page skipped: [الدليل التعليمي بالعربية](Tutorial-ar.html)
+Tutorial-ar.html
+ runner 279468 Dec 27 20:57 NotoNaskhArabic-Bold.ttf
+ runner 247336 Dec 27 20:57 NotoNaskhArabic-Regular.ttf
