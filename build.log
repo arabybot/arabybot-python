@@ -1,0 +1,117 @@
+npm warn Unknown project config "v20.18.1". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> crowdsec-docs@0.0.0 build
+> docusaurus build
+
+[WARNING] The `siteConfig.onBrokenMarkdownLinks` config option is deprecated and will be removed in Docusaurus v4.
+Please migrate and move this option to `siteConfig.markdown.hooks.onBrokenMarkdownLinks` instead.
+[INFO] [en] Creating an optimized production build...
+[WARNING] The `siteConfig.onBrokenMarkdownLinks` config option is deprecated and will be removed in Docusaurus v4.
+Please migrate and move this option to `siteConfig.markdown.hooks.onBrokenMarkdownLinks` instead.
+Browserslist: browsers data (caniuse-lite) is 12 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+[ExtractPreprocessor] ⚡ Indexing snippets via Regex...
+[ExtractPreprocessor] ⚡ Indexed snippet: getting_started:console_signup
+[ExtractPreprocessor] ⚡ Indexed snippet: rawiplist:bl_integ_setup
+[ExtractPreprocessor] ⚡ Indexed snippet: remediationcomponent:bl_integ_setup_rc
+[ExtractPreprocessor] ⚡ Indexed snippet: console_issues:stackhealth_issues_list
+[ExtractPreprocessor] ⚡ Indexed 4 snippets.
+TypeError: unsupported file type: undefined
+    at imageSize (/home/runner/work/arabybot-python/arabybot-python/full/crowdsec-docs/node_modules/image-size/dist/fromFile.cjs:1013:9)
+    at /home/runner/work/arabybot-python/arabybot-python/full/crowdsec-docs/node_modules/image-size/dist/fromFile.cjs:1040:16
+    at async Promise.allSettled (index 0)
+    at async processQueue (/home/runner/work/arabybot-python/arabybot-python/full/crowdsec-docs/node_modules/image-size/dist/fromFile.cjs:1047:3)
+[WARNING] The image at "/home/runner/work/arabybot-python/arabybot-python/full/crowdsec-docs/static/img/appsec-global.svg" can't be read correctly. Please ensure it's a valid image.
+unsupported file type: undefined
+TypeError: unsupported file type: undefined
+    at imageSize (/home/runner/work/arabybot-python/arabybot-python/full/crowdsec-docs/node_modules/image-size/dist/fromFile.cjs:1013:9)
+    at /home/runner/work/arabybot-python/arabybot-python/full/crowdsec-docs/node_modules/image-size/dist/fromFile.cjs:1040:16
+    at async Promise.allSettled (index 0)
+    at async processQueue (/home/runner/work/arabybot-python/arabybot-python/full/crowdsec-docs/node_modules/image-size/dist/fromFile.cjs:1047:3)
+[WARNING] The image at "/home/runner/work/arabybot-python/arabybot-python/full/crowdsec-docs/static/img/appsec-global.svg" can't be read correctly. Please ensure it's a valid image.
+unsupported file type: undefined
+TypeError: unsupported file type: undefined
+    at imageSize (/home/runner/work/arabybot-python/arabybot-python/full/crowdsec-docs/node_modules/image-size/dist/fromFile.cjs:1013:9)
+    at /home/runner/work/arabybot-python/arabybot-python/full/crowdsec-docs/node_modules/image-size/dist/fromFile.cjs:1040:16
+    at async Promise.allSettled (index 0)
+    at async processQueue (/home/runner/work/arabybot-python/arabybot-python/full/crowdsec-docs/node_modules/image-size/dist/fromFile.cjs:1047:3)
+[WARNING] The image at "/home/runner/work/arabybot-python/arabybot-python/full/crowdsec-docs/static/img/appsec-global.svg" can't be read correctly. Please ensure it's a valid image.
+unsupported file type: undefined
+TypeError: unsupported file type: undefined
+    at imageSize (/home/runner/work/arabybot-python/arabybot-python/full/crowdsec-docs/node_modules/image-size/dist/fromFile.cjs:1013:9)
+    at /home/runner/work/arabybot-python/arabybot-python/full/crowdsec-docs/node_modules/image-size/dist/fromFile.cjs:1040:16
+    at async Promise.allSettled (index 0)
+    at async processQueue (/home/runner/work/arabybot-python/arabybot-python/full/crowdsec-docs/node_modules/image-size/dist/fromFile.cjs:1047:3)
+[WARNING] The image at "/home/runner/work/arabybot-python/arabybot-python/full/crowdsec-docs/static/img/appsec-global.svg" can't be read correctly. Please ensure it's a valid image.
+unsupported file type: undefined
+TypeError: unsupported file type: undefined
+    at imageSize (/home/runner/work/arabybot-python/arabybot-python/full/crowdsec-docs/node_modules/image-size/dist/fromFile.cjs:1013:9)
+    at /home/runner/work/arabybot-python/arabybot-python/full/crowdsec-docs/node_modules/image-size/dist/fromFile.cjs:1040:16
+    at async Promise.allSettled (index 0)
+    at async processQueue (/home/runner/work/arabybot-python/arabybot-python/full/crowdsec-docs/node_modules/image-size/dist/fromFile.cjs:1047:3)
+[WARNING] The image at "/home/runner/work/arabybot-python/arabybot-python/full/crowdsec-docs/static/img/user_guide_log_centralization.svg" can't be read correctly. Please ensure it's a valid image.
+unsupported file type: undefined
+
+[1m[33mwarn[39m[22m - The class `duration-[120ms]` is ambiguous and matches multiple utilities.
+[1m[33mwarn[39m[22m - If this is content and not a class, replace it with `duration-&lsqb;120ms&rsqb;` to silence this warning.
+
+[1m[33mwarn[39m[22m - The class `duration-[160ms]` is ambiguous and matches multiple utilities.
+[1m[33mwarn[39m[22m - If this is content and not a class, replace it with `duration-&lsqb;160ms&rsqb;` to silence this warning.
+
+[1m[33mwarn[39m[22m - The class `duration-[180ms]` is ambiguous and matches multiple utilities.
+[1m[33mwarn[39m[22m - If this is content and not a class, replace it with `duration-&lsqb;180ms&rsqb;` to silence this warning.
+[WARNING] Docusaurus static site generation process emitted warnings for 9 paths
+This is non-critical and can be disabled with DOCUSAURUS_IGNORE_SSG_WARNINGS=true
+Troubleshooting guide: https://github.com/facebook/docusaurus/discussions/10580
+
+- "/docs/next/appsec/advanced_deployments/":
+  - [HTML minifier diagnostic - error] No "p" element in scope but a "p" end tag seen - {"primary_spans":[{"end":56970,"start":56966}],"span_labels":[]}
+
+- "/docs/v1.7/appsec/advanced_deployments/":
+  - [HTML minifier diagnostic - error] No "p" element in scope but a "p" end tag seen - {"primary_spans":[{"end":54021,"start":54017}],"span_labels":[]}
+
+- "/docs/appsec/advanced_deployments/":
+  - [HTML minifier diagnostic - error] No "p" element in scope but a "p" end tag seen - {"primary_spans":[{"end":56766,"start":56762}],"span_labels":[]}
+
+- "/u/console/am_i_attacking/":
+  - [HTML minifier diagnostic - error] No "p" element in scope but a "p" end tag seen - {"primary_spans":[{"end":30297,"start":30293}],"span_labels":[]}
+
+- "/u/console/ip_reputation/intro/":
+  - [HTML minifier diagnostic - error] No "p" element in scope but a "p" end tag seen - {"primary_spans":[{"end":28996,"start":28992}],"span_labels":[]}
+
+- "/u/cti_api/intro/":
+  - [HTML minifier diagnostic - error] No "p" element in scope but a "p" end tag seen - {"primary_spans":[{"end":23737,"start":23733}],"span_labels":[]}
+  - [HTML minifier diagnostic - error] No "p" element in scope but a "p" end tag seen - {"primary_spans":[{"end":35527,"start":35523}],"span_labels":[]}
+  - [HTML minifier diagnostic - error] No "p" element in scope but a "p" end tag seen - {"primary_spans":[{"end":37587,"start":37583}],"span_labels":[]}
+
+- "/u/getting_started/health_check/":
+  - [HTML minifier diagnostic - error] No "p" element in scope but a "p" end tag seen - {"primary_spans":[{"end":24085,"start":24081}],"span_labels":[]}
+  - [HTML minifier diagnostic - error] No "p" element in scope but a "p" end tag seen - {"primary_spans":[{"end":31720,"start":31716}],"span_labels":[]}
+  - [HTML minifier diagnostic - error] No "p" element in scope but a "p" end tag seen - {"primary_spans":[{"end":37339,"start":37335}],"span_labels":[]}
+  - [HTML minifier diagnostic - error] No "p" element in scope but a "p" end tag seen - {"primary_spans":[{"end":39620,"start":39616}],"span_labels":[]}
+  - [HTML minifier diagnostic - error] No "p" element in scope but a "p" end tag seen - {"primary_spans":[{"end":121886,"start":121882}],"span_labels":[]}
+
+- "/u/getting_started/installation/linux/":
+  - [HTML minifier diagnostic - error] No "p" element in scope but a "p" end tag seen - {"primary_spans":[{"end":29578,"start":29574}],"span_labels":[]}
+  - [HTML minifier diagnostic - error] No "p" element in scope but a "p" end tag seen - {"primary_spans":[{"end":30545,"start":30541}],"span_labels":[]}
+  - [HTML minifier diagnostic - error] No "p" element in scope but a "p" end tag seen - {"primary_spans":[{"end":31163,"start":31159}],"span_labels":[]}
+  - [HTML minifier diagnostic - error] No "p" element in scope but a "p" end tag seen - {"primary_spans":[{"end":32042,"start":32038}],"span_labels":[]}
+  - [HTML minifier diagnostic - error] No "p" element in scope but a "p" end tag seen - {"primary_spans":[{"end":32649,"start":32645}],"span_labels":[]}
+
+- "/u/user_guides/machines_mgmt/":
+  - [HTML minifier diagnostic - error] No "p" element in scope but a "p" end tag seen - {"primary_spans":[{"end":38605,"start":38601}],"span_labels":[]}
+
+[WARNING] [docusaurus-plugin-llms-txt] WARNING: Excluded 845 routes by current config
+[SUCCESS] [docusaurus-plugin-llms-txt] Plugin completed successfully - processed 520 documents
+[WARNING] Docusaurus found broken anchors!
+
+Please check the pages of your site in the list below, and make sure you don't reference any anchor that does not exist.
+Note: it's possible to ignore broken anchors with the 'onBrokenAnchors' Docusaurus configuration, and let the build pass.
+
+Exhaustive list of all broken anchors found:
+- Broken anchor on source page path = /u/console/service_api/engines/:
+   -> linking to #security_engines (resolved as: /u/console/service_api/engines/#security_engines)
+
+[SUCCESS] Generated static files in "build".
+[INFO] Use `npm run serve` command to test your build locally.

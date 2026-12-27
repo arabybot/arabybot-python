@@ -1,0 +1,65 @@
++ O=/home/runner/work/arabybot-python/arabybot-python/../out
++ R=/home/runner/work/arabybot-python/arabybot-python
++ git clone -q --depth 1 https://github.com/crowdsecurity/crowdsec-docs.git full
++ cd full/crowdsec-docs
++ git log -1 --format=%h
+2a55ed5
++ cp /home/runner/work/arabybot-python/arabybot-python/whatsapp.md docs/local_api/notification_plugins/
++ cp /home/runner/work/arabybot-python/arabybot-python/sidebars.ts sidebars.ts
++ cp /home/runner/work/arabybot-python/arabybot-python/whatsapp-v18.md versioned_docs/version-v1.8/local_api/notification_plugins/whatsapp.md
++ cp /home/runner/work/arabybot-python/arabybot-python/v18.json versioned_sidebars/version-v1.8-sidebars.json
++ git status --short
+ M sidebars.ts
+ M versioned_sidebars/version-v1.8-sidebars.json
+?? docs/local_api/notification_plugins/whatsapp.md
+?? versioned_docs/version-v1.8/local_api/notification_plugins/whatsapp.md
++ git diff --stat
+ crowdsec-docs/sidebars.ts                                   | 1 +
+ crowdsec-docs/versioned_sidebars/version-v1.8-sidebars.json | 3 ++-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
++ npm ci --no-audit --no-fund
++ tail -2
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
++ npm run lint
++ tail -8
+    278 │ .dropdown__link:hover {
+    279 │ 	color: var(--cs-orange) !important;
+  
+  i Descending specificity selector may not be applied. Consider rearranging the order of the selectors. See MDN web docs for more details.
+  
+
+Checked 95 files in 101ms. No fixes applied.
+Found 16 warnings.
++ npm run check-versioned-docs
++ tail -4
+> crowdsec-docs@0.0.0 check-versioned-docs
+> node scripts/check-versioned-docs.mjs
+
+docs/ and sidebars.ts match v1.8.
++ NODE_OPTIONS=--max-old-space-size=7000
++ npm run build
++ echo 'build exit 0'
+build exit 0
++ grep -iE 'whatsapp|error|success|broken' /home/runner/work/arabybot-python/arabybot-python/../out/build.log
++ head -10
+[WARNING] The `siteConfig.onBrokenMarkdownLinks` config option is deprecated and will be removed in Docusaurus v4.
+Please migrate and move this option to `siteConfig.markdown.hooks.onBrokenMarkdownLinks` instead.
+[WARNING] The `siteConfig.onBrokenMarkdownLinks` config option is deprecated and will be removed in Docusaurus v4.
+Please migrate and move this option to `siteConfig.markdown.hooks.onBrokenMarkdownLinks` instead.
+TypeError: unsupported file type: undefined
+TypeError: unsupported file type: undefined
+TypeError: unsupported file type: undefined
+TypeError: unsupported file type: undefined
+TypeError: unsupported file type: undefined
+  - [HTML minifier diagnostic - error] No "p" element in scope but a "p" end tag seen - {"primary_spans":[{"end":56970,"start":56966}],"span_labels":[]}
+++ find build -path '*whatsapp*' -name index.html
+++ head -3
++ f=$'build/docs/v1.4.0/local_api/notification_plugins/whatsapp/index.html\nbuild/docs/v1.4.0/notification_plugins/whatsapp/index.html\nbuild/docs/v1.2/local_api/notification_plugins/whatsapp/index.html'
++ echo $'build/docs/v1.4.0/local_api/notification_plugins/whatsapp/index.html\nbuild/docs/v1.4.0/notification_plugins/whatsapp/index.html\nbuild/docs/v1.2/local_api/notification_plugins/whatsapp/index.html'
+build/docs/v1.4.0/local_api/notification_plugins/whatsapp/index.html
+build/docs/v1.4.0/notification_plugins/whatsapp/index.html
+build/docs/v1.2/local_api/notification_plugins/whatsapp/index.html
+++ echo $'build/docs/v1.4.0/local_api/notification_plugins/whatsapp/index.html\nbuild/docs/v1.4.0/notification_plugins/whatsapp/index.html\nbuild/docs/v1.2/local_api/notification_plugins/whatsapp/index.html'
+++ head -1
++ cp build/docs/v1.4.0/local_api/notification_plugins/whatsapp/index.html /home/runner/work/arabybot-python/arabybot-python/../out/whatsapp.html
