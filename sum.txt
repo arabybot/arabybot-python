@@ -1,0 +1,169 @@
++ O=/home/runner/work/arabybot-python/arabybot-python/../out
++ R=/home/runner/work/arabybot-python/arabybot-python
++ mkdir -p /tmp/t
++ java -version
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment Temurin-17.0.21.1+2 (build 17.0.21.1+2)
+OpenJDK 64-Bit Server VM Temurin-17.0.21.1+2 (build 17.0.21.1+2, mixed mode, sharing)
++ git clone -q https://github.com/apache/skywalking.git /tmp/sw
++ cd /tmp/sw
++ git checkout -q dbc4c52
++ git submodule update --init --recursive --quiet
++ tail -2
++ git config user.name x
++ git config user.email x@example.com
++ git am /home/runner/work/arabybot-python/arabybot-python/wa.patch
++ tail -2
+Applying: Add a WhatsApp alarm hook
++ git diff --check HEAD~1
++ echo 'whitespace 0'
+whitespace 0
++ docker run --rm -v /tmp/sw:/github/workspace apache/skywalking-eyes header check
++ tail -4
+Digest: sha256:cd89ccbbcba2e87d3fb0e34b156b1da208d6c5ac1ada4e2d335e920022c765b8
+Status: Downloaded newer image for apache/skywalking-eyes:latest
+[36mINFO[0m Loading configuration from file: .licenserc.yaml 
+[36mINFO[0m Totally checked 6245 files, valid: 5659, invalid: 0, ignored: 586, fixed: 0 
++ ./mvnw -B -q checkstyle:check -pl oap-server/server-alarm-plugin
++ tail -15
+--2026-12-27 17:23:03--  https://repo.maven.apache.org/maven2/org/apache/maven/wrapper/maven-wrapper/3.1.0/maven-wrapper-3.1.0.jar
+Resolving repo.maven.apache.org (repo.maven.apache.org)... 104.18.19.12, 104.18.18.12, 2606:4700::6812:130c, ...
+Connecting to repo.maven.apache.org (repo.maven.apache.org)|104.18.19.12|:443... connected.
+HTTP request sent, awaiting response... 200 OK
+Length: 58727 (57K) [application/java-archive]
+Saving to: ‘/tmp/sw/.mvn/wrapper/maven-wrapper.jar’
+
+     0K .......... .......... .......... .......... .......... 87%  209M 0s
+    50K .......                                               100%  280M=0s
+
+2026-12-27 17:23:03 (216 MB/s) - ‘/tmp/sw/.mvn/wrapper/maven-wrapper.jar’ saved [58727/58727]
+
++ echo 'checkstyle 0'
+checkstyle 0
++ grep -vE '^\[INFO\] (---|$)'
++ tail -25
+[INFO] library-util ....................................... SUCCESS [  3.528 s]
+[INFO] library-module ..................................... SUCCESS [  1.346 s]
+[INFO] library-async-profiler-jfr-parser .................. SUCCESS [  1.140 s]
+[INFO] library-pprof-parser ............................... SUCCESS [  3.671 s]
+[INFO] server-telemetry ................................... SUCCESS [  0.624 s]
+[INFO] telemetry-api ...................................... SUCCESS [  1.107 s]
+[INFO] server-testing ..................................... SUCCESS [  2.037 s]
+[INFO] server-configuration ............................... SUCCESS [  0.986 s]
+[INFO] configuration-api .................................. SUCCESS [  1.680 s]
+[INFO] library-elasticsearch-client ....................... SUCCESS [  5.413 s]
+[INFO] library-client ..................................... SUCCESS [  2.658 s]
+[INFO] library-server ..................................... SUCCESS [  2.604 s]
+[INFO] library-batch-queue ................................ SUCCESS [  1.588 s]
+[INFO] server-core ........................................ SUCCESS [ 15.044 s]
+[INFO] mqe-grammar ........................................ SUCCESS [  2.556 s]
+[INFO] ai-pipeline ........................................ SUCCESS [  4.140 s]
+[INFO] mqe-rt ............................................. SUCCESS [  2.922 s]
+[INFO] server-alarm-plugin ................................ SUCCESS [  4.281 s]
+[INFO] BUILD SUCCESS
+[INFO] Total time:  01:34 min
+[INFO] Finished at: 2026-12-27T17:24:53Z
+
+real	1m34.910s
+user	3m45.452s
+sys	0m6.041s
++ ./mvnw -B -ntp test -pl oap-server/server-alarm-plugin -am -Dcheckstyle.skip '-Dtest=org.apache.skywalking.oap.server.core.alarm.**' -Dsurefire.failIfNoSpecifiedTests=false
++ grep -E 'Tests run|FAIL|ERROR|BUILD|WhatsApp hook|expected:'
++ cut -c1-220
++ tail -60
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.148 s -- in org.apache.skywalking.oap.server.core.alarm.HttpAlarmCallbackTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in org.apache.skywalking.oap.server.core.alarm.AlarmHttpDeliveryMetricsTest
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0
+2026-12-27 17:25:38,034 - org.apache.skywalking.oap.server.core.alarm.provider.welink.WeLinkHookCallback -1849 [main] ERROR [] -  Failed to send alarm message to WeLink: http://127.0.0.1:37069/message
+2026-12-27 17:25:38,037 - org.apache.skywalking.oap.server.core.alarm.provider.welink.WeLinkHookCallback -1852 [main] ERROR [] -  Failed to send alarm message to WeLink: http://127.0.0.1:37069/message
+2026-12-27 17:25:38,055 - org.apache.skywalking.oap.server.core.alarm.provider.welink.WeLinkHookCallback -1870 [main] ERROR [] -  WeLink access token request to http://127.0.0.1:41375/token failed. Response code: 200, Re
+2026-12-27 17:25:38,060 - org.apache.skywalking.oap.server.core.alarm.provider.welink.WeLinkHookCallback -1875 [main] ERROR [] -  WeLink access token request to http://127.0.0.1:37609/token failed. Response code: 200, Re
+2026-12-27 17:25:38,066 - org.apache.skywalking.oap.server.core.alarm.provider.welink.WeLinkHookCallback -1881 [main] ERROR [] -  WeLink access token request to http://127.0.0.1:40477/token failed. Response code: 200, Re
+2026-12-27 17:25:38,072 - org.apache.skywalking.oap.server.core.alarm.provider.welink.WeLinkHookCallback -1887 [main] ERROR [] -  WeLink access token request to http://127.0.0.1:46699/token failed. Response code: 200, Re
+2026-12-27 17:25:38,076 - org.apache.skywalking.oap.server.core.alarm.provider.welink.WeLinkHookCallback -1891 [main] ERROR [] -  WeLink access token request to http://127.0.0.1:36013/token failed. Response code: 502, Re
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.046 s -- in org.apache.skywalking.oap.server.core.alarm.provider.welink.WeLinkHookCallbackTest
+2026-12-27 17:25:38,154 - org.apache.skywalking.oap.server.core.alarm.provider.whatsapp.WhatsAppHookCallback -1969 [main] ERROR [] -  send to http://127.0.0.1:36309/v26.0/1/messages failure. Response code: 400, Response 
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.091 s -- in org.apache.skywalking.oap.server.core.alarm.provider.whatsapp.WhatsAppHookCallbackTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in org.apache.skywalking.oap.server.core.alarm.provider.AlarmMessageFormatterTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.107 s -- in org.apache.skywalking.oap.server.core.alarm.provider.AlarmRuleTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.062 s -- in org.apache.skywalking.oap.server.core.alarm.provider.webhook.WebhookCallbackTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.026 s -- in org.apache.skywalking.oap.server.core.alarm.provider.wechat.WechatHookCallbackTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.077 s -- in org.apache.skywalking.oap.server.core.alarm.provider.RulesReaderTest
+2026-12-27 17:25:38,485 - org.apache.skywalking.oap.server.core.alarm.provider.discord.DiscordHookCallback -2300 [main] ERROR [] -  Failed to send alarm message to Discord: http://127.0.0.1:39633/hook
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 s -- in org.apache.skywalking.oap.server.core.alarm.provider.discord.DiscordHookCallbackTest
+[INFO] Tests run: 37, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.774 s -- in org.apache.skywalking.oap.server.core.alarm.provider.RunningRuleTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.141 s -- in org.apache.skywalking.oap.server.core.alarm.provider.AlarmRulesWatcherTest
+2026-12-27 17:25:39,441 - org.apache.skywalking.oap.server.core.alarm.provider.dingtalk.DingtalkHookCallback -3256 [main] ERROR [] -  Failed to send alarm message to DingTalk: http://127.0.0.1:37143/hook
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.075 s -- in org.apache.skywalking.oap.server.core.alarm.provider.dingtalk.DingtalkHookCallbackTest
+2026-12-27 17:25:40,108 - org.apache.skywalking.oap.server.core.alarm.provider.grpc.GRPCCallback -3923 [main] ERROR [] -  Cannot build the gRPC client of alarm hook gRPC.moving-hook for target 127.0.0.1:33621:33621, it k
+2026-12-27 17:25:41,348 - org.apache.skywalking.oap.server.core.alarm.provider.grpc.GRPCCallback -5163 [main] ERROR [] -  Cannot build the gRPC client of alarm hook gRPC.bad-hook for target http://127.0.0.1:45969, the ho
+2026-12-27 17:25:41,349 - org.apache.skywalking.oap.server.core.alarm.provider.grpc.GRPCCallback -5164 [main] ERROR [] -  Cannot build the gRPC client of alarm hook gRPC.bad-hook for target http://127.0.0.1:45969, the ho
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.064 s -- in org.apache.skywalking.oap.server.core.alarm.provider.grpc.GRPChookCallbackTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in org.apache.skywalking.oap.server.core.alarm.provider.AlarmCoreTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 s -- in org.apache.skywalking.oap.server.core.alarm.provider.slack.SlackHookCallbackTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.020 s -- in org.apache.skywalking.oap.server.core.alarm.provider.AlarmSecretsTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.070 s -- in org.apache.skywalking.oap.server.core.alarm.provider.AlarmModuleProviderTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.062 s -- in org.apache.skywalking.oap.server.core.alarm.provider.feishu.FeishuHookCallbackTest
+[WARNING] Tests run: 3, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.026 s -- in org.apache.skywalking.oap.server.core.alarm.provider.pagerduty.PagerDutyHookCallbackTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.194 s -- in org.apache.skywalking.oap.server.core.alarm.provider.NotifyHandlerTest
+[WARNING] Tests run: 118, Failures: 0, Errors: 0, Skipped: 1
+[INFO] BUILD SUCCESS
++ ls -la oap-server/server-alarm-plugin/target/server-alarm-plugin-11.2.0-SNAPSHOT.jar
+-rw-r--r-- 1 runner runner 236326 Dec 27 17:24 oap-server/server-alarm-plugin/target/server-alarm-plugin-11.2.0-SNAPSHOT.jar
+++ ls oap-server/server-alarm-plugin/target/server-alarm-plugin-11.2.0-SNAPSHOT.jar
+++ grep -v sources
+++ head -1
++ JAR=oap-server/server-alarm-plugin/target/server-alarm-plugin-11.2.0-SNAPSHOT.jar
++ . /dev/fd/63
+++ grep -E '^SW_BANYANDB_COMMIT=' test/e2e-v2/script/env
+++ SW_BANYANDB_COMMIT=754b34e0d3835011bf8b2efbbd64d1ae4a0d027f
++ cd /tmp/t
++ openssl req -x509 -newkey rsa:2048 -nodes -days 2 -keyout k.pem -out c.pem -subj /CN=app.arabybot.com -addext subjectAltName=DNS:app.arabybot.com,DNS:graph.facebook.com
++ chmod 644 k.pem
++ python3 /home/runner/work/arabybot-python/arabybot-python/blocks.py docs/en/setup/backend/backend-alarm.md
+rules:
+  service_resp_time_rule:
+    expression: sum(service_resp_time > 100) >= 1
+    period: 2
+    silence-period: 1
+    message: "Response time of service {name} is more than 100ms in 1 minutes of last 2 minutes."
+hooks:
+  whatsapp:
+    default:
+      is-default: true
+      messages-api-url: https://graph.facebook.com/v26.0/106540352242922/messages
+      access-token: EAA_right
+      # phone numbers with the country code, without "+"
+      recipients:
+      - "14155550123"
+      text-template: |-
+        {
+          "messaging_product": "whatsapp",
+          "type": "template",
+          "template": {
+            "name": "skywalking_alarm",
+            "language": {"code": "en"},
+            "components": [{"type": "body", "parameters": [{"type": "text", "text": "%s"}]}]
+          }
+        }
+      recovery-text-template: |-
+        {
+          "messaging_product": "whatsapp",
+          "type": "template",
+          "template": {
+            "name": "skywalking_alarm_recovered",
+            "language": {"code": "en"},
+            "components": [{"type": "body", "parameters": [{"type": "text", "text": "%s"}]}]
+          }
+        }
+    araby:
+      is-default: true
+      messages-api-url: https://app.arabybot.com/api/v1/messages/template
+      access-token: abk_right
+      recipients:
+      - "14155550123"
+      text-template: '{"template": "skywalking_alarm", "language": "en", "variables": ["%s"]}'
+      recovery-text-template: '{"template": "skywalking_alarm_recovered", "language": "en", "variables": ["%s"]}'
+
+
++ exit 0
