@@ -1,0 +1,9 @@
+O=$PWD/../out; mkdir -p $O/s; cd "$(dirname "$0")"
+sudo apt-get update -qq > /dev/null 2>&1; for p in xvfb fonts-noto-core imagemagick xdotool libgtk-3-0t64 libpango-1.0-0 pulseaudio libasound2t64 openbox; do sudo apt-get install -y -qq $p > /dev/null 2>&1; done
+curl -sL -o p.tgz https://github.com/praat/praat.github.io/releases/download/v7.0.04/praat7004_linux-x64v3-barren.tar.gz; mkdir pb; tar xzf p.tgz -C pb; ls -l pb > $O/sum.txt
+curl -sL -o q.tgz https://github.com/praat/praat.github.io/releases/download/v7.0.04/praat7004_linux-x64v3.tar.gz; mkdir pg; tar xzf q.tgz -C pg; ls -l pg >> $O/sum.txt
+B=$(find pb -type f | head -1); G=$(find pg -type f | head -1); chmod +x $B $G; $B --version >> $O/sum.txt 2>&1
+$B --run --utf8 a.praat $O/s > $O/a.txt 2>&1; echo "exit $?" >> $O/a.txt
+grep -aoE 'Arabic[A-Za-z ()-]{0,20}' $B | sort -u | head >> $O/sum.txt
+ldd $G | grep -c 'not found' >> $O/sum.txt
+cat $O/a.txt >> $O/sum.txt; true
