@@ -25,11 +25,11 @@ When does each of your domain names end, and when does the certificate of each s
 
 ## Queries
 
-| Option | What it does |
-| --- | --- |
-| **Check** | The domain, the certificate of the site, or both |
-| **Show** | **Table** gives the dates, the days left, the state and the registrar or issuer. **Days left** gives one number for each name, for Stat and Bar gauge panels and for alert rules |
-| **Names** | The names of this query, separated by commas, blanks or new lines. Variables work too. Leave it empty to use the list in the settings |
+| Option    | What it does                                                                                                                                                                     |
+| --------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Check** | The domain, the certificate of the site, or both                                                                                                                                 |
+| **Show**  | **Table** gives the dates, the days left, the state and the registrar or issuer. **Days left** gives one number for each name, for Stat and Bar gauge panels and for alert rules |
+| **Names** | The names of this query, separated by commas, blanks or new lines. Variables work too. Leave it empty to use the list in the settings                                            |
 
 ![The query editor](https://raw.githubusercontent.com/arabyhost/grafana-domain-expiry/main/src/img/query.png)
 
@@ -47,19 +47,19 @@ Once an hour is often enough for such a rule. A name that nobody owns any more, 
 
 ## What the states mean
 
-| State | Meaning |
-| --- | --- |
-| OK | Registered, or a certificate that browsers accept |
-| Expired | The date has passed |
-| On hold | The registry or the registrar stopped the name, so its site and mail do not work |
-| In redemption | The name was lost. For a short time its last owner can still get it back through the registrar |
-| Being deleted | Within days the name is free for everybody |
-| Not registered | Nobody owns this name |
-| Date not public | Registered, but its registry does not publish the date. Germany and the Netherlands are examples |
-| For another name | The site shows a certificate that was made for another name |
-| Not trusted | The issuer of the certificate is not known to the Grafana server, or a part of the chain is missing |
-| Internal address | The name leads to a private address, and the settings do not allow to read certificates there |
-| No answer | The registry or the site did not answer. The next try is after ten minutes |
+| State            | Meaning                                                                                             |
+| ---------------- | --------------------------------------------------------------------------------------------------- |
+| OK               | Registered, or a certificate that browsers accept                                                   |
+| Expired          | The date has passed                                                                                 |
+| On hold          | The registry or the registrar stopped the name, so its site and mail do not work                    |
+| In redemption    | The name was lost. For a short time its last owner can still get it back through the registrar      |
+| Being deleted    | Within days the name is free for everybody                                                          |
+| Not registered   | Nobody owns this name                                                                               |
+| Date not public  | Registered, but its registry does not publish the date. Germany and the Netherlands are examples    |
+| For another name | The site shows a certificate that was made for another name                                         |
+| Not trusted      | The issuer of the certificate is not known to the Grafana server, or a part of the chain is missing |
+| Internal address | The name leads to a private address, and the settings do not allow to read certificates there       |
+| No answer        | The registry or the site did not answer. The next try is after ten minutes                          |
 
 ## What leaves your server
 

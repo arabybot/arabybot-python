@@ -1,9 +1,7 @@
 {
   "title": "Domains and certificates",
   "uid": "domains-and-certificates",
-  "tags": [
-    "domains"
-  ],
+  "tags": ["domains"],
   "timezone": "browser",
   "schemaVersion": 41,
   "editable": true,
@@ -93,9 +91,7 @@
         "namePlacement": "left",
         "sizing": "auto",
         "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
+          "calcs": ["lastNotNull"],
           "fields": "",
           "values": false
         }
@@ -146,9 +142,7 @@
         "namePlacement": "left",
         "sizing": "auto",
         "reduceOptions": {
-          "calcs": [
-            "lastNotNull"
-          ],
+          "calcs": ["lastNotNull"],
           "fields": "",
           "values": false
         }

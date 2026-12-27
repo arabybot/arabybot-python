@@ -83,5 +83,8 @@
     "type": "git",
     "url": "git+https://github.com/arabyhost/grafana-domain-expiry.git"
   },
-  "private": true
+  "private": true,
+  "overrides": {
+    "parse5": "^8.1.1"
+  }
 }
