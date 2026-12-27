@@ -1,0 +1,18 @@
+3.8.4 python 3.12.16
+3.9.4 python 3.12.16
+3.10.8 python 3.12.16
+3.11.2 python 3.12.16
+before ok
+after ok
+mixed ok
+['٠', '١٬٢٥٠٫٥', '١٬٥٠٠', '١٫٢٣٤٥٧e+٠٦', '٠٫٢٥']
+digits ok
+months ok
+font ok
+python 3.10.22 gets 3.10.9
+ubuntu:24.04
+  Candidate: 3.6.3-1ubuntu5
+ubuntu:26.04
+  Candidate: 3.10.7+dfsg1-2build1
+debian:13
+  Candidate: 3.10.1+dfsg1-4
