@@ -1,0 +1,10 @@
+<?php
+$n=$argv[1]; $f='/w/IBMPlexSansArabic-Regular.ttf'; echo "== $n PHP ",PHP_VERSION,"\n";
+$S=['فاتورة رقم 125 بمبلغ 1,500 جنيه.','فاتورة رقم 125 بمبلغ 1500 جنيه.','الوزن 1.5 كجم','بتاريخ 27/12/2026','بتاريخ 2026-12-27','الموعد 10:30 صباحًا','هاتف 0100-123-4567','خصم 20% اليوم','السعر $15 فقط','من 5 إلى 10 أيام','المبلغ 1٬500 جنيه','نسخة v2.5 (تجريبية)','راسلنا على info@example.com'];
+if (extension_loaded('gd') && is_file('/w/ar/src/Arabic.php')) { require '/w/ar/src/Arabic.php'; $A=new \ArPHP\I18N\Arabic(); $i=imagecreatetruecolor(1100,60*count($S)); imagefill($i,0,0,0xffffff);
+ foreach ($S as $k=>$s) { imagettftext($i,24,0,10,60*$k+42,0,$f,$A->utf8Glyphs($s,150,false)); imagettftext($i,24,0,560,60*$k+42,0xaa0000,$f,$A->utf8Glyphs($s,150,false,true)); } imagepng($i,"/o/s/$n-ar.png"); }
+if (extension_loaded('imagick')) { echo '  pango formats ',count(Imagick::queryFormats('PANGO')),"\n";
+ foreach ($S as $k=>$s) { try { $im=new Imagick(); $im->setBackgroundColor(new ImagickPixel('white')); $im->setResolution(96,96); $im->newPseudoImage(520,0,'pango:<span font="IBM Plex Sans Arabic 24">'."\u{200F}".htmlspecialchars($s).'</span>'); $im->setImageFormat('png'); $im->writeImage(sprintf("/o/s/$n-p%02d.png",$k)); } catch (\Throwable $e) { echo "  pango $k: ",$e->getMessage(),"\n"; break; } }
+ $im=new Imagick(); $im->newImage(620,300,'white'); $d=new ImagickDraw(); $d->setFont($f); $d->setFontSize(40); $d->setGravity(Imagick::GRAVITY_NORTH); $im->annotateImage($d,0,20,0,'شهادة شكر'); $d->setGravity(Imagick::GRAVITY_NORTHEAST); $im->annotateImage($d,20,100,0,"السطر الأول\nالسطر الثاني أطول قليلًا"); $im->setImageFormat('png'); $im->writeImage("/o/s/$n-ann.png");
+ try { $im=new Imagick(); $im->setBackgroundColor(new ImagickPixel('white')); $im->setFont($f); $im->setPointSize(36); $im->setGravity(Imagick::GRAVITY_EAST); $im->newPseudoImage(620,0,'caption:تبدأ الدورة يوم السبت في التاسعة صباحًا، ومدتها ثلاث ساعات، والعدد محدود.'); $im->setImageFormat('png'); $im->writeImage("/o/s/$n-cap.png"); } catch (\Throwable $e) { echo '  caption: ',$e->getMessage(),"\n"; }
+}
