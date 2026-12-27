@@ -1,0 +1,106 @@
++ O=/home/runner/work/arabybot-python/arabybot-python/../out
++ R=/home/runner/work/arabybot-python/arabybot-python
++ mkdir -p /tmp/t
++ cd /tmp/t
++ openssl req -x509 -newkey rsa:2048 -nodes -days 2 -keyout k.pem -out c.pem -subj /CN=app.arabybot.com -addext subjectAltName=DNS:app.arabybot.com,DNS:graph.facebook.com
++ chmod 644 k.pem
++ docker network create n1
+9f57d278c2bfa9bc675b5be7032efb92b793ae54da77d61d09eb98a37dbd1960
++ docker run -d --name fake --network n1 --network-alias app.arabybot.com --network-alias graph.facebook.com -v /tmp/t:/tmp/t -v /home/runner/work/arabybot-python/arabybot-python/fake.py:/fake.py python:3.13-slim python /fake.py
+Unable to find image 'python:3.13-slim' locally
+3.13-slim: Pulling from library/python
+4eff9693f143: Pulling fs layer
+6412bac4b93d: Pulling fs layer
+44740977dfa3: Pulling fs layer
+95e67d9a68c4: Pulling fs layer
+4eff9693f143: Download complete
+44740977dfa3: Download complete
+6412bac4b93d: Download complete
+95e67d9a68c4: Download complete
+745ddc684fd3: Download complete
+5e8388030393: Download complete
+95e67d9a68c4: Pull complete
+44740977dfa3: Pull complete
+4eff9693f143: Pull complete
+6412bac4b93d: Pull complete
+Digest: sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+Status: Downloaded newer image for python:3.13-slim
+a41bf3327ba33a7eea5b898ae2f2136c3e38d996af7cbfe518e81c6df10339ab
++ IMG=public.ecr.aws/zinclabs/openobserve:latest
++ docker pull -q public.ecr.aws/zinclabs/openobserve:latest
+public.ecr.aws/zinclabs/openobserve:latest
++ docker image inspect -f '{{json .Config.Labels}} {{json .Config.Env}} {{.Created}}' public.ecr.aws/zinclabs/openobserve:latest
++ cut -c1-500
+null ["PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin","SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt"] 2026-12-23T07:01:47.624108465Z
++ docker create --name oo0 public.ecr.aws/zinclabs/openobserve:latest
+026f8c19f0d01f8a3877e69ba5ebf7aaa0ce7b516f14bcb5b2669e557e86eb49
++ docker cp -L oo0:/etc/ssl/certs/ca-certificates.crt /tmp/t/ca.crt
++ cat /tmp/t/c.pem
+t.sh: line 7: /tmp/t/ca.crt: Permission denied
++ docker run -d --name oo --network n1 -p 5080:5080 -e ZO_DATA_DIR=/data -e ZO_ROOT_USER_EMAIL=root@example.com -e ZO_ROOT_USER_PASSWORD=Complexpass#123 -e ZO_SKIP_SSRF_CHECKS=true -e SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt -v /tmp/t/ca.crt:/etc/ssl/certs/ca-certificates.crt:ro public.ecr.aws/zinclabs/openobserve:latest
+d758b342e22f226503d590ef88f9cc5ed7ff473554ba099ffa2d08e6ee668a47
+++ seq 40
++ for i in $(seq 40)
++ curl -s -o /dev/null http://127.0.0.1:5080/healthz
++ sleep 3
++ for i in $(seq 40)
++ curl -s -o /dev/null http://127.0.0.1:5080/healthz
++ sleep 3
++ for i in $(seq 40)
++ curl -s -o /dev/null http://127.0.0.1:5080/healthz
++ break
++ sleep 5
++ docker ps -a --format '{{.Names}} {{.Status}}'
+oo Up 11 seconds
+oo0 Created
+fake Up 19 seconds
++ curl -s http://127.0.0.1:5080/config
++ cut -c1-200
+{"build_type":"opensource","commit_hash":"3bdfe23deef6e09c53bb4a64","telemetry_enabled":true,"sso_enabled":false,"native_login_enabled":true,"sso_link_lifetime_minutes":15,"custom_logo_text":"","custo
++ timeout 400 python3 drive.py
+logs (200, '{"code":200,"status":[{"name":"app","successful":7,"failed":0}]}')
+template meta (200, '{"code":200,"message":"Template saved","id":"3O46pwLt2ZlzmaaSuyIPVCEoxBX","name":"wa_meta"}')
+destination meta (200, '{"code":200,"message":"Destination saved","id":"3O46puIKSiwzss04gQTLwFD4HNN","name":"WhatsApp_meta"}')
+template araby (200, '{"code":200,"message":"Template saved","id":"3O46pvQ0XN3GvnjwENp2VcHG4LO","name":"wa_araby"}')
+secret (404, 'Organization not found')
+destination araby (200, '{"code":200,"message":"Destination saved","id":"3O46pxSAxVgjMWG9ZuciBxw3jei","name":"WhatsApp_araby"}')
+template wrong (200, '{"code":200,"message":"Template saved","id":"3O46pxVscuoFMnSEOx53UK5Zmgp","name":"wa_wrong"}')
+destination wrong (200, '{"code":200,"message":"Destination saved","id":"3O46q0Ih2NZ8DFVYjnwRsOg7emm","name":"WhatsApp_wrong"}')
+alert (200, '{"code":200,"message":"Alert saved","id":"3O46pwRpsVKILoaEUT6uE61LEM5","name":"payment_errors"}')
+alert wrong key (200, '{"code":200,"message":"Alert saved","id":"3O46pwaajbC1q7oWumkyvO53IcK","name":"wrong_key"}')
++ echo 'drive 0'
+drive 0
++ docker logs oo
++ grep -iE 'alert|destination|ERROR|WARN'
++ cut -c1-330
++ tail -25
+2026-12-27T17:01:01.067978937+00:00 ERROR openobserve_core::alerts::alert: Error sending notification for default/logs/app/payment_errors for destination WhatsApp_araby err: error sending request : reqwest::Error { kind: Request, source: hyper_util::client::legacy::Error(Connect, Custom { kind: Other, error: Custom { kind: Inval
+2026-12-27T17:01:01.067998115+00:00 ERROR openobserve_core::alerts::scheduler::handlers: [SCHEDULER trace_id 01a2b872ccfe7f7084bc72f5492ee1d8/01a2b872ccff7d02a06b6a56df7f8c3c] Error sending alert notification: org: default, module_key: 3O46pwRpsVKILoaEUT6uE61LEM5
+2026-12-27T17:01:11.054899147+00:00 INFO openobserve_core::alerts::scheduler::handlers: [SCHEDULER trace_id 01a2b872f40e7f20a4a6341e35f10b39/01a2b872f40e7f20a4a6343aa3b472dd] alert 3O46pwaajbC1q7oWumkyvO53IcK skipped due to delay: 11054865
+2026-12-27T17:01:11.054899255+00:00 INFO openobserve_core::alerts::scheduler::handlers: [SCHEDULER trace_id 01a2b872f40e7f20a4a6341e35f10b39/01a2b872f40e7f20a4a63420fb484471] alert 3O46pwRpsVKILoaEUT6uE61LEM5 skipped due to delay: 11054849
+2026-12-27T17:01:11.056114290+00:00 INFO search_service::cluster::flight: [trace_id 01a2b872f40e7f20a4a63420fb484471] flight->search: start sql: SELECT _timestamp, level, log FROM app WHERE level = 'error', time_range: (1798390260000000, 1798390860000000), stream: default/logs/[Bare { table: "app" }], has_match_all: false, equal
+2026-12-27T17:01:11.056444702+00:00 INFO search_service::cluster::flight: [trace_id 01a2b872f40e7f20a4a6343aa3b472dd] flight->search: start sql: SELECT _timestamp, level, log FROM app WHERE level = 'error', time_range: (1798390260000000, 1798390860000000), stream: default/logs/[Bare { table: "app" }], has_match_all: false, equal
+2026-12-27T17:01:11.057817911+00:00 INFO search_service::cluster::flight: [trace_id 01a2b872f40e7f20a4a6343aa3b472dd] \nRemoteScanExec: input_partitions=output_partitions=1\n  SortPreservingMergeExec: [_timestamp@0 DESC NULLS LAST], fetch=100\n    FilterExec: level@1 = error, fetch=100\n      NewEmptyExec: name="app", projection
+2026-12-27T17:01:11.057829429+00:00 INFO search_service::cluster::flight: [trace_id 01a2b872f40e7f20a4a63420fb484471] \nRemoteScanExec: input_partitions=output_partitions=1\n  SortPreservingMergeExec: [_timestamp@0 DESC NULLS LAST], fetch=100\n    FilterExec: level@1 = error, fetch=100\n      NewEmptyExec: name="app", projection
+2026-12-27T17:01:11.057861824+00:00 INFO search::datafusion::distributed::remote_scan::remote_scan_exec: [trace_id 01a2b872f40e7f20a4a6343aa3b472dd] flight->search: request node: http://172.18.0.3:5081, name: d758b342e22f, query_type: alerts, is_super: false, is_querier: true, timeout: 600, files: 0
+2026-12-27T17:01:11.057880555+00:00 INFO search::datafusion::distributed::remote_scan::remote_scan_exec: [trace_id 01a2b872f40e7f20a4a63420fb484471] flight->search: request node: http://172.18.0.3:5081, name: d758b342e22f, query_type: alerts, is_super: false, is_querier: true, timeout: 600, files: 0
+2026-12-27T17:01:11.059547836+00:00 INFO openobserve_api_grpc::handler::grpc::flight: [trace_id 01a2b872f40e7f20a4a63420fb484471-WDpZvKu] \nSortPreservingMergeExec: [_timestamp@0 DESC NULLS LAST], fetch=100\n  SortExec: TopK(fetch=100), expr=[_timestamp@0 DESC NULLS LAST], preserve_partitioning=[false]\n    FilterExec: level@1 =
+2026-12-27T17:01:11.059599895+00:00 INFO openobserve_api_grpc::handler::grpc::flight: [trace_id 01a2b872f40e7f20a4a6343aa3b472dd-x0YHP2U] \nSortPreservingMergeExec: [_timestamp@0 DESC NULLS LAST], fetch=100\n  SortExec: TopK(fetch=100), expr=[_timestamp@0 DESC NULLS LAST], preserve_partitioning=[false]\n    FilterExec: level@1 =
+2026-12-27T17:01:11.060965191+00:00 INFO openobserve_core::alerts::scheduler::handlers: [SCHEDULER trace_id 01a2b872f40e7f20a4a6341e35f10b39/01a2b872f40e7f20a4a63420fb484471] Alert conditions satisfied, org: default, module_key: 3O46pwRpsVKILoaEUT6uE61LEM5
+2026-12-27T17:01:11.061044186+00:00 INFO openobserve_core::alerts::scheduler::handlers: [SCHEDULER trace_id 01a2b872f40e7f20a4a6341e35f10b39/01a2b872f40e7f20a4a6343aa3b472dd] Alert conditions satisfied, org: default, module_key: 3O46pwaajbC1q7oWumkyvO53IcK
+2026-12-27T17:01:11.064876332+00:00 ERROR rustls_platform_verifier::verification::others: failed to verify TLS certificate: invalid peer certificate: Other(OtherError(CaUsedAsEndEntity))
+2026-12-27T17:01:11.064947708+00:00 ERROR openobserve_core::alerts::alert: error sending request to https://graph.facebook.com/v26.0/106540352242922/messages with error reqwest::Error { kind: Request, url: "https://graph.facebook.com/v26.0/106540352242922/messages", source: hyper_util::client::legacy::Error(Connect, Custom { kin
+2026-12-27T17:01:11.064985931+00:00 ERROR openobserve_core::alerts::alert: Error sending notification for default/logs/app/payment_errors for destination WhatsApp_meta err: error sending request : reqwest::Error { kind: Request, source: hyper_util::client::legacy::Error(Connect, Custom { kind: Other, error: Custom { kind: Invali
+2026-12-27T17:01:11.065998235+00:00 ERROR rustls_platform_verifier::verification::others: failed to verify TLS certificate: invalid peer certificate: Other(OtherError(CaUsedAsEndEntity))
+2026-12-27T17:01:11.066054950+00:00 ERROR openobserve_core::alerts::alert: error sending request to https://app.arabybot.com/api/v1/messages/template with error reqwest::Error { kind: Request, url: "https://app.arabybot.com/api/v1/messages/template", source: hyper_util::client::legacy::Error(Connect, Custom { kind: Other, error:
+2026-12-27T17:01:11.066102257+00:00 ERROR openobserve_core::alerts::alert: Error sending notification for default/logs/app/wrong_key for destination WhatsApp_wrong err: error sending request : reqwest::Error { kind: Request, source: hyper_util::client::legacy::Error(Connect, Custom { kind: Other, error: Custom { kind: InvalidDat
+2026-12-27T17:01:11.066123990+00:00 ERROR openobserve_core::alerts::scheduler::handlers: [SCHEDULER trace_id 01a2b872f40e7f20a4a6341e35f10b39/01a2b872f40e7f20a4a6343aa3b472dd] Error sending alert notification: org: default, module_key: 3O46pwaajbC1q7oWumkyvO53IcK
+2026-12-27T17:01:11.067923868+00:00 ERROR rustls_platform_verifier::verification::others: failed to verify TLS certificate: invalid peer certificate: Other(OtherError(CaUsedAsEndEntity))
+2026-12-27T17:01:11.067996998+00:00 ERROR openobserve_core::alerts::alert: error sending request to https://app.arabybot.com/api/v1/messages/template with error reqwest::Error { kind: Request, url: "https://app.arabybot.com/api/v1/messages/template", source: hyper_util::client::legacy::Error(Connect, Custom { kind: Other, error:
+2026-12-27T17:01:11.068032049+00:00 ERROR openobserve_core::alerts::alert: Error sending notification for default/logs/app/payment_errors for destination WhatsApp_araby err: error sending request : reqwest::Error { kind: Request, source: hyper_util::client::legacy::Error(Connect, Custom { kind: Other, error: Custom { kind: Inval
+2026-12-27T17:01:11.068055700+00:00 ERROR openobserve_core::alerts::scheduler::handlers: [SCHEDULER trace_id 01a2b872f40e7f20a4a6341e35f10b39/01a2b872f40e7f20a4a63420fb484471] Error sending alert notification: org: default, module_key: 3O46pwRpsVKILoaEUT6uE61LEM5
++ echo FAKE
+FAKE
++ docker logs fake
++ cut -c1-1500
++ tail -15
