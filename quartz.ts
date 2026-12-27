@@ -221,11 +221,19 @@ export function elsewhere(spec: QuartzSpec): Others {
   const dowNames = spec.dow === null ? "?" : Array.isArray(spec.dow)
     ? (spec.dow.length === 7 ? "*" : runs(spec.dow).map(([a, b]) => (a === b ? DAYS[a - 1] : `${DAYS[a - 1]}-${DAYS[b - 1]}`)).join(","))
     : `${DAYS[spec.dow.day - 1]}${spec.dow.last ? "L" : `#${spec.dow.nth}`}`;
-  const flat = (t: string, set: number[], all: number) => (set.length === all ? "*" : t.startsWith("/") ? `*${t}` : t.split(",").some((p) => { const m = p.match(/^(\d+)-(\d+)/); return !!m && Number(m[1]) > Number(m[2]); }) || /[A-Z]-[A-Z]/.test(t) ? compact(set) : t);
+  const flat = (t: string, set: number[], all: number) => {
+    if (set.length === all) return "*";
+    const parts = t.split(",").map((p) => (p.startsWith("/") ? `*${p}` : p));
+    const wrapped = parts.some((p) => { const m = p.match(/^(\d+)-(\d+)/); return !!m && Number(m[1]) > Number(m[2]); }) || /[A-Z]-[A-Z]/.test(t);
+    return wrapped ? compact(set) : parts.join(",");
+  };
   const domText = spec.dom === null ? "?" : Array.isArray(spec.dom) ? flat(dom, spec.dom, 31) : dom;
-  const spring = spec.year ? null : [flat(spec.fields[0], spec.sec, 60), flat(mi, spec.min, 60), flat(h, spec.hour, 24), domText, flat(mon, spec.month, 12), dowNames].join(" ");
-  // EventBridge: minutes first, year at the end, one of the two day fields "?".
   const rule = spec.dom && !Array.isArray(spec.dom) ? spec.dom : null;
+  const nth = spec.dow && !Array.isArray(spec.dow) ? spec.dow.nth : undefined;
+  // Measured against Spring itself: it has no L-3W, and it counts a fifth weekday or a 31st into the next month.
+  const own = !!(rule?.last && rule.offset && (rule.weekday || rule.offset > 27)) || (rule?.day ?? 0) > 28 || nth === 5;
+  const spring = spec.year || own ? null : [flat(spec.fields[0], spec.sec, 60), flat(mi, spec.min, 60), flat(h, spec.hour, 24), domText, flat(mon, spec.month, 12), dowNames].join(" ");
+  // EventBridge: minutes first, year at the end, one of the two day fields "?".
   const aws = atZero && !(rule?.last && (rule.offset || rule.weekday))
     ? `cron(${[flat(mi, spec.min, 60), flat(h, spec.hour, 24), domText, flat(mon, spec.month, 12), dowNames, spec.fields[6] ?? "*"].join(" ")})` : null;
   return { unix, spring, aws };
@@ -254,9 +262,10 @@ export function fromUnix(fields: string[], sets: number[][], domStar: boolean, d
   const dow = days.length === 7 ? "*" : runs(days).map(([a, b]) => (a === b ? DAYS[a - 1] : `${DAYS[a - 1]}-${DAYS[b - 1]}`)).join(",");
   const byDow = `${time} ? ${text(fields[3])} ${dow}`;
   const byDom = `${time} ${fields[2]} ${text(fields[3])} ?`;
-  if (days.length === 7) return [byDom];
-  if (sets[2].length === 31) return [byDow];
-  return domStar || dowStar ? [] : [byDom, byDow];
+  const everyDow = days.length === 7;
+  const everyDom = sets[2].length === 31;
+  if (!domStar && !dowStar) return everyDow || everyDom ? [`${time} * ${text(fields[3])} ?`] : [byDom, byDow];
+  return everyDow ? [byDom] : everyDom ? [byDow] : [];
 }
 
 // ---------- plain words ----------
