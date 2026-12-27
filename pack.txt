@@ -1,0 +1,91 @@
+[32m✔[39m Validation successful
+Preparing plugin
+📦 Arabic Text Keys (v1.0.0.0)
+
+Plugin Contents
+├─  965 B     NOTICE.txt
+├─  3.8 kB    manifest.json
+├─  2.3 kB    ui/amount-in-words.html
+├─  1.9 kB    ui/clean-arabic-text.html
+├─  1.5 kB    ui/fix-keyboard-layout.html
+├─  970 B     ui/franco-to-arabic.html
+├─  2.2 kB    ui/hijri-date.html
+├─  55.8 kB   ui/sdpi-components.js
+├─  1.4 kB    imgs/plugin/category.svg
+├─  10.3 kB   imgs/plugin/icon.png
+├─  21.6 kB   imgs/plugin/icon@2x.png
+├─  337 B     imgs/actions/hijri-date/icon.svg
+├─  2.3 kB    imgs/actions/hijri-date/key.svg
+├─  1.2 kB    imgs/actions/franco-to-arabic/icon.svg
+├─  1.4 kB    imgs/actions/franco-to-arabic/key.svg
+├─  309 B     imgs/actions/fix-keyboard-layout/icon.svg
+├─  1.7 kB    imgs/actions/fix-keyboard-layout/key.svg
+├─  1.6 kB    imgs/actions/clean-arabic-text/icon.svg
+├─  3.4 kB    imgs/actions/clean-arabic-text/key.svg
+├─  299 B     imgs/actions/amount-in-words/icon.svg
+├─  4.4 kB    imgs/actions/amount-in-words/key.svg
+├─  11.0 kB   bin/amount.js
+├─  2.2 kB    bin/clean.js
+├─  6.4 kB    bin/clipboard.js
+├─  4.6 kB    bin/deck.js
+├─  1.3 kB    bin/draw.js
+├─  25.1 kB   bin/franco.cjs
+├─  2.7 kB    bin/hijri.js
+├─  5.1 kB    bin/keyboard.js
+├─  35.5 kB   bin/letters.json
+├─  21 B      bin/package.json
+├─  3.3 kB    bin/plugin.js
+└─  456.4 kB  bin/words.txt
+
+Plugin Details
+  Name:           Arabic Text Keys
+  Version:        1.0.0.0
+  UUID:           com.arabybot.arabic-text-keys
+  Total files:    33
+  Unpacked size:  673.5 kB
+  File name:      com.arabybot.arabic-text-keys.streamDeckPlugin
+
+[32m✔[39m Successfully packaged plugin
+
+/home/runner/work/arabybot-python/out/com.arabybot.arabic-text-keys.streamDeckPlugin
+[32m✔[39m Validation successful
+Preparing plugin
+📦 Domain Expiry Watch (v1.0.0.0)
+
+Plugin Contents
+├─  495 B    NOTICE.txt
+├─  2.8 kB   manifest.json
+├─  1.3 kB   ui/certificate-end-date.html
+├─  1.3 kB   ui/domain-end-date.html
+├─  1.3 kB   ui/domain-list.html
+├─  55.8 kB  ui/sdpi-components.js
+├─  242 B    ui/strip.json
+├─  335 B    imgs/plugin/category.svg
+├─  14.9 kB  imgs/plugin/icon.png
+├─  31.3 kB  imgs/plugin/icon@2x.png
+├─  251 B    imgs/actions/domain-list/icon.svg
+├─  6.4 kB   imgs/actions/domain-list/key.svg
+├─  371 B    imgs/actions/domain-end-date/icon.svg
+├─  5.2 kB   imgs/actions/domain-end-date/key.svg
+├─  355 B    imgs/actions/certificate-end-date/icon.svg
+├─  5.1 kB   imgs/actions/certificate-end-date/key.svg
+├─  1.3 kB   bin/certificate.js
+├─  4.6 kB   bin/deck.js
+├─  6.6 kB   bin/draw.js
+├─  43.9 kB  bin/letters.json
+├─  1.1 kB   bin/names.js
+├─  21 B     bin/package.json
+├─  6.0 kB   bin/plugin.js
+└─  9.7 kB   bin/registry.js
+
+Plugin Details
+  Name:           Domain Expiry Watch
+  Version:        1.0.0.0
+  UUID:           com.arabyhost.domain-expiry-watch
+  Total files:    24
+  Unpacked size:  200.6 kB
+  File name:      com.arabyhost.domain-expiry-watch.streamDeckPlugin
+
+[32m✔[39m Successfully packaged plugin
+
+/home/runner/work/arabybot-python/out/com.arabyhost.domain-expiry-watch.streamDeckPlugin
