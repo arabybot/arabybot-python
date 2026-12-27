@@ -1,0 +1,8 @@
+mx-none -m fail exit 1
+mx-none -M fail exit 0
+mx-dot -m fail exit 1
+mx-dot -M fail exit 0
+mx-cname -m fail exit 0
+mx-cname -M fail exit 1
+mx-ip -m fail exit 1
+mx-ip -M fail exit 0
