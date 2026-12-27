@@ -1,0 +1,2 @@
+t.sh: line 6: pb/._praat_barren: cannot execute binary file: Exec format error
+exit 126
