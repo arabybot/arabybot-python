@@ -24,7 +24,7 @@ try {
   const choose = page.waitForEvent('filechooser'); await page.click('#button-upload');
   await (await choose).setFiles(fileURLToPath(new URL(`../dist/opencart-${V[0]}/turnstile_hcaptcha.ocmod.zip`, import.meta.url)));
   if (four) { await page.locator('tr', { hasText: 'Turnstile and hCaptcha' }).locator('a.btn-success').click({ timeout: 20000 }); await page.locator('.alert-success').first().waitFor(); await page.waitForTimeout(2500); }
-  else await page.locator('.alert-success, .progress-bar-success').first().waitFor({ timeout: 20000 });
+  else await page.locator('#history', { hasText: 'turnstile_hcaptcha.ocmod.zip' }).waitFor({ timeout: 20000 });
   ok('uploaded and installed from the admin');
   await go('marketplace/extension', '&type=captcha'); const row = page.locator('#extension tr', { hasText: 'Turnstile and hCaptcha' });
   await row.locator('a.btn-success').click(); await row.locator('a.btn-primary').waitFor(); await page.waitForTimeout(500); await row.locator('a.btn-primary').click();
@@ -66,7 +66,11 @@ try {
   set('captcha_turnstile_hcaptcha_secret', '1x0000000000000000000000000000000AA');
   await visitor(); await page.goto(U + 'index.php?route=product/product&product_id=40'); await page.locator('a[href="#tab-review"]').first().click(); await solved();
   await page.fill('#input-name, #input-author', 'Sara Ali'); await page.fill('#input-review, #input-text', 'It arrived in two days and works as described.'); await page.locator('#form-review [name=rating][value="5"]').check();
-  await page.click('#button-review'); await page.locator('.alert-success').first().waitFor({ timeout: 15000 }); ok('a review is accepted');
+  if (V === '4.0.2.3') { // its own review form fails in every store, with or without a captcha: it loads a model that does not exist
+    set('config_captcha_page', ['register', 'contact']); await page.reload(); await page.locator('a[href="#tab-review"]').first().click(); await page.waitForTimeout(800); assert.equal(await page.locator('[id^="captcha-"]').count(), 0);
+    await page.fill('#input-name, #input-author', 'Sara Ali'); await page.fill('#input-review, #input-text', 'It arrived in two days and works as described.'); await page.locator('#form-review [name=rating][value="5"]').check();
+    const reply = page.waitForResponse(/review\.write/); page.once('dialog', (d) => d.dismiss()); await page.click('#button-review'); assert.ok(!/"success"/.test(await (await reply).text())); ok('reviews are broken in this version of OpenCart itself, without any captcha');
+  } else { await page.click('#button-review'); await page.locator('.alert-success').first().waitFor({ timeout: 15000 }); ok('a review is accepted'); }
 
   set('captcha_turnstile_hcaptcha_service', 'hcaptcha'); set('captcha_turnstile_hcaptcha_key', '10000000-ffff-ffff-ffff-000000000001'); set('captcha_turnstile_hcaptcha_secret', '0x0000000000000000000000000000000000000000');
   await visitor(); await page.route('https://js.hcaptcha.com/**', (r) => { const call = new URL(r.request().url()).searchParams.get('onload'); return r.fulfill({ contentType: 'text/javascript', body: `window.hcaptcha={render:(e,o)=>{e.innerHTML='<textarea name="h-captcha-response" hidden></textarea>';e.firstChild.value='10000000-aaaa-bbbb-cccc-000000000001';window.seen=o}};${call}()` }); });
