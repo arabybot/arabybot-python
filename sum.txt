@@ -1,0 +1,28 @@
+Ubuntu 26.04.1 LTS
+fuse-overlayfs 1.14-1build2
+fuse3 3.18.2-1
+libfuse3-4:amd64 3.18.2-1
+libntfs-3g89t64:amd64 1:2022.10.3-5ubuntu1.1
+ntfs-3g 1:2022.10.3-5ubuntu1.1
+direct
+Version: ImageMagick 7.1.2-39 Q16-HDRI x86_64 c3c401152:20261225 https://imagemagick.org
+Delegates (built-in): bzlib djvu fontconfig freetype heic jbig jng jp2 jpeg lcms lqr lzma openexr png raqm tiff webp x xml zlib
+0
+== ubuntu:24.04
+Error: No suitable fusermount binary found on the $PATH
+fuse: device not found, try 'modprobe fuse' first
+
+Cannot mount AppImage, please check your FUSE setup.
+
+/tmp/appimage_extracted_53cabb3a7afacb4c645c5eb72f5d6d7d/usr/bin/magick: error while loading shared libraries: libfontconfig.so.1: cannot open shared object file: No such file or directory
+== debian:13
+Error: No suitable fusermount binary found on the $PATH
+fuse: device not found, try 'modprobe fuse' first
+
+Cannot mount AppImage, please check your FUSE setup.
+
+/tmp/appimage_extracted_53cabb3a7afacb4c645c5eb72f5d6d7d/usr/bin/magick: error while loading shared libraries: libfontconfig.so.1: cannot open shared object file: No such file or directory
+total 12
+drwxr-xr-x 2 runner runner 4096 Dec 27 19:45 .
+drwxr-xr-x 3 runner runner 4096 Dec 27 19:45 ..
+-rw-r--r-- 1 runner runner 3377 Dec 27 19:45 a.png
