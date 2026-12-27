@@ -1,0 +1,102 @@
+WARNING: reportlab 4.3.1 does not provide the extra 'bidi'
+WARNING: reportlab 4.3.1 does not provide the extra 'shaping'
+arabic-reshaper    3.1.0
+fpdf2              2.9.0
+reportlab          5.2.0
+uharfbuzz          0.57.0
+weasyprint         70.0
+xhtml2pdf          0.2.29
+fpdf2 2.9.0 3.14.4
+reportlab 5.2.0
+ok ../out/s/rl-0-None.pdf
+ok ../out/s/rl-0-RTL.pdf
+ok ../out/s/rl-1-None.pdf
+ok ../out/s/rl-1-RTL.pdf
+<style> block 1: Ignoring CSS properties xhtml2pdf does not implement: border-collapse
+weasyprint 70.0
+xhtml2pdf 0.2.29
+x2p err 0
+== rl-1-RTL
+‫‪ 27/12/2026،‬موي )‪ 20%‬مصخب( هينج ‪ 1,500‬رعسلا‬
+‫لسرنو ‪،‬مالتسالا دنع اًدقن وأ ‪ WhatsApp‬قيرط نع عفدلاو‬
+‫‪.‬بودنملا جورخ دنع ةلاسر كل‬
+‫‪.‬ةرهاقلا عرف يف نآلا رفوتم ‪iPhone 17‬‬
+‫بلطلا ةميقهينج ‪1,500‬طقف‬
+‫جتنملا‬
+
+‫ةيمكلا‬
+
+‫رعسلا‬
+
+‫ةيبرع ةوهق‬
+
+‫‪2‬‬
+== wp
+‫السعر ‪ 1,500‬جنيه (بخصم ‪ )%20‬يوم ‪ ،27/12/2026‬والدفع عن‬
+‫طريق ‪ WhatsApp‬أو ً‬
+‫نقدا عند االستالم‪ ،‬ونرسل لك رسالة عند خروج‬
+‫المندوب‪.‬‬
+‫‪ iPhone 17‬متوفر اآلن يف فرع القاهرة‪.‬‬
+‫قيمة الطلب ‪ 1,500‬جنيه فقط‬
+‫المنتج‬
+
+‫الكمية‬
+
+‫السعر‬
+
+‫قهوة عربية‬
+
+== auto
+‫)‪cell(0, 9, text‬‬
+
+‫‪.‬متوفر اآلن يف فرع القاهرة‪ ،‬والسعر ثابت حىت نهاية الشهر ‪iPhone 17‬‬
+‫‪multi_cell(0, 8, text) default‬‬
+
+‫ً‬
+‫أهال بك يف متجرنا‪ .‬طلبك رقم ‪ 1,500‬جاهز للتسليم يوم ‪ 27/12/2026‬الساعة ‪ ،10:30‬وقيمته‬
+‫جنيها (شاملة خصم ‪ .)%20‬يمكنك متابعة الطلب من تطبيق ‪ WhatsApp‬أو من موقعنا‪،‬‬
+‫‪2,350.75‬‬
+‫ً‬
+‫ونرسل لك رسالة عند خروج المندوب‪.‬‬
+‫)‪multi_cell(0, 8, text, align=R‬‬
+
+‫ً‬
+== rtl
+‫)‪cell(0, 9, text‬‬
+
+‫‪ iPhone 17‬متوفر اآلن يف فرع القاهرة‪ ،‬والسعر ثابت حىت نهاية الشهر‪.‬‬
+‫‪multi_cell(0, 8, text) default‬‬
+
+‫ً‬
+‫أهال بك يف متجرنا‪ .‬طلبك رقم ‪ 1,500‬جاهز للتسليم يوم ‪ 27/12/2026‬الساعة ‪ ،10:30‬وقيمته‬
+‫جنيها (شاملة خصم ‪ .)%20‬يمكنك متابعة الطلب من تطبيق ‪ WhatsApp‬أو من موقعنا‪،‬‬
+‫‪2,350.75‬‬
+‫ً‬
+‫ونرسل لك رسالة عند خروج المندوب‪.‬‬
+‫)‪multi_cell(0, 8, text, align=R‬‬
+
+‫ً‬
+auto-1.png
+auto.pdf
+cols-1.png
+cols.pdf
+noshape-1.png
+noshape.pdf
+rl-0-None-1.png
+rl-0-None.pdf
+rl-0-RTL-1.png
+rl-0-RTL.pdf
+rl-1-None-1.png
+rl-1-None.pdf
+rl-1-RTL-1.png
+rl-1-RTL.pdf
+rlc-0-1.png
+rlc-0.pdf
+rlc-1-1.png
+rlc-1.pdf
+rtl-1.png
+rtl.pdf
+wp-1.png
+wp.pdf
+x2p-1.png
+x2p.pdf
