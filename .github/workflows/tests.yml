@@ -7,9 +7,12 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "26"
       - run: mkdir -p ../out; bash t.sh > ../out/sum.txt 2>&1; true
       - name: Report
         run: |
