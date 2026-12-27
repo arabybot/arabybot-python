@@ -17,4 +17,4 @@ datasources:
         kernel.org
         bbc.co.uk
         sentry.io
-        expired.badssl.com
+        expired.x1.test-certs.letsencrypt.org

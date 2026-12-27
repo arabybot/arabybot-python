@@ -42,7 +42,7 @@ jobs:
             docker compose down -v > /dev/null 2>&1
           done
           s zip; rm -rf /tmp/z; mkdir /tmp/z; cp -r dist /tmp/z/$ID; (cd /tmp/z; zip -qr $O/$ID-$V.zip $ID); ls -la $O/*.zip; unzip -l $O/$ID-$V.zip | tail -45
-          s validator; timeout -k 5 420 docker run --pull=always --rm -v $O/$ID-$V.zip:/archive.zip:ro -v $PWD:/src:ro grafana/plugin-validator-cli -sourceCodeUri file:///src /archive.zip 2>&1 | tail -60
+          s validator; rm -rf /tmp/src && mkdir /tmp/src && tar -c --exclude=node_modules --exclude=dist --exclude=coverage --exclude=test-results --exclude=playwright-report --exclude=.git --exclude=playwright . | tar -x -C /tmp/src; du -sh /tmp/src; timeout -k 5 420 docker run --pull=always --rm -v $O/$ID-$V.zip:/archive.zip:ro -v /tmp/src:/src:ro grafana/plugin-validator-cli -sourceCodeUri file:///src /archive.zip 2>&1 | grep -v VALIDATOR_EVENT | tail -60
           true
       - name: Report
         if: always()

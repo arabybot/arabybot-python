@@ -200,6 +200,9 @@ func TestDaysForAlerts(t *testing.T) {
 		if value := last.Fields[0].At(0).(*float64); value == nil || *value != 10 {
 			t.Errorf("%s: %v", name, value)
 		}
+		if shown := last.Fields[0].Config.DisplayNameFromDS; shown != "soon.com:465 (certificate)" {
+			t.Errorf("%s: %s", name, shown)
+		}
 	}
 }
 
@@ -209,6 +212,10 @@ func TestOneCheckOnly(t *testing.T) {
 		answer := ask(t, d, query{Names: "good.com", Check: check}, nil)
 		if frame := answer.Frames[0]; frame.Rows() != 1 || frame.Fields[1].At(0) != want {
 			t.Errorf("%s: %v", check, lines(frame))
+		}
+		days := ask(t, d, query{Names: "good.com", Check: check, Format: "days"}, nil)
+		if shown := days.Frames[0].Fields[0].Config.DisplayNameFromDS; len(days.Frames) != 1 || shown != "good.com" {
+			t.Errorf("%s: %d frames, %s", check, len(days.Frames), shown)
 		}
 	}
 }

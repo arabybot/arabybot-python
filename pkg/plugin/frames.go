@@ -52,6 +52,9 @@ var stateColors = data.ValueMapper{
 	"For another name": {Color: "red"}, "Not trusted": {Color: "red"}, "Not a domain name": {Color: "orange"},
 }
 
+// a name without a date: neither good nor bad, so it has no color of the thresholds
+var notKnown = data.SpecialValueMapper{Match: data.SpecialValueNull, Result: data.ValueMappingResult{Text: "not known", Color: "text"}}
+
 var colored = map[string]any{"cellOptions": map[string]any{"type": "color-text"}}
 
 func tableFrames(rows []row) data.Frames {
@@ -87,16 +90,20 @@ func daysFrames(rows []row) data.Frames {
 	now := time.Now()
 	frames := make(data.Frames, 0, len(rows))
 	none := uint16(0)
+	kinds := map[string]bool{}
+	for _, one := range rows {
+		kinds[one.check] = true
+	}
 	for _, one := range rows {
 		if one.bad {
 			continue
 		}
 		field := data.NewField("Days left", data.Labels{"name": one.name, "check": strings.ToLower(one.check)}, []*float64{one.days(now)})
 		shown := one.name
-		if one.check == "Certificate" {
+		if one.check == "Certificate" && len(kinds) > 1 {
 			shown += " (certificate)"
 		}
-		field.SetConfig(&data.FieldConfig{DisplayNameFromDS: shown, Decimals: &none, Thresholds: thresholds()})
+		field.SetConfig(&data.FieldConfig{DisplayNameFromDS: shown, Decimals: &none, Thresholds: thresholds(), Mappings: data.ValueMappings{notKnown}})
 		frame := data.NewFrame("", field)
 		frame.SetMeta(&data.FrameMeta{Type: data.FrameTypeNumericMulti, TypeVersion: data.FrameTypeVersion{0, 1}})
 		frames = append(frames, frame)

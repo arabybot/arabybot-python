@@ -30,6 +30,6 @@ test('the sample dashboard has no errors', async ({ gotoDashboardPage, readProvi
   const dashboard = await readProvisionedDashboard({ fileName: 'domains.json' });
   await gotoDashboardPage(dashboard);
   await expect(page.getByText('All dates')).toBeVisible();
-  await expect(page.getByText('expired.badssl.com').first()).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText('expired.x1.test-certs.letsencrypt.org').first()).toBeVisible({ timeout: 30_000 });
   await expect(page.getByLabel('Panel status error')).toHaveCount(0);
 });
