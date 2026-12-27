@@ -1,0 +1,36 @@
++ O=/home/runner/work/arabybot-python/arabybot-python/../out
++ cd ea
++ git init -q .
++ git add -A
++ git -c user.name=t -c user.email=t@t commit -qm t
++ docker compose -f tests/docker-compose.yml --project-name elastalert build tox
++ tail -3 /home/runner/work/arabybot-python/arabybot-python/../out/build.log
+#14 resolving provenance for metadata file
+#14 DONE 0.0s
+ Image elastalert-tox Built 
++ docker compose -f tests/docker-compose.yml --project-name elastalert run --rm tox tox -c tests/tox.ini
++ echo 'tox exit 0'
+tox exit 0
++ grep -nE 'passed|failed|error|arabybot|flake8|build succeeded|congratulations' /home/runner/work/arabybot-python/arabybot-python/../out/tox.log
++ cut -c1-220
++ tail -40
+41:alerters/tencentsms_test.py::test_tencentsms_alert_secret_id_error
+55:/home/elastalert/elastalert/alerters/arabybot.py                      73      0     20      0   100%
+120:================= 1371 passed, 4 skipped, 2 warnings in 29.65s =================
+121:py315: commands[1] /home/elastalert/tests> flake8 --config ../setup.cfg .
+195:build succeeded.
+200:  congratulations :) (109.35 seconds)
++ docker compose -f tests/docker-compose.yml --project-name elastalert run --rm tox sh -c 'cd docs && sphinx-build -q -b html -W source /home/elastalert/docs/build/html 2>&1 | tail -5; ls build/html | head'
+ Container elastalert-tox-run-97fdea1430d4 Creating 
+ Container elastalert-tox-run-97fdea1430d4 Created 
+_sources
+_static
+advanced.html
+alerts.html
+configuration.html
+elastalert.html
+elastalert_status.html
+elasticsearch_security_privileges.html
+extending.html
+flags.html
++ cp docs/build/html/alerts.html /home/runner/work/arabybot-python/arabybot-python/../out/

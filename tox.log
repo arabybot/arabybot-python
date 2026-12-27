@@ -1,0 +1,200 @@
+ Network elastalert_default Creating 
+ Network elastalert_default Created 
+ Container elastalert-tox-run-11268186838f Creating 
+ Container elastalert-tox-run-11268186838f Created 
+py315: install_deps /home/elastalert/tests> python -I -m pip install -r ../requirements-dev.txt
+py315: commands[0] /home/elastalert/tests> pytest --cov=../elastalert --cov-report=term-missing --cov-branch --strict-markers . -n 4
+============================= test session starts ==============================
+platform linux -- Python 3.15.3, pytest-9.1.1, pluggy-1.7.0
+cachedir: .tox/py315/.pytest_cache
+rootdir: /home/elastalert/tests
+configfile: pytest.ini (WARNING: ignoring pytest config in tox.ini!)
+plugins: xdist-3.8.0, cov-7.1.0, platformdirs-4.16.0
+created: 4/4 workers
+4 workers [1375 items]
+
+........................................................................ [  5%]
+........................................................................ [ 10%]
+........................................................................ [ 15%]
+........................................................................ [ 20%]
+........................................................................ [ 26%]
+........................................................................ [ 31%]
+........................................................................ [ 36%]
+........................................................................ [ 41%]
+........................................................................ [ 47%]
+........................................................................ [ 52%]
+........................................................................ [ 57%]
+........................................................................ [ 62%]
+..........................................................ssss.......... [ 68%]
+........................................................................ [ 73%]
+........................................................................ [ 78%]
+........................................................................ [ 83%]
+........................................................................ [ 89%]
+........................................................................ [ 94%]
+........................................................................ [ 99%]
+.......                                                                  [100%]
+=============================== warnings summary ===============================
+alerters/pagerduty_ntlm_proxy_test.py::test_pagerduty_alerter_completes_ntlm_connect_handshake
+  /home/elastalert/tests/.tox/py315/lib/python3.15/site-packages/ntlm_auth/rc4.py:18: CryptographyDeprecationWarning: ARC4 has been moved to cryptography.hazmat.decrepit.ciphers.algorithms.ARC4 and will be removed from cryptography.hazmat.primitives.ciphers.algorithms in 48.0.0.
+    algo = algorithms.ARC4(key)
+
+alerters/tencentsms_test.py::test_tencentsms_alert_secret_id_error
+  /home/elastalert/tests/.tox/py315/lib/python3.15/site-packages/tencentcloud/common/abstract_client.py:220: DeprecationWarning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+    date = datetime.utcfromtimestamp(timestamp).strftime('%Y-%m-%d')
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.15.3-final-0 ________________
+
+Name                                                               Stmts   Miss Branch BrPart  Cover   Missing
+--------------------------------------------------------------------------------------------------------------
+/home/elastalert/elastalert/__init__.py                               68     12     26      5    73%   60, 67->70, 76, 82, 86-94, 150->153, 159->161, 161->163, 163->170
+/home/elastalert/elastalert/alerters/__init__.py                       0      0      0      0   100%
+/home/elastalert/elastalert/alerters/alerta.py                        69      0     12      0   100%
+/home/elastalert/elastalert/alerters/alertmanager.py                  82      2     16      1    97%   46, 129
+/home/elastalert/elastalert/alerters/arabybot.py                      73      0     20      0   100%
+/home/elastalert/elastalert/alerters/chatwork.py                      36      0      6      0   100%
+/home/elastalert/elastalert/alerters/command.py                       36      0     10      0   100%
+/home/elastalert/elastalert/alerters/datadog.py                       23      0      0      0   100%
+/home/elastalert/elastalert/alerters/debug.py                         12      0      4      0   100%
+/home/elastalert/elastalert/alerters/dingtalk.py                      66      0     14      0   100%
+/home/elastalert/elastalert/alerters/discord.py                       52      0      8      0   100%
+/home/elastalert/elastalert/alerters/email.py                        109      9     48      5    91%   54-55, 63->69, 67->69, 76-80, 113->115, 119-120
+/home/elastalert/elastalert/alerters/exotel.py                        26      0      2      0   100%
+/home/elastalert/elastalert/alerters/flashduty.py                     36      0      0      0   100%
+/home/elastalert/elastalert/alerters/gelf.py                          68      6     22      3    90%   23, 26, 55-56, 74-75, 103->exit
+/home/elastalert/elastalert/alerters/gitter.py                        25      0      0      0   100%
+/home/elastalert/elastalert/alerters/googlechat.py                    55      0     14      0   100%
+/home/elastalert/elastalert/alerters/httppost2.py                     79      1     26      2    97%   21, 22->24
+/home/elastalert/elastalert/alerters/httppost.py                      44      0     12      0   100%
+/home/elastalert/elastalert/alerters/indexer.py                       82      1     38      2    98%   99, 101->104
+/home/elastalert/elastalert/alerters/iris.py                         108     26     38      5    73%   48, 139, 144, 158-161, 164-206
+/home/elastalert/elastalert/alerters/jira.py                         263     45    128     24    81%   99-106, 120, 145, 175, 190, 197, 210, 217, 260, 263, 280-282, 293-296, 315-316, 322-323, 324->319, 328-329, 331-335, 338-339, 342, 355->370, 369, 373-374, 379->384, 383, 389, 396, 404->408, 410, 424, 429
+/home/elastalert/elastalert/alerters/lark.py                          27      0      0      0   100%
+/home/elastalert/elastalert/alerters/line.py                          29      1      6      1    94%   27
+/home/elastalert/elastalert/alerters/matrixhookshot.py                58      1     16      1    97%   40
+/home/elastalert/elastalert/alerters/mattermost.py                   116      2     50      2    98%   62, 75
+/home/elastalert/elastalert/alerters/notifly.py                       46      0      6      1    98%   65->67
+/home/elastalert/elastalert/alerters/opsgenie.py                     149      1     72      1    99%   19
+/home/elastalert/elastalert/alerters/pagerduty.py                    106      6     44      2    92%   154-156, 171-173
+/home/elastalert/elastalert/alerters/pagertree.py                     24      0      0      0   100%
+/home/elastalert/elastalert/alerters/powerautomate.py                 76      5     28      5    90%   17->19, 52, 56, 107->115, 117->124, 135-136, 140
+/home/elastalert/elastalert/alerters/rocketchat.py                    84      1     28      1    98%   53
+/home/elastalert/elastalert/alerters/servicenow.py                    34      0      8      0   100%
+/home/elastalert/elastalert/alerters/ses.py                           59     16     28      6    63%   29, 34, 39, 43, 50-59, 63, 96
+/home/elastalert/elastalert/alerters/slack.py                        123      1     50      1    99%   66
+/home/elastalert/elastalert/alerters/smseagle.py                      59      4     20      5    89%   53, 55->58, 59, 62, 71
+/home/elastalert/elastalert/alerters/smstunnel.py                     65      2     10      0    97%   42-43
+/home/elastalert/elastalert/alerters/sns.py                           28      4      2      1    83%   20-21, 34, 44
+/home/elastalert/elastalert/alerters/sqs.py                           45      3     10      2    91%   33, 55-56
+/home/elastalert/elastalert/alerters/stomp.py                         47      8      6      2    81%   24, 29-35, 70-72, 75
+/home/elastalert/elastalert/alerters/telegram.py                      45      0     10      0   100%
+/home/elastalert/elastalert/alerters/tencentsms.py                    64      0      8      0   100%
+/home/elastalert/elastalert/alerters/thehive.py                      108      3     48      4    94%   35->34, 36->51, 91-93, 125->145
+/home/elastalert/elastalert/alerters/twilio.py                        29      0      6      0   100%
+/home/elastalert/elastalert/alerters/victorops.py                     33      0      2      0   100%
+/home/elastalert/elastalert/alerters/webex_webhook.py                 28      1      2      1    93%   34
+/home/elastalert/elastalert/alerters/workwechat.py                    30      1      4      2    91%   28->36, 38
+/home/elastalert/elastalert/alerters/yzj.py                           34      3      2      1    89%   33->38, 48-49, 54
+/home/elastalert/elastalert/alerters/zabbix.py                        64     23     14      2    63%   13-20, 26-41, 72, 96
+/home/elastalert/elastalert/alerts.py                                234      9    114      8    95%   21-24, 89, 118, 160->exit, 172, 231->237, 257, 321->338, 356, 361
+/home/elastalert/elastalert/auth.py                                   26      0      4      0   100%
+/home/elastalert/elastalert/config.py                                 84      5     40      3    94%   123, 153, 156-158
+/home/elastalert/elastalert/create_index.py                          154    122     38      1    17%   24-95, 124-242, 246
+/home/elastalert/elastalert/elastalert.py                           1336    339    596     96    72%   117, 122, 125, 130->133, 134-136, 195, 209-210, 212, 216, 259, 264->267, 276, 285-313, 321-331, 350, 365->364, 373-374, 407, 418, 435, 444-445, 455, 469, 472, 510, 514-520, 548->551, 549->551, 573-579, 594-619, 657, 659, 662-664, 675, 690, 692, 698-702, 705-709, 728->exit, 736-737, 784-787, 793-803, 822, 838-841, 856, 871, 920, 931-932, 951, 954-955, 960, 1001, 1030-1047, 1060-1067, 1117-1125, 1131-1132, 1134-1158, 1163->1162, 1170->1114, 1174->1195, 1179-1180, 1182, 1189->1175, 1192, 1200-1207, 1223->exit, 1228-1233, 1236, 1239->1243, 1282-1287, 1290-1292, 1296-1298, 1307, 1314, 1318-1331, 1337, 1341-1358, 1375-1380, 1393-1394, 1400-1401, 1419, 1426-1444, 1447-1450, 1453-1456, 1470-1473, 1476, 1480-1482, 1522, 1525-1528, 1555-1560, 1565, 1575-1576, 1596, 1645->1641, 1649->1651, 1686-1690, 1702-1704, 1708->1707, 1712, 1718->1695, 1739-1740, 1745-1754, 1773-1774, 1790-1794, 1818-1822, 1838-1839, 1888-1889, 1892-1893, 1898, 1904-1906, 1909-1910, 1972-1979, 2033-2034, 2046, 2065-2066, 2068-2076, 2079, 2095-2096, 2102->2104, 2149, 2154-2156, 2160-2170, 2174
+/home/elastalert/elastalert/enhancements.py                           11      0      0      0   100%
+/home/elastalert/elastalert/eql.py                                    37      0     20      0   100%
+/home/elastalert/elastalert/esql.py                                   78      1     44      2    98%   60, 65->64
+/home/elastalert/elastalert/kibana_discover.py                        66      1     26      1    98%   103
+/home/elastalert/elastalert/kibana_external_url_formatter.py          93      0     24      0   100%
+/home/elastalert/elastalert/loaders.py                               416     64    180     41    80%   199-200, 202, 302, 343->345, 346, 351, 352->354, 355, 357, 359, 361, 363, 372-373, 405-406, 408-409, 428, 432-435, 439, 442, 445, 458-459, 462-463, 464->467, 473, 474->476, 476->478, 479, 485-486, 491-493, 499, 518, 532, 541-547, 556, 562, 566-567, 570->exit, 586, 591, 621, 636->633, 641, 649-653, 658-659, 681-684
+/home/elastalert/elastalert/opensearch_discover.py                    61      0     16      0   100%
+/home/elastalert/elastalert/opensearch_external_url_formatter.py      13      1      0      0    92%   7
+/home/elastalert/elastalert/prometheus_wrapper.py                     42     36     10      0    12%   9-25, 28, 32-37, 42-59
+/home/elastalert/elastalert/ruletypes.py                             776    132    394     43    81%   99-102, 196->200, 251->exit, 261, 269->268, 274-282, 325, 338->337, 343-345, 349-352, 356-359, 362, 367-387, 413, 432, 438-439, 451, 453, 455, 492->495, 493->492, 544-560, 565-575, 632-641, 669-671, 675, 677, 680, 682-686, 690-692, 701, 703, 718-719, 730, 741, 746, 762-765, 767, 775-785, 923->922, 939, 988, 992-1004, 1023, 1071, 1090, 1092, 1115, 1134, 1190, 1192, 1196, 1210, 1217, 1226-1248, 1254-1261
+/home/elastalert/elastalert/test_rule.py                             295    295    130      0     0%   3-515
+/home/elastalert/elastalert/util.py                                  357     12    138      5    96%   103->68, 108->114, 111-112, 130, 334-337, 512, 616->635, 629-633
+/home/elastalert/elastalert/yaml.py                                    6      0      0      0   100%
+--------------------------------------------------------------------------------------------------------------
+TOTAL                                                               7107   1205   2698    288    81%
+================= 1371 passed, 4 skipped, 2 warnings in 29.65s =================
+py315: commands[1] /home/elastalert/tests> flake8 --config ../setup.cfg .
+py315: OK ✔ in 1 minute 10.49 seconds
+docs: install_deps /home/elastalert/tests> python -I -m pip install -r ../requirements-dev.txt
+docs: commands[0] /home/elastalert/docs> sphinx-build -b html -d build/doctrees -W source build/html
+Running Sphinx v9.1.1
+loading translations [en]... done
+making output directory... done
+Converting `source_suffix = ['.rst', '.md']` to `source_suffix = {'.rst': 'restructuredtext', '.md': 'restructuredtext'}`.
+building [mo]: targets for 0 po files that are out of date
+writing output... 
+building [html]: targets for 21 source files that are out of date
+updating environment: [new config] 21 added, 0 changed, 0 removed
+reading sources... [  5%] advanced
+reading sources... [ 10%] alerts
+reading sources... [ 14%] configuration
+reading sources... [ 19%] elastalert
+reading sources... [ 24%] elastalert_status
+reading sources... [ 29%] elasticsearch_security_privileges
+reading sources... [ 33%] extending
+reading sources... [ 38%] flags
+reading sources... [ 43%] index
+reading sources... [ 48%] logging
+reading sources... [ 52%] recipes/adding_alerts
+reading sources... [ 57%] recipes/adding_enhancements
+reading sources... [ 62%] recipes/adding_jinja_filters
+reading sources... [ 67%] recipes/adding_loaders
+reading sources... [ 71%] recipes/adding_rules
+reading sources... [ 76%] recipes/exposing_rule_metrics
+reading sources... [ 81%] recipes/faq
+reading sources... [ 86%] recipes/signing_requests
+reading sources... [ 90%] recipes/writing_filters
+reading sources... [ 95%] ruletypes
+reading sources... [100%] running_elastalert
+
+looking for now-outdated files... none found
+pickling environment... done
+checking consistency... done
+preparing documents... done
+copying assets... 
+copying static files... 
+Writing evaluated template result to /home/elastalert/docs/build/html/_static/basic.css
+Writing evaluated template result to /home/elastalert/docs/build/html/_static/language_data.js
+Writing evaluated template result to /home/elastalert/docs/build/html/_static/documentation_options.js
+Writing evaluated template result to /home/elastalert/docs/build/html/_static/js/versions.js
+copying static files: done
+copying extra files... 
+copying extra files: done
+copying assets: done
+writing output... [  5%] advanced
+writing output... [ 10%] alerts
+writing output... [ 14%] configuration
+writing output... [ 19%] elastalert
+writing output... [ 24%] elastalert_status
+writing output... [ 29%] elasticsearch_security_privileges
+writing output... [ 33%] extending
+writing output... [ 38%] flags
+writing output... [ 43%] index
+writing output... [ 48%] logging
+writing output... [ 52%] recipes/adding_alerts
+writing output... [ 57%] recipes/adding_enhancements
+writing output... [ 62%] recipes/adding_jinja_filters
+writing output... [ 67%] recipes/adding_loaders
+writing output... [ 71%] recipes/adding_rules
+writing output... [ 76%] recipes/exposing_rule_metrics
+writing output... [ 81%] recipes/faq
+writing output... [ 86%] recipes/signing_requests
+writing output... [ 90%] recipes/writing_filters
+writing output... [ 95%] ruletypes
+writing output... [100%] running_elastalert
+
+generating indices... genindex done
+writing additional pages... search done
+dumping search index in English (code: en)... done
+dumping object inventory... done
+build succeeded.
+
+The HTML pages are in build/html.
+  py315: OK (70.49=setup[38.50]+cmd[30.93,1.06] seconds)
+  docs: OK (38.83=setup[37.26]+cmd[1.56] seconds)
+  congratulations :) (109.35 seconds)
