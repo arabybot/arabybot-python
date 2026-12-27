@@ -1,0 +1,27 @@
+/usr/bin/firefox
+/usr/bin/google-chrome
+[3042] Sandbox: CanCreateUserNamespace() unshare(CLONE_NEWPID): EPERM
+Mozilla Firefox 162.0
+Ubuntu's own: 1.15.0
+1.15.0 Arabic dot=NO exit 0
+<link href="doxygen-rtl.css" rel="stylesheet" type="text/css"/>
+1.15.0 Arabic dot=YES exit 0
+<link href="doxygen-rtl.css" rel="stylesheet" type="text/css"/>
+1.15.0 Persian dot=NO exit 0
+<link href="doxygen-rtl.css" rel="stylesheet" type="text/css"/>
+1.15.0 English dot=NO exit 0
+<link href="doxygen-rtl.css" rel="stylesheet" type="text/css"/>
+1.18.0 Arabic dot=NO exit 0
+<link href="doxygen-rtl.css" rel="stylesheet" type="text/css"/>
+1.18.0 Arabic dot=YES exit 0
+<link href="doxygen-rtl.css" rel="stylesheet" type="text/css"/>
+1.18.0 Persian dot=NO exit 0
+<link href="doxygen-rtl.css" rel="stylesheet" type="text/css"/>
+1.18.0 English dot=NO exit 0
+<link href="doxygen-rtl.css" rel="stylesheet" type="text/css"/>
+total 364
+drwxr-xr-x 2 runner runner   4096 Dec 27 19:11 .
+drwxr-xr-x 3 runner runner   4096 Dec 27 19:09 ..
+-rw-r--r-- 1 runner runner 151144 Dec 27 19:11 ff-1.18.0-classInvoice.png
+-rw-r--r-- 1 runner runner  86401 Dec 27 19:11 ff-1.18.0-index.png
+-rw-r--r-- 1 runner runner 122801 Dec 27 19:11 ff-fa.png
