@@ -1,0 +1,528 @@
+== a-private 50 rc=0
+Dec 27 21:29:31 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== a-private 51 rc=0
+Dec 27 21:29:31 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== a-private 52 rc=0
+Dec 27 21:29:31 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== a-private master rc=0
+Dec 27 21:29:31 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== a-v6 50 rc=1
+Dec 27 21:29:31 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] Following record had a problem: "app.example.com IN A 2001:db8::5"
+[Error] Error was: Parsing record content (try 'pdnsutil check-zone'): unable to parse IP address
+Checked 15 records of 'example.com', 1 errors, 0 warnings.
+Dec 27 21:29:31 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] Following record had a problem: "app.example.com IN A 2001:db8::5"
+[Error] Error was: Parsing record content (try 'pdnsutil check-zone'): unable to parse IP address
+Checked 15 records of 'example.com', 1 errors, 0 warnings.
+== a-v6 51 rc=1
+Dec 27 21:29:31 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] Following record had a problem: "app.example.com IN A 2001:db8::5"
+[Error] Error was: Parsing record content (try 'pdnsutil zone check'): unable to parse IP address
+Checked 15 records of 'example.com', 1 errors, 0 warnings.
+Dec 27 21:29:31 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] Following record had a problem: "app.example.com IN A 2001:db8::5"
+[Error] Error was: Parsing record content (try 'pdnsutil zone check'): unable to parse IP address
+Checked 15 records of 'example.com', 1 errors, 0 warnings.
+== a-v6 52 rc=1
+Dec 27 21:29:31 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] Following record had a problem: "app.example.com IN A 2001:db8::5"
+[Error] Error was: Parsing record content (try 'pdnsutil zone check'): unable to parse IP address
+Checked 15 records of 'example.com', 1 errors, 0 warnings.
+Dec 27 21:29:31 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] Following record had a problem: "app.example.com IN A 2001:db8::5"
+[Error] Error was: Parsing record content (try 'pdnsutil zone check'): unable to parse IP address
+Checked 15 records of 'example.com', 1 errors, 0 warnings.
+== a-v6 master rc=1
+Dec 27 21:29:31 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] Following record had a problem: "app.example.com IN A 2001:db8::5"
+[Error] Error was: Parsing record content (try 'pdnsutil zone check'): unable to parse IP address
+Checked 15 records of 'example.com', 1 errors, 0 warnings.
+Dec 27 21:29:31 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] Following record had a problem: "app.example.com IN A 2001:db8::5"
+[Error] Error was: Parsing record content (try 'pdnsutil zone check'): unable to parse IP address
+Checked 15 records of 'example.com', 1 errors, 0 warnings.
+== caa-tag 50 rc=0
+Dec 27 21:29:31 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== caa-tag 51 rc=0
+Dec 27 21:29:31 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== caa-tag 52 rc=0
+Dec 27 21:29:31 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== caa-tag master rc=0
+Dec 27 21:29:31 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== cname-dot 50 rc=0
+Dec 27 21:29:31 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== cname-dot 51 rc=0
+Dec 27 21:29:31 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== cname-dot 52 rc=0
+Dec 27 21:29:31 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== cname-dot master rc=0
+Dec 27 21:29:32 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== cname-other 50 rc=1
+Dec 27 21:29:32 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] CNAME shop.example.com found, but other records with same label exist.
+Checked 16 records of 'example.com', 1 errors, 0 warnings.
+Dec 27 21:29:32 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] CNAME shop.example.com found, but other records with same label exist.
+Checked 16 records of 'example.com', 1 errors, 0 warnings.
+== cname-other 51 rc=1
+Dec 27 21:29:32 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] CNAME shop.example.com found, but other records with same label exist.
+Checked 16 records of 'example.com', 1 errors, 0 warnings.
+Dec 27 21:29:32 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] CNAME shop.example.com found, but other records with same label exist.
+Checked 16 records of 'example.com', 1 errors, 0 warnings.
+== cname-other 52 rc=2
+Dec 27 21:29:32 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] CNAME shop.example.com found, but other records with same label exist.
+[Error] shop.example.com. IN MX: conflicts with existing CNAME RRset of the same name
+Checked 16 records of 'example.com', 2 errors, 0 warnings.
+Dec 27 21:29:32 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] CNAME shop.example.com found, but other records with same label exist.
+[Error] shop.example.com. IN MX: conflicts with existing CNAME RRset of the same name
+Checked 16 records of 'example.com', 2 errors, 0 warnings.
+== cname-other master rc=2
+Dec 27 21:29:32 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] CNAME shop.example.com found, but other records with same label exist.
+[Error] shop.example.com. IN MX: conflicts with existing CNAME RRset of the same name
+Checked 16 records of 'example.com', 2 errors, 0 warnings.
+Dec 27 21:29:32 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] CNAME shop.example.com found, but other records with same label exist.
+[Error] shop.example.com. IN MX: conflicts with existing CNAME RRset of the same name
+Checked 16 records of 'example.com', 2 errors, 0 warnings.
+== cname-self 50 rc=0
+Dec 27 21:29:32 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== cname-self 51 rc=0
+Dec 27 21:29:32 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== cname-self 52 rc=0
+Dec 27 21:29:32 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== cname-self master rc=0
+Dec 27 21:29:32 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== cname-two 50 rc=1
+Dec 27 21:29:32 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] Duplicate CNAME found at 'shop.example.com'
+Checked 16 records of 'example.com', 1 errors, 0 warnings.
+Dec 27 21:29:32 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] Duplicate CNAME found at 'shop.example.com'
+Checked 16 records of 'example.com', 1 errors, 0 warnings.
+== cname-two 51 rc=1
+Dec 27 21:29:32 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] Duplicate CNAME found at 'shop.example.com'
+Checked 16 records of 'example.com', 1 errors, 0 warnings.
+Dec 27 21:29:32 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] Duplicate CNAME found at 'shop.example.com'
+Checked 16 records of 'example.com', 1 errors, 0 warnings.
+== cname-two 52 rc=1
+Dec 27 21:29:32 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] shop.example.com. IN CNAME: only one such record allowed
+Checked 16 records of 'example.com', 1 errors, 0 warnings.
+Dec 27 21:29:32 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] shop.example.com. IN CNAME: only one such record allowed
+Checked 16 records of 'example.com', 1 errors, 0 warnings.
+== cname-two master rc=1
+Dec 27 21:29:32 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] shop.example.com. IN CNAME: only one such record allowed
+Checked 16 records of 'example.com', 1 errors, 0 warnings.
+Dec 27 21:29:32 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] shop.example.com. IN CNAME: only one such record allowed
+Checked 16 records of 'example.com', 1 errors, 0 warnings.
+== cname-url 50 rc=0
+Dec 27 21:29:32 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== cname-url 51 rc=0
+Dec 27 21:29:32 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== cname-url 52 rc=0
+Dec 27 21:29:33 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== cname-url master rc=0
+Dec 27 21:29:33 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== dkim-cut 50 rc=0
+Dec 27 21:29:33 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== dkim-cut 51 rc=0
+Dec 27 21:29:33 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== dkim-cut 52 rc=0
+Dec 27 21:29:33 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== dkim-cut master rc=0
+Dec 27 21:29:33 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== dmarc-place 50 rc=0
+Dec 27 21:29:33 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== dmarc-place 51 rc=0
+Dec 27 21:29:33 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== dmarc-place 52 rc=0
+Dec 27 21:29:33 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== dmarc-place master rc=0
+Dec 27 21:29:33 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== dmarc-value 50 rc=0
+Dec 27 21:29:33 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== dmarc-value 51 rc=0
+Dec 27 21:29:33 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== dmarc-value 52 rc=0
+Dec 27 21:29:33 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== dmarc-value master rc=0
+Dec 27 21:29:33 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== host-under 50 rc=0
+Dec 27 21:29:33 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Info] my_app.example.com. record for 'A' is not a valid hostname.
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== host-under 51 rc=0
+Dec 27 21:29:33 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Info] my_app.example.com. record for 'A' is not a valid hostname.
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== host-under 52 rc=0
+Dec 27 21:29:34 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Info] my_app.example.com. record for 'A' is not a valid hostname.
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== host-under master rc=0
+Dec 27 21:29:34 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Info] my_app.example.com. record for 'A' is not a valid hostname.
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== idn 50 rc=0
+Dec 27 21:29:34 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Info] \217\133\216\170\216\172\216\177.example.com. record for 'A' is not a valid hostname.
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== idn 51 rc=0
+Dec 27 21:29:34 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Info] \217\133\216\170\216\172\216\177.example.com. record for 'A' is not a valid hostname.
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== idn 52 rc=0
+Dec 27 21:29:34 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Info] \217\133\216\170\216\172\216\177.example.com. record for 'A' is not a valid hostname.
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== idn master rc=0
+Dec 27 21:29:34 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Info] \217\133\216\170\216\172\216\177.example.com. record for 'A' is not a valid hostname.
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== mx-cname 50 rc=0
+Dec 27 21:29:34 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Warning] 'example.com|MX has a target (mx2.example.com) that is a CNAME.
+Checked 16 records of 'example.com', 0 errors, 1 warnings.
+== mx-cname 51 rc=0
+Dec 27 21:29:34 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Warning] 'example.com|MX has a target (mx2.example.com) that is a CNAME.
+Checked 16 records of 'example.com', 0 errors, 1 warnings.
+== mx-cname 52 rc=0
+Dec 27 21:29:34 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Warning] 'example.com|MX has a target (mx2.example.com) that is a CNAME.
+Checked 16 records of 'example.com', 0 errors, 1 warnings.
+== mx-cname master rc=0
+Dec 27 21:29:34 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Warning] 'example.com|MX has a target (mx2.example.com) that is a CNAME.
+Checked 16 records of 'example.com', 0 errors, 1 warnings.
+== mx-dot 50 rc=0
+Dec 27 21:29:34 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== mx-dot 51 rc=0
+Dec 27 21:29:34 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== mx-dot 52 rc=0
+Dec 27 21:29:34 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== mx-dot master rc=0
+Dec 27 21:29:34 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== mx-ip 50 rc=0
+Dec 27 21:29:34 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== mx-ip 51 rc=0
+Dec 27 21:29:34 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== mx-ip 52 rc=0
+Dec 27 21:29:35 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== mx-ip master rc=0
+Dec 27 21:29:35 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== mx-none 50 rc=0
+Dec 27 21:29:35 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== mx-none 51 rc=0
+Dec 27 21:29:35 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== mx-none 52 rc=0
+Dec 27 21:29:35 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== mx-none master rc=0
+Dec 27 21:29:35 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== ns-cname 50 rc=0
+Dec 27 21:29:35 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Warning] 'example.com|NS has a target (ns3.example.com) that is a CNAME.
+Checked 16 records of 'example.com', 0 errors, 1 warnings.
+== ns-cname 51 rc=0
+Dec 27 21:29:35 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Warning] 'example.com|NS has a target (ns3.example.com) that is a CNAME.
+Checked 16 records of 'example.com', 0 errors, 1 warnings.
+== ns-cname 52 rc=0
+Dec 27 21:29:35 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Warning] 'example.com|NS has a target (ns3.example.com) that is a CNAME.
+Checked 16 records of 'example.com', 0 errors, 1 warnings.
+== ns-cname master rc=0
+Dec 27 21:29:35 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Warning] 'example.com|NS has a target (ns3.example.com) that is a CNAME.
+Checked 16 records of 'example.com', 0 errors, 1 warnings.
+== ns-dot 50 rc=0
+Dec 27 21:29:35 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== ns-dot 51 rc=0
+Dec 27 21:29:35 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== ns-dot 52 rc=0
+Dec 27 21:29:35 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== ns-dot master rc=0
+Dec 27 21:29:35 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== ns-glue 50 rc=0
+Dec 27 21:29:35 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== ns-glue 51 rc=0
+Dec 27 21:29:35 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== ns-glue 52 rc=0
+Dec 27 21:29:36 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== ns-glue master rc=0
+Dec 27 21:29:36 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== ok 50 rc=0
+Dec 27 21:29:36 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== ok 51 rc=0
+Dec 27 21:29:36 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== ok 52 rc=0
+Dec 27 21:29:36 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== ok master rc=0
+Dec 27 21:29:36 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== soa-short 50 rc=1
+Dec 27 21:29:36 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Out of range exception parsing 'ns1.example.com hostmaster.example.com 2026122701 7200 3600 1209600'
+[Info] SOA autocomplete is deprecated, missing field(s) in SOA content: example.com IN SOA 'ns1.example.com hostmaster.example.com 2026122701 7200 3600 1209600'
+Checked 14 records of 'example.com', 1 errors, 0 warnings.
+Dec 27 21:29:36 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Out of range exception parsing 'ns1.example.com hostmaster.example.com 2026122701 7200 3600 1209600'
+[Info] SOA autocomplete is deprecated, missing field(s) in SOA content: example.com IN SOA 'ns1.example.com hostmaster.example.com 2026122701 7200 3600 1209600'
+Checked 14 records of 'example.com', 1 errors, 0 warnings.
+== soa-short 51 rc=1
+Dec 27 21:29:36 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': exception parsing 'ns1.example.com hostmaster.example.com 2026122701 7200 3600 1209600': vector::_M_range_check: __n (which is 6) >= this->size() (which is 6)
+[Info] SOA autocomplete is deprecated, missing field(s) in SOA content: example.com IN SOA 'ns1.example.com hostmaster.example.com 2026122701 7200 3600 1209600'
+Checked 14 records of 'example.com', 1 errors, 0 warnings.
+Dec 27 21:29:36 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': exception parsing 'ns1.example.com hostmaster.example.com 2026122701 7200 3600 1209600': vector::_M_range_check: __n (which is 6) >= this->size() (which is 6)
+[Info] SOA autocomplete is deprecated, missing field(s) in SOA content: example.com IN SOA 'ns1.example.com hostmaster.example.com 2026122701 7200 3600 1209600'
+Checked 14 records of 'example.com', 1 errors, 0 warnings.
+== soa-short 52 rc=1
+Dec 27 21:29:36 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': exception parsing 'ns1.example.com hostmaster.example.com 2026122701 7200 3600 1209600': vector::_M_range_check: __n (which is 6) >= this->size() (which is 6)
+[Info] SOA autocomplete is deprecated, missing field(s) in SOA content: example.com IN SOA 'ns1.example.com hostmaster.example.com 2026122701 7200 3600 1209600'
+Checked 14 records of 'example.com', 1 errors, 0 warnings.
+Dec 27 21:29:36 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': exception parsing 'ns1.example.com hostmaster.example.com 2026122701 7200 3600 1209600': vector::_M_range_check: __n (which is 6) >= this->size() (which is 6)
+[Info] SOA autocomplete is deprecated, missing field(s) in SOA content: example.com IN SOA 'ns1.example.com hostmaster.example.com 2026122701 7200 3600 1209600'
+Checked 14 records of 'example.com', 1 errors, 0 warnings.
+== soa-short master rc=1
+Dec 27 21:29:36 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': exception parsing 'ns1.example.com hostmaster.example.com 2026122701 7200 3600 1209600': vector::_M_range_check: __n (which is 6) >= this->size() (which is 6)
+[Info] SOA autocomplete is deprecated, missing field(s) in SOA content: example.com IN SOA 'ns1.example.com hostmaster.example.com 2026122701 7200 3600 1209600'
+Checked 14 records of 'example.com', 1 errors, 0 warnings.
+Dec 27 21:29:36 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': exception parsing 'ns1.example.com hostmaster.example.com 2026122701 7200 3600 1209600': vector::_M_range_check: __n (which is 6) >= this->size() (which is 6)
+[Info] SOA autocomplete is deprecated, missing field(s) in SOA content: example.com IN SOA 'ns1.example.com hostmaster.example.com 2026122701 7200 3600 1209600'
+Checked 14 records of 'example.com', 1 errors, 0 warnings.
+== spf-join 50 rc=0
+Dec 27 21:29:36 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== spf-join 51 rc=0
+Dec 27 21:29:36 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== spf-join 52 rc=0
+Dec 27 21:29:36 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== spf-join master rc=0
+Dec 27 21:29:36 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== spf-plus 50 rc=0
+Dec 27 21:29:37 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== spf-plus 51 rc=0
+Dec 27 21:29:37 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== spf-plus 52 rc=0
+Dec 27 21:29:37 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== spf-plus master rc=0
+Dec 27 21:29:37 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== spf-ten 50 rc=0
+Dec 27 21:29:37 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== spf-ten 51 rc=0
+Dec 27 21:29:37 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== spf-ten 52 rc=0
+Dec 27 21:29:37 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== spf-ten master rc=0
+Dec 27 21:29:37 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== spf-two 50 rc=0
+Dec 27 21:29:37 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== spf-two 51 rc=0
+Dec 27 21:29:37 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== spf-two 52 rc=0
+Dec 27 21:29:37 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== spf-two master rc=0
+Dec 27 21:29:37 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== spf-word 50 rc=0
+Dec 27 21:29:37 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== spf-word 51 rc=0
+Dec 27 21:29:38 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== spf-word 52 rc=0
+Dec 27 21:29:38 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== spf-word master rc=0
+Dec 27 21:29:38 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== srv-ip 50 rc=0
+Dec 27 21:29:38 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 16 records of 'example.com', 0 errors, 0 warnings.
+== srv-ip 51 rc=0
+Dec 27 21:29:38 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 16 records of 'example.com', 0 errors, 0 warnings.
+== srv-ip 52 rc=0
+Dec 27 21:29:38 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 16 records of 'example.com', 0 errors, 0 warnings.
+== srv-ip master rc=0
+Dec 27 21:29:38 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 16 records of 'example.com', 0 errors, 0 warnings.
+== ttl-two 50 rc=1
+Dec 27 21:29:38 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] TTL mismatch in rrset: 'app.example.com IN A 192.0.2.31' (300 != 7200)
+Checked 16 records of 'example.com', 1 errors, 0 warnings.
+Dec 27 21:29:38 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] TTL mismatch in rrset: 'app.example.com IN A 192.0.2.31' (300 != 7200)
+Checked 16 records of 'example.com', 1 errors, 0 warnings.
+== ttl-two 51 rc=1
+Dec 27 21:29:38 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] TTL mismatch in rrset: 'app.example.com IN A 192.0.2.31' (300 != 7200)
+Checked 16 records of 'example.com', 1 errors, 0 warnings.
+Dec 27 21:29:38 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] TTL mismatch in rrset: 'app.example.com IN A 192.0.2.31' (300 != 7200)
+Checked 16 records of 'example.com', 1 errors, 0 warnings.
+== ttl-two 52 rc=1
+Dec 27 21:29:38 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] app.example.com. IN A: uses a different TTL value than the remainder of the RRset
+Checked 16 records of 'example.com', 1 errors, 0 warnings.
+Dec 27 21:29:38 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] app.example.com. IN A: uses a different TTL value than the remainder of the RRset
+Checked 16 records of 'example.com', 1 errors, 0 warnings.
+== ttl-two master rc=1
+Dec 27 21:29:38 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] app.example.com. IN A: uses a different TTL value than the remainder of the RRset
+Checked 16 records of 'example.com', 1 errors, 0 warnings.
+Dec 27 21:29:38 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] app.example.com. IN A: uses a different TTL value than the remainder of the RRset
+Checked 16 records of 'example.com', 1 errors, 0 warnings.
+== twice 50 rc=1
+Dec 27 21:29:38 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] Duplicate record found in rrset: 'mail.example.com IN A 192.0.2.20'
+Checked 15 records of 'example.com', 1 errors, 0 warnings.
+Dec 27 21:29:38 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] Duplicate record found in rrset: 'mail.example.com IN A 192.0.2.20'
+Checked 15 records of 'example.com', 1 errors, 0 warnings.
+== twice 51 rc=1
+Dec 27 21:29:38 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] Duplicate record found in rrset: 'mail.example.com IN A 192.0.2.20'
+Checked 15 records of 'example.com', 1 errors, 0 warnings.
+Dec 27 21:29:38 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] Duplicate record found in rrset: 'mail.example.com IN A 192.0.2.20'
+Checked 15 records of 'example.com', 1 errors, 0 warnings.
+== twice 52 rc=1
+Dec 27 21:29:38 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] mail.example.com. IN A: duplicate record with content "192.0.2.20"
+Checked 15 records of 'example.com', 1 errors, 0 warnings.
+Dec 27 21:29:38 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] mail.example.com. IN A: duplicate record with content "192.0.2.20"
+Checked 15 records of 'example.com', 1 errors, 0 warnings.
+== twice master rc=1
+Dec 27 21:29:38 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] mail.example.com. IN A: duplicate record with content "192.0.2.20"
+Checked 15 records of 'example.com', 1 errors, 0 warnings.
+Dec 27 21:29:39 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+[Error] mail.example.com. IN A: duplicate record with content "192.0.2.20"
+Checked 15 records of 'example.com', 1 errors, 0 warnings.
+== txt-255 50 rc=0
+Dec 27 21:29:39 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== txt-255 51 rc=0
+Dec 27 21:29:39 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== txt-255 52 rc=0
+Dec 27 21:29:39 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== txt-255 master rc=0
+Dec 27 21:29:39 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 15 records of 'example.com', 0 errors, 0 warnings.
+== txt-semi 50 rc=0
+Dec 27 21:29:39 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== txt-semi 51 rc=0
+Dec 27 21:29:39 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== txt-semi 52 rc=0
+Dec 27 21:29:39 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== txt-semi master rc=0
+Dec 27 21:29:39 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== txt-space 50 rc=0
+Dec 27 21:29:39 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== txt-space 51 rc=0
+Dec 27 21:29:39 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== txt-space 52 rc=0
+Dec 27 21:29:39 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.
+== txt-space master rc=0
+Dec 27 21:29:39 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed
+Checked 14 records of 'example.com', 0 errors, 0 warnings.

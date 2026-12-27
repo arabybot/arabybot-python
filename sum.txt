@@ -1,0 +1,41 @@
+3983c424d337
+pdnsutil 5.0.11
+3babcac7943a
+pdnsutil 5.1.8
+5d5ca101eaa7
+pdnsutil 5.2.0-alpha2
+70c747f61c74
+pdnsutil 5.2.0-alpha2.219.master.gc7f770f18
+a-private | 50: 0  | 51: 0  | 52: 0  | master: 0 
+a-v6 | 50: 1  4 Error | 51: 1  4 Error | 52: 1  4 Error | master: 1  4 Error
+caa-tag | 50: 0  | 51: 0  | 52: 0  | master: 0 
+cname-dot | 50: 0  | 51: 0  | 52: 0  | master: 0 
+cname-other | 50: 1  2 Error | 51: 1  2 Error | 52: 2  4 Error | master: 2  4 Error
+cname-self | 50: 0  | 51: 0  | 52: 0  | master: 0 
+cname-two | 50: 1  2 Error | 51: 1  2 Error | 52: 1  2 Error | master: 1  2 Error
+cname-url | 50: 0  | 51: 0  | 52: 0  | master: 0 
+dkim-cut | 50: 0  | 51: 0  | 52: 0  | master: 0 
+dmarc-place | 50: 0  | 51: 0  | 52: 0  | master: 0 
+dmarc-value | 50: 0  | 51: 0  | 52: 0  | master: 0 
+host-under | 50: 0  1 Info | 51: 0  1 Info | 52: 0  1 Info | master: 0  1 Info
+idn | 50: 0  1 Info | 51: 0  1 Info | 52: 0  1 Info | master: 0  1 Info
+mx-cname | 50: 0  1 Warning | 51: 0  1 Warning | 52: 0  1 Warning | master: 0  1 Warning
+mx-dot | 50: 0  | 51: 0  | 52: 0  | master: 0 
+mx-ip | 50: 0  | 51: 0  | 52: 0  | master: 0 
+mx-none | 50: 0  | 51: 0  | 52: 0  | master: 0 
+ns-cname | 50: 0  1 Warning | 51: 0  1 Warning | 52: 0  1 Warning | master: 0  1 Warning
+ns-dot | 50: 0  | 51: 0  | 52: 0  | master: 0 
+ns-glue | 50: 0  | 51: 0  | 52: 0  | master: 0 
+ok | 50: 0  | 51: 0  | 52: 0  | master: 0 
+soa-short | 50: 1  2 Error 2 Info | 51: 1  2 Error 2 Info | 52: 1  2 Error 2 Info | master: 1  2 Error 2 Info
+spf-join | 50: 0  | 51: 0  | 52: 0  | master: 0 
+spf-plus | 50: 0  | 51: 0  | 52: 0  | master: 0 
+spf-ten | 50: 0  | 51: 0  | 52: 0  | master: 0 
+spf-two | 50: 0  | 51: 0  | 52: 0  | master: 0 
+spf-word | 50: 0  | 51: 0  | 52: 0  | master: 0 
+srv-ip | 50: 0  | 51: 0  | 52: 0  | master: 0 
+ttl-two | 50: 1  2 Error | 51: 1  2 Error | 52: 1  2 Error | master: 1  2 Error
+twice | 50: 1  2 Error | 51: 1  2 Error | 52: 1  2 Error | master: 1  2 Error
+txt-255 | 50: 0  | 51: 0  | 52: 0  | master: 0 
+txt-semi | 50: 0  | 51: 0  | 52: 0  | master: 0 
+txt-space | 50: 0  | 51: 0  | 52: 0  | master: 0 
