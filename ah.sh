@@ -20,6 +20,7 @@ cp fx/prompt.png "$P/prompt.png"
 for f in cropped uncropped; do cp fx/$f.jpg "$P/$f.jpg"; put $f.jpg -ExifImageWidth=4000 -ExifImageHeight=3000 "-ThumbnailImage<=fx/thumb.jpg"; done
 mk motion jpg; put motion.jpg -XMP-GCamera:MotionPhoto=1; cat fx/plain.mp4 >> "$P/motion.jpg"
 curl -sL -m 60 -o fx/c2pa.jpg https://raw.githubusercontent.com/c2pa-org/public-testfiles/main/legacy/1.4/image/jpeg/truepic-20230212-camera.jpg; [ -s fx/c2pa.jpg ] && cp fx/c2pa.jpg "$P/credentials.jpg" && put credentials.jpg -EXIF:OwnerName=Omar
+cp fx/aimark.jpg "$P/aimark.jpg"; put aimark.jpg -GPSLatitude=30.0444 -GPSLatitudeRef=N -GPSLongitude=31.2357 -GPSLongitudeRef=E
 cp "$P/place.jpg" "$P/صور/مكان.jpg"
 sum() { for f in "$P"/*.*; do case "$f" in *_original) ;; *) $E -s3 -ImageDataHash "$f";; esac; done | sort | (md5sum 2>/dev/null || md5) | cut -c1-32; }
 B=$(sum)
@@ -27,10 +28,11 @@ cd ah
 echo "== check"; $E -config webphotos.config -@ webphotos-check.args -common_args "$W" 2>&1 | sed "s#$W##;s#.*work ah##" | sort; $E -config webphotos.config -@ webphotos-check.args -common_args "$W" > /dev/null 2>&1; echo "exit $?"
 echo "== clean"; $E -config webphotos.config -@ webphotos-clean.args -common_args "$W" 2>&1
 echo "== check again"; $E -config webphotos.config -@ webphotos-check.args -common_args "$W" 2>&1; echo "exit $?"
-echo "== kept"; $E -a -G1 -s --System:all --File:all --Composite:all --ICC_Profile:all --ICC-header:all --ICC-view:all --ICC-meas:all -ExifTool:Warning "$P/place.jpg"; $E -s -ICC_Profile:ProfileDescription "$P/place.jpg"
+echo "== kept"; $E -a -G1 -s --System:all --File:all --Composite:all --ICC_Profile:all --ICC-header:all --ICC-view:all --ICC-meas:all "$P/place.jpg"; $E -s -ICC_Profile:ProfileDescription "$P/place.jpg"
 echo "== phone"; $E -a -G1 -s --System:all --File:all --Composite:all --ExifTool:all "$P/phone.webp"
 echo "== prompt"; $E -a -G1 -s --System:all --File:all --Composite:all --ExifTool:all "$P/prompt.png"
 echo "== motion"; ls -l "$P/motion.jpg" "$P/motion.jpg_original" | awk '{print $5}'; $E -a -G1 -s --System:all --File:all --Composite:all --ExifTool:all "$P/motion.jpg"
+echo "== AI mark"; $E -a -G1 -s -DigitalSourceType -ActionsDigitalSourceType -GPSPosition "$P/aimark.jpg_original" "$P/aimark.jpg"
 echo "== credentials"; $E -a -G1 -s -DigitalSourceType -ActionsDigitalSourceType -JUMBF:all "$P/credentials.jpg" "$P/credentials.jpg_original" 2>/dev/null | cut -c1-200 | head -20
 cd ..; [ "$B" = "$(sum)" ] && echo "pictures unchanged" || echo "PICTURES CHANGED"
 echo "== undo"; $E -q -restore_original -r "$W" 2>&1; $E -s3 -GPSPosition "$P/place.jpg"

@@ -171,10 +171,10 @@
       d.setUint32(2 + entries.length * 12, next, le);
       return b;
     }
-    var text = ascii(when + '\0');                                    // 20 bytes, used by both dates
+    var text = ascii(when + '\0' + when + '\0');                      // twice 20 bytes
     var kept = sub.list.filter(function (e) { return e.tag !== 0x9003 && e.tag !== 0x9004; });
     if (!kept.some(function (e) { return e.tag === 0x9000; })) kept.push(entry(0x9000, 7, 4, ascii('0232')));
-    var inner = write(kept.concat([entry(0x9003, 2, 20, base), entry(0x9004, 2, 20, base)]), sub.next);
+    var inner = write(kept.concat([entry(0x9003, 2, 20, base), entry(0x9004, 2, 20, base + 20)]), sub.next);
     var innerAt = base + text.length, more = [text, inner], first = v.getUint32(4, le);
     if (!link) {
       first = innerAt + inner.length;

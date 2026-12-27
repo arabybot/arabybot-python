@@ -48,19 +48,48 @@ m4a
 -QuickTime:MediaModifyDate<WhatsAppDate
 -FileModifyDate<WhatsAppDate
 -execute
-# 3. Voice notes, stickers, documents: only the date of the file, which file lists sort by
+# 3. Voice notes, documents and the rest: only the date of the file, which file lists sort by.
+#    ExifTool looks at these kinds only when they are named here.
 -charset
 filename=utf8
 -r
 -m
 -if
 $WhatsAppDate and not $DateTimeOriginal
---ext
-jpg
---ext
-jpeg
---ext
-png
---ext
-webp
+-ext
+opus
+-ext
+ogg
+-ext
+aac
+-ext
+amr
+-ext
+mp3
+-ext
+wav
+-ext
+gif
+-ext
+heic
+-ext
+pdf
+-ext
+doc
+-ext
+docx
+-ext
+xls
+-ext
+xlsx
+-ext
+ppt
+-ext
+pptx
+-ext
+csv
+-ext
+zip
+-ext
+vcf
 -FileModifyDate<WhatsAppDate
