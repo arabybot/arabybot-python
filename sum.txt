@@ -1,0 +1,101 @@
+server { listen 80; root /w; location /d/ { auth_basic "Private area"; auth_basic_user_file /pw.txt; } location ~ \.php$ { return 200 "php ran\n"; } location /c/ { auth_basic "x"; auth_basic_user_file /nothing-here; } }
+Unable to find image 'httpd:2.4' locally
+2.4: Pulling from library/httpd
+f5dd2d869eab: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+0d55393ce028: Pulling fs layer
+95e67d9a68c4: Pulling fs layer
+f87a63f3f9bc: Pulling fs layer
+dbfc01095bbc: Pulling fs layer
+f5dd2d869eab: Download complete
+4f4fb700ef54: Already exists
+f87a63f3f9bc: Download complete
+1ea56a313b2a: Download complete
+dbfc01095bbc: Download complete
+0d55393ce028: Download complete
+95e67d9a68c4: Download complete
+36c0a5a28052: Download complete
+4f4fb700ef54: Pull complete
+f87a63f3f9bc: Pull complete
+95e67d9a68c4: Pull complete
+dbfc01095bbc: Pull complete
+f5dd2d869eab: Pull complete
+0d55393ce028: Pull complete
+Digest: sha256:1d8c9f08f254f0c26dd44956602919754ee47cc82290f6ab57ea8b89ee9490fc
+Status: Downloaded newer image for httpd:2.4
+Unable to find image 'nginx:latest' locally
+latest: Pulling from library/nginx
+ab565037da21: Pulling fs layer
+5a65bce0453a: Pulling fs layer
+d91fe17b82dc: Pulling fs layer
+147fd8b14fd0: Pulling fs layer
+220eb3f9e8fb: Pulling fs layer
+c87a3ba02c07: Pulling fs layer
+ab565037da21: Download complete
+5a65bce0453a: Download complete
+147fd8b14fd0: Download complete
+220eb3f9e8fb: Download complete
+c87a3ba02c07: Download complete
+181cb2a0ac2e: Download complete
+4ece191c0996: Download complete
+d91fe17b82dc: Download complete
+ab565037da21: Pull complete
+147fd8b14fd0: Pull complete
+220eb3f9e8fb: Pull complete
+d91fe17b82dc: Pull complete
+5a65bce0453a: Pull complete
+c87a3ba02c07: Pull complete
+Digest: sha256:d7651a0bea498cc758e97b83fd83bfd43971169f4a5ef8009ccda1cec48813e7
+Status: Downloaded newer image for nginx:latest
+Unable to find image 'registry:2' locally
+2: Pulling from library/registry
+bbbdd6c6894b: Pulling fs layer
+3493bf46cdec: Pulling fs layer
+44cf07d57ee4: Pulling fs layer
+6d464ea18732: Pulling fs layer
+8e82f80af0de: Pulling fs layer
+8e82f80af0de: Download complete
+3493bf46cdec: Download complete
+44cf07d57ee4: Download complete
+6d464ea18732: Download complete
+bbbdd6c6894b: Download complete
+b537bf6d1146: Download complete
+32a76c78501f: Download complete
+44cf07d57ee4: Pull complete
+8e82f80af0de: Pull complete
+3493bf46cdec: Pull complete
+6d464ea18732: Pull complete
+bbbdd6c6894b: Pull complete
+Digest: sha256:a3d8aaa63ed8681a604f1dea0aa03f100d5895b6a58ace528858a7b332415373
+Status: Downloaded newer image for registry:2
+Unable to find image 'registry:3' locally
+3: Pulling from library/registry
+34d9fc9c692d: Pulling fs layer
+55b053487ab3: Pulling fs layer
+da0a1c98e295: Pulling fs layer
+718674accd20: Pulling fs layer
+20d8f117df02: Pulling fs layer
+34d9fc9c692d: Download complete
+55b053487ab3: Download complete
+20d8f117df02: Download complete
+da0a1c98e295: Download complete
+718674accd20: Download complete
+92cef6e08f64: Download complete
+7c18d4b4b681: Download complete
+55b053487ab3: Pull complete
+da0a1c98e295: Pull complete
+34d9fc9c692d: Pull complete
+20d8f117df02: Pull complete
+718674accd20: Pull complete
+Digest: sha256:b16f50434f3fc0f545c4b340b166b0d80f229c027859729bff1407396d006586
+Status: Downloaded newer image for registry:3
+apache Files+granted ajax 200 index 401
+apache Files+both ajax 200 index 401
+apache wrong path 500 without 401
+nginx folder 401 php inside it 200 wrong path 403
+registry 8083 bcrypt right=200 wrong=401
+registry 8083 apr1 right=401 wrong=401
+registry 8083 sha right=401 wrong=401
+registry 8084 bcrypt right=200 wrong=401
+registry 8084 apr1 right=401 wrong=401
+registry 8084 sha right=401 wrong=401
