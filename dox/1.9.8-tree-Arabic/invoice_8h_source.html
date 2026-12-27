@@ -1,0 +1,178 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ar-EG">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.9.8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>مكتبة الفواتير:  ملف المصدرinvoice.h</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="jquery.js"></script>
+<script type="text/javascript" src="dynsections.js"></script>
+<link href="navtree.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="resize.js"></script>
+<script type="text/javascript" src="navtreedata.js"></script>
+<script type="text/javascript" src="navtree.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+  $(document).ready(function() { init_search(); });
+/* @license-end */
+</script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">مكتبة الفواتير<span id="projectnumber">&#160;2.1</span>
+   </div>
+   <div id="projectbrief">حساب الفواتير والضريبة</div>
+  </td>
+    <td>        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect"                onmouseover="return searchBox.OnSearchSelectShow()"                onmouseout="return searchBox.OnSearchSelectHide()">&#160;</span>
+          <input type="text" id="MSearchField" value="" placeholder="بحث" accesskey="S"
+               onfocus="searchBox.OnSearchFieldFocus(true)" 
+               onblur="searchBox.OnSearchFieldFocus(false)" 
+               onkeyup="searchBox.OnSearchFieldChange(event)"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><img id="MSearchCloseImg" border="0" src="search/close.svg" alt=""/></a>
+          </span>
+        </div>
+</td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- انتجت بواسطة Doxygen 1.9.8 -->
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+var searchBox = new SearchBox("searchBox", "search/",'.html');
+/* @license-end */
+</script>
+</div><!-- top -->
+<div id="side-nav" class="ui-resizable side-nav-resizable">
+  <div id="nav-tree">
+    <div id="nav-tree-contents">
+      <div id="nav-sync" class="sync"></div>
+    </div>
+  </div>
+  <div id="splitbar" style="-moz-user-select:none;" 
+       class="ui-resizable-handle">
+  </div>
+</div>
+<script type="text/javascript">
+/* @license magnet:?xt=urn:btih:d3d9a9a6595521f9666a5e94cc830dab83b65699&amp;dn=expat.txt MIT */
+$(document).ready(function(){initNavTree('invoice_8h_source.html',''); initResizable(); });
+/* @license-end */
+</script>
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow"
+     onmouseover="return searchBox.OnSearchSelectShow()"
+     onmouseout="return searchBox.OnSearchSelectHide()"
+     onkeydown="return searchBox.OnSearchSelectKey(event)">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="header">
+  <div class="headertitle"><div class="title">invoice.h</div></div>
+</div><!--header-->
+<div class="contents">
+<a href="invoice_8h.html">اذهب إلى توثيق هذا الملف.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
+<div class="line"><a id="l00005" name="l00005"></a><span class="lineno">    5</span><span class="preprocessor">#ifndef INVOICE_H</span></div>
+<div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#define INVOICE_H</span></div>
+<div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#include &lt;string&gt;</span></div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="group__billing.html#ga682e626a5b69b25ee28e70d257e72b78">   14</a></span><span class="preprocessor">#define DEFAULT_TAX 14</span></div>
+<div class="foldopen" id="foldopen00018" data-start="{" data-end="};">
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno"><a class="line" href="group__billing.html#ga67a0db04d321a74b7e7fcfd3f1a3f70b">   18</a></span><span class="keyword">enum class</span> <a class="code hl_enumeration" href="group__billing.html#ga67a0db04d321a74b7e7fcfd3f1a3f70b">Status</a> {</div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span>  <a class="code hl_enumvalue" href="group__billing.html#gga67a0db04d321a74b7e7fcfd3f1a3f70baf03ab16cd58372c77ba45a3d9a5a1cb9">Draft</a>,   </div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span>  <a class="code hl_enumvalue" href="group__billing.html#gga67a0db04d321a74b7e7fcfd3f1a3f70ba7f8c0283f16925caed8e632086b81b9c">Sent</a>,    </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span>  <a class="code hl_enumvalue" href="group__billing.html#gga67a0db04d321a74b7e7fcfd3f1a3f70bae0010a0a1a3259ab5c06a19bad532851">Paid</a> = 5 </div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span>};</div>
+</div>
+<div class="foldopen" id="foldopen00043" data-start="{" data-end="};">
+<div class="line"><a id="l00043" name="l00043"></a><span class="lineno"><a class="line" href="classInvoice.html">   43</a></span><span class="keyword">class </span><a class="code hl_class" href="classInvoice.html">Invoice</a> {</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno"><a class="line" href="classInvoice.html#a649370f2ffa209940b93ae6e50ae26d6">   46</a></span>  <span class="keyword">explicit</span> <a class="code hl_function" href="classInvoice.html#a649370f2ffa209940b93ae6e50ae26d6">Invoice</a>(<span class="keyword">const</span> std::string &amp;customer);</div>
+<div class="line"><a id="l00047" name="l00047"></a><span class="lineno"><a class="line" href="classInvoice.html#a36fd370e4a785a42f6e07928aad4e2cf">   47</a></span>  <span class="keyword">virtual</span> <a class="code hl_function" href="classInvoice.html#a36fd370e4a785a42f6e07928aad4e2cf">~Invoice</a>();</div>
+<div class="line"><a id="l00064" name="l00064"></a><span class="lineno"><a class="line" href="classInvoice.html#ad9a8723994675b418e4c3bfa657c2f72">   64</a></span>  <span class="keyword">template</span> &lt;<span class="keyword">typename</span> T&gt; <span class="keywordtype">int</span> <a class="code hl_function" href="classInvoice.html#ad9a8723994675b418e4c3bfa657c2f72">add</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *name, T price, std::string *error);</div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="classInvoice.html#a79ed080c11b84df94fccc77c3a953fa1">   65</a></span>  <span class="keywordtype">double</span> <a class="code hl_function" href="classInvoice.html#a79ed080c11b84df94fccc77c3a953fa1">total</a>() <span class="keyword">const</span>;                 </div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno"><a class="line" href="classInvoice.html#a4db582aa2344c3b9a00e2431462cc00d">   66</a></span>  <span class="keyword">virtual</span> <span class="keywordtype">bool</span> <a class="code hl_function" href="classInvoice.html#a4db582aa2344c3b9a00e2431462cc00d">pay</a>(<span class="keywordtype">double</span> amount) = 0;  </div>
+<div class="line"><a id="l00067" name="l00067"></a><span class="lineno">   67</span><span class="keyword">protected</span>:</div>
+<div class="line"><a id="l00068" name="l00068"></a><span class="lineno"><a class="line" href="classInvoice.html#a73f483124da6a79ea59d00b7dcfce26e">   68</a></span>  <a class="code hl_enumeration" href="group__billing.html#ga67a0db04d321a74b7e7fcfd3f1a3f70b">Status</a> <a class="code hl_variable" href="classInvoice.html#a73f483124da6a79ea59d00b7dcfce26e">status</a>; </div>
+<div class="line"><a id="l00069" name="l00069"></a><span class="lineno">   69</span><span class="keyword">private</span>:</div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="classInvoice.html#ae205c5e377b1d2775a40ee6ad74b3195">   70</a></span>  <span class="keywordtype">int</span> <a class="code hl_variable" href="classInvoice.html#ae205c5e377b1d2775a40ee6ad74b3195">count</a>; </div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span>};</div>
+</div>
+<div class="foldopen" id="foldopen00073" data-start="{" data-end="};">
+<div class="line"><a id="l00073" name="l00073"></a><span class="lineno"><a class="line" href="classTaxInvoice.html">   73</a></span><span class="keyword">class </span><a class="code hl_class" href="classTaxInvoice.html">TaxInvoice</a> : <span class="keyword">public</span> <a class="code hl_class" href="classInvoice.html">Invoice</a> {</div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span><span class="keyword">public</span>:</div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span>  <span class="keyword">using </span><a class="code hl_function" href="classInvoice.html#a649370f2ffa209940b93ae6e50ae26d6">Invoice::Invoice</a>;</div>
+<div class="line"><a id="l00076" name="l00076"></a><span class="lineno"><a class="line" href="classTaxInvoice.html#a56745c68232e14773c2e1f9b99062cac">   76</a></span>  <span class="keywordtype">bool</span> <a class="code hl_function" href="classTaxInvoice.html#a56745c68232e14773c2e1f9b99062cac">pay</a>(<span class="keywordtype">double</span> amount) <span class="keyword">override</span>; </div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="classTaxInvoice.html#ad2f54bf9671c5a39df50257630dca6ed">   77</a></span>  <span class="keywordtype">int</span> <a class="code hl_variable" href="classTaxInvoice.html#ad2f54bf9671c5a39df50257630dca6ed">tax</a> = <a class="code hl_define" href="group__billing.html#ga682e626a5b69b25ee28e70d257e72b78">DEFAULT_TAX</a>;            </div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="classTaxInvoice.html#ac5b8e0bc3c23ede78fe8503426c02c24">   78</a></span>  <span class="keyword">static</span> <a class="code hl_class" href="classTaxInvoice.html">TaxInvoice</a> *<a class="code hl_function" href="classTaxInvoice.html#ac5b8e0bc3c23ede78fe8503426c02c24">last</a>();        </div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>};</div>
+</div>
+<div class="foldopen" id="foldopen00082" data-start="{" data-end="}">
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno"><a class="line" href="namespacetools.html">   82</a></span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacetools.html">tools</a> {</div>
+<div class="line"><a id="l00084" name="l00084"></a><span class="lineno"><a class="line" href="namespacetools.html#ab73db3c59f6bda7d7b4f622811f541f5">   84</a></span>std::string <a class="code hl_function" href="namespacetools.html#ab73db3c59f6bda7d7b4f622811f541f5">words</a>(<span class="keywordtype">long</span> n);</div>
+<div class="line"><a id="l00086" name="l00086"></a><span class="lineno"><a class="line" href="structtools_1_1Customer.html#a3d74989c456a05cb9f3eee55bf65fa4b">   86</a></span><span class="keyword">struct </span><a class="code hl_struct" href="structtools_1_1Customer.html">Customer</a> { std::string <a class="code hl_variable" href="structtools_1_1Customer.html#a3d74989c456a05cb9f3eee55bf65fa4b">name</a>; </div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="structtools_1_1Customer.html#a4c4d1c393c40f4691d1c4b663ea30055">   87</a></span>  std::string <a class="code hl_variable" href="structtools_1_1Customer.html#a4c4d1c393c40f4691d1c4b663ea30055">phone</a>; </div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span>};</div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span>}</div>
+</div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aclassInvoice_html"><div class="ttname"><a href="classInvoice.html">Invoice</a></div><div class="ttdoc">فاتورة واحدة لعميل.</div><div class="ttdef"><b>Definition</b> <a href="invoice_8h_source.html#l00043">invoice.h:43</a></div></div>
+<div class="ttc" id="aclassInvoice_html_a36fd370e4a785a42f6e07928aad4e2cf"><div class="ttname"><a href="classInvoice.html#a36fd370e4a785a42f6e07928aad4e2cf">Invoice::~Invoice</a></div><div class="ttdeci">virtual ~Invoice()</div></div>
+<div class="ttc" id="aclassInvoice_html_a4db582aa2344c3b9a00e2431462cc00d"><div class="ttname"><a href="classInvoice.html#a4db582aa2344c3b9a00e2431462cc00d">Invoice::pay</a></div><div class="ttdeci">virtual bool pay(double amount)=0</div><div class="ttdoc">تسجيل دفعة.</div></div>
+<div class="ttc" id="aclassInvoice_html_a649370f2ffa209940b93ae6e50ae26d6"><div class="ttname"><a href="classInvoice.html#a649370f2ffa209940b93ae6e50ae26d6">Invoice::Invoice</a></div><div class="ttdeci">Invoice(const std::string &amp;customer)</div><div class="ttdoc">تنشئ فاتورة فارغة.</div></div>
+<div class="ttc" id="aclassInvoice_html_a73f483124da6a79ea59d00b7dcfce26e"><div class="ttname"><a href="classInvoice.html#a73f483124da6a79ea59d00b7dcfce26e">Invoice::status</a></div><div class="ttdeci">Status status</div><div class="ttdoc">الحالة الآن.</div><div class="ttdef"><b>Definition</b> <a href="invoice_8h_source.html#l00068">invoice.h:68</a></div></div>
+<div class="ttc" id="aclassInvoice_html_a79ed080c11b84df94fccc77c3a953fa1"><div class="ttname"><a href="classInvoice.html#a79ed080c11b84df94fccc77c3a953fa1">Invoice::total</a></div><div class="ttdeci">double total() const</div><div class="ttdoc">المجموع مع الضريبة.</div></div>
+<div class="ttc" id="aclassInvoice_html_ad9a8723994675b418e4c3bfa657c2f72"><div class="ttname"><a href="classInvoice.html#ad9a8723994675b418e4c3bfa657c2f72">Invoice::add</a></div><div class="ttdeci">int add(const char *name, T price, std::string *error)</div><div class="ttdoc">تضيف بندًا إلى الفاتورة.</div></div>
+<div class="ttc" id="aclassInvoice_html_ae205c5e377b1d2775a40ee6ad74b3195"><div class="ttname"><a href="classInvoice.html#ae205c5e377b1d2775a40ee6ad74b3195">Invoice::count</a></div><div class="ttdeci">int count</div><div class="ttdoc">عدد البنود.</div><div class="ttdef"><b>Definition</b> <a href="invoice_8h_source.html#l00070">invoice.h:70</a></div></div>
+<div class="ttc" id="aclassTaxInvoice_html"><div class="ttname"><a href="classTaxInvoice.html">TaxInvoice</a></div><div class="ttdoc">فاتورة ضريبية فيها رقم تسجيل.</div><div class="ttdef"><b>Definition</b> <a href="invoice_8h_source.html#l00073">invoice.h:73</a></div></div>
+<div class="ttc" id="aclassTaxInvoice_html_a56745c68232e14773c2e1f9b99062cac"><div class="ttname"><a href="classTaxInvoice.html#a56745c68232e14773c2e1f9b99062cac">TaxInvoice::pay</a></div><div class="ttdeci">bool pay(double amount) override</div><div class="ttdoc">دفعة مع إيصال.</div></div>
+<div class="ttc" id="aclassTaxInvoice_html_ac5b8e0bc3c23ede78fe8503426c02c24"><div class="ttname"><a href="classTaxInvoice.html#ac5b8e0bc3c23ede78fe8503426c02c24">TaxInvoice::last</a></div><div class="ttdeci">static TaxInvoice * last()</div><div class="ttdoc">آخر فاتورة.</div></div>
+<div class="ttc" id="aclassTaxInvoice_html_ad2f54bf9671c5a39df50257630dca6ed"><div class="ttname"><a href="classTaxInvoice.html#ad2f54bf9671c5a39df50257630dca6ed">TaxInvoice::tax</a></div><div class="ttdeci">int tax</div><div class="ttdef"><b>Definition</b> <a href="invoice_8h_source.html#l00077">invoice.h:77</a></div></div>
+<div class="ttc" id="agroup__billing_html_ga67a0db04d321a74b7e7fcfd3f1a3f70b"><div class="ttname"><a href="group__billing.html#ga67a0db04d321a74b7e7fcfd3f1a3f70b">Status</a></div><div class="ttdeci">Status</div><div class="ttdoc">حالة الفاتورة.</div><div class="ttdef"><b>Definition</b> <a href="invoice_8h_source.html#l00018">invoice.h:18</a></div></div>
+<div class="ttc" id="agroup__billing_html_ga682e626a5b69b25ee28e70d257e72b78"><div class="ttname"><a href="group__billing.html#ga682e626a5b69b25ee28e70d257e72b78">DEFAULT_TAX</a></div><div class="ttdeci">#define DEFAULT_TAX</div><div class="ttdoc">نسبة الضريبة الافتراضية (14%).</div><div class="ttdef"><b>Definition</b> <a href="invoice_8h_source.html#l00014">invoice.h:14</a></div></div>
+<div class="ttc" id="agroup__billing_html_gga67a0db04d321a74b7e7fcfd3f1a3f70ba7f8c0283f16925caed8e632086b81b9c"><div class="ttname"><a href="group__billing.html#gga67a0db04d321a74b7e7fcfd3f1a3f70ba7f8c0283f16925caed8e632086b81b9c">Status::Sent</a></div><div class="ttdeci">@ Sent</div><div class="ttdoc">أُرسلت إلى العميل.</div></div>
+<div class="ttc" id="agroup__billing_html_gga67a0db04d321a74b7e7fcfd3f1a3f70bae0010a0a1a3259ab5c06a19bad532851"><div class="ttname"><a href="group__billing.html#gga67a0db04d321a74b7e7fcfd3f1a3f70bae0010a0a1a3259ab5c06a19bad532851">Status::Paid</a></div><div class="ttdeci">@ Paid</div><div class="ttdoc">مدفوعة بالكامل (راجع Invoice::pay()).</div></div>
+<div class="ttc" id="agroup__billing_html_gga67a0db04d321a74b7e7fcfd3f1a3f70baf03ab16cd58372c77ba45a3d9a5a1cb9"><div class="ttname"><a href="group__billing.html#gga67a0db04d321a74b7e7fcfd3f1a3f70baf03ab16cd58372c77ba45a3d9a5a1cb9">Status::Draft</a></div><div class="ttdeci">@ Draft</div><div class="ttdoc">مسودة لم تُرسل بعد.</div></div>
+<div class="ttc" id="anamespacetools_html"><div class="ttname"><a href="namespacetools.html">tools</a></div><div class="ttdoc">أدوات صغيرة.</div><div class="ttdef"><b>Definition</b> <a href="invoice_8h_source.html#l00082">invoice.h:82</a></div></div>
+<div class="ttc" id="anamespacetools_html_ab73db3c59f6bda7d7b4f622811f541f5"><div class="ttname"><a href="namespacetools.html#ab73db3c59f6bda7d7b4f622811f541f5">tools::words</a></div><div class="ttdeci">std::string words(long n)</div><div class="ttdoc">تكتب المبلغ بالحروف، مثل «خمسة جنيهات».</div></div>
+<div class="ttc" id="astructtools_1_1Customer_html"><div class="ttname"><a href="structtools_1_1Customer.html">tools::Customer</a></div><div class="ttdoc">بيانات العميل.</div><div class="ttdef"><b>Definition</b> <a href="invoice_8h_source.html#l00086">invoice.h:86</a></div></div>
+<div class="ttc" id="astructtools_1_1Customer_html_a3d74989c456a05cb9f3eee55bf65fa4b"><div class="ttname"><a href="structtools_1_1Customer.html#a3d74989c456a05cb9f3eee55bf65fa4b">tools::Customer::name</a></div><div class="ttdeci">std::string name</div><div class="ttdoc">الاسم الكامل.</div><div class="ttdef"><b>Definition</b> <a href="invoice_8h_source.html#l00086">invoice.h:86</a></div></div>
+<div class="ttc" id="astructtools_1_1Customer_html_a4c4d1c393c40f4691d1c4b663ea30055"><div class="ttname"><a href="structtools_1_1Customer.html#a4c4d1c393c40f4691d1c4b663ea30055">tools::Customer::phone</a></div><div class="ttdeci">std::string phone</div><div class="ttdoc">رقم الهاتف مع مفتاح الدولة (+20).</div><div class="ttdef"><b>Definition</b> <a href="invoice_8h_source.html#l00087">invoice.h:87</a></div></div>
+</div><!-- fragment --></div><!-- contents -->
+</div><!-- doc-content -->
+<!-- start footer part -->
+<div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
+  <ul>
+    <li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="invoice_8h.html">invoice.h</a></li>
+    <li class="footer">انتجت بواسطة <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+  </ul>
+</div>
+</body>
+</html>

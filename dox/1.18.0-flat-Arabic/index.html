@@ -1,0 +1,153 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "https://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ar-EG">
+<head>
+<meta http-equiv="Content-Type" content="text/xhtml;charset=UTF-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=11"/>
+<meta name="generator" content="Doxygen 1.18.0"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>مكتبة الفواتير: مكتبة الفواتير</title>
+<link href="tabs.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="dynsections.js"></script>
+<script type="text/javascript" src="codefolding.js"></script>
+<script type="text/javascript" src="clipboard.js"></script>
+<script type="text/javascript" src="cookie.js"></script>
+<link href="search/search.css" rel="stylesheet" type="text/css"/>
+<script type="text/javascript" src="search/searchdata.js"></script>
+<script type="text/javascript" src="search/search.js"></script>
+<link href="doxygen.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+<div id="top"><!-- do not remove this div, it is closed by doxygen! -->
+<div id="titlearea">
+<table cellspacing="0" cellpadding="0">
+ <tbody>
+ <tr id="projectrow">
+  <td id="projectalign">
+   <div id="projectname">مكتبة الفواتير<span id="projectnumber">&#160;2.1</span>
+   </div>
+   <div id="projectbrief">حساب الفواتير والضريبة</div>
+  </td>
+ </tr>
+ </tbody>
+</table>
+</div>
+<!-- end header part -->
+<!-- انتجت بواسطة Doxygen 1.18.0 -->
+<script type="text/javascript">
+let searchBox = new SearchBox("searchBox", "search/",'.html');
+</script>
+<script type="text/javascript">
+document.addEventListener('DOMContentLoaded', codefold.init);
+</script>
+<script type="application/json" id="doxygen-config">
+{
+  "relPath": "",
+  "generateTreeView": false,
+  "searchEngine": true,
+  "serverBasedSearch": false,
+  "disableIndex": false,
+  "dynamicMenus": true,
+  "fullSidebar": false
+}
+</script>
+<script type="text/javascript" src="menudata.js"></script>
+<script type="text/javascript" src="menu.js"></script>
+<div id="main-nav-mobile">
+<div class="sm sm-dox"><input id="main-menu-state" type="checkbox"/>
+<label class="main-menu-btn" for="main-menu-state">
+<span class="main-menu-btn-icon"></span> Toggle main menu visibility</label>
+<span id="searchBoxPos1"></span>
+</div>
+</div><!-- main-nav-mobile -->
+<div id="main-nav">
+  <ul class="sm sm-dox" id="main-menu">
+    <li id="searchBoxPos2">
+        <div id="MSearchBox" class="MSearchBoxInactive">
+        <span class="left">
+          <span id="MSearchSelect" class="search-icon"><span class="search-icon-dropdown"></span></span>
+          <input type="text" id="MSearchField" value="" placeholder="بحث" accesskey="S"/>
+          </span><span class="right">
+            <a id="MSearchClose" href="javascript:searchBox.CloseResultsWindow()"><div id="MSearchCloseImg" class="close-icon"></div></a>
+          </span>
+        </div>
+    </li>
+  </ul>
+</div><!-- main-nav -->
+</div><!-- top -->
+<div id="doc-content">
+<!-- window showing the filter options -->
+<div id="MSearchSelectWindow">
+</div>
+
+<!-- iframe showing the search results (closed by default) -->
+<div id="MSearchResultsWindow">
+<div id="MSearchResults">
+<div class="SRPage">
+<div id="SRIndex">
+<div id="SRResults"></div>
+<div class="SRStatus" id="Loading">Loading...</div>
+<div class="SRStatus" id="Searching">Searching...</div>
+<div class="SRStatus" id="NoMatches">No Matches</div>
+</div>
+</div>
+</div>
+</div>
+
+<div><div class="header">
+  <div class="headertitle"><div class="title">مكتبة الفواتير </div></div>
+</div><!--header-->
+<div class="contents">
+<div class="toc"><h3>جدول المحتويات</h3>
+<ul>
+  <li class="level1">
+    <a href="#install">التثبيت </a>
+    <ul>
+      <li class="level2">
+        <a href="#conf">الإعدادات </a>
+      </li>
+    </ul>
+  </li>
+  <li class="level1">
+    <a href="#lic">الترخيص </a>
+  </li>
+</ul>
+</div>
+<div class="textblock"><p><a class="anchor" id="mainpage"></a></p>
+<p>هذه مكتبة صغيرة لحساب الفواتير بلغة C++. ابدأ من الفئة Invoice، ثم اقرأ <a class="el" href="guide.html" title="دليل الاستخدام">دليل الاستخدام</a>.</p>
+<h1 class="doxsection"><a class="anchor" id="install"></a>
+التثبيت</h1>
+<ol type="1">
+<li>حمّل الملف <span class="tt"><a class="el" href="invoice_8h.html" title="الفواتير وبنودها.">invoice.h</a></span></li>
+<li>ضعه في مجلد <span class="tt">include/</span></li>
+<li>ابنِ المشروع:</li>
+</ol>
+<div class="fragment"><div class="line"><span class="preprocessor">#include &quot;<a class="code" href="invoice_8h.html">invoice.h</a>&quot;</span></div>
+<div class="line"><span class="keywordtype">int</span> main() { <a class="code hl_class" href="classTaxInvoice.html">TaxInvoice</a> i(<span class="stringliteral">&quot;شركة النور&quot;</span>); <span class="keywordflow">return</span> i.total() &gt; 0; } <span class="comment">// المجموع</span></div>
+<div class="ttc" id="aclassTaxInvoice_html"><div class="ttname"><a href="classTaxInvoice.html">TaxInvoice</a></div><div class="ttdoc">فاتورة ضريبية فيها رقم تسجيل.</div><div class="ttdef"><b>Definition</b> <a href="invoice_8h_source.html#l00073">invoice.h:73</a></div></div>
+<div class="ttc" id="ainvoice_8h_html"><div class="ttname"><a href="invoice_8h.html">invoice.h</a></div><div class="ttdoc">الفواتير وبنودها.</div></div>
+</div><!-- fragment --><h2 class="doxsection"><a class="anchor" id="conf"></a>
+الإعدادات</h2>
+<table class="markdownTable">
+<tr class="markdownTableHead">
+<th class="markdownTableHeadNone">العمود  </th><th class="markdownTableHeadNone">المعنى  </th><th class="markdownTableHeadRight">القيمة  </th></tr>
+<tr class="markdownTableRowOdd">
+<td class="markdownTableBodyNone"><span class="tt">name</span>  </td><td class="markdownTableBodyNone">اسم البند  </td><td class="markdownTableBodyRight">نص  </td></tr>
+<tr class="markdownTableRowEven">
+<td class="markdownTableBodyNone"><span class="tt">price</span>  </td><td class="markdownTableBodyNone">السعر قبل الضريبة  </td><td class="markdownTableBodyRight">5.00  </td></tr>
+</table>
+<blockquote class="doxtable">
+<p>اقتباس قصير: لا تُرسل الفاتورة قبل مراجعتها. </p>
+</blockquote>
+<h1 class="doxsection"><a class="anchor" id="lic"></a>
+الترخيص</h1>
+<p>تُنشر المكتبة برخصة MIT. الموقع: <a href="https://example.com/ar/">https://example.com/ar/</a>. نص <b>غامق</b> ونص <em>مائل</em> و<span class="tt">code()</span>. </p>
+</div></div><!-- PageDoc -->
+<a href="doxygen_crawl.html"></a>
+</div><!-- contents -->
+<!-- start footer part -->
+<hr class="footer"/><address class="footer"><small>
+انتجت بواسطة&#160;<a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.18.0
+</small></address>
+</div><!-- doc-content -->
+</body>
+</html>
