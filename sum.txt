@@ -1,0 +1,81 @@
++ O=/home/runner/work/arabybot-python/arabybot-python/../out
++ R=/home/runner/work/arabybot-python/arabybot-python
++ mkdir -p /tmp/t
++ cd /tmp/t
++ openssl req -x509 -newkey rsa:2048 -nodes -days 2 -keyout k.pem -out c.pem -subj /CN=app.arabybot.com -addext subjectAltName=DNS:app.arabybot.com,DNS:graph.facebook.com
++ chmod 644 k.pem
++ docker network create n1
+b86f353330367fa6af58bacc5396e6117ffa2413f8966d2417e1eecced7d6640
++ docker run -d --name fake --network n1 --network-alias app.arabybot.com --network-alias graph.facebook.com -v /tmp/t:/tmp/t -v /home/runner/work/arabybot-python/arabybot-python/fake.py:/fake.py python:3.13-slim python /fake.py
+Unable to find image 'python:3.13-slim' locally
+3.13-slim: Pulling from library/python
+4eff9693f143: Pulling fs layer
+6412bac4b93d: Pulling fs layer
+44740977dfa3: Pulling fs layer
+95e67d9a68c4: Pulling fs layer
+745ddc684fd3: Download complete
+4eff9693f143: Download complete
+5e8388030393: Download complete
+44740977dfa3: Download complete
+6412bac4b93d: Download complete
+95e67d9a68c4: Download complete
+44740977dfa3: Pull complete
+95e67d9a68c4: Pull complete
+4eff9693f143: Pull complete
+6412bac4b93d: Pull complete
+Digest: sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+Status: Downloaded newer image for python:3.13-slim
+65aab841e08c7beec5f8c488486a202a5193d1415ed6adf030a99e3b0c54d549
++ docker run -d --name ds --network n1 -p 12345:12345 -p 25333:25333 apache/dolphinscheduler-standalone-server:dev
++ tail -1
+0e420310b4b9543bf6e68ccc0d6ac8f941d4848a475f7e7ee5b6ad8f9fd06fea
++ docker cp /tmp/t/c.pem ds:/tmp/c.pem
++ docker exec -u 0 ds sh -c 'k=$(find / -name cacerts -not -path "/proc/*" 2>/dev/null | head -1); echo $k; keytool -importcert -noprompt -trustcacerts -alias fake -file /tmp/c.pem -keystore $k -storepass changeit'
+/opt/java/openjdk/jre/lib/security/cacerts
+Certificate was added to keystore
++ docker restart ds
+ds
++ sleep 25
++ docker ps -a --format '{{.Names}} {{.Status}}'
+ds Up 25 seconds
+fake Up About a minute
++ timeout 600 python3 drive.py
+logged in after 0 s
+plugins ['Prometheus AlertManager', 'Script', 'Telegram', 'WeChat', 'Email', 'AliyunVoice', 'Slack', 'Feishu', 'Http', 'DingTalk', 'WebexTeams', 'PagerDuty']
+fields [('url', None), ('requestType', 'GET'), ('headerParams', None), ('bodyParams', None), ('contentType', 'application/json'), ('timeout', 120)]
+TEST meta {"code": 0, "msg": "success", "data": true, "failed": false, "success": true}
+TEST araby {"code": 0, "msg": "success", "data": true, "failed": false, "success": true}
+TEST wrong key {"code": 110014, "msg": "Alert test sending failed, [send http alert failed, response body: {\"error\": \"wrong key\"}]", "data": null, "failed": true, "success": false}
+group {'code': 0, 'msg': 'success', 'data': {'id': 2, 'groupName': 'wa', 'alertInstanceIds': '1,2', 'description': 'x', 'createTime': '2026-12-28 00:48:43', 'updateTime': '2026-12-28 00:48:43', 'createUserI
+project 193494757382688
+workflow {'code': 20016, 'msg': 'resource not exist or no permission,please view the task node and remove error resource', 'data': None, 'failed': True, 'success': False}
+Traceback (most recent call last):
+  File "/home/runner/work/arabybot-python/arabybot-python/drive.py", line 34, in <module>
+    w=call('POST',f'projects/{pc}/workflow-definition',{'name':'daily_import','taskRelationJson':json.dumps(rel),'taskDefinitionJson':json.dumps(task),'locations':json.dumps([{'taskCode':tc,'x':10,'y':10}]),'executionType':'PARALLEL'}); print('workflow',str(w)[:200]); wc=w['data']['code']
+                                                                                                                                                                                                                                                                                ~~~~~~~~~^^^^^^^^
+TypeError: 'NoneType' object is not subscriptable
++ echo 'drive 1'
+drive 1
++ docker logs ds
++ grep -iE 'http alert|send .*fail|ERROR'
++ cut -c1-260
++ tail -12
+JAVA_OPTS=-server -Xms4g -Xmx4g -Xmn2g -XX:+IgnoreUnrecognizedVMOptions -XX:+PrintGCDateStamps -XX:+PrintGCDetails -Xloggc:gc-%t.log -XX:ErrorFile=java_error-%p.log -XX:-OmitStackTraceInFastThrow -XX:+ExitOnOutOfMemoryError -XX:+HeapDumpOnOutOfMemoryError -XX:
+ERROR StatusLogger Log4j2 could not find a logging implementation. Please add log4j-core to the classpath. Using SimpleLogger to log to the console...
+JAVA_OPTS=-server -Xms4g -Xmx4g -Xmn2g -XX:+IgnoreUnrecognizedVMOptions -XX:+PrintGCDateStamps -XX:+PrintGCDetails -Xloggc:gc-%t.log -XX:ErrorFile=java_error-%p.log -XX:-OmitStackTraceInFastThrow -XX:+ExitOnOutOfMemoryError -XX:+HeapDumpOnOutOfMemoryError -XX:
+ERROR StatusLogger Log4j2 could not find a logging implementation. Please add log4j-core to the classpath. Using SimpleLogger to log to the console...
+[WI-0][TI-0] - 2026-12-28 00:48:43.598 INFO  [AlertRpcServer-methodInvoker-0] o.a.d.p.a.h.HttpSender:[168] - sending http alert post request, url: https://graph.facebook.com/v26.0/106540352242922/messages, header: {Authorization=Bearer EAA_right}, requestBody:
+[WI-0][TI-0] - 2026-12-28 00:48:43.810 INFO  [AlertRpcServer-methodInvoker-1] o.a.d.p.a.h.HttpSender:[168] - sending http alert post request, url: https://app.arabybot.com/api/v1/messages/template, header: {Authorization=Bearer abk_right}, requestBody: {to=141
+[WI-0][TI-0] - 2026-12-28 00:48:43.889 INFO  [AlertRpcServer-methodInvoker-2] o.a.d.p.a.h.HttpSender:[168] - sending http alert post request, url: https://app.arabybot.com/api/v1/messages/template, header: {Authorization=Bearer abk_wrong}, requestBody: {to=141
+[WI-0][TI-0] - 2026-12-28 00:48:43.944 INFO  [AlertRpcServer-methodInvoker-2] o.a.d.a.r.AlertOperatorImpl:[55] - Handle AlertTestSendRequest finish: AlertSendResponse(success=false, resResults=[AlertSendResponse.AlertSendResponseResult(success=false, message=s
+[WI-0][TI-0] - 2026-12-28 00:48:43.946 INFO  [qtp38455418-26] o.a.d.a.s.i.AlertPluginInstanceServiceImpl:[323] - Send alert to: Host(ip=172.18.0.3, port=50052) successfully, response: AlertSendResponse(success=false, resResults=[AlertSendResponse.AlertSendResp
+[WI-0][TI-0] - 2026-12-28 00:48:43.948 ERROR [qtp38455418-26] o.a.d.a.e.ApiExceptionHandler:[45] - org.apache.dolphinscheduler.api.controller.AlertPluginInstanceController#testSendAlertPluginInstance[3 args] Meet a ServiceException: Alert test sending failed, 
+[WI-0][TI-0] - 2026-12-28 00:48:44.113 ERROR [qtp38455418-24] o.a.d.a.e.ApiExceptionHandler:[45] - org.apache.dolphinscheduler.api.controller.WorkflowDefinitionController#createWorkflowDefinition[11 args] Meet a ServiceException: resource not exist or no permi
++ echo FAKE
+FAKE
++ docker logs fake
++ cut -c1-1900
++ tail -12
+graph.facebook.com /v26.0/106540352242922/messages 200 {"messaging_product": "whatsapp", "contacts": [{"input": "14155550123", "wa_id": "14155550123"}], "messages": [{"id": "wamid.x"}]} {"messaging_product": "whatsapp", "to": "14155550123", "type": "template", "template": {"name": "dolphinscheduler_alert", "language": {"code": "en"}, "components": [{"type": "body", "parameters": [{"type": "text", "text": "[{\"message\":\" This is a test alert message form DolphinScheduler\"}]"}]}]}}
+app.arabybot.com /api/v1/messages/template 200 {"success": true, "id": 1} {"to": "14155550123", "template": "dolphinscheduler_alert", "language": "en", "variables": ["[{\"message\":\" This is a test alert message form DolphinScheduler\"}]"]}
+app.arabybot.com /api/v1/messages/template 401 {"error": "wrong key"} {"to": "14155550123", "template": "dolphinscheduler_alert", "language": "en", "variables": ["[{\"message\":\" This is a test alert message form DolphinScheduler\"}]"]}
