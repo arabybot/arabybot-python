@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings</title>
+<script src="sdpi-components.js"></script>
+<style>.mac, .note { margin: 0 11px 10px 106px; color: #c8c8c8; font: 9pt/1.4 "Segoe UI", Arial, sans-serif; }</style>
+</head>
+<body>
+<sdpi-item label="Works on"><sdpi-select setting="work" default="selected"><option value="selected">The selected text</option><option value="copied">The copied text</option></sdpi-select></sdpi-item>
+<p class="mac" id="mac" hidden>macOS asks once: allow Stream Deck under Privacy &amp; Security, Accessibility.</p><sdpi-item label="Currency"><sdpi-select setting="money" default="EGP"><option value="none">None, only the number</option><option value="EGP">Egyptian pound (EGP)</option><option value="SAR">Saudi riyal (SAR)</option><option value="AED">UAE dirham (AED)</option><option value="KWD">Kuwaiti dinar (KWD)</option><option value="QAR">Qatari riyal (QAR)</option><option value="BHD">Bahraini dinar (BHD)</option><option value="OMR">Omani rial (OMR)</option><option value="JOD">Jordanian dinar (JOD)</option><option value="IQD">Iraqi dinar (IQD)</option><option value="LBP">Lebanese pound (LBP)</option><option value="SYP">Syrian pound (SYP)</option><option value="YER">Yemeni rial (YER)</option><option value="SDG">Sudanese pound (SDG)</option><option value="LYD">Libyan dinar (LYD)</option><option value="TND">Tunisian dinar (TND)</option><option value="DZD">Algerian dinar (DZD)</option><option value="MAD">Moroccan dirham (MAD)</option><option value="TRY">Turkish lira (TRY)</option><option value="USD">US dollar (USD)</option><option value="EUR">Euro (EUR)</option><option value="GBP">Pound sterling (GBP)</option></sdpi-select></sdpi-item><sdpi-item label="Text"><div><sdpi-checkbox setting="frame" label="فقط … لا غير" default="true"></sdpi-checkbox></div><div><sdpi-checkbox setting="keep" label="Keep the number in front"></sdpi-checkbox></div></sdpi-item>
+<sdpi-item><sdpi-button id="help">Help</sdpi-button></sdpi-item>
+<script>
+document.getElementById('help').addEventListener('click', function () { SDPIComponents.streamDeckClient.send('openUrl', { url: 'https://arabybot.com/stream-deck/guide/#amount-in-words' }); });
+var mac = document.getElementById('mac'); if (mac) mac.hidden = !/Mac/.test(navigator.platform);
+</script>
+</body>
+</html>

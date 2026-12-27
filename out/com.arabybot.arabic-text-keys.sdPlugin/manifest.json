@@ -1,0 +1,122 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.arabybot.arabic-text-keys",
+  "Name": "Arabic Text Keys",
+  "Version": "1.0.0.0",
+  "Author": "ArabyBot",
+  "Description": "Fix Arabic text with one press: wrong keyboard layout, Franco, amounts in words, the Hijri date, and text copied from PDFs.",
+  "URL": "https://arabybot.com/stream-deck/",
+  "Category": "Arabic Text Keys",
+  "CategoryIcon": "imgs/plugin/category",
+  "Icon": "imgs/plugin/icon",
+  "CodePath": "bin/plugin.js",
+  "Actions": [
+    {
+      "Name": "Fix Keyboard Layout",
+      "UUID": "com.arabybot.arabic-text-keys.fix-keyboard-layout",
+      "Icon": "imgs/actions/fix-keyboard-layout/icon",
+      "Tooltip": "Turns text typed with the wrong keyboard language into the right one, both ways.",
+      "PropertyInspectorPath": "ui/fix-keyboard-layout.html",
+      "SupportURL": "https://arabybot.com/stream-deck/",
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": true,
+      "States": [
+        {
+          "Image": "imgs/actions/fix-keyboard-layout/key",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "Name": "Franco to Arabic",
+      "UUID": "com.arabybot.arabic-text-keys.franco-to-arabic",
+      "Icon": "imgs/actions/franco-to-arabic/icon",
+      "Tooltip": "Turns Arabic written in Latin letters and numbers into Arabic letters.",
+      "PropertyInspectorPath": "ui/franco-to-arabic.html",
+      "SupportURL": "https://arabybot.com/stream-deck/",
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": true,
+      "States": [
+        {
+          "Image": "imgs/actions/franco-to-arabic/key",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "Name": "Amount in Words",
+      "UUID": "com.arabybot.arabic-text-keys.amount-in-words",
+      "Icon": "imgs/actions/amount-in-words/icon",
+      "Tooltip": "Writes an amount in Arabic words for cheques and invoices.",
+      "PropertyInspectorPath": "ui/amount-in-words.html",
+      "SupportURL": "https://arabybot.com/stream-deck/",
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": true,
+      "States": [
+        {
+          "Image": "imgs/actions/amount-in-words/key",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "Name": "Hijri Date",
+      "UUID": "com.arabybot.arabic-text-keys.hijri-date",
+      "Icon": "imgs/actions/hijri-date/icon",
+      "Tooltip": "Shows today’s Hijri date and writes it where you are typing.",
+      "PropertyInspectorPath": "ui/hijri-date.html",
+      "SupportURL": "https://arabybot.com/stream-deck/",
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": true,
+      "States": [
+        {
+          "Image": "imgs/actions/hijri-date/key",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "Name": "Clean Arabic Text",
+      "UUID": "com.arabybot.arabic-text-keys.clean-arabic-text",
+      "Icon": "imgs/actions/clean-arabic-text/icon",
+      "Tooltip": "Takes out vowel marks, stretched letters and hidden characters, and repairs letters from PDFs.",
+      "PropertyInspectorPath": "ui/clean-arabic-text.html",
+      "SupportURL": "https://arabybot.com/stream-deck/",
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": true,
+      "States": [
+        {
+          "Image": "imgs/actions/clean-arabic-text/key",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    }
+  ],
+  "SDKVersion": 3,
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "OS": [
+    {
+      "Platform": "mac",
+      "MinimumVersion": "12"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Nodejs": {
+    "Version": "24"
+  }
+}

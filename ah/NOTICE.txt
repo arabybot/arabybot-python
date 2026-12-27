@@ -1,0 +1,9 @@
+Domain Expiry Watch for Stream Deck, by ArabyHost (https://arabyhost.com/stream-deck/)
+
+The code: MIT licence, copyright (c) 2026 ArabyHost.
+
+bin/letters.json and the letters in the pictures: shapes from the font IBM Plex Sans Condensed, copyright 2019 IBM Corp.,
+  SIL Open Font License 1.1.
+
+ui/sdpi-components.js: sdpi-components v4.0.1, copyright Corsair Memory Inc. and other contributors (https://sdpi-components.dev), MIT licence;
+  contains Lit, copyright 2019 Google LLC, BSD-3-Clause.

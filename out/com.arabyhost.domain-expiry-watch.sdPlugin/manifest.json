@@ -1,0 +1,96 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.arabyhost.domain-expiry-watch",
+  "Name": "Domain Expiry Watch",
+  "Version": "1.0.0.0",
+  "Author": "ArabyHost",
+  "Description": "See how many days your domains and certificates have left, on a key or a dial.",
+  "URL": "https://arabyhost.com/stream-deck/",
+  "Category": "Domain Expiry Watch",
+  "CategoryIcon": "imgs/plugin/category",
+  "Icon": "imgs/plugin/icon",
+  "CodePath": "bin/plugin.js",
+  "Actions": [
+    {
+      "Name": "Domain End Date",
+      "UUID": "com.arabyhost.domain-expiry-watch.domain-end-date",
+      "Icon": "imgs/actions/domain-end-date/icon",
+      "Tooltip": "Shows how many days are left before a domain ends.",
+      "PropertyInspectorPath": "ui/domain-end-date.html",
+      "SupportURL": "https://arabyhost.com/stream-deck/",
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": true,
+      "States": [
+        {
+          "Image": "imgs/actions/domain-end-date/key",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "Name": "Certificate End Date",
+      "UUID": "com.arabyhost.domain-expiry-watch.certificate-end-date",
+      "Icon": "imgs/actions/certificate-end-date/icon",
+      "Tooltip": "Shows how many days are left before the certificate of a website ends.",
+      "PropertyInspectorPath": "ui/certificate-end-date.html",
+      "SupportURL": "https://arabyhost.com/stream-deck/",
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": true,
+      "States": [
+        {
+          "Image": "imgs/actions/certificate-end-date/key",
+          "TitleAlignment": "bottom"
+        }
+      ]
+    },
+    {
+      "Name": "Domain List",
+      "UUID": "com.arabyhost.domain-expiry-watch.domain-list",
+      "Icon": "imgs/actions/domain-list/icon",
+      "Tooltip": "Goes through your domains, the soonest end first.",
+      "PropertyInspectorPath": "ui/domain-list.html",
+      "SupportURL": "https://arabyhost.com/stream-deck/",
+      "Controllers": [
+        "Keypad",
+        "Encoder"
+      ],
+      "UserTitleEnabled": true,
+      "States": [
+        {
+          "Image": "imgs/actions/domain-list/key",
+          "TitleAlignment": "bottom"
+        }
+      ],
+      "Encoder": {
+        "layout": "ui/strip.json",
+        "Icon": "imgs/actions/domain-list/key",
+        "TriggerDescription": {
+          "Rotate": "Next domain",
+          "Push": "Look again now",
+          "Touch": "Open the website"
+        }
+      }
+    }
+  ],
+  "SDKVersion": 3,
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "OS": [
+    {
+      "Platform": "mac",
+      "MinimumVersion": "12"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Nodejs": {
+    "Version": "24"
+  }
+}
