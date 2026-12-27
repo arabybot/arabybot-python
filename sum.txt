@@ -1,0 +1,38 @@
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+Openbox-Message: Unable to find a valid menu file "/var/lib/openbox/debian-menu.xml"
+4194307 sample.md - Typora WINDOW=4194307 X=101 Y=122 WIDTH=800 HEIGHT=700 SCREEN=0 
+main 4194307
+-rw-r--r-- 1 runner runner 61898 Dec 27 12:53 /home/runner/sample.pdf
+rlm 4194356
+dbus-daemon[3242]: [session uid=1001 pid=3242 pidfd=5] Activating service name='ca.desrt.dconf' requested by ':1.13' (uid=1001 pid=3243 comm="/usr/share/typora/Typora --no-sandbox /home/runner" label="unconfined")
+dbus-daemon[3242]: [session uid=1001 pid=3242 pidfd=5] Successfully activated service 'ca.desrt.dconf'
+Cache
+Code Cache
+Crashpad
+DIPS
+DIPS-wal
+DawnGraphiteCache
+DawnWebGPUCache
+Dictionaries
+GPUCache
+Local State
+Local Storage
+Network Persistent State
+Preferences
+Session Storage
+Shared Dictionary
+SingletonCookie
+SingletonLock
+SingletonSocket
+Trust Tokens
+Trust Tokens-journal
+ava7aEYxf6
+backups
+blob_storage
+conf
+draftsRecover
+history.data
+profile.data
+themes
+typora-dictionaries
+typora.log
