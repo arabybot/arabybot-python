@@ -1,0 +1,61 @@
+== make
+made
+exit 0
+== fig
+grid saved
+drawn
+figures saved
+exit 0
+total 588
+-rw-r--r-- 1 runner runner   3049 Dec 27 23:32 خبر.TextGrid
+-rw-r--r-- 1 runner runner 111204 Dec 27 23:32 خبر.wav
+-rw-r--r-- 1 runner runner   2217 Dec 27 23:32 درس.TextGrid
+-rw-r--r-- 1 runner runner  44912 Dec 27 23:32 درس.wav
+-rw-r--r-- 1 runner runner   2249 Dec 27 23:32 درّس.TextGrid
+-rw-r--r-- 1 runner runner  44052 Dec 27 23:32 درّس.wav
+-rw-r--r-- 1 runner runner   3996 Dec 27 23:32 سؤال.TextGrid
+-rw-r--r-- 1 runner runner 139888 Dec 27 23:32 سؤال.wav
+-rw-r--r-- 1 runner runner   2134 Dec 27 23:32 سيف.TextGrid
+-rw-r--r-- 1 runner runner  44008 Dec 27 23:32 سيف.wav
+-rw-r--r-- 1 runner runner   2041 Dec 27 23:32 صيف.TextGrid
+-rw-r--r-- 1 runner runner  52344 Dec 27 23:32 صيف.wav
+-rw-r--r-- 1 runner runner    919 Dec 27 23:32 كاتب.TextGrid
+-rw-r--r-- 1 runner runner  61700 Dec 27 23:32 كاتب.wav
+-rw-r--r-- 1 runner runner   2209 Dec 27 23:32 كتب.TextGrid
+-rw-r--r-- 1 runner runner  53432 Dec 27 23:32 كتب.wav
+== durations tier 2
+انتهى: 8 ملف
+exit 0
+file,label,start_s,duration_ms,f0_hz,f1_hz,f2_hz
+خبر,وصلت الرسالة.,0,1260,86,470,1409
+درس,دَرَسَ,0,508,86,828,1369
+درّس,دَرَّسَ,0,498,87,523,1483
+سؤال,هل وصلت الرسالة؟,0,1585,93,765,2437
+سيف,سَيْف,0,498,88,279,2196
+صيف,صَيْف,0,592,83,726,1092
+كاتب,كا,0,315,87,840,1361
+كاتب,تَ,0.315,189,87,822,1370
+كاتب,بَ,0.503,196,89,780,1298
+كتب,كَتَبَ,0,605,88,829,1399
+00000000: 6669 6c65 2c6c 6162 656c 2c73 7461 7274  file,label,start
+00000010: 5f73 2c64 7572 6174 696f 6e5f 6d73 2c66  _s,duration_ms,f
+00000020: 305f 687a 2c66 315f 687a 2c66 325f 687a  0_hz,f1_hz,f2_hz
+== tiers in raw
+11:        name = "sentence" 
+21:        name = "clause" 
+35:        name = "word" 
+53:        name = "phoneme" 
+/tmp/g/كاتب.TextGrid: Unicode text, UTF-8 text
+== without the trust option
+Error: Your tier number (4) should not be greater than the number of tiers (2).
+Script line 17 not performed or completed:
+« n = Get number of intervals: tier »
+Script “/home/runner/work/arabybot-python/arabybot-python/durations.praat” not completed.
+Praat: script command <<durations.praat>> not completed.
+
+exit 255
+
+(praat:4991): dbind-WARNING **: 23:32:58.575: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+Praat
+Praat Objects
+Praat Picture
