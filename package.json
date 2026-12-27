@@ -42,8 +42,8 @@
     "libphonenumber-js": "^1.12.0"
   },
   "peerDependencies": {
-    "@medusajs/framework": "^2.8.0",
-    "@medusajs/medusa": "^2.8.0"
+    "@medusajs/framework": "^2.8.8",
+    "@medusajs/medusa": "^2.8.8"
   },
   "devDependencies": {
     "@medusajs/admin-sdk": "2.25.5",

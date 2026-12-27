@@ -14,7 +14,7 @@ Tells your customers on WhatsApp that their order was placed, shipped, delivered
 
 ## Requirements
 
-- Medusa @MIN@ or newer.
+- Medusa 2.8.8 or newer.
 - An [ArabyBot](https://arabybot.com/pricing?lang=en) account with a WhatsApp number connected. ArabyBot is a paid service, and Meta charges for template messages by the country of the recipient.
 - Your customers' consent to WhatsApp messages. Ask for it at the checkout.
 
@@ -139,7 +139,7 @@ The customer's number, the name of the template and the values you put into it g
 
 ## Development
 
-`npm install`, `npm run build`, then `npm test`. `test/shop/shop.sh` starts Medusa's starter shop with the packed plugin, buys something as a customer, ships and cancels it as the admin, and compares what reaches a stand-in for ArabyBot. No message is sent. The workflow of this repository does this with @TESTED@.
+`npm install`, `npm run build`, then `npm test`. `test/shop/shop.sh` starts Medusa's starter shop with the packed plugin, buys something as a customer, ships and cancels it as the admin, and compares what reaches a stand-in for ArabyBot. No message is sent. The workflow of this repository does this with Medusa 2.8.8, 2.12.6, 2.18.0 and 2.25.5.
 
 ---
 
