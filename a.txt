@@ -1,0 +1,18 @@
+7.0.04
+kataba | كَتَبَ | dur 0.605 | f0 88.1 | tiers 4
+   sentence: كَتَبَ=605 
+   clause: كَتَبَ=605 
+   word: كَتَبَ=535 
+   phoneme: k=55 a=126 t=47 a=139 b=96 a=72 
+Error: The following potentially dangerous action was requested by the script “/home/runner/work/arabybot-python/arabybot-python/a.praat” but is not allowed without --FULL-TRUST:
+
+save the selected Sound object(s) to the WAV file
+“/home/runner/work/arabybot-python/arabybot-python/../out/s/kataba.wav”
+
+Use --FULL-TRUST to prevent this message, but of course only if you indeed trust the intentions and skills of the authors of the script and of the scripts or notebooks it calls.
+Script line 37 not performed or completed:
+« Save as WAV file: out$ + "/" + .name$ + ".wav" »
+Script “/home/runner/work/arabybot-python/arabybot-python/a.praat” not completed.
+Praat: script command <<a.praat>> not completed.
+
+exit 255
