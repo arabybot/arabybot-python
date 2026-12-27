@@ -1,0 +1,7 @@
+PHP 8.3.38 (cli) (built: Dec 19 2026 02:40:54) (NTS)
+Version 5.2.3
+ar
+max_execution_time => 0 => 0
+memory_limit => 512M => 512M
+post_max_size => 2048K => 2048K
+upload_max_filesize => 2048K => 2048K

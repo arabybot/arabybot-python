@@ -1,0 +1,56 @@
+en home ok 127.0.0.1:8080 / db | phpMyAdmin 5.2.3
+en databases ok 127.0.0.1:8080 / db | phpMyAdmin 5.2.3
+en structure ok 127.0.0.1:8080 / db | phpMyAdmin 5.2.3
+en create FAIL TimeoutError: page.fill: Timeout 12000ms exceeded.
+Call log:
+  - waiting for locator('#field_0_1')
+
+en browse ok 127.0.0.1:8080 / db / shop / products | phpMyAdmin 5.2.3
+en insert ok 127.0.0.1:8080 / db | phpMyAdmin 5.2.3
+en tstructure ok 127.0.0.1:8080 / db | phpMyAdmin 5.2.3
+en sql FAIL TimeoutError: page.click: Timeout 12000ms exceeded.
+Call log:
+  - waiting for locator('#button_submit_query')
+
+simulate button false
+en simulate ok 127.0.0.1:8080 / db | phpMyAdmin 5.2.3
+en export ok 127.0.0.1:8080 / db | phpMyAdmin 5.2.3
+en export-custom FAIL TimeoutError: page.click: Timeout 12000ms exceeded.
+Call log:
+  - waiting for locator('#radio_custom_export')
+
+en import ok 127.0.0.1:8080 / db | phpMyAdmin 5.2.3
+en operations ok 127.0.0.1:8080 / db | phpMyAdmin 5.2.3
+en toperations ok 127.0.0.1:8080 / db | phpMyAdmin 5.2.3
+en search ok 127.0.0.1:8080 / db | phpMyAdmin 5.2.3
+en designer ok 127.0.0.1:8080 / db | phpMyAdmin 5.2.3
+en adduser ok 127.0.0.1:8080 / db | phpMyAdmin 5.2.3
+en relation ok 127.0.0.1:8080 / db / shop / orders | phpMyAdmin 5.2.3
+ar home ok 127.0.0.1:8080 / db | phpMyAdmin 5.2.3
+ar databases ok 127.0.0.1:8080 / db | phpMyAdmin 5.2.3
+ar structure ok 127.0.0.1:8080 / db | phpMyAdmin 5.2.3
+ar create FAIL TimeoutError: page.fill: Timeout 12000ms exceeded.
+Call log:
+  - waiting for locator('#field_0_1')
+
+ar browse ok 127.0.0.1:8080 / db / shop / products | phpMyAdmin 5.2.3
+ar insert ok 127.0.0.1:8080 / db | phpMyAdmin 5.2.3
+ar tstructure ok 127.0.0.1:8080 / db | phpMyAdmin 5.2.3
+ar sql FAIL TimeoutError: page.click: Timeout 12000ms exceeded.
+Call log:
+  - waiting for locator('#button_submit_query')
+
+simulate button false
+ar simulate ok 127.0.0.1:8080 / db | phpMyAdmin 5.2.3
+ar export ok 127.0.0.1:8080 / db | phpMyAdmin 5.2.3
+ar export-custom FAIL TimeoutError: page.click: Timeout 12000ms exceeded.
+Call log:
+  - waiting for locator('#radio_custom_export')
+
+ar import ok 127.0.0.1:8080 / db | phpMyAdmin 5.2.3
+ar operations ok 127.0.0.1:8080 / db | phpMyAdmin 5.2.3
+ar toperations ok 127.0.0.1:8080 / db | phpMyAdmin 5.2.3
+ar search ok 127.0.0.1:8080 / db | phpMyAdmin 5.2.3
+ar designer ok 127.0.0.1:8080 / db | phpMyAdmin 5.2.3
+ar adduser ok 127.0.0.1:8080 / db | phpMyAdmin 5.2.3
+ar relation ok 127.0.0.1:8080 / db / shop / orders | phpMyAdmin 5.2.3
