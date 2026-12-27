@@ -1,0 +1,35 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
+  "type": "panel",
+  "name": "Hijri Calendar",
+  "id": "arabybot-hijricalendar-panel",
+  "skipDataQuery": true,
+  "info": {
+    "description": "Shows the Hijri date, the whole month in both calendars, or the days that are left until Ramadan, Eid and other occasions. In Arabic, English, French, Indonesian, Turkish and Urdu.",
+    "author": {
+      "name": "ArabyBot",
+      "url": "https://arabybot.com/?lang=en"
+    },
+    "keywords": ["hijri", "islamic", "calendar", "arabic", "ramadan", "clock", "countdown"],
+    "logos": {
+      "small": "img/logo.svg",
+      "large": "img/logo.svg"
+    },
+    "links": [
+      { "name": "Documentation", "url": "https://arabybot.com/grafana/" },
+      { "name": "Source code", "url": "https://github.com/arabybot/grafana-hijri-calendar" },
+      { "name": "Report a problem", "url": "https://github.com/arabybot/grafana-hijri-calendar/issues" }
+    ],
+    "screenshots": [
+      { "name": "Today, the month and a countdown on one dashboard", "path": "img/dashboard.png" },
+      { "name": "The same panels in Arabic", "path": "img/arabic.png" },
+      { "name": "The options of the panel", "path": "img/options.png" }
+    ],
+    "version": "%VERSION%",
+    "updated": "%TODAY%"
+  },
+  "dependencies": {
+    "grafanaDependency": ">=12.3.0",
+    "plugins": []
+  }
+}

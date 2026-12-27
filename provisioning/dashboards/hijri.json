@@ -1,0 +1,218 @@
+{
+  "title": "Hijri Calendar",
+  "uid": "hijri-calendar",
+  "tags": [
+    "hijri"
+  ],
+  "timezone": "browser",
+  "schemaVersion": 41,
+  "editable": true,
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "timepicker": {
+    "hidden": true
+  },
+  "templating": {
+    "list": []
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "arabybot-hijricalendar-panel",
+      "title": "Today",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 11,
+        "h": 8
+      },
+      "options": {
+        "view": "today",
+        "language": "en",
+        "digits": "auto",
+        "reckoning": "islamic-umalqura",
+        "shift": 0,
+        "accent": "green",
+        "moon": true,
+        "gregorian": true,
+        "time": "24",
+        "weekStart": 0,
+        "occasion": "any"
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      }
+    },
+    {
+      "id": 2,
+      "type": "arabybot-hijricalendar-panel",
+      "title": "Countdown",
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 11,
+        "h": 8
+      },
+      "options": {
+        "view": "countdown",
+        "language": "en",
+        "digits": "auto",
+        "reckoning": "islamic-umalqura",
+        "shift": 0,
+        "accent": "orange",
+        "moon": true,
+        "gregorian": true,
+        "time": "none",
+        "weekStart": 0,
+        "occasion": "ramadan"
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      }
+    },
+    {
+      "id": 3,
+      "type": "arabybot-hijricalendar-panel",
+      "title": "This month",
+      "gridPos": {
+        "x": 11,
+        "y": 0,
+        "w": 13,
+        "h": 16
+      },
+      "options": {
+        "view": "month",
+        "language": "en",
+        "digits": "auto",
+        "reckoning": "islamic-umalqura",
+        "shift": 0,
+        "accent": "green",
+        "moon": true,
+        "gregorian": true,
+        "time": "none",
+        "weekStart": 0,
+        "occasion": "any"
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      }
+    },
+    {
+      "id": 4,
+      "type": "arabybot-hijricalendar-panel",
+      "title": "Türkçe",
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 6,
+        "h": 6
+      },
+      "options": {
+        "view": "today",
+        "language": "tr",
+        "digits": "auto",
+        "reckoning": "islamic-umalqura",
+        "shift": 0,
+        "accent": "blue",
+        "moon": true,
+        "gregorian": true,
+        "time": "none",
+        "weekStart": 0,
+        "occasion": "any"
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      }
+    },
+    {
+      "id": 5,
+      "type": "arabybot-hijricalendar-panel",
+      "title": "Bahasa Indonesia",
+      "gridPos": {
+        "x": 6,
+        "y": 16,
+        "w": 6,
+        "h": 6
+      },
+      "options": {
+        "view": "countdown",
+        "language": "id",
+        "digits": "auto",
+        "reckoning": "islamic-umalqura",
+        "shift": 0,
+        "accent": "purple",
+        "moon": true,
+        "gregorian": true,
+        "time": "none",
+        "weekStart": 0,
+        "occasion": "fitr"
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      }
+    },
+    {
+      "id": 6,
+      "type": "arabybot-hijricalendar-panel",
+      "title": "Français",
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 6,
+        "h": 6
+      },
+      "options": {
+        "view": "today",
+        "language": "fr",
+        "digits": "auto",
+        "reckoning": "islamic-umalqura",
+        "shift": 0,
+        "accent": "yellow",
+        "moon": true,
+        "gregorian": true,
+        "time": "none",
+        "weekStart": 0,
+        "occasion": "any"
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      }
+    },
+    {
+      "id": 7,
+      "type": "arabybot-hijricalendar-panel",
+      "title": "اردو",
+      "gridPos": {
+        "x": 18,
+        "y": 16,
+        "w": 6,
+        "h": 6
+      },
+      "options": {
+        "view": "countdown",
+        "language": "ur",
+        "digits": "auto",
+        "reckoning": "islamic-umalqura",
+        "shift": 0,
+        "accent": "red",
+        "moon": true,
+        "gregorian": true,
+        "time": "none",
+        "weekStart": 0,
+        "occasion": "adha"
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      }
+    }
+  ]
+}
