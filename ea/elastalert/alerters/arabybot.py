@@ -74,8 +74,12 @@ class ArabyBotAlerter(Alerter):
             'Authorization': 'Bearer %s' % self.arabybot_send_key
         }
         proxies = {'https': self.arabybot_proxy} if self.arabybot_proxy else None
-        response = requests.post(url, json=payload, headers=headers, proxies=proxies, timeout=self.arabybot_timeout)
+        response = requests.post(url, json=payload, headers=headers, proxies=proxies, timeout=self.arabybot_timeout,
+                                 allow_redirects=False)
         response.raise_for_status()
+        # 202 means that WhatsApp didn't confirm the message in time. It may still arrive, so it must not be sent again.
+        if response.status_code not in (200, 202):
+            raise RequestException('the API did not accept the message (HTTP %s)' % response.status_code, response=response)
 
     def alert(self, matches):
         text = self.create_text(matches)

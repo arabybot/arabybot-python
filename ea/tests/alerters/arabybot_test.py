@@ -82,7 +82,8 @@ def test_arabybot_text(caplog):
             'Authorization': 'Bearer abk_test'
         },
         proxies=None,
-        timeout=10
+        timeout=10,
+        allow_redirects=False
     )
     assert ('elastalert', logging.INFO, "Alert 'Test ArabyBot Rule' sent to ArabyBot") == caplog.record_tuples[0]
 
@@ -164,6 +165,22 @@ def test_arabybot_one_failing_number_does_not_stop_the_others():
     assert mock_post.call_count == 2
     assert 'Error posting ArabyBot alert to 1 of 2 numbers' in str(ea.value)
     assert 'BAD_PHONE' in str(ea.value)
+
+
+def test_arabybot_does_not_follow_a_redirect():
+    alert = make_alerter()
+    with mock.patch('requests.post', return_value=make_response(302, {})):
+        with pytest.raises(EAException) as ea:
+            alert.alert([make_match()])
+    assert 'the API did not accept the message (HTTP 302)' in str(ea.value)
+
+
+def test_arabybot_unconfirmed_message_is_not_sent_again():
+    alert = make_alerter()
+    unconfirmed = make_response(202, {'success': False, 'error_code': 'UNCERTAIN'})
+    with mock.patch('requests.post', return_value=unconfirmed) as mock_post:
+        alert.alert([make_match()])
+    assert mock_post.call_count == 1
 
 
 @pytest.mark.parametrize('error', [RequestsConnectionError('no route to host'), ReadTimeout('timed out')])

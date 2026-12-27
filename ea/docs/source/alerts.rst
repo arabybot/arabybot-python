@@ -416,7 +416,7 @@ The alerter requires the following options:
 
 Optional:
 
-``arabybot_template``: The name of a WhatsApp template that Meta has approved, whose body has one variable, e.g. ``ElastAlert 2 reported: {{1}} Please check it.`` The variable receives the alert text, with its lines joined by ``; `` because WhatsApp allows no line breaks there. By default the alert is sent as an ordinary text.
+``arabybot_template``: The name of a WhatsApp template that Meta has approved, whose body has one variable, e.g. ``ElastAlert 2 reported: {{1}} Please check it.`` The variable receives the alert text, with its lines joined by semicolons because WhatsApp allows no line breaks there. By default the alert is sent as an ordinary text.
 
 ``arabybot_template_language``: The language code of the template. Default: ``en``.
 
