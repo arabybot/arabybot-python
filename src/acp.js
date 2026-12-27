@@ -1,5 +1,7 @@
 // The Agent Client Protocol, version 1, over the standard input and output of a program: one JSON message per line.
 import { spawn } from 'node:child_process'
+import { existsSync } from 'node:fs'
+import { delimiter, join } from 'node:path'
 import { StringDecoder } from 'node:string_decoder'
 
 export const protocolVersion = 1
@@ -12,9 +14,20 @@ export class RpcError extends Error {
   }
 }
 
-// npx and most agents are .cmd files on Windows, and those only start through cmd.exe.
+const windows = process.platform === 'win32'
+
+/** Is there such a program? cmd.exe would only say so in its own words. */
+function known(command, cwd) {
+  const folders = /[\\/]/.test(command) ? [''] : [cwd ?? '', ...(process.env.PATH ?? process.env.Path ?? '').split(delimiter)]
+  const endings = ['', ...(process.env.PATHEXT ?? '.COM;.EXE;.BAT;.CMD').split(';')]
+  return folders.some((folder) => endings.some((ending) => existsSync(join(folder, command + ending))))
+}
+
 function start(command, args, options) {
-  if (process.platform !== 'win32') return spawn(command, args, options)
+  // a group of its own, so that stop() also reaches the program that npx started
+  if (!windows) return spawn(command, args, { ...options, detached: true })
+  // npx and most agents are .cmd files on Windows, and those only start through cmd.exe
+  if (!known(command, options.cwd)) return spawn(command, args, options)
   const quote = (word) => {
     if (/["%\r\n]/.test(word)) throw new Error(`This cannot be passed on Windows: ${word}`)
     return /^[\w@./\\:=-]+$/.test(word) ? word : `"${word}"`
@@ -70,8 +83,11 @@ export class Agent {
   }
 
   stop() {
+    const { pid } = this.#child
     this.#child.stdin.end()
-    this.#child.kill()
+    if (!pid) return
+    if (windows) spawn('taskkill', ['/pid', String(pid), '/T', '/F'], { stdio: 'ignore', windowsHide: true }).on('error', () => {})
+    else try { process.kill(-pid) } catch {} // it has ended already
   }
 
   #send(message) {

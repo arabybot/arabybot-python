@@ -45,7 +45,6 @@ main.narrow { width: min(100%, 720px); margin: 0 auto; padding: 2rem 1rem 4rem; 
 .agents li { display: flex; align-items: center; gap: 1rem; padding: .9rem 0; border-bottom: 1px solid var(--line); }
 .agents li > div { flex: 1; min-width: 0; }
 .agents p { color: var(--quiet); font-size: .9375rem; line-height: 1.5; }
-.agents p span { display: block; }
 .agents code { color: var(--quiet); font-size: .8125rem; }
 input[type="search"], .field input { display: block; width: 100%; min-height: 44px; margin-top: 1rem; padding: 0 .75rem; border: 1px solid var(--line); border-radius: 8px; background: var(--ground); }
 

@@ -190,6 +190,11 @@ const kinds = {
 const usual = { allow_once: /^(?:allow|yes|approve|accept)(?: once)?$/i, allow_always: /^(?:always allow|allow always)$/i, reject_once: /^(?:reject|no|deny|cancel|decline)(?: once)?$/i, reject_always: /^(?:always reject|reject always|always deny|never)$/i }
 const sameWords = (name, kind) => usual[kind]?.test(name.trim()) ?? true
 
+/** Files of the project are named from its folder. */
+function short(path, { root = '' }) {
+  return path.startsWith(root) && /^[\\/]/.test(path.slice(root.length)) ? path.slice(root.length + 1) : path
+}
+
 function title(entry, t) {
   const text = entry.title.replace(/^`([^`]*)`$/, '$1')
   if (entry.tool === 'execute' || text !== entry.title) return el('code', { dir: 'ltr' }, text.replace(/`/g, ''))
@@ -203,7 +208,7 @@ function toolDetails(entry, t) {
   if (command && command !== entry.title.replace(/^`([^`]*)`$/, '$1')) out.push(codeBlock(command, '', t))
   const shown = new Set(entry.content.filter((c) => c.type === 'diff').map((c) => c.path))
   const places = entry.locations.filter(({ path }) => !shown.has(path))
-  if (places.length) out.push(el('ul', { class: 'places', dir: 'ltr' }, places.map(({ path, line: at }) => el('li', {}, el('code', {}, at ? `${path}:${at}` : path)))))
+  if (places.length) out.push(el('ul', { class: 'places', dir: 'ltr' }, places.map(({ path, line: at }) => el('li', {}, el('code', { title: path }, at ? `${short(path, t)}:${at}` : short(path, t))))))
   for (const part of entry.content) {
     if (part.type === 'diff') out.push(changes(part, t))
     else if (part.type === 'content' && part.content.type === 'text') { const box = el('div', { class: 'text' }); markdown(box, part.content.text, t, 'ltr'); out.push(box) }
@@ -227,7 +232,7 @@ function changes({ path, oldText, newText }, t) {
   const rows = diff(oldText ?? '', newText ?? '').map((row) => (row.type === 'gap'
     ? el('div', { class: 'gap', dir: t.direction }, t.gap(row.count))
     : el('div', { class: row.type }, el('span', { class: 'n' }, String(row.after ?? row.before)), el('code', free ? { dir: directionOf(row.text) ?? 'ltr' } : {}, free && directionOf(row.text) === 'rtl' ? plain(row.text, 'rtl') : row.text || ' '))))
-  return el('div', { class: 'diff', dir: 'ltr' }, el('div', { class: 'code-head' }, el('span', {}, path), oldText === null || oldText === undefined ? el('span', { dir: t.direction }, t.newFile) : null), el('div', { class: 'rows', tabindex: '0' }, el('div', {}, rows)))
+  return el('div', { class: 'diff', dir: 'ltr' }, el('div', { class: 'code-head' }, el('span', { title: path }, short(path, t)), oldText === null || oldText === undefined ? el('span', { dir: t.direction }, t.newFile) : null), el('div', { class: 'rows', tabindex: '0' }, el('div', {}, rows)))
 }
 
 // --- questions

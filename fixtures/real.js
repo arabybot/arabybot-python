@@ -37,7 +37,7 @@ for (const id of process.argv.slice(2)) {
   if (status === 'ready') {
     chat.prompt({ text: 'السلام عليكم' })
     await until(() => !chat.state.busy, 60000)
-    console.log(JSON.stringify(entries).slice(0, 1500))
+    console.log(`after a message: ${chat.state.status}`, JSON.stringify(chat.state.problem), JSON.stringify(entries).slice(0, 1500))
   }
   chat.leave()
   await new Promise((resolve) => setTimeout(resolve, 1000))

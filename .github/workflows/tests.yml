@@ -23,7 +23,7 @@ jobs:
           mkdir -p out; F="out/${{ matrix.os }}-${{ matrix.node }}"
           { npm test; echo "exit $?"; } > "$F-latest-test.txt" 2>&1 || true
           mkdir "$RUNNER_TEMP/t"; T=$(npm pack --silent); npm install -g "./$T" > /dev/null 2>&1; rtl-agent-chat --version >> "$F-latest-test.txt" 2>&1 || true
-          { timeout 600 node fixtures/real.js claude-acp codex-acp gemini fast-agent github-copilot-cli qwen-code; echo "exit $?"; } > "$F-latest-real.txt" 2>&1 || true
+          { node fixtures/real.js claude-acp codex-acp gemini fast-agent github-copilot-cli qwen-code; echo "exit $?"; } > "$F-latest-real.txt" 2>&1 || true
       - uses: actions/upload-artifact@v4
         with: {name: 'o-${{ matrix.os }}-${{ matrix.node }}', path: out}
   report:

@@ -78,7 +78,9 @@ const actions = {
     session.stopped = false
     const say = (update) => out({ method: 'session/update', params: { sessionId, update } })
     const text = prompt.map((block) => block.text ?? `[${block.mimeType}]`).join(' ')
-    if (text.startsWith('echo ')) {
+    if (text === 'pid') {
+      say({ sessionUpdate: 'agent_message_chunk', content: { type: 'text', text: String(process.pid) } })
+    } else if (text.startsWith('echo ')) {
       say({ sessionUpdate: 'agent_message_chunk', content: { type: 'text', text: text.slice(5) } })
     } else if (text === 'fail') {
       throw { code: -32603, message: 'Internal error', data: { details: 'The model is not available' } }
@@ -140,4 +142,5 @@ createInterface({ input: process.stdin }).on('line', async (line) => {
   } catch (problem) {
     out({ id, error: { code: problem.code ?? -32603, message: problem.message, data: problem.data } })
   }
-}).on('close', () => process.exit())
+}).on('close', () => { if (!process.env.STUBBORN) process.exit() })
+if (process.env.STUBBORN) setInterval(() => {}, 1000)

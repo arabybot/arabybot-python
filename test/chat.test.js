@@ -139,6 +139,25 @@ test('signing in, before the first conversation and in the middle of one', async
   await page.until(({ state }) => state.status === 'ready')
   await page.act('prompt', { text: 'login' })
   await page.until(({ state }) => state.status === 'login')
+  // the message that could not be sent goes out after the sign-in
+  await page.act('login', { method: 'web' })
+  await page.until(({ entries }) => entries[0]?.blocks[0].text === 'login')
+})
+
+test('leaving ends the agent, also behind another program and when it does not want to', async (t) => {
+  const { args } = agent()
+  const shell = process.platform === 'win32' ? { command: 'cmd', args: ['/c', process.execPath, ...args] } : { command: 'sh', args: ['-c', `"${process.execPath}" "${args[0]}"; true`] }
+  const page = await ready(t, [{ ...agent({ STUBBORN: '1' }), ...shell }])
+  await page.act('prompt', { text: 'pid' })
+  await page.until(answered)
+  const pid = Number(page.entries.at(-1).blocks[0].text)
+  process.kill(pid, 0)
+  await page.act('leave')
+  for (let i = 0; ; i++) {
+    try { process.kill(pid, 0) } catch { break }
+    assert.ok(i < 60, 'still running')
+    await new Promise((resolve) => setTimeout(resolve, 100))
+  }
 })
 
 test('what goes wrong is told', async (t) => {

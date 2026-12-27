@@ -59,4 +59,4 @@ if (options.open) {
       : ['xdg-open', [address]]
   spawn(command, args, { stdio: 'ignore', detached: true }).on('error', () => {}).unref()
 }
-for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => { close(); process.exit() })
+for (const signal of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(signal, () => { close(); process.exit() })

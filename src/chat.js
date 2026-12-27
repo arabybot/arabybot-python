@@ -11,6 +11,7 @@ export class Chat {
   #ask = 0
   #loading = false
   #turn = 0
+  #unsent = null
 
   constructor({ folder, version, agents, publish }) {
     this.version = version
@@ -52,13 +53,14 @@ export class Chat {
     if (!chosen) throw new Error('unknown agent')
     this.leave()
     this.#set({ status: 'starting', agent: { name: chosen.name, command: [chosen.command, ...chosen.args].join(' ') }, problem: null })
-    const agent = new Agent({ command: chosen.command, args: chosen.args, env: chosen.env, cwd: this.state.folder }, {
+    let agent = null
+    const handlers = {
       request: (method, params) => this.#request(method, params),
       notification: (method, params) => { if (method === 'session/update' && this.#agent === agent) this.#update(params) },
       exit: (how) => { if (this.#agent === agent) this.#stopped(how) },
-    })
-    this.#agent = agent
+    }
     try {
+      agent = this.#agent = new Agent({ command: chosen.command, args: chosen.args, env: chosen.env, cwd: this.state.folder }, handlers)
       const about = await agent.request('initialize', {
         protocolVersion,
         clientCapabilities: {
@@ -99,6 +101,8 @@ export class Chat {
     try {
       await this.#agent.request('authenticate', { methodId: method })
       await this.open()
+      const unsent = this.#unsent
+      if (unsent && this.state.status === 'ready') this.prompt(unsent)
     } catch (error) {
       if (error.code !== 'stopped') this.#set({ status: 'login', problem: { kind: 'login', message: describe(error) } })
     }
@@ -111,6 +115,7 @@ export class Chat {
     const pictures = this.state.can.images ? images.map(({ mimeType, data }) => ({ type: 'image', mimeType, data })) : []
     const blocks = [...(text.trim() ? [{ type: 'text', text }] : []), ...pictures]
     this.#turn++
+    this.#unsent = null
     this.#add({ kind: 'user', blocks })
     this.#set({ busy: true })
     try {
@@ -118,8 +123,10 @@ export class Chat {
       if (this.#session === session && stopReason !== 'end_turn') this.#add({ kind: 'end', reason: stopReason })
     } catch (error) {
       if (this.#session !== session || error.code === 'stopped') return
-      if (error.code === authRequired) this.#set({ status: 'login', problem: null })
-      else this.#add({ kind: 'problem', message: describe(error) })
+      if (error.code === authRequired) {
+        this.#unsent = { text, images } // it goes out after the sign-in
+        this.#set({ status: 'login', problem: null })
+      } else this.#add({ kind: 'problem', message: describe(error) })
     } finally {
       if (this.#session === session) this.#set({ busy: false })
     }
@@ -176,6 +183,7 @@ export class Chat {
   leave() {
     const agent = this.#agent
     this.#agent = null
+    this.#unsent = null
     this.#clear()
     agent?.stop()
     this.#set({ status: 'choose', agent: null, can: {}, login: [], problem: null })

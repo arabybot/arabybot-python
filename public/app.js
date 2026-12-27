@@ -1,5 +1,5 @@
 import { directionOf } from './direction.js'
-import { el, icon, line, show } from './view.js'
+import { el, icon, line, markdown, show } from './view.js'
 import { languages, words } from './words.js'
 
 const stored = localStorage.getItem('language')
@@ -24,7 +24,7 @@ async function act(action, given = {}) {
 const button = (name, sign, onclick, more = {}) => el('button', { type: 'button', class: 'icon', title: name, 'aria-label': name, onclick, ...more }, icon(sign))
 
 function draw() {
-  t = Object.assign(words[language], { direction: language === 'ar' ? 'rtl' : 'ltr' })
+  t = Object.assign(words[language], { direction: language === 'ar' ? 'rtl' : 'ltr', root: state.folder })
   document.documentElement.lang = language
   document.documentElement.dir = t.direction
   const screen = lost ? lostScreen() : { choose: chooseScreen, starting: waitScreen, loading: waitScreen, login: loginScreen, ready: chatScreen }[state.status]?.()
@@ -60,14 +60,16 @@ function chooseScreen() {
       el('button', { type: 'button', onclick: () => act('start', { id: agent.id }) }, t.start, el('span', { class: 'hidden' }, ` ${agent.name}`)))) : [el('li', {}, t.nothing)]))
   }
   fill()
-  return [el('main', { class: 'narrow' }, problem(), el('h1', {}, t.choose), el('p', { class: 'quiet' }, t.chooseMore), el('p', { class: 'quiet' }, `${t.folder}: `, el('code', { dir: 'ltr' }, state.folder)),
+  return [el('main', { class: 'narrow' }, problem(), el('h1', {}, t.choose), el('p', { class: 'quiet' }, t.chooseMore), el('p', { class: 'quiet' }, t.folder, el('code', { dir: 'ltr' }, state.folder)),
     state.agents.length > 6 && el('input', { type: 'search', placeholder: t.search, 'aria-label': t.search, oninput: (event) => fill(event.target.value) }), list)]
 }
+
+const about = (text) => { const host = el('div', { class: 'quiet' }); markdown(host, text, t); return host }
 
 const waitScreen = () => [el('main', { class: 'narrow wait', 'aria-live': 'polite' }, el('p', {}, line(state.status === 'loading' ? t.loading : t.starting(state.agent?.name ?? ''), t.direction)), state.status === 'starting' && state.agent && el('code', { dir: 'ltr' }, state.agent.command), el('button', { type: 'button', onclick: () => act('leave') }, t.stop))]
 
 const loginScreen = () => [el('main', { class: 'narrow' }, problem(), el('h1', {}, line(t.login(state.agent.name), t.direction)), el('p', { class: 'quiet' }, state.login.length ? t.loginMore : t.loginSelf),
-  el('ul', { class: 'agents' }, state.login.map((method) => el('li', {}, el('div', {}, el('strong', {}, line(method.name)), method.description && el('p', {}, line(method.description))), el('button', { type: 'button', onclick: () => act('login', { method: method.id }) }, t.start)))),
+  el('ul', { class: 'agents' }, state.login.map((method) => el('li', {}, el('div', {}, el('strong', {}, line(method.name)), method.description && about(method.description)), el('button', { type: 'button', onclick: () => act('login', { method: method.id }) }, t.start)))),
   el('div', { class: 'buttons' }, el('button', { type: 'button', onclick: () => act('open').catch(() => {}) }, t.again), el('button', { type: 'button', onclick: () => act('leave') }, t.back)))]
 
 // --- the conversation
