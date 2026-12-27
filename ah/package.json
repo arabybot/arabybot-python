@@ -5,7 +5,7 @@
   "keywords": ["strapi", "strapi-plugin", "widget", "homepage", "domain", "domain-expiry", "domain-monitoring", "rdap", "whois"],
   "homepage": "https://github.com/arabyhost/strapi-plugin-domain-expiry#readme",
   "repository": { "type": "git", "url": "git+https://github.com/arabyhost/strapi-plugin-domain-expiry.git" },
-  "bugs": "https://github.com/arabyhost/strapi-plugin-domain-expiry/issues",
+  "bugs": { "url": "https://github.com/arabyhost/strapi-plugin-domain-expiry/issues" },
   "author": "ArabyHost <support@arabyhost.com> (https://arabyhost.com)",
   "license": "MIT",
   "type": "commonjs",
@@ -38,6 +38,11 @@
     "react-dom": "^17.0.0 || ^18.0.0",
     "react-intl": "^6.0.0",
     "styled-components": "^6.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@strapi/design-system": { "optional": true },
+    "@strapi/icons": { "optional": true },
+    "react-intl": { "optional": true }
   },
   "devDependencies": {
     "@strapi/sdk-plugin": "^6.1.1",

@@ -1,7 +1,7 @@
-import { forwardRef, useState } from 'react';
+import { forwardRef, useEffect, useState } from 'react';
 import { Field, Flex, Link, Textarea, Typography } from '@strapi/design-system';
 import { ExternalLink } from '@strapi/icons';
-import { useField } from '@strapi/strapi/admin';
+import { useField, useForm } from '@strapi/strapi/admin';
 import { useIntl } from 'react-intl';
 
 import { read, write } from '../link.js';
@@ -26,6 +26,11 @@ const Input = forwardRef(({ attribute, disabled, hint, label, labelAction, name,
   const { number, message } = typed.value === saved ? typed : read(saved);
   const { problem, region } = write({ number, message }, country);
 
+  // What Strapi said about the link when it last looked at the entry. It no longer holds once the link changes.
+  const errors = useForm('WhatsAppLinkInput', form => form.errors);
+  const [judged, setJudged] = useState(saved);
+  useEffect(() => setJudged(saved), [errors]);
+
   const change = part => {
     const next = { number, message, ...part };
     const { value } = write(next, country);
@@ -39,7 +44,7 @@ const Input = forwardRef(({ attribute, disabled, hint, label, labelAction, name,
 
   return (
     <Flex direction="column" alignItems="stretch" gap={3}>
-      <Field.Root id={name} name={name} hint={hint} error={wrong || field.error} required={required}>
+      <Field.Root id={name} name={name} hint={hint} error={wrong || (judged === saved ? field.error : undefined)} required={required}>
         <Field.Label action={labelAction}>{label}</Field.Label>
         <Field.Input
           ref={ref}

@@ -54,8 +54,8 @@ if (!V.startsWith('5.0.')) {
   });
   await step('widget', async () => {
     await page.goto(B); await page.locator('table').getByText('wikipedia.org').first().waitFor({ timeout: 30000 });
-    await page.waitForTimeout(1500); await shot('home-dates'); say(true, 'homepage box with dates');
-    await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(800); await shot('home-phone'); await page.setViewportSize({ width: 1360, height: 860 });
+    await page.waitForTimeout(1500); const box = page.getByText('Domain expiry', { exact: true }).last(); await box.scrollIntoViewIfNeeded(); await page.mouse.move(700, 500); await page.mouse.wheel(0, 900); await page.waitForTimeout(700); await shot('home-dates'); say(true, 'homepage box with dates');
+    await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(800); await page.locator('table').getByText('wikipedia.org').first().scrollIntoViewIfNeeded(); await page.mouse.move(200, 500); await page.mouse.wheel(0, 300); await page.waitForTimeout(500); await shot('home-phone'); await page.setViewportSize({ width: 1360, height: 860 });
   });
   await step('guard', async () => {
     const seen = [];
@@ -80,7 +80,7 @@ await step('field', async () => {
   say(await number().inputValue() === '0100 123 4567', 'the number stays as typed');
   await page.locator('input[name="abroad"]').fill('050 123 4567'); await page.getByText('Start the number with +').waitFor(); say(true, 'no country: asks for +');
   await page.locator('input[name="abroad"]').fill('+971 50 123 4567');
-  await page.waitForTimeout(400); await shot('field');
+  await page.waitForTimeout(400); say(await page.getByText('does not match the regex').count() === 0, 'the old refusal is gone after the correction'); await shot('field');
   await page.getByRole('button', { name: 'Publish', exact: true }).click();
   await page.waitForURL(u => !u.pathname.endsWith('/create')); await page.waitForTimeout(2500);
   await shot('field-published');
@@ -91,12 +91,12 @@ await step('field', async () => {
   await number().fill(''); await page.waitForTimeout(300); say(await page.getByRole('link', { name: 'Open the chat' }).count() === 1, 'number removed');
 });
 await step('api refuses', async () => {
-  const send = async chat => { const r = await context.request.post('http://127.0.0.1:1337/content-manager/collection-types/api::contact.contact', { headers: { Authorization: token }, data: { name: 'x', chat } }); return r.status() + ' ' + (await r.text()).slice(0, 160); };
+  const send = async chat => { const r = await context.request.post('http://127.0.0.1:1337/content-manager/collection-types/api::contact.contact/actions/publish', { headers: { Authorization: token }, data: { name: 'x', chat } }); return r.status() + ' ' + (await r.text()).slice(0, 160); };
   const bad = await send('javascript:alert(1)'), good = await send('https://wa.me/201001234567');
   say(bad.startsWith('400') && /^20[01]/.test(good), 'the server refuses anything but a chat link', bad + ' | ' + good.slice(0, 40));
 });
 await step('builder', async () => {
-  await page.goto(B + '/plugins/content-type-builder'); await page.waitForTimeout(3000); await shot('ctb');
+  await page.goto(B + '/plugins/content-type-builder'); await page.waitForTimeout(3000); const skip = page.getByRole('button', { name: 'Skip', exact: true }); if (await skip.count()) { await skip.first().click(); await page.waitForTimeout(600); } await shot('ctb');
   const make = page.getByRole('button', { name: /create new collection type/i }).first();
   if (await make.count()) await make.click(); else { await page.getByRole('button', { name: /collection type/i }).first().click(); }
   await page.locator('input[name=displayName]').fill('Card');
@@ -115,14 +115,17 @@ await step('builder', async () => {
   say(made.customField === 'plugin::whatsapp-link.link' && made.options?.country === 'EG' && !made.regex, 'made in the Content-Type Builder', JSON.stringify(made));
   const kept = JSON.parse(fs.readFileSync('src/api/contact/content-types/contact/schema.json')).attributes.chat; say(!kept.regex, 'our pattern is not written into the project', JSON.stringify(kept));
 });
+const speak = async language => { const r = await context.request.put('http://127.0.0.1:1337/admin/users/me', { headers: { Authorization: token }, data: { preferedLanguage: language } }); if (!r.ok()) say(false, 'language', r.status() + ' ' + (await r.text()).slice(0, 200)); };
 await step('arabic', async () => {
+  await speak('ar');
   await page.goto(B); await page.evaluate(() => { localStorage.setItem('strapi-admin-language', JSON.stringify('ar')); document.cookie = 'strapi-admin-language=ar; path=/'; });
   await page.goto(entry); await number().waitFor(); await page.locator('input[name=name]').fill('شموع النيل'); await number().fill('٠١٠٠ ١٢٣ ٤٥٦٧'); await message().fill('مرحبًا، أود الاستفسار عن مواعيد العمل');
   await page.waitForTimeout(800); await shot('field-ar'); await number().fill('0100'); await page.waitForTimeout(500); await shot('field-ar-wrong');
-  if (!V.startsWith('5.0.')) { await page.goto(B + '/settings/domain-expiry'); await page.locator('textarea[name=names]').waitFor(); await page.waitForTimeout(2500); await shot('settings-ar'); await page.goto(B); await page.waitForTimeout(4000); await shot('home-ar'); }
+  if (!V.startsWith('5.0.')) { await page.goto(B + '/settings/domain-expiry'); await page.locator('textarea[name=names]').waitFor(); await page.waitForTimeout(2500); await shot('settings-ar'); await page.goto(B); await page.waitForTimeout(4000); await page.locator('table').getByText('wikipedia.org').first().scrollIntoViewIfNeeded(); await page.mouse.move(700, 500); await page.mouse.wheel(0, 900); await page.waitForTimeout(700); await shot('home-ar'); }
   say(true, 'Arabic pictures');
 });
 await step('dark', async () => {
+  await speak('en');
   await page.evaluate(() => { localStorage.setItem('strapi-admin-language', JSON.stringify('en')); localStorage.setItem('STRAPI_THEME', 'dark'); document.cookie = 'strapi-admin-language=en; path=/'; });
   await page.goto(entry); await number().waitFor(); await number().fill('0100 123 4567'); await page.waitForTimeout(800); await shot('field-dark');
   if (!V.startsWith('5.0.')) { await page.goto(B + '/settings/domain-expiry'); await page.locator('textarea[name=names]').waitFor(); await page.waitForTimeout(2500); await shot('settings-dark'); }
