@@ -1,0 +1,59 @@
+470 Amiri.ttf
+307592 Noto.ttf
+469 Plex.ttf
+-- dompdf
+-- mpdf_auto
+mpdf_auto mpdf/mpdf v8.3.2
+-- mpdf_dejavu
+mpdf_dejavu mpdf/mpdf v8.3.2
+-- mpdf_amiri
+mpdf_amiri mpdf/mpdf v8.3.2
+PHP Fatal error:  Uncaught Mpdf\Exception\FontException: Not a TrueType font: version=171720568) in /home/runner/work/arabybot-python/arabybot-python/vendor/mpdf/mpdf/src/TTFontFile.php:276
+Stack trace:
+  thrown in /home/runner/work/arabybot-python/arabybot-python/vendor/mpdf/mpdf/src/TTFontFile.php on line 276
+-- mpdf_plex
+mpdf_plex mpdf/mpdf v8.3.2
+PHP Fatal error:  Uncaught Mpdf\Exception\FontException: Not a TrueType font: version=171720568) in /home/runner/work/arabybot-python/arabybot-python/vendor/mpdf/mpdf/src/TTFontFile.php:276
+Stack trace:
+  thrown in /home/runner/work/arabybot-python/arabybot-python/vendor/mpdf/mpdf/src/TTFontFile.php on line 276
+-- mpdf_noto
+mpdf_noto mpdf/mpdf v8.3.2
+PHP Fatal error:  Uncaught Mpdf\Exception\FontException: GPOS Lookup Type 5, Format 3 not supported (ttfontsuni.php). in /home/runner/work/arabybot-python/arabybot-python/vendor/mpdf/mpdf/src/TTFontFile.php:1794
+Stack trace:
+  thrown in /home/runner/work/arabybot-python/arabybot-python/vendor/mpdf/mpdf/src/TTFontFile.php on line 1794
+-- tcpdf
+tcpdf tecnickcom/tcpdf 7.1.3
+TCPDF class
+PHP Fatal error:  Uncaught Com\Tecnick\Pdf\Font\Exception: unable to read file: helvetica.json in /home/runner/work/arabybot-python/arabybot-python/vendor/tecnickcom/tc-lib-pdf-font/src/Load.php:385
+Stack trace:
+
+-- tcpdf_dejavu
+tcpdf_dejavu tecnickcom/tcpdf 7.1.3
+TCPDF class
+PHP Fatal error:  Uncaught Com\Tecnick\Pdf\Font\Exception: unable to read file: helvetica.json in /home/runner/work/arabybot-python/arabybot-python/vendor/tecnickcom/tc-lib-pdf-font/src/Load.php:385
+Stack trace:
+
+-- arphp_gd
+arphp_gd khaled.alshamaa/ar-php v7.5.0
+go-fpdf not a TrueType font: codeType=171720568
+ 
+go-fpdf_rtl not a TrueType font: codeType=171720568
+ 
+openpdf0 ERR org.openpdf.text.DocumentException: ../Amiri.ttf is not a valid TTF or OTF file.
+openpdf1 ERR org.openpdf.text.DocumentException: ../Amiri.ttf is not a valid TTF or OTF file.
+openpdf2 ERR org.openpdf.text.DocumentException: ../Amiri.ttf is not a valid TTF or OTF file.
+itext ERR com.itextpdf.io.exceptions.IOException: ../Amiri.ttf is not a valid ttf or otf file.
+t.sh: line 6: cd: cs: No such file or directory
+cp: cannot stat '../Program.cs.keep': No such file or directory
+package 'SkiaSharp' version '4.159.0'
+package 'SkiaSharp.NativeAssets.Linux.NoDependencies' version '4.159.0'
+package 'SkiaSharp.HarfBuzz' version '4.159.0'
+package 'HarfBuzzSharp.NativeAssets.Linux' version '15.0.0.100'
+package 'QuestPDF' version '2026.9.2'
+package 'SixLabors.ImageSharp.Drawing' version '3.1.3'
+Hello, World!
+Syntax Error: Document stream is empty
+Syntax Error: Document stream is empty
+Syntax Error: Document stream is empty
+Syntax Error: Document stream is empty
+arphp_gd.png dompdf.pdf dompdf.png itext.pdf mpdf_auto.pdf mpdf_auto.png mpdf_dejavu.pdf mpdf_dejavu.png openpdf.pdf openpdf_layout.pdf openpdf_rtl.pdf 
