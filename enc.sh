@@ -1,0 +1,8 @@
+M="docker exec -i db mariadb -uroot -ptest --default-character-set=utf8mb4"
+echo "== 1 latin1 column gets Arabic"; $M old_site -e "SET sql_mode=''; INSERT INTO latin_table(title) VALUES('مرحبا'); SELECT id,title,HEX(title) FROM latin_table" 2>&1
+echo "== strict mode"; $M old_site -e "INSERT INTO latin_table(title) VALUES('مرحبا')" 2>&1
+echo "== 2 convert, then insert"; $M old_site -e "ALTER TABLE latin_table CONVERT TO CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; INSERT INTO latin_table(title) VALUES('مرحبا'); SELECT id,title FROM latin_table" 2>&1
+echo "== 3 double encoded"; $M old_site -e "INSERT INTO mixed_table(title) VALUES(CONVERT(CAST(CONVERT('مرحبا بكم' USING utf8mb4) AS BINARY) USING latin1)); SELECT id,title FROM mixed_table; SELECT id, CONVERT(CAST(CONVERT(title USING latin1) AS BINARY) USING utf8mb4) AS fixed FROM mixed_table; UPDATE mixed_table SET title = CONVERT(CAST(CONVERT(title USING latin1) AS BINARY) USING utf8mb4); SELECT * FROM mixed_table; UPDATE mixed_table SET title = CONVERT(CAST(CONVERT(title USING latin1) AS BINARY) USING utf8mb4); SELECT * FROM mixed_table" 2>&1
+echo "== 4 like"; $M shop -e "SELECT name FROM products WHERE name LIKE '%قهوة%'; SELECT name FROM customers WHERE name LIKE '%محمود%'" 2>&1
+echo "== 5 alter database only"; $M -e "CREATE DATABASE lat CHARACTER SET latin1; CREATE TABLE lat.a(t varchar(20)); ALTER DATABASE lat CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci; SHOW CREATE TABLE lat.a\G" 2>&1
+echo "== 6 hamza"; $M shop -e "SELECT 'أحمد'='احمد' COLLATE utf8mb4_unicode_ci AS hamza_unicode, 'أحمد'='احمد' COLLATE utf8mb4_general_ci AS hamza_general, 'مَرحبا'='مرحبا' COLLATE utf8mb4_unicode_ci AS tashkeel, 'مدرسة'='مدرسه' COLLATE utf8mb4_unicode_ci AS taa" 2>&1
