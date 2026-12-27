@@ -1,0 +1,103 @@
+431116 Amiri.ttf
+307592 Noto.ttf
+235924 Plex.ttf
+Python 3.14.4
+hint: See above for details.
+libfribidi0:amd64 1.0.16-5
+libharfbuzz0b:amd64 12.3.2-2
+/usr/lib/x86_64-linux-gnu/libfribidi.so.0
+/usr/lib/x86_64-linux-gnu/libfribidi.so.0.4.0
+pillow_nofribidi 13.0.0
+pillow_nofribidi raqm False fribidi None None
+-- pillow
+pillow 13.0.0
+pillow raqm True fribidi 1.0.16 0.11.0
+-- pillow_basic
+pillow_basic 13.0.0
+pillow_basic raqm True fribidi 1.0.16 0.11.0
+-- opencv
+opencv 5.1.0.95
+-- opencv_ttf
+['FontFace', 'FontFace_setBuiltinFont', 'UMat_context', 'contourArea', 'drawContours', 'findContours', 'findContoursLinkRuns', 'getFontScaleFromHeight', 'isContourConvex', 'ocl_OpenCLExecutionContext']
+-- pygame
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+pygame-ce 2.5.9 (SDL 2.32.10, Python 3.14.4)
+pygame 2.5.9
+-- pygame_dir
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+pygame-ce 2.5.9 (SDL 2.32.10, Python 3.14.4)
+pygame_dir 2.5.9
+-- pycairo
+pycairo 1.29.2
+-- skia
+Unable to revert mtime: /usr/share/fonts/truetype/lato
+Unable to revert mtime: /usr/share/fonts/truetype/liberation
+Unable to revert mtime: /usr/share/fonts/truetype/noto
+skia 144.1
+-- matplotlib
+Unable to revert mtime: /usr/share/fonts/truetype/lato
+Unable to revert mtime: /usr/share/fonts/truetype/liberation
+Unable to revert mtime: /usr/share/fonts/truetype/noto
+matplotlib 3.11.2
+-- plotly
+plotly 7.3.0
+plotly 1.5.2
+-- altair
+  File "/home/runner/work/arabybot-python/arabybot-python/c.py", line 25, in <module>
+    import altair as a,pandas as pd; v('altair'); v('vl-convert-python'); a.Chart(pd.DataFrame({'t':[T]})).mark_text(fontSize=40,font='Amiri').encode(text='t').properties(width=900,height=90).save(out+'.png')
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'pandas'
+-- bokeh
+ERROR:bokeh.core.validation.check:E-1001 (BAD_COLUMN_NAME): Glyph refers to nonexistent column name. This could either be due to a misspelling or typo, or due to an expected column being missing. : text_font='Amiri' [no close matches] {renderer: GlyphRenderer(
+bokeh 3.10.2
+-- wordcloud
+wordcloud 1.9.6
+-- pymupdf_text
+pymupdf_text 2.3
+-- pymupdf_html
+-- fpdf2
+fpdf2 2.9.0
+-- fpdf2_plain
+-- reportlab
+reportlab 5.2.0
+-- weasyprint
+weasyprint 70.0
+-- xhtml2pdf
+xhtml2pdf 0.2.29
+-- borb
+borb 3.1.0
+['ByFont', 'ByFontColor', 'ByFontSize', 'CompositeFont', 'Font', 'GoogleTrueTypeFont', 'HorizontalBreak', 'MapOfTheContiguousUnitedStatesOfAmerica', 'SimpleFont', 'Standard14Fonts', 'TableOfContents', 'TrueTypeFont']
+-- pyside
+pyside 6.12.1
+bokeh.png
+borb.pdf
+borb.png
+fpdf2.pdf
+fpdf2.png
+fpdf2_plain.pdf
+fpdf2_plain.png
+matplotlib.png
+opencv.png
+opencv_ttf.png
+pillow.png
+pillow_basic.png
+pillow_nofribidi.png
+plotly.png
+pycairo.png
+pygame.png
+pygame_dir.png
+pymupdf_html.pdf
+pymupdf_html.png
+pymupdf_text.pdf
+pymupdf_text.png
+pyside.png
+reportlab.pdf
+reportlab.png
+skia.png
+weasyprint.pdf
+weasyprint.png
+wordcloud.png
+xhtml2pdf.pdf
+xhtml2pdf.png
