@@ -1,0 +1,88 @@
+OK   node18  # duration_ms 303.277394
+OK   node20  # duration_ms 291.972801
+OK   node22  # duration_ms 268.498803
+OK   node24  ℹ duration_ms 400.559902
+OK   php7.4  23 checks, 0 failed
+OK   php8.1  23 checks, 0 failed
+OK   php8.5  23 checks, 0 failed
+OK   phpserver  ok: no token
+OK   browser  browser: 3 pages, all as expected
+OK   worker  ok: elsewhere
+OK   cap  ok: the PHP file with the same server
+Unable to find image 'valkey/valkey:9-alpine' locally
+9-alpine: Pulling from valkey/valkey
+9d5a4fee7de9: Pulling fs layer
+9ee8d38cb91d: Pulling fs layer
+cd29c206750d: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+da0a1c98e295: Pulling fs layer
+dc8080417ff8: Pulling fs layer
+03c6b30fa604: Pulling fs layer
+4f4fb700ef54: Already exists
+9d5a4fee7de9: Download complete
+03c6b30fa604: Download complete
+da0a1c98e295: Download complete
+dc8080417ff8: Download complete
+9ee8d38cb91d: Download complete
+cd29c206750d: Download complete
+da0a1c98e295: Pull complete
+dc8080417ff8: Pull complete
+9ee8d38cb91d: Pull complete
+4f4fb700ef54: Pull complete
+9d5a4fee7de9: Pull complete
+03c6b30fa604: Pull complete
+cd29c206750d: Pull complete
+Digest: sha256:63acba13b60aa26caba528dd1db935fc635607daf043cd49f76162187059784c
+Status: Downloaded newer image for valkey/valkey:9-alpine
+Unable to find image 'tiago2/cap:4' locally
+4: Pulling from tiago2/cap
+796e63784a20: Pulling fs layer
+40748add9f4f: Pulling fs layer
+c12acd0b4623: Pulling fs layer
+6ec57f1a7e9a: Pulling fs layer
+808572366593: Pulling fs layer
+b0cf9eff56df: Pulling fs layer
+d9c43d9b7824: Pulling fs layer
+4933cfa62e21: Pulling fs layer
+4ccbd579b597: Pulling fs layer
+c55a03501639: Pulling fs layer
+72ceb4dbf408: Pulling fs layer
+048db937f412: Pulling fs layer
+a4fec2011f60: Pulling fs layer
+cbabfaa5e420: Pulling fs layer
+b0cf9eff56df: Download complete
+4ccbd579b597: Download complete
+048db937f412: Download complete
+cbabfaa5e420: Download complete
+40748add9f4f: Download complete
+6ec57f1a7e9a: Download complete
+d9c43d9b7824: Download complete
+a4fec2011f60: Download complete
+4933cfa62e21: Download complete
+c12acd0b4623: Download complete
+72ceb4dbf408: Download complete
+796e63784a20: Download complete
+7e1038586382: Download complete
+c55a03501639: Download complete
+808572366593: Download complete
+40748add9f4f: Pull complete
+6ec57f1a7e9a: Pull complete
+c12acd0b4623: Pull complete
+d9c43d9b7824: Pull complete
+808572366593: Pull complete
+b0cf9eff56df: Pull complete
+4ccbd579b597: Pull complete
+048db937f412: Pull complete
+4933cfa62e21: Pull complete
+c55a03501639: Pull complete
+cbabfaa5e420: Pull complete
+a4fec2011f60: Pull complete
+72ceb4dbf408: Pull complete
+796e63784a20: Pull complete
+Digest: sha256:5d805b6aefe067d12e010424e4fa2fb9642f5c6bd3821a43b246be88fe63188d
+Status: Downloaded newer image for tiago2/cap:4
+ok: one press, the number arrives, Arabic and English
+ok: a token is good once
+ok: refused by the server, no number, the button works again
+ok: the PHP file with the same server
+done

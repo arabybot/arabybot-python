@@ -1,0 +1,5 @@
+
+> whatsapp-link-guard@1.0.0 test:browser
+> node test/browser.mjs
+
+browser: 3 pages, all as expected

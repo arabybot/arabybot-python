@@ -1,0 +1,60 @@
+TAP version 13
+# Subtest: the link: digits only, text encoded, Arabic digits and 00 understood
+ok 1 - the link: digits only, text encoded, Arabic digits and 00 understood
+  ---
+  duration_ms: 2.209665
+  ...
+# Subtest: an accepted visitor gets the number, and the service got the token
+ok 2 - an accepted visitor gets the number, and the service got the token
+  ---
+  duration_ms: 24.657207
+  ...
+# Subtest: a plain form without any script is redirected to WhatsApp
+ok 3 - a plain form without any script is redirected to WhatsApp
+  ---
+  duration_ms: 2.305605
+  ...
+# Subtest: nobody else gets it
+ok 4 - nobody else gets it
+  ---
+  duration_ms: 6.653472
+  ...
+# Subtest: a broken body and a silent service are answered, not thrown
+ok 5 - a broken body and a silent service are answered, not thrown
+  ---
+  duration_ms: 1.251252
+  ...
+# Subtest: several numbers
+ok 6 - several numbers
+  ---
+  duration_ms: 1.590727
+  ...
+# Subtest: Cap is asked at its own address, in JSON
+ok 7 - Cap is asked at its own address, in JSON
+  ---
+  duration_ms: 2.243659
+  ...
+# Subtest: wrong settings are found when the program starts
+ok 8 - wrong settings are found when the program starts
+  ---
+  duration_ms: 0.31551
+  ...
+# Subtest: the visitor address is sent only when asked for
+ok 9 - the visitor address is sent only when asked for
+  ---
+  duration_ms: 1.065103
+  ...
+# Subtest: the real services
+ok 10 - the real services
+  ---
+  duration_ms: 192.453227
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 291.972801

@@ -1,0 +1,18 @@
+✔ the link: digits only, text encoded, Arabic digits and 00 understood (2.063972ms)
+✔ an accepted visitor gets the number, and the service got the token (29.191834ms)
+✔ a plain form without any script is redirected to WhatsApp (1.842428ms)
+✔ nobody else gets it (4.242429ms)
+✔ a broken body and a silent service are answered, not thrown (0.696263ms)
+✔ several numbers (1.456455ms)
+✔ Cap is asked at its own address, in JSON (1.038153ms)
+✔ wrong settings are found when the program starts (0.220994ms)
+✔ the visitor address is sent only when asked for (0.546754ms)
+✔ the real services (299.507807ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 400.559902
