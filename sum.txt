@@ -1,0 +1,13 @@
+431116 Amiri.ttf
+235924 Plex.ttf
+questpdf_rtl ok
+skiasharp_hb ok
+Include="HarfBuzzSharp" Version="15.0.0.100"
+Include="HarfBuzzSharp.NativeAssets.Linux" Version="15.0.0.100"
+Include="QuestPDF" Version="2026.9.2"
+Include="SkiaSharp" Version="4.159.0"
+Include="SkiaSharp.HarfBuzz" Version="4.159.0"
+Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.159.0"
+questpdf_rtl.pdf
+questpdf_rtl.png
+skiasharp_hb.png
