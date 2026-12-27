@@ -1,0 +1,10 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.0</modelVersion>
+<groupId>t</groupId><artifactId>t</artifactId><version>1</version>
+<properties><maven.compiler.release>21</maven.compiler.release><q>2.5.0</q></properties>
+<dependencies>
+<dependency><groupId>org.quartz-scheduler</groupId><artifactId>quartz</artifactId><version>${q}</version></dependency>
+<dependency><groupId>org.springframework</groupId><artifactId>spring-context</artifactId><version>6.2.1</version></dependency>
+<dependency><groupId>org.slf4j</groupId><artifactId>slf4j-nop</artifactId><version>2.0.16</version></dependency>
+</dependencies>
+<build><plugins><plugin><groupId>org.codehaus.mojo</groupId><artifactId>exec-maven-plugin</artifactId><version>3.5.0</version></plugin></plugins></build>
+</project>

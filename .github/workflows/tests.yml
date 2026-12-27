@@ -1,0 +1,28 @@
+name: Compare the Quartz reader
+on:
+  push:
+    branches: [infra-quartz]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: '21'}
+      - run: |
+          set +e
+          mkdir -p ../out; O=$(realpath ../out)
+          for v in 2.3.2 2.5.0 LATEST; do
+            mvn -q -B -Dq=$v compile exec:java -Dexec.mainClass=Check -Dexec.args="quartz cases.tsv" > $O/q-$v.txt 2>&1; echo "== quartz $v exit $?" >> $O/steps.txt; tail -14 $O/q-$v.txt >> $O/steps.txt
+          done
+          mvn -q -B -Dq=2.5.0 exec:java -Dexec.mainClass=Check -Dexec.args="spring spring.tsv" > $O/spring.txt 2>&1; echo "== spring exit $?" >> $O/steps.txt; tail -14 $O/spring.txt >> $O/steps.txt
+          mvn -B -Dq=LATEST dependency:list 2>&1 | grep -E 'quartz|spring' >> $O/steps.txt
+          true
+      - name: Report
+        run: |
+          cd ../out && echo "$GITHUB_SHA" > sha && cp steps.txt sum.txt; git init -q -b infra-quartz-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-quartz-report
