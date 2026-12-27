@@ -1,0 +1,179 @@
+6871827 2026-12-27
+apply 0
+make 0
+test without the change:
+FAIL: tests/cli-direction.tap 1 # label West: 244.406 (0.0203672)
+FAIL: tests/cli-direction.tap 2 # label Center: 244.406 (0.0203672)
+FAIL: tests/cli-direction.tap 3 # label East: 244.406 (0.0203672)
+FAIL: tests/cli-direction.tap 4 # label NorthEast: 244.406 (0.0203672)
+FAIL: tests/cli-direction.tap 5 # label SouthWest: 244.406 (0.0203672)
+PASS: tests/cli-direction.tap 6
+FAIL: tests/cli-direction.tap 7 # caption West: 244.406 (0.0203672)
+FAIL: tests/cli-direction.tap 8 # caption Center: 244.406 (0.0203672)
+FAIL: tests/cli-direction.tap 9 # caption East: 244.406 (0.0203672)
+FAIL: tests/cli-direction.tap 10 # caption NorthEast: 244.406 (0.0203672)
+FAIL: tests/cli-direction.tap 11 # caption SouthWest: 244.406 (0.0203672)
+PASS: tests/cli-direction.tap 12
+ Makefile.in                      |  1 +
+ coders/caption.c                 |  9 ++++--
+ coders/label.c                   |  9 ++++--
+ config/type-urw-base35-type1.xml | 66 ++++++++++++++++++++--------------------
+ tests/Makefile.am                |  1 +
+ utilities/ImageMagick.1          |  4 +--
+ utilities/animate.1              |  4 +--
+ utilities/compare.1              |  4 +--
+ utilities/composite.1            |  4 +--
+ utilities/conjure.1              |  4 +--
+ utilities/convert.1              |  4 +--
+ utilities/display.1              |  4 +--
+ utilities/identify.1             |  4 +--
+ utilities/import.1               |  4 +--
+ utilities/magick-script.1        |  4 +--
+ utilities/magick.1               |  4 +--
+ utilities/mogrify.1              |  4 +--
+ utilities/montage.1              |  4 +--
+ utilities/stream.1               |  4 +--
+ 19 files changed, 75 insertions(+), 67 deletions(-)
+make 0
+test with the change:
+PASS: tests/cli-direction.tap 1
+PASS: tests/cli-direction.tap 2
+PASS: tests/cli-direction.tap 3
+PASS: tests/cli-direction.tap 4
+PASS: tests/cli-direction.tap 5
+PASS: tests/cli-direction.tap 6
+PASS: tests/cli-direction.tap 7
+PASS: tests/cli-direction.tap 8
+PASS: tests/cli-direction.tap 9
+PASS: tests/cli-direction.tap 10
+PASS: tests/cli-direction.tap 11
+PASS: tests/cli-direction.tap 12
+check 0
+# TOTAL: 495
+# PASS:  474
+# SKIP:  21
+# XFAIL: 0
+# FAIL:  0
+# ERROR: 0
+ M Makefile.in
+ M coders/caption.c
+ M coders/label.c
+ M config/type-urw-base35-type1.xml
+ M tests/Makefile.am
+ M utilities/ImageMagick.1
+ M utilities/animate.1
+ M utilities/compare.1
+ M utilities/composite.1
+ M utilities/conjure.1
+Version: ImageMagick 7.1.2-40 (Beta) Q16-HDRI x86_64 c3c401152:20261225 https://imagemagick.org
+raqm
+Version: ImageMagick 7.1.2-40 (Beta) Q16-HDRI x86_64 c3c401152:20261225 https://imagemagick.org
+raqm
+keep-left-to-right-Center.png 0 (0)
+keep-left-to-right-East.png 0 (0)
+keep-left-to-right-none.png 0 (0)
+keep-none-Center.png 0 (0)
+keep-none-East.png 0 (0)
+keep-none-none.png 0 (0)
+keepl-left-to-right-Center.png 0 (0)
+keepl-left-to-right-East.png 0 (0)
+keepl-left-to-right-none.png 0 (0)
+keepl-none-Center.png 0 (0)
+keepl-none-East.png 0 (0)
+keepl-none-none.png 0 (0)
+0-box-Center             420x90 ink 0x0+420+90magick: geometry does not contain image `' @ warning/attribute.c/GetImageBoundingBox/557.
+0-box-East               420x90 ink 0x0+420+90magick: geometry does not contain image `' @ warning/attribute.c/GetImageBoundingBox/557.
+0-box-NorthEast          420x90 ink 0x0+420+90magick: geometry does not contain image `' @ warning/attribute.c/GetImageBoundingBox/557.
+0-box-SouthEast          420x90 ink 0x0+420+90magick: geometry does not contain image `' @ warning/attribute.c/GetImageBoundingBox/557.
+0-box-West               420x90 ink 0x0+420+90magick: geometry does not contain image `' @ warning/attribute.c/GetImageBoundingBox/557.
+0-box-none               420x90 ink 24x36+396+35
+0-cap-Center             420x258 ink 0x0+420+258magick: geometry does not contain image `' @ warning/attribute.c/GetImageBoundingBox/557.
+0-cap-East               420x258 ink 0x0+420+258magick: geometry does not contain image `' @ warning/attribute.c/GetImageBoundingBox/557.
+0-cap-NorthEast          420x258 ink 0x0+420+258magick: geometry does not contain image `' @ warning/attribute.c/GetImageBoundingBox/557.
+0-cap-SouthEast          420x258 ink 0x0+420+258magick: geometry does not contain image `' @ warning/attribute.c/GetImageBoundingBox/557.
+0-cap-West               420x258 ink 0x0+420+258magick: geometry does not contain image `' @ warning/attribute.c/GetImageBoundingBox/557.
+0-cap-none               420x258 ink 35x184+385+44
+0-doc                    106x103 ink 23x43+83+32
+0-fit                    420x120 ink 33x76+387+44
+0-keep-left-to-right-Center 420x258 ink 406x224+6+12
+0-keep-left-to-right-East 420x258 ink 406x224+10+12
+0-keep-left-to-right-none 420x258 ink 407x224+2+11
+0-keep-none-Center       420x258 ink 406x224+6+12
+0-keep-none-East         420x258 ink 408x224+10+12
+0-keep-none-none         420x258 ink 406x224+3+11
+0-keepl-left-to-right-Center 170x43 ink 165x27+2+10
+0-keepl-left-to-right-East 170x43 ink 165x27+2+10
+0-keepl-left-to-right-none 170x43 ink 165x27+2+10
+0-keepl-none-Center      170x43 ink 165x27+2+10
+0-keepl-none-East        170x43 ink 165x27+2+10
+0-keepl-none-none        170x43 ink 165x27+2+10
+0-label-Center           154x86 ink 0x0+154+86magick: geometry does not contain image `' @ warning/attribute.c/GetImageBoundingBox/557.
+0-label-East             154x86 ink 0x0+154+86magick: geometry does not contain image `' @ warning/attribute.c/GetImageBoundingBox/557.
+0-label-NorthEast        154x86 ink 0x0+154+86magick: geometry does not contain image `' @ warning/attribute.c/GetImageBoundingBox/557.
+0-label-SouthEast        154x86 ink 0x0+154+86magick: geometry does not contain image `' @ warning/attribute.c/GetImageBoundingBox/557.
+0-label-West             154x86 ink 0x0+154+86magick: geometry does not contain image `' @ warning/attribute.c/GetImageBoundingBox/557.
+0-label-none             154x86 ink 24x36+130+35
+0-num                    535x86 ink 23x22+512+34
+0-two-Center             236x171 ink 0x0+236+171magick: geometry does not contain image `' @ warning/attribute.c/GetImageBoundingBox/557.
+0-two-East               236x171 ink 0x0+236+171magick: geometry does not contain image `' @ warning/attribute.c/GetImageBoundingBox/557.
+0-two-NorthEast          236x171 ink 0x0+236+171magick: geometry does not contain image `' @ warning/attribute.c/GetImageBoundingBox/557.
+0-two-SouthEast          236x171 ink 0x0+236+171magick: geometry does not contain image `' @ warning/attribute.c/GetImageBoundingBox/557.
+0-two-West               236x171 ink 0x0+236+171magick: geometry does not contain image `' @ warning/attribute.c/GetImageBoundingBox/557.
+0-two-none               236x171 ink 29x123+207+26
+1-box-Center             420x90 ink 146x45+135+28
+1-box-East               420x90 ink 146x45+270+28
+1-box-NorthEast          420x90 ink 146x45+270+0
+1-box-SouthEast          420x90 ink 146x45+270+31
+1-box-West               420x90 ink 146x45+2+28
+1-box-none               420x90 ink 146x45+269+26
+1-cap-Center             420x258 ink 406x224+6+12
+1-cap-East               420x258 ink 408x224+10+12
+1-cap-NorthEast          420x258 ink 408x213+10+0
+1-cap-SouthEast          420x258 ink 408x224+10+14
+1-cap-West               420x258 ink 406x224+3+12
+1-cap-none               420x258 ink 408x224+9+11
+1-doc                    106x103 ink 96x45+6+32
+1-fit                    420x120 ink 404x109+13+11
+1-keep-left-to-right-Center 420x258 ink 406x224+6+12
+1-keep-left-to-right-East 420x258 ink 406x224+10+12
+1-keep-left-to-right-none 420x258 ink 407x224+2+11
+1-keep-none-Center       420x258 ink 406x224+6+12
+1-keep-none-East         420x258 ink 408x224+10+12
+1-keep-none-none         420x258 ink 406x224+3+11
+1-keepl-left-to-right-Center 170x43 ink 165x27+2+10
+1-keepl-left-to-right-East 170x43 ink 165x27+2+10
+1-keepl-left-to-right-none 170x43 ink 165x27+2+10
+1-keepl-none-Center      170x43 ink 165x27+2+10
+1-keepl-none-East        170x43 ink 165x27+2+10
+1-keepl-none-none        170x43 ink 165x27+2+10
+1-label-Center           154x86 ink 146x45+2+26
+1-label-East             154x86 ink 146x45+4+26
+1-label-NorthEast        154x86 ink 146x45+4+0
+1-label-SouthEast        154x86 ink 146x45+4+27
+1-label-West             154x86 ink 146x45+2+26
+1-label-none             154x86 ink 146x45+3+26
+1-num                    535x86 ink 526x45+5+26
+1-two-Center             236x171 ink 228x144+3+17
+1-two-East               236x171 ink 228x144+5+17
+1-two-NorthEast          236x171 ink 228x144+5+0
+1-two-SouthEast          236x171 ink 228x144+5+18
+1-two-West               236x171 ink 228x144+3+17
+1-two-none               236x171 ink 228x144+4+17
+without raqm: make 0
+FAIL: tests/cli-direction.tap 1 # label West: 164.647 (0.0137206)
+FAIL: tests/cli-direction.tap 2 # label Center: 164.647 (0.0137206)
+FAIL: tests/cli-direction.tap 3 # label East: 164.647 (0.0137206)
+FAIL: tests/cli-direction.tap 4 # label NorthEast: 164.647 (0.0137206)
+FAIL: tests/cli-direction.tap 5 # label SouthWest: 164.647 (0.0137206)
+FAIL: tests/cli-direction.tap 6 # label: 158.615 (0.157356)
+FAIL: tests/cli-direction.tap 7 # caption West: 164.647 (0.0137206)
+FAIL: tests/cli-direction.tap 8 # caption Center: 164.647 (0.0137206)
+FAIL: tests/cli-direction.tap 9 # caption East: 164.647 (0.0137206)
+FAIL: tests/cli-direction.tap 10 # caption NorthEast: 164.647 (0.0137206)
+FAIL: tests/cli-direction.tap 11 # caption SouthWest: 164.647 (0.0137206)
+FAIL: tests/cli-direction.tap 12 # caption: 158.615 (0.157356)
+make[2]: *** [Makefile:13037: check-TESTS] Error 2
+make[2]: Leaving directory '/home/runner/work/arabybot-python/arabybot-python/im'
+make[1]: *** [Makefile:13261: check-am] Error 2
+make[1]: Leaving directory '/home/runner/work/arabybot-python/arabybot-python/im'
+make: *** [Makefile:13263: check] Error 2
