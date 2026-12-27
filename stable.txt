@@ -1,0 +1,67 @@
+docker.io/qgis/qgis:stable
+-- stable arabic_text_repair en 14:50:15
+  names: ['Find damaged Arabic text', 'Repair Arabic text'] ['Repair Arabic text…', 'Find damaged Arabic text…']
+    [1, 'name_ar', 'Ù…ÙŠØ¯Ø§Ù† Ø§Ù„ØªØ\xadØ±ÙŠØ±', 'ميدان التحرير', 'UTF-8 read as Windows-1252']
+    [2, 'name_ar', 'ظ…ط¯ظٹظ†ط© ظ†طµط±', 'مدينة نصر', 'UTF-8 read as Windows-1256']
+    [3, 'name_ar', 'ÇáãÚÇÏí', 'المعادي', 'Windows-1256 read as Windows-1252']
+    [4, 'name_ar', 'Ã™â€¦Ã˜ÂµÃ˜Â± Ã˜Â§Ã™â€žÃ˜Â¬Ã˜Â¯Ã™Å\xa0Ã˜Â¯Ã˜Â©', 'مصر الجديدة', 'UTF-8 read as Windows-1252, UTF-8 read as Windows-1252']
+  title: Repair Arabic Text
+  title: Find Damaged Arabic Text
+  QGIS words: ['Edit Features In-Place', 'Edit Features In-Place', 'Edit Features In-Place']
+RESULT arabic_text_repair 4.4.1-Auckland en passed 27 failed 0 []
+-- stable whatsapp_links en 14:50:52
+  names: ['Share a place on WhatsApp', 'Add WhatsApp links…', 'Open chats from the map…'] Add WhatsApp links
+  QGIS button: Feature Action
+  QGIS names {"web": "&Web", "vector": "Vect&or", "plugins": "&Plugins", "edit": "Toggle &Editing", "feature action": "Feature Action", "layer properties": "Layer &Properties…", "manage": "Manage and Install Plugins…", "table": "Open &Attribute Table", "undo": "&Undo"}
+  QGIS words ["Processing Toolbox", "Processing Toolbox", "Actions", "Source", "Data source encoding", "Installed", "Layers", "Attribute Table"]
+  PINS [1300, 869, [486.5, 360.2], [414.5, 267.4], [885.2, 122.5], [580.1, 789.5], [783.7, 530.6], [717.4, 219.4]]
+  title: Add WhatsApp Links
+RESULT whatsapp_links 4.4.1-Auckland en passed 37 failed 0 []
+-- stable arabic_text_repair ar 14:51:35
+  names: ['البحث عن النص العربي التالف', 'إصلاح النص العربي'] ['إصلاح النص العربي…', 'البحث عن النص العربي التالف…']
+    [1, 'name_ar', 'Ù…ÙŠØ¯Ø§Ù† Ø§Ù„ØªØ\xadØ±ÙŠØ±', 'ميدان التحرير', 'ترميز \u2066UTF-8\u2069 قُرئ على أنه \u2066Windows-1252\u2069']
+    [2, 'name_ar', 'ظ…ط¯ظٹظ†ط© ظ†طµط±', 'مدينة نصر', 'ترميز \u2066UTF-8\u2069 قُرئ على أنه \u2066Windows-1256\u2069']
+    [3, 'name_ar', 'ÇáãÚÇÏí', 'المعادي', 'ترميز \u2066Windows-1256\u2069 قُرئ على أنه \u2066Windows-1252\u2069']
+    [4, 'name_ar', 'Ã™â€¦Ã˜ÂµÃ˜Â± Ã˜Â§Ã™â€žÃ˜Â¬Ã˜Â¯Ã™Å\xa0Ã˜Â¯Ã˜Â©', 'مصر الجديدة', 'ترميز \u2066UTF-8\u2069 قُرئ على أنه \u2066Windows-1252\u2069, ترميز \u2066UTF-8\u2069 قُرئ على أنه \u2066Windows-1252\u2069']
+  title: إصلاح النص العربي
+  title: البحث عن النص العربي التالف
+  QGIS words: ['Edit Features In-Place', 'Edit Features In-Place', 'Edit Features In-Place']
+RESULT arabic_text_repair 4.4.1-Auckland ar passed 27 failed 0 []
+-- stable whatsapp_links ar 14:52:12
+  names: ['مشاركة مكان على واتساب', 'إضافة روابط واتساب…', 'فتح المحادثات من الخريطة…'] إضافة روابط واتساب
+  QGIS button: إجراء الميزة
+  QGIS names {"web": "&شبكة", "vector": "&متجه", "plugins": "&البرنامج المساعد", "edit": "تبديل وتحرير", "feature action": "إجراء الميزة", "layer properties": "طبقة الخصائص", "manage": "إدارة و تثبيت الإضافات", "table": "فتح &جدول السمات", "undo": "&تراجع"}
+  QGIS words ["Processing Toolbox", "صندوق أدوات المعالجة", "إجراءات", "مصدر", "ترميز مصدر البيانات", "تثبيت", "طبقات", "Attribute Table"]
+  PINS [1300, 860, [488.2, 356.5], [417.0, 264.6], [882.8, 121.2], [580.8, 781.3], [782.3, 525.1], [716.7, 217.2]]
+  title: إضافة روابط واتساب
+RESULT whatsapp_links 4.4.1-Auckland ar passed 37 failed 0 []
+-- stable arabic_text_repair fr 14:52:55
+  names: ['Trouver le texte arabe abîmé', 'Réparer le texte arabe'] ['Réparer le texte arabe…', 'Trouver le texte arabe abîmé…']
+    [1, 'name_ar', 'Ù…ÙŠØ¯Ø§Ù† Ø§Ù„ØªØ\xadØ±ÙŠØ±', 'ميدان التحرير', 'UTF-8 lu comme Windows-1252']
+    [2, 'name_ar', 'ظ…ط¯ظٹظ†ط© ظ†طµط±', 'مدينة نصر', 'UTF-8 lu comme Windows-1256']
+    [3, 'name_ar', 'ÇáãÚÇÏí', 'المعادي', 'Windows-1256 lu comme Windows-1252']
+    [4, 'name_ar', 'Ã™â€¦Ã˜ÂµÃ˜Â± Ã˜Â§Ã™â€žÃ˜Â¬Ã˜Â¯Ã™Å\xa0Ã˜Â¯Ã˜Â©', 'مصر الجديدة', 'UTF-8 lu comme Windows-1252, UTF-8 lu comme Windows-1252']
+  title: Réparer le texte arabe
+  title: Trouver le texte arabe abîmé
+  QGIS words: ['Edit Features In-Place', 'Edit Features In-Place', 'Edit Features In-Place']
+RESULT arabic_text_repair 4.4.1-Auckland fr passed 27 failed 0 []
+-- stable whatsapp_links fr 14:53:32
+  names: ['Partager un lieu sur WhatsApp', 'Ajouter des liens WhatsApp…', 'Ouvrir les conversations depuis la carte…'] Ajouter des liens WhatsApp
+  QGIS button: Action de l'entité
+  QGIS names {"web": "&Internet", "vector": "&Vecteur", "plugins": "E&xtensions", "edit": "Bascul&er en mode édition", "feature action": "Action de l'entité", "layer properties": "&Propriétés de la couche…", "manage": "Installer/Gérer les extensions", "table": "Ouvrir la Table d'&Attributs", "undo": "&Annuler"}
+  QGIS words ["Processing Toolbox", "Boîte à outils de traitements", "Actions", "Source", "Encodage des données sources", "Installées", "Couches", "Attribute Table"]
+  PINS [1300, 869, [486.5, 360.2], [414.5, 267.4], [885.2, 122.5], [580.1, 789.5], [783.7, 530.6], [717.4, 219.4]]
+  title: Ajouter des liens WhatsApp
+RESULT whatsapp_links 4.4.1-Auckland fr passed 37 failed 0 []
+-- qgis_process
+* gdalprovider
+* qgisprovider
+* processing
+
+----------------
+Results
+----------------
+
+OUTPUT:	/tmp/y.csv
+id,name
+"1",القاهرة
