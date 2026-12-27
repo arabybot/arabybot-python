@@ -1,0 +1,414 @@
+Unable to find image 'ubuntu:24.04' locally
+24.04: Pulling from library/ubuntu
+973cd1c1109b: Pulling fs layer
+973cd1c1109b: Download complete
+88657e69aee8: Download complete
+973cd1c1109b: Pull complete
+Digest: sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
+Status: Downloaded newer image for ubuntu:24.04
+######## Ubuntu 24.04.5 LTS | Squid Cache: Version 6.14
+helper: /usr/lib/squid/basic_ncsa_auth
+	htpasswd [-cimBdpsDv] [-C cost] passwordfile username
+	htpasswd -b[cmBdpsDv] [-C cost] passwordfile username password
+	htpasswd -n[imBdps] [-C cost] username
+	htpasswd -nb[mBdps] [-C cost] username password
+ -c  Create a new file.
+ -n  Don't update file; display results on stdout.
+ -b  Use the password from the command line rather than prompting for it.
+ -m  Force MD5 encryption of the password (default).
+ -B  Force bcrypt encryption of the password (very secure).
+ -C  Set the computing time used for the bcrypt algorithm
+     (higher is more secure but slower, default: 5, valid: 4 to 17).
+ -d  Force CRYPT encryption of the password (8 chars max, insecure).
+ -s  Force SHA encryption of the password (insecure).
+ -D  Delete the specified user.
+--- as the page says now
+htpasswd: only one of -c -n -v -D may be specified
+ls: cannot access '/etc/squid/passwords': No such file or directory
+Usage:
+	htpasswd [-cimBdpsDv] [-C cost] passwordfile username
+file after 'add':
+htpasswd: only one of -c -n -v -D may be specified
+--- corrected
+Adding password for user first
+exit 0
+Adding password for user second
+exit 0
+first:$apr1$gb4F29Ph
+second:$apr1$7Ohn.2C
+Deleting password for user first
+exit 0
+second:$apr1$7Ohn.2C
+--- prompt instead of a password on the command line
+Adding password for user third
+exit 0
+Adding password for user bcry
+Adding password for user sha1
+Adding password for user des
+htpasswd: illegal option -- 2
+htpasswd: illegal option -- 5
+--- the helper
+OK  | second | $apr1$7Ohn | wrong password: ERR Wrong password
+OK  | third | $apr1$vScf | wrong password: ERR Wrong password
+OK  | bcry | $2y$05$dO9 | wrong password: ERR Wrong password
+ERR Wrong password | sha1 | {SHA}1060j | wrong password: ERR Wrong password
+ERR Password too long. Only 8 characters accepted. | des | mYh39v8nZB | wrong password: ERR Wrong password
+OK  | t_bcrypt | $2y$10$9Ar | wrong password: ERR Wrong password
+OK  | t_apr1 | $apr1$V3qP | wrong password: ERR Wrong password
+ERR Wrong password | t_sha | {SHA}1060j | wrong password: ERR Wrong password
+--- a real request through Squid
+second: 200 | wrong: 407
+third: 200 | wrong: 407
+bcry: 200 | wrong: 407
+sha1: 407 | wrong: 407
+t_bcrypt: 200 | wrong: 407
+t_apr1: 200 | wrong: 407
+t_sha: 407 | wrong: 407
+no login: 407
+2026/12/27 17:59:50 pinger| SendEcho ERROR: sending to ICMPv6 packet to [2606:4700:10::ac42:93f3]: (101) Network is unreachable
+Unable to find image 'debian:13' locally
+13: Pulling from library/debian
+b0a8c25fcc4a: Pulling fs layer
+b0a8c25fcc4a: Download complete
+864b5297b46d: Download complete
+b0a8c25fcc4a: Pull complete
+Digest: sha256:db311a288aef4e4e0a3c2c1de9a948150774c7a16ac449fc117c899faff8902c
+Status: Downloaded newer image for debian:13
+######## Debian GNU/Linux 13 (trixie) | Squid Cache: Version 6.13
+helper: /usr/lib/squid/basic_ncsa_auth
+	htpasswd [-cimB25dpsDv] [-C cost] [-r rounds] passwordfile username
+	htpasswd -b[cmB25dpsDv] [-C cost] [-r rounds] passwordfile username password
+	htpasswd -n[imB25dps] [-C cost] [-r rounds] username
+	htpasswd -nb[mB25dps] [-C cost] [-r rounds] username password
+ -c  Create a new file.
+ -n  Don't update file; display results on stdout.
+ -b  Use the password from the command line rather than prompting for it.
+ -m  Force MD5 hashing of the password (default).
+ -2  Force SHA-256 hashing of the password (secure).
+ -5  Force SHA-512 hashing of the password (secure).
+ -B  Force bcrypt hashing of the password (very secure).
+ -C  Set the computing time used for the bcrypt algorithm
+     (higher is more secure but slower, default: 5, valid: 4 to 17).
+     (higher is more secure but slower, default: 5000).
+ -d  Force CRYPT hashing of the password (8 chars max, insecure).
+ -s  Force SHA-1 hashing of the password (insecure).
+ -D  Delete the specified user.
+--- as the page says now
+htpasswd: only one of -c -n -v -D may be specified
+ls: cannot access '/etc/squid/passwords': No such file or directory
+Usage:
+	htpasswd [-cimB25dpsDv] [-C cost] [-r rounds] passwordfile username
+file after 'add':
+htpasswd: only one of -c -n -v -D may be specified
+--- corrected
+Adding password for user first
+exit 0
+Adding password for user second
+exit 0
+first:$apr1$5LtMpKqM
+second:$apr1$1eu/d8m
+Deleting password for user first
+exit 0
+second:$apr1$1eu/d8m
+--- prompt instead of a password on the command line
+Adding password for user third
+exit 0
+Adding password for user bcry
+Adding password for user sha1
+Adding password for user des
+Adding password for user sha256
+Adding password for user sha512
+--- the helper
+OK  | second | $apr1$1eu/ | wrong password: ERR Wrong password
+OK  | third | $apr1$rMHc | wrong password: ERR Wrong password
+OK  | bcry | $2y$05$J5I | wrong password: ERR Wrong password
+ERR Wrong password | sha1 | {SHA}1060j | wrong password: ERR Wrong password
+ERR Password too long. Only 8 characters accepted. | des | 2xhZX4rPRk | wrong password: ERR Wrong password
+OK  | sha256 | $5$H2E8jlx | wrong password: ERR Wrong password
+OK  | sha512 | $6$KD7JvaF | wrong password: ERR Wrong password
+OK  | t_bcrypt | $2y$10$9Ar | wrong password: ERR Wrong password
+OK  | t_apr1 | $apr1$V3qP | wrong password: ERR Wrong password
+ERR Wrong password | t_sha | {SHA}1060j | wrong password: ERR Wrong password
+--- a real request through Squid
+second: 200 | wrong: 407
+third: 200 | wrong: 407
+bcry: 200 | wrong: 407
+sha1: 407 | wrong: 407
+t_bcrypt: 200 | wrong: 407
+t_apr1: 200 | wrong: 407
+t_sha: 407 | wrong: 407
+no login: 407
+Unable to find image 'debian:12' locally
+12: Pulling from library/debian
+7a0f09ed50fc: Pulling fs layer
+7a0f09ed50fc: Download complete
+f585701d295d: Download complete
+7a0f09ed50fc: Pull complete
+Digest: sha256:b67460dbc208490b4a9bc304fbf64bdbba683ac535343686e2fe5639eeffd9e6
+Status: Downloaded newer image for debian:12
+######## Debian GNU/Linux 12 (bookworm) | Squid Cache: Version 5.7
+helper: /usr/lib/squid/basic_ncsa_auth
+	htpasswd [-cimB25dpsDv] [-C cost] [-r rounds] passwordfile username
+	htpasswd -b[cmB25dpsDv] [-C cost] [-r rounds] passwordfile username password
+	htpasswd -n[imB25dps] [-C cost] [-r rounds] username
+	htpasswd -nb[mB25dps] [-C cost] [-r rounds] username password
+ -c  Create a new file.
+ -n  Don't update file; display results on stdout.
+ -b  Use the password from the command line rather than prompting for it.
+ -m  Force MD5 hashing of the password (default).
+ -2  Force SHA-256 hashing of the password (secure).
+ -5  Force SHA-512 hashing of the password (secure).
+ -B  Force bcrypt hashing of the password (very secure).
+ -C  Set the computing time used for the bcrypt algorithm
+     (higher is more secure but slower, default: 5, valid: 4 to 17).
+     (higher is more secure but slower, default: 5000).
+ -d  Force CRYPT hashing of the password (8 chars max, insecure).
+ -s  Force SHA-1 hashing of the password (insecure).
+ -D  Delete the specified user.
+--- as the page says now
+htpasswd: only one of -c -n -v -D may be specified
+ls: cannot access '/etc/squid/passwords': No such file or directory
+Usage:
+	htpasswd [-cimB25dpsDv] [-C cost] [-r rounds] passwordfile username
+file after 'add':
+htpasswd: only one of -c -n -v -D may be specified
+--- corrected
+Adding password for user first
+exit 0
+Adding password for user second
+exit 0
+first:$apr1$6eT49f31
+second:$apr1$rlGB4dD
+Deleting password for user first
+exit 0
+second:$apr1$rlGB4dD
+--- prompt instead of a password on the command line
+Adding password for user third
+exit 0
+Adding password for user bcry
+Adding password for user sha1
+Adding password for user des
+Adding password for user sha256
+Adding password for user sha512
+--- the helper
+OK  | second | $apr1$rlGB | wrong password: ERR Wrong password
+OK  | third | $apr1$Ey1G | wrong password: ERR Wrong password
+OK  | bcry | $2y$05$YQb | wrong password: ERR Wrong password
+ERR Wrong password | sha1 | {SHA}1060j | wrong password: ERR Wrong password
+ERR Password too long. Only 8 characters accepted. | des | UiYrA7Vfgv | wrong password: ERR Wrong password
+OK  | sha256 | $5$.2FVUY9 | wrong password: ERR Wrong password
+OK  | sha512 | $6$EnyvghA | wrong password: ERR Wrong password
+OK  | t_bcrypt | $2y$10$9Ar | wrong password: ERR Wrong password
+OK  | t_apr1 | $apr1$V3qP | wrong password: ERR Wrong password
+ERR Wrong password | t_sha | {SHA}1060j | wrong password: ERR Wrong password
+--- a real request through Squid
+second: 200 | wrong: 407
+third: 200 | wrong: 407
+bcry: 200 | wrong: 407
+sha1: 407 | wrong: 407
+t_bcrypt: 200 | wrong: 407
+t_apr1: 200 | wrong: 407
+t_sha: 407 | wrong: 407
+no login: 407
+Unable to find image 'rockylinux:9' locally
+9: Pulling from library/rockylinux
+a6e1651b4352: Pulling fs layer
+a6e1651b4352: Download complete
+f6674dd2e393: Download complete
+a6e1651b4352: Pull complete
+Digest: sha256:03303863808e9cd79f0c58c833db3e5f9cde9f2abe16804a267b05dc54af86e4
+Status: Downloaded newer image for rockylinux:9
+/w/one.sh: line 4: squid: command not found
+######## Rocky Linux 9.9 (Blue Onyx) | 
+helper: 
+NO htpasswd
+--- as the page says now
+/w/one.sh: line 7: htpasswd: command not found
+ls: cannot access '/etc/squid/passwords': No such file or directory
+/w/one.sh: line 7: htpasswd: command not found
+file after 'add':
+/w/one.sh: line 7: htpasswd: command not found
+--- corrected
+/w/one.sh: line 8: htpasswd: command not found
+exit 127
+/w/one.sh: line 8: htpasswd: command not found
+exit 127
+cut: /etc/squid/passwords: No such file or directory
+/w/one.sh: line 8: htpasswd: command not found
+exit 127
+cut: /etc/squid/passwords: No such file or directory
+--- prompt instead of a password on the command line
+/w/one.sh: line 9: htpasswd: command not found
+exit 127
+/w/one.sh: line 10: htpasswd: command not found
+/w/one.sh: line 10: htpasswd: command not found
+/w/one.sh: line 10: htpasswd: command not found
+/w/one.sh: line 10: htpasswd: command not found
+/w/one.sh: line 10: htpasswd: command not found
+--- the helper
+/w/one.sh: line 11: /etc/squid/passwords: Permission denied
+/w/one.sh: line 11: /etc/squid/passwords: Permission denied
+ | t_bcrypt | $2y$10$9Ar | wrong password: 
+/w/one.sh: line 11: /etc/squid/passwords: Permission denied
+/w/one.sh: line 11: /etc/squid/passwords: Permission denied
+ | t_apr1 | $apr1$V3qP | wrong password: 
+/w/one.sh: line 11: /etc/squid/passwords: Permission denied
+/w/one.sh: line 11: /etc/squid/passwords: Permission denied
+ | t_sha | {SHA}1060j | wrong password: 
+--- a real request through Squid
+/w/one.sh: line 27: squid: command not found
+second: 000 | wrong: 000
+third: 000 | wrong: 000
+bcry: 000 | wrong: 000
+sha1: 000 | wrong: 000
+t_bcrypt: 000 | wrong: 000
+t_apr1: 000 | wrong: 000
+t_sha: 000 | wrong: 000
+no login: 000
+grep: /tmp/cache.log: No such file or directory
+Unable to find image 'alpine:3.23' locally
+3.23: Pulling from library/alpine
+74c614fb2c68: Pulling fs layer
+74c614fb2c68: Download complete
+74c614fb2c68: Pull complete
+57f9e5aca0ee: Download complete
+ae5f99bda370: Download complete
+Digest: sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2
+Status: Downloaded newer image for alpine:3.23
+######## Alpine Linux v3.23 | Squid Cache: Version 7.6-VCS
+helper: /usr/lib/squid/basic_ncsa_auth
+	htpasswd [-cimB25dpsDv] [-C cost] [-r rounds] passwordfile username
+	htpasswd -b[cmB25dpsDv] [-C cost] [-r rounds] passwordfile username password
+	htpasswd -n[imB25dps] [-C cost] [-r rounds] username
+	htpasswd -nb[mB25dps] [-C cost] [-r rounds] username password
+ -c  Create a new file.
+ -n  Don't update file; display results on stdout.
+ -b  Use the password from the command line rather than prompting for it.
+ -m  Force MD5 hashing of the password (default).
+ -2  Force SHA-256 hashing of the password (secure).
+ -5  Force SHA-512 hashing of the password (secure).
+ -B  Force bcrypt hashing of the password (very secure).
+ -C  Set the computing time used for the bcrypt algorithm
+     (higher is more secure but slower, default: 5, valid: 4 to 17).
+     (higher is more secure but slower, default: 5000).
+ -d  Force CRYPT hashing of the password (8 chars max, insecure).
+ -s  Force SHA-1 hashing of the password (insecure).
+ -D  Delete the specified user.
+--- as the page says now
+htpasswd: only one of -c -n -v -D may be specified
+ls: /etc/squid/passwords: No such file or directory
+Usage:
+	htpasswd [-cimB25dpsDv] [-C cost] [-r rounds] passwordfile username
+file after 'add':
+htpasswd: only one of -c -n -v -D may be specified
+--- corrected
+Adding password for user first
+exit 0
+Adding password for user second
+exit 0
+first:$apr1$YKTLpCJn
+second:$apr1$ciZo6NX
+Deleting password for user first
+exit 0
+second:$apr1$ciZo6NX
+--- prompt instead of a password on the command line
+Adding password for user third
+exit 0
+Adding password for user bcry
+Adding password for user sha1
+Adding password for user des
+Adding password for user sha256
+Adding password for user sha512
+--- the helper
+OK  | second | $apr1$ciZo | wrong password: ERR Wrong password
+OK  | third | $apr1$CzpY | wrong password: ERR Wrong password
+OK  | bcry | $2y$05$L4W | wrong password: ERR Wrong password
+ERR Wrong password | sha1 | {SHA}1060j | wrong password: ERR Wrong password
+ERR Password too long. Only 8 characters accepted. | des | 3tRvdRlfLJ | wrong password: ERR Wrong password
+OK  | sha256 | $5$5KaAjWH | wrong password: ERR Wrong password
+OK  | sha512 | $6$qKUXe50 | wrong password: ERR Wrong password
+OK  | t_bcrypt | $2y$10$9Ar | wrong password: ERR Wrong password
+OK  | t_apr1 | $apr1$V3qP | wrong password: ERR Wrong password
+ERR Wrong password | t_sha | {SHA}1060j | wrong password: ERR Wrong password
+--- a real request through Squid
+second: 200 | wrong: 407
+third: 200 | wrong: 407
+bcry: 200 | wrong: 407
+sha1: 407 | wrong: 407
+t_bcrypt: 200 | wrong: 407
+t_apr1: 200 | wrong: 407
+t_sha: 407 | wrong: 407
+no login: 407
+Unable to find image 'fedora:latest' locally
+latest: Pulling from library/fedora
+8e1cce5a4d4b: Pulling fs layer
+8e1cce5a4d4b: Download complete
+4c4b1e79eb2f: Download complete
+68dc595a1976: Download complete
+8e1cce5a4d4b: Pull complete
+Digest: sha256:a7d72ba2745b100a3351087472e5ee7b2450af7cf331e7673007e3817612839c
+Status: Downloaded newer image for fedora:latest
+######## Fedora Linux 45 (Container Image) | Squid Cache: Version 7.7
+helper: /usr/lib64/squid/basic_ncsa_auth
+	htpasswd [-cimB25dpsDv] [-C cost] [-r rounds] passwordfile username
+	htpasswd -b[cmB25dpsDv] [-C cost] [-r rounds] passwordfile username password
+	htpasswd -n[imB25dps] [-C cost] [-r rounds] username
+	htpasswd -nb[mB25dps] [-C cost] [-r rounds] username password
+ -c  Create a new file.
+ -n  Don't update file; display results on stdout.
+ -b  Use the password from the command line rather than prompting for it.
+ -m  Force MD5 hashing of the password (default).
+ -2  Force SHA-256 hashing of the password (secure).
+ -5  Force SHA-512 hashing of the password (secure).
+ -B  Force bcrypt hashing of the password (very secure).
+ -C  Set the computing time used for the bcrypt algorithm
+     (higher is more secure but slower, default: 5, valid: 4 to 17).
+     (higher is more secure but slower, default: 5000).
+ -d  Force CRYPT hashing of the password (8 chars max, insecure).
+ -s  Force SHA-1 hashing of the password (insecure).
+ -D  Delete the specified user.
+--- as the page says now
+htpasswd: only one of -c -n -v -D may be specified
+ls: cannot access '/etc/squid/passwords': No such file or directory
+Usage:
+	htpasswd [-cimB25dpsDv] [-C cost] [-r rounds] passwordfile username
+file after 'add':
+htpasswd: only one of -c -n -v -D may be specified
+--- corrected
+Adding password for user first
+exit 0
+Adding password for user second
+exit 0
+first:$apr1$3FccOih8
+second:$apr1$NwjXI5f
+Deleting password for user first
+exit 0
+second:$apr1$NwjXI5f
+--- prompt instead of a password on the command line
+Adding password for user third
+exit 0
+Adding password for user bcry
+Adding password for user sha1
+Adding password for user des
+Adding password for user sha256
+Adding password for user sha512
+--- the helper
+OK  | second | $apr1$NwjX | wrong password: ERR Wrong password
+OK  | third | $apr1$yp9J | wrong password: ERR Wrong password
+OK  | bcry | $2y$05$net | wrong password: ERR Wrong password
+ERR Wrong password | sha1 | {SHA}1060j | wrong password: ERR Wrong password
+ERR Password too long. Only 8 characters accepted. | des | uM9arrSn.t | wrong password: ERR Wrong password
+OK  | sha256 | $5$cMmPb5V | wrong password: ERR Wrong password
+OK  | sha512 | $6$ixe25fJ | wrong password: ERR Wrong password
+OK  | t_bcrypt | $2y$10$9Ar | wrong password: ERR Wrong password
+OK  | t_apr1 | $apr1$V3qP | wrong password: ERR Wrong password
+ERR Wrong password | t_sha | {SHA}1060j | wrong password: ERR Wrong password
+--- a real request through Squid
+second: 200 | wrong: 407
+third: 200 | wrong: 407
+bcry: 200 | wrong: 407
+sha1: 407 | wrong: 407
+t_bcrypt: 200 | wrong: 407
+t_apr1: 200 | wrong: 407
+t_sha: 407 | wrong: 407
+no login: 407
