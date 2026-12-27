@@ -9,13 +9,14 @@ public class Check {
     return b.toString();
   }
   public static void main(String[] a) throws Exception {
-    boolean spring = a[0].equals("spring"); int same = 0, bothNo = 0, weAccept = 0, weRefuse = 0, times = 0, empty = 0; Map<String,Integer> kinds = new TreeMap<>(); List<String> shown = new ArrayList<>();
+    boolean spring = a[0].equals("spring"); int hang = 0, same = 0, bothNo = 0, weAccept = 0, weRefuse = 0, times = 0, empty = 0; Map<String,Integer> kinds = new TreeMap<>(); List<String> shown = new ArrayList<>();
     for (String l : Files.readAllLines(Path.of(a[1]))) { String[] f = l.split("\t", -1); String e = f[0]; boolean ok = spring || f[1].equals("ok"); String mine = spring ? f[1] : f[2]; String real; String err = null;
-      try { real = ask(spring, e, 8); } catch (Throwable t) { real = null; err = String.valueOf(t.getMessage()); }
+      var box = new java.util.concurrent.FutureTask<String>(() -> ask(spring, e, 8)); var th = new Thread(box); th.setDaemon(true); th.start();
+      try { real = box.get(4, java.util.concurrent.TimeUnit.SECONDS); } catch (java.util.concurrent.TimeoutException t) { hang++; if (hang < 9) shown.add("HANGS " + e); if (hang > 12) break; continue; } catch (Throwable t) { real = null; err = String.valueOf(t.getCause() == null ? t.getMessage() : t.getCause().getMessage()); }
       if (real == null) { if (ok) { weAccept++; if (weAccept < 25) shown.add("WE ACCEPT " + e + "  " + err + (spring ? "  from " + f[2] : "")); } else bothNo++; continue; }
       if (!ok) { weRefuse++; String[] p = e.split(" "); kinds.merge(f[1], 1, Integer::sum); if (weRefuse % 60 == 1 && weRefuse < 2400) shown.add("WE REFUSE " + e + "  (" + f[1] + ") real " + real.split(",")[0]); continue; }
       if (real.equals(mine)) { same++; if (real.isEmpty()) empty++; } else { times++; if (times < 40) shown.add("TIMES " + e + "\n     ours " + mine + "\n     real " + real); } }
     shown.forEach(System.out::println);
-    System.out.println("same " + same + " (never fires: " + empty + ") | both refuse " + bothNo + " | we accept only " + weAccept + " | we refuse only " + weRefuse + " " + kinds + " | other times " + times);
+    System.out.println("same " + same + " (never fires: " + empty + ") | both refuse " + bothNo + " | we accept only " + weAccept + " | we refuse only " + weRefuse + " " + kinds + " | other times " + times + " | hangs " + hang); System.exit(0);
   }
 }
