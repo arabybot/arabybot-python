@@ -40,7 +40,7 @@ try {
   if (shots && V === '4.1.0.4') {
     await page.locator('a[href="#tab-option"]').click(); await page.locator('button[data-bs-target="#collapse-captcha"]').click(); await page.selectOption('[name=config_captcha]', 'turnstile_hcaptcha');
     for (const one of ['register', 'review', 'returns', 'contact']) await page.locator(`[name="config_captcha_page[]"][value="${one}"]`).check();
-    await page.locator('button[data-bs-target="#collapse-captcha"]').scrollIntoViewIfNeeded(); await page.waitForTimeout(900); await shot(page, 'setting');
+    await page.waitForTimeout(900); await page.evaluate(() => document.querySelector('#collapse-captcha').scrollIntoView({ block: 'end' })); await page.waitForTimeout(400); await shot(page, 'setting');
   }
   set('config_captcha', 'turnstile_hcaptcha'); set('config_captcha_page', ['register', 'guest', 'review', 'return', 'returns', 'contact']); set('config_mail_engine', four ? '' : 'mail');
 
