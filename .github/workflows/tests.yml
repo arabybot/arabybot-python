@@ -6,10 +6,13 @@ permissions:
   contents: write
 jobs:
   build:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.15'
       - run: mkdir -p ../out; bash t.sh > ../out/sum.txt 2>&1; true
       - name: Report
         run: |
