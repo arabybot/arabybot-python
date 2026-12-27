@@ -1,0 +1,60 @@
+ar-php 2730afc 2026-12-27
+AlaLcRomanizer.php
+Arabic.php
+SarahSpell.php
+data
+
+== ubuntu2204 PHP 8.1.2-1ubuntu2.31
+  gd 2.3.0
+  ImageMagick 6.9.11-60 Q16 x86_64 2 raqm:0 pango:0
+  pango: The path does not exist: /IBM Plex Sans Arabic
+  lib libgd.so.3
+
+== ubuntu2404 PHP 8.3.6
+  gd 2.3.3
+  ImageMagick 6.9.12-98 Q16 x86_64 1 raqm:0 pango:0
+  pango: The path does not exist: /IBM Plex Sans Arabic
+  lib libgd.so.3
+
+== ubuntu2604 PHP 8.5.4
+  gd 2.3.3
+  ImageMagick 7.1.2-18 Q16 x86_64 23 raqm:0 pango:0
+  pango: The path does not exist: /IBM Plex Sans Arabic
+  lib libgd.so.3
+
+== debian12 PHP 8.2.37
+  gd 2.3.3
+  ImageMagick 6.9.11-60 Q16 x86_64 2 raqm:0 pango:0
+  pango: The path does not exist: /IBM Plex Sans Arabic
+  lib libgd.so.3
+
+== debian13 PHP 8.4.29
+  gd 2.3.3
+  ImageMagick 7.1.1-43 Q16 x86_64 22 raqm:0 pango:0
+  pango: The path does not exist: /IBM Plex Sans Arabic
+  lib libgd.so.3
+
+== fedora PHP 8.5.14
+  gd 2.3.3
+  ImageMagick 7.1.2-38 Q16-HDRI x86_ raqm:1 pango:1
+  pango: The path does not exist: /IBM Plex Sans Arabic
+  lib libraqm.so.0
+  lib libgd.so.3
+
+== alpine PHP 8.4.29
+  gd bundled (2.1.0 compatible)
+  ImageMagick 7.1.2-38 Q16-HDRI x86_ raqm:1 pango:1
+  pango: The path does not exist: /IBM Plex Sans Arabic
+
+== docker PHP 8.5.14
+  gd bundled (2.1.0 compatible)
+  ImageMagick 7.1.1-43 Q16 x86_64 22 raqm:0 pango:1
+  pango: The path does not exist: /IBM Plex Sans Arabic
+
+== alma9 PHP 8.0.30
+  gd 2.3.2
+  ImageMagick 6.9.13-63 Q16 x86_64 2 raqm:1 pango:1
+  pango: The path does not exist: /IBM Plex Sans Arabic
+  lib libraqm.so.0
+  lib libgd.so.3
+54
