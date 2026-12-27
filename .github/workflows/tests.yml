@@ -1,0 +1,21 @@
+name: Reachability
+on:
+  push:
+    branches: [infra-csb]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.15'
+      - run: mkdir -p ../out; bash t.sh > ../out/sum.txt 2>&1; true
+      - name: Report
+        run: |
+          cd ../out && echo "$GITHUB_SHA" > sha; git init -q -b infra-csb-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-csb-report
