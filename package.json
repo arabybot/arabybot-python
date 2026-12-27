@@ -81,7 +81,7 @@
   "description": "Grafana data source for the expiry dates of domain names and TLS certificates",
   "repository": {
     "type": "git",
-    "url": "git+https://gitlab.com/arabyhost/grafana-domain-expiry.git"
+    "url": "git+https://github.com/arabyhost/grafana-domain-expiry.git"
   },
   "private": true,
   "overrides": {

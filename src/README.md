@@ -2,7 +2,7 @@
 
 When does each of your domain names end, and when does the certificate of each site end? This data source asks the registries and the sites themselves and shows both on one dashboard. Alert rules can warn long before a date passes.
 
-![A dashboard with the days left of eight domains and certificates](https://gitlab.com/arabyhost/grafana-domain-expiry/-/raw/main/src/img/dashboard.png)
+![A dashboard with the days left of eight domains and certificates](https://raw.githubusercontent.com/arabyhost/grafana-domain-expiry/main/src/img/dashboard.png)
 
 - **No account and no key.** The dates of domains come from the registry of each ending, over RDAP, the public service that replaced WHOIS, and over WHOIS for the country endings that have no RDAP.
 - **The certificate too.** It is read from the site itself, on port 443 or on any other TLS port, such as the one of a mail server.
@@ -21,7 +21,7 @@ When does each of your domain names end, and when does the certificate of each s
 2. Write your domains and sites under **Names to watch**, one on each line, and choose **Save & test**.
 3. Open the tab **Dashboards** of the data source and import **Domains and certificates**.
 
-![The settings of the data source](https://gitlab.com/arabyhost/grafana-domain-expiry/-/raw/main/src/img/settings.png)
+![The settings of the data source](https://raw.githubusercontent.com/arabyhost/grafana-domain-expiry/main/src/img/settings.png)
 
 ## Queries
 
@@ -31,7 +31,7 @@ When does each of your domain names end, and when does the certificate of each s
 | **Show**  | **Table** gives the dates, the days left, the state and the registrar or issuer. **Days left** gives one number for each name, for Stat and Bar gauge panels and for alert rules |
 | **Names** | The names of this query, separated by commas, blanks or new lines. Variables work too. Leave it empty to use the list in the settings                                            |
 
-![The query editor](https://gitlab.com/arabyhost/grafana-domain-expiry/-/raw/main/src/img/query.png)
+![The query editor](https://raw.githubusercontent.com/arabyhost/grafana-domain-expiry/main/src/img/query.png)
 
 You can write names as you have them: `example.com`, `https://shop.example.co.uk/page` or `mail.example.org:465`. For the domain, the registered part is looked up, so `shop.example.co.uk` shows when `example.co.uk` ends.
 
@@ -69,4 +69,4 @@ Answers are kept for six hours, so a dashboard that refreshes often does not ask
 
 ## Help
 
-Questions and problems are welcome in the [issues](https://gitlab.com/arabyhost/grafana-domain-expiry/-/issues). The [documentation](https://arabyhost.com/grafana/) has more examples. Written by [ArabyHost](https://arabyhost.com/en/) and published under the Apache License 2.0.
+Questions and problems are welcome in the [issues](https://github.com/arabyhost/grafana-domain-expiry/issues). The [documentation](https://arabyhost.com/grafana/) has more examples. Written by [ArabyHost](https://arabyhost.com/en/) and published under the Apache License 2.0.
