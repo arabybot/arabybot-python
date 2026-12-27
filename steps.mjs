@@ -1,0 +1,13 @@
+import { chromium } from 'playwright'; import fs from 'fs';
+const O=process.env.O, B='http://127.0.0.1:8081/index.php'; const b=await chromium.launch(); const log=[]; const L=(...a)=>log.push(a.join(' '));
+const c=await b.newContext({viewport:{width:1300,height:900},acceptDownloads:true}); const p=await c.newPage(); p.setDefaultTimeout(12000);
+p.on('dialog',async d=>{ L('DIALOG',d.type(),d.message().slice(0,200).replace(/\s+/g,' ')); await d.accept(); });
+const T=async(n,f)=>{ try { await f(); L(n,'done'); } catch(e) { L(n,'FAIL',String(e).slice(0,250)); } await p.screenshot({path:O+'/s/'+n+'.png',fullPage:true}).catch(()=>{}); };
+const txt=async s=>(await p.evaluate(s=>[...document.querySelectorAll(s)].filter(x=>x.offsetParent).map(x=>x.innerText).join(' || '),s)).replace(/\s+/g,' ').slice(0,300);
+const go=(q,l='en')=>p.goto(B+'?lang='+l+'&'+q,{waitUntil:'networkidle'});
+await T('ops-ar',async()=>{ await go('route=/table/operations&db=shop&table=customers','ar'); L(await txt('.card-header')); L('red:',await txt('a.text-danger, .text-danger')); });
+await T('ops-en',async()=>{ await go('route=/table/operations&db=shop&table=customers'); L(await txt('.card-header')); L('red:',await txt('a.text-danger, .text-danger')); });
+await T('rename',async()=>{ const n=await p.$$eval('input[name=new_name]',x=>x.map(y=>y.closest('form').id+':'+y.value)); L(n.join(',')); await p.fill('#tableOptionsForm input[name=new_name]','clients'); await p.click('#tableOptionsForm input[type=submit]'); await p.waitForTimeout(2500); L(await txt('.alert')); });
+await T('truncate',async()=>{ await go('route=/table/operations&db=shop&table=orders'); await p.click('#truncate_tbl_anchor'); await p.waitForTimeout(1500); L('modal:',await txt('.modal.show, .ui-dialog')); const k=await p.$('.modal.show .btn:has-text("OK"), .ui-dialog button:has-text("OK")'); if(k) await k.click(); await p.waitForTimeout(1500); L(await txt('.alert')); });
+await T('csv',async()=>{ await go('route=/table/export&db=shop&table=products&single_table=1'); L((await p.$$eval('#plugins option',x=>x.map(y=>y.textContent.trim()))).join(', ')); await p.selectOption('#plugins',{label:'CSV for MS Excel'}); const [d]=await Promise.all([p.waitForEvent('download'),p.click('#buttonGo')]); await d.saveAs(O+'/s/x.csv'); L(d.suggestedFilename(),fs.readFileSync(O+'/s/x.csv').subarray(0,60).toString('hex')); });
+fs.writeFileSync(O+'/shots.txt',log.join('\n')+'\n'); await b.close();
