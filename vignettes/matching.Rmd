@@ -1,0 +1,104 @@
+---
+title: "Matching Arabic names"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Matching Arabic names}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+```
+
+A hospital writes *Mohamed*, the ministry writes *Muhammad*, and the ID card says محمد. Lists of people from Arab countries
+rarely agree on the Latin spelling, because there is no spelling to agree on: every country, and often every family, has its
+own habit. This vignette shows how to compare and join such lists.
+
+```{r}
+library(arabicnames)
+```
+
+## One name, many spellings
+
+The data set `name_spellings` counts how people from 19 Arab countries write their names. Here is the most frequent name of all, محمد:
+
+```{r}
+head(latin_spellings("محمد"), 8)
+```
+
+The habit depends on the country. In Jordan and in Morocco the same name looks like this:
+
+```{r}
+head(latin_spellings("محمد", "jo"), 3)
+head(latin_spellings("محمد", "ma"), 3)
+```
+
+The other direction is less clear. A Latin spelling can stand for several Arabic names:
+
+```{r}
+arabic_spellings("Salem")
+```
+
+## Are these the same name?
+
+`compare_names()` gives a number between 0 and 1, and `same_name()` cuts it at 0.5.
+
+```{r}
+compare_names("Mohamed", c("Muhammad", "Mohammed", "Mahmoud", "Ahmed"))
+
+same_name("Youssef Chahine", "Yusuf Shahin")
+same_name("Abderrahmane", "Abdul Rahman")
+same_name("محمد صلاح", "Mohammed Salah")
+```
+
+It helps to see what is compared. `name_sounds()` shows it: the article is gone, *ou* and *u* are one sound, and so on.
+
+```{r}
+name_sounds(c("Al-Hassan", "Elhassan", "Houcine", "Hussein", "حسين"))
+```
+
+These strings are compared with an edit distance in which each change has its own cost. The costs were not chosen by hand. They
+were learned from pairs of spellings in the data: *o* for *u* is in thousands of pairs of the same name, *m* for *n* is not.
+
+## Joining two lists
+
+```{r}
+clinic <- data.frame(name = c("Mohamed Abdelrahman", "Khadija Bennani", "Yasser Hamdy", "Nour El Din Aly", "John Smith"),
+                     visits = c(3, 1, 7, 2, 4))
+registry <- data.frame(name = c("Yasir Hamdi", "Muhammad Abd al-Rahman", "نور الدين علي", "Khadidja Benani"),
+                       id = c("A-17", "A-20", "B-03", "B-11"))
+
+found <- match_names(clinic$name, registry$name)
+found
+cbind(clinic, id = registry$id[found$row])
+```
+
+Middle names may be missing on one side, so `Ahmed Hassan` fits `Ahmed Ali Hassan`. When that is too generous, `whole = TRUE`
+asks for the same number of words.
+
+Equal names are not equal people. *Mohamed Ali* fits many of them, so join by the name and something else, such as the date of
+birth or the town, and look at pairs with a similarity near 0.5 yourself.
+
+## How well does it work?
+
+For this test, the names were split into two halves. The costs were learned from one half and tried on the other, with
+spellings that at least two people use. The pairs that are *not* the same name were chosen to be hard: they begin with the same
+consonants. The table gives the average of two such splits.
+
+| Method | Of the pairs with the same name, found | Of the pairs found, right |
+|---|---|---|
+| This package, Latin against Latin | 92% | 92% |
+| This package, Arabic against Latin | 98% | 91% |
+| Edit distance, at its best cut | 81% | 67% |
+| Soundex | 62% | 59% |
+
+On an ordinary list, where most names are not alike at all, all methods look better than this. The script behind the table is
+`data-raw/model.py` in the package's source repository.
+
+## Where the data come from
+
+The counts are from people in [Wikidata](https://www.wikidata.org/) with a label in Arabic and one in English, read on 24
+December 2026. They are well-known people, so men and public figures weigh more than in the population. The page
+[Arabic names in English](https://arabybot.com/tools/arabic-name-in-english) describes how the names were collected, has the
+file for download, and looks up single names without R.

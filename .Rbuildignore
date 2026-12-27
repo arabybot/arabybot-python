@@ -1,0 +1,6 @@
+^data-raw$
+^\.git$
+^\.github$
+^README\.md$
+^cran-comments\.md$
+^trial\.sh$

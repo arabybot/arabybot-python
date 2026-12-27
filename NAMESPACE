@@ -1,0 +1,6 @@
+export(arabic_spellings)
+export(compare_names)
+export(latin_spellings)
+export(match_names)
+export(name_sounds)
+export(same_name)

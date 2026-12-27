@@ -1,0 +1,501 @@
+x,y,sounds_x,sounds_y,similarity
+Nacer,Nassar,naser,nasar,0.9444
+Hammud,Humoud,hamud,humud,0.5305
+Atiyeh,Attia,atiye,atia,0.9383
+Al Safi,Safi,safi,safi,0.9726
+Al-Jassem,Al-Jassim,jasem,jasim,0.9631
+Abd El Hameed,Abdel Hamid,abdhamid,abdhamid,0.9726
+Eltayeb,Taieb,tEeb,tEeb,0.9726
+Sadiq,Sadok,sadiq,sadok,0.6797
+Naceur,Naser,naseur,naser,0.7552
+Abdesalam,Abdesselem,abdesalam,abdselem,0.7834
+El-Sharif,Shareef,Sarif,Sarif,0.9726
+Yousif,Yusuf,yusif,yusuf,0.4535
+Abdel Khalek,Abdul Khaliq,abdxalek,abdxaliq,0.9635
+Hassoun,Hassun,hasun,hasun,0.9726
+Al-Haddad,Hadded,hadad,haded,0.9444
+Montassar,Montasser,montasar,montaser,0.9520
+Mahmoud,Mahmud,mahmud,mahmud,0.9726
+Al-Bakri,Bakri,bakri,bakri,0.9726
+Al-Ghoul,Ghoul,Gul,Gul,0.9726
+Al-Wadi,Wadi,wadi,wadi,0.9726
+Abdel Samad,Abdessamed,abdsamad,abdsamed,0.9520
+Al Abidin,El Abidine,abdin,abdin,0.9726
+Al Nasser,Naceur,naser,naseur,0.7552
+Salah al-Din,Slaheddine,saladin,sladin,0.5998
+Abdelkader,Abdulqader,abdkader,abdqader,0.9712
+Hocine,Houcine,hosin,husin,0.9708
+Abou El Kacem,Abu Al-Qasim,abwelkasem,abualqasim,0.8783
+Chami,El Shamy,cami,Sami,0.9705
+Al-Najdi,Najdi,najdi,najdi,0.9726
+Al-Salloum,Saloum,salum,salum,0.9726
+Mahieddine,Mohieddin,mahdin,mohdin,0.8418
+Abdul Kader,Abdul Qader,abdkader,abdqader,0.9712
+Atiyah,Attia,atiya,atia,0.9707
+Al-Omrani,El Omrani,omrani,omrani,0.9726
+Jasim,Jassem,jasim,jasem,0.9631
+Bechri,Boshra,becri,boSra,0.1524
+Esa,Essa,esa,esa,0.9726
+Abdel Majid,Abdul-Majeed,abdmajid,abdmajid,0.9726
+Al-Mohammed,Mohamad,mohamed,mohamad,0.9501
+Abd El Aziz,Abd Elaziz,abdaziz,abdaziz,0.9726
+Khidir,Khudr,xidir,xudr,0.0069
+Abdel-Kader,Abdul Qadir,abdkader,abdqadir,0.9635
+Hassine,Hussien,hasin,husien,0.2404
+Ramazan,Romdhane,ramazan,romDan,0.1857
+Al Said,Said,sEd,sEd,0.9726
+Abd al-Sattar,Abdessattar,abdsatar,abdsatar,0.9726
+Al-Tayyib,Taib,tEyib,tEb,0.2034
+Makkawi,Mekkawi,makOi,mekOi,0.9444
+Al Ani,Al-Ani,ani,ani,0.9726
+Abd Al Salam,Abdelsalam,abdsalam,abdsalam,0.9726
+Al Hassan,Alhassan,hasan,hasan,0.9726
+Al-Masri,Elmasry,masri,masri,0.9726
+Al-Musa,Musa,musa,musa,0.9726
+El-Minshawi,Minshawi,minSOi,minSOi,0.9726
+Abd al-Al,Abdelaal,abdalal,abdal,0.0988
+Abdessamed,Abdulsamad,abdsamed,abdsamad,0.9520
+Al Nuaimi,Al-Nuaymi,nuEmi,nuEmi,0.9726
+Tarik,Tariq,tarik,tariq,0.9708
+Abd al-Munim,Abdul Monem,abdmunim,abdmonem,0.9635
+Sabet,Thabet,sabet,Tabet,0.9708
+Abdh,Abdo,abD,abdo,0.5741
+Rida,Ridha,rida,riDa,0.9705
+Talaat,Talat,talat,talat,0.9726
+Al-Masry,Masri,masri,masri,0.9726
+Mahamed,Mehammad,mahamed,mehamad,0.9107
+Abdelmonem,Abdul Munim,abdmonem,abdmunim,0.9635
+Jomaa,Jumaah,joma,juma,0.9705
+Al-Khulaifi,Khelifi,xulEfi,xelifi,0.7947
+Abdul Wahab,Abdulwahab,abdwahab,abdwahab,0.9726
+Al Thani,Thani,Tani,Tani,0.9726
+Al-Hallaq,Hallaq,halaq,halaq,0.9726
+Abdel Khaliq,Abdul Khaleq,abdxaliq,abdxaleq,0.9653
+Abdel-Hamid,Abdelhamid,abdhamid,abdhamid,0.9726
+Ayad,Eyad,Ead,Ead,0.9726
+Yousry,Youssri,yusri,yusri,0.9726
+Al-Amin,El-Amin,amin,amin,0.9726
+Attieh,Attiyah,atie,atiya,0.9383
+Abdeen,Al-Abidin,abdin,abdin,0.9726
+Al Hassan,El Hacen,hasan,hasen,0.9444
+Kaoutar,Kaouther,kOtar,kOTer,0.9408
+Al-Tayyib,Taieb,tEyib,tEeb,0.9598
+Al-Douri,Al-Duri,duri,duri,0.9726
+Sakina,Soukaina,sakina,sukEna,0.4375
+Abdel Majid,Abdul Majid,abdmajid,abdmajid,0.9726
+Hachemi,Hechmi,hacemi,hecmi,0.8075
+Sleiman,Souleyman,slEman,sulEman,0.7896
+Zouhaier,Zuhair,zuhEer,zuhEr,0.8945
+Abdul Hameed,Abdul-Hamid,abdhamid,abdhamid,0.9726
+Ezzeldin,Izz al-Din,ezdin,izdin,0.9631
+Aissaoui,Al-Isawi,EsOi,isOi,0.9396
+Hachad,Hashad,hacad,haSad,0.9708
+Mondher,Mounzer,monDer,munzer,0.9692
+Al-Otaibi,Al-Utaybi,otEbi,utEbi,0.9708
+Kanaan,Kanan,kanan,kanan,0.9726
+Al-Misri,El-Masri,misri,masri,0.4768
+Abd al-Qadir,Abdelkader,abdqadir,abdkader,0.9635
+Hassine,Lhoucine,hasin,lhusin,0.0899
+El-Hage,Hajj,hag,haj,0.9702
+Abass,Abbas,abas,abas,0.9726
+Mbarek,Mobarak,mbarek,mobarak,0.6413
+Al Amrani,Amrani,amrani,amrani,0.9726
+Al-Qattan,Cattan,qatan,catan,0.9708
+Al-Said,Said,sEd,sEd,0.9726
+Moatasem,Mutasim,moatasem,mutasim,0.5785
+Ayache,Ayash,Eac,EaS,0.9702
+El Shafei,El-Shafei,SafE,SafE,0.9726
+Abdul Latif,Abdul-Latif,abdlatif,abdlatif,0.9726
+Driss,Idriss,dris,idris,0.2666
+Boubaker,Boubekeur,bubaker,bubekeur,0.7058
+Aboubakr,Abubaker,abubakr,abubaker,0.9124
+Shareef,Sherif,Sarif,Serif,0.9444
+Abdel-Kader,Abdulqadir,abdkader,abdqadir,0.9635
+Abd ar-Rahman,Abdel-Rahman,abdrahman,abdrahman,0.9726
+Hendawy,Hindawi,hendOi,hindOi,0.9640
+Zayd,Zeid,zEd,zEd,0.9726
+Marouen,Marwan,marwen,marwan,0.9477
+Rochdi,Roshdi,rocdi,roSdi,0.9708
+Ezz el-Din,Izz ad-Din,ezdin,izdin,0.9631
+Almalki,El Malki,malki,malki,0.9726
+Zuhair,Zuhayr,zuhEr,zuhEr,0.9726
+Abdelmaguid,Abdul Megid,abdmagid,abdmegid,0.9520
+Mala,Mulla,mala,mula,0.4292
+Al-Sharif,El-Sherif,Sarif,Serif,0.9444
+Abdul-Qadir,Abdulkader,abdqadir,abdkader,0.9635
+Kadri,Qadri,kadri,qadri,0.9708
+Samia,Samiyah,samia,samiya,0.9709
+Hammouda,Hamouda,hamuda,hamuda,0.9726
+Haitham,Haithem,hETam,hETem,0.9444
+Chaimae,Shaimaa,cEma,SEma,0.9705
+Al-Haj,Hadj,haj,haj,0.9726
+Amri,El Amri,amri,amri,0.9726
+Abd-Ar-Rahman,Abdel Rahman,abdrahman,abdrahman,0.9726
+Abdel Salam,Abdelsalam,abdsalam,abdsalam,0.9726
+Al-Hamad,Hamed,hamad,hamed,0.9444
+Asaad,Lassaad,asad,lasad,0.6680
+Al-Fadhel,Al-Fadil,faDel,fadil,0.9606
+Al Hasan,Hasan,hasan,hasan,0.9726
+Al-Alusi,Alousi,alusi,alusi,0.9726
+Abd al-Halim,Abdelhaleem,abdhalim,abdhalim,0.9726
+Abdel Raouf,Abdul Rauf,abdrOf,abdrOf,0.9726
+Abdelhadi,Abdul Hadi,abdhadi,abdhadi,0.9726
+Mohsin,Muhsen,mohsin,muhsen,0.9618
+Al-Omar,Aomar,omar,aomar,0.4417
+Husain,Lhoucine,husEn,lhusin,0.5670
+Chawki,Shawki,cOki,SOki,0.9705
+Abd al-Latif,Abd el-Latif,abdlatif,abdlatif,0.9726
+Fatema,Fatimah,fatema,fatima,0.9640
+Boubakeur,Boubekeur,bubakeur,bubekeur,0.9520
+Al Sayed,El-Sayyed,sEed,sEyed,0.9707
+Osama,Oussama,osama,usama,0.9708
+Manaf,Mandour,manaf,mandur,0.0001
+Al-Zeyoudi,Azzedine,zEudi,azdin,0.0000
+Al-Ameri,Omrani,ameri,omrani,0.0002
+Afilal,Fellah,afilal,fela,0.0443
+Mais,Masud,mEs,masud,0.0000
+Amalou,Malik,amalu,malik,0.0001
+Tej,Tijani,tej,tijani,0.0000
+Al Otaibi,Al-Tayeb,otEbi,tEeb,0.0045
+Aboul Fotouh,Bilel,abulfotuh,bilel,0.0000
+El-Hariri,Harith,hariri,hariT,0.0184
+Farouk,Ferial,faruk,ferial,0.0002
+Al-Arhabi,Rahmani,arhabi,rahmani,0.0000
+Yamina,Yomna,yamina,yomna,0.0719
+Daham,Daho,daham,daho,0.0137
+Mishaal,Mushaima,miSal,muSEma,0.0000
+Al-Gharbawi,Ghariani,GarbOi,Gariani,0.0001
+Samaan,Usman,saman,usman,0.0690
+Zeghal,Zoghlami,zeGal,zoGlami,0.0001
+Al-Yawer,Alrowaiei,iOer,rOE,0.0000
+Murshid,Myriam,murSid,miriam,0.0000
+Najoua,Nijim,najwa,nijim,0.0000
+Hmam,Humaid,hmam,humEd,0.0000
+Bander,Benhamou,bander,benhamu,0.0001
+Al Awamleh,Maalouf,Oamle,maluf,0.0000
+Abdessalam,Abdul Kareem,abdsalam,abdkarim,0.0007
+Al-Zamili,Azzam,zamili,azam,0.0000
+Khalfan,Khawla,xalfan,xOla,0.0000
+Al Tumah,Tamari,tuma,tamari,0.0001
+Al-Hafiz,Haftar,hafiz,haftar,0.0000
+Radouane,Redouani,radwan,redwani,0.2912
+Adnan,Dunya,adnan,dunia,0.0000
+Al-Douri,Daraghmeh,duri,daraGme,0.0000
+Al-Nabulsi,Nabhan,nabulsi,nabhan,0.0002
+Abd al-Latif,Abdeslam,abdlatif,abdeslam,0.0000
+Al-Khulaif,Khalfi,xulEf,xalfi,0.0001
+Al-Hallaq,Hala,halaq,hala,0.1104
+Haikal,Hakimi,hEkal,hakimi,0.0000
+Fellah,Fleifel,fela,flEfel,0.0001
+Mokhtari,Moukhtar,moxtari,muxtar,0.4252
+Makrem,Mikati,makrem,mikati,0.0000
+Maaroufi,Mir,marufi,mir,0.0000
+Darin,Deriche,darin,deric,0.2031
+Adil,Dali,adil,dali,0.0001
+Al-Hafez,Hafida,hafez,hafida,0.1511
+Madjid,Majidi,majid,majidi,0.3602
+Hammouda,Homsi,hamuda,homsi,0.0001
+Morris,Myrna,moris,mirna,0.0001
+Al-Subaie,Sabrine,subE,sabrin,0.0000
+Lahham,Lahrichi,laham,lahrici,0.0000
+Abu Akleh,Al-Bakri,abuakle,bakri,0.0007
+Sabrine,Sebai,sabrin,sebE,0.0002
+Abdel Nabi,Badar,abdnabi,badar,0.0000
+Merbah,Mirghani,merba,mirGani,0.0001
+Mezzour,Muzna,mezur,muzna,0.0001
+Esmaeil,Usman,esmaEl,usman,0.0034
+Maalouf,Melissa,maluf,melisa,0.0001
+Anissa,Nacera,anisa,nasera,0.0000
+Kasri,Kassis,kasri,kasis,0.0008
+Khairallah,Khayr al-Din,xErala,xErdin,0.0000
+Lamees,Lemrabott,lamis,lemrabot,0.0000
+Rawhi,Rihani,rOhi,rihani,0.0000
+Aboul Fotouh,Belhocine,abulfotuh,belhosin,0.0000
+Razzouk,Reza,razuk,reza,0.0042
+Maysaloun,Messadi,mEsalun,mesadi,0.0003
+Liwaa,Louai,liwa,lwE,0.0003
+Aminah,Manoubi,amina,manubi,0.0000
+Abou Ouf,Abu Fares,abuf,abufares,0.0000
+Al-Najdi,Najm,najdi,najm,0.0013
+Al-Amili,Imil,amili,imil,0.0076
+Al Fayez,Fazzani,fEez,fazani,0.0000
+Al Azawi,Az,azOi,az,0.0001
+Wafaa,Wafi,wafa,wafi,0.3717
+Hayek,Haykal,hEek,hEkal,0.0091
+Fatih,Fatin,fati,fatin,0.1104
+Abdulrazzaq,Abdusalam,abdrazaq,abdusalam,0.0001
+Hassine,Hassoun,hasin,hasun,0.4535
+Ramadhan,Rim,ramaDan,rim,0.0000
+Abdul Karim,Abdulrazaq,abdkarim,abdrazaq,0.0000
+Shalaby,Shelbaya,Salabi,SelbEa,0.0125
+Nafi,Nayef,nafi,nEef,0.0003
+Abdel Nasser,Badri,abdnaser,badri,0.0000
+Chahrour,Chehade,cahrur,cehad,0.0001
+Al-Sadi,Al-Saud,sadi,sOd,0.0003
+Freiha,Frej,frEha,frej,0.0021
+Al-Qadi,Qaddur,qadi,qadur,0.0083
+Chaabi,Chibane,cabi,ciban,0.0001
+Maya,Mayy,mEa,mEi,0.2389
+Qadduri,Qaid,qaduri,qEd,0.0000
+Idrees,Idrissi,idris,idrisi,0.3602
+Al-Sada,Essaid,sada,sEd,0.0008
+Abdelaziz,Badriyya,abdaziz,badriya,0.0000
+Ouahid,Wahba,wahid,wahba,0.0008
+Munajjid,Mundhir,munajid,munDir,0.0009
+Adnen,Danny,adnen,dani,0.0000
+Nawaf,Noufissa,nOaf,nufisa,0.0000
+Abderaouf,Abdul-Qader,abderOf,abdqader,0.0000
+Shakaa,Shakir,Saka,Sakir,0.0026
+El Malki,Melhem,malki,melhem,0.0008
+El Jaouhari,Jawaher,jOhari,jOaher,0.0125
+Mitri,Muteb,mitri,muteb,0.0000
+Abu Al-Saud,Belmir,abualsOd,belmir,0.0000
+Adam,Damen,adam,damen,0.0006
+Al-Jadaani,Joud,jadani,jud,0.0000
+Abdel-Rahim,Badra,abdrahim,badra,0.0000
+Najjar,Najoua,najar,najwa,0.0050
+Al-Hayek,Hakeem,hEek,hakim,0.0000
+Adnane,Dieng,adnan,dieng,0.0000
+Aboubaker,Baban,abubaker,baban,0.0000
+Abdel Rahim,Abdelmounaim,abdrahim,abdmunEm,0.0003
+Bassam,Boustani,basam,bustani,0.0000
+Qaddoura,Qaid,qadura,qEd,0.0000
+Hadil,Hedia,hadil,hedia,0.0873
+Mabrouka,Mbarka,mabruka,mbarka,0.0066
+Lahmar,Lahoucine,lahmar,lahusin,0.0000
+Haji,Hajjar,haji,hajar,0.0028
+Abdel Kawy,Abdelwahab,abdkOi,abdwahab,0.0000
+Yamani,Yomna,yamani,yomna,0.0047
+Abu Shadi,Bashshar,abuSadi,baSar,0.0000
+Ayad,Doaa,Ead,doa,0.0000
+Adnen,Daniel,adnen,daniel,0.0000
+Ashour,Shirin,aSur,Sirin,0.0000
+Abd al-Ghaffar,Abdesselam,abdGafar,abdselam,0.0002
+Gharaibeh,Gharbi,GarEbe,Garbi,0.1369
+Farea,Feras,farea,feras,0.1023
+Mohammad,Mouhcine,mohamad,muhsin,0.0000
+Al-Awwad,Wadad,Owad,wadad,0.0030
+Daniel,Donia,daniel,donia,0.1528
+Hamadeh,Hamze,hamade,hamz,0.0400
+Al-Amin,Munira,amin,munira,0.0000
+Al Hashimi,Hashad,haSimi,haSad,0.0001
+Bandar,Bennouna,bandar,benuna,0.0001
+Schehade,Shiha,Sehad,Siha,0.0823
+Al-Qadiri,Qaddur,qadiri,qadur,0.0154
+Farouq,Ferid,faruq,ferid,0.0050
+Al Yasin,Yousuf,yasin,yusuf,0.0001
+Al-Jasmi,Jasim,jasmi,jasim,0.0059
+Al-Mutawakkil,Muti,mutOakil,muti,0.0000
+Al Kaabi,Kaabour,kabi,kabur,0.0083
+Al Khatib,Khitam,xatib,xitam,0.0001
+Abdul Kader,Badr,abdkader,badr,0.0000
+Al Rassi,Rasul,rasi,rasul,0.0369
+Abu Salih,Al Abbasi,abusali,abasi,0.0047
+Saad,Saud,sad,sOd,0.0336
+Adem,Demeh,adem,deme,0.1048
+Chahed,Chiheb,cahed,ciheb,0.0042
+Al Gaood,Gueddiche,gOd,gedic,0.0000
+Abdel Ghaffar,Abdulellah,abdGafar,abdela,0.0000
+Habib,Heba,habib,heba,0.0012
+Rabah,Rabha,raba,rabha,0.5227
+Karema,Karman,karema,karman,0.0629
+ابتسام,Btissam,abtsam,btisam,0.9901
+هيام,Hiam,hyam,hiam,0.9949
+دوللي,Dolly,dwlly,doli,0.2094
+نجيب,Najeeb,njyb,najib,0.9690
+المطيري,Al Mutairi,mtyry,mutEri,0.9681
+حسن,Hsn,hsn,hsn,0.9990
+عبد الرؤوف,Abd al-Rauf,abdrwwf,abdrOf,0.9832
+السنباطي,El Sonbaty,snbaty,sonbati,0.9924
+نزيه,Nazih,nzyh,nazi,0.2434
+الصواف,Al-Sawwaf,swaf,sOwaf,0.9970
+بشار,Bachar,bSar,bacar,0.9924
+عبد الرحمن,Abdurrahman,abdrhmn,abdrahman,0.9821
+المكي,Mekki,mky,meki,0.9848
+رزق,Rizk,rzq,rizk,0.9974
+الطراونة,Tarawneh,trawn,tarOne,0.9621
+سالم,Salim,salm,salim,0.9979
+كاظم,Kadhum,kaDm,kaDum,0.9974
+أكلي,Akli,akly,akli,0.9949
+روحية,Rawheya,rwhy,rOhEa,0.7932
+الفقيه,El Fakih,fqyh,faki,0.2246
+نور الدين,Nordine,nwrdyn,nordin,0.9782
+هاجر,Hagar,hajr,hagar,0.9924
+عبد الباقي,Abdelbaki,abdbaqy,abdbaki,0.9963
+بشارة,Beshara,bSar,beSara,0.9858
+الخميس,Al-Khamis,xmys,xamis,0.9690
+رفعت,Rifaat,rfAt,rifat,0.9696
+سرمد,Sarmad,srmd,sarmad,0.9625
+عماد,Imed,Amad,imed,0.9840
+الشعبي,Chaabi,SAby,cabi,0.9080
+الناصري,Al-Nasiri,nasry,nasiri,0.9923
+شاهين,Shaheen,Sahyn,Sahin,0.9957
+ميشيل,Michel,mySyl,micel,0.9771
+رضا,Ridha,rDa,riDa,0.9977
+روزا,Rosa,rwza,rosa,0.4117
+نادر,Nader,nadr,nader,0.9976
+البحري,El Bahri,bhry,bahri,0.9690
+بالهول,Abulhoul,balhwl,abulhul,0.9040
+رسول,Rasul,rswl,rasul,0.9473
+حسين,Husain,hsyn,husEn,0.9898
+العبادي,Al-Abadi,Abady,abadi,0.9463
+سعود,Saud,sAwd,sOd,0.9693
+فاطمة,Fatma,fatm,fatma,0.9931
+سرور,Sorour,srwr,sorur,0.9805
+رابح,Rabah,rabh,raba,0.8457
+العماري,Lamari,Amary,lamari,0.6820
+الحديثي,Al-Haditi,hdyTy,haditi,0.8862
+مهنا,Mehanna,mhna,mehana,0.9858
+الحمدان,Al-Hamdan,hmdan,hamdan,0.9942
+العوادي,Aouadi,Awady,Oadi,0.9117
+رستم,Rostam,rstm,rostam,0.9855
+المصطفى,Al-Mustafa,mstfa,mustafa,0.9881
+محيي الدين,Mohieddin,mhyydyn,mohdin,0.9715
+العلمي,Alami,Almy,alami,0.6749
+سفيان,Sofien,sfyan,sofien,0.9759
+بوبكر,Boubakeur,bwbkr,bubakeur,0.8871
+نزهة,Nouzha,nzh,nuzha,0.9794
+الرياحي,Riahi,ryahy,riahi,0.9819
+الكتاني,Kettani,ktany,ketani,0.9912
+الضامن,Damen,Damn,damen,0.9971
+باسيلي,Bassili,basyly,basili,0.9859
+يونان,Yonan,ywnan,yonan,0.9930
+الوزاني,Ouazzani,wzany,wazani,0.9775
+خير الدين,Khayr al-Din,xyrdyn,xErdin,0.9875
+لينا,Lina,lyna,lina,0.9949
+هوساوي,Hawsawi,hwsawy,hOsOi,0.9135
+حسيب,Haseeb,hsyb,hasib,0.9690
+علاء,Alaa,Ala,ala,0.9725
+بثينة,Buthaina,bTyn,buTEna,0.9463
+صادق,Sadek,sadq,sadek,0.9973
+سهام,Sihem,sham,sihem,0.9937
+سرور,Srour,srwr,srur,0.9908
+عفت,Effat,Aft,efat,0.9440
+يحيى,Yahia,yhya,yahia,0.9690
+إيناس,Inas,aynas,inas,0.9690
+راضي,Rady,raDy,radi,0.9938
+سكاكيني,Sakakini,skakyny,sakakini,0.9543
+عقل,Aqel,Aql,aqel,0.9440
+مكوار,Mekouar,mkwar,mekwar,0.9978
+خوري,Khouri,xwry,xuri,0.9555
+بوسنينة,Bousnina,bwsnyn,busnina,0.9082
+ماجد,Majid,majd,majid,0.9979
+ناظم,Nadhim,naDm,naDim,0.9979
+سمعان,Samaan,smAan,saman,0.9868
+الرواتبي,Rouatbi,rwatby,rwatbi,0.9962
+أنغام,Angham,anGam,anGam,0.9990
+السديري,Al-Sudairi,sdyry,sudEri,0.9681
+الأرناؤوط,Larnaout,arnawwt,larnOt,0.5252
+مكتوم,Maktoum,mktwm,maktum,0.9634
+خير الدين,Kheireddine,xyrdyn,xErdin,0.9875
+رانيا,Rania,ranya,rania,0.9957
+بوعجيلة,Bouajila,bwAjyl,bwajila,0.8538
+عايض,Ayed,AayD,Eed,0.9507
+العقابي,Al-Iqabi,Aqaby,iqabi,0.9823
+صفية,Safia,sfy,safia,0.7680
+راشد,Rached,raSd,raced,0.9973
+ناصر,Naseer,nasr,nasir,0.9979
+إيمي,Amy,aymy,ami,0.9858
+نوران,Nouran,nwran,nuran,0.9927
+حايك,Hayek,hayk,hEek,0.9858
+رانية,Rania,rany,rania,0.9690
+بول,Abdelouahab,bwl,abdwahab,0.0000
+زيدان,Zouaoui,zydan,zwOi,0.0001
+مباركة,Imad,mbark,imad,0.0000
+لطيف,Lahcene,ltyf,lahsen,0.0000
+السادات,Al-Saud,sadat,sOd,0.0252
+غنيم,El Ghazi,Gnym,Gazi,0.0000
+آيات,Talbi,ayat,talbi,0.0000
+داليا,Al Awady,dalya,Oadi,0.0007
+مشعل,Moaz,mSAl,moaz,0.0000
+بختي,Abdelmadjid,bxty,abdmajid,0.0000
+الحسين,Lutf,hsyn,lutf,0.0000
+بورقية,Abdou,bwrqy,abdu,0.0000
+أبو لبن,Abdul Malik,abwlbn,abdmalik,0.0000
+ريم,Rajae,rym,raja,0.0006
+الأنصاري,Nehme,ansary,nehm,0.0000
+الرفاعي,Rashwan,rfaAy,raSwan,0.0001
+العمودي,Mazloum,Amwdy,mazlum,0.0000
+ساهر,Sabeur,sahr,sabeur,0.0883
+القصير,Qaid,qsyr,qEd,0.0000
+الزند,Zerrouki,znd,zeruki,0.0000
+ماجد,Al-Mukhaini,majd,muxEni,0.0002
+عبد الرحمن,Al Bayati,abdrhmn,bEati,0.0000
+عبد الباسط,Al-Badwawi,abdbast,badwOi,0.0000
+عازر,Zammouri,Aazr,zamuri,0.0014
+نيفين,Naouar,nyfyn,nOar,0.0000
+لويزة,Ali,lwyz,ali,0.0028
+العبدالله,Abo Al-Fath,abdallh,aboalfaT,0.0001
+ليندة,Lyazidi,lynd,liazidi,0.0092
+شرف,Sherif,Srf,Serif,0.9946
+شريف,Charfi,Sryf,carfi,0.9659
+حمري,Al-Haidari,hmry,hEdari,0.0117
+باعشن,Bakheet,baASn,baxit,0.0009
+زهور,El-Zayat,zhwr,zEat,0.0002
+طلاس,Al-Tikriti,tlas,tikriti,0.0000
+نايلة,Naji,nayl,naji,0.0419
+المنجد,Marina,mnjd,marina,0.0000
+المطروشي,Mutlaq,mtrwSy,mutlaq,0.0001
+نجيب,Nahdi,njyb,nahdi,0.0000
+المتوكل,Meftah,mtwkl,mefta,0.0000
+أبو عبيدة,Abdelhafidh,abwAbyd,abdhafiD,0.0000
+رشدي,Rumayhi,rSdy,rumEhi,0.0000
+أمجد,Masoud,amjd,masud,0.0030
+خضير,Khalifa,xDyr,xalifa,0.0000
+فهد,Fouzia,fhd,fuzia,0.0001
+محي الدين,Manna,mhydyn,mana,0.0004
+عبد الواحد,Abdesslem,abdwahd,abdslem,0.0000
+الريسوني,Ayari,ryswny,Eari,0.0000
+حميدان,El-Hassan,hmydan,hasan,0.0003
+داليدا,Al-Deek,dalyda,dik,0.0000
+العقربي,Guerri,Aqrby,geri,0.0265
+مجدي,Muslim,mjdy,muslim,0.0000
+عمو,Meawad,Amw,meOad,0.0015
+فهد,Francis,fhd,fransis,0.0000
+تلامعلي,Tounsi,tlamAly,tunsi,0.0000
+المعلوف,Mekawy,mAlwf,mekOi,0.0000
+سرحان,Seddiki,srhan,sediki,0.0000
+العمادي,Muzahim,Amady,muzahim,0.0000
+سهيل,Sajjad,shyl,sajad,0.0000
+وعد,Wagdy,wAd,wagdi,0.2473
+البقالي,Benkirane,bqaly,benkiran,0.0000
+مكسيم,Mohanad,mksym,mohanad,0.0000
+خضير,Khayat,xDyr,xEat,0.0000
+سمية,Owais,smy,OEs,0.0029
+إبراهيم,Abdul Basit,abrahym,abdbasit,0.0000
+نعمان,Nafi,nAman,nafi,0.0000
+الميرغني,Madiha,myrGny,madiha,0.0000
+مطلك,Al-Mutawa,mtlk,mutOa,0.0003
+الزهراء,Zouari,zhra,zwari,0.1438
+عواد,Al Wahaibi,Awad,wahEbi,0.0015
+العبد,Abdulrahim,Abd,abdrahim,0.0000
+سلوم,Sedky,slwm,sedki,0.0000
+بسمة,Aberkane,bsm,aberkan,0.0000
+مفتاح,Al-Munaif,mftah,munEf,0.0000
+العباسي,Abulhoul,Abasy,abulhul,0.0000
+عبد المحسن,AbdulRahman,abdmhsn,abdrahman,0.0004
+بلخوجة,Abdurrahman,blxwj,abdrahman,0.0000
+متولي,Mahjoub,mtwly,mahjub,0.0000
+بالهادي,Abu Daqqa,balhady,abudaqa,0.0000
+نجاتي,Najia,njaty,najia,0.0200
+عبد المطلب,Abdul-Majeed,abdmtlb,abdmajid,0.0000
+أبو عوف,Abdelkarim,abwAwf,abdkarim,0.0000
+موريس,Marya,mwrys,maria,0.0069
+البشير,Ayoub,bSyr,Eub,0.0000
+شاهين,Shuaib,Sahyn,SuEb,0.0003
+كنعان,Cherif,knAan,cerif,0.0000
+صادق,Souhaib,sadq,suhEb,0.0000
+الجلاد,Al-Juburi,jlad,juburi,0.0000
+صالح,Esmat,salh,esmat,0.0000
+عبد الحفيظ,Abd al-Rauf,abdhfyD,abdrOf,0.0004
+غياث,Ghawi,GyaT,GOi,0.2932
+عزاوي,Zouaghi,Azawy,zwaGi,0.1046
+النفيسة,Nouh,nfys,nuh,0.0000
+موضي,Mosaad,mwDy,mosad,0.0079
+الزيني,Al-Zayn,zyny,zEn,0.9878
+الكربي,Akil,krby,akil,0.0000
+هاجر,Hafidh,hajr,hafiD,0.0002
+الدغمي,Dahmani,dGmy,dahmani,0.0000
+شاهين,El-Shami,Sahyn,Sami,0.0013
+حسانين,El Hamzaoui,hsanyn,hamzOi,0.0000
+جمعة,El Garaa,jmA,gara,0.0006

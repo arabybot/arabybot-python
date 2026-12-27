@@ -1,0 +1,6 @@
+bibentry("Manual",
+  title = "arabicnames: Match Arabic Names Across Latin Spellings and Scripts",
+  author = person("ArabyBot"),
+  year = "2026",
+  note = "R package version 1.0.0. Data: Arabic name spellings in 19 countries",
+  url = "https://arabybot.com/tools/arabic-name-in-english")

@@ -1,0 +1,24 @@
+Package: arabicnames
+Title: Match Arabic Names Across Latin Spellings and Scripts
+Version: 1.0.0
+Date: 2026-12-27
+Authors@R: person("ArabyBot", role = c("aut", "cre", "cph"), email = "support@arabybot.com")
+Description: One Arabic name has many Latin spellings: 'Mohamed', 'Mohammed' and
+    'Muhammad' are the same name, and so are 'Abderrahmane' and 'Abdul Rahman'.
+    The functions same_name(), compare_names() and match_names() tell whether two
+    spellings stand for the same name, for single names and for full names, in
+    Latin letters, in Arabic letters, or one in each. They use a weighted edit
+    distance over sounds whose costs were learned from the names of people in
+    'Wikidata' <https://www.wikidata.org/> from 19 Arab countries. The spellings
+    themselves, with the number of people per country, are included as a data set;
+    how they were collected is described at
+    <https://arabybot.com/tools/arabic-name-in-english>.
+License: MIT + file LICENSE
+URL: https://arabybot.com/tools/arabic-name-in-english
+Encoding: UTF-8
+Language: en-GB
+Depends: R (>= 4.1.0)
+Suggests: knitr, rmarkdown
+VignetteBuilder: knitr
+LazyData: true
+LazyDataCompression: xz
