@@ -3,7 +3,8 @@
   'use strict';
   var API = {
     turnstile: { name: 'turnstile', src: 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=' },
-    hcaptcha: { name: 'hcaptcha', src: 'https://js.hcaptcha.com/1/api.js?render=explicit&recaptchacompat=off&onload=' }
+    hcaptcha: { name: 'hcaptcha', src: 'https://js.hcaptcha.com/1/api.js?render=explicit&recaptchacompat=off&onload=' },
+    cap: { src: 'https://cdn.jsdelivr.net/npm/cap-widget@0.1.69/cap.min.js', integrity: 'sha384-rUhgADsCWGL/OZbESx5emY1HFSQQ0XjeitUhXJi7xgRGT5u0tKKQ3jaxc3Lnfwq8' }
   };
   var TEXT = {
     ar: { wait: 'لحظة للتأكد أنك لست برنامجًا آليًا…', bad: 'لم يكتمل التحقق. أعد المحاولة.', ready: 'افتح واتساب:' },
@@ -12,11 +13,27 @@
   };
   var loading = {}, count = 0;
 
-  function load(service) {
+  // Cap is an element of the page and not an object to call, so it gets the same two-line surface as the others.
+  var cap = { render: function (place, o) {
+    var w = document.createElement('cap-widget');
+    w.setAttribute('data-cap-api-endpoint', o.endpoint); w.setAttribute('data-cap-theme', o.theme);
+    if (o.language !== 'auto') w.setAttribute('data-cap-lang', o.language);
+    w.addEventListener('solve', function (e) { o.callback(e.detail.token); });
+    w.addEventListener('error', o['error-callback']);
+    place.appendChild(w); Promise.resolve(w.solve()).catch(o['error-callback']);
+  } };
+
+  function load(service, own) {
     return loading[service] || (loading[service] = new Promise(function (ok, no) {
-      var call = 'whatsappLinkGuard' + (++count), s = document.createElement('script');
-      window[call] = function () { delete window[call]; ok(window[API[service].name]); };
-      s.src = API[service].src + call; s.async = true;
+      var s = document.createElement('script'), call = 'whatsappLinkGuard' + (++count);
+      if (service === 'cap') {
+        s.src = own || API.cap.src; s.onload = function () { customElements.whenDefined('cap-widget').then(function () { ok(cap); }); };
+        if (!own) { s.integrity = API.cap.integrity; s.crossOrigin = 'anonymous'; }
+      } else {
+        window[call] = function () { delete window[call]; ok(window[API[service].name]); };
+        s.src = API[service].src + call;
+      }
+      s.async = true;
       s.onerror = function () { delete loading[service]; no(new Error('script')); };
       document.head.appendChild(s);
     }));
@@ -45,8 +62,8 @@
         if (button.dataset.open !== 'no') window.location.href = link.url;
       }).catch(failed);
     }
-    load(service).then(function (api) {
-      var o = { sitekey: button.dataset.sitekey, theme: button.dataset.theme || 'light', callback: solved, 'error-callback': failed, 'expired-callback': failed };
+    load(service, button.dataset.script).then(function (api) {
+      var o = { sitekey: button.dataset.sitekey, endpoint: button.dataset.endpoint, theme: button.dataset.theme || 'light', callback: solved, 'error-callback': failed, 'expired-callback': failed };
       if (service === 'hcaptcha') o.hl = lang; else o.language = lang || 'auto';
       widget = api.render(place, o);
     }).catch(failed);

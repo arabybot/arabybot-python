@@ -1,7 +1,7 @@
 <?php
 /**
  * whatsapp-link-guard for PHP 7.4 and later, one file. MIT. https://arabybot.com/guides/whatsapp-link-captcha
- * The number leaves the server only after Turnstile or hCaptcha has accepted the visitor.
+ * The number leaves the server only after Turnstile, hCaptcha or Cap has accepted the visitor.
  *
  *   require 'whatsapp-link-guard.php';
  *   whatsapp_link_guard(['service' => 'turnstile', 'secret' => getenv('TURNSTILE_SECRET'), 'phone' => '201001234567', 'text' => 'Hello']);
@@ -24,10 +24,13 @@ function whatsapp_link_guard_decide(array $options, string $method, array $field
     $services = [
         'turnstile' => ['https://challenges.cloudflare.com/turnstile/v0/siteverify', 'cf-turnstile-response'],
         'hcaptcha'  => ['https://api.hcaptcha.com/siteverify', 'h-captcha-response'],
+        'cap'       => [rtrim((string) ($options['endpoint'] ?? ''), '/') . '/siteverify', 'cap-token'], // your own server
     ];
     $service = $options['service'] ?? 'turnstile';
-    if (! isset($services[$service])) { throw new InvalidArgumentException('service must be turnstile or hcaptcha'); }
+    if (! isset($services[$service])) { throw new InvalidArgumentException('service must be turnstile, hcaptcha or cap'); }
     if (empty($options['secret'])) { throw new InvalidArgumentException('secret is missing'); }
+    if ($service === 'cap' && ! preg_match('#^https?://[^/]+/.+#', (string) ($options['endpoint'] ?? ''))) { throw new InvalidArgumentException('endpoint must be the address of your Cap server with the site key, for example https://cap.example.com/0123456789/'); }
+    if ($service === 'cap' && ! empty($options['hostnames'])) { throw new InvalidArgumentException('Cap does not report host names: limit the site key to your site on the Cap server instead'); }
     [$url, $field] = $services[$service];
     $contacts = $options['contacts'] ?? ['default' => ['phone' => $options['phone'] ?? '', 'text' => $options['text'] ?? '']];
 
@@ -37,7 +40,7 @@ function whatsapp_link_guard_decide(array $options, string $method, array $field
     $name = $fields['contact'] ?? array_key_first($contacts);
     if (! is_string($name) && ! is_int($name) || ! isset($contacts[$name])) { return [400, ['error' => 'unknown-contact']]; }
 
-    $result = ($ask ?? 'whatsapp_link_guard_ask')($url, ['secret' => $options['secret'], 'response' => $token], (int) ($options['timeout'] ?? 8));
+    $result = ($ask ?? 'whatsapp_link_guard_ask')($url, ['secret' => $options['secret'], 'response' => $token], (int) ($options['timeout'] ?? 8), $service === 'cap');
     if (! is_array($result)) { return [502, ['error' => 'service-unreachable']]; }
     if (($result['success'] ?? false) !== true) { return [403, ['error' => 'refused']]; }
     if (! empty($options['hostnames']) && ! in_array($result['hostname'] ?? '', $options['hostnames'], true)) { return [403, ['error' => 'other-site']]; }
@@ -45,15 +48,16 @@ function whatsapp_link_guard_decide(array $options, string $method, array $field
     return [200, whatsapp_link_guard_link($contacts[$name])];
 }
 
-function whatsapp_link_guard_ask(string $url, array $fields, int $timeout): ?array
+function whatsapp_link_guard_ask(string $url, array $fields, int $timeout, bool $json = false): ?array
 {
-    $body = http_build_query($fields);
+    $body = $json ? json_encode($fields) : http_build_query($fields);
+    $type = 'Content-Type: application/' . ($json ? 'json' : 'x-www-form-urlencoded');
     if (function_exists('curl_init')) {
         $c = curl_init($url);
-        curl_setopt_array($c, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $body, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => $timeout]);
+        curl_setopt_array($c, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $body, CURLOPT_HTTPHEADER => [$type], CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => $timeout]);
         $reply = curl_exec($c);
     } else {
-        $reply = @file_get_contents($url, false, stream_context_create(['http' => ['method' => 'POST', 'header' => 'Content-Type: application/x-www-form-urlencoded', 'content' => $body, 'timeout' => $timeout, 'ignore_errors' => true]]));
+        $reply = @file_get_contents($url, false, stream_context_create(['http' => ['method' => 'POST', 'header' => $type, 'content' => $body, 'timeout' => $timeout, 'ignore_errors' => true]]));
     }
     $result = is_string($reply) ? json_decode($reply, true) : null;
 

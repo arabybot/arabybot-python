@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { chatLink, whatsappLinkGuard } from '../index.js';
 
 const post = (fields, headers = {}) => new Request('https://shop.example/whatsapp', { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json', ...headers }, body: JSON.stringify(fields) });
-const says = (result, log = []) => async (url, init) => { log.push({ url, body: Object.fromEntries(init.body) }); return Response.json(result); };
+const says = (result, log = []) => async (url, init) => { log.push({ url, body: typeof init.body === 'string' ? JSON.parse(init.body) : Object.fromEntries(init.body) }); return Response.json(result); };
 const base = { secret: 'S', phone: '+20 100 123 4567', text: 'مرحبًا & أهلًا' };
 
 test('the link: digits only, text encoded, Arabic digits and 00 understood', () => {
@@ -52,6 +52,16 @@ test('several numbers', async () => {
   const guard = whatsappLinkGuard({ secret: 'S', contacts: { sales: { phone: '201001234567' }, help: { phone: '966501234567' } }, fetch: says({ success: true }) });
   assert.equal((await (await guard(post({ token: 'T', contact: 'help' }))).json()).number, '+966501234567');
   assert.equal((await (await guard(post({ token: 'T' }))).json()).number, '+201001234567');
+});
+
+test('Cap is asked at its own address, in JSON', async () => {
+  const log = [], cap = { ...base, service: 'cap', endpoint: 'https://cap.example.com/0123456789/' };
+  const r = await whatsappLinkGuard({ ...cap, fetch: says({ success: true }, log) })(post({ 'cap-token': '0123456789:a:b' }));
+  assert.equal((await r.json()).number, '+201001234567');
+  assert.deepEqual(log, [{ url: 'https://cap.example.com/0123456789/siteverify', body: { secret: 'S', response: '0123456789:a:b' } }]);
+  assert.equal((await whatsappLinkGuard({ ...cap, fetch: says({ success: false, error: 'Token not found' }) })(post({ token: 'T' }))).status, 403);
+  for (const endpoint of [undefined, '', 'cap.example.com/0123456789', 'https://cap.example.com/']) assert.throws(() => whatsappLinkGuard({ ...cap, endpoint }), /endpoint/);
+  assert.throws(() => whatsappLinkGuard({ ...cap, hostnames: ['shop.example'] }), /host names/);
 });
 
 test('wrong settings are found when the program starts', () => {

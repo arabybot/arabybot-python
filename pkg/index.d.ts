@@ -7,12 +7,14 @@ export interface Contact {
 
 export interface GuardOptions extends Partial<Contact> {
   /** Which service checks the visitor. Default: "turnstile". */
-  service?: 'turnstile' | 'hcaptcha';
+  service?: 'turnstile' | 'hcaptcha' | 'cap';
   /** The secret key of that service. Keep it on the server. */
   secret: string;
+  /** Cap only: your server's address with the site key, the same as in the button: "https://cap.example.com/0123456789/". */
+  endpoint?: string;
   /** Several numbers, chosen by the field "contact": { sales: {...}, support: {...} }. The first is the default. */
   contacts?: Record<string, Contact>;
-  /** Accept only checks solved on these host names. */
+  /** Accept only checks solved on these host names. Turnstile and hCaptcha only. */
   hostnames?: string[];
   /** Returns the visitor's address, if you want it sent to the service. Nothing is sent by default. */
   ip?: (request: Request) => string | null | undefined;

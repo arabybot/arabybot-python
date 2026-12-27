@@ -21,6 +21,13 @@ foreach ([
 foreach ([['phone' => '201001234567'], ['secret' => 'S', 'service' => 'x', 'phone' => '201001234567'], ['secret' => 'S', 'phone' => '0100']] as $wrong) {
     try { whatsapp_link_guard_decide($wrong, 'POST', ['token' => 'T'], $says($good)); $ok(false, 'wrong settings accepted'); } catch (InvalidArgumentException $e) { $ok(true, ''); }
 }
+$cap = ['service' => 'cap', 'secret' => 'S', 'phone' => '201001234567', 'endpoint' => 'https://cap.example.com/0123456789/'];
+$asked = [];
+[$s] = whatsapp_link_guard_decide($cap, 'POST', ['cap-token' => 'T'], function (...$a) use (&$asked) { $asked = $a; return ['success' => true]; });
+$ok($s === 200 && $asked[0] === 'https://cap.example.com/0123456789/siteverify' && $asked[3] === true, 'Cap is asked at its own address, in JSON');
+foreach ([['endpoint' => ''], ['endpoint' => 'https://cap.example.com/'], ['hostnames' => ['shop.example']]] as $wrong) {
+    try { whatsapp_link_guard_decide($wrong + $cap, 'POST', ['token' => 'T'], $says($good)); $ok(false, 'wrong Cap settings accepted'); } catch (InvalidArgumentException $e) { $ok(true, ''); }
+}
 if (getenv('LIVE')) {
     $live = fn ($service, $secret, $token) => whatsapp_link_guard_decide(['service' => $service, 'secret' => $secret, 'phone' => '201001234567'], 'POST', ['token' => $token])[0];
     $ok($live('turnstile', '1x0000000000000000000000000000000AA', 'XXXX.DUMMY.TOKEN.XXXX') === 200, 'Turnstile passes');

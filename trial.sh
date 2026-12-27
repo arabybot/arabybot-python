@@ -7,4 +7,5 @@ run phpserver bash test/php-server.sh
 npm ci --ignore-scripts > /dev/null 2>&1; npx playwright-core install --with-deps chromium-headless-shell > $R/pw.log 2>&1
 export CHROME=$(find ~/.cache/ms-playwright -name 'chrome-headless-shell' -type f | head -1); run browser npm run test:browser
 run worker bash test/worker.sh
+mkdir -p $R/shots; run cap bash test/cap.sh $R/shots; cat $R/cap.log
 echo done

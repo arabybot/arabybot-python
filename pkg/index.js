@@ -1,10 +1,11 @@
 // whatsapp-link-guard. MIT. https://arabybot.com/guides/whatsapp-link-captcha
-// The number leaves the server only after Turnstile or hCaptcha has accepted the visitor.
+// The number leaves the server only after Turnstile, hCaptcha or Cap has accepted the visitor.
 // Works wherever Request, Response and fetch exist: Cloudflare Workers and Pages, Node 18 and later, Deno, Bun.
 
 const SERVICES = {
   turnstile: { url: 'https://challenges.cloudflare.com/turnstile/v0/siteverify', field: 'cf-turnstile-response' },
   hcaptcha: { url: 'https://api.hcaptcha.com/siteverify', field: 'h-captcha-response' },
+  cap: { field: 'cap-token' }, // runs on your own server, so its address comes from the option "endpoint"
 };
 
 export function chatLink({ phone, text }) {
@@ -14,10 +15,14 @@ export function chatLink({ phone, text }) {
 }
 
 export function whatsappLinkGuard(options) {
-  const { service = 'turnstile', secret, hostnames, ip, fetch: send = fetch, timeout = 8000 } = options ?? {};
+  const { service = 'turnstile', secret, endpoint, hostnames, ip, fetch: send = fetch, timeout = 8000 } = options ?? {};
   const provider = SERVICES[service];
   if (!provider) throw new TypeError(`service must be ${Object.keys(SERVICES).join(' or ')}`);
   if (!secret) throw new TypeError('secret is missing');
+  const own = service === 'cap';
+  if (own && !/^https?:\/\/[^/]+\/.+/.test(endpoint ?? '')) throw new TypeError('endpoint must be the address of your Cap server with the site key, for example https://cap.example.com/0123456789/');
+  if (own && hostnames) throw new TypeError('Cap does not report host names: limit the site key to your site on the Cap server instead');
+  const url = own ? `${endpoint.replace(/\/+$/, '')}/siteverify` : provider.url;
   const contacts = options.contacts ?? { default: { phone: options.phone, text: options.text } };
   const links = Object.fromEntries(Object.entries(contacts).map(([name, contact]) => [name, chatLink(contact)]));
   const first = Object.keys(links)[0];
@@ -35,12 +40,11 @@ export function whatsappLinkGuard(options) {
     const contact = fields.contact ?? first;
     if (!Object.hasOwn(links, contact)) return answer(400, 'unknown-contact', wantsJson);
 
-    const body = new URLSearchParams({ secret, response: token });
-    const visitor = ip?.(request);
-    if (visitor) body.set('remoteip', visitor);
+    const visitor = ip?.(request), ask = { secret, response: token, ...(visitor && { remoteip: visitor }) };
+    const init = own ? { headers: { 'content-type': 'application/json' }, body: JSON.stringify(ask) } : { body: new URLSearchParams(ask) };
     let result;
     try {
-      const reply = await send(provider.url, { method: 'POST', body, signal: AbortSignal.timeout(timeout) });
+      const reply = await send(url, { method: 'POST', ...init, signal: AbortSignal.timeout(timeout) });
       result = await reply.json();
     } catch {
       return answer(502, 'service-unreachable', wantsJson);
