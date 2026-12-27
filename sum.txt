@@ -1,0 +1,164 @@
++ O=/home/runner/work/arabybot-python/arabybot-python/../out
++ cd m
++ git init -q .
++ git add -A
++ git -c user.name=t -c user.email=t@t commit -qm t
++ sudo apt-get update -q
++ sudo apt-get install -y -q nasm libgl1 libfuzzy-dev libpoppler-cpp-dev libpoppler-cpp0v5 libzbar0 tesseract-ocr libjpeg-dev
++ python --version
+Python 3.15.2
++ python -m pip install -q poetry poetry-plugin-bundle poetry-plugin-export
++ tail -2
+[notice] A new release of pip is available: 26.3 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
++ export POETRY_VIRTUALENVS_IN_PROJECT=true
++ POETRY_VIRTUALENVS_IN_PROJECT=true
++ poetry install --with test,docs -E all
++ echo 'install 0'
+install 0
++ grep -n -iE 'unable|failed|fatal|error:' /home/runner/work/arabybot-python/arabybot-python/../out/inst.log
++ head -8
++ tail -3 /home/runner/work/arabybot-python/arabybot-python/../out/inst.log
+  self._finalize_license_expression()
+
+Installing the current project: misp-modules (3.1.10)
++ poetry run flake8 --extend-exclude=misp_modules/lib/,tests/,website/,.venv
++ echo FLAKE-OK
+FLAKE-OK
++ poetry run black --check misp_modules/modules/action_mod/arabybot.py tests/test_arabybot.py
+All done! ✨ 🍰 ✨
+2 files would be left unchanged.
++ poetry run isort --check misp_modules/modules/action_mod/arabybot.py tests/test_arabybot.py
++ echo ISORT-OK
+ISORT-OK
++ poetry run black --diff -q misp_modules/modules/action_mod/arabybot.py tests/test_arabybot.py
++ head -60
++ make generate_docs
++ echo 'gen 0'
+gen 0
++ tail -3 /home/runner/work/arabybot-python/arabybot-python/../out/gen.log
+INFO    -  Doc file 'index.md' contains an unrecognized relative link 'license/', it was left as is. Did you mean 'license.md'?
+INFO    -  Doc file 'contribute.md' contains an unrecognized relative link 'license/', it was left as is. Did you mean 'license.md'?
+INFO    -  Documentation built in 3.24 seconds
++ git status --short
++ head -20
+ M README.md
+ M documentation/mkdocs/index.md
+ M documentation/mkdocs/topics.md
++ git diff
++ wc -l /home/runner/work/arabybot-python/arabybot-python/../out/docs.diff
+38 /home/runner/work/arabybot-python/arabybot-python/../out/docs.diff
++ poetry run pytest -q tests/test_arabybot.py tests/test_expansion_metadata.py tests/test_module_documentation.py tests/test_cli_list_modules.py tests/test_module_config.py tests/test_pap.py
++ tail -15
+tests/test_pap.py::TestPapPolicyEndpoint::test_internal_manual_allowed_and_hover_blocked PASSED [ 99%]
+tests/test_pap.py::TestPapPolicyEndpoint::test_metadata_is_discoverable_without_request_override PASSED [ 99%]
+tests/test_pap.py::TestPapPolicyEndpoint::test_other_tags_untagged_requests_and_other_module_families_unchanged PASSED [ 99%]
+tests/test_pap.py::TestPapPolicyEndpoint::test_red_is_blocked_before_configuration_or_either_handler PASSED [ 99%]
+tests/test_pap.py::test_global_cli_option[True] PASSED                   [ 99%]
+tests/test_pap.py::test_global_cli_option[False] PASSED                  [100%]
+
+=============================== warnings summary ===============================
+tests/test_module_config.py: 6 warnings
+tests/test_pap.py: 7 warnings
+  /home/runner/work/arabybot-python/arabybot-python/m/misp_modules/openapi.py:54: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    generated_at = generated_at or datetime.datetime.utcnow()
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+====================== 1028 passed, 13 warnings in 6.58s =======================
++ for v in 3.11 3.13
++ docker run --rm -v /home/runner/work/arabybot-python/arabybot-python/m:/m -w /m python:3.11-slim sh -c 'pip install -q pytest requests jinja2 pymisp psutil tornado orjson 2>&1 | grep -v -i notice; python -m pytest -q -p no:cacheprovider tests/test_arabybot.py 2>&1 | tail -8'
+Unable to find image 'python:3.11-slim' locally
+3.11-slim: Pulling from library/python
+95e67d9a68c4: Pulling fs layer
+86423b4976c1: Pulling fs layer
+7185a4d195e3: Pulling fs layer
+7a9bf31d92e4: Pulling fs layer
+7a9bf31d92e4: Waiting
+86423b4976c1: Verifying Checksum
+86423b4976c1: Download complete
+7185a4d195e3: Verifying Checksum
+7185a4d195e3: Download complete
+7a9bf31d92e4: Verifying Checksum
+7a9bf31d92e4: Download complete
+95e67d9a68c4: Download complete
+95e67d9a68c4: Pull complete
+86423b4976c1: Pull complete
+7185a4d195e3: Pull complete
+7a9bf31d92e4: Pull complete
+Digest: sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d
+Status: Downloaded newer image for python:3.11-slim
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+
+tests/test_arabybot.py::test_success_needs_an_accepted_message[202-payload2-WhatsApp did not confirm the message] PASSED [ 83%]
+tests/test_arabybot.py::test_success_needs_an_accepted_message[302-payload3-HTTP 302] PASSED [ 86%]
+tests/test_arabybot.py::test_success_needs_an_accepted_message[401-payload4-HTTP 401 INVALID_KEY] PASSED [ 90%]
+tests/test_arabybot.py::test_success_needs_an_accepted_message[500-payload5-HTTP 500.] PASSED [ 93%]
+tests/test_arabybot.py::test_network_errors_omit_credentials_and_numbers[error0] PASSED [ 96%]
+tests/test_arabybot.py::test_network_errors_omit_credentials_and_numbers[error1] PASSED [100%]
+
+============================== 30 passed in 0.19s ==============================
++ for v in 3.11 3.13
++ docker run --rm -v /home/runner/work/arabybot-python/arabybot-python/m:/m -w /m python:3.13-slim sh -c 'pip install -q pytest requests jinja2 pymisp psutil tornado orjson 2>&1 | grep -v -i notice; python -m pytest -q -p no:cacheprovider tests/test_arabybot.py 2>&1 | tail -8'
+Unable to find image 'python:3.13-slim' locally
+3.13-slim: Pulling from library/python
+95e67d9a68c4: Already exists
+44740977dfa3: Pulling fs layer
+6412bac4b93d: Pulling fs layer
+4eff9693f143: Pulling fs layer
+4eff9693f143: Verifying Checksum
+4eff9693f143: Download complete
+44740977dfa3: Download complete
+6412bac4b93d: Verifying Checksum
+6412bac4b93d: Download complete
+44740977dfa3: Pull complete
+6412bac4b93d: Pull complete
+4eff9693f143: Pull complete
+Digest: sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+Status: Downloaded newer image for python:3.13-slim
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+
+=============================== warnings summary ===============================
+misp_modules/__init__.py:78
+  /m/misp_modules/__init__.py:78: DeprecationWarning: 'importlib.abc.Traversable' is deprecated and slated for removal in Python 3.14
+    def is_valid_module(module: importlib.abc.Traversable) -> bool:
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 30 passed, 1 warning in 0.29s =========================
++ mkdir -p /tmp/t
++ cd /tmp/t
++ openssl req -x509 -newkey rsa:2048 -nodes -days 2 -keyout k.pem -out c.pem -subj /CN=app.arabybot.com -addext subjectAltName=DNS:app.arabybot.com
++ chmod 644 k.pem
++ cd -
+/home/runner/work/arabybot-python/arabybot-python/m
++ echo '127.0.0.2 app.arabybot.com'
++ sudo tee -a /etc/hosts
+127.0.0.2 app.arabybot.com
++ export ARABYBOT_SEND_KEY=abk_right REQUESTS_CA_BUNDLE=/tmp/t/c.pem
++ sudo nohup python3 ../fake.py 0 127.0.0.2
++ ARABYBOT_SEND_KEY=abk_right
++ REQUESTS_CA_BUNDLE=/tmp/t/c.pem
++ sleep 40
++ nohup poetry run misp-modules -l 127.0.0.1
++ curl -s http://127.0.0.1:6666/modules
++ python3 -c 'import json,sys; print(json.dumps([m for m in json.load(sys.stdin) if m['\''name'\'']=='\''arabybot'\''])[:900])'
+[{"name": "arabybot", "type": "action_mod", "mispattributes": {"topics": ["Messaging and notifications"], "config": {"params": {"recipients": {"type": "string", "description": "Comma-separated WhatsApp numbers with country code, e.g. +33123456789"}, "message_template": {"type": "large_string", "description": "Plain-text Jinja2 message using the event info, UUID, date and ID", "value": "MISP event: {{ Event.info }}\nEvent UUID: {{ Event.uuid }}", "jinja_supported": true}, "whatsapp_template": {"type": "string", "description": "Name of an approved WhatsApp template with one body variable, which receives the message. Leave empty to send an ordinary text"}, "whatsapp_template_language": {"type": "string", "description": "Language code of the WhatsApp template", "value": "en"}, "sender_number": {"type": "string", "description": "Number to send from, when the ArabyBot account has more than one
++ q '{"module":"arabybot","data":{"Event":{"info":"حملة تصيد جديدة","uuid":"5b582d80-7a7e-4b6a-9f22-77656e72bb3b","date":"2026-12-27","id":"7"}},"params":{"recipients":"+12025550199, +12025550123","whatsapp_template":"misp_event","whatsapp_template_language":"ar"}}'
++ curl -s http://127.0.0.1:6666/query -H 'Content-Type: application/json' -d '{"module":"arabybot","data":{"Event":{"info":"حملة تصيد جديدة","uuid":"5b582d80-7a7e-4b6a-9f22-77656e72bb3b","date":"2026-12-27","id":"7"}},"params":{"recipients":"+12025550199, +12025550123","whatsapp_template":"misp_event","whatsapp_template_language":"ar"}}'
+{"data":true}+ echo
+
++ q '{"module":"arabybot","data":{"Event":{"info":"Phishing","uuid":"5b582d80-7a7e-4b6a-9f22-77656e72bb3b"}},"params":{"recipients":"+12025550199"}}'
++ curl -s http://127.0.0.1:6666/query -H 'Content-Type: application/json' -d '{"module":"arabybot","data":{"Event":{"info":"Phishing","uuid":"5b582d80-7a7e-4b6a-9f22-77656e72bb3b"}},"params":{"recipients":"+12025550199"}}'
+{"data":true}+ echo
+
++ q '{"module":"arabybot","data":{"Event":{"info":"Phishing","uuid":"5b582d80-7a7e-4b6a-9f22-77656e72bb3b"}},"params":{"recipients":"hello"}}'
++ curl -s http://127.0.0.1:6666/query -H 'Content-Type: application/json' -d '{"module":"arabybot","data":{"Event":{"info":"Phishing","uuid":"5b582d80-7a7e-4b6a-9f22-77656e72bb3b"}},"params":{"recipients":"hello"}}'
+{"data":false,"error":"Write every WhatsApp number with its country code, such as +33123456789."}+ echo
+
++ cat /tmp/t/fake.log
+/api/v1/messages/template 200 {"success": true, "id": 1} {"to": "12025550199", "template": "misp_event", "language": "ar", "variables": ["MISP event: حملة تصيد جديدة; Event UUID: 5b582d80-7a7e-4b6a-9f22-77656e72bb3b"]}
+/api/v1/messages/template 200 {"success": true, "id": 2} {"to": "12025550123", "template": "misp_event", "language": "ar", "variables": ["MISP event: حملة تصيد جديدة; Event UUID: 5b582d80-7a7e-4b6a-9f22-77656e72bb3b"]}
+/api/v1/messages/text 200 {"success": true, "id": 3} {"to": "12025550199", "text": "MISP event: Phishing\nEvent UUID: 5b582d80-7a7e-4b6a-9f22-77656e72bb3b"}
++ grep -i 'arabybot\|error' /tmp/t/mm.log
++ head -5
+2026-12-27 15:25:33,389 - misp-modules - INFO - MISP module arabybot (type=action_mod) imported

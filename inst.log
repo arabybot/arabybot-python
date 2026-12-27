@@ -1,0 +1,845 @@
+Creating virtualenv misp-modules in /home/runner/work/arabybot-python/arabybot-python/m/.venv
+Ensuring that the Poetry plugins required by the project are available...
+All required plugins have already been installed in Poetry's environment.
+
+Installing dependencies from lock file
+
+Package operations: 279 installs, 0 updates, 0 removals
+
+  - Installing aiofiles (25.1.0)
+  - Installing aiohappyeyeballs (2.7.1)
+  - Installing aiohttp (3.14.5)
+  - Installing aiosignal (1.4.0)
+  - Installing annotated-types (0.8.0)
+  - Installing annotated-doc (0.0.7)
+  - Installing ansimarkup (2.2.0)
+  - Installing antlr4-python3-runtime (4.13.2)
+  - Installing anyio (4.16.0)
+  - Installing anyrun-sdk (1.17.2)
+  - Installing apiosintds (2.0.3)
+  - Installing args (0.1.0)
+  - Installing assemblyline-client (4.10.1)
+  - Installing asttokens (3.0.2)
+  - Installing attrs (26.1.0)
+  - Installing babel (2.19.0)
+  - Installing backoff (1.11.1)
+  - Installing backrefs (8.3.1)
+  - Installing backscatter (0.2.4)
+  - Installing beautifulsoup4 (4.15.0)
+  - Installing bidict (0.24.1)
+  - Installing black (26.12.0)
+  - Installing blockchain (1.4.4)
+  - Installing brotli (1.2.1)
+  - Installing cachetools (7.0.5)
+  - Installing cattrs (26.2.1)
+  - Installing cccs-yara (2.13)
+  - Installing censys (2.0.9)
+  - Installing certifi (2026.11.20)
+  - Installing cffi (2.1.1)
+  - Installing cfgv (3.5.0)
+  - Installing charset-normalizer (3.5.3)
+  - Installing clamd (1.0.2)
+  - Installing click (8.4.1)
+  - Installing click-default-group (1.2.4)
+  - Installing click-plugins (1.1.1.2)
+  - Installing click-repl (0.3.0)
+  - Installing clint (0.5.1)
+  - Installing codecov (2.1.13)
+  - Installing colorama (0.4.6)
+  - Installing colorclass (2.2.2)
+  - Installing commonmark (0.9.2)
+  - Installing compressed-rtf (1.0.7)
+  - Installing configparser (7.3.0)
+  - Installing contourpy (1.4.0)
+  - Installing coverage (7.18.0)
+  - Installing crowdstrike-falconpy (1.6.7)
+  - Installing cryptography (51.0.1)
+  - Installing cybox (2.1.0.21)
+  - Installing cycler (0.12.1)
+  - Installing ddgs (9.16.1)
+  - Installing decorator (5.3.2)
+  - Installing defusedxml (0.7.1)
+  - Installing deprecated (3.0.1)
+  - Installing dict2xml (1.7.8)
+  - Installing distlib (0.4.4)
+  - Installing dnsdb2 (1.2.1)
+  - Installing dnspython (2.9.2)
+  - Installing domaintools-api (2.10.0)
+/tmp/tmp56us4d0i/.venv/lib/python3.15/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: BSD License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  self._finalize_license_expression()
+  - Installing easygui (0.98.3)
+/tmp/tmpwb0yvmgt/.venv/lib/python3.15/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: MIT License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  self._finalize_license_expression()
+  - Installing ebcdic (2.0.1)
+  - Installing enum-compat (0.0.3)
+  - Installing et-xmlfile (2.0.0)
+  - Installing executing (2.3.0)
+  - Installing extract-msg (0.58.3)
+  - Installing ezodf (0.3.2)
+  - Installing filelock (4.4.1)
+  - Installing flake8 (7.5.0)
+/tmp/tmp56us4d0i/.venv/lib/python3.15/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: BSD License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  self._finalize_license_expression()
+/tmp/tmpwb0yvmgt/.venv/lib/python3.15/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: MIT License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  self._finalize_license_expression()
+/tmp/tmpxnnyq03z/.venv/lib/python3.15/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: ISC License (ISCL)
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  self._finalize_license_expression()
+  - Installing flake8-pyproject (1.2.4)
+  - Installing fonttools (4.69.1)
+  - Installing frozenlist (1.8.0)
+  - Installing future (1.0.0)
+  - Installing geoip2 (5.3.0)
+  - Installing ghp-import (2.1.0)
+  - Installing gitdb (4.0.12)
+  - Installing gitpython (3.2.1)
+  - Installing greynoise (3.1.0)
+  - Installing h11 (0.16.0)
+/tmp/tmpxnnyq03z/.venv/lib/python3.15/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: ISC License (ISCL)
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  self._finalize_license_expression()
+  - Installing h2 (4.4.1)
+  - Installing hpack (4.2.0)
+  - Installing httpcore (1.0.9)
+  - Installing httpx (0.28.1)
+  - Installing hyperframe (6.1.0)
+  - Installing identify (2.6.20)
+  - Installing idna (3.21)
+  - Installing ijson (3.6.0)
+  - Installing iniconfig (2.3.1)
+  - Installing ipdb (0.13.13)
+  - Installing ipython (9.19.1)
+  - Installing ipython-pygments-lexers (1.2.0)
+  - Installing isal (1.9.1)
+  - Installing isort (9.0.2)
+  - Installing jaraco-classes (3.4.0)
+  - Installing jaraco-context (6.1.2)
+  - Installing jaraco-functools (4.6.0)
+  - Installing jbxapi (3.25.0)
+  - Installing jedi (0.20.2)
+  - Installing jeepney (0.9.0)
+  - Installing jinja2 (3.1.6)
+  - Installing json-log-formatter (1.2.1)
+  - Installing jsonschema (4.26.0)
+  - Installing jsonschema-specifications (2025.9.1)
+/tmp/tmpvxcic1bm/.venv/lib/python3.15/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: MIT License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  self._finalize_license_expression()
+  - Installing keyring (25.7.0)
+  - Installing kiwisolver (1.5.1)
+  - Installing lark (1.3.1)
+  - Installing lief (1.0.0)
+  - Installing lxml (6.2.1)
+  - Installing maclookup (1.0.3)
+  - Installing maec (4.1.0.17)
+  - Installing markdown (3.11.4)
+/tmp/tmpvxcic1bm/.venv/lib/python3.15/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: MIT License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  self._finalize_license_expression()
+/tmp/tmpvxcic1bm/.venv/lib/python3.15/site-packages/setuptools/_distutils/cmd.py:119: BuildBackendWarning: bdist_wheel.universal is deprecated
+!!
+
+        ********************************************************************************
+        With Python 2.7 end-of-life, support for building universal wheels
+        (i.e., wheels that support both Python 2 and Python 3)
+        is being obviated.
+        Please discontinue using this option, or if you still need it,
+        file an issue with pypa/setuptools describing your use case.
+
+        This deprecation is overdue, please update your project and remove deprecated
+        calls to avoid build errors in the future.
+        ********************************************************************************
+
+!!
+  self.finalize_options()
+  - Installing markdown-include (0.8.1)
+  - Installing markdownify (1.2.4)
+  - Installing markupsafe (3.0.4)
+  - Installing matplotlib (3.11.2)
+  - Installing matplotlib-inline (0.2.2)
+  - Installing mattermostdriver (7.3.2)
+  - Installing maxminddb (3.1.1)
+  - Installing mccabe (0.7.0)
+  - Installing mergedeep (1.3.4)
+  - Installing misp-stix (2026.10.12)
+  - Installing mixbox (1.0.5)
+  - Installing mkdocs (1.6.1)
+  - Installing mkdocs-get-deps (0.2.2)
+  - Installing mkdocs-material (9.8.2)
+  - Installing mkdocs-material-extensions (1.3.1)
+  - Installing more-itertools (11.1.0)
+  - Installing msoffcrypto-tool (6.1.0)
+  - Installing multidict (7.2.1)
+  - Installing mwdblib (4.8.0)
+  - Installing mypy-extensions (1.2.0)
+  - Installing ndjson (0.3.1)
+  - Installing nodeenv (1.12.0)
+  - Installing nose (1.3.7)
+  - Installing numpy (2.5.5)
+  - Installing olefile (0.47)
+  - Installing oletools (0.60.2)
+  - Installing opencv-python (5.1.0.95)
+  - Installing openpyxl (3.1.5)
+  - Installing ordered-set (4.1.0)
+  - Installing orjson (3.13.0)
+  - Installing packaging (26.4)
+  - Installing paginate (0.5.7)
+  - Installing pandas (3.1.2)
+  - Installing pandas-ods-reader (1.0.2)
+  - Installing pandoc (2.4)
+  - Installing parso (0.8.8)
+  - Installing passivetotal (2.5.9)
+  - Installing pathspec (1.1.1)
+  - Installing pcodedmp (1.2.6)
+  - Installing pdftotext (4.0.0)
+  - Installing pexpect (4.9.0)
+  - Installing phonenumbers (9.0.45)
+  - Installing pillow (13.0.0)
+/tmp/tmpf80g39m1/.venv/lib/python3.15/site-packages/setuptools/config/pyprojecttoml.py:72: BuildBackendWarning: `[tool.setuptools.ext-modules]` in `pyproject.toml` is still *experimental* and likely to change in future releases.
+  config = read_configuration(filepath, True, ignore_option_errors, dist)
+  - Installing platformdirs (4.14.10)
+  - Installing pluggy (1.7.0)
+  - Installing plumbum (2.0.2)
+  - Installing ply (3.11)
+  - Installing plyara (2.2.6)
+  - Installing pre-commit (4.7.0)
+  - Installing primp (2.0.2)
+  - Installing progressbar2 (4.7.1)
+  - Installing prompt-toolkit (3.0.53)
+  - Installing propcache (0.5.4)
+  - Installing psutil (7.2.2)
+  - Installing ptrclassify (0.3.0)
+  - Installing ptyprocess (0.7.0)
+  - Installing publicsuffixlist (1.1.2.20261208)
+  - Installing pure-eval (0.2.4)
+  - Installing pure-magic-rs (0.6.2)
+  - Installing pycodestyle (2.15.0)
+  - Installing pycountry (24.6.1)
+  - Installing pycparser (3.12)
+  - Installing pycryptodome (4.7.0)
+  - Installing pycryptodomex (3.24.2)
+  - Installing pydantic (2.14.4)
+  - Installing pydantic-core (2.50.5)
+  - Installing pydeep2 (0.5.1)
+  - Installing pyeti-python3 (1.1)
+  - Installing pyeupi (1.3.0)
+Installing /home/runner/work/arabybot-python/arabybot-python/m/.venv/lib/python3.15/site-packages/tests/__init__.py over existing file
+  - Installing pyflakes (4.1.0)
+Installing /home/runner/work/arabybot-python/arabybot-python/m/.venv/lib/python3.15/site-packages/README.md over existing file
+  - Installing pygeoip (0.3.2)
+  - Installing pygments (2.21.0)
+  - Installing pyintel471 (0.1.1)
+  - Installing pyipasnhistory (2.1.5)
+/tmp/tmpf80g39m1/.venv/lib/python3.15/site-packages/setuptools/config/pyprojecttoml.py:72: BuildBackendWarning: `[tool.setuptools.ext-modules]` in `pyproject.toml` is still *experimental* and likely to change in future releases.
+  config = read_configuration(filepath, True, ignore_option_errors, dist)
+  - Installing pymdown-extensions (13.1.2)
+  - Installing pymisp (2.5.34.4)
+  - Installing pymispwarninglists (1.7.0)
+  - Installing pyonyphe (3.1.1)
+  - Installing pyparsing (3.3.3)
+  - Installing pypdns (2.4.0)
+  - Installing pypssl (2.2)
+  - Installing pysafebrowsing (0.1.4)
+  - Installing pytesseract (0.3.13)
+  - Installing pytest (9.2.0)
+  - Installing python-baseconv (1.2.2)
+  - Installing python-dateutil (2.9.0.post0)
+  - Installing python-discovery (1.9.11)
+  - Installing python-docx (1.2.0)
+  - Installing python-dotenv (1.2.4)
+  - Installing python-engineio (4.15.2)
+  - Installing python-pptx (1.0.2)
+  - Installing python-socketio (5.19.0)
+  - Installing python-utils (5.0.0)
+  - Installing pytokens (0.4.1)
+  - Installing pytz (2026.6)
+  - Installing pyyaml (6.0.4)
+  - Installing pyyaml-env-tag (1.1)
+  - Installing pyzbar (0.1.9)
+  - Installing pyzipper (0.4.0)
+  - Installing rdflib (7.6.0)
+  - Installing red-black-tree-mod (1.22)
+  - Installing referencing (0.37.0)
+  - Installing reportlab (5.1.3)
+/tmp/tmpv33zkp34/.venv/lib/python3.15/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: Python Software Foundation License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  self._finalize_license_expression()
+  - Installing requests (2.34.2)
+  - Installing requests-cache (1.3.3)
+/tmp/tmpv33zkp34/.venv/lib/python3.15/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: Python Software Foundation License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  self._finalize_license_expression()
+  - Installing requests-file (3.0.1)
+  - Installing rich (10.16.2)
+  - Installing ripe-atlas-sagan (2.0.1)
+  - Installing rpds-py (2026.9.1)
+  - Installing rstapi (1.2.0)
+  - Installing rtfde (0.1.2.2)
+  - Installing ruamel-yaml (0.19.1)
+  - Installing secretstorage (3.5.0)
+  - Installing setuptools (84.2.1)
+  - Installing shellingham (1.5.4)
+  - Installing shodan (1.31.0)
+  - Installing sigmatools (0.23.1)
+  - Installing sigmf (1.14.0)
+  - Installing simple-websocket (1.1.0)
+  - Installing simplejson (4.3.0)
+  - Installing six (1.17.0)
+  - Installing slack-sdk (3.50.0)
+  - Installing smmap (5.0.3)
+  - Installing socialscan (2.0.1)
+  - Installing socketio-client (0.5.7.4)
+  - Installing soupsieve (4.1.4)
+  - Installing sparqlwrapper (2.0.0)
+  - Installing stack-data (0.6.3)
+  - Installing stix (1.2.0.11)
+  - Installing stix-edh (1.0.3)
+  - Installing stix2 (3.0.2)
+  - Installing stix2-patterns (2.1.2)
+  - Installing stream-inflate (0.0.43)
+  - Installing stream-unzip (0.0.101)
+  - Installing tabulate (0.10.0)
+  - Installing tau-clients (0.3.4)
+  - Installing taxii2-client (2.3.0)
+  - Installing termcolor (3.4.0)
+  - Installing tldextract (5.4.0)
+  - Installing tornado (6.6.2)
+  - Installing tqdm (4.70.1)
+  - Installing traitlets (5.16.1)
+  - Installing trustar (0.4.3)
+  - Installing typer (0.23.1)
+/tmp/tmpsv021usr/.venv/lib/python3.15/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: MIT License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  self._finalize_license_expression()
+  - Installing typing-extensions (4.16.0)
+  - Installing typing-inspection (0.4.5)
+  - Installing tzlocal (5.4.5)
+/tmp/tmp0k0p8mu7/.venv/lib/python3.15/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: GNU Lesser General Public License v3 (LGPLv3)
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  self._finalize_license_expression()
+  - Installing url-normalize (4.0.0)
+/tmp/tmpbnz42_dn/.venv/lib/python3.15/site-packages/setuptools/_distutils/dist.py:318: BuildBackendWarning: Unknown distribution option: 'tests_require'
+  warnings.warn(msg)
+/tmp/tmpbnz42_dn/.venv/lib/python3.15/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: MIT License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  self._finalize_license_expression()
+/tmp/tmpsv021usr/.venv/lib/python3.15/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: MIT License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  self._finalize_license_expression()
+  - Installing urlarchiver (0.2)
+  - Installing urllib3 (2.8.0)
+/tmp/tmpbnz42_dn/.venv/lib/python3.15/site-packages/setuptools/_distutils/dist.py:318: BuildBackendWarning: Unknown distribution option: 'tests_require'
+  warnings.warn(msg)
+/tmp/tmpbnz42_dn/.venv/lib/python3.15/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: MIT License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  self._finalize_license_expression()
+/tmp/tmp0k0p8mu7/.venv/lib/python3.15/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: GNU Lesser General Public License v3 (LGPLv3)
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  self._finalize_license_expression()
+  - Installing virtualenv (21.17.0)
+  - Installing vt-graph-api (2.2.0)
+Installing /home/runner/work/arabybot-python/arabybot-python/m/.venv/lib/python3.15/site-packages/tests/__init__.py over existing file
+  - Installing vt-py (0.22.0)
+  - Installing vulners (4.5.0)
+  - Installing vysion (2.3.1)
+  - Installing wand (0.7.3)
+  - Installing watchdog (7.1.1)
+  - Installing wcwidth (0.9.6)
+  - Installing weakrefmethod (1.0.3)
+  - Installing websocket-client (1.9.2)
+/tmp/tmp1yeq70nu/.venv/lib/python3.15/site-packages/setuptools/dist.py:599: BuildBackendWarning: Invalid dash-separated key 'description-file' in 'metadata' (setup.cfg), please use the underscore name 'description_file' instead.
+!!
+
+        ********************************************************************************
+        Usage of dash-separated 'description-file' will not be supported in future
+        versions. Please use the underscore name 'description_file' instead.
+
+
+        Available configuration options are listed in:
+        https://setuptools.pypa.io/en/latest/userguide/declarative_config.html
+
+        This deprecation is overdue, please update your project and remove deprecated
+        calls to avoid build errors in the future.
+
+        See https://github.com/pypa/setuptools/discussions/5011 for details.
+        ********************************************************************************
+
+!!
+  opt = self._enforce_underscore(opt, section)
+/tmp/tmp1yeq70nu/.venv/lib/python3.15/site-packages/setuptools/dist.py:599: BuildBackendWarning: Invalid dash-separated key 'description-file' in 'metadata' (setup.cfg), please use the underscore name 'description_file' instead.
+!!
+
+        ********************************************************************************
+        Usage of dash-separated 'description-file' will not be supported in future
+        versions. Please use the underscore name 'description_file' instead.
+        (Affected: trustar).
+
+        Available configuration options are listed in:
+        https://setuptools.pypa.io/en/latest/userguide/declarative_config.html
+
+        This deprecation is overdue, please update your project and remove deprecated
+        calls to avoid build errors in the future.
+
+        See https://github.com/pypa/setuptools/discussions/5011 for details.
+        ********************************************************************************
+
+!!
+  opt = self._enforce_underscore(opt, section)
+  - Installing websockets (17.4)
+  - Installing whisper-misp (0.0.2)
+  - Installing wrapt (2.5.2)
+  - Installing wsproto (1.3.2)
+  - Installing xlrd (2.0.2)
+  - Installing xlsxwriter (3.3.5)
+  - Installing yara-python (4.5.4)
+  - Installing yarl (1.25.1)
+/tmp/tmp1yeq70nu/.venv/lib/python3.15/site-packages/setuptools/dist.py:599: BuildBackendWarning: Invalid dash-separated key 'description-file' in 'metadata' (setup.cfg), please use the underscore name 'description_file' instead.
+!!
+
+        ********************************************************************************
+        Usage of dash-separated 'description-file' will not be supported in future
+        versions. Please use the underscore name 'description_file' instead.
+        (Affected: trustar).
+
+        Available configuration options are listed in:
+        https://setuptools.pypa.io/en/latest/userguide/declarative_config.html
+
+        This deprecation is overdue, please update your project and remove deprecated
+        calls to avoid build errors in the future.
+
+        See https://github.com/pypa/setuptools/discussions/5011 for details.
+        ********************************************************************************
+
+!!
+  opt = self._enforce_underscore(opt, section)
+/tmp/tmp1yeq70nu/.venv/lib/python3.15/site-packages/setuptools/command/build_py.py:215: BuildBackendWarning: Package 'trustar.examples' is absent from the `packages` configuration.
+!!
+
+        ********************************************************************************
+        ############################
+        # Package would be ignored #
+        ############################
+        Python recognizes 'trustar.examples' as an importable package[^1],
+        but it is absent from setuptools' `packages` configuration.
+
+        This leads to an ambiguous overall configuration. If you want to distribute this
+        package, please make sure that 'trustar.examples' is explicitly added
+        to the `packages` configuration field.
+
+        Alternatively, you can also rely on setuptools' discovery methods
+        (for example by using `find_namespace_packages(...)`/`find_namespace:`
+        instead of `find_packages(...)`/`find:`).
+
+        You can read more about "package discovery" on setuptools documentation page:
+
+        - https://setuptools.pypa.io/en/latest/userguide/package_discovery.html
+
+        If you don't want 'trustar.examples' to be distributed and are
+        already explicitly excluding 'trustar.examples' via
+        `find_namespace_packages(...)/find_namespace` or `find_packages(...)/find`,
+        you can try to use `exclude_package_data`, or `include-package-data=False` in
+        combination with a more fine grained `package-data` configuration.
+
+        You can read more about "package data files" on setuptools documentation page:
+
+        - https://setuptools.pypa.io/en/latest/userguide/datafiles.html
+
+
+        [^1]: For Python, any directory (with suitable naming) can be imported,
+              even if it does not contain any `.py` files.
+              On the other hand, currently there is no concept of package data
+              directory, all directories are treated like packages.
+        ********************************************************************************
+
+!!
+  check.warn(importable)
+/tmp/tmp1yeq70nu/.venv/lib/python3.15/site-packages/setuptools/command/build_py.py:215: BuildBackendWarning: Package 'trustar.examples.simple_ingest_csv' is absent from the `packages` configuration.
+!!
+
+        ********************************************************************************
+        ############################
+        # Package would be ignored #
+        ############################
+        Python recognizes 'trustar.examples.simple_ingest_csv' as an importable package[^1],
+        but it is absent from setuptools' `packages` configuration.
+
+        This leads to an ambiguous overall configuration. If you want to distribute this
+        package, please make sure that 'trustar.examples.simple_ingest_csv' is explicitly added
+        to the `packages` configuration field.
+
+        Alternatively, you can also rely on setuptools' discovery methods
+        (for example by using `find_namespace_packages(...)`/`find_namespace:`
+        instead of `find_packages(...)`/`find:`).
+
+        You can read more about "package discovery" on setuptools documentation page:
+
+        - https://setuptools.pypa.io/en/latest/userguide/package_discovery.html
+
+        If you don't want 'trustar.examples.simple_ingest_csv' to be distributed and are
+        already explicitly excluding 'trustar.examples.simple_ingest_csv' via
+        `find_namespace_packages(...)/find_namespace` or `find_packages(...)/find`,
+        you can try to use `exclude_package_data`, or `include-package-data=False` in
+        combination with a more fine grained `package-data` configuration.
+
+        You can read more about "package data files" on setuptools documentation page:
+
+        - https://setuptools.pypa.io/en/latest/userguide/datafiles.html
+
+
+        [^1]: For Python, any directory (with suitable naming) can be imported,
+              even if it does not contain any `.py` files.
+              On the other hand, currently there is no concept of package data
+              directory, all directories are treated like packages.
+        ********************************************************************************
+
+!!
+  check.warn(importable)
+  - Installing zstandard (0.26.0)
+Installing /home/runner/work/arabybot-python/arabybot-python/m/.venv/lib/python3.15/site-packages/tests/__init__.py over existing file
+/tmp/tmpze1h2l06/.venv/lib/python3.15/site-packages/setuptools/dist.py:599: BuildBackendWarning: Invalid dash-separated key 'force-manifest' in 'sdist' (setup.cfg), please use the underscore name 'force_manifest' instead.
+!!
+
+        ********************************************************************************
+        Usage of dash-separated 'force-manifest' will not be supported in future
+        versions. Please use the underscore name 'force_manifest' instead.
+
+
+        Available configuration options are listed in:
+        https://setuptools.pypa.io/en/latest/userguide/declarative_config.html
+
+        This deprecation is overdue, please update your project and remove deprecated
+        calls to avoid build errors in the future.
+
+        See https://github.com/pypa/setuptools/discussions/5011 for details.
+        ********************************************************************************
+
+!!
+  opt = self._enforce_underscore(opt, section)
+/tmp/tmpze1h2l06/.venv/lib/python3.15/site-packages/setuptools/_distutils/dist.py:318: BuildBackendWarning: Unknown distribution option: 'tests_require'
+  warnings.warn(msg)
+/tmp/tmpze1h2l06/.venv/lib/python3.15/site-packages/setuptools/_distutils/dist.py:318: BuildBackendWarning: Unknown distribution option: 'test_suite'
+  warnings.warn(msg)
+/tmp/tmpze1h2l06/.venv/lib/python3.15/site-packages/setuptools/_distutils/dist.py:318: BuildBackendWarning: Unknown distribution option: 'extra_requires'
+  warnings.warn(msg)
+/tmp/tmpze1h2l06/.venv/lib/python3.15/site-packages/setuptools/dist.py:599: BuildBackendWarning: Invalid dash-separated key 'force-manifest' in 'sdist' (setup.cfg), please use the underscore name 'force_manifest' instead.
+!!
+
+        ********************************************************************************
+        Usage of dash-separated 'force-manifest' will not be supported in future
+        versions. Please use the underscore name 'force_manifest' instead.
+        (Affected: weakrefmethod).
+
+        Available configuration options are listed in:
+        https://setuptools.pypa.io/en/latest/userguide/declarative_config.html
+
+        This deprecation is overdue, please update your project and remove deprecated
+        calls to avoid build errors in the future.
+
+        See https://github.com/pypa/setuptools/discussions/5011 for details.
+        ********************************************************************************
+
+!!
+  opt = self._enforce_underscore(opt, section)
+/tmp/tmpze1h2l06/.venv/lib/python3.15/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: Python Software Foundation License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  self._finalize_license_expression()
+/tmp/tmpze1h2l06/.venv/lib/python3.15/site-packages/setuptools/_distutils/dist.py:318: BuildBackendWarning: Unknown distribution option: 'tests_require'
+  warnings.warn(msg)
+/tmp/tmpze1h2l06/.venv/lib/python3.15/site-packages/setuptools/_distutils/dist.py:318: BuildBackendWarning: Unknown distribution option: 'test_suite'
+  warnings.warn(msg)
+/tmp/tmpze1h2l06/.venv/lib/python3.15/site-packages/setuptools/_distutils/dist.py:318: BuildBackendWarning: Unknown distribution option: 'extra_requires'
+  warnings.warn(msg)
+/tmp/tmpze1h2l06/.venv/lib/python3.15/site-packages/setuptools/dist.py:599: BuildBackendWarning: Invalid dash-separated key 'force-manifest' in 'sdist' (setup.cfg), please use the underscore name 'force_manifest' instead.
+!!
+
+        ********************************************************************************
+        Usage of dash-separated 'force-manifest' will not be supported in future
+        versions. Please use the underscore name 'force_manifest' instead.
+        (Affected: weakrefmethod).
+
+        Available configuration options are listed in:
+        https://setuptools.pypa.io/en/latest/userguide/declarative_config.html
+
+        This deprecation is overdue, please update your project and remove deprecated
+        calls to avoid build errors in the future.
+
+        See https://github.com/pypa/setuptools/discussions/5011 for details.
+        ********************************************************************************
+
+!!
+  opt = self._enforce_underscore(opt, section)
+/tmp/tmpze1h2l06/.venv/lib/python3.15/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: Python Software Foundation License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  self._finalize_license_expression()
+/tmp/tmp7bjfqqgw/.venv/lib/python3.15/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: Apache Software License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  self._finalize_license_expression()
+/tmp/tmpfazvtgh0/.venv/lib/python3.15/site-packages/setuptools/dist.py:332: BuildBackendWarning: Normalizing 'v0.0.43' to '0.0.43'
+  self.metadata.version = self._normalize_version(self.metadata.version)
+/tmp/tmpfazvtgh0/.venv/lib/python3.15/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `extras_require` overwritten in `pyproject.toml` (optional-dependencies)
+  corresp(dist, value, root_dir)
+/tmp/tmpfazvtgh0/.venv/lib/python3.15/site-packages/setuptools/config/_apply_pyprojecttoml.py:61: BuildBackendWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: MIT License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  dist._finalize_license_expression()
+/tmp/tmpfazvtgh0/.venv/lib/python3.15/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: MIT License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  self._finalize_license_expression()
+/tmp/tmpfazvtgh0/.venv/lib/python3.15/site-packages/setuptools/dist.py:332: BuildBackendWarning: Normalizing 'v0.0.43' to '0.0.43'
+  self.metadata.version = self._normalize_version(self.metadata.version)
+/tmp/tmpfazvtgh0/.venv/lib/python3.15/site-packages/setuptools/config/_apply_pyprojecttoml.py:82: BuildBackendWarning: `extras_require` overwritten in `pyproject.toml` (optional-dependencies)
+  corresp(dist, value, root_dir)
+/tmp/tmpfazvtgh0/.venv/lib/python3.15/site-packages/setuptools/config/_apply_pyprojecttoml.py:61: BuildBackendWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: MIT License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  dist._finalize_license_expression()
+/tmp/tmpfazvtgh0/.venv/lib/python3.15/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: MIT License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  self._finalize_license_expression()
+/tmp/tmp7bjfqqgw/.venv/lib/python3.15/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+!!
+
+        ********************************************************************************
+        Please consider removing the following classifiers in favor of a SPDX license expression:
+
+        License :: OSI Approved :: Apache Software License
+
+        See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+        ********************************************************************************
+
+!!
+  self._finalize_license_expression()
+
+Installing the current project: misp-modules (3.1.10)

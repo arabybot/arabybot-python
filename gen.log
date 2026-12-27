@@ -1,0 +1,47 @@
+Preparing documentation.
+poetry install --with docs -E all
+Installing dependencies from lock file
+
+No dependencies to install or update
+
+Installing the current project: misp-modules (3.1.10)
+poetry run python ./documentation/generate.py
+2026-12-27 15:24:52,064 - py.warnings - WARNING - /home/runner/work/arabybot-python/arabybot-python/m/.venv/lib/python3.15/site-packages/sigma/backends/mixins.py:26: SyntaxWarning: "\g" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\g"? A raw string is also an option.
+  escapeSubst = "\\\\\g<1>"           # Substitution that is applied to characters/strings matched for escaping by reEscape
+
+2026-12-27 15:24:52,365 - py.warnings - WARNING - /home/runner/work/arabybot-python/arabybot-python/m/.venv/lib/python3.15/site-packages/misp_stix_converter/misp2stix/misp_to_stix1.py:117: SyntaxWarning: "\W" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\W"? A raw string is also an option.
+  self._orgname_id = re.sub('[\W]+', '', orgname.replace(" ", "_"))
+
+mkdir -p ./docs/logos
+mkdir -p ./docs/img
+mkdir -p ./docs/expansion/logos
+mkdir -p ./docs/export_mod/logos
+mkdir -p ./docs/import_mod/logos
+cp -R ./documentation/logos/* ./docs/logos
+cp -R ./documentation/img/* ./docs/img
+cp -R ./documentation/logos/* ./docs/expansion/logos
+cp -R ./documentation/logos/* ./docs/export_mod/logos
+cp -R ./documentation/logos/* ./docs/import_mod/logos
+cp ./documentation/mkdocs/*.md ./docs
+cp LICENSE ./docs/license.md
+Generating documentation.
+poetry run mkdocs build
+
+[33m │  [1mMaterial for MkDocs reaches end of life on May 5, 2027.[0m
+[33m │[0m  Critical fixes and security updates continue until that date.
+[33m │[0m
+[33m │[0m  Zensical is its maintained successor, built by the same team.
+[33m │[0m  Try it alongside MkDocs with your existing mkdocs.yml:
+[33m │[0m  [36m[4mhttps://zensical.org/docs/compatibility/mkdocs/migration/[0m
+
+[90m  To disable this warning, set NO_MKDOCS_2_WARNING=1.[0m
+
+INFO    -  Cleaning site directory
+INFO    -  Building documentation to directory: /home/runner/work/arabybot-python/arabybot-python/m/site
+INFO    -  The following pages exist in the docs directory, but are not included in the "nav" configuration:
+  - domaintools.md
+INFO    -  Doc file 'index.md' contains an unrecognized relative link './website', it was left as is.
+INFO    -  Doc file 'index.md' contains an unrecognized relative link 'contribute/', it was left as is. Did you mean 'contribute.md'?
+INFO    -  Doc file 'index.md' contains an unrecognized relative link 'license/', it was left as is. Did you mean 'license.md'?
+INFO    -  Doc file 'contribute.md' contains an unrecognized relative link 'license/', it was left as is. Did you mean 'license.md'?
+INFO    -  Documentation built in 3.24 seconds
