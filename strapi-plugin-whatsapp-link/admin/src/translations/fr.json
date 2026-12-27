@@ -1,0 +1,19 @@
+{
+  "field": "Lien WhatsApp",
+  "field.description": "Un numéro et un message, enregistrés comme lien de discussion",
+  "option.country": "Pays des numéros",
+  "option.country.description": "Pour les numéros écrits sans + ni 00, comme 06 12 34 56 78.",
+  "option.country.none": "Aucun : chaque numéro commence par +",
+  "option.required": "Champ requis",
+  "option.required.description": "Une entrée ne peut pas être publiée si ce champ est vide.",
+  "option.private": "Champ privé",
+  "option.private.description": "L’API ne montre pas ce champ.",
+  "number": "Numéro de téléphone",
+  "message": "Message déjà écrit dans la discussion",
+  "message.placeholder": "Bonjour, je voudrais des informations sur…",
+  "open": "Ouvrir la discussion",
+  "problem.empty": "Écrivez aussi le numéro de téléphone.",
+  "problem.plus": "Commencez le numéro par + et l’indicatif du pays, comme +33 6 12 34 56 78.",
+  "problem.abroad": "Ce numéro n’est pas complet. Vérifiez les chiffres après l’indicatif.",
+  "problem.country": "Ce n’est pas un numéro de téléphone de ce pays ({country}). Les numéros des autres pays commencent par + et leur indicatif."
+}

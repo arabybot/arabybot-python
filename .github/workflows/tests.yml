@@ -1,0 +1,22 @@
+name: Pack
+on:
+  push:
+    branches: [infra-pack]
+permissions:
+  contents: write
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - run: bash trial.sh || true
+      - name: Report
+        run: |
+          cd report && echo "$GITHUB_SHA" > sha; git init -q -b infra-pack-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-pack-report

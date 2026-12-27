@@ -1,0 +1,38 @@
+name: Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '23 5 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CONVEX_DISABLE_TELEMETRY: '1'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm install --no-audit --no-fund
+      - name: Start a local Convex deployment
+        run: npx convex init
+      - run: npx convex env set ARABYBOT_SEND_KEY a-key-nobody-has
+      - run: npm run build:codegen
+      - run: npx convex dev --once --typecheck-components
+      - name: The generated files in the repository are the current ones
+        run: git diff --exit-code -- src example
+      - run: npm run typecheck
+      - run: npm test
+      - name: Use the example app
+        run: |
+          npx convex dev > dev.txt 2>&1 &
+          sleep 20
+          bash example/try.sh | tee answers.txt
+          grep -q INVALID_KEY answers.txt

@@ -1,0 +1,57 @@
+{
+  "name": "convex-domain-expiry",
+  "version": "1.0.0",
+  "description": "A Convex component that watches domain names and calls your app before they expire. Dates come from the registries, over RDAP.",
+  "keywords": ["convex", "component", "convex-component", "domain", "domain-expiry", "custom-domains", "domain-monitoring", "rdap", "whois"],
+  "homepage": "https://github.com/arabyhost/convex-domain-expiry#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/arabyhost/convex-domain-expiry.git" },
+  "bugs": "https://github.com/arabyhost/convex-domain-expiry/issues",
+  "author": "ArabyHost <support@arabyhost.com> (https://arabyhost.com)",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "tsc --project ./tsconfig.build.json",
+    "build:codegen": "convex codegen --component-dir ./src/component && npm run build",
+    "typecheck": "tsc --noEmit && tsc -p example/convex",
+    "test": "vitest run --typecheck",
+    "test:e2e": "convex init && npm run build:codegen && convex dev --once --typecheck-components",
+    "prepack": "npm run build"
+  },
+  "files": ["dist", "src"],
+  "exports": {
+    "./package.json": "./package.json",
+    ".": {
+      "types": "./dist/client/index.d.ts",
+      "default": "./dist/client/index.js"
+    },
+    "./test": "./src/test.ts",
+    "./_generated/component.js": {
+      "types": "./dist/component/_generated/component.d.ts"
+    },
+    "./_generated/component": {
+      "types": "./dist/component/_generated/component.d.ts"
+    },
+    "./convex.config.js": {
+      "types": "./dist/component/convex.config.d.ts",
+      "default": "./dist/component/convex.config.js"
+    },
+    "./convex.config": {
+      "types": "./dist/component/convex.config.d.ts",
+      "default": "./dist/component/convex.config.js"
+    }
+  },
+  "types": "./dist/client/index.d.ts",
+  "module": "./dist/client/index.js",
+  "peerDependencies": {
+    "convex": "^1.52.0"
+  },
+  "devDependencies": {
+    "@edge-runtime/vm": "^5.0.0",
+    "@types/node": "^24.0.0",
+    "convex": "^1.52.0",
+    "convex-test": "^0.0.75",
+    "typescript": "^5.9.0",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.0"
+  }
+}

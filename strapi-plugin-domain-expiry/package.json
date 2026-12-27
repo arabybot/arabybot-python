@@ -1,0 +1,58 @@
+{
+  "name": "strapi-plugin-domain-expiry",
+  "version": "1.0.0",
+  "description": "Shows on the Strapi homepage when your domain names expire, read from their own registries.",
+  "keywords": ["strapi", "strapi-plugin", "widget", "homepage", "domain", "domain-expiry", "domain-monitoring", "rdap", "whois"],
+  "homepage": "https://github.com/arabyhost/strapi-plugin-domain-expiry#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/arabyhost/strapi-plugin-domain-expiry.git" },
+  "bugs": { "url": "https://github.com/arabyhost/strapi-plugin-domain-expiry/issues" },
+  "author": "ArabyHost <support@arabyhost.com> (https://arabyhost.com)",
+  "license": "MIT",
+  "type": "commonjs",
+  "exports": {
+    "./package.json": "./package.json",
+    "./strapi-admin": {
+      "source": "./admin/src/index.js",
+      "import": "./dist/admin/index.mjs",
+      "require": "./dist/admin/index.js",
+      "default": "./dist/admin/index.js"
+    },
+    "./strapi-server": {
+      "source": "./server/src/index.js",
+      "import": "./dist/server/index.mjs",
+      "require": "./dist/server/index.js",
+      "default": "./dist/server/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "strapi-plugin build",
+    "verify": "strapi-plugin verify",
+    "test": "node --test test/*.test.mjs",
+    "prepack": "npm run build && npm run verify"
+  },
+  "peerDependencies": {
+    "@strapi/design-system": "^2.0.0-rc.23",
+    "@strapi/icons": "^2.0.0-rc.23",
+    "@strapi/strapi": "^5.13.0",
+    "react": "^17.0.0 || ^18.0.0",
+    "react-dom": "^17.0.0 || ^18.0.0",
+    "react-intl": "^6.0.0",
+    "styled-components": "^6.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@strapi/design-system": { "optional": true },
+    "@strapi/icons": { "optional": true },
+    "react-intl": { "optional": true }
+  },
+  "devDependencies": {
+    "@strapi/sdk-plugin": "^6.1.1",
+    "esbuild": "^0.25.0"
+  },
+  "strapi": {
+    "kind": "plugin",
+    "name": "domain-expiry",
+    "displayName": "Domain Expiry",
+    "description": "Shows on the homepage when your domain names expire, read from their own registries."
+  }
+}
