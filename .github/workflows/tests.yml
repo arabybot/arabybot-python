@@ -39,5 +39,5 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {path: all, merge-multiple: true}
       - run: |
-          cd all; for f in *.txt; do echo "== $f"; grep -E "^Status|ERROR|WARNING|NOTE|^exit|TIME" "$f" | sort | uniq -c | head -20; done > sum.txt
+          cd all; printf %s "$GITHUB_SHA" > sha; for f in *.txt; do echo "== $f"; grep -E "^Status|ERROR|WARNING|NOTE|^exit|TIME" "$f" | sort | uniq -c | head -20; done > sum.txt
           git init -q -b infra-rpkg-report; git add -A -f; git -c user.name=t -c user.email=t@example.com commit -q -m "$GITHUB_SHA"; git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" infra-rpkg-report
