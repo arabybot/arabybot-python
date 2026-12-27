@@ -114,12 +114,23 @@
 
   const worst = (domains) => domains.reduce((level, one) => (one.result && RANK[one.result.level] > RANK[level] ? one.result.level : level), 'ok');
 
+  /** The answer in one line, before the details. */
+  const verdict = (icon, tone, title, text) =>
+    h('s-section', { accessibilityLabel: title }, h('s-grid', { gridTemplateColumns: 'auto 1fr', gap: 'base', alignItems: 'center' }, h('s-icon', { type: icon, tone }), h('s-stack', { gap: 'small-400' }, h('s-heading', {}, title), h('s-text', { color: 'subdued' }, text))));
+
+  const VERDICTS = {
+    bad: () => verdict('alert-circle', 'critical', ui.some_bad, fill(ui.look_for, { mark: ui.bad })),
+    warn: () => verdict('alert-triangle', 'warning', ui.some_warn, fill(ui.look_for, { mark: ui.warn })),
+    unknown: () => verdict('info', 'info', ui.unknown, ui.unknown_text),
+  };
+
   const summary = () => {
     const done = state.domains.filter((one) => one.result);
     if (state.domains.length === 0) return null;
     if (done.length === 0) return h('s-section', { heading: ui.none_yet }, h('s-spinner', { accessibilityLabel: ui.checking }));
     const level = worst(done);
-    if (RANK[level] < 3) return h('s-section', { accessibilityLabel: ui.all_good }, h('s-stack', { direction: 'inline', gap: 'base', alignItems: 'center' }, h('s-icon', { type: 'check-circle', tone: 'success' }), h('s-stack', { gap: 'small-400' }, h('s-heading', {}, ui.all_good), h('s-text', { color: 'subdued' }, ui.all_good_text))));
+    if (level === 'unknown') return verdict('info', 'info', ui.unknown, ui.unknown_text);
+    if (RANK[level] < 3) return verdict('check-circle', 'success', ui.all_good, ui.all_good_text);
     const list = done.filter((one) => RANK[one.result.level] >= 3).sort((a, b) => RANK[b.result.level] - RANK[a.result.level]);
     return h(
       's-section',
@@ -344,6 +355,7 @@
         ),
       failed.has(one.name) && trouble(ui[failed.get(one.name)] || ui.failed),
       !one.result && busy && h('s-section', { heading: ui.none_yet }, h('s-spinner', { accessibilityLabel: ui.checking })),
+      one.result && (VERDICTS[one.result.level] || (() => verdict('check-circle', 'success', ui.fine, ui.all_good_text)))(),
       groups,
       one.result && h('s-text', { color: 'subdued' }, fill(ui.checked, { time: when(one.checked) })),
     );
