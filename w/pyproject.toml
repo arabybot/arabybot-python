@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mpl-arabic"
+version = "1.0.0"
+description = "Right-to-left charts for Matplotlib: mirrored layout, Arabic digits, month names by country and Hijri dates."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "ArabyBot", email = "support@arabybot.com" }]
+requires-python = ">=3.11"
+dependencies = ["matplotlib>=3.11"]
+keywords = ["matplotlib", "arabic", "rtl", "right-to-left", "bidi", "charts", "hijri", "arabic digits", "locale"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Framework :: Matplotlib",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Natural Language :: Arabic",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Visualization",
+    "Topic :: Software Development :: Internationalization",
+]
+
+[project.optional-dependencies]
+hijri = ["hijridate>=2.3"]
+
+[project.urls]
+Homepage = "https://arabybot.com/docs/mpl-arabic/"
+Documentation = "https://arabybot.com/docs/mpl-arabic/"
+Source = "https://github.com/arabybot/mpl-arabic"
+Issues = "https://github.com/arabybot/mpl-arabic/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 130
+extend-exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["B", "C4", "E", "F", "I", "N", "PL", "RUF", "SIM", "UP", "W"]
+ignore = ["PLC0415", "PLR0913", "PLR2004", "RUF001", "RUF002", "RUF003", "RUF005", "RUF022"]
