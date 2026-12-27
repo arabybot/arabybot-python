@@ -11,7 +11,7 @@ WORDS = {
     # The tool in the toolbox
     "layer": ("Layer", "الطبقة", "Couche"),
     "phone": ("Field with the phone number", "حقل رقم الهاتف", "Champ du numéro de téléphone"),
-    "country": ("Country of the numbers that do not start with +", "دولة الأرقام التي لا تبدأ بعلامة +", "Pays des numéros qui ne commencent pas par +"),
+    "country": ("Country of the numbers that do not start with +", "دولة الأرقام التي لا تبدأ بعلامة +", "Pays des numéros écrits sans +"),
     "message": ("Message that waits in the chat (it may stay empty)", "الرسالة التي تنتظر في المحادثة (يمكن تركها فارغة)",
                 "Message qui attend dans la conversation (facultatif)"),
     "map": ("Link to the place of the feature, under the message", "رابط لمكان العنصر أسفل الرسالة", "Lien vers le lieu de l'entité, sous le message"),

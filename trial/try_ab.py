@@ -2,6 +2,7 @@ import os, sys
 sys.path.insert(0, os.environ['TRIAL'])
 from common import *
 import processing
+from urllib.parse import quote
 
 SHOPS = [('Al Noor Pharmacy', '0100 123 4567', 31.2357, 30.0444, 'A-101'), ('Nile Bookshop', '+20 100 123 4567', 31.2194, 30.0626, 'A-102'),
          ('Heliopolis Flowers', '٠١٠٠١٢٣٤٥٦٧', 31.3260, 30.0910, 'A-103'), ('Maadi Bakery', '0100123456', 31.2569, 29.9602, 'A-104'),
@@ -32,11 +33,8 @@ def work(plugin):
     full = tool(COUNTRY='مصر', MESSAGE='Hello [% "name" %], order [% "order_no" %]', MAP=1)
     check('message', full[0][3], 'https://wa.me/201001234567?text=Hello%20Al%20Noor%20Pharmacy%2C%20order%20A-101%0Ahttps%3A%2F%2Fmaps.google.com%2F%3Fq%3D30.044400%2C31.235700')
     check('no country', [r[3] for r in tool(COUNTRY='')], [NULL, 'https://wa.me/201001234567', NULL, NULL, NULL, 'https://wa.me/966512345678'])
-    try:
-        tool(COUNTRY='Atlantis')
-        check('wrong country', 'ran', 'refused')
-    except QgsProcessingException as e:
-        check('wrong country', 'Atlantis' in str(e), True)
+    log = said('whatsapplinks:addlinks', {'INPUT': shops, 'PHONE': 'phone', 'COUNTRY': 'Atlantis', 'MESSAGE': '', 'MAP': 0, 'OUTPUT': 'memory:'})
+    check('wrong country', words.say('country_unknown', country='Atlantis') in log or log, True)
     metric = processing.run('native:reprojectlayer', {'INPUT': shops, 'TARGET_CRS': 'EPSG:32636', 'OUTPUT': 'memory:'})['OUTPUT']
     other = processing.run('whatsapplinks:addlinks', {'INPUT': metric, 'PHONE': 'phone', 'COUNTRY': 'EG', 'MESSAGE': '', 'MAP': 2, 'OUTPUT': 'memory:'})['OUTPUT']
     check('other system', next(other.getFeatures())['whatsapp'], 'https://wa.me/201001234567?text=https%3A%2F%2Fwww.openstreetmap.org%2F%3Fmlat%3D30.044400%26mlon%3D31.235700%23map%3D17%2F30.044400%2F31.235700')
@@ -82,10 +80,11 @@ def work(plugin):
     check('phone field is guessed', asked.phone.currentField(), 'phone')
     asked.country.setCurrentIndex(asked.country.findData('EG'))
     asked.text.setPlainText('')
-    asked.text.insertPlainText("Hello, it's about order ")
+    hello = {'ar': 'مرحبًا، بخصوص الطلب ', 'fr': "Bonjour, c'est pour la commande "}.get(LANG, "Hello, it's about order ")
+    asked.text.insertPlainText(hello)
     asked.insert.menu().actions()[2].trigger()
     asked.service.setCurrentIndex(1)
-    check('command', asked.command(), "[% whatsapp_link(\"phone\", 'EG', 'Hello, it''s about order ' || coalesce(\"order_no\", '') || '\\n' || coalesce(map_link($geometry, 'google'), '')) %]")
+    check('command', asked.command(), "[% whatsapp_link(\"phone\", 'EG', '" + hello.replace("'", "''") + "' || coalesce(\"order_no\", '') || '\\n' || coalesce(map_link($geometry, 'google'), '')) %]")
     asked.show()
     shot('window-action', asked)
     asked.write()
@@ -95,13 +94,23 @@ def work(plugin):
     first = next(shops.getFeatures())
     context = QgsExpressionContext(QgsExpressionContextUtils.globalProjectLayerScopes(shops))
     context.setFeature(first)
-    check('action address', QgsExpression.replaceExpressionText(actions[0].command(), context), 'https://wa.me/201001234567?text=Hello%2C%20it%27s%20about%20order%20A-101%0Ahttps%3A%2F%2Fmaps.google.com%2F%3Fq%3D30.044400%2C31.235700')
+    check('action address', QgsExpression.replaceExpressionText(actions[0].command(), context), 'https://wa.me/201001234567?text=' + quote(hello + 'A-101\nhttps://maps.google.com/?q=30.044400,31.235700', safe=''))
     asked.close()
 
     # a click on the map
     label(shops, '"name"', '#5b21b6')
     zoom((31.17, 29.945, 31.375, 30.115))
     canvas = iface.mapCanvas()
+    tidy()
+    # the map alone, for the page on our site, and where the six places stand on it
+    tree = QgsProject.instance().layerTreeRoot().findLayer(shops.id())
+    tree.setItemVisibilityChecked(False)
+    zoom((31.17, 29.945, 31.375, 30.115))
+    shot('canvas-bare', canvas)
+    pins = [canvas.getCoordinateTransform().transform(QgsCoordinateTransform(QgsCoordinateReferenceSystem('EPSG:4326'), QgsProject.instance().crs(), QgsProject.instance()).transform(QgsPointXY(s[2], s[3]))) for s in SHOPS]
+    print('  PINS', json.dumps([canvas.width(), canvas.height()] + [[round(p.x(), 1), round(p.y(), 1)] for p in pins]))
+    tree.setItemVisibilityChecked(True)
+    zoom((31.17, 29.945, 31.375, 30.115))
     plugin.actions[0].trigger()
     check('map tool', canvas.mapTool() is plugin.tool, True)
     change = QgsCoordinateTransform(QgsCoordinateReferenceSystem('EPSG:4326'), QgsProject.instance().crs(), QgsProject.instance())
@@ -135,19 +144,18 @@ def work(plugin):
     wait(1)
     screen.grabWindow(0).save(os.path.join(OUT, 'map-' + LANG + '.png'))
     click(31.20, 30.10)
-    check('an empty place', window.message().split('\n')[-1].startswith('https://maps.google.com/?q=30.1'), True)
+    there = [float(n) for n in window.message().split('\n')[-1].split('?q=')[1].split(',')]
+    check('an empty place', (abs(there[0] - 30.10) < 0.0005, abs(there[1] - 31.20) < 0.0005) if window.message().count('\n') == 0 else window.message(), (True, True))
     check('name is cleared', window.name.text(), '')
     window.close()
 
     # the window of the tool
-    QTimer.singleShot(100, plugin.actions[1].trigger)
-    wait(3)
-    dialogs = [w for w in QApplication.topLevelWidgets() if isinstance(w, QDialog) and w.isVisible()]
-    check('tool window', len(dialogs), 1)
-    if dialogs:
-        dialogs[0].resize(1180, 640)
-        shot('window-add', dialogs[0])
-        dialogs[0].close()
+    def look(windows):
+        check('tool window', len(windows), 1)
+        print('  title:', windows[0].windowTitle())
+        windows[0].resize(1180, 640)
+        shot('window-add', windows[0])
+    in_window(plugin.actions[1], look)
     result = processing.run('whatsapplinks:addlinks', {'INPUT': shops, 'PHONE': 'phone', 'COUNTRY': 'EG', 'MESSAGE': 'Hello [% "name" %]', 'MAP': 0, 'OUTPUT': 'memory:'})['OUTPUT']
     result.setName(words.say('output'))
     QgsProject.instance().addMapLayer(result)

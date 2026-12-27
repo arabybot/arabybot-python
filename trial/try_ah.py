@@ -41,11 +41,8 @@ def work(plugin):
     made2 = processing.run('arabictextrepair:repair', {'INPUT': odd, 'FIELDS': [], 'DIGITS': 0, 'NAMES': True, 'OUTPUT': 'memory:'})['OUTPUT']
     check('field names', (made2.fields().names(), next(made2.getFeatures()).attributes()), (['الاسم', 'الاسم_2', 'n'], ['محمد', 'سارة', 5]))
     numbers = layer('numbers', [field('n', QVariant.Int)], [((31, 30), [5])])
-    try:
-        processing.run('arabictextrepair:repair', {'INPUT': numbers, 'FIELDS': [], 'DIGITS': 0, 'NAMES': False, 'OUTPUT': 'memory:'})
-        check('no text', 'ran', 'refused')
-    except QgsProcessingException as e:
-        check('no text', words.say('no_text') in str(e), True)
+    log = said('arabictextrepair:repair', {'INPUT': numbers, 'FIELDS': [], 'DIGITS': 0, 'NAMES': False, 'OUTPUT': 'memory:'})
+    check('no text', words.say('no_text') in log or log, True)
 
     # the list of what is damaged
     found = processing.run('arabictextrepair:find', {'INPUT': bad, 'FIELDS': [], 'OUTPUT': 'memory:'})
@@ -65,39 +62,43 @@ def work(plugin):
     tool = QgsApplication.processingRegistry().createAlgorithmById('arabictextrepair:repair', {'IN_PLACE': True})
     check('in place is offered', (tool.supportInPlaceEdit(bad), tool.supportInPlaceEdit(numbers)), (True, False))
     copy = bad.clone()
-    QgsProject.instance().addMapLayer(copy, False)
-    iface.setActiveLayer(copy)
+    QgsProject.instance().addMapLayer(copy)
+    check('active', iface.setActiveLayer(copy), True)
     copy.startEditing()
     copy.selectAll()
     ok, _ = execute_in_place(tool, {'DIGITS': 0}, feedback=QgsProcessingFeedback())
     check('in place', (ok, [f.attributes() for f in copy.getFeatures()]), (True, good))
+    check('the other layer is left alone', [f.attributes() for f in bad.getFeatures()], before)
+    copy.undoStack().undo()
+    check('undone in one step', [f.attributes() for f in copy.getFeatures()], before)
     copy.rollBack()
+    QgsProject.instance().removeMapLayer(copy.id())
     iface.setActiveLayer(bad)
 
     # pictures: the map before and after, the window, the table
     label(bad, '"name_ar"', '#9f1239')
     zoom((31.17, 29.945, 31.375, 30.115))
+    tidy()
     shot('before')
+    shot('canvas-before', iface.mapCanvas())
     label(bad, 'repair_arabic("name_ar")')
     shot('labels')
     QgsProject.instance().addMapLayer(made)
     made.setName(words.say('repaired_layer'))
     label(made, '"name_ar"')
-    bad.setLabelsEnabled(False)
+    QgsProject.instance().layerTreeRoot().findLayer(bad.id()).setItemVisibilityChecked(False)
     zoom((31.17, 29.945, 31.375, 30.115))
+    tidy()
     shot('after')
+    shot('canvas-after', iface.mapCanvas())
     iface.setActiveLayer(bad)
     for act, name in zip(plugin.actions, ('repair', 'find')):
-        QTimer.singleShot(100, act.trigger)
-        wait(3)
-        windows = [w for w in QApplication.topLevelWidgets() if isinstance(w, QDialog) and w.isVisible()]
-        check('window ' + name, len(windows), 1)
-        if windows:
+        def look(windows, name=name):
+            check('window ' + name, len(windows), 1)
             print('  title:', windows[0].windowTitle())
             windows[0].resize(1180, 640)
             shot('window-' + name, windows[0])
-            windows[0].close()
-            wait(0.5)
+        in_window(act, look)
     result = found['OUTPUT']
     QgsProject.instance().addMapLayer(result)
     view = iface.showAttributeTable(result)

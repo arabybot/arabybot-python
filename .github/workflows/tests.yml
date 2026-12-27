@@ -26,13 +26,14 @@ jobs:
           for UI in en ar fr; do for w in ah:arabic_text_repair ab:whatsapp_links; do
             d=${w%%:*}; export PLUGIN=${w##*:} UI; P=/tmp/prof-$d-$UI; mkdir -p $P/profiles/default/python/plugins $P/profiles/default/QGIS; cp -r /src/$d/$PLUGIN $P/profiles/default/python/plugins/
             printf '[locale]\noverrideFlag=true\nuserLocale=%s\nglobalLocale=%s\n[qgis]\ncheckVersion=false\nshowTips=false\nnewsFeed=false\n[app]\nallowVersionCheck=false\n' $UI $UI > $P/profiles/default/QGIS/QGIS3.ini; cp $P/profiles/default/QGIS/QGIS3.ini $P/profiles/default/QGIS/QGIS4.ini
-            echo "-- $V $PLUGIN $UI $(date -u +%T)"; TRIAL=/src/trial OUT=$OUTDIR timeout -k 5 170 qgis --nologo --noversioncheck --profiles-path $P --lang $UI --code /src/trial/try_$d.py 2>&1 | grep -vE "^$|propagateSizeHints|libEGL|dbus|QStandardPaths|XDG_RUNTIME|Cannot open.*org|QSslSocket|Fontconfig|qt.qpa|^Warning: QObject|GLX" | cut -c1-900 | tail -90
+            echo "-- $V $PLUGIN $UI $(date -u +%T)"; TRIAL=/src/trial OUT=$OUTDIR timeout -k 5 260 qgis --nologo --noversioncheck --profiles-path $P --lang $UI --code /src/trial/try_$d.py 2>&1 | grep -vE "^$|propagateSizeHints|libEGL|dbus|QStandardPaths|XDG_RUNTIME|Cannot open.*org|QSslSocket|Fontconfig|qt.qpa|^Warning: QObject|GLX|QString::arg|MESA|glx:" | cut -c1-900 | tail -90
           done; done
           echo "-- qgis_process"; P=/tmp/prof-ah-en; export QGIS_CUSTOM_CONFIG_PATH=$P; mkdir -p $P/python/plugins; cp -r $P/profiles/default/python/plugins/* $P/python/plugins/ 2>/dev/null; printf 'id,name\n1,ÇáÞÇåÑÉ\n' > /tmp/x.csv
           timeout 60 qgis_process plugins enable arabic_text_repair 2>&1 | tail -3; timeout 60 qgis_process run arabictextrepair:repair -- INPUT=/tmp/x.csv OUTPUT=/tmp/y.csv 2>&1 | tail -6; cat /tmp/y.csv
           chmod -R a+rwX $OUTDIR
           X
-          for V in 3.44 stable 3.34; do s "QGIS $V"; mkdir -p $O/$V; chmod 777 $O/$V; timeout -k 5 600 docker run --rm -v $PWD:/src:ro -v $O:/out -v /tmp/inside.sh:/inside.sh:ro -e V=$V -e OUTDIR=/out/$V qgis/qgis:$V bash /inside.sh; done
+          for V in 3.44 stable 3.34; do mkdir -p $O/$V; chmod 777 $O/$V; (docker pull -q qgis/qgis:$V; timeout -k 5 1100 docker run --rm -v $PWD:/src:ro -v $O:/out -v /tmp/inside.sh:/inside.sh:ro -e V=$V -e OUTDIR=/out/$V qgis/qgis:$V bash /inside.sh) > $O/$V.txt 2>&1 & done; wait $(jobs -p | tail -n 3)
+          for V in 3.44 stable 3.34; do s "QGIS $V"; cat $O/$V.txt; done
           grep -h "^RESULT" $O/sum.txt
           s end
       - name: Report

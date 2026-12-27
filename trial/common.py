@@ -32,6 +32,52 @@ def shot(name, widget=None):
     (widget or iface.mainWindow()).grab().save(os.path.join(OUT, name + '-' + LANG + '.png'))
 
 
+def tidy():
+    """Nothing in the pictures that does not belong there"""
+    iface.messageBar().clearWidgets()
+    for one in QgsProject.instance().mapLayers().values():
+        if isinstance(one, QgsVectorLayer):
+            one.removeSelection()
+
+
+def dialogs():
+    return [w for w in QApplication.topLevelWidgets() if isinstance(w, QDialog) and w.isVisible()]
+
+
+def in_window(action, do):
+    """Opens a window that holds everything up until it is closed: `do` gets the windows from a timer, then they are closed"""
+    seen = []
+
+    def later():
+        found = dialogs()
+        try:
+            do(found)
+        except BaseException:
+            failed.append('window')
+            traceback.print_exc()
+        for one in found:
+            one.close()
+        seen.append(1)
+
+    QTimer.singleShot(3000, later)
+    action.trigger()
+    end = time.time() + 20
+    while not seen and time.time() < end:
+        wait(0.1)
+    check('window came', len(seen), 1)
+
+
+def said(name, given):
+    """What an algorithm writes into its log when it refuses"""
+    log = QgsProcessingFeedback(False)
+    import processing
+    try:
+        processing.run(name, given, feedback=log)
+        return 'it ran'
+    except QgsProcessingException as error:
+        return log.textLog() + str(error)
+
+
 def field(name, kind=QVariant.String):
     return QgsField(name, kind)
 
