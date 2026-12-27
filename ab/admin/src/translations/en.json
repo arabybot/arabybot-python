@@ -1,0 +1,19 @@
+{
+  "field": "WhatsApp link",
+  "field.description": "A phone number and a message, saved as a chat link",
+  "option.country": "Country of the numbers",
+  "option.country.description": "For numbers written without + or 00, like 0100 123 4567.",
+  "option.country.none": "None: every number starts with +",
+  "option.required": "Required field",
+  "option.required.description": "An entry cannot be published while this field is empty.",
+  "option.private": "Private field",
+  "option.private.description": "The API does not show this field.",
+  "number": "Phone number",
+  "message": "Message already written in the chat",
+  "message.placeholder": "Hello, I would like to ask about…",
+  "open": "Open the chat",
+  "problem.empty": "Write the phone number too.",
+  "problem.plus": "Start the number with + and its country code, like +20 100 123 4567.",
+  "problem.abroad": "This is not a complete phone number. Check the digits after the country code.",
+  "problem.country": "This is not a phone number in {country}. Numbers of other countries start with + and their code."
+}

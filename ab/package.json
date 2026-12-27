@@ -1,0 +1,52 @@
+{
+  "name": "strapi-plugin-whatsapp-link",
+  "version": "1.0.0",
+  "description": "A custom field for Strapi that turns a phone number and a message into a ready WhatsApp chat link.",
+  "keywords": ["strapi", "strapi-plugin", "custom-field", "whatsapp", "wa.me", "click-to-chat", "phone-number", "arabic"],
+  "homepage": "https://github.com/arabybot/strapi-plugin-whatsapp-link#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/arabybot/strapi-plugin-whatsapp-link.git" },
+  "bugs": "https://github.com/arabybot/strapi-plugin-whatsapp-link/issues",
+  "author": "ArabyBot <support@arabybot.com> (https://arabybot.com)",
+  "license": "MIT",
+  "type": "commonjs",
+  "exports": {
+    "./package.json": "./package.json",
+    "./strapi-admin": {
+      "source": "./admin/src/index.js",
+      "import": "./dist/admin/index.mjs",
+      "require": "./dist/admin/index.js",
+      "default": "./dist/admin/index.js"
+    },
+    "./strapi-server": {
+      "source": "./server/src/index.js",
+      "import": "./dist/server/index.mjs",
+      "require": "./dist/server/index.js",
+      "default": "./dist/server/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "strapi-plugin build",
+    "verify": "strapi-plugin verify",
+    "test": "node --test test/*.test.mjs"
+  },
+  "peerDependencies": {
+    "@strapi/design-system": "^2.0.0-rc.11",
+    "@strapi/icons": "^2.0.0-rc.11",
+    "@strapi/strapi": "^5.0.0",
+    "react": "^17.0.0 || ^18.0.0",
+    "react-dom": "^17.0.0 || ^18.0.0",
+    "react-intl": "^6.0.0",
+    "styled-components": "^6.0.0"
+  },
+  "devDependencies": {
+    "@strapi/sdk-plugin": "^6.1.1",
+    "esbuild": "^0.25.0"
+  },
+  "strapi": {
+    "kind": "plugin",
+    "name": "whatsapp-link",
+    "displayName": "WhatsApp Link",
+    "description": "A custom field that turns a phone number and a message into a ready WhatsApp chat link."
+  }
+}
