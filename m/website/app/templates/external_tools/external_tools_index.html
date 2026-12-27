@@ -1,0 +1,232 @@
+<!-- 
+    Author: David Cruciani
+-->
+{% extends "base.html" %}
+{% block title %}External tools · MISP Modules{% endblock %}
+{% block content %}
+    <div class="page-heading" id="top">
+        <div>
+            <p class="eyebrow">CONNECTED WORKFLOWS</p>
+            <h1>External tools</h1>
+            <p class="page-description">Configure destinations for your enrichment results.</p>
+        </div>
+        <a class="btn btn-primary"
+           href="/add_external_tool"><i class="fa-solid fa-plus me-2"
+   aria-hidden="true"></i>Add external tool</a>
+    </div>
+    <div v-cloak>
+        <div class="settings-toolbar">
+            <div class="search-field">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input type="search"
+                       @input="onInput"
+                       placeholder="Search tools"
+                       aria-label="Search external tools"
+                       class="form-control">
+            </div>
+        </div>
+        <div class="settings-layout">
+            <div class="settings-list">
+                <div v-if="!tools_config.length" class="workspace-card empty-state">
+                    <h2>No matching tools</h2>
+                    <p>Add a destination or try a different search.</p>
+                </div>
+                <div class="settings-row" v-for="tool in tools_config" :key="tool.id">
+                    <input type="checkbox"
+                           class="form-check-input"
+                           :checked="tool.is_active !== false"
+                           @change="change_status(tool, $event)"
+                           :aria-label="'Enable '+tool.name">
+                    <button type="button"
+                            class="settings-open"
+                            @click="display_config(tool)"><strong>[[tool.name]]</strong><small>[[tool.url]]</small></button>
+                    <i class="fa-solid fa-chevron-right text-muted" aria-hidden="true"></i>
+                </div>
+            </div>
+            <section v-if="Object.keys(current_config).length"
+                     class="workspace-card settings-panel">
+                <div class="settings-panel-header">
+                    <h2>[[current_config.tool_name]]</h2>
+                    <button type="button"
+                            class="btn btn-sm btn-outline-secondary"
+                            @click="close_panel()"
+                            aria-label="Close external tool settings">
+                        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                    </button>
+                </div>
+                <form @submit.prevent="change_config()">
+                    <div class="mb-3">
+                        <label :for="'form-name-'+current_config.tool_id" class="form-label">Name</label><input type="text"
+       class="form-control"
+       :id="'form-name-'+current_config.tool_id"
+       :value="current_config.tool_name">
+                        <span class="field-error" :id="'error-name-'+current_config.tool_id"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label :for="'form-url-'+current_config.tool_id" class="form-label">URL</label><input type="url"
+       class="form-control"
+       :id="'form-url-'+current_config.tool_id"
+       :value="current_config.tool_url">
+                        <span class="field-error" :id="'error-url-'+current_config.tool_id"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label :for="'form-api-key-'+current_config.tool_id" class="form-label">API key</label><input type="password"
+       autocomplete="off"
+       class="form-control"
+       :id="'form-api-key-'+current_config.tool_id"
+       :value="current_config.tool_api_key"
+       placeholder="Leave blank to keep the saved key">
+                        <p class="form-text">Leave blank to keep the saved key.</p>
+                        <span class="field-error" :id="'error-api-key-'+current_config.tool_id"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Save settings</button><button type="button"
+        class="btn btn-outline-danger ms-2"
+        @click="delete_tool()">Delete tool</button>
+                </form>
+            </section>
+            <div v-else class="workspace-card empty-state">
+                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                <h2>Select a destination</h2>
+                <p>Review or update an external tool’s connection settings.</p>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+{% block script %}
+    <script type="module">
+        const { createApp, ref, onMounted, nextTick } = Vue
+        import {display_toast, message_list} from '/static/js/toaster.js'
+
+        createApp({
+            delimiters: ['[[', ']]'],
+            setup() {
+                const tools_config = ref([])
+                const current_config = ref({})
+                let loc_tools = []
+
+                async function query_tools(){
+                    let res = await fetch("/external_tools/list")
+                    let loc = await res.json()
+                    tools_config.value = loc
+                    loc_tools = tools_config.value
+                }
+                query_tools()
+
+                async function display_config(tool){
+                    current_config.value = {}
+                    current_config.value["tool_name"] = tool.name
+                    current_config.value["tool_url"] = tool.url
+                    current_config.value["tool_id"] = tool.id
+                    current_config.value["tool_api_key"] = ""
+                }
+
+                function close_panel(){
+                    current_config.value = {}
+                }
+
+                async function change_config(){
+                    $("#error-name-"+current_config.value["tool_id"]).text("")
+                    $("#error-url-"+current_config.value["tool_id"]).text("")
+                    $("#error-api-key-"+current_config.value["tool_id"]).text("")
+                    let result_dict = {}
+                    result_dict["tool_id"] = current_config.value["tool_id"]
+
+                    let loc_name = $("#form-name-"+current_config.value["tool_id"]).val()
+                    if(!loc_name){
+                        $("#error-name-"+current_config.value["tool_id"]).text('Cannot be empty')
+                        return
+                    }
+                    let loc_url = $("#form-url-"+current_config.value["tool_id"]).val()
+                    if(!loc_url){
+                        $("#error-url-"+current_config.value["tool_id"]).text('Cannot be empty')
+                        return
+                    }
+                    let loc_api_key = $("#form-api-key-"+current_config.value["tool_id"]).val()
+                    result_dict["tool_name"] = loc_name
+                    result_dict["tool_url"] = loc_url
+                    result_dict["tool_api_key"] = loc_api_key
+
+                    const res = await fetch('/external_tools/change_config',{
+                                        headers: { "X-CSRFToken": $("#csrf_token").val(), "Content-Type": "application/json" },
+                                        method: "POST",
+                                        body: JSON.stringify({
+                                            result_dict
+                                        })
+                                    })
+                    if(res.ok){
+                        current_config.value["tool_name"] = loc_name
+                        current_config.value["tool_url"] = loc_url
+                        current_config.value["tool_api_key"] = ""
+                        $("#form-api-key-"+current_config.value["tool_id"]).val("")
+                        for(let tool of loc_tools){
+                            if(tool.id == current_config.value["tool_id"]){
+                                tool.name = loc_name
+                                tool.url = loc_url
+                            }
+                        }
+                    }
+                    display_toast(res)
+                }
+
+                async function change_status(tool, event){
+                    let res = await fetch("/external_tools/change_status?tool_id="+tool.id, {
+                        method: "POST",
+                        headers: { "X-CSRFToken": $("#csrf_token").val() }
+                    })
+                    if(res.ok){
+                        tool.is_active = tool.is_active === false
+                    }else{
+                        event.target.checked = tool.is_active !== false
+                    }
+                    display_toast(res)
+                }
+
+                function onInput(e){
+                    tools_config.value = []
+                    if(e.target.value){
+                        tools_config.value = loc_tools.filter((tool) => {
+                            return tool.name.toLowerCase().includes(e.target.value.toLowerCase())
+                        })
+                    }else{
+                        tools_config.value = loc_tools
+                    }
+                }
+
+                async function delete_tool(){
+                    let loc_id = current_config.value["tool_id"]
+                    let res = await fetch("/external_tools/"+loc_id+"/delete_tool", {
+                        method: "POST",
+                        headers: { "X-CSRFToken": $("#csrf_token").val() }
+                    })
+                    if(res.ok){
+                        current_config.value = {}
+                        let index 
+                        for(let i in tools_config.value){
+                            if(tools_config.value[i].id == loc_id){
+                                index = i
+                                break
+                            }
+                        }
+                        tools_config.value.splice(index, 1)
+                        loc_tools = loc_tools.filter(tool => tool.id !== loc_id)
+                    }
+                    display_toast(res)
+                }
+
+
+                return {
+                    message_list,
+                    tools_config,
+                    current_config,
+                    display_config,
+                    close_panel,
+                    change_config,
+                    change_status,
+                    onInput,
+                    delete_tool
+                }
+            }
+        }).mount('.container-fluid')
+
+    </script>
+{% endblock %}

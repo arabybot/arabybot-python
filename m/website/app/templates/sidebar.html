@@ -1,0 +1,43 @@
+{% macro nav_item(href, icon, label, active) %}
+    <a href="{{ href }}"
+       class="sidebar-link{% if active %} active{% endif %}"
+       {% if active %} aria-current="page"{% endif %}><i class="fa-solid {{ icon }} fa-fw" aria-hidden="true"></i><span>{{ label }}</span></a>
+{% endmacro %}
+<aside class="app-sidebar" id="sidebar" aria-label="Main navigation">
+    <a class="brand" href="/" aria-label="MISP Modules home">
+        <img src="{{ url_for('static', filename='images/misp-modules-white.svg') }}"
+             alt="MISP Modules"
+             width="194"
+             height="50">
+    </a>
+    <p class="sidebar-caption">WORKSPACE</p>
+    <nav>
+        {{ nav_item('/', 'fa-layer-group', 'New enrichment', request.path == '/' or request.path.startswith('/home/')) }}
+        {{ nav_item('/import', 'fa-file-import', 'Import data', request.path == '/import') }}
+        {{ nav_item('/export', 'fa-file-export', 'Export data', request.path == '/export') }}
+        {{ nav_item('/history_session', 'fa-clock-rotate-left', 'Session history', request.path == '/history_session') }}
+        {{ nav_item('/history_tree', 'fa-diagram-project', 'Investigation trees', request.path == '/history_tree') }}
+        {% if not session.admin_user or current_user.is_authenticated %}
+            {{ nav_item('/history', 'fa-bookmark', 'Saved history', request.path == '/history') }}
+            <p class="sidebar-caption">MANAGE</p>
+            {{ nav_item('/modules_config', 'fa-sliders', 'Module configuration', request.path == '/modules_config') }}
+            {{ nav_item('/external_tools', 'fa-arrow-up-right-from-square', 'External tools', request.path in ['/external_tools', '/add_external_tool']) }}
+        {% endif %}
+    </nav>
+    <div class="sidebar-footer">
+        <span class="sidebar-footer-mark"><i class="fa-solid fa-share-nodes"
+   aria-hidden="true"></i> Open source intelligence</span>
+        <p>Enrich. Explore. Connect.</p>
+        <a class="misp-project-brand"
+           href="https://www.misp-project.org/"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Visit the MISP Project">
+            <img src="{{ url_for('static', filename='images/misp-logo-white.svg') }}"
+                 alt="MISP"
+                 width="102"
+                 height="30">
+            <span>MISP Project <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+        </a>
+    </div>
+</aside>

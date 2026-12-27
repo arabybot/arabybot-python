@@ -1,0 +1,170 @@
+{
+  "topics": ["URLs and web archives"],
+  "version": "1.0",
+  "author": "MISP Project",
+  "name": "Lookyloo lookup",
+  "description": "Find Lookyloo captures by UUID or containing an IP, hostname, URL, resource hash or favicon hash.",
+  "module-type": [
+    "expansion"
+  ],
+  "requirements": [
+    "requests",
+    "A Lookyloo instance; API key optional",
+    "lookyloo-capture object template (bundled)"
+  ],
+  "references": [
+    "https://lookyloo.circl.lu/doc/"
+  ],
+  "features": [
+    "Pivot on existing captures using ip_info, hostname_info, url_info, hash_info and favicon_info. Optionally enrich matching captures, including native MISP export content. UUID attributes retrieve the specific capture directly, including its details, regardless of enrich_captures. All new attributes use to_ids=false.",
+    "All new object attributes and contact/cookie attributes use to_ids=false. Input UUID, tags, comment and detection flag are preserved.",
+    "Capture objects link to the queried attribute. A capture contains its observed URLs, files and cookies. Files reference the URLs that returned their bytes. IP and hostname lists do not imply a DNS mapping.",
+    "Responses are limited to 5 MiB per endpoint, except native MISP exports (32 MiB including embedded attachments). Optional endpoint errors, missing data and resource limits are recorded on the capture while retaining successful enrichment. Failure of the primary lookup or capture info returns an error.",
+    "These modules use existing captures only. They do not submit URLs, upload captures, trigger third-party modules, push events, send reports, or call administrative endpoints.",
+    "The lookyloo-capture template is bundled in misp_modules/data/lookyloo-capture. Install the matching template on the MISP server to render and edit its fields.",
+    "With include_misp_export=true, import native event attributes and objects, including embedded attachments and object relationships. Attribute tags and observation times are retained. Imported attributes use to_ids=false; UUIDs and references are remapped into the result. max_items applies to events, attributes, objects and reference collections. Unresolved references are skipped with a note; malformed export events do not remove core enrichment."
+  ],
+  "input": {
+    "format": "misp_standard",
+    "types": [
+      "ip-src",
+      "ip-dst",
+      "domain|ip",
+      "domain",
+      "hostname",
+      "url",
+      "sha512",
+      "filename|sha512",
+      "uuid"
+    ],
+    "required_attribute_fields": [
+      "type",
+      "value",
+      "uuid"
+    ]
+  },
+  "output": "Related lookyloo-capture objects and observed URL/file objects, with optional capture enrichment.",
+  "module": "lookyloo",
+  "config": {
+    "url": {
+      "default": "https://lookyloo.circl.lu",
+      "description": "HTTP(S) instance base URL, optionally with a deployment path. No credentials, query or fragment."
+    },
+    "apikey": {
+      "default": "",
+      "description": "Optional Lookyloo API key, sent in Authorization. TLS verification remains enabled; redirects are rejected."
+    },
+    "timeout": {
+      "default": 30,
+      "range": "1..120 seconds per request"
+    },
+    "max_items": {
+      "default": 100,
+      "range": "1..1000 per endpoint collection",
+      "description": "Truncation is noted on the capture; raw JSON retains the original response."
+    },
+    "include_raw": {
+      "default": true,
+      "description": "Preserve fetched JSON as named raw-data attachments. Stats, module responses, comparables and extended data are available in these attachments. Native MISP content is imported independently when include_misp_export=true."
+    },
+    "include_cookies": {
+      "default": false,
+      "description": "Fetch the cookie jar and map to existing cookie objects. Empty-value cookies use a cookie attribute, since PyMISP omits empty object fields; domain, expiry and SameSite context is retained."
+    },
+    "include_favicons": {
+      "default": false,
+      "description": "Fetch base64 favicons, verify SHA-512, return existing file objects with hash and attachment."
+    },
+    "include_extended": {
+      "default": false,
+      "description": "Preserve storage_state, console_messages, ai_export and tree_dump JSON. Requires include_raw=true to retain these payloads."
+    },
+    "include_misp_export": {
+      "default": false,
+      "description": "Import attributes, objects, attachments and relationships from the native MISP export. New attributes use to_ids=false; fresh UUIDs and remapped references prevent collisions. Event metadata, event tags, remote IDs, distribution and sharing groups are not imported. Works with include_raw=false; include_raw=true also preserves the original JSON."
+    },
+    "include_contacts": {
+      "default": false,
+      "description": "Query takedown with filter=true and return observed contact email attributes. Does not send a report, email or takedown request."
+    },
+    "limit": {
+      "default": 20,
+      "range": "1..100 per search"
+    },
+    "offset": {
+      "default": 0,
+      "range": "0..1000000",
+      "description": "Request one explicit result page. Metadata and server warnings are retained in raw-data per capture. No matches return the original attribute only."
+    },
+    "hash_lookup": {
+      "default": "resource",
+      "choices": [
+        "resource",
+        "favicon",
+        "both"
+      ],
+      "description": "SHA-512 only; a favicon SHA-512 is distinct from favicon-mmh3. Both searches share limit/offset and merge duplicate captures."
+    },
+    "enrich_captures": {
+      "default": false,
+      "description": "Retrieve capture details for the first max_captures matches."
+    },
+    "max_captures": {
+      "default": 5,
+      "range": "1..10",
+      "description": "Upper bound on detail fetches; further matches are returned with a note."
+    }
+  },
+  "endpoints": {
+    "lookup": [
+      "POST /json/ip_info",
+      "POST /json/hostname_info",
+      "POST /json/url_info",
+      "POST /json/hash_info",
+      "POST /json/favicon_info"
+    ],
+    "details": "Optional via enrich_captures; same endpoints as lookyloo_capture."
+  },
+  "examples": [
+    {
+      "module": "lookyloo",
+      "attribute": {
+        "type": "ip-dst",
+        "value": "1.1.1.1",
+        "uuid": "82383d84-3016-4d1c-902f-3de0533bfcec"
+      },
+      "config": {
+        "limit": 20,
+        "enrich_captures": true
+      }
+    },
+    {
+      "module": "lookyloo",
+      "attribute": {
+        "type": "sha512",
+        "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "uuid": "82383d84-3016-4d1c-902f-3de0533bfcec"
+      },
+      "config": {
+        "hash_lookup": "both"
+      }
+    },
+    {
+      "module": "lookyloo",
+      "attribute": {
+        "type": "uuid",
+        "value": "51de3086-4339-43fa-b290-f6d42d593619",
+        "uuid": "82383d84-3016-4d1c-902f-3de0533bfcec"
+      },
+      "config": {
+        "include_misp_export": true,
+        "include_raw": false
+      }
+    }
+  ],
+  "limitations": [
+    "domain uses the hostname index and is an exact lookup, not a wildcard or subdomain search.",
+    "Hash and IP occurrence APIs return URL node UUID lists, not URL strings. These are retained in raw JSON; enable capture enrichment for resource URL details.",
+    "The resource body download GET /json/hash_info/<sha512> is not used. Lookups do not download resource bodies."
+  ]
+}

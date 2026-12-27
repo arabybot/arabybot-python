@@ -1,0 +1,111 @@
+<!-- 
+    Author: David Cruciani
+-->
+{% extends "base.html" %}
+{% block title %}Saved history · MISP Modules{% endblock %}
+{% block content %}
+    <div class="page-heading" id="top">
+        <div>
+            <p class="eyebrow">YOUR INVESTIGATIONS</p>
+            <h1>Saved history</h1>
+            <p class="page-description">Revisit saved enrichments and continue exploring their results.</p>
+        </div>
+        <a href="/" class="btn btn-primary"><i class="fa-solid fa-plus me-2" aria-hidden="true"></i>New enrichment</a>
+    </div>
+    <div v-cloak>
+        <div v-if="error" class="alert alert-danger" role="alert">
+            [[error]]
+            <button type="button"
+                    class="btn btn-sm btn-outline-danger"
+                    @click="get_history(current_page)">Try again</button>
+        </div>
+        <div v-if="loading" class="empty-state" role="status">Loading saved history…</div>
+        <div v-else-if="!error && !history.history?.length"
+             class="workspace-card empty-state">
+            <i class="fa-solid fa-bookmark" aria-hidden="true"></i>
+            <h2>No saved enrichments yet</h2>
+            <p>Save an investigation from your session history to find it here later.</p>
+            <a href="/history_session" class="btn btn-outline-secondary">View session history</a>
+        </div>
+        <div class="history-list" v-else>
+            <a v-for="h in history.history"
+               :key="h.uuid"
+               :href="'/query/'+h.uuid"
+               class="workspace-card history-record">
+                <div class="d-flex justify-content-between gap-3 flex-wrap">
+                    <h2>[[h.query.join(', ')]]</h2>
+                    <span class="small text-muted">[[h.query_date]] <i class="fa-solid fa-arrow-right ms-2"
+    aria-hidden="true"></i></span>
+                </div>
+                <p class="history-meta"><span>Attribute <strong>[[h.input]]</strong></span><span>Modules <strong>[[h.modules.join(', ')]]</strong></span></p>
+            </a>
+        </div>
+        <nav aria-label="Saved history pages"
+             v-if="history.nb_pages > 1"
+             class="mt-4">
+            <ul class="pagination flex-wrap">
+                <li class="page-item" :class="{disabled: current_page === 1}">
+                    <button class="page-link"
+                            :disabled="loading || current_page === 1"
+                            @click="get_history(current_page - 1)">Previous</button>
+                </li>
+                <li class="page-item"
+                    v-for="page in history.nb_pages"
+                    :key="page"
+                    :class="{active: current_page === page}">
+                    <button class="page-link"
+                            :disabled="loading"
+                            :aria-current="current_page === page ? 'page' : undefined"
+                            @click="get_history(page)">[[page]]</button>
+                </li>
+                <li class="page-item"
+                    :class="{disabled: current_page === history.nb_pages}">
+                    <button class="page-link"
+                            :disabled="loading || current_page === history.nb_pages"
+                            @click="get_history(current_page + 1)">Next</button>
+                </li>
+            </ul>
+        </nav>
+    </div>
+{% endblock %}
+{% block script %}
+    <script type="module">
+    const { createApp, ref, onMounted, nextTick, defineComponent} = Vue
+    import {message_list} from '/static/js/toaster.js'
+    createApp({
+        delimiters: ['[[', ']]'],
+        setup() {
+            const history = ref({})
+            const current_page = ref(1)
+            const loading = ref(false)
+            const error = ref('')
+
+            async function get_history(page){
+                if (loading.value) return
+                loading.value = true
+                error.value = ''
+                try {
+                    const res = await fetch('/get_history?page=' + page)
+                    const data = await res.json()
+                    if (!res.ok) throw new Error(data.message || 'Unable to load history.')
+                    history.value = data
+                    current_page.value = page
+                } catch (failure) { error.value = failure.message }
+                finally { loading.value = false }
+            }
+            get_history(1)
+
+
+            return {
+                message_list,
+                history,
+                current_page,
+                loading,
+                error,
+                get_history
+            }
+        }
+    }).mount('.container-fluid')
+
+    </script>
+{% endblock %}
