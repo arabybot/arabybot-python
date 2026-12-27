@@ -21,8 +21,11 @@ jobs:
       - if: runner.os == 'Windows'
         run: choco install exiftool -y --no-progress | Select-Object -Last 3
       - shell: bash
-        run: mkdir -p out; for s in ab ah; do [ -f $s.sh ] && bash $s.sh > out/$s-${{ runner.os }}.txt 2>&1; done; true
+        run: |
+          mkdir -p out
+          for s in ab ah js; do if [ -f $s.sh ]; then bash $s.sh > out/$s-${{ runner.os }}.txt 2>&1 || echo "ended with $?" >> out/$s-${{ runner.os }}.txt; fi; done
       - uses: actions/upload-artifact@v5
+        if: always()
         with:
           name: ${{ runner.os }}
           path: out
