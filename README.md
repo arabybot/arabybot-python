@@ -10,10 +10,10 @@ page in the browser of your own computer where the text runs from the right, the
 
 ```sh
 cd my-project
-npx rtl-agent-chat
+npx github:arabybot/rtl-agent-chat
 ```
 
-The page opens, you pick the agent, and it works in that folder. You need Node.js 20 or newer and the account you already use
+The page opens, you pick the agent, and it works in that folder. You need Node.js 20 or newer, Git, and the account you already use
 with the agent. The program itself has no dependencies.
 
 ## Which agents
@@ -23,8 +23,8 @@ protocol's public registry: Claude Agent, Codex, Gemini CLI, GitHub Copilot, Qwe
 with `npx` or `uvx`. Start any other one with its own command:
 
 ```sh
-npx rtl-agent-chat -- goose acp
-npx rtl-agent-chat -- opencode acp
+npx github:arabybot/rtl-agent-chat -- goose acp
+npx github:arabybot/rtl-agent-chat -- opencode acp
 ```
 
 ## What the page does with your language

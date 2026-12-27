@@ -206,7 +206,8 @@ export class Chat {
 
   #stopped({ error, stderr }) {
     const { name } = this.state.agent
-    const missing = error?.code === 'ENOENT'
+    // one folder of the PATH that this user may not open turns "not found" into "access denied"
+    const missing = error?.code === 'ENOENT' || (error?.code === 'EACCES' && !error.path?.includes('/'))
     this.#agent = null
     this.#clear()
     this.#set({ status: 'choose', agent: null, can: {}, login: [], problem: { kind: missing ? 'missing' : 'stopped', name, message: missing ? error.path : stderr || error?.message || '' } })

@@ -11,12 +11,12 @@
 
 ```sh
 cd my-project
-npx rtl-agent-chat
+npx github:arabybot/rtl-agent-chat
 ```
 
 <div dir="rtl">
 
-تفتح الصفحة، فتختار الوكيل، ويعمل داخل هذا المجلد. تحتاج إلى Node.js 20 أو أحدث، وإلى الحساب الذي تستخدمه مع الوكيل من قبل. البرنامج
+تفتح الصفحة، فتختار الوكيل، ويعمل داخل هذا المجلد. تحتاج إلى Node.js 20 أو أحدث وGit، وإلى الحساب الذي تستخدمه مع الوكيل من قبل. البرنامج
 نفسه لا يعتمد على أي حزمة أخرى.
 
 ## أي وكلاء؟
@@ -27,8 +27,8 @@ Claude Agent وCodex وGemini CLI وGitHub Copilot وQwen Code وCline وKimi Co
 </div>
 
 ```sh
-npx rtl-agent-chat -- goose acp
-npx rtl-agent-chat -- opencode acp
+npx github:arabybot/rtl-agent-chat -- goose acp
+npx github:arabybot/rtl-agent-chat -- opencode acp
 ```
 
 <div dir="rtl">
