@@ -108,9 +108,9 @@ await step('builder', async () => {
   await page.getByRole('tab', { name: /advanced/i }).click(); await page.waitForTimeout(500); await shot('ctb-advanced');
   await page.getByRole('button', { name: 'Finish' }).click(); await page.waitForTimeout(1200); await shot('ctb-listed');
   await page.getByRole('button', { name: 'Save', exact: true }).first().click();
-  const file = 'src/api/contact/content-types/contact/schema.json'; const read = () => JSON.parse(fs.readFileSync(file)).attributes;
+  const file = 'src/api/contact/content-types/contact/schema.json'; const read = () => { try { return JSON.parse(fs.readFileSync(file)).attributes; } catch { return {}; } };
   for (let i = 0; i < 40 && !read().support; i++) await page.waitForTimeout(1000);
-  await page.waitForTimeout(25000); await shot('ctb-saved');
+  await page.waitForTimeout(25000); for (let i = 0; i < 60; i++) { try { await fetch('http://127.0.0.1:1337/_health'); break; } catch { await page.waitForTimeout(1000); } } await shot('ctb-saved');
   const { support, chat } = read();
   say(support?.customField === 'plugin::whatsapp-link.link' && support.options?.country === 'EG' && !support.regex, 'made in the Content-Type Builder', JSON.stringify(support));
   say(!chat.regex, 'our pattern is not written into the project', JSON.stringify(chat));

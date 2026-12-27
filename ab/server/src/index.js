@@ -10,7 +10,9 @@ export default {
 
     for (const model of [...Object.values(strapi.contentTypes), ...Object.values(strapi.components)]) {
       for (const attribute of Object.values(model.attributes)) {
-        if (attribute.customField === FIELD) attribute.regex ??= PATTERN;
+        if (attribute.customField !== FIELD || attribute.regex) continue;
+        // Hidden from lists of the attribute's keys: the Content-Type Builder copies those into the project's schema files.
+        Object.defineProperty(attribute, 'regex', { value: PATTERN, enumerable: false, configurable: true, writable: true });
       }
     }
   },
