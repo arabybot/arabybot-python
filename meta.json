@@ -1,0 +1,19 @@
+{
+  "messaging_product": "whatsapp",
+  "to": "14155550123",
+  "type": "template",
+  "template": {
+    "name": "openobserve_alert",
+    "language": { "code": "en" },
+    "components": [
+      {
+        "type": "body",
+        "parameters": [
+          { "type": "text", "text": "{alert_name}" },
+          { "type": "text", "text": "{stream_name}" },
+          { "type": "text", "text": "{alert_count}" }
+        ]
+      }
+    ]
+  }
+}
