@@ -1,4 +1,4 @@
-/* whatsapp-link-guard, the button. MIT. https://github.com/arabybot/whatsapp-link-guard */
+/* whatsapp-link-guard, the button. MIT. https://arabybot.com/guides/whatsapp-link-captcha */
 (function () {
   'use strict';
   var API = {

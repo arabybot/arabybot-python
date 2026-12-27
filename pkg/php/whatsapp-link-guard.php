@@ -1,6 +1,6 @@
 <?php
 /**
- * whatsapp-link-guard for PHP 7.4 and later, one file. MIT. https://github.com/arabybot/whatsapp-link-guard
+ * whatsapp-link-guard for PHP 7.4 and later, one file. MIT. https://arabybot.com/guides/whatsapp-link-captcha
  * The number leaves the server only after Turnstile or hCaptcha has accepted the visitor.
  *
  *   require 'whatsapp-link-guard.php';

@@ -1,3 +1,4 @@
+// whatsapp-link-guard. MIT. https://arabybot.com/guides/whatsapp-link-captcha
 // The number leaves the server only after Turnstile or hCaptcha has accepted the visitor.
 // Works wherever Request, Response and fetch exist: Cloudflare Workers and Pages, Node 18 and later, Deno, Bun.
 

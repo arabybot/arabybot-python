@@ -11,7 +11,7 @@ A `wa.me` link on a website shows the phone number to every program that reads t
 
 It stops programs that collect numbers from pages. A person who solves the check still gets the number, and a number that was public before may already be in such lists.
 
-The guide with a live demo, in Arabic, English and French: https://arabybot.com/integrations/whatsapp-captcha
+The guide with a live demo, in Arabic, English and French: https://arabybot.com/guides/whatsapp-link-captcha
 
 ## 1. The button
 
