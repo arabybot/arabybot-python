@@ -1,0 +1,180 @@
+== ubuntu2404 ImageMagick 6.9.12-98 Q16 x86_6 raqm 0 font /usr/share/fonts/truetype/noto/NotoSansArabic-Regular.ttf
+   a1 ok 1000x700
+   a2 ok 1000x700
+   b1 ok 1000x700
+   b2 ok 1000x700
+   b3 ok 760x222
+   b4 ok 760x136
+   b5 ok 760x136
+   b6 ok 760x136
+   [c1] convert-im6.q16: attempt to perform an operation not allowed by the security policy `@/tmp/t.txt' @ error/property.c/InterpretImageProperties/3771.
+   [c1] convert-im6.q16: label expected `@/tmp/t.txt' @ error/annotate.c/GetMultilineTypeMetrics/782.
+   c1 NOTHING
+   [c2] convert-im6.q16: attempt to perform an operation not allowed by the security policy `@/tmp/t.txt' @ error/property.c/InterpretImageProperties/3771.
+   [c2] convert-im6.q16: negative or zero image size `@/tmp/t.txt' @ error/image.c/SetImageExtent/2691.
+   c2 NOTHING
+   [d1] 
+   [d1] (process:1871): Pango-WARNING **: 19:38:09.570: pango_layout_set_markup_with_accel: Error on line 1: Entity did not end with a semicolon; most likely you used an ampersand character without intending to start an entity ? escape ampersand as &amp;
+   d1 NOTHING
+   d2 ok 293x85
+   [d3] 
+   [d3] (process:1881): Pango-WARNING **: 19:38:09.610: pango_layout_set_markup_with_accel: Error on line 1: Entity did not end with a semicolon; most likely you used an ampersand character without intending to start an entity ? escape ampersand as &amp;
+   d3 NOTHING
+   e1 ok 262x77
+   e2 ok 280x85
+   e3 ok 212x85
+   g1 ok 1000x700
+   h1 ok 121x56
+  Font: Noto-Kufi-Arabic-Bold
+    family: Noto Kufi Arabic
+== ubuntu2604 ImageMagick 7.1.2-18 Q16 x86_64 raqm 0 font /usr/share/fonts/truetype/noto/NotoSansArabic-Regular.ttf
+   a1 ok 1000x700
+   a2 ok 1000x700
+   b1 ok 1000x700
+   b2 ok 1000x700
+   b3 ok 760x222
+   b4 ok 760x136
+   b5 ok 760x136
+   b6 ok 760x136
+   [c1] magick: attempt to perform an operation not allowed by the security policy `@/tmp/t.txt' @ error/string.c/FileToString/989.
+   c1 NOTHING
+   [c2] magick: attempt to perform an operation not allowed by the security policy `@/tmp/t.txt' @ error/string.c/FileToString/989.
+   c2 NOTHING
+   [d1] 
+   [d1] (process:1771): Pango-WARNING **: 19:38:37.232: pango_layout_set_markup_with_accel: Error on line 1: Entity did not end with a semicolon; most likely you used an ampersand character without intending to start an entity — escape ampersand as &amp;
+   d1 NOTHING
+   d2 ok 293x85
+   [d3] 
+   [d3] (process:1781): Pango-WARNING **: 19:38:37.268: pango_layout_set_markup_with_accel: Error on line 1: Entity did not end with a semicolon; most likely you used an ampersand character without intending to start an entity — escape ampersand as &amp;
+   d3 NOTHING
+   e1 ok 262x77
+   e2 ok 280x85
+   e3 ok 212x85
+   g1 ok 1000x700
+   h1 ok 56x56
+  Font: Noto-Kufi-Arabic-Bold
+    family: Noto Kufi Arabic
+== debian13 ImageMagick 7.1.1-43 Q16 x86_64 raqm 0 font /usr/share/fonts/truetype/noto/NotoSansArabic-Regular.ttf
+   a1 ok 1000x700
+   a2 ok 1000x700
+   b1 ok 1000x700
+   b2 ok 1000x700
+   b3 ok 760x222
+   b4 ok 760x136
+   b5 ok 760x136
+   b6 ok 760x136
+   [c1] magick: attempt to perform an operation not allowed by the security policy `@/tmp/t.txt' @ error/string.c/FileToString/989.
+   c1 NOTHING
+   [c2] magick: attempt to perform an operation not allowed by the security policy `@/tmp/t.txt' @ error/string.c/FileToString/989.
+   c2 NOTHING
+   [d1] 
+   [d1] (process:1775): Pango-WARNING **: 19:39:01.047: pango_layout_set_markup_with_accel: Error on line 1: Entity did not end with a semicolon; most likely you used an ampersand character without intending to start an entity ? escape ampersand as &amp;
+   d1 NOTHING
+   d2 ok 293x85
+   [d3] 
+   [d3] (process:1785): Pango-WARNING **: 19:39:01.082: pango_layout_set_markup_with_accel: Error on line 1: Entity did not end with a semicolon; most likely you used an ampersand character without intending to start an entity ? escape ampersand as &amp;
+   d3 NOTHING
+   e1 ok 262x77
+   e2 ok 280x85
+   e3 ok 212x85
+   g1 ok 1000x700
+   h1 ok 56x56
+  Font: Noto-Kufi-Arabic-Bold
+    family: Noto Kufi Arabic
+== alpine ImageMagick 7.1.2-38 Q16-HDRI x raqm 1 font /usr/share/fonts/noto/NotoSansArabic-Regular.ttf
+   a1 ok 1000x700
+   a2 ok 1000x700
+   b1 ok 1000x700
+   b2 ok 1000x700
+   b3 ok 760x222
+   b4 ok 760x136
+   b5 ok 760x136
+   b6 ok 760x136
+   c1 ok 154x86
+   c2 ok 148x85
+   [d1] magick: Error on line 1: Entity did not end with a semicolon; most likely you used an ampersand character without intending to start an entity — escape ampersand as &amp; `شركة النور & أولاده' @ error/pango.c/ReadPANGOImage/384.
+   d1 NOTHING
+   d2 ok 300x85
+   [d3] magick: Error on line 1: Entity did not end with a semicolon; most likely you used an ampersand character without intending to start an entity — escape ampersand as &amp; `شركة النور &amp; أولاده' @ error/pango.c/ReadPANGOImage/384.
+   d3 NOTHING
+   e1 ok 249x85
+   e2 ok 334x85
+   e3 ok 211x85
+   g1 ok 1000x700
+   h1 ok 86x56
+  Font: Noto-Sans-Arabic-Black
+    family: Noto Sans Arabic
+== fedora ImageMagick 7.1.2-38 Q16-HDRI x raqm 1 font /usr/share/fonts/google-noto/NotoSansArabic-Regular.ttf
+   a1 ok 1000x700
+   a2 ok 1000x700
+   b1 ok 1000x700
+   b2 ok 1000x700
+   b3 ok 760x222
+   b4 ok 760x136
+   b5 ok 760x136
+   b6 ok 760x136
+   c1 ok 154x86
+   c2 ok 148x85
+   [d1] magick: Error on line 1: Entity did not end with a semicolon; most likely you used an ampersand character without intending to start an entity — escape ampersand as &amp; `شركة النور & أولاده' @ error/pango.c/ReadPANGOImage/384.
+   d1 NOTHING
+   d2 ok 293x85
+   [d3] magick: Error on line 1: Entity did not end with a semicolon; most likely you used an ampersand character without intending to start an entity — escape ampersand as &amp; `شركة النور &amp; أولاده' @ error/pango.c/ReadPANGOImage/384.
+   d3 NOTHING
+   e1 ok 249x85
+   e2 ok 279x85
+   e3 ok 211x85
+   g1 ok 1000x700
+   h1 ok 57x56
+  Font: Droid-Arabic-Kufi
+    family: Droid Arabic Kufi
+/w/r.sh: line 1: fc-match: command not found
+/w/r.sh: line 1: convert: command not found
+/w/r.sh: line 1: convert: command not found
+== alma9  raqm 0 font 
+/w/r.sh: line 2: convert: command not found
+   [a1] /w/r.sh: line 4: convert: command not found
+   a1 NOTHING
+   [a2] /w/r.sh: line 4: convert: command not found
+   a2 NOTHING
+   [b1] /w/r.sh: line 4: convert: command not found
+   b1 NOTHING
+   [b2] /w/r.sh: line 4: convert: command not found
+   b2 NOTHING
+   [b3] /w/r.sh: line 4: convert: command not found
+   b3 NOTHING
+   [b4] /w/r.sh: line 4: convert: command not found
+   b4 NOTHING
+   [b5] /w/r.sh: line 4: convert: command not found
+   b5 NOTHING
+   [b6] /w/r.sh: line 4: convert: command not found
+   b6 NOTHING
+   [c1] /w/r.sh: line 4: convert: command not found
+   c1 NOTHING
+   [c2] /w/r.sh: line 4: convert: command not found
+   c2 NOTHING
+   [d1] /w/r.sh: line 4: convert: command not found
+   d1 NOTHING
+   [d2] /w/r.sh: line 4: convert: command not found
+   d2 NOTHING
+   [d3] /w/r.sh: line 4: convert: command not found
+   d3 NOTHING
+   [e1] /w/r.sh: line 4: convert: command not found
+   e1 NOTHING
+   [e2] /w/r.sh: line 4: convert: command not found
+   e2 NOTHING
+   [e3] /w/r.sh: line 4: convert: command not found
+   e3 NOTHING
+   [g1] /w/r.sh: line 4: convert: command not found
+   g1 NOTHING
+   [h1] /w/r.sh: line 4: convert: command not found
+   h1 NOTHING
+      "browser_download_url": "https://github.com/ImageMagick/ImageMagick/releases/download/7.1.2-39/ImageMagick-7.1.2-39-x86_64.AppImage"
+curl: option : blank argument where content is expected
+curl: try 'curl --help' or 'curl --manual' for more information
+ls: cannot access 'mg': No such file or directory
+chmod: cannot access 'mg': No such file or directory
+t.sh
+w
+ls: cannot access 'squashfs-root': No such file or directory
+t.sh: line 6: ./squashfs-root/AppRun: No such file or directory
+mg: cannot open `mg' (No such file or directory)
