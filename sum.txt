@@ -1,0 +1,7 @@
+t.sh: line 1: unzip: command not found
+ls: cannot access 'pw': No such file or directory
+ls: cannot access 'pw/*.exe': No such file or directory
+timeout: failed to run command '--FULL-TRUST': No such file or directory
+exit 127
+total 0
+cp: cannot stat 'g/*': No such file or directory
