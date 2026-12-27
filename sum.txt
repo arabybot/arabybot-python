@@ -1,0 +1,62 @@
+431116 Amiri.ttf
+307592 Noto.ttf
+235924 Plex.ttf
+E: Package 'wkhtmltopdf' has no installation candidate
+E: Unable to locate package libpango1.0-bin
+E: Couldn't find any package by glob 'libpango1.0-bin'
+E: Couldn't find any package by regex 'libpango1.0-bin'
+-- imagemagick
+t.sh: line 4: convert: command not found
+t.sh: line 4: convert: command not found
+-- graphicsmagick
+t.sh: line 5: gm: command not found
+t.sh: line 5: gm: command not found
+-- ffmpeg
+t.sh: line 6: ffmpeg: command not found
+t.sh: line 6: ffmpeg: command not found
+t.sh: line 6: ffmpeg: command not found
+t.sh: line 7: ffmpeg: command not found
+-- gnuplot
+t.sh: line 8: gnuplot: command not found
+t.sh: line 8: gnuplot: command not found
+t.sh: line 8: gnuplot: command not found
+t.sh: line 8: gnuplot: command not found
+t.sh: line 8: gnuplot: command not found
+-- graphviz
+t.sh: line 9: dot: command not found
+t.sh: line 9: dot: command not found
+t.sh: line 9: dot: command not found
+t.sh: line 9: dot: command not found
+t.sh: line 9: dot: command not found
+-- plantuml
+t.sh: line 10: plantuml: command not found
+t.sh: line 10: plantuml: command not found
+t.sh: line 10: plantuml: command not found
+-- R
+t.sh: line 11: R: command not found
+t.sh: line 15: Rscript: command not found
+-- svg
+t.sh: line 16: rsvg-convert: command not found
+t.sh: line 16: rsvg-convert: command not found
+-- octave
+t.sh: line 17: octave: command not found
+t.sh: line 17: octave-cli: command not found
+-- tex
+t.sh: line 18: xelatex: command not found
+cp: cannot stat 'xelatex.pdf': No such file or directory
+cp: cannot stat 'lualatex.pdf': No such file or directory
+cp: cannot stat 'xelatexb.pdf': No such file or directory
+cp: cannot stat 'lualatexb.pdf': No such file or directory
+-- typst
+typst 0.15.1 (9dfd3a08)
+-- wkhtmltopdf
+t.sh: line 21: wkhtmltopdf: command not found
+-- libreoffice
+t.sh: line 22: soffice: command not found
+cp: cannot stat 'lo.pdf': No such file or directory
+-- pango
+t.sh: line 23: pango-view: command not found
+t.sh: line 23: pango-view: command not found
+-- chrome svg
+t.sh: line 25: pdftoppm: command not found
+typst.pdf 
