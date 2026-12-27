@@ -55,7 +55,8 @@ html { color-scheme: dark; }
 #write h1, #write h2, #write h3, #write h4, #write h5, #write h6,
 #write li,
 #write blockquote,
-#write th, #write td,
+#write th, #write td, #write .td-span,
+#write .md-line,
 #write summary, #write figcaption,
 #write .md-toc-item,
 #write .md-def-footnote,
@@ -157,7 +158,6 @@ html { color-scheme: dark; }
 .outline-item, .outline-label, .file-list-item, .file-node-title, .file-list-item-summary, .file-list-item-file-name {
   unicode-bidi: plaintext;
 }
-.outline-item { text-align: start; }
 
 /* ==========================================================================
    Look: ink on ruled paper, corrections in red pen.
@@ -306,6 +306,12 @@ footer.ty-footer { background: var(--bg-color); color: var(--soft); border-color
 /* --- Source mode --- */
 #typora-source { font-family: var(--monospace); color: var(--text-color); }
 #typora-source .cm-header { color: var(--pen); font-weight: 600; }
+#typora-source :is(.cm-code, .cm-link, .cm-url, .cm-footref, .cm-image) { color: var(--c-def); }
+#typora-source :is(.cm-quote, .cm-comment, .cm-hr, .cm-meta) { color: var(--soft); }
+#typora-source :is(.cm-tag, .cm-bracket, .cm-attribute) { color: var(--c-tag); }
+#typora-source :is(.cm-math, .cm-variable-2, .cm-atom) { color: var(--c-key); }
+#typora-source .CodeMirror-activeline-background { background: var(--tint); }
+.typora-sourceview-on #toggle-sourceview-btn, #toggle-sourceview-btn:hover { background: var(--item-hover-bg-color); color: var(--item-hover-text-color); }
 #typora-source .CodeMirror-gutters { background: transparent; border-color: var(--rule); }
 
 /* --- PDF and print --- */
