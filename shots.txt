@@ -1,0 +1,23 @@
+window: 
+ No partitioning defined!
+create done
+grid done
+field_1_3,field_2_3,field_3_3,field_4_3,field_5_3,field_6_3,field_7_3,field_8_3,field_9_3,field_10_3
+ 1 row inserted. Inserted row id: 6
+insert done
+ Table `shop`.`products` has been copied to `shop`.`products_backup`.
+copy done
+drop option true
+DROP lines DROP TABLE IF EXISTS `coupons`; DROP TABLE IF EXISTS `customers`; DROP TABLE IF EXISTS `orders`; DROP TABLE IF EXISTS `products`; DROP TABLE IF EXISTS `products_backup`;
+drop-option done
+Importing into the database "shop" Error SQL query: Copy CREATE DATABASE IF NOT EXISTS `other_db`; MySQL said: #1044 - Access denied for user 'shop_user'@'%' to database 'other_db' [ Back ]
+import-1044 done
+databases page:  Databases Create database No privileges to create databases Database Collation Action information_schema utf8mb3_general_ci Check privileges shop utf8mb4_unicode_ci Check privileges Total: 2 Note: En
+newdb done
+DIALOG confirm Do you really want to execute "DELETE FROM orders"?
+DIALOG confirm Do you really want to execute "UPDATE orders SET status='new'"?
+after update with where:  1 row affected. (Query took 0.0003 seconds.)
+DIALOG confirm Do you really want to execute "DROP TABLE products_backup"?
+confirm done
+Importing into the database "shop" Import has been successfully finished, 1 query executed. (z.sql.gz) [ Back ]
+zip done

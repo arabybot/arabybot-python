@@ -1,0 +1,48 @@
+window: 
+ No partitioning defined!
+create done
+grid done
+field_1_3,field_2_3,field_3_3,field_4_3,field_5_3,field_6_3,field_7_3,field_8_3,field_9_3,field_10_3
+ 1 row inserted. Inserted row id: 6
+insert done
+ Table `shop`.`products` has been copied to `shop`.`products_backup`.
+copy done
+drop option true
+DROP lines DROP TABLE IF EXISTS `coupons`; DROP TABLE IF EXISTS `customers`; DROP TABLE IF EXISTS `orders`; DROP TABLE IF EXISTS `products`; DROP TABLE IF EXISTS `products_backup`;
+drop-option done
+Importing into the database "shop" Error SQL query: Copy CREATE DATABASE IF NOT EXISTS `other_db`; MySQL said: #1044 - Access denied for user 'shop_user'@'%' to database 'other_db' [ Back ]
+import-1044 done
+databases page:  Databases Create database No privileges to create databases Database Collation Action information_schema utf8mb3_general_ci Check privileges shop utf8mb4_unicode_ci Check privileges Total: 2 Note: En
+newdb done
+DIALOG confirm Do you really want to execute "DELETE FROM orders"?
+DIALOG confirm Do you really want to execute "UPDATE orders SET status='new'"?
+after update with where:  1 row affected. (Query took 0.0003 seconds.)
+DIALOG confirm Do you really want to execute "DROP TABLE products_backup"?
+confirm done
+Importing into the database "shop" Import has been successfully finished, 1 query executed. (z.sql.gz) [ Back ]
+zip done
+*************************** 1. row ***************************
+       Table: coupons
+Create Table: CREATE TABLE `coupons` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `code` varchar(30) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+id	name	price	stock	created_at
+1	قهوة عربية محمصة 250 جم	180.00	40	2026-11-02 10:15:00
+2	تمر سكري فاخر 1 كجم	220.00	25	2026-11-04 12:00:00
+3	دلة نحاس صغيرة	950.00	6	2026-11-09 09:30:00
+4	فناجين قهوة، طقم 6	315.00	14	2026-11-15 17:45:00
+5	هيل حب 100 جم	95.00	0	2026-12-01 08:20:00
+6	بخور عود 50 جم	400.00	0	2026-12-27 23:20:33
+Tables_in_shop
+coupons
+customers
+orders
+products
+products_backup
+z
+COUNT(*)
+6
+after_delete
+6
