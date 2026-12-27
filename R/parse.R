@@ -116,9 +116,11 @@ line_as_utf8 <- function(raw) {
 parse_zone <- function(text, origin = NULL) {
   faults <- list()
   wrong <- function(line, message) faults[[length(faults) + 1L]] <<- list(line = line, code = "syntax", message = message)
-  text <- paste(enc2utf8(as.character(text)), collapse = "\n")
-  # Old files can hold lines in Latin-1. They are no valid UTF-8, and the text functions of R stop there.
-  if (!validUTF8(text)) text <- paste(vapply(split_lines(charToRaw(text)), line_as_utf8, ""), collapse = "")
+  # Old files can hold lines in Latin-1. They are no valid UTF-8, and the text functions of R stop there or change them.
+  text <- as.character(text)
+  odd <- !validUTF8(text) & Encoding(text) != "latin1"
+  text[odd] <- vapply(text[odd], function(t) paste(vapply(split_lines(charToRaw(t)), line_as_utf8, ""), collapse = ""), "", USE.NAMES = FALSE)
+  text <- paste(enc2utf8(text), collapse = "\n")
   text <- sub("^\ufeff", "", text)
   origin <- if (length(origin) && !is.na(origin)) tolower(gsub("^\\.+|\\.+$", "", origin)) else ""
   if (!nzchar(origin)) origin <- unknown_origin

@@ -115,6 +115,10 @@ old <- c(charToRaw(paste0(head, "b")), as.raw(0xfc), charToRaw("cher A 192.0.2.1
 f <- check_zone(text = rawToChar(old))
 if (!identical(f$line, 6:7)) { print(f); print(Encoding(f$message)); print(l10n_info()) }
 stopifnot(identical(f$line, 6:7), all(f$code == "not-ascii"), grepl("xn--bcher-kva", f$message[1], fixed = TRUE), grepl("xn--pgbep1f", f$message[2], fixed = TRUE))
+# the same lines one by one, and marked as Latin-1
+marked <- c(strsplit(head, "\n")[[1]], "b\u00fccher A 192.0.2.1")
+marked[6] <- iconv(marked[6], "UTF-8", "latin1")
+stopifnot(identical(check_zone(text = marked)$message, f$message[1]))
 path <- tempfile(fileext = ".zone")
 writeBin(old, path)
 stopifnot(identical(check_zone(path)$message, f$message))
