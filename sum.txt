@@ -1,0 +1,264 @@
+openjdk version "17.0.21.1" 2026-11-17
+hb-view (HarfBuzz) 12.3.2
+pdftotext version 26.01.0
+-rwxr-xr-x 1 runner runner 7679 Oct 13 14:00 /tmp/fop-2.12/fop/fop
+== INVOICE collapse
+      1 WARNING: Glyph "‏" (0x200f, afii300) not available in font "IBMPlexSansArabic-Regular".
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+EAAAAA+IBMPlexSansArabic-Bold        CID TrueType      Identity-H       yes yes yes     18  0
+EAAAAB+IBMPlexSansArabic-Regular     CID TrueType      Identity-H       yes yes yes     27  0
+== INVOICE separate
+      1 WARNING: Glyph "‏" (0x200f, afii300) not available in font "IBMPlexSansArabic-Regular".
+‫ﻓﺎﺗﻮرة‬
+27/12/2026 :‫اﻟﺘﺎرﻳﺦ‬ — INV-2031 :‫اﻟﻔﺎﺗﻮرة‬ ‫رﻗﻢ‬
+‫ﻟﻠﺘﺠﺎرة‬ ‫اﻟﻨﺨﻴﻞ‬ ‫ﴍﻛﺔ‬
++20 100 000 0000 ‫ﻫﺎﺗﻒ‬ — ‫اﻟﺠﲒة‬ ،‫اﻟﺪﰶ‬ ،‫اﻟﺘﺤﺮﻳﺮ‬ ‫ﺷﺎ‬
+‫اﻟﺼﻨﻒ‬ ‫اﻟﻜﻤﻴﺔ‬ ‫اﻟﺴﻌﺮ‬ ‫اﻹﺟﻤﺎﱄ‬
+(‫ﺟﻢ‬ 80) A4 ‫ﻃﺒﺎﻋﺔ‬ ‫ورق‬ 10 250.00 2,500.00
+HP 85A ‫ﻃﺎﺑﻌﺔ‬ ‫ﺣﱪ‬ 2 1,150.00 2,300.00
+(‫ﻣﴫي‬ ‫)ﺟﻨﻴﻪ‬ ‫اﻟﻤﺠﻤﻮع‬ 4,800.00
+.‫ﻣﻌﻨﺎ‬ ‫ﻟﺘﻌﺎﻣﻠﻜﻢ‬ ‫ًا‬‫ﺮ‬‫ﺷﻜ‬
+١ ‫ﺻﻔﺤﺔ‬== inset table
+      1 WARNING: Glyph "‏" (0x200f, afii300) not available in font "IBMPlexSansArabic-Regular".
+== after border on table
+      1 WARNING: Glyph "‏" (0x200f, afii300) not available in font "IBMPlexSansArabic-Regular".
+== no writing mode
+      1 WARNING: Glyph "‏" (0x200f, afii300) not available in font "IBMPlexSansArabic-Regular".
+== nocs
+      1 WARNING: Glyph "‏" (0x200f, afii300) not available in font "IBMPlexSansArabic-Regular".
+== one Bold missing
+      1 WARNING: Font "IBM Plex Sans Arabic,normal,700" not found. Substituting with "IBM Plex Sans Arabic,normal,400".
+      1 WARNING: Glyph "‏" (0x200f, afii300) not available in font "IBMPlexSansArabic-Regular".
+== Java
+Exception in thread "main" java.lang.NullPointerException: Cannot invoke "java.io.File.toURI()" because the return value of "java.io.File.getParentFile()" is null
+	at org.apache.fop.apps.FopConfParser.<init>(FopConfParser.java:153)
+	at org.apache.fop.apps.FopConfParser.<init>(FopConfParser.java:126)
+	at org.apache.fop.apps.FopFactory.newInstance(FopFactory.java:151)
+	at ArabicPdf.main(ArabicPdf.java:11)
+ls: cannot access 'invoice-ar.pdf': No such file or directory
+/tmp/fop-2.12/fop/build: fop-2.12.jar fop-core-2.12.jar fop-events-2.12.jar fop-util-2.12.jar  /tmp/fop-2.12/fop/lib: README.txt batik-anim-1.20.jar batik-awt-util-1.20.jar batik-bridge-1.20.jar batik-codec-1.20.jar batik-constants-1.20.jar batik-css-1.20.jar batik-dom-1.20.jar batik-ext-1.20.jar batik-extension-1.20.jar batik-gvt-1.20.jar batik-i18n-1.20.jar batik-parser-1.20.jar batik-script-1.20.jar batik-shared-resources-1.20.jar batik-svg-dom-1.20.jar batik-svggen-1.20.jar batik-transcoder-1.20.jar batik-util-1.20.jar batik-xml-1.20.jar batik.LICENSE.txt batik.NOTICE.txt commons-io-2.17.0.jar commons-io.LICENSE.txt commons-io.NOTICE.txt commons-logging-1.3.0.jar commons-logging.LICENSE.txt commons-logging.NOTICE.txt fontbox-3.0.3.jar pdfbox-io-3.0.3.jar xml-apis-1.4.01.jar xml-apis-ext-1.3.04.jar xml-apis-ext.LICENSE.dom-documentation.txt xml-apis-ext.LICENSE.dom-software.txt xml-apis-ext.LICENSE.sac.html xml-apis-ext.LICENSE.txt xml-apis-ext.NOTICE.txt xml-apis-ext.README.dom.txt xml-apis.LICENSE-SAX.html xml-apis.LICENSE.DOM-documentation.html xml-apis.LICENSE.DOM-software.html xml-apis.LICENSE.txt xml-apis.NOTICE.txt xmlgraphics-commons-2.12.jar xmlgraphics-commons.LICENSE.txt xmlgraphics-commons.NOTICE.txt == VARIANTS
+-- ScheherazadeNew
+      1 WARNING: coverage set class table not yet supported
+-- Lateef
+      1 WARNING: coverage set class table not yet supported
+-- Harmattan
+      1 WARNING: coverage set class table not yet supported
+-- ReemKufi
+      1 WARNING: coverage set class table not yet supported
+      1 WARNING: Encountered format constraint violation in advanced (typographic) table (AT) in font 'Reem Kufi', ignoring AT data: Reached EOF, file size=127152 offset=128455
+-- ArefRuqaa
+      1 WARNING: coverage set class table not yet supported
+-- Amiri
+      1 WARNING: coverage set class table not yet supported
+Alexandria v 5.1 glyphs 1935 var types [1, 3, 4, 6]  ['DFLT', 'arab', 'latn'] lic http://scripts.sil.org/OFL
+Almarai v 1.1 glyphs 579 static types [1, 4]  ['DFLT', 'arab', 'latn'] lic http://scripts.sil.org/OFL
+AlmaraiBold v 1.1 glyphs 579 static types [1, 4]  ['DFLT', 'arab', 'latn'] lic http://scripts.sil.org/OFL
+Amiri v 1.002 glyphs 6710 static types [1, 2, 4, 5, 6]  ['DFLT', 'arab', 'latn'] lic https://openfontlicense.org
+AmiriBold v 1.002 glyphs 6551 static types [1, 2, 4, 5, 6]  ['DFLT', 'arab', 'latn'] lic https://openfontlicense.org
+ArefRuqaa v 1.003 glyphs 739 static types [1, 2, 4, 6]  ['DFLT', 'arab', 'latn'] lic https://scripts.sil.org/OFL
+Cairo v 3.13 glyphs 1956 var types [1, 3, 4, 6]  ['DFLT', 'arab', 'latn'] lic http://scripts.sil.org/OFL
+Changa v 3.003 glyphs 797 var types [1, 3, 4, 6]  ['DFLT', 'arab', 'cyrl', 'latn'] lic http://scripts.sil.org/OFL
+ElMessiri v 2.02 glyphs 648 var types [1, 3, 4, 6]  ['DFLT', 'arab'] lic http://scripts.sil.org/OFL
+Harmattan v 4.4 glyphs 1789 static types [1, 2, 3, 4, 5, 6]  ['arab', 'latn'] lic https://openfontlicense.org/
+IBMPlexSansArabic v 1.101 glyphs 1706 static types [1, 3, 4, 6]  ['DFLT', 'arab', 'latn'] lic http://scripts.sil.org/OFL
+IBMPlexSansArabicBold v 1.101 glyphs 1706 static types [1, 3, 4, 6]  ['DFLT', 'arab', 'latn'] lic http://scripts.sil.org/OFL
+Lalezar v 1.004 glyphs 1221 static types [1, 2, 3, 4, 6]  ['DFLT', 'arab', 'latn'] lic http://scripts.sil.org/OFL
+Lateef v 4.4 glyphs 1830 static types [1, 2, 3, 4, 5, 6]  ['arab', 'latn'] lic https://openfontlicense.org/
+Mada v 1.5 glyphs 986 var types [1, 2, 5, 6]  ['DFLT', 'arab'] lic https://scripts.sil.org/OFL
+MarkaziText v 1.001 glyphs 1239 var types [1, 3, 4, 6]  ['DFLT', 'arab', 'latn'] lic http://scripts.sil.org/OFL
+NotoKufiArabic v 2.109 glyphs 1706 var types [1, 2, 3, 4, 5, 6]  ['DFLT', 'arab', 'cyrl', 'grek', 'latn'] lic https://openfontlicense.org
+NotoNaskhArabic v 2.021 glyphs 1719 var types [1, 2, 3, 4, 5, 6]  ['DFLT', 'arab', 'cyrl', 'grek', 'latn'] lic https://openfontlicense.org
+NotoNastaliqUrdu v 3.009 glyphs 1723 var types [1, 2, 4, 5, 6] ext ['DFLT', 'arab', 'cyrl', 'grek', 'latn'] lic https://scripts.sil.org/OFL
+NotoSansArabic v 2.012 glyphs 1711 var types [1, 2, 3, 4, 5, 6]  ['DFLT', 'arab', 'cyrl', 'dev2', 'grek', 'latn'] lic https://scripts.sil.org/OFL
+ReadexPro v 1.205 glyphs 1061 var types [1, 2, 3, 4, 6]  ['DFLT', 'arab', 'latn'] lic https://openfontlicense.org
+ReemKufi v 2.0 glyphs 815 var types [1, 2, 3, 4, 5, 6]  ['DFLT', 'arab', 'latn'] lic https://scripts.sil.org/OFL
+ScheherazadeNew v 4.5 glyphs 1822 static types [1, 2, 3, 4, 5, 6]  ['arab', 'latn'] lic https://openfontlicense.org/
+Tajawal v 1.7 glyphs 465 static types [1, 3, 4] ext ['DFLT', 'arab', 'latn'] lic http://scripts.sil.org/OFL
+TajawalBold v 1.7 glyphs 474 static types [1, 3, 4, 6] ext ['DFLT', 'arab', 'latn'] lic http://scripts.sil.org/OFL
+Vazirmatn v 33.003 glyphs 1333 var types [1, 4, 6]  ['DFLT', 'arab', 'cyrl', 'grek', 'latn'] lic https://scripts.sil.org/OFL
+== FONTS
+-- Amiri
+      6 Dec 27, 2026 5:22:47 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 Dec 27, 2026 5:22:47 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      1 WARNING: coverage set class table not yet supported
+-- AmiriBold
+      6 Dec 27, 2026 5:22:48 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 Dec 27, 2026 5:22:48 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      1 WARNING: coverage set class table not yet supported
+-- NotoNaskhArabic
+      6 Dec 27, 2026 5:22:49 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 Dec 27, 2026 5:22:49 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      1 WARNING: coverage set class table not yet supported
+-- NotoSansArabic
+      1 Dec 27, 2026 5:22:49 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      6 Dec 27, 2026 5:22:50 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 WARNING: coverage set class table not yet supported
+-- NotoKufiArabic
+      5 Dec 27, 2026 5:22:50 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 Dec 27, 2026 5:22:50 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      1 Dec 27, 2026 5:22:51 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 WARNING: coverage set class table not yet supported
+-- Cairo
+      6 Dec 27, 2026 5:22:51 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 Dec 27, 2026 5:22:51 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      1 WARNING: coverage set class table not yet supported
+-- Tajawal
+     14 Dec 27, 2026 5:22:52 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 WARNING: Glyph "چ" (0x686, afii57507) not available in font "Tajawal-Regular".
+      1 WARNING: Glyph "ڈ" (0x688, afii57512) not available in font "Tajawal-Regular".
+      1 WARNING: Glyph "ژ" (0x698, afii57508) not available in font "Tajawal-Regular".
+      1 WARNING: Glyph "ک" (0x6a9) not available in font "Tajawal-Regular".
+      1 WARNING: Glyph "گ" (0x6af, afii57509) not available in font "Tajawal-Regular".
+-- Almarai
+      6 Dec 27, 2026 5:22:53 PM org.apache.fop.apps.FOUserAgent processEvent
+-- IBMPlexSansArabic
+      6 Dec 27, 2026 5:22:54 PM org.apache.fop.apps.FOUserAgent processEvent
+-- ScheherazadeNew
+      1 Dec 27, 2026 5:22:54 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      6 Dec 27, 2026 5:22:55 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 WARNING: coverage set class table not yet supported
+-- Lateef
+      3 Dec 27, 2026 5:22:55 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 Dec 27, 2026 5:22:55 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      3 Dec 27, 2026 5:22:56 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 WARNING: coverage set class table not yet supported
+-- Harmattan
+      2 Dec 27, 2026 5:22:56 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 Dec 27, 2026 5:22:56 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      4 Dec 27, 2026 5:22:57 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 WARNING: coverage set class table not yet supported
+-- MarkaziText
+      6 Dec 27, 2026 5:22:57 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 Dec 27, 2026 5:22:57 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      1 WARNING: coverage set class table not yet supported
+-- ElMessiri
+      6 Dec 27, 2026 5:22:58 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 Dec 27, 2026 5:22:58 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      1 WARNING: coverage set class table not yet supported
+-- Changa
+      6 Dec 27, 2026 5:22:59 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 Dec 27, 2026 5:22:59 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      1 WARNING: coverage set class table not yet supported
+-- ReadexPro
+     14 Dec 27, 2026 5:23:00 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 Dec 27, 2026 5:23:00 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      1 WARNING: Glyph "پ" (0x67e, afii57506) not available in font "ReadexPro-Regular".
+      1 WARNING: Glyph "چ" (0x686, afii57507) not available in font "ReadexPro-Regular".
+      1 WARNING: Glyph "ژ" (0x698, afii57508) not available in font "ReadexPro-Regular".
+      1 WARNING: Glyph "ک" (0x6a9) not available in font "ReadexPro-Regular".
+-- Vazirmatn
+      1 Dec 27, 2026 5:23:00 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      6 Dec 27, 2026 5:23:01 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 WARNING: coverage set class table not yet supported
+-- ReemKufi
+      6 Dec 27, 2026 5:23:01 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 Dec 27, 2026 5:23:01 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      1 Dec 27, 2026 5:23:01 PM org.apache.fop.fonts.truetype.TTFFile handleCharacterSpacing
+      1 WARNING: Encountered format constraint violation in advanced (typographic) table (AT) in font 'Reem Kufi', ignoring AT data: Reached EOF, file size=127152 offset=128455
+      1 WARNING: coverage set class table not yet supported
+-- Alexandria
+      6 Dec 27, 2026 5:23:02 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 Dec 27, 2026 5:23:02 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      1 WARNING: coverage set class table not yet supported
+-- ArefRuqaa
+      6 Dec 27, 2026 5:23:03 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 Dec 27, 2026 5:23:03 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      1 WARNING: coverage set class table not yet supported
+-- Mada
+      7 Dec 27, 2026 5:23:04 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 Dec 27, 2026 5:23:04 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      1 WARNING: The contents of fo:region-body on page 6 exceed its viewport by 33222 millipoints. (See position 2:184)
+      1 WARNING: coverage set class table not yet supported
+-- Lalezar
+      6 Dec 27, 2026 5:23:05 PM org.apache.fop.apps.FOUserAgent processEvent
+-- NotoNastaliqUrdu
+      1 Dec 27, 2026 5:23:05 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      6 Dec 27, 2026 5:23:06 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 WARNING: coverage set class table not yet supported
+-- TajawalBold
+     14 Dec 27, 2026 5:23:06 PM org.apache.fop.apps.FOUserAgent processEvent
+      1 WARNING: Glyph "چ" (0x686, afii57507) not available in font "Tajawal-Bold".
+      1 WARNING: Glyph "ڈ" (0x688, afii57512) not available in font "Tajawal-Bold".
+      1 WARNING: Glyph "ژ" (0x698, afii57508) not available in font "Tajawal-Bold".
+      1 WARNING: Glyph "ک" (0x6a9) not available in font "Tajawal-Bold".
+      1 WARNING: Glyph "گ" (0x6af, afii57509) not available in font "Tajawal-Bold".
+-- IBMPlexSansArabicBold
+      6 Dec 27, 2026 5:23:07 PM org.apache.fop.apps.FOUserAgent processEvent
+-- AlmaraiBold
+      6 Dec 27, 2026 5:23:08 PM org.apache.fop.apps.FOUserAgent processEvent
+Amiri 54%(722x123/723x123) 57%(549x117/588x117) 128%(536x134/494x146) 104%(454x95/452x91) | copied text: ‫ ا‬‫ ا‬   ً / ‫م‬‫ ا‬ ‫ ا‬    / ِِَ ّ ‫ِ ا‬َٰ  ْَّ ‫ّ َ ِ ا‬‫ِ ا‬ْِ  / ‫ ڈا‬   / ‫ ا‬  ‫رة‬‫ه ا‬ ، ً‫أ‬ / () 27/12/2026 ‫ر‬ INV-2031 ‫رة ر‬
+AmiriBold 49%(724x124/725x124) 53%(551x118/590x118) 115%(537x135/495x146) 93%(456x97/454x93) | copied text: ‫ ا‬‫ ا‬   ً / ‫م‬‫ ا‬ ‫ ا‬    / ِِَ ّ ‫ِ ا‬َٰ  ْَّ ‫ّ َ ِ ا‬‫ِ ا‬ْِ  / ‫ ڈا‬   / ‫ ا‬  ‫رة‬‫ه ا‬ ، ً‫أ‬ / () 27/12/2026 ‫ر‬ INV-2031 ‫رة ر‬
+NotoNaskhArabic 7%(841x80/841x80) 147%(512x89/543x80) 94%(579x109/580x104) 15%(454x74/453x74) | copied text: ‫ﯽ‬ ‫اﻟﺤﻂ اﻟﻌﺮ‪ ‬‬ ‫ﯽ ‪‬ﺤ‪ ‬ﺮ‪ ‬ﻪ ‪‬‬ ‫ﻣﺮﺣ‪ ً ‬ﺎ ‪ ‬ﻜﻢ ‪ ‬‬ / ‫ﻟﺎ ﻟﺎٔ ﻟﺎٕ ﻟﺎٓ اﻟﻠﻪ ‪ ‬ﻠﺎ اﻟﺴﻠﺎم‬ / ‫اﻟﺮّ ﺣِ ‪ ‬ﻢِ‬ ‫‪ْ ِ ‬ﺴﻢِ اﻟﻠَّﻪِ َ‬ ‫اﻟﺮّ ْﺣ ٰ َﻤ ‪ِ ‬ﮟ َ‬ / ‫اﻛ‪‬ﺮ‬ ‫‪‬‬ ‫د‬ ‫‪‬‬ ‫ﮨﮯ‬ ‫ﻛﯽ‬ ‫ﺮ‬ ‫‪‬‬ ‫ﻜ‬ ‫‪‬‬ ‫‪‬‬ ‫‪‬ﺤ‬‫‪‬‬ / ‫اﻟ‪‬ﻌﺪ‪ ‬ﻞ‬ ‫‪‬‬ ‫ﻞ‬ ‫‪‬‬ ‫‪‬‬ ‫‪‬‬ ‫‪‬‬ ‫‪‬‬ ‫‪‬‬ ‫ﻟﺎ‬ ‫ﻮرە‬ ‫‪‬‬ ‫ﺎ‪‬‬ ‫‪‬‬ ‫اﻟ‪‬‬ ‫‪‬‬ ‫ە‬ ‫ﻫﺪ‬ ‫‪‬‬ ‫ﻜﻢ‪،‬‬ ‫‪‬‬ ‫‪‬‬ ‫ﺎ‬‫ً‬ ‫ﻠ‬‫ﻫ‬ ‫ا‬ ‫ٔ‬ / (‫ﻪ‬ ‫ﺴﺤ‬  )  27/12/2026 ‫ﺢ‬ ‫ﺎر‬  INV-2031 ‫ﻢ‬‫ر‬  ‫ﻮرە‬  ‫ﺎ‬  
+NotoSansArabic 58%(889x83/883x84) 147%(594x97/605x91) 69%(642x118/637x116) 15%(466x83/465x83) | copied text: ‫‪‬ﯽ‬ ‫ﯽ ‪‬ﺤ‪‬ﺮ‪ ‬ﻪ اﻟ ‪‬‬ ‫ﺤﻂ اﻟﻌﺮ‪ ‬‬ ‫ﻣﺮﺣ‪ً ‬ﺎ ‪‬ﻜﻢ ‪ ‬‬ / ‫ﻟﺎ ﻟ‪ ٔ‬ﻟ‪ ٕ‬ﻟ‪ ٓ ‬اﻟﻠﻪ ‪‬ﻠﺎ اﻟﺴﻠﺎم‬ / ‫ّ‬ ‫ّ‬ ‫ﮟ اﻟ َﺮﺣِ ‪‬ﻢِ‬ ‫ٰ‬ ‫ﺣ َﻤ ِ‪‬‬‫ﺴﻢِ اﻟﻠَﻪِ اﻟ َﺮ ْ‬ ‫ّ‬ ‫‪ْ ِ ‬‬ / ‫‪‬ﺤ‪‬ﻜ‪ ‬ﺮ ﻛﯽ ﮨﮯ د‪ ‬اﻛ ‪‬ﺮ‬ / ‫‪ٔ‬ﻫﻠًﺎ ‪‬ﻜﻢ‪ ،‬ﻫﺪ‪ ‬ە اﻟ‪ ‬ﺎ‪‬ﻮرە‪ ‬ﻟﺎ ‪ ‬ﻞ اﻟ ‪‬ﻌﺪ‪‬ﻞ‬ / 27/12/2026 ‫ﺢ‬‫ﺎر‬  INV-2031 ‫ ﻢ‬‫ ر‬‫ﻮرە‬‫ ﺎ‬ (‫ﻪ‬ ‫ﺤ‬  ‫ ﺴ‬)
+NotoKufiArabic 10%(1006x92/1006x92) 139%(702x94/722x90) 51%(705x120/707x121) 22%(528x96/527x96) | copied text: ‫ﯽ ‪‬ﺤ‪‬ﺮ‪ ‬ﻪ اﻟﺤ‪ ‬ﻂ اﻟﻌﺮ‪ ‬‬ ‫ﯽ‬ ‫ﻣﺮﺣ‪ً ‬ﺎ ‪ ‬ﻜﻢ ‪ ‬‬ / ‫ﻟﺎ ﻟ‪ ٔ‬ﻟﺎٕ ﻟ‪ ٓ‬اﻟﻠﻪ ‪ ‬ﻠﺎ اﻟﺴﻠﺎم‬ / ‫اﻟﺮﺣِ ‪ ‬ﻢِ‬ ‫ﺴﻢِ اﻟ َﻠّﻪِ َ ّ‬ ‫اﻟﺮ ْﺣ ٰ َﻤ ‪ِ ‬ﮟ َ ّ‬ ‫‪ْ ِ ‬‬ / ‫‪‬ﺤ‪‬ﻜ‪‬ﺮ‪ ‬ﻛﯽ ﮨﮯ د‪ ‬اﻛ ‪‬ﺮ‬ / ‫‪ ٔ‬ﻫ ًﻠﺎ ‪ ‬ﻜﻢ‪ ،‬ﻫﺪ‪ ‬ە اﻟ‪ ‬ﺎ‪ ‬ﻮرە‪ ‬ﻟﺎ ‪  ‬ﻞ اﻟ‪ ‬ﻌﺪ‪ ‬ﻞ‬ / 27/12/2026 ‫ ﺢ‬‫ ﺎر‬  INV-2031 ‫ ﻢ‬‫ ر‬‫ ﻮرە‬‫ﺎ‬ (‫ﻪ‬ ‫ﺴﺤ‬  )
+Cairo 84%(918x84/904x84) 18%(631x96/630x96) 83%(637x104/637x98) 9%(507x82/507x81) | copied text: ‫ﻣﺮﺣ ًﺒﺎ ﺑﻜﻢ ﻓﻲ ﺗﺠﺮﺑﺔ اﻟﺨﻂ اﻟﻌﺮﺑﻲ‬ / ‫ﻻ ﻷ ﻹ ﻵ ‪ ‬ﺑﻼ اﻟﺴﻼم‬ / ‫ﻴﻢ‬ ‫ﺴﻢ ‪ِ ‬ﷲ اﻟ ‪‬ﺮ ْﺣ ٰ َﻤﻦ اﻟ ِ‪‬‬ ‫ﺣ‬ ‫ﺮ‬ ‫ِﺑ ْ‬ ‫ِ‬ ‫ِ‬ ‫ِ‬ / ‫ﭘﭽﮕﮋ ﮐﯽ ﮨﮯ ڈاﮐﭩﺮ‬ / ‫ً‬ ‫أﻫﻼ ﺑﻜﻢ‪ ،‬ﻫﺬه اﻟﻔﺎﺗﻮرة ﻻ ﺗﻘﺒﻞ اﻟﺘﻌﺪﻳﻞ‬ / ‫ﻓﺎﺗﻮرة رﻗﻢ ‪ INV-2031‬ﺑﺘﺎرﻳﺦ ‪27/12/2026‬‬ ‫)ﻧﺴﺨﺔ(‬
+Tajawal 16%(914x79/913x79) 74%(642x95/642x89) 75%(666x99/667x94) 231%(475x68/290x68) | copied text: ‫ﻣﺮﺣﺒًﺎ ﺑﻜﻢ ﻓﻲ ﺗﺠﺮﺑﺔ اﻟﺨﻂ اﻟﻌﺮﺑﻲ‬ / ‫ﻻ ﻷ ﻹ ﻵ ﷲ ﺑﻼ اﻟﺴﻼم‬ / ‫ِﺑﺴْ ﻢِ اﻟ ﱠﻠﻪِ اﻟﺮﱠ ﺣْ ٰﻤَ ِﻦ اﻟﺮﱠ ﺣِ ﻴﻢِ‬ / ‫ﭘ‪# ## ## ###‬ا‪##‬ﺮ‬ / ‫أﻫ ًﻠﺎ ﺑﻜﻢ‪ ،‬ﻫﺬه اﻟﻔﺎﺗﻮرة ﻻ ﺗﻘﺒﻞ اﻟﺘﻌﺪﻳﻞ‬ / ‫ﻓﺎﺗﻮرة رﻗﻢ ‪ INV-2031‬ﺑﺘﺎرﻳﺦ ‪) 27/12/2026‬ﻧﺴﺨﺔ(‬
+Almarai 17%(899x83/899x82) 128%(635x89/632x106) 13%(660x121/655x116) 11%(482x84/482x84) | copied text: ‫ﻣﺮﺣﺒً ﺎ ﺑﻜﻢ ﻓﻲ ﺗﺠﺮﺑﺔ اﻟﺨﻂ اﻟﻌﺮﺑﻲ‬ / ‫ﻻ ﻷ ﻹ ﻵ اﻟﻠﻪ ﺑﻼ اﻟﺴﻼم‬ / ‫ﻴﻢ‬ ‫ﺣ‬ ‫ِ‬ ‫‪‬‬ ‫اﻟﺮ‬ ‫ﻦ‬ ‫َ‬ ‫ﻤ‬ ‫ٰ‬ ‫ﺣ‬ ‫ْ‬ ‫‪‬‬ ‫اﻟﺮ‬ ‫ﻪ‬ ‫ِ‬ ‫ِﺑ ْﺴﻢ ‪‬‬ ‫اﻟﻠ‬ ‫ِ‬ ‫ِ‬ ‫ِ‬ / ‫ﭘﭽﮕﮋ ﮐﯽ ﮨﮯ ڈاﮐﭩﺮ‬ / ‫ً‬ ‫أﻫﻠﺎ ﺑﻜﻢ‪ ،‬ﻫﺬه اﻟﻔﺎﺗﻮرة ﻻ ﺗﻘﺒﻞ اﻟﺘﻌﺪﻳﻞ‬ / ‫ﻓﺎﺗﻮرة رﻗﻢ ‪ INV-2031‬ﺑﺘﺎرﻳﺦ ‪) 27/12/2026‬ﻧﺴﺨﺔ(‬
+IBMPlexSansArabic 22%(802x91/803x90) 17%(572x84/571x84) 12%(626x116/626x116) 23%(404x86/409x86) | copied text: ‫ﻣﺮﺣﺒً ﺎ ﺑﻜﻢ ﰲ ﺗﺠﺮﺑﺔ اﻟﺨﻂ اﻟﻌﺮﰊ‬ / ‫ﻻ ﻷ ﻹ ﻵ اﻟﻠﻪ ﺑﻼ اﻟﺴﻼم‬ / ‫َ‬ ‫ٰ‬ ‫ْ‬ ‫‪‬‬ ‫ﺑﺴْ ﻢ اﻟﻠﻪ اﻟﺮ‪‬ﺣﻤﻦ اﻟﺮ‪‬ﺣﻴﻢ‬ ‫ِ ِ‬ ‫ِ‬ ‫ِ‬ ‫ِ ِ‬ / ‫ﭘﭽﮕﮋ ‪ ‬ﮨ‪ ‬ڈاﮐ‪‬‬ / ‫ً‬ ‫أﻫﻼ ﺑﻜﻢ‪ ،‬ﻫﺬه اﻟﻔﺎﺗﻮرة ﻻ ﺗﻘﺒﻞ اﻟﺘﻌﺪﻳﻞ‬ / ‫ﻓﺎﺗﻮرة رﻗﻢ ‪ INV-2031‬ﺑﺘﺎرﻳﺦ ‪27/12/2026‬‬ ‫)ﻧﺴﺨﺔ(‬
+ScheherazadeNew 198%(1244x108/840x101) 183%(826x105/597x114) 190%(792x109/576x121) 198%(747x100/497x108) | copied text: ‫مرحبًا بكم في تجربة الخط العربي‬ / ‫لا لأ لإ لآ الله بلا السلام‬ / ‫بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ‬ / ‫پچگژ کی ہے ڈاکٹر‬ / ‫أهلًا بكم‪ ،‬هذه الفاتورة لا تقبل‬ ‫التعديل‬ / ‫فاتورة رقم ‪ INV-2031‬بتاريخ ‪27/12/2026‬‬ ‫)نسخة(‬
+Lateef 180%(768x75/582x70) 163%(511x78/417x80) 167%(499x73/393x81) 170%(441x69/331x64) | copied text: ‫مرحبًا بكم في تجربة الخط العربي‬ / ‫لا لأ لإ لآ الله بلا السلام‬ / ‫بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ‬ / ‫پچگژ کی ہے ڈاکٹر‬ / ‫أهلًا بكم‪ ،‬هذه الفاتورة لا تقبل التعديل‬ / ‫فاتورة رقم ‪ INV-2031‬بتاريخ ‪) 27/12/2026‬نسخة(‬
+Harmattan 204%(1069x84/712x73) 198%(693x73/450x85) 193%(678x86/506x75) 156%(571x74/439x72) | copied text: ‫مرحبًا بكم في تجربة الخط العربي‬ / ‫لا لأ لإ لآ الله بلا السلام‬ / ‫بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ‬ / ‫پچگژ کی ہے ڈاکٹر‬ / ‫أهلًا بكم‪ ،‬هذه الفاتورة لا تقبل التعديل‬ / ‫فاتورة رقم ‪ INV-2031‬بتاريخ ‪27/12/2026‬‬ ‫)نسخة(‬
+MarkaziText 70%(737x70/731x70) 23%(464x73/460x73) 115%(516x103/510x108) 17%(391x69/392x68) | copied text: ‫ﻣﺮﺣﺒًﺎ ﺑﻜﻢ ﰲ ﺗﺠﺮﺑﺔ اﻟﺨﻂ اﻟﻌﺮﰊ‬ / ‫ﻻ ﻷ ﻹ ﻵ ﷲ ﺑﻼ اﻟﺴﻼم‬ / ‫ْ َّ ّ ْ ٰ َ ّ‬ ‫ِ‬ ‫ﻴﻢ‬ ‫ﺣ‬ ‫ِ‬ ‫َ‬ ‫ﺮ‬ ‫اﻟ‬ ‫ﻦ‬ ‫ِ‬ ‫ﻤ‬ ‫ﺣ‬‫َ‬ ‫ﺮ‬ ‫اﻟ‬ ‫ﷲ‬ ‫ِ‬ ‫ِ‬ ‫ﻢ‬ ‫ﺴ‬‫ِ‬ ‫ﺑ‬ / ‫ﭘﭽﮕﮋ ﮐﯽ ﮨﮯ ڈاﮐﭩﺮ‬ / ‫ً‬ ‫أﻫﻼ ﺑﻜﻢ‪ ،‬ﻫﺬه اﻟﻔﺎﺗﻮرة ﻻ ﺗﻘﺒﻞ اﻟﺘﻌﺪﻳﻞ‬ / ‫ﻓﺎﺗﻮرة رﻗﻢ ‪ INV-2031‬ﺑﺘﺎرﻳﺦ ‪) 27 /12/2026‬ﻧﺴﺨﺔ(‬
+ElMessiri 15%(939x87/939x87) 16%(661x79/660x78) 106%(651x102/651x91) 14%(495x80/495x79) | copied text: ‫ً‬ ‫ﻣﺮﺣﺒﺎ ﺑﻜﻢ ﻓﻲ ﺗﺠﺮﺑﺔ اﻟﺨﻂ اﻟﻌﺮﺑﻲ‬ / ‫ﻻ ﻷ ﻹ ﻵ اﻟﻠﻪ ﺑﻼ اﻟﺴﻼم‬ / ‫ﻴﻢ‬ ‫ﺣ‬ ‫ِ‬ ‫ّ‬ ‫اﻟﺮ‬ ‫َ‬ ‫ﻦ‬ ‫ٰ‬ ‫ﻤ‬ ‫َ‬ ‫ﺣ‬ ‫ْ‬ ‫ّ‬ ‫اﻟﺮ‬ ‫َ‬ ‫ﻪ‬‫ِ‬ ‫ِﺑ ْﺴﻢ َ ّ‬ ‫اﻟﻠ‬ ‫ِ‬ ‫ِ‬ ‫ِ‬ / ‫ﭘﭽﮕﮋ ﮐﯽ ﮨﮯ ڈاﮐﭩﺮ‬ / ‫ً‬ ‫أﻫﻼ ﺑﻜﻢ‪ ،‬ﻫﺬه اﻟﻔﺎﺗﻮرة ﻻ ﺗﻘﺒﻞ اﻟﺘﻌﺪﻳﻞ‬ / ‫‪ I‬ﺑﺘﺎرﻳﺦ‬ ‫ﻓﺎﺗﻮرة رﻗﻢ ‪NV-2031‬‬ ‫‪) 27/12/2026‬ﻧﺴﺨﺔ(‬
+Changa 15%(952x89/953x89) 13%(667x115/667x114) 21%(752x101/751x101) 16%(522x88/522x87) | copied text: ‫ﻣﺮﺣﺒًﺎ ﺑﻜﻢ ﻓﻲ ﺗﺠﺮﺑﺔ اﻟﺨﻂ اﻟﻌﺮﺑﻲ‬ / ‫ﻻ ﻷ ﻹ ﻵ ﷲ ﺑﻼ اﻟﺴﻼم‬ / ‫ِﺑﺴْ ﻢِ اﻟﻠ‪‬ﻪِ اﻟﺮ‪‬ﺣْ ٰﻤَ ِﻦ اﻟﺮ‪‬ﺣِ ﻴﻢِ‬ / ‫ﭘﭽﮕﮋ ﮐﯽ ﮨﮯ ڈاﮐﭩﺮ‬ / ‫ً‬ ‫أﻫﻼ ﺑﻜﻢ‪ ،‬ﻫﺬه اﻟﻔﺎﺗﻮرة ﻻ ﺗﻘﺒﻞ اﻟﺘﻌﺪﻳﻞ‬ / ‫ﻓﺎﺗﻮرة رﻗﻢ ‪ INV-2031‬ﺑﺘﺎرﻳﺦ ‪27/12/2026‬‬ ‫)ﻧﺴﺨﺔ(‬
+ReadexPro 11%(1023x93/1022x94) 158%(662x105/630x97) 19%(728x114/728x113) 209%(656x71/581x71) | copied text: ‫ ا‬‫ ا‬   ً  / ‫م‬‫ ا‬ ‫ ا‬    / ِ ِ ‫ ا‬ ِ  َ ٰ  ْ   ‫ا‬ ِ   ‫ِ ا‬ ْ ِ / ##‫ا‬# ## ## #### / ‫ ا‬  ‫رة‬‫ه ا‬ ، ً ‫أ‬ / 27/12/2026  INV-2031 ‫رة ر‬ ()
+Vazirmatn 15%(902x86/903x86) 27%(611x90/612x90) 15%(660x112/661x112) 7%(484x83/484x83) | copied text: ‫ﻣﺮﺣ ًﺒﺎ ﺑﻜﻢ ﻓﻲ ﺗﺠﺮﺑﺔ اﻟﺨﻂ اﻟﻌﺮ‪‬ﻲ‬ / ‫ﻻ ﻷ ﻹ ﻵ ﷲ ﺑﻼ اﻟﺴﻼم‬ / ‫ﺣِ‬ ‫ٰ‬ ‫ْ‬ ‫ﻪِ‬ ‫‪‬‬ ‫ِ‬ ‫ﻴﻢ‬ ‫ﺮ‬ ‫‪‬‬ ‫اﻟ‬ ‫ﻦ‬ ‫ِ‬ ‫ﻤ‬ ‫َ‬ ‫ﺣ‬ ‫ﺮ‬ ‫‪‬‬ ‫اﻟ‬ ‫اﻟﻠ‬ ‫ﺑِﺴْ ﻢ ِ‬ / ‫ﭘﭽﮕﮋ ﮐﯽ ﮨﮯ ڈاﮐﭩﺮ‬ / ‫ً‬ ‫أﻫﻼ ﺑﻜﻢ‪ ،‬ﻫﺬه اﻟﻔﺎﺗﻮرة ﻻ ‪‬ﻘﺒﻞ اﻟﺘﻌﺪ‪‬ﻞ‬ / ‫ﻓﺎﺗﻮرة رﻗﻢ ‪ INV-2031‬ﺑ‪‬ﺎر‪‬ﺦ ‪27/12/2026‬‬ ‫)ﻧﺴﺨﺔ(‬
+ReemKufi 161%(1078x170/812x86) 176%(1087x175/442x103) 199%(943x170/573x123) 146%(959x84/586x84) | copied text: ‫مرحبًا بكم في تجربة‬ ‫الخط العربي‬ / ‫لا لأ لإ لآ الله بلا‬ ‫السلام‬ / ‫بِسْمِ اللَّهِ الرَّحْمَٰنِ‬ ‫الرَّحِيمِ‬ / ‫پچگژ کی ہے ڈاکٹر‬ / ‫أهلًا بكم‪ ،‬هذه الفاتورة‬ ‫لا تقبل التعديل‬ / ‫فاتورة رقم ‪INV-2031‬‬ ‫بتاريخ ‪) 27/12/2026‬نسخة(‬
+Alexandria 13%(1008x101/1006x98) 7%(697x109/697x108) 95%(721x123/720x116) 7%(546x100/546x100) | copied text: ‫ﻣﺮﺣﺒً ﺎ ﺑﻜﻢ ﻓﻲ ﺗﺠﺮﺑﺔ اﻟﺨﻂ اﻟﻌﺮﺑﻲ‬ / ‫ﻻ ﻷ ﻹ ﻵ ﷲ ﺑﻼ اﻟﺴﻼم‬ / ‫ﻴﻢ‬ ‫‪‬‬ ‫َ‬ ‫ٰ‬ ‫ْ‬ ‫‪‬‬ ‫ﷲ‬ ‫‪‬‬ ‫ﻢ‬ ‫ﺑ ْ‬ ‫ﺴ‬ ‫ﻦ اﻟﺮ ِﺣ ِ‬ ‫ِ‬ ‫ﻤ‬ ‫ﺣ‬ ‫ﺮ‬ ‫اﻟ‬ ‫ِ‬ ‫ِ‬ ‫ِ‬ / ‫ﭘﭽﮕﮋ ﮐﯽ ﮨﮯ ڈاﮐﭩﺮ‬ / ‫ً‬ ‫أﻫﻼ ﺑﻜﻢ‪ ،‬ﻫﺬه اﻟﻔﺎﺗﻮرة ﻻ ﺗﻘﺒﻞ اﻟﺘﻌﺪﻳﻞ‬ / ‫ﻓﺎﺗﻮرة رﻗﻢ ‪ INV-2031‬ﺑﺘﺎرﻳﺦ ‪27/12/2026‬‬ ‫)ﻧﺴﺨﺔ(‬
+ArefRuqaa 211%(1073x86/611x106) 165%(672x94/552x88) 199%(713x83/471x120) 198%(619x100/365x103) | copied text: ‫مرحبًا بكم في تجربة الخط العربي‬ / ‫لا لأ لإ لآ الله بلا السلام‬ / ‫بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ‬ / ‫پچگژ کی ہے ڈاکٹر‬ / ‫أهلًا بكم‪ ،‬هذه الفاتورة لا تقبل التعديل‬ / ‫فاتورة رقم ‪ INV-2031‬بتاريخ ‪27/12/2026‬‬ ‫)نسخة(‬
+Mada 16%(836x79/835x79) 127%(527x76/482x80) 40%(581x115/582x112) 172%(457x115/458x80) | copied text:     ً  ‫ا‬  ‫ ا‬        / ٓ ٔ ‫م‬‫ ا‬ ‫ ا‬ ٕ   / َٰ ْ َ ّ ْ َ ّ  َ ّ ِ  ِ ‫ ا‬ِ ‫ ا‬ِ ‫ ا‬ِ ِ / ؕ ؕ   ‫ دا‬    /       ً ٔ   ‫ ا‬   ‫ره‬‫ھ ا‬ ، ‫ا‬ /     ‫ره ر‬ INV -2031     () 27/12/2026 ‫ر‬
+Lalezar 56%(772x82/763x82) 106%(539x79/504x80) 88%(585x95/567x92) 53%(425x83/406x89) | copied text: ‫ً‬ ‫ﻣﺮﺣﺒﺎ ﺑﻜﻢ ﻓﻲ ﺗﺠﺮﺑﺔ اﻟﺨﻂ اﻟﻌﺮﺑﻲ‬ / ‫ﻟﺎ ﻟﺄ ﻟﺈ ﻟﺂ اﻟﻠﻪ ﺑﻠﺎ اﻟﺴﻠﺎم‬ / ‫ﻴﻢ‬ ‫ﺣ‬‫ِ‬ ‫اﻟﺮ‬ ‫ّ‬ ‫ﻦ‬‫ﻤ‬‫ٰ‬ ‫َ‬ ‫ْ‬ ‫ﺣ‬ ‫اﻟﺮ‬ ‫ّ‬ ‫ﻪ‬ ‫ِ‬ ‫َ‬ ‫ّ‬ ‫اﻟﻠ‬ ‫ِﺑ ْﺴ ِﻢ‬ ‫ِ َ ِ‬ ‫َ‬ / ‫ﭘﭽﮕﮋ ﮐﯽ ﮨﮯ ڈاﮐﭩﺮ‬ / ‫ً‬ ‫أﻫﻠﺎ ﺑﻜﻢ‪ ،‬ﻫﺬه اﻟﻔﺎﺗﻮرة ﻟﺎ ﺗﻘﺒﻞ اﻟﺘﻌﺪﻳﻞ‬ / ‫ﻓﺎﺗﻮرة رﻗﻢ ‪ INV-2031‬ﺑﺘﺎرﻳﺦ ‪) 27/12/2026‬ﻧﺴﺨﺔ(‬
+NotoNastaliqUrdu 162%(593x152/677x176) 155%(498x106/507x125) 117%(548x151/557x151) 151%(344x144/397x155) | copied text:        ‫ ا‬  ‫ ا‬        ً   / ‫م‬‫ ا‬ ‫ٓ ا‬ ٕ ٔ  /     َّ   ِ  ِ ّ ‫ ا‬ِ  َٰ ْ ّ ‫ ا‬ِ  ‫ ا‬ِ ْ ِ َ َ /       ؕ ‫ دؕا‬        /     ً    ‫ ا‬     ‫ره‬   ‫ه ا‬  ،    ٔ‫ا‬ /     (   ) 27/12/2026   ‫ر‬ INV-2031   ‫ ر‬‫ره‬  
+TajawalBold 12%(987x94/987x93) 93%(699x100/699x89) 17%(726x103/725x102) 265%(471x73/300x74) | copied text: ‫ﻣﺮﺣﺒًﺎ ﺑﻜﻢ ﻓﻲ ﺗﺠﺮﺑﺔ اﻟﺨﻂ اﻟﻌﺮﺑﻲ‬ / ‫ﻻ ﻷ ﻹ ﻵ ﷲ ﺑﻼ اﻟﺴﻼم‬ / ‫ﺑﺴْ ﻢ اﻟﻠﱠﻪ اﻟﺮﱠﺣْ ٰﻤَ ﻦ اﻟﺮﱠﺣﻴﻢ‬ ‫ِ ِ‬ ‫ِ‬ ‫ِ‬ ‫ِ‬ ‫ِ‬ / ‫ﭘ‪# ## ## ###‬ا‪##‬ﺮ‬ / ‫أﻫ ًﻠﺎ ﺑﻜﻢ‪ ،‬ﻫﺬه اﻟﻔﺎﺗﻮرة ﻻ ﺗﻘﺒﻞ اﻟﺘﻌﺪﻳﻞ‬ / ‫ﻓﺎﺗﻮرة رﻗﻢ ‪ INV-2031‬ﺑﺘﺎرﻳﺦ ‪27/12/2026‬‬ ‫)ﻧﺴﺨﺔ(‬
+IBMPlexSansArabicBold 12%(856x96/856x95) 6%(605x87/605x87) 8%(671x123/671x123) 27%(431x91/440x90) | copied text: ‫ﻣﺮﺣ ًﺒﺎ ﺑﻜﻢ ﰲ ﺗﺠﺮﺑﺔ اﻟﺨﻂ اﻟﻌﺮﰊ‬ / ‫ﻻ ﻷ ﻹ ﻵ اﻟﻠﻪ ﺑﻼ اﻟﺴﻼم‬ / ‫َ‬ ‫ٰ‬ ‫ْ‬ ‫‪‬‬ ‫ﺑﺴْ ﻢ اﻟﻠﻪ اﻟﺮ‪‬ﺣﻤﻦ اﻟﺮ‪‬ﺣﻴﻢ‬ ‫ِ ِ‬ ‫ِ‬ ‫ِ‬ ‫ِ ِ‬ / ‫ﭘﭽﮕﮋ ‪ ‬ﮨ‪ ‬ڈاﮐ‪‬‬ / ‫ً‬ ‫أﻫﻼ ﺑﻜﻢ‪ ،‬ﻫﺬه اﻟﻔﺎﺗﻮرة ﻻ ﺗﻘﺒﻞ اﻟﺘﻌﺪﻳﻞ‬ / ‫ﻓﺎﺗﻮرة رﻗﻢ ‪ INV-2031‬ﺑﺘﺎر ﻳﺦ ‪27/12/2026‬‬ ‫)ﻧﺴﺨﺔ(‬
+AlmaraiBold 8%(941x85/941x85) 116%(659x90/656x106) 25%(693x126/688x120) 13%(507x87/507x86) | copied text: ‫ﻣﺮﺣﺒً ﺎ ﺑﻜﻢ ﻓﻲ ﺗﺠﺮﺑﺔ اﻟﺨﻂ اﻟﻌﺮﺑﻲ‬ / ‫ﻻ ﻷ ﻹ ﻵ اﻟﻠﻪ ﺑﻼ اﻟﺴﻼم‬ / ‫ﻴﻢ‬ ‫ﺣِ‬ ‫‪‬‬ ‫اﻟﺮ‬ ‫ﻦ‬ ‫َ‬ ‫ﻤ‬ ‫ٰ‬ ‫ْ‬ ‫ﺣ‬ ‫‪‬‬ ‫اﻟﺮ‬ ‫ﻪِ‬ ‫ﺴﻢ ‪‬‬ ‫اﻟﻠ‬ ‫ْ‬ ‫ِﺑ‬ ‫ِ‬ ‫ِ‬ ‫ِ‬ / ‫ﭘﭽﮕﮋ ﮐﯽ ﮨﮯ ڈاﮐﭩﺮ‬ / ‫ً‬ ‫أﻫﻠﺎ ﺑﻜﻢ‪ ،‬ﻫﺬه اﻟﻔﺎﺗﻮرة ﻻ ﺗﻘﺒﻞ اﻟﺘﻌﺪﻳﻞ‬ / ‫ﻓﺎﺗﻮرة رﻗﻢ ‪ INV-2031‬ﺑﺘﺎرﻳﺦ ‪27/12/2026‬‬ ‫)ﻧﺴﺨﺔ(‬
+FOUND Amiri 1/7 0/7 1/8 2/6
+FOUND AmiriBold 1/7 0/7 1/8 2/6
+FOUND NotoNaskhArabic 1/7 3/7 2/8 2/6
+FOUND NotoSansArabic 1/7 3/7 2/8 2/6
+FOUND NotoKufiArabic 1/7 3/7 2/8 2/6
+FOUND Cairo 6/7 6/7 8/8 6/6
+FOUND Tajawal 6/7 7/7 7/8 6/6
+FOUND Almarai 7/7 7/7 8/8 6/6
+FOUND IBMPlexSansArabic 6/7 7/7 8/8 6/6
+FOUND ScheherazadeNew 6/7 7/7 7/8 6/6
+FOUND Lateef 6/7 7/7 7/8 6/6
+FOUND Harmattan 6/7 7/7 7/8 6/6
+FOUND MarkaziText 6/7 7/7 8/8 5/6
+FOUND ElMessiri 7/7 7/7 8/8 5/6
+FOUND Changa 6/7 7/7 8/8 6/6
+FOUND ReadexPro 1/7 0/7 1/8 2/6
+FOUND Vazirmatn 5/7 7/7 6/8 5/6
+FOUND ReemKufi 6/7 7/7 7/8 6/6
+FOUND Alexandria 6/7 7/7 8/8 6/6
+FOUND ArefRuqaa 6/7 7/7 7/8 6/6
+FOUND Mada 1/7 0/7 1/8 1/6
+FOUND Lalezar 7/7 7/7 8/8 6/6
+FOUND NotoNastaliqUrdu 1/7 0/7 1/8 2/6
+FOUND TajawalBold 6/7 7/7 7/8 6/6
+FOUND IBMPlexSansArabicBold 6/7 7/7 8/8 5/6
+FOUND AlmaraiBold 7/7 7/7 8/8 6/6
+== STRIPS
+== SHEETS
+total 2492
+drwxr-xr-x 3 runner runner   4096 Dec 27 17:23 .
+drwxr-xr-x 4 runner runner   4096 Dec 27 17:21 ..
+-rw-r--r-- 1 runner runner    809 Dec 27 17:23 ArabicPdf.java
+-rw-r--r-- 1 runner runner  44190 Dec 27 17:22 btable.png
+-rw-r--r-- 1 runner runner  44190 Dec 27 17:22 collapse.png
+-rw-r--r-- 1 runner runner    517 Dec 27 17:23 fop.xconf
+-rw-r--r-- 1 runner runner  44201 Dec 27 17:22 inset.png
+-rw-r--r-- 1 runner runner   3957 Dec 27 17:23 invoice-ar.fo
+-rw-r--r-- 1 runner runner  43845 Dec 27 17:22 lr.png
+-rw-r--r-- 1 runner runner  42410 Dec 27 17:22 nobold.png
+-rw-r--r-- 1 runner runner  51854 Dec 27 17:22 nocs.png
+-rw-r--r-- 1 runner runner  44687 Dec 27 17:22 separate.png
+-rw-r--r-- 1 runner runner 497300 Dec 27 17:23 sheet1.png
+-rw-r--r-- 1 runner runner 475999 Dec 27 17:23 sheet2.png
+-rw-r--r-- 1 runner runner 446356 Dec 27 17:23 sheet3.png
+-rw-r--r-- 1 runner runner 536557 Dec 27 17:23 sheet4.png
+-rw-r--r-- 1 runner runner 163342 Dec 27 17:23 sheet5.png
+drwxr-xr-x 2 runner runner   4096 Dec 27 17:23 strip
+-rw-r--r-- 1 runner runner  34951 Dec 27 17:23 sum.txt
+-rw-r--r-- 1 runner runner  38317 Dec 27 17:22 variants.png

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fop version="1.0">
+  <renderers>
+    <renderer mime="application/pdf">
+      <fonts>
+        <font embed-url="IBMPlexSansArabic-Regular.ttf" kerning="yes">
+          <font-triplet name="IBM Plex Sans Arabic" style="normal" weight="normal"/>
+        </font>
+        <font embed-url="IBMPlexSansArabic-Bold.ttf" kerning="yes">
+          <font-triplet name="IBM Plex Sans Arabic" style="normal" weight="bold"/>
+        </font>
+      </fonts>
+    </renderer>
+  </renderers>
+</fop>
