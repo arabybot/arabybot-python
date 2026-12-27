@@ -1,0 +1,14 @@
+
+(praat:4683): dbind-WARNING **: 23:50:17.152: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+PRAAT ERROR MESSAGE:
+Cannot create a TextGrid without tiers. Supply at least one tier name.
+TextGrid not created.
+Script line 2 not performed or completed:
+« To TextGrid... »
+Script “/home/runner/work/arabybot-python/arabybot-python/annot.praat” not completed.
+Formula not run.
+Script line 2 not performed or completed:
+« runScript: "/home/runner/work/arabybot-python/arabybot-python/annot.praat" »
+Script “/home/runner/.config/praat/Message.txt” not completed.
+Praat: message not completely handled.
+(END OF PRAAT ERROR MESSAGE)
