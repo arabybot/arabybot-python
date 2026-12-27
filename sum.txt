@@ -1,0 +1,42 @@
+gen.py k.pem key.txt list.json pd.sh t.sh z 9747c12a580a5c06c4c2
+pdnsutil 5.0.11
+a7527762a87f91796677
+pdnsutil 5.1.8
+6e10385d73fa2d4f996e
+pdnsutil 5.2.0-alpha2
+84b40bf639c5030a2eb2
+pdnsutil 5.2.0-alpha2.219.master.gc7f770f18
+folder 
+a-private.zone | 50:rc1 e2 w0 | 51:rc1 e2 w0 | 52:rc1 e2 w0 | master:rc1 e2 w0
+a-v6.zone | 50:rc1 e2 w0 | 51:rc1 e2 w0 | 52:rc1 e2 w0 | master:rc1 e2 w0
+caa-tag.zone | 50:rc1 e2 w0 | 51:rc1 e2 w0 | 52:rc1 e2 w0 | master:rc1 e2 w0
+cname-dot.zone | 50:rc1 e2 w0 | 51:rc1 e2 w0 | 52:rc1 e2 w0 | master:rc1 e2 w0
+cname-other.zone | 50:rc1 e2 w0 | 51:rc1 e2 w0 | 52:rc1 e2 w0 | master:rc1 e2 w0
+cname-self.zone | 50:rc1 e2 w0 | 51:rc1 e2 w0 | 52:rc1 e2 w0 | master:rc1 e2 w0
+cname-two.zone | 50:rc1 e2 w0 | 51:rc1 e2 w0 | 52:rc1 e2 w0 | master:rc1 e2 w0
+cname-url.zone | 50:rc1 e2 w0 | 51:rc1 e2 w0 | 52:rc1 e2 w0 | master:rc1 e2 w0
+dkim-cut.zone | 50:rc1 e2 w0 | 51:rc1 e2 w0 | 52:rc1 e2 w0 | master:rc1 e2 w0
+dmarc-place.zone | 50:rc1 e2 w0 | 51:rc1 e2 w0 | 52:rc1 e2 w0 | master:rc1 e2 w0
+dmarc-value.zone | 50:rc1 e2 w0 | 51:rc1 e2 w0 | 52:rc1 e2 w0 | master:rc1 e2 w0
+host-under.zone | 50:rc1 e2 w0 | 51:rc1 e2 w0 | 52:rc1 e2 w0 | master:rc1 e2 w0
+idn.zone | 50:rc1 e2 w0 | 51:rc1 e2 w0 | 52:rc1 e2 w0 | master:rc1 e2 w0
+mx-cname.zone | 50:rc1 e2 w0 | 51:rc1 e2 w0 | 52:rc1 e2 w0 | master:rc1 e2 w0
+mx-dot.zone | 50:rc1 e2 w0 | 51:rc1 e2 w0 | 52:rc1 e2 w0 | master:rc1 e2 w0
+mx-ip.zone | 50:rc1 e2 w0 | 51:rc1 e2 w0 | 52:rc1 e2 w0 | master:rc1 e2 w0
+mx-none.zone | 50:rc1 e2 w0 | 51:rc1 e2 w0 | 52:rc1 e2 w0 | master:rc1 e2 w0
+ns-cname.zone | 50:rc1 e2 w0 | 51:rc1 e2 w0 | 52:rc1 e2 w0 | master:rc1 e2 w0
+ns-dot.zone | 50:rc1 e2 w0 | 51:rc1 e2 w0 | 52:rc1 e2 w0 | master:rc1 e2 w0
+ns-glue.zone | 50:rc1 e2 w0 | 51:rc1 e2 w0 | 52:rc1 e2 w0 | master:rc1 e2 w0
+ok.zone | 50:rc1 e2 w0 | 51:rc1 e2 w0 | 52:rc1 e2 w0 | master:rc1 e2 w0
+soa-short.zone | 50:rc1 e2 w0 | 51:rc1 e2 w0 | 52:rc1 e2 w0 | master:rc1 e2 w0
+spf-join.zone | 50:rc1 e2 w0 | 51:rc1 e2 w0 | 52:rc1 e2 w0 | master:rc1 e2 w0
+spf-plus.zone | 50:rc1 e2 w0 | 51:rc1 e2 w0 | 52:rc1 e2 w0 | master:rc1 e2 w0
+spf-ten.zone | 50:rc1 e2 w0 | 51:rc1 e2 w0 | 52:rc1 e2 w0 | master:rc1 e2 w0
+spf-two.zone | 50:rc1 e2 w0 | 51:rc1 e2 w0 | 52:rc1 e2 w0 | master:rc1 e2 w0
+spf-word.zone | 50:rc1 e2 w0 | 51:rc1 e2 w0 | 52:rc1 e2 w0 | master:rc1 e2 w0
+srv-ip.zone | 50:rc1 e2 w0 | 51:rc1 e2 w0 | 52:rc1 e2 w0 | master:rc1 e2 w0
+ttl-two.zone | 50:rc1 e2 w0 | 51:rc1 e2 w0 | 52:rc1 e2 w0 | master:rc1 e2 w0
+twice.zone | 50:rc1 e2 w0 | 51:rc1 e2 w0 | 52:rc1 e2 w0 | master:rc1 e2 w0
+txt-255.zone | 50:rc1 e2 w0 | 51:rc1 e2 w0 | 52:rc1 e2 w0 | master:rc1 e2 w0
+txt-semi.zone | 50:rc1 e2 w0 | 51:rc1 e2 w0 | 52:rc1 e2 w0 | master:rc1 e2 w0
+txt-space.zone | 50:rc1 e2 w0 | 51:rc1 e2 w0 | 52:rc1 e2 w0 | master:rc1 e2 w0

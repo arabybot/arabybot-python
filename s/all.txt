@@ -1,0 +1,660 @@
+== a-private.zone 50 rc=1
+Dec 27 21:29:04 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/a-private.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:05 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/a-private.zone.zone' not loaded (file missing, corrupt or primary dead)
+== a-private.zone 51 rc=1
+Dec 27 21:29:05 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/a-private.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:05 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/a-private.zone.zone' not loaded (file missing, corrupt or primary dead)
+== a-private.zone 52 rc=1
+Dec 27 21:29:05 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/a-private.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:05 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/a-private.zone.zone' not loaded (file missing, corrupt or primary dead)
+== a-private.zone master rc=1
+Dec 27 21:29:05 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/a-private.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:05 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/a-private.zone.zone' not loaded (file missing, corrupt or primary dead)
+== a-v6.zone 50 rc=1
+Dec 27 21:29:05 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/a-v6.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:05 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/a-v6.zone.zone' not loaded (file missing, corrupt or primary dead)
+== a-v6.zone 51 rc=1
+Dec 27 21:29:05 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/a-v6.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:05 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/a-v6.zone.zone' not loaded (file missing, corrupt or primary dead)
+== a-v6.zone 52 rc=1
+Dec 27 21:29:05 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/a-v6.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:05 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/a-v6.zone.zone' not loaded (file missing, corrupt or primary dead)
+== a-v6.zone master rc=1
+Dec 27 21:29:05 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/a-v6.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:05 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/a-v6.zone.zone' not loaded (file missing, corrupt or primary dead)
+== caa-tag.zone 50 rc=1
+Dec 27 21:29:05 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/caa-tag.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:05 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/caa-tag.zone.zone' not loaded (file missing, corrupt or primary dead)
+== caa-tag.zone 51 rc=1
+Dec 27 21:29:05 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/caa-tag.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:05 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/caa-tag.zone.zone' not loaded (file missing, corrupt or primary dead)
+== caa-tag.zone 52 rc=1
+Dec 27 21:29:05 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/caa-tag.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:05 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/caa-tag.zone.zone' not loaded (file missing, corrupt or primary dead)
+== caa-tag.zone master rc=1
+Dec 27 21:29:05 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/caa-tag.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:05 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/caa-tag.zone.zone' not loaded (file missing, corrupt or primary dead)
+== cname-dot.zone 50 rc=1
+Dec 27 21:29:05 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-dot.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:05 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-dot.zone.zone' not loaded (file missing, corrupt or primary dead)
+== cname-dot.zone 51 rc=1
+Dec 27 21:29:05 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-dot.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:05 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-dot.zone.zone' not loaded (file missing, corrupt or primary dead)
+== cname-dot.zone 52 rc=1
+Dec 27 21:29:05 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-dot.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:05 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-dot.zone.zone' not loaded (file missing, corrupt or primary dead)
+== cname-dot.zone master rc=1
+Dec 27 21:29:06 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-dot.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:06 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-dot.zone.zone' not loaded (file missing, corrupt or primary dead)
+== cname-other.zone 50 rc=1
+Dec 27 21:29:06 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-other.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:06 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-other.zone.zone' not loaded (file missing, corrupt or primary dead)
+== cname-other.zone 51 rc=1
+Dec 27 21:29:06 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-other.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:06 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-other.zone.zone' not loaded (file missing, corrupt or primary dead)
+== cname-other.zone 52 rc=1
+Dec 27 21:29:06 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-other.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:06 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-other.zone.zone' not loaded (file missing, corrupt or primary dead)
+== cname-other.zone master rc=1
+Dec 27 21:29:06 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-other.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:06 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-other.zone.zone' not loaded (file missing, corrupt or primary dead)
+== cname-self.zone 50 rc=1
+Dec 27 21:29:06 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-self.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:06 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-self.zone.zone' not loaded (file missing, corrupt or primary dead)
+== cname-self.zone 51 rc=1
+Dec 27 21:29:06 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-self.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:06 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-self.zone.zone' not loaded (file missing, corrupt or primary dead)
+== cname-self.zone 52 rc=1
+Dec 27 21:29:06 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-self.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:06 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-self.zone.zone' not loaded (file missing, corrupt or primary dead)
+== cname-self.zone master rc=1
+Dec 27 21:29:06 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-self.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:06 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-self.zone.zone' not loaded (file missing, corrupt or primary dead)
+== cname-two.zone 50 rc=1
+Dec 27 21:29:06 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-two.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:06 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-two.zone.zone' not loaded (file missing, corrupt or primary dead)
+== cname-two.zone 51 rc=1
+Dec 27 21:29:06 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-two.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:06 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-two.zone.zone' not loaded (file missing, corrupt or primary dead)
+== cname-two.zone 52 rc=1
+Dec 27 21:29:06 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-two.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:06 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-two.zone.zone' not loaded (file missing, corrupt or primary dead)
+== cname-two.zone master rc=1
+Dec 27 21:29:06 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-two.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:06 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-two.zone.zone' not loaded (file missing, corrupt or primary dead)
+== cname-url.zone 50 rc=1
+Dec 27 21:29:06 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-url.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:06 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-url.zone.zone' not loaded (file missing, corrupt or primary dead)
+== cname-url.zone 51 rc=1
+Dec 27 21:29:07 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-url.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:07 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-url.zone.zone' not loaded (file missing, corrupt or primary dead)
+== cname-url.zone 52 rc=1
+Dec 27 21:29:07 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-url.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:07 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-url.zone.zone' not loaded (file missing, corrupt or primary dead)
+== cname-url.zone master rc=1
+Dec 27 21:29:07 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-url.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:07 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/cname-url.zone.zone' not loaded (file missing, corrupt or primary dead)
+== dkim-cut.zone 50 rc=1
+Dec 27 21:29:07 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/dkim-cut.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:07 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/dkim-cut.zone.zone' not loaded (file missing, corrupt or primary dead)
+== dkim-cut.zone 51 rc=1
+Dec 27 21:29:07 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/dkim-cut.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:07 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/dkim-cut.zone.zone' not loaded (file missing, corrupt or primary dead)
+== dkim-cut.zone 52 rc=1
+Dec 27 21:29:07 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/dkim-cut.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:07 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/dkim-cut.zone.zone' not loaded (file missing, corrupt or primary dead)
+== dkim-cut.zone master rc=1
+Dec 27 21:29:07 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/dkim-cut.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:07 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/dkim-cut.zone.zone' not loaded (file missing, corrupt or primary dead)
+== dmarc-place.zone 50 rc=1
+Dec 27 21:29:07 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/dmarc-place.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:07 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/dmarc-place.zone.zone' not loaded (file missing, corrupt or primary dead)
+== dmarc-place.zone 51 rc=1
+Dec 27 21:29:07 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/dmarc-place.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:07 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/dmarc-place.zone.zone' not loaded (file missing, corrupt or primary dead)
+== dmarc-place.zone 52 rc=1
+Dec 27 21:29:07 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/dmarc-place.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:07 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/dmarc-place.zone.zone' not loaded (file missing, corrupt or primary dead)
+== dmarc-place.zone master rc=1
+Dec 27 21:29:07 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/dmarc-place.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:07 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/dmarc-place.zone.zone' not loaded (file missing, corrupt or primary dead)
+== dmarc-value.zone 50 rc=1
+Dec 27 21:29:07 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/dmarc-value.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:07 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/dmarc-value.zone.zone' not loaded (file missing, corrupt or primary dead)
+== dmarc-value.zone 51 rc=1
+Dec 27 21:29:07 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/dmarc-value.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:07 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/dmarc-value.zone.zone' not loaded (file missing, corrupt or primary dead)
+== dmarc-value.zone 52 rc=1
+Dec 27 21:29:07 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/dmarc-value.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:07 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/dmarc-value.zone.zone' not loaded (file missing, corrupt or primary dead)
+== dmarc-value.zone master rc=1
+Dec 27 21:29:07 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/dmarc-value.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:07 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/dmarc-value.zone.zone' not loaded (file missing, corrupt or primary dead)
+== host-under.zone 50 rc=1
+Dec 27 21:29:08 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/host-under.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:08 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/host-under.zone.zone' not loaded (file missing, corrupt or primary dead)
+== host-under.zone 51 rc=1
+Dec 27 21:29:08 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/host-under.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:08 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/host-under.zone.zone' not loaded (file missing, corrupt or primary dead)
+== host-under.zone 52 rc=1
+Dec 27 21:29:08 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/host-under.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:08 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/host-under.zone.zone' not loaded (file missing, corrupt or primary dead)
+== host-under.zone master rc=1
+Dec 27 21:29:08 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/host-under.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:08 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/host-under.zone.zone' not loaded (file missing, corrupt or primary dead)
+== idn.zone 50 rc=1
+Dec 27 21:29:08 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/idn.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:08 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/idn.zone.zone' not loaded (file missing, corrupt or primary dead)
+== idn.zone 51 rc=1
+Dec 27 21:29:08 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/idn.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:08 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/idn.zone.zone' not loaded (file missing, corrupt or primary dead)
+== idn.zone 52 rc=1
+Dec 27 21:29:08 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/idn.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:08 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/idn.zone.zone' not loaded (file missing, corrupt or primary dead)
+== idn.zone master rc=1
+Dec 27 21:29:08 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/idn.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:08 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/idn.zone.zone' not loaded (file missing, corrupt or primary dead)
+== mx-cname.zone 50 rc=1
+Dec 27 21:29:08 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/mx-cname.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:08 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/mx-cname.zone.zone' not loaded (file missing, corrupt or primary dead)
+== mx-cname.zone 51 rc=1
+Dec 27 21:29:08 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/mx-cname.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:08 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/mx-cname.zone.zone' not loaded (file missing, corrupt or primary dead)
+== mx-cname.zone 52 rc=1
+Dec 27 21:29:08 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/mx-cname.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:08 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/mx-cname.zone.zone' not loaded (file missing, corrupt or primary dead)
+== mx-cname.zone master rc=1
+Dec 27 21:29:08 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/mx-cname.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:08 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/mx-cname.zone.zone' not loaded (file missing, corrupt or primary dead)
+== mx-dot.zone 50 rc=1
+Dec 27 21:29:08 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/mx-dot.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:08 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/mx-dot.zone.zone' not loaded (file missing, corrupt or primary dead)
+== mx-dot.zone 51 rc=1
+Dec 27 21:29:08 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/mx-dot.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:08 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/mx-dot.zone.zone' not loaded (file missing, corrupt or primary dead)
+== mx-dot.zone 52 rc=1
+Dec 27 21:29:09 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/mx-dot.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:09 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/mx-dot.zone.zone' not loaded (file missing, corrupt or primary dead)
+== mx-dot.zone master rc=1
+Dec 27 21:29:09 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/mx-dot.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:09 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/mx-dot.zone.zone' not loaded (file missing, corrupt or primary dead)
+== mx-ip.zone 50 rc=1
+Dec 27 21:29:09 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/mx-ip.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:09 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/mx-ip.zone.zone' not loaded (file missing, corrupt or primary dead)
+== mx-ip.zone 51 rc=1
+Dec 27 21:29:09 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/mx-ip.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:09 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/mx-ip.zone.zone' not loaded (file missing, corrupt or primary dead)
+== mx-ip.zone 52 rc=1
+Dec 27 21:29:09 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/mx-ip.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:09 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/mx-ip.zone.zone' not loaded (file missing, corrupt or primary dead)
+== mx-ip.zone master rc=1
+Dec 27 21:29:09 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/mx-ip.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:09 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/mx-ip.zone.zone' not loaded (file missing, corrupt or primary dead)
+== mx-none.zone 50 rc=1
+Dec 27 21:29:09 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/mx-none.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:09 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/mx-none.zone.zone' not loaded (file missing, corrupt or primary dead)
+== mx-none.zone 51 rc=1
+Dec 27 21:29:09 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/mx-none.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:09 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/mx-none.zone.zone' not loaded (file missing, corrupt or primary dead)
+== mx-none.zone 52 rc=1
+Dec 27 21:29:09 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/mx-none.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:09 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/mx-none.zone.zone' not loaded (file missing, corrupt or primary dead)
+== mx-none.zone master rc=1
+Dec 27 21:29:09 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/mx-none.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:09 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/mx-none.zone.zone' not loaded (file missing, corrupt or primary dead)
+== ns-cname.zone 50 rc=1
+Dec 27 21:29:09 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ns-cname.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:09 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ns-cname.zone.zone' not loaded (file missing, corrupt or primary dead)
+== ns-cname.zone 51 rc=1
+Dec 27 21:29:09 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ns-cname.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:09 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ns-cname.zone.zone' not loaded (file missing, corrupt or primary dead)
+== ns-cname.zone 52 rc=1
+Dec 27 21:29:09 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ns-cname.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:09 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ns-cname.zone.zone' not loaded (file missing, corrupt or primary dead)
+== ns-cname.zone master rc=1
+Dec 27 21:29:09 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ns-cname.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:09 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ns-cname.zone.zone' not loaded (file missing, corrupt or primary dead)
+== ns-dot.zone 50 rc=1
+Dec 27 21:29:10 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ns-dot.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:10 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ns-dot.zone.zone' not loaded (file missing, corrupt or primary dead)
+== ns-dot.zone 51 rc=1
+Dec 27 21:29:10 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ns-dot.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:10 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ns-dot.zone.zone' not loaded (file missing, corrupt or primary dead)
+== ns-dot.zone 52 rc=1
+Dec 27 21:29:10 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ns-dot.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:10 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ns-dot.zone.zone' not loaded (file missing, corrupt or primary dead)
+== ns-dot.zone master rc=1
+Dec 27 21:29:10 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ns-dot.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:10 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ns-dot.zone.zone' not loaded (file missing, corrupt or primary dead)
+== ns-glue.zone 50 rc=1
+Dec 27 21:29:10 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ns-glue.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:10 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ns-glue.zone.zone' not loaded (file missing, corrupt or primary dead)
+== ns-glue.zone 51 rc=1
+Dec 27 21:29:10 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ns-glue.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:10 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ns-glue.zone.zone' not loaded (file missing, corrupt or primary dead)
+== ns-glue.zone 52 rc=1
+Dec 27 21:29:10 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ns-glue.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:10 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ns-glue.zone.zone' not loaded (file missing, corrupt or primary dead)
+== ns-glue.zone master rc=1
+Dec 27 21:29:10 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ns-glue.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:10 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ns-glue.zone.zone' not loaded (file missing, corrupt or primary dead)
+== ok.zone 50 rc=1
+Dec 27 21:29:10 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ok.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:10 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ok.zone.zone' not loaded (file missing, corrupt or primary dead)
+== ok.zone 51 rc=1
+Dec 27 21:29:10 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ok.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:10 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ok.zone.zone' not loaded (file missing, corrupt or primary dead)
+== ok.zone 52 rc=1
+Dec 27 21:29:10 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ok.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:10 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ok.zone.zone' not loaded (file missing, corrupt or primary dead)
+== ok.zone master rc=1
+Dec 27 21:29:10 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ok.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:10 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ok.zone.zone' not loaded (file missing, corrupt or primary dead)
+== soa-short.zone 50 rc=1
+Dec 27 21:29:10 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/soa-short.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:10 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/soa-short.zone.zone' not loaded (file missing, corrupt or primary dead)
+== soa-short.zone 51 rc=1
+Dec 27 21:29:10 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/soa-short.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:10 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/soa-short.zone.zone' not loaded (file missing, corrupt or primary dead)
+== soa-short.zone 52 rc=1
+Dec 27 21:29:10 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/soa-short.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:10 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/soa-short.zone.zone' not loaded (file missing, corrupt or primary dead)
+== soa-short.zone master rc=1
+Dec 27 21:29:11 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/soa-short.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:11 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/soa-short.zone.zone' not loaded (file missing, corrupt or primary dead)
+== spf-join.zone 50 rc=1
+Dec 27 21:29:11 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-join.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:11 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-join.zone.zone' not loaded (file missing, corrupt or primary dead)
+== spf-join.zone 51 rc=1
+Dec 27 21:29:11 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-join.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:11 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-join.zone.zone' not loaded (file missing, corrupt or primary dead)
+== spf-join.zone 52 rc=1
+Dec 27 21:29:11 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-join.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:11 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-join.zone.zone' not loaded (file missing, corrupt or primary dead)
+== spf-join.zone master rc=1
+Dec 27 21:29:11 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-join.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:11 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-join.zone.zone' not loaded (file missing, corrupt or primary dead)
+== spf-plus.zone 50 rc=1
+Dec 27 21:29:11 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-plus.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:11 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-plus.zone.zone' not loaded (file missing, corrupt or primary dead)
+== spf-plus.zone 51 rc=1
+Dec 27 21:29:11 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-plus.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:11 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-plus.zone.zone' not loaded (file missing, corrupt or primary dead)
+== spf-plus.zone 52 rc=1
+Dec 27 21:29:11 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-plus.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:11 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-plus.zone.zone' not loaded (file missing, corrupt or primary dead)
+== spf-plus.zone master rc=1
+Dec 27 21:29:11 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-plus.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:11 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-plus.zone.zone' not loaded (file missing, corrupt or primary dead)
+== spf-ten.zone 50 rc=1
+Dec 27 21:29:11 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-ten.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:11 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-ten.zone.zone' not loaded (file missing, corrupt or primary dead)
+== spf-ten.zone 51 rc=1
+Dec 27 21:29:11 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-ten.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:11 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-ten.zone.zone' not loaded (file missing, corrupt or primary dead)
+== spf-ten.zone 52 rc=1
+Dec 27 21:29:11 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-ten.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:11 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-ten.zone.zone' not loaded (file missing, corrupt or primary dead)
+== spf-ten.zone master rc=1
+Dec 27 21:29:11 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-ten.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:11 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-ten.zone.zone' not loaded (file missing, corrupt or primary dead)
+== spf-two.zone 50 rc=1
+Dec 27 21:29:11 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-two.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:11 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-two.zone.zone' not loaded (file missing, corrupt or primary dead)
+== spf-two.zone 51 rc=1
+Dec 27 21:29:12 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-two.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:12 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-two.zone.zone' not loaded (file missing, corrupt or primary dead)
+== spf-two.zone 52 rc=1
+Dec 27 21:29:12 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-two.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:12 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-two.zone.zone' not loaded (file missing, corrupt or primary dead)
+== spf-two.zone master rc=1
+Dec 27 21:29:12 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-two.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:12 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-two.zone.zone' not loaded (file missing, corrupt or primary dead)
+== spf-word.zone 50 rc=1
+Dec 27 21:29:12 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-word.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:12 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-word.zone.zone' not loaded (file missing, corrupt or primary dead)
+== spf-word.zone 51 rc=1
+Dec 27 21:29:12 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-word.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:12 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-word.zone.zone' not loaded (file missing, corrupt or primary dead)
+== spf-word.zone 52 rc=1
+Dec 27 21:29:12 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-word.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:12 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-word.zone.zone' not loaded (file missing, corrupt or primary dead)
+== spf-word.zone master rc=1
+Dec 27 21:29:12 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-word.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:12 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/spf-word.zone.zone' not loaded (file missing, corrupt or primary dead)
+== srv-ip.zone 50 rc=1
+Dec 27 21:29:12 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/srv-ip.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:12 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/srv-ip.zone.zone' not loaded (file missing, corrupt or primary dead)
+== srv-ip.zone 51 rc=1
+Dec 27 21:29:12 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/srv-ip.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:12 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/srv-ip.zone.zone' not loaded (file missing, corrupt or primary dead)
+== srv-ip.zone 52 rc=1
+Dec 27 21:29:12 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/srv-ip.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:12 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/srv-ip.zone.zone' not loaded (file missing, corrupt or primary dead)
+== srv-ip.zone master rc=1
+Dec 27 21:29:12 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/srv-ip.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:12 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/srv-ip.zone.zone' not loaded (file missing, corrupt or primary dead)
+== ttl-two.zone 50 rc=1
+Dec 27 21:29:12 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ttl-two.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:12 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ttl-two.zone.zone' not loaded (file missing, corrupt or primary dead)
+== ttl-two.zone 51 rc=1
+Dec 27 21:29:12 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ttl-two.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:12 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ttl-two.zone.zone' not loaded (file missing, corrupt or primary dead)
+== ttl-two.zone 52 rc=1
+Dec 27 21:29:12 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ttl-two.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:12 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ttl-two.zone.zone' not loaded (file missing, corrupt or primary dead)
+== ttl-two.zone master rc=1
+Dec 27 21:29:13 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ttl-two.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:13 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/ttl-two.zone.zone' not loaded (file missing, corrupt or primary dead)
+== twice.zone 50 rc=1
+Dec 27 21:29:13 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/twice.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:13 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/twice.zone.zone' not loaded (file missing, corrupt or primary dead)
+== twice.zone 51 rc=1
+Dec 27 21:29:13 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/twice.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:13 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/twice.zone.zone' not loaded (file missing, corrupt or primary dead)
+== twice.zone 52 rc=1
+Dec 27 21:29:13 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/twice.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:13 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/twice.zone.zone' not loaded (file missing, corrupt or primary dead)
+== twice.zone master rc=1
+Dec 27 21:29:13 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/twice.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:13 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/twice.zone.zone' not loaded (file missing, corrupt or primary dead)
+== txt-255.zone 50 rc=1
+Dec 27 21:29:13 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/txt-255.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:13 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/txt-255.zone.zone' not loaded (file missing, corrupt or primary dead)
+== txt-255.zone 51 rc=1
+Dec 27 21:29:13 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/txt-255.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:13 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/txt-255.zone.zone' not loaded (file missing, corrupt or primary dead)
+== txt-255.zone 52 rc=1
+Dec 27 21:29:13 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/txt-255.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:13 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/txt-255.zone.zone' not loaded (file missing, corrupt or primary dead)
+== txt-255.zone master rc=1
+Dec 27 21:29:13 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/txt-255.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:13 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/txt-255.zone.zone' not loaded (file missing, corrupt or primary dead)
+== txt-semi.zone 50 rc=1
+Dec 27 21:29:13 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/txt-semi.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:13 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/txt-semi.zone.zone' not loaded (file missing, corrupt or primary dead)
+== txt-semi.zone 51 rc=1
+Dec 27 21:29:13 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/txt-semi.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:13 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/txt-semi.zone.zone' not loaded (file missing, corrupt or primary dead)
+== txt-semi.zone 52 rc=1
+Dec 27 21:29:13 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/txt-semi.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:13 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/txt-semi.zone.zone' not loaded (file missing, corrupt or primary dead)
+== txt-semi.zone master rc=1
+Dec 27 21:29:13 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/txt-semi.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:13 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/txt-semi.zone.zone' not loaded (file missing, corrupt or primary dead)
+== txt-space.zone 50 rc=1
+Dec 27 21:29:13 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/txt-space.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:13 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/txt-space.zone.zone' not loaded (file missing, corrupt or primary dead)
+== txt-space.zone 51 rc=1
+Dec 27 21:29:14 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/txt-space.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:14 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/txt-space.zone.zone' not loaded (file missing, corrupt or primary dead)
+== txt-space.zone 52 rc=1
+Dec 27 21:29:14 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/txt-space.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:14 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/txt-space.zone.zone' not loaded (file missing, corrupt or primary dead)
+== txt-space.zone master rc=1
+Dec 27 21:29:14 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/txt-space.zone.zone' not loaded (file missing, corrupt or primary dead)
+Dec 27 21:29:14 [bindbackend] Done parsing domains, 1 rejected, 1 new, 0 removed
+[Error] SOA lookup failed for zone 'example.com': Zone for 'example.com' in '/w/z//w/z/txt-space.zone.zone' not loaded (file missing, corrupt or primary dead)
