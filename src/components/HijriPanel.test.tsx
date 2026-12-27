@@ -73,8 +73,8 @@ it.each(Object.keys(words) as Language[])('has all words in %s and draws every s
 });
 
 it('draws a thin moon on the first night and a full one on the fifteenth', () => {
-  const [first, half, full, last] = [1, 7, 15, 29].map(
-    (day) => litPath(day).match(/^M0 -48A48 48 0 0 ([01]) 0 48A([\d.]+) 48 0 0 ([01]) 0 -48Z$/)!
+  const [first, half, full, last] = [1, 7, 15, 29].map((day) =>
+    litPath(day).match(/^M0 -48A48 48 0 0 ([01]) 0 48A([\d.]+) 48 0 0 ([01]) 0 -48Z$/)!
   );
   // Which side is lit, and whether the inner edge bends towards it or away from it
   expect([first[1], first[3]]).toEqual(['1', '0']);
