@@ -1,0 +1,14 @@
+tar: This does not look like a tar archive
+tar: Skipping to next header
+tar: Archive contains '\332\033%\245>{\332\n\020s\016R' where numeric off_t value expected
+tar: Exiting with failure status due to previous errors
+Praat.exe
+Error: Command “Save as PDF file:” not available for current selection.
+Script line 27 not performed or completed:
+« Save as PDF file: out$ + "/labels.pdf" »
+Script “D:\a\arabybot-python\arabybot-python\labels.praat” not completed.
+Praat: script command <<D:\a\arabybot-python\arabybot-python\labels.praat>> not completed.
+
+exit 127
+total 64
+-rw-r--r-- 1 runneradmin 197121 64184 Dec 27 23:44 labels.png
