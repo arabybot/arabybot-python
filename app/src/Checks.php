@@ -37,6 +37,8 @@ final class Checks
             $addresses = $this->addresses($host);
             if ($inStore) {
                 $groups['store'] = [...$groups['store'] ?? [], ...self::softer($this->store($host, $registered, $addresses, $hosts), $i > 0)];
+            } elseif (! $addresses['silent']) {
+                $groups['store'] = [self::apart($host, $addresses)];
             }
             $groups['certificate'] = [...$groups['certificate'] ?? [], ...self::softer($this->certificate($host, $registered, $addresses, $inStore), $i > 0)];
         }
@@ -86,6 +88,15 @@ final class Checks
         }
 
         return $found;
+    }
+
+    /** A name that somebody added by hand may belong to anything, so where it leads is told and never called a fault. */
+    private static function apart(string $name, array $at): array
+    {
+        $all = [...$at['a'], ...$at['aaaa']];
+        $away = array_filter($all, static fn (string $ip): bool => ! self::shopifys($ip));
+
+        return $all !== [] && $away === [] ? self::finding('store_too', 'ok', ['name' => $name]) : self::finding('store_apart', 'info', ['name' => $name]);
     }
 
     /** @return array{a: list<string>, aaaa: list<string>, cname: ?string, silent: bool} */

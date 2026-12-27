@@ -28,6 +28,12 @@ final class Name
         return preg_match("/^(?:$label\\.)+(?:[a-z]{2,63}|xn--[a-z0-9-]{2,59})$/", $ascii) ? $ascii : null;
     }
 
+    /** The name without "www.", which is how one domain is written on the list whichever way somebody typed it. */
+    public static function bare(string $name): string
+    {
+        return str_starts_with($name, 'www.') && substr_count($name, '.') > 1 ? substr($name, 4) : $name;
+    }
+
     /** The name with its own letters, for people to read. */
     public static function show(string $name): string
     {

@@ -15,6 +15,8 @@ return [
         'dns_silent' => ['Les serveurs de noms du domaine n’ont pas répondu', 'Ils seront interrogés à nouveau dans la journée. Si cela dure, contactez la société qui gère vos enregistrements DNS.'],
         'store_ok' => ['{name} mène à votre boutique', 'Toutes ses adresses appartiennent à Shopify.'],
         'store_front' => ['{name} atteint votre boutique par un autre service', 'Un service comme Cloudflare se trouve devant votre boutique et lui transmet les visiteurs. Cela fonctionne. Shopify conseille de faire pointer le domaine directement vers Shopify.'],
+        'store_too' => ['{name} mène à Shopify', 'Une fois connecté dans Paramètres, Domaines, il ouvre votre boutique.'],
+        'store_apart' => ['{name} ne pointe pas vers Shopify', 'Sa date de fin, son certificat et ses e-mails sont surveillés quand même. Pour qu’il ouvre votre boutique, connectez-le dans Paramètres, Domaines.'],
         'store_none' => ['{name} n’a pas d’adresse', 'Les visiteurs voient une erreur. Ajoutez ces enregistrements là où sont gérés vos DNS.'],
         'store_elsewhere' => ['{name} mène ailleurs', 'Il pointe vers {list}, qui n’est pas Shopify. Si votre vitrine est construite ailleurs, laissez-le ainsi. Sinon, mettez ces enregistrements là où sont gérés vos DNS.'],
         'store_mixed' => ['Certains visiteurs n’arrivent pas à votre boutique', '{name} pointe vers Shopify et aussi vers {list}. Supprimez les autres adresses et gardez ces enregistrements.'],
@@ -80,7 +82,7 @@ return [
         'record_type' => 'Type', 'record_name' => 'Nom', 'record_value' => 'Valeur', 'copy' => 'Copier', 'copied' => 'Copié', 'copy_failed' => 'Sélectionnez le texte et copiez-le',
         'date_label' => 'Date de fin', 'date_save' => 'Enregistrer la date', 'open_domains' => 'Ouvrir les paramètres des domaines', 'open_notifications' => 'Ouvrir les paramètres de l’expéditeur',
         'bad_name' => 'Écrivez un nom de domaine comme example.com', 'bad_email' => 'Écrivez une adresse e-mail comme vous@example.com', 'full' => 'Vous pouvez surveiller {most} domaines. Retirez-en un d’abord.', 'often' => 'Cela fait beaucoup de vérifications pour aujourd’hui. Les résultats seront actualisés demain.',
-        'failed' => 'Cela n’a pas fonctionné. Réessayez dans un instant.', 'help' => 'Aide', 'privacy' => 'Confidentialité', 'have' => 'Vous surveillez déjà ce nom.', 
+        'failed' => 'Cela n’a pas fonctionné. Réessayez dans un instant.', 'help' => 'Aide', 'privacy' => 'Confidentialité', 
     ],
     'letter' => [
         'alerts_page' => 'Les messages sur les domaines de {shop} arriveront à cette adresse.',

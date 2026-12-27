@@ -123,9 +123,13 @@ final class App
         if ($name === null || str_ends_with($name, '.myshopify.com')) {
             return self::json(['error' => 'bad_name']);
         }
-        if ($this->store->domain($shop, $name) !== null) {
-            return self::json(['error' => 'have']);
+        // The store's own name may be the one with "www.", and its report covers both.
+        foreach ($this->store->domains($shop) as $row) {
+            if (Name::bare($row['name']) === Name::bare($name)) {
+                return self::json($this->state($shop) + ['name' => $row['name']]);
+            }
         }
+        $name = Name::bare($name);
         if (! $this->store->add($shop, $name)) {
             return self::json(['error' => 'full']);
         }

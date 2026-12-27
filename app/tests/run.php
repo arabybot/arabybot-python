@@ -156,6 +156,7 @@ $is($codes($checks->look('shop.eg', false, null), 'registration'), ['no_date:inf
 $net->web['https://r.example/domain/co.uk'] = [200, json_encode(['objectClassName' => 'domain'])];
 $net->web['https://r.example/domain/shop.co.uk'] = $rdap($in(90));
 $is($checks->look('www.shop.co.uk', false, null)['registered'], 'shop.co.uk', 'the registered part, from the registry');
+$is([$codes($checks->look('shop.com', false, null), 'store'), $codes($checks->look('shop.eg', false, null), 'store')], [['store_too:ok'], ['store_apart:info']], 'where a name added by hand leads is told, and is no fault');
 $net->web['https://r.example/domain/shop.com'] = $rdap($in(200));
 
 // ---------------------------------------------------------------- every finding has its words
@@ -242,7 +243,17 @@ $is($data['domains'][0]['result'], null, 'not looked at yet');
 [$status, $data] = $call('look', ['name' => 'shop.com']);
 $is([$status, $data['domain']['result']['level'], count($data['domain']['result']['groups'])], [200, 'ok', 4], 'a look');
 $is($call('look', ['name' => 'stranger.com'])[0], 404, 'only names on the list');
-$is([$call('add', ['name' => 'no'])[1]['error'], $call('add', ['name' => 'shop.com'])[1]['error'], $call('add', ['name' => 'x.myshopify.com'])[1]['error']], ['bad_name', 'have', 'bad_name'], 'what cannot be added');
+$is([$call('add', ['name' => 'no'])[1]['error'], $call('add', ['name' => 'x.myshopify.com'])[1]['error']], ['bad_name', 'bad_name'], 'what cannot be added');
+[, $data] = $call('add', ['name' => 'https://www.shop.com/products']);
+$is([$data['name'], count($data['domains'])], ['shop.com', 1], 'a name on the list already, typed with www, is only opened');
+$is([$call('add', ['name' => 'www.two.com'])[1]['name'], $call('add', ['name' => 'two.com'])[1]['name'], $call('add', ['name' => 'www.co'])[1]['name'], $call('add', ['name' => 'blog.two.com'])[1]['name']], ['two.com', 'two.com', 'www.co', 'blog.two.com'], 'with and without www is one domain');
+$call('date', ['name' => 'two.com', 'date' => $in(40)]);
+[, $data] = $call('open', ['hosts' => ['www.two.com']]);
+$is(array_map(static fn (array $d): array => [$d['name'], $d['inStore'], $d['ownDate']], $data['domains']), [['www.two.com', true, $in(40)], ['blog.two.com', false, null], ['www.co', false, null]], 'the store takes over a name that was added by hand, with its date');
+$is($call('add', ['name' => 'two.com'])[1]['name'], 'www.two.com', "and typing it opens the store's own");
+$call('open', ['hosts' => ['shop.com']]);
+$call('drop', ['name' => 'www.co']);
+$call('drop', ['name' => 'blog.two.com']);
 $is($call('add', ['name' => 'https://Shop.EG/'])[1]['name'], 'shop.eg', 'adding a name');
 $is($call('date', ['name' => 'shop.eg', 'date' => '2027-02-31'])[1]['error'], 'bad_date', 'a day that does not exist');
 [, $data] = $call('date', ['name' => 'shop.eg', 'date' => $in(12)]);

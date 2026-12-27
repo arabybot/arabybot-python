@@ -16,6 +16,8 @@ return [
         'dns_silent' => ['The domain’s name servers did not answer', 'It is asked again later today. If this stays, ask the company that keeps your DNS records.'],
         'store_ok' => ['{name} leads to your store', 'All its addresses belong to Shopify.'],
         'store_front' => ['{name} reaches your store through another service', 'A service such as Cloudflare stands in front of your store and passes visitors on. That works. Shopify advises to point the domain at Shopify directly.'],
+        'store_too' => ['{name} leads to Shopify', 'Once it is connected in Settings, Domains, it opens your store.'],
+        'store_apart' => ['{name} does not point to Shopify', 'Its end date, certificate and email are watched all the same. To open your store with it, connect it in Settings, Domains.'],
         'store_none' => ['{name} has no address', 'Visitors who type it see an error. Add these records where your DNS records are kept.'],
         'store_elsewhere' => ['{name} leads somewhere else', 'It points to {list}, which is not Shopify. If your storefront is built elsewhere, leave it as it is. If not, set these records where your DNS records are kept.'],
         'store_mixed' => ['Some visitors do not reach your store', '{name} points to Shopify and to {list} as well. Remove the others and keep these records.'],
@@ -81,7 +83,7 @@ return [
         'record_type' => 'Type', 'record_name' => 'Name', 'record_value' => 'Value', 'copy' => 'Copy', 'copied' => 'Copied', 'copy_failed' => 'Select the text and copy it',
         'date_label' => 'End date', 'date_save' => 'Save date', 'open_domains' => 'Open domain settings', 'open_notifications' => 'Open sender email settings',
         'bad_name' => 'Write a domain name such as example.com', 'bad_email' => 'Write an email address such as you@example.com', 'full' => 'You can watch {most} domains. Remove one first.', 'often' => 'That was a lot of checks for today. Results are refreshed again tomorrow.',
-        'failed' => 'That did not work. Try again in a moment.', 'help' => 'Help', 'privacy' => 'Privacy', 'have' => 'You already watch this name.', 
+        'failed' => 'That did not work. Try again in a moment.', 'help' => 'Help', 'privacy' => 'Privacy', 
     ],
     'letter' => [
         'alerts_page' => 'Messages about the domains of {shop} will come to this address.',

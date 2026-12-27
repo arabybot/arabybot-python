@@ -91,6 +91,10 @@ final class Store
         $this->run('DELETE FROM domains WHERE shop = ? AND in_store = 1'.($names === [] ? '' : ' AND name NOT IN ('.implode(',', array_fill(0, count($names), '?')).')'), [$shop, ...$names]);
         foreach ($names as $name) {
             $this->run('INSERT INTO domains (shop, name, in_store, created) VALUES (?, ?, 1, ?) ON CONFLICT (shop, name) DO UPDATE SET in_store = 1', [$shop, $name, time()]);
+            // The same domain, added by hand before the store used it: one line is enough, and a date written there is kept.
+            $twin = [$shop, $name === Name::bare($name) ? 'www.'.$name : Name::bare($name)];
+            $this->run('UPDATE domains SET own_date = COALESCE(own_date, (SELECT own_date FROM domains WHERE shop = ? AND name = ? AND in_store = 0)) WHERE shop = ? AND name = ?', [...$twin, $shop, $name]);
+            $this->run('DELETE FROM domains WHERE shop = ? AND name = ? AND in_store = 0', $twin);
         }
         $this->db->commit();
     }

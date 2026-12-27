@@ -7,7 +7,7 @@ namespace ArabyHost\DomainWatch;
 /** Everything that leaves this server: DNS questions, the registries' answers, and one look at a site's front door. */
 class Net
 {
-    private const AGENT = 'ArabyHost-Domain-Watch/1.0 (+https://arabyhost.com/en/apps/shopify-domain-watch/)';
+    private const AGENT = 'ArabyHost-Domain-Watch/1.0 (+https://arabyhost.com/en/guides/shopify-domain-problems/)';
 
     /** @return list<array<string, mixed>>|null null when nobody answered */
     public function dns(string $name, int $type): ?array
