@@ -1,0 +1,81 @@
++ O=/home/runner/work/arabybot-python/arabybot-python/../out
++ R=/home/runner/work/arabybot-python/arabybot-python
++ git clone -q https://github.com/openobserve/openobserve-docs.git /tmp/d
++ cd /tmp/d
++ git checkout -q 8de5aa4
++ git config user.name x
++ git config user.email x@example.com
++ git am /home/runner/work/arabybot-python/arabybot-python/oo.patch
++ tail -1
+Applying: docs: add a WhatsApp guide for alert notifications
++ npm i -g pnpm@11.9.0
++ tail -1
+added 1 package in 751ms
++ pnpm install --frozen-lockfile
++ tail -3
+. postinstall: [MDX] generated files in 17.806337000000013ms
+. postinstall: Done
+Done in 4.2s using pnpm v11.9.0
++ pnpm check:seo
++ tail -5
+$ node scripts/check-seo.mjs
+SEO check passed for 547 pages.
++ echo 'seo 0'
+seo 0
++ tail -25
+  Generating static pages using 3 workers (274/550) 
+  Generating static pages using 3 workers (412/550) 
+✓ Generating static pages using 3 workers (550/550) in 14.6s
+  Finalizing page optimization ...
+
+Route (app)
+┌ ○ /_not-found
+├   /[[...slug]]
+│ ├ ● /architecture
+│ ├ ● /getting-started
+│ ├ ● /home-overview
+│ └ ● [+544 more paths]
+└ ○ /api/search.json
+
+
+○  (Static)  prerendered as static content
+●  (SSG)     prerendered as static HTML (uses generateStaticParams)
+
+$ node scripts/post-export.mjs && node scripts/check-links.mjs
+[post-export] sitemap.xml (547 urls), 13 redirect stubs, 547 markdown files verified, search.json.gz (52.8 MB -> 6.8 MB) -> out/
+check-links: 12106 links checked, no broken internal links.
+
+real	1m8.282s
+user	1m42.108s
+sys	0m10.465s
++ echo 'build 0'
+build 0
+++ find out -path '*whatsapp-alerts*' -name '*.html'
+++ head -1
++ F=out/user-guide/account-administration/management/whatsapp-alerts/index.html
++ echo out/user-guide/account-administration/management/whatsapp-alerts/index.html
+out/user-guide/account-administration/management/whatsapp-alerts/index.html
++ cp out/user-guide/account-administration/management/whatsapp-alerts/index.html /home/runner/work/arabybot-python/arabybot-python/../out/wa.html
++ python3 - out/user-guide/account-administration/management/whatsapp-alerts/index.html
+394896 ['<title>Send alerts to WhatsApp from OpenObserve'] ['<meta name="description" content="Send OpenObserve alerts to WhatsApp with a webhook destination and a raw payload template, through Meta&#x27;s WhatsApp Cloud API or a hosted provider."/>']
+<a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started" rel="noreferrer noopener" target="_blank">
+<a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview" rel="noreferrer noopener" target="_blank">
+<a href="https://arabybot.com" rel="noreferrer noopener" target="_blank">
++ npx -y playwright@1.61 install --with-deps chromium
++ tail -1
+Chrome Headless Shell 149.0.7827.55 (playwright chromium-headless-shell v1228) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1228
++ cd out
++ mkdir -p /tmp/w
++ ln -s /tmp/d/out /tmp/w/docs
++ cd /tmp/w
++ python3 -m http.server 8099
++ sleep 2
++ cat
++ mkdir -p /tmp/pw
++ cd /tmp/pw
++ npm i playwright@1.61
++ tail -1
+added 2 packages in 427ms
++ cp /tmp/s.mjs .
++ O=/home/runner/work/arabybot-python/arabybot-python/../out
++ node s.mjs
