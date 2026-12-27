@@ -14,8 +14,8 @@ import (
 	"github.com/grafana/grafana-plugin-sdk-go/backend"
 	"github.com/grafana/grafana-plugin-sdk-go/data"
 
-	"github.com/arabyhost/grafana-domain-expiry/pkg/certificate"
-	"github.com/arabyhost/grafana-domain-expiry/pkg/registry"
+	"gitlab.com/arabyhost/grafana-domain-expiry/pkg/certificate"
+	"gitlab.com/arabyhost/grafana-domain-expiry/pkg/registry"
 )
 
 func TestSplit(t *testing.T) {

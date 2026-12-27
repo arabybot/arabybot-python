@@ -20,8 +20,8 @@
     },
     "links": [
       { "name": "Documentation", "url": "https://arabyhost.com/grafana/" },
-      { "name": "Source code", "url": "https://github.com/arabyhost/grafana-domain-expiry" },
-      { "name": "Report a problem", "url": "https://github.com/arabyhost/grafana-domain-expiry/issues" }
+      { "name": "Source code", "url": "https://gitlab.com/arabyhost/grafana-domain-expiry" },
+      { "name": "Report a problem", "url": "https://gitlab.com/arabyhost/grafana-domain-expiry/-/issues" }
     ],
     "screenshots": [
       { "name": "Every domain and certificate with the days that are left", "path": "img/dashboard.png" },

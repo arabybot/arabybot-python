@@ -6,7 +6,7 @@ import (
 	"github.com/grafana/grafana-plugin-sdk-go/backend/datasource"
 	"github.com/grafana/grafana-plugin-sdk-go/backend/log"
 
-	"github.com/arabyhost/grafana-domain-expiry/pkg/plugin"
+	"gitlab.com/arabyhost/grafana-domain-expiry/pkg/plugin"
 )
 
 func main() {

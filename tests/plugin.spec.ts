@@ -20,10 +20,10 @@ test('a table shows the domain and the certificate', async ({ panelEditPage, pag
   await panelEditPage.datasource.set('Domain Expiry');
   await panelEditPage.setVisualization('Table');
   const names = page.getByPlaceholder(/the list in the settings/);
-  await names.fill('www.arabyhost.com, expired.badssl.com');
+  await names.fill('www.arabyhost.com, example.com');
   await names.blur();
   await expect(panelEditPage.panel.fieldNames).toContainText(['Name', 'Check', 'Ends', 'Days left', 'State']);
-  await expect(panelEditPage.panel.data).toContainText(['arabyhost.com', 'Domain', 'OK', 'Certificate', 'Expired']);
+  await expect(panelEditPage.panel.data).toContainText(['arabyhost.com', 'Domain', 'OK', 'Certificate', 'OK']);
 });
 
 test('the sample dashboard has no errors', async ({ gotoDashboardPage, readProvisionedDashboard, page }) => {

@@ -47,6 +47,17 @@ const (
 	maxAnswer   = 1 << 20
 )
 
+// unlisted are registries that answer over RDAP although IANA's list does not have them. As of December 2026.
+var unlisted = map[string]string{
+	"ac": identityDigital, "ag": identityDigital, "bz": identityDigital, "io": identityDigital, "lc": identityDigital,
+	"me": identityDigital, "mn": identityDigital, "pr": identityDigital, "sc": identityDigital, "sh": identityDigital,
+	"vc": identityDigital,
+	"co": "https://rdap.registry.co/co/",
+	"us": "https://rdap.nic.us/",
+}
+
+const identityDigital = "https://rdap.identitydigital.services/rdap/"
+
 // Client asks the registries.
 type Client struct {
 	List  string                                                             // address of IANA's list of RDAP servers
@@ -96,6 +107,9 @@ func (c *Client) look(ctx context.Context, name string) Answer {
 	}
 	ending := parts[len(parts)-1]
 	server, known := servers[ending]
+	if !known {
+		server, known = unlisted[ending]
+	}
 	if !known {
 		// Every ending has a line in the list or, if it is a country's, perhaps an old WHOIS. Any other does not exist.
 		if countryLike.MatchString(ending) {

@@ -36,9 +36,13 @@ func (r row) days(now time.Time) *float64 {
 	return &left
 }
 
+// Until version 12 Grafana reads an infinite first step from a data source as zero and paints whatever is below it green,
+// the days since a certificate has expired included. So the first step is a number that no date comes near.
+const longAgo = -1_000_000
+
 func thresholds() *data.ThresholdsConfig {
 	return &data.ThresholdsConfig{Mode: data.ThresholdsModeAbsolute, Steps: []data.Threshold{
-		data.NewThreshold(math.Inf(-1), "red", ""), data.NewThreshold(14, "orange", ""), data.NewThreshold(30, "green", ""),
+		data.NewThreshold(longAgo, "red", ""), data.NewThreshold(14, "orange", ""), data.NewThreshold(30, "green", ""),
 	}}
 }
 

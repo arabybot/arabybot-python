@@ -31,13 +31,25 @@ type Answer struct {
 	Issuer string
 }
 
-const patience = 12 * time.Second
+const (
+	patience = 9 * time.Second
+	pause    = 2 * time.Second // before the second and last try
+)
 
 var errPrivate = errors.New("this address is not on the public internet")
 
 // Look opens a TLS connection to host:port and reads the certificate. Internal addresses are refused unless allowed.
 func Look(ctx context.Context, host, port string, internal bool) Answer {
-	return look(ctx, host, port, internal, nil)
+	answer := look(ctx, host, port, internal, nil)
+	if answer.State != Silent {
+		return answer
+	}
+	select { // one lost packet is no reason for a gap in a dashboard
+	case <-ctx.Done():
+		return answer
+	case <-time.After(pause):
+		return look(ctx, host, port, internal, nil)
+	}
 }
 
 func look(ctx context.Context, host, port string, internal bool, roots *x509.CertPool) Answer {

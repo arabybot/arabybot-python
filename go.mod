@@ -1,8 +1,11 @@
-module github.com/arabyhost/grafana-domain-expiry
+module gitlab.com/arabyhost/grafana-domain-expiry
 
 go 1.27.3
 
-require github.com/grafana/grafana-plugin-sdk-go v0.303.3
+require (
+	github.com/grafana/grafana-plugin-sdk-go v0.303.3
+	golang.org/x/net v0.63.0
+)
 
 require (
 	github.com/BurntSushi/toml v1.6.0 // indirect
@@ -73,7 +76,6 @@ require (
 	go.opentelemetry.io/otel/trace v1.48.0 // indirect
 	go.opentelemetry.io/proto/otlp v1.11.1 // indirect
 	golang.org/x/exp v0.0.0-20261113113407-e3970619a1a4 // indirect
-	golang.org/x/net v0.63.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
 	golang.org/x/text v0.44.0 // indirect
