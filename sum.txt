@@ -1,0 +1,16 @@
+grep: /tmp/x: No such file or directory
+000 http://www.dirvish.com/ |  <- http://www.dirvish.com/
+000 https://dirvish.org/ |  <- https://dirvish.org/
+000 http://dslab.lzu.edu.cn:8080/members/wangbj/wangbaojun/howtos/rsync-mirror-HOWTO/ |  <- http://dslab.lzu.edu.cn:8080/members/wangbj/wangbaojun/howtos/rsync-mirror-HOWTO/
+000 http://rsyncbackup.erlang.no/ |  <- http://rsyncbackup.erlang.no/
+000 http://thefinleys.com/SystemImager/ |  <- http://thefinleys.com/SystemImager/
+000 http://www.kolosy.com/wordpress/?p=8 |  <- http://www.kolosy.com/wordpress/?p=8
+404 http://dozzie.jarowit.net/trac/wiki/RsyncSSL | <title>404 Not Found <- http://dozzie.jarowit.net/trac/wiki/RsyncSSL
+404 http://archive.macosxlabs.org/rsyncx/rsyncx.html | <title>404 Not Found <- http://archive.macosxlabs.org/rsyncx/rsyncx.html
+404 http://hacks.dlux.hu/drsync/ | <title>Error 404 (Not Found)!!1 <- http://hacks.dlux.hu/drsync/
+000 http://www.kepreon.com/~matt/myrsync/index.html |  <- http://www.kepreon.com/~matt/myrsync/index.html
+301 https://www.designsolution.co.uk:443/resources/rsync/ |  <- http://www.designsolution.co.uk/resources/rsync/
+000 http://darwinsource.opendarwin.org/10.4/rsync-20 |  <- http://darwinsource.opendarwin.org/10.4/rsync-20
+000 http://www.netbits.us/docs/stunnel_rsync.html |  <- http://www.netbits.us/docs/stunnel_rsync.html
+000 ftp://riemann.iam.uni-bonn.de/pub/users/roessler/cvslock/ |  <- ftp://riemann.iam.uni-bonn.de/pub/users/roessler/cvslock/
+403 https://sourceforge.net/directory/development/development/ |  <- http://freshmeat.net/projects/unison/
