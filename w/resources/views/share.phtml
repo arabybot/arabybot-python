@@ -1,0 +1,21 @@
+<?php
+
+declare(strict_types=1);
+
+use Fisharebest\Webtrees\I18N;
+
+/**
+ * @var bool   $public
+ * @var string $url
+ */
+
+?>
+<div class="mb-3">
+    <a class="btn btn-success" href="<?= e($url) ?>" target="_blank" rel="noopener noreferrer">
+        <?= I18N::translate('Send on WhatsApp') ?>
+    </a>
+
+    <?php if (!$public) : ?>
+        <div class="form-text"><?= I18N::translate('This page is private, so the message holds only its address. People need an account on this site to open it.') ?></div>
+    <?php endif ?>
+</div>

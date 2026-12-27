@@ -1,0 +1,63 @@
+<?php
+
+declare(strict_types=1);
+
+use ArabyHost\Webtrees\Nasab\Lineage;
+use Fisharebest\Webtrees\I18N;
+
+/**
+ * @var string                                                   $id
+ * @var list<string>                                             $joins
+ * @var string                                                   $line
+ * @var list<array{name:string,sex:string,url:string}>           $people
+ * @var string                                                   $surname
+ */
+
+?>
+<div id="<?= e($id) ?>">
+    <p class="fs-5 mb-2" dir="<?= Lineage::isArabic($line) ? 'rtl' : 'ltr' ?>">
+        <?php foreach ($people as $place => $person) : ?>
+            <?= $place === 0 ? '' : e($joins[$place - 1]) ?>
+            <?php if ($place === 0) : ?>
+                <strong><?= e($person['name']) ?></strong>
+            <?php else : ?>
+                <a href="<?= e($person['url']) ?>"><?= e($person['name']) ?></a>
+            <?php endif ?>
+        <?php endforeach ?>
+        <?= e($surname) ?>
+    </p>
+
+    <button class="btn btn-sm btn-outline-primary" type="button" data-nasab="<?= e($line) ?>">
+        <?= view('icons/copy') ?>
+        <span data-nasab-label><?= I18N::translate('Copy') ?></span>
+    </button>
+</div>
+
+<script>
+(function () {
+    const box = document.getElementById(<?= json_encode($id, JSON_THROW_ON_ERROR) ?>);
+    const button = box.querySelector('button');
+    const panel = box.closest('.accordion-collapse');
+
+    button.addEventListener('click', function () {
+        navigator.clipboard.writeText(button.dataset.nasab).then(function () {
+            button.querySelector('[data-nasab-label]').textContent = <?= json_encode(I18N::translate('Copied'), JSON_THROW_ON_ERROR) ?>;
+        });
+    });
+
+    // Browsers give the clipboard to https sites only.
+    button.hidden = !navigator.clipboard;
+
+    // webtrees opens one sidebar when the page loads. Open this one too, without closing that one.
+    if (panel) {
+        const header = document.querySelector('[data-bs-target="#' + panel.id + '"]');
+
+        panel.classList.add('show');
+
+        if (header) {
+            header.classList.remove('collapsed');
+            header.setAttribute('aria-expanded', 'true');
+        }
+    }
+}());
+</script>

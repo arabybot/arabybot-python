@@ -1,0 +1,10 @@
+<?php
+
+declare(strict_types=1);
+
+use Fisharebest\Webtrees\I18N;
+
+/** @var string $number */
+
+?>
+<a class="text-nowrap ms-2" href="https://wa.me/<?= e($number) ?>" target="_blank" rel="noopener noreferrer nofollow" aria-label="<?= e(I18N::translate('Open a WhatsApp chat with %s', '+' . $number)) ?>"><?= I18N::translate('WhatsApp') ?></a>

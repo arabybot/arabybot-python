@@ -1,0 +1,21 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: A zip that unpacks to one folder for modules_v4
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "v$(cat latest-version.txt)" = "$GITHUB_REF_NAME"
+          mkdir -p out/webtrees-nasab
+          cp -r module.php src resources latest-version.txt LICENSE README.md out/webtrees-nasab/
+          (cd out && zip -qr ../webtrees-nasab.zip webtrees-nasab)
+          printf '%s\n' 'Unpack webtrees-nasab.zip into the folder modules_v4 of webtrees 2.2.' '' 'How to install it: https://arabyhost.com/en/hosting/webtrees/' > notes.md
+          gh release create "$GITHUB_REF_NAME" webtrees-nasab.zip --verify-tag --title "$GITHUB_REF_NAME" --notes-file notes.md

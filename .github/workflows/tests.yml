@@ -1,0 +1,41 @@
+name: webtrees modules
+on: {push: {branches: [infra-wtm]}}
+permissions: {contents: write}
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {webtrees: 2.2.0, php: '8.3'}
+          - {webtrees: 2.2.6, php: '8.3'}
+          - {webtrees: latest, php: '8.4'}
+          - {webtrees: latest, php: '8.5'}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: {php-version: '${{ matrix.php }}', extensions: 'intl, gd, sqlite3, pdo_sqlite'}
+      - env: {GH_TOKEN: '${{ github.token }}', WANTED: '${{ matrix.webtrees }}'}
+        run: |
+          mkdir -p out; F="out/${{ matrix.webtrees }}-${{ matrix.php }}"
+          if [ "$WANTED" = latest ]; then WANTED=$(gh release view --repo fisharebest/webtrees --json tagName --jq .tagName); fi
+          curl -fsSL -o webtrees.zip "https://github.com/fisharebest/webtrees/releases/download/$WANTED/webtrees-$WANTED.zip"
+          for m in w n; do
+            { echo "webtrees $WANTED"; (cd $m && find . -name '*.php' -o -name '*.phtml' | xargs -n1 php -l | grep -v '^No syntax'; php tests/run.php); echo "exit $?"
+              rm -rf t; mkdir t; unzip -q webtrees.zip -d t; bash $m/tests/site.sh t/webtrees; echo "exit $?"; } > "$F-latest-$m.txt" 2>&1 || true
+          done
+      - uses: actions/upload-artifact@v4
+        with: {name: 'o-${{ matrix.webtrees }}-${{ matrix.php }}', path: out}
+  report:
+    needs: check
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: all, merge-multiple: true}
+      - run: |
+          cd all; printf %s "$GITHUB_SHA" > sha; for f in *-latest-*.txt; do echo "== $f"; grep -E "^(webtrees|WRONG|ok|exit|[0-9]+ checks)|PHP |rror" "$f" | sed -E 's/^ok .*/ok/' | uniq -c | head -30; done > sum.txt
+          git init -q -b infra-wtm-report; git add -A -f; git -c user.name=t -c user.email=t@example.com commit -q -m "$GITHUB_SHA"; git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" infra-wtm-report

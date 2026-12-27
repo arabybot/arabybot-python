@@ -1,0 +1,56 @@
+<?php
+
+declare(strict_types=1);
+
+use Fisharebest\Webtrees\Http\RequestHandlers\ControlPanel;
+use Fisharebest\Webtrees\Http\RequestHandlers\ModulesAllPage;
+use Fisharebest\Webtrees\I18N;
+
+/**
+ * @var array<int,string>    $choices
+ * @var string               $fathers
+ * @var string               $spelling
+ * @var array<string,string> $spellings
+ * @var bool                 $surname
+ * @var string               $title
+ */
+
+?>
+
+<?= view('components/breadcrumbs', ['links' => [route(ControlPanel::class) => I18N::translate('Control panel'), route(ModulesAllPage::class) => I18N::translate('Modules'), $title]]) ?>
+
+<h1><?= $title ?></h1>
+
+<form method="post">
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label" for="fathers"><?= I18N::translate('How many fathers to name') ?></label>
+        <div class="col-sm-9">
+            <?= view('components/select', ['name' => 'fathers', 'selected' => $fathers, 'options' => $choices]) ?>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label class="col-sm-3 col-form-label" for="spelling"><?= I18N::translate('“Son of” and “daughter of” in Latin letters') ?></label>
+        <div class="col-sm-9">
+            <?= view('components/select', ['name' => 'spelling', 'selected' => $spelling, 'options' => $spellings]) ?>
+            <div class="form-text"><?= I18N::translate('Names in Arabic letters always get بن and بنت.') ?></div>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="offset-sm-3 col-sm-9">
+            <?= view('components/checkbox', ['label' => I18N::translate('End with the family or tribe name'), 'name' => 'surname', 'checked' => $surname]) ?>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="offset-sm-3 col-sm-9">
+            <button type="submit" class="btn btn-primary">
+                <?= view('icons/save') ?>
+                <?= I18N::translate('save') ?>
+            </button>
+        </div>
+    </div>
+
+    <?= csrf_field() ?>
+</form>

@@ -1,0 +1,39 @@
+name: Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 5 * * 3"
+permissions:
+  contents: read
+jobs:
+  site:
+    name: webtrees ${{ matrix.webtrees }}, PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { webtrees: 2.2.6, php: "8.3" }
+          - { webtrees: latest, php: "8.4" }
+          - { webtrees: latest, php: "8.5" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: intl, gd, sqlite3, pdo_sqlite
+      - run: find . -name '*.php' -o -name '*.phtml' | xargs -n1 php -l
+      - run: php tests/run.php
+      - name: A real webtrees, a visitor and the owner
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WANTED: ${{ matrix.webtrees }}
+        run: |
+          if [ "$WANTED" = latest ]; then WANTED=$(gh release view --repo fisharebest/webtrees --json tagName --jq .tagName); fi
+          echo "webtrees $WANTED"
+          curl -fsSL -o webtrees.zip "https://github.com/fisharebest/webtrees/releases/download/$WANTED/webtrees-$WANTED.zip"
+          unzip -q webtrees.zip -d "$RUNNER_TEMP"
+          bash tests/site.sh "$RUNNER_TEMP/webtrees"
