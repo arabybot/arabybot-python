@@ -1,0 +1,130 @@
+Unable to find image 'internetsystemsconsortium/bind9:9.20' locally
+9.20: Pulling from internetsystemsconsortium/bind9
+cf5e9641f437: Pulling fs layer
+12efac25022d: Pulling fs layer
+f4444edcb130: Pulling fs layer
+b5cb0b2525dc: Pulling fs layer
+471a23734555: Pulling fs layer
+6fb418b62f23: Pulling fs layer
+6b7e796e9ef3: Pulling fs layer
+10a73c3833db: Pulling fs layer
+1e7ae86a6276: Pulling fs layer
+630a0ea06eb1: Pulling fs layer
+12398f120669: Pulling fs layer
+26bf32f5fa0d: Pulling fs layer
+10a73c3833db: Download complete
+cf5e9641f437: Download complete
+12efac25022d: Download complete
+f4444edcb130: Download complete
+12398f120669: Download complete
+26bf32f5fa0d: Download complete
+b5cb0b2525dc: Download complete
+471a23734555: Download complete
+6fb418b62f23: Download complete
+471a23734555: Pull complete
+1e7ae86a6276: Download complete
+630a0ea06eb1: Download complete
+6b7e796e9ef3: Download complete
+6b7e796e9ef3: Pull complete
+1e7ae86a6276: Pull complete
+12efac25022d: Pull complete
+26bf32f5fa0d: Pull complete
+630a0ea06eb1: Pull complete
+10a73c3833db: Pull complete
+cf5e9641f437: Pull complete
+f4444edcb130: Pull complete
+12398f120669: Pull complete
+b5cb0b2525dc: Pull complete
+6fb418b62f23: Pull complete
+Digest: sha256:1b79cac9c1f83c459a0171dd62130f2b195807afa192e9b4287cb67f07b84aed
+Status: Downloaded newer image for internetsystemsconsortium/bind9:9.20
+7e704a3ba96bb9ff381125693bffc3f93dd2d68c81087838c9f8bbe64d64dabb
+Unable to find image 'cznic/knot:latest' locally
+latest: Pulling from cznic/knot
+69da842f389c: Pulling fs layer
+3597049b726e: Pulling fs layer
+efff0f5a1152: Pulling fs layer
+f66ee24e6d1b: Pulling fs layer
+ff215f433d6d: Pulling fs layer
+94d8da6a9df2: Pulling fs layer
+40748add9f4f: Pulling fs layer
+2965db29cb42: Pulling fs layer
+4240be689a94: Pulling fs layer
+f48acbb72bd6: Pulling fs layer
+69da842f389c: Download complete
+f48acbb72bd6: Download complete
+94d8da6a9df2: Download complete
+2965db29cb42: Download complete
+f66ee24e6d1b: Download complete
+ff215f433d6d: Download complete
+b13311678649: Download complete
+3597049b726e: Download complete
+efff0f5a1152: Download complete
+4240be689a94: Download complete
+40748add9f4f: Download complete
+40748add9f4f: Pull complete
+3597049b726e: Pull complete
+f48acbb72bd6: Pull complete
+94d8da6a9df2: Pull complete
+f66ee24e6d1b: Pull complete
+efff0f5a1152: Pull complete
+69da842f389c: Pull complete
+2965db29cb42: Pull complete
+ff215f433d6d: Pull complete
+4240be689a94: Pull complete
+Digest: sha256:6cba878086fbf555ab19cfd3eed4991caf2521373c23fee495e33550e7ffb775
+Status: Downloaded newer image for cznic/knot:latest
+25c81c012f6f82788a362f6be65f6857aa4682437c8be85f7ce45d28cc20dfef
+## -m fail mx-ip
+dns_rdata_fromtext: /w/z/mx-ip.zone:11: near '192.0.2.20': MX is an address
+zone example.com/IN: loading from master file /w/z/mx-ip.zone failed: MX is an address
+zone example.com/IN: not loaded due to errors.
+exit 1
+## -M fail mx-cname
+zone example.com/IN: example.com/MX 'mx2.example.com' is a CNAME (illegal)
+zone example.com/IN: not loaded due to errors.
+exit 1
+## -k fail host-under
+/w/z/host-under.zone:16: my_app.example.com: bad owner name (check-names)
+zone example.com/IN: loading from master file /w/z/host-under.zone failed: bad owner name (check-names)
+zone example.com/IN: not loaded due to errors.
+exit 1
+## -k fail idn
+/w/z/idn.zone:16: \217\133\216\170\216\172\216\177.example.com: bad owner name (check-names)
+zone example.com/IN: loading from master file /w/z/idn.zone failed: bad owner name (check-names)
+zone example.com/IN: not loaded due to errors.
+exit 1
+## -S fail srv-ip
+zone example.com/IN: _sip._tcp.example.com/SRV '192.0.2.20.example.com' has no address records (A or AAAA)
+zone example.com/IN: loaded serial 2026122701
+OK
+exit 0
+## -m fail -M fail -k fail mx-dot
+zone example.com/IN: example.com/MX 'mail.example.com.example.com' has no address records (A or AAAA)
+zone example.com/IN: not loaded due to errors.
+exit 1
+## -m fail -M fail -k fail mx-none
+zone example.com/IN: example.com/MX 'mx9.example.com' has no address records (A or AAAA)
+zone example.com/IN: not loaded due to errors.
+exit 1
+## -m fail -M fail -k fail txt-semi
+zone example.com/IN: loaded serial 2026122701
+OK
+exit 0
+## -m fail -M fail -k fail ok
+zone example.com/IN: loaded serial 2026122701
+OK
+exit 0
+## knot 255
+long.example.com.   	3600	TXT	"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+## bind semi
+zone example.com/IN: loaded serial 2026122701
+OK
+_dmarc.example.com.			      3600 IN TXT	"v=DMARC1"
+zone example.com/IN: loaded serial 2026122701
+OK
+example.com.				      3600 IN TXT	"v=spf1" "mx" "-all"
+zone example.com/IN: example.com/MX 'mail.example.com.example.com' has no address records (A or AAAA)
+zone example.com/IN: loaded serial 2026122701
+OK
+example.com.				      3600 IN MX	10 mail.example.com.example.com.
