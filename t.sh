@@ -1,0 +1,4 @@
+mkdir -p ../out/s; openssl genrsa -out k.pem 2048 2>/dev/null; openssl rsa -in k.pem -pubout -outform DER 2>/dev/null | base64 -w0 > key.txt; python3 gen.py; ls | head -60 | tr '\n' ' '
+for v in 50 51 52 master; do docker run -d --name p$v --user 0 -v "$PWD:/w" --entrypoint sleep powerdns/pdns-auth-$v:latest 3600 2>&1 | tail -1 | cut -c1-20; docker exec p$v pdnsutil --version; done
+Z=$(ls -d *zones* 2>/dev/null | head -1); echo "folder $Z"; F=$(find . -name '*.zone' | sort)
+for f in $F; do printf '%s' "$(basename $f)"; for v in 50 51 52 master; do o=$(docker exec p$v sh /w/pd.sh /w/${f#./} 2>&1); c=$?; echo "== $(basename $f) $v rc=$c" >> ../out/s/all.txt; echo "$o" >> ../out/s/all.txt; e=$(echo "$o" | grep -c '\[Error\]'); w=$(echo "$o" | grep -c '\[Warning\]'); printf ' | %s:rc%s e%s w%s' $v $c $e $w; done; echo; done; true
