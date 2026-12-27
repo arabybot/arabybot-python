@@ -1,0 +1,93 @@
+ProductName:		macOS
+ProductVersion:		26.7.3
+BuildVersion:		25G342
+   File System Personality:   APFS
+== saved by an app (Foundation)
+  split  آراء.txt 0627 0653 0631 0627 0621
+  split  أسعار.pdf 0627 0654 0633 0639 0627 0631
+  split  إعلان.jpg 0627 0655 0639 0644 0627 0646
+  split  رئيسي.html 0631 064A 0654 064A 0633 064A
+  same   فاتورة.pdf 0641 0627 062A 0648 0631 0629
+  same   مرحبا.txt 0645 0631 062D 0628 0627
+  split  مؤسسة.png 0645 0648 0654 0633 0633 0629
+== typed in the shell
+  NFC    آراء.txt 0622 0631 0627 0621
+  NFC    أسعار.pdf 0623 0633 0639 0627 0631
+  NFC    إعلان.jpg 0625 0639 0644 0627 0646
+  NFC    رئيسي.html 0631 0626 064A 0633 064A
+  same   فاتورة.pdf 0641 0627 062A 0648 0631 0629
+  NFC    مؤسسة.png 0645 0624 0633 0633 0629
+  same   مرحبا.txt 0645 0631 062D 0628 0627
+== renamed or created by Finder
+folder أسعار of folder finder of folder a of folder tmp of item private of startup disk
+folder مؤسسة of folder finder of folder a of folder tmp of item private of startup disk
+folder فاتورة of folder finder of folder a of folder tmp of item private of startup disk
+   split مؤسسة
+   split أسعار
+   NFC فاتورة
+== a textedit-like save through NSDocument is the same call as Foundation
+== zip made by Finder's Compress (ditto -c -k --sequesterRsrc --keepParent)
+   finder NO utf8 flag NFC ╪º┘ô╪▒╪º╪í.txt
+   finder NO utf8 flag NFC ┘ü╪º╪¬┘ê╪▒╪⌐.pdf
+   finder NO utf8 flag NFC ┘à╪▒╪¡╪¿╪º.txt
+   finder NO utf8 flag NFC ┘à┘ê┘ö╪│╪│╪⌐.png
+   finder NO utf8 flag NFC ╪º┘ò╪╣┘ä╪º┘å.jpg
+   finder NO utf8 flag NFC ╪▒┘è┘ö┘è╪│┘è.html
+   finder NO utf8 flag NFC ╪º┘ö╪│╪╣╪º╪▒.pdf
+   zip NO utf8 flag NFC ╪º┘ô╪▒╪º╪í.txt
+   zip NO utf8 flag NFC ┘ü╪º╪¬┘ê╪▒╪⌐.pdf
+   zip NO utf8 flag NFC ┘à╪▒╪¡╪¿╪º.txt
+   zip NO utf8 flag NFC ┘à┘ê┘ö╪│╪│╪⌐.png
+   zip NO utf8 flag NFC ╪º┘ò╪╣┘ä╪º┘å.jpg
+   zip NO utf8 flag NFC ╪▒┘è┘ö┘è╪│┘è.html
+   zip NO utf8 flag NFC ╪º┘ö╪│╪╣╪º╪▒.pdf
+== rsync that macOS ships
+/usr/bin/rsync
+openrsync: protocol version 29
+rsync version 2.6.9 compatible
+plain
+  split  آراء.txt 0627 0653 0631 0627 0621
+  split  أسعار.pdf 0627 0654 0633 0639 0627 0631
+  split  إعلان.jpg 0627 0655 0639 0644 0627 0646
+  split  رئيسي.html 0631 064A 0654 064A 0633 064A
+  same   فاتورة.pdf 0641 0627 062A 0648 0631 0629
+  same   مرحبا.txt 0645 0631 062D 0628 0627
+  split  مؤسسة.png 0645 0648 0654 0633 0633 0629
+with --iconv
+rsync: unrecognized option `--iconv=utf-8-mac,utf-8'
+usage: rsync [-0468BCDEFHIKLOPRSTWVabcdghiklnopqrtuvxyz] [-e program]
+	[-f filter] [--8-bit-output] [--address=sourceaddr] [--append]
+	[--backup-dir=dir] [--bwlimit=limit] [--cache | --no-cache]
+== Homebrew rsync
+[34m==>[0m [1mPouring rsync--3.5.2.arm64_tahoe.bottle.tar.gz[0m
+🍺  /opt/homebrew/Cellar/rsync/3.5.2: 14 files, 1.3MB
+rsync  version 3.5.2  protocol version 33
+    xattrs, optional secluded-args, iconv, no prealloc, stop-at, crtimes, IDN
+  NFC    آراء.txt 0622 0631 0627 0621
+  NFC    أسعار.pdf 0623 0633 0639 0627 0631
+  NFC    إعلان.jpg 0625 0639 0644 0627 0646
+  NFC    رئيسي.html 0631 0626 064A 0633 064A
+  same   فاتورة.pdf 0641 0627 062A 0648 0631 0629
+  NFC    مؤسسة.png 0645 0624 0633 0633 0629
+  same   مرحبا.txt 0645 0631 062D 0628 0627
+== the other way, server to Mac
+  NFC    آراء.txt 0622 0631 0627 0621
+  NFC    أسعار.pdf 0623 0633 0639 0627 0631
+  NFC    إعلان.jpg 0625 0639 0644 0627 0646
+== git
+true
+   NFC آراء.txt
+   NFC أسعار.pdf
+   NFC إعلان.jpg
+   NFC رئيسي.html
+   NFC فاتورة.pdf
+   NFC مؤسسة.png
+   NFC مرحبا.txt
+== scp and sftp keep the bytes
+   tar split آراء.txt
+   tar NFC فاتورة.pdf
+   tar NFC مرحبا.txt
+   tar split مؤسسة.png
+   tar split إعلان.jpg
+   tar split رئيسي.html
+   tar split أسعار.pdf
