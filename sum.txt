@@ -1,0 +1,49 @@
+431116 Amiri.ttf
+307592 Noto.ttf
+235924 Plex.ttf
+-- pillow_rtl
+-- opencv_rle
+-- opencv_rli
+-- opencv_rlm
+-- opencvt
+-- plotly_rle
+-- plotly_rli
+-- plotly_rlm
+-- altair
+6.4.0 1.9.0.post1
+-- altair_dir
+6.4.0 1.9.0.post1
+-- altair_rle
+6.4.0 1.9.0.post1
+-- fpdf2
+-- fpdf2_rtl
+-- xhtml2pdf_ar
+-- skia_shaper
+    import skia; print([x for x in dir(skia) if 'hap' in x or 'aragraph' in x][:12])
+    ^^^^^^^^^^^
+ImportError: libEGL.so.1: cannot open shared object file: No such file or directory
+-- pangocairo
+-- recipe_pillow
+-- recipe_pygame
+pygame-ce 2.5.9 (SDL 2.32.10, Python 3.14.4)
+-- recipe_borb
+        )
+    )
+StopIteration
+-- sharp_rtl
+-- canvas_rtl
+-- napi-canvas_rtl
+-- skia-canvas_rtl
+-- resvg_rtl
+-- resvg_rle
+-- satori_rtl
+-- satori_rle
+-- pdfkit_rle
+-- pdfkit_rtla
+-- jspdf_r2l
+-- jspdf_inrtl
+-- pdfmake_rtl
+-- pdfmake_dir
+-- react-pdf_rtl
+-- pdf-lib_wrap
+altair.png altair_dir.png altair_rle.png canvas_rtl.png fpdf2.pdf fpdf2.png fpdf2_rtl.pdf fpdf2_rtl.png jspdf_inrtl.pdf jspdf_inrtl.png jspdf_r2l.pdf jspdf_r2l.png napi-canvas_rtl.png opencv_rle.png opencv_rli.png opencv_rlm.png opencvt.png pangocairo.png pdf-lib_wrap.pdf pdf-lib_wrap.png pdfkit_rle.pdf pdfkit_rle.png pdfkit_rtla.pdf pdfkit_rtla.png pdfmake_dir.pdf pdfmake_dir.png pdfmake_rtl.pdf pdfmake_rtl.png pillow_rtl.png plotly_rle.png plotly_rli.png plotly_rlm.png react-pdf_rtl.pdf react-pdf_rtl.png recipe_pillow.png recipe_pygame.png resvg_rle.png resvg_rtl.png satori_rle.png satori_rtl.png sharp_rtl.png skia-canvas_rtl.png xhtml2pdf_ar.pdf xhtml2pdf_ar.png 
