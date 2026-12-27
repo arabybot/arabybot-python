@@ -1,0 +1,3 @@
+. ./common.sh; npm init -y >/dev/null; npm i --no-audit --no-fund satori @resvg/resvg-js >/dev/null 2>&1; node s.mjs 2>&1 | tail -3
+printf '%s' "<!DOCTYPE html><meta charset=utf-8><body style='margin:0;background:#fff'><canvas id=a width=1000 height=110></canvas><script>document.fonts.load('44px Amiri').then(()=>{const x=a.getContext('2d');x.font='44px Amiri';x.direction='rtl';x.textAlign='right';x.fillText('$T',980,70)})</script>" > c.html
+google-chrome --headless=new --no-sandbox --hide-scrollbars --window-size=1000,200 --screenshot=$O/s/chrome_canvas_rtl.png file://$PWD/c.html >/dev/null 2>&1; ls $O/s; true
