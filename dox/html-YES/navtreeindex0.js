@@ -1,0 +1,21 @@
+var NAVTREEINDEX0 =
+{
+"annotated.html":[1,0],
+"classInvoice.html":[1,0,0],
+"classInvoice.html#a79ed080c11b84df94fccc77c3a953fa1":[1,0,0,1],
+"classInvoice.html#aa2f76497652f9f1b898018055fc10aac":[1,0,0,0],
+"classTaxInvoice.html":[1,0,1],
+"classTaxInvoice.html#ad2f54bf9671c5a39df50257630dca6ed":[1,0,1,0],
+"classes.html":[1,1],
+"dir_68267d1309a1af8e8297ef4c3efbcdba.html":[2,0,0],
+"files.html":[2,0],
+"functions.html":[1,3,0],
+"functions_func.html":[1,3,1],
+"functions_vars.html":[1,3,2],
+"hierarchy.html":[1,2],
+"index.html":[],
+"index.html#use":[0],
+"invoice_8h.html":[2,0,0,0],
+"invoice_8h_source.html":[2,0,0,0],
+"pages.html":[]
+};

@@ -1,0 +1,39 @@
+gnuplot 6.0 patchlevel 2
+54
+https://github.com/doxygen/doxygen/releases/tag/Release_1_18_0
+1.18.0 (8e760943e5d9581a444cf327f43a0b4d20d29482)
+warning: The selected output language "arabic" has not been updated
+since release 1.4.6.  As a result some sentences may appear in English.
+
+warning: The selected output language "arabic" has not been updated
+since release 1.4.6.  As a result some sentences may appear in English.
+
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ar-EG">
+2
+html-YES/doxygen.css:470:p.startli, p.startdd {
+html-YES/doxygen.css:748:	direction: ltr;
+html-YES/tabs.css:11:    direction: ltr;
+html-YES/tabs.css:20:.sm-rtl,.sm-rtl li,.sm-rtl ul {
+html-YES/tabs.css:21:    direction: rtl;
+html-YES/tabs.css:273:.sm-dox.sm-rtl li {
+html-YES/tabs.css:277:.sm-dox ul li,.sm-dox.sm-rtl ul li,.sm-dox.sm-vertical li {
+html-YES/tabs.css:415:.sm-dox.sm-rtl a.has-submenu {
+html-YES/tabs.css:420:.sm-dox.sm-rtl a span.sub-arrow {
+html-YES/tabs.css:425:.sm-dox.sm-rtl.sm-vertical a.has-submenu,.sm-dox.sm-vertical a,.sm-dox.sm-vertical ul a {
+html-YES/tabs.css:429:.sm-dox.sm-rtl ul a span.sub-arrow,.sm-dox.sm-rtl.sm-vertical a span.sub-arrow {
+html-YES/tabs.css:436:.sm-dox.sm-rtl>li>ul:before {
+html-YES/tabs.css:441:.sm-dox.sm-rtl>li>ul:after {
+html-YES/tabs.css:446:.sm-dox.sm-rtl ul a.has-submenu {
+# Difference with default Doxyfile 1.18.0 (8e760943e5d9581a444cf327f43a0b4d20d29482)
+PROJECT_NAME           = "مكتبة الفواتير"
+PROJECT_BRIEF          = "حساب الفواتير والضريبة"
+# The OUTPUT_LANGUAGE tag is used to specify the language in which all
+# information to generate all constant output in the proper language.
+OUTPUT_LANGUAGE        = English
+# for that language. For instance, namespaces will be presented as packages,
+# language. For instance, namespaces will be presented as modules, types will be
+# using this tag. The format is ext=language, where ext is a file extension, and
+# language is one of the parsers supported by Doxygen: IDL, Java, JavaScript,
+# If you use Microsoft's C++/CLI language, you should set this option to YES to
+# chosen this is overwritten by pdflatex. For specific output languages the
+# the output language.
