@@ -1,0 +1,30 @@
+name: Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '41 5 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      STRAPI_TELEMETRY_DISABLED: 'true'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run build
+      - run: npm run verify
+      - name: The package holds the built plugin
+        run: |
+          npm pack --json > /tmp/pack.json
+          node -e "const f=JSON.parse(require('fs').readFileSync('/tmp/pack.json'))[0].files.map(x=>x.path); for (const p of ['dist/admin/index.js','dist/admin/index.mjs','dist/server/index.js','dist/server/index.mjs','README.md','LICENSE']) if(!f.includes(p)) throw new Error(p+' is missing'); if (f.some(p=>/^(test|admin|server)\//.test(p))) throw new Error('source files are in the package')"

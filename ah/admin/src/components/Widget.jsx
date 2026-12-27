@@ -3,7 +3,7 @@ import { Widget, useFetchClient } from '@strapi/strapi/admin';
 import { useWords } from '../words.js';
 import { DomainTable } from './DomainTable.jsx';
 
-const ROWS = 5;
+const ROWS = 4;
 
 /** The domains that need a look first, on the homepage. */
 export default function DomainWidget() {

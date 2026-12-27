@@ -28,4 +28,5 @@ for V in ${VERSIONS}; do
   cp src/api/card/content-types/card/schema.json $ROOT/report/$V/schema-after.json 2>/dev/null
   pkill -f "strapi develop"; pkill -f strapi; sleep 2
 done
+for p in ab ah; do (cd $ROOT/$p; node -e "const f=JSON.parse(require('child_process').execSync('npm pack --json --ignore-scripts',{stdio:['ignore','pipe','ignore']}))[0].files.map(x=>x.path); console.log('$p files', f.length, f.filter(p=>!p.startsWith('dist/')).join(' '))" >> $ROOT/report/sum.txt); done
 cd $ROOT/ab && npm audit --omit=dev 2>&1 | tail -4 >> $ROOT/report/sum.txt

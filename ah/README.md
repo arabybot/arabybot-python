@@ -25,7 +25,7 @@ Open **Settings → Domain expiry**, write your domain names, one on each line, 
 
 ![The settings page](https://raw.githubusercontent.com/arabyhost/strapi-plugin-domain-expiry/main/docs/settings.png)
 
-**Warn before** is how many days ahead a domain moves to the top and changes colour. The box shows the five domains that need a look first, and the settings page shows them all, with **Check now**. Up to 50 domains can be watched.
+**Warn before** is how many days ahead a domain moves to the top and changes colour. The box shows the four domains that need a look first, and the settings page shows them all, with **Check now**. Up to 50 domains can be watched.
 
 Give other roles access in **Settings → Roles → Plugins → Domain expiry**: "See when the domains expire" shows the box, and "Choose the domains" opens the settings page.
 

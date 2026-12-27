@@ -28,7 +28,8 @@
   "scripts": {
     "build": "strapi-plugin build",
     "verify": "strapi-plugin verify",
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "prepack": "npm run build && npm run verify"
   },
   "peerDependencies": {
     "@strapi/design-system": "^2.0.0-rc.23",
