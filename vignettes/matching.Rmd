@@ -37,7 +37,7 @@ head(latin_spellings("محمد", "ma"), 3)
 The other direction is less clear. A Latin spelling can stand for several Arabic names:
 
 ```{r}
-arabic_spellings("Salem")
+arabic_spellings("Salem")[, c("people", "share", "arabic")]
 ```
 
 ## Are these the same name?
@@ -64,13 +64,19 @@ were learned from pairs of spellings in the data: *o* for *u* is in thousands of
 ## Joining two lists
 
 ```{r}
-clinic <- data.frame(name = c("Mohamed Abdelrahman", "Khadija Bennani", "Yasser Hamdy", "Nour El Din Aly", "John Smith"),
-                     visits = c(3, 1, 7, 2, 4))
-registry <- data.frame(name = c("Yasir Hamdi", "Muhammad Abd al-Rahman", "نور الدين علي", "Khadidja Benani"),
-                       id = c("A-17", "A-20", "B-03", "B-11"))
+clinic <- data.frame(
+  name = c("Mohamed Abdelrahman", "Khadija Bennani", "Yasser Hamdy",
+           "Nour El Din Aly", "John Smith"),
+  visits = c(3, 1, 7, 2, 4)
+)
+registry <- data.frame(
+  name = c("Yasir Hamdi", "Muhammad Abd al-Rahman",
+           "نور الدين علي", "Khadidja Benani"),
+  id = c("A-17", "A-20", "B-03", "B-11")
+)
 
 found <- match_names(clinic$name, registry$name)
-found
+found[, c("x", "row", "similarity", "match")]
 cbind(clinic, id = registry$id[found$row])
 ```
 
