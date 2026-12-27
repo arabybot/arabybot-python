@@ -1,0 +1,53 @@
+ar home ok
+ar databases ok
+ar structure ok
+ar create ok
+ar browse ok
+ar insert ok
+ar sqlres ok
+ar rollback ok
+ar after-rollback ok
+dialog: 
+ar delete ok
+dialog: 
+ar update-all ok
+ar export-custom ok
+ar import ok
+ar operations ok
+ar toperations ok
+ar searchres ok
+ar relation ok
+en home ok
+en databases ok
+en structure ok
+en create ok
+en browse ok
+en insert ok
+en sqlres ok
+en rollback ok
+en after-rollback ok
+dialog: 
+en delete ok
+dialog: 
+en update-all ok
+en export-custom ok
+en import ok
+en operations ok
+en toperations ok
+en searchres ok
+en relation ok
+collation:  Your SQL query has been executed successfully. The phpMyAdmin configuration storage has been deactivated. Find out why. Create new table Table name Number of columns Rename database to New databas
+import w1256 as windows-1256: Importing into the database "empty_db" Import has been successfully finished, 1 query executed. (w1256.sql) [ Back ]
+import w1256 as utf-8: Importing into the database "empty_db" Import has been successfully finished, 1 query executed. (w1256.sql) [ Back ]
+*************************** 1. row ***************************
+       Table: latin_table
+Create Table: CREATE TABLE `latin_table` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `title` varchar(200) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+t	HEX(t)
+مرحبا	D985D8B1D8ADD8A8D8A7
+?????	3F3F3F3F3F
+orders_left
+6

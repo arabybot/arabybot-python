@@ -1,0 +1,5 @@
+
+إظهار صندوق الإستعلام
+ 3 صفوف تأثرت. (استغرق الاستعلام 0.0002 ثانية.) [ROLLBACK occurred.]
+UPDATE products SET price = price * 1.10 WHERE stock > 10;
+[ تحرير مُضمّن ] [ تعديل ] [ أنشئ كود PHP ]

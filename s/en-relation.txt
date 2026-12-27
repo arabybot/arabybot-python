@@ -1,0 +1,95 @@
+ Table structure
+ Relation view
+Foreign key constraints
+Actions	Constraint properties	Column 	Foreign key constraint (INNODB)
+			Database	Table	Column
+ Drop	
+ON DELETE
+CASCADE
+SET NULL
+NO ACTION
+RESTRICT
+ON UPDATE
+CASCADE
+SET NULL
+NO ACTION
+RESTRICT
+	
+customer_id
+id
+ordered_at
+product_id
+quantity
+status
++ Add column
+	
+information_schema
+shop
+	
+customers
+orders
+products
+	
+id
+email
+
+ Drop	
+ON DELETE
+CASCADE
+SET NULL
+NO ACTION
+RESTRICT
+ON UPDATE
+CASCADE
+SET NULL
+NO ACTION
+RESTRICT
+	
+customer_id
+id
+ordered_at
+product_id
+quantity
+status
++ Add column
+	
+information_schema
+shop
+	
+customers
+orders
+products
+	
+id
+
+	
+ON DELETE
+CASCADE
+SET NULL
+NO ACTION
+RESTRICT
+ON UPDATE
+CASCADE
+SET NULL
+NO ACTION
+RESTRICT
+	
+customer_id
+id
+ordered_at
+product_id
+quantity
+status
++ Add column
+	
+information_schema
+shop
+	
+customers
+orders
+products
+	
+
+
++ Add constraint
+ 

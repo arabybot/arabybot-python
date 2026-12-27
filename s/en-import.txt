@@ -1,0 +1,69 @@
+Importing into the database "shop"
+File to import:
+
+File may be compressed (gzip, bzip2, zip) or uncompressed.
+A compressed file's name must end in .[format].[compression]. Example: .sql.zip
+
+Browse your computer: (Max: 2,048KiB)
+
+You may also drag and drop a file on any page.
+
+Character set of the file:
+iso-8859-1
+iso-8859-2
+iso-8859-3
+iso-8859-4
+iso-8859-5
+iso-8859-6
+iso-8859-7
+iso-8859-8
+iso-8859-9
+iso-8859-10
+iso-8859-11
+iso-8859-12
+iso-8859-13
+iso-8859-14
+iso-8859-15
+windows-1250
+windows-1251
+windows-1252
+windows-1256
+windows-1257
+koi8-r
+big5
+gb2312
+utf-16
+utf-8
+utf-7
+x-user-defined
+euc-jp
+ks_c_5601-1987
+tis-620
+SHIFT_JIS
+SJIS
+SJIS-win
+Partial import:
+Allow the interruption of an import in case the script detects it is close to the PHP timeout limit.
+This might be a good way to import large files, however it can break transactions.
+Skip this number of queries (for SQL) starting from the first one:
+Other options
+Enable foreign key checks
+Format
+CSV
+ESRI Shape File
+MediaWiki Table
+OpenDocument Spreadsheet
+SQL
+XML
+Format-specific options:
+SQL compatibility mode:
+NONE
+ANSI
+DB2
+MAXDB
+MYSQL323
+MYSQL40
+MSSQL
+ORACLE
+TRADITIONAL
+Do not use AUTO_INCREMENT for zero values

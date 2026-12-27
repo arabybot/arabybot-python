@@ -1,0 +1,12 @@
+*************************** 1. row ***************************
+       Table: latin_table
+Create Table: CREATE TABLE `latin_table` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `title` varchar(200) DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+t	HEX(t)
+مرحبا	D985D8B1D8ADD8A8D8A7
+?????	3F3F3F3F3F
+orders_left
+6

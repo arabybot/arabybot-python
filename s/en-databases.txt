@@ -1,0 +1,9 @@
+ Databases
+ Create database 
+ No privileges to create databases
+Database 	Collation	Action
+information_schema	utf8mb3_general_ci	 Check privileges
+shop	utf8mb4_unicode_ci	 Check privileges
+Total: 2	
+ Note: Enabling the database statistics here might cause heavy traffic between the web server and the MySQL server.
+Enable statistics

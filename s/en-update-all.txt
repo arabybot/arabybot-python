@@ -1,0 +1,12 @@
+You have a previously saved query. Click Get auto-saved query to load the query.
+Run SQL query/queries on database shop: 
+ 
+1
+UPDATE orders SET status='new'
+Bind parameters 
+Delimiter
+Delimiter
+Show this query here again
+Retain query box
+Rollback when finished
+Enable foreign key checks

@@ -1,0 +1,129 @@
+ Showing rows 0 - 4 (5 total, Query took 0.0001 seconds.)
+SELECT * FROM `products`
+ Profiling [ Edit inline ] [ Edit ] [ Explain SQL ] [ Create PHP code ] [ Refresh ]
+ Show all	|			Number of rows: 
+25
+50
+100
+250
+500
+	Filter rows: 	Sort by key: 
+PRIMARY (ASC)
+PRIMARY (DESC)
+None
+	
+Extra options
+	
+id
+	
+name
+	
+price
+	
+stock
+	
+created_at
+	
+
+	
+ Edit
+	
+ Copy
+	
+ Delete
+	
+1
+	
+قهوة عربية محمصة 250 جم
+	
+180.00
+	
+40
+	
+2026-11-02 10:15:00
+
+
+	
+ Edit
+	
+ Copy
+	
+ Delete
+	
+2
+	
+تمر سكري فاخر 1 كجم
+	
+220.00
+	
+25
+	
+2026-11-04 12:00:00
+
+
+	
+ Edit
+	
+ Copy
+	
+ Delete
+	
+3
+	
+دلة نحاس صغيرة
+	
+950.00
+	
+6
+	
+2026-11-09 09:30:00
+
+
+	
+ Edit
+	
+ Copy
+	
+ Delete
+	
+4
+	
+فناجين قهوة، طقم 6
+	
+310.00
+	
+14
+	
+2026-11-15 17:45:00
+
+
+	
+ Edit
+	
+ Copy
+	
+ Delete
+	
+5
+	
+هيل حب 100 جم
+	
+95.00
+	
+0
+	
+2026-12-01 08:20:00
+  Check all With selected:  Edit  Copy  Delete  Export
+ Show all	|			Number of rows: 
+25
+50
+100
+250
+500
+	Filter rows: 	Sort by key: 
+PRIMARY (ASC)
+PRIMARY (DESC)
+None
+	
+Query results operations
+ Print  Copy to clipboard  Export  Display chart  Create view

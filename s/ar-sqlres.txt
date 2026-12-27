@@ -1,0 +1,42 @@
+
+إظهار صندوق الإستعلام
+ Current selection does not contain a unique column. Grid edit, checkbox, Edit, Copy and Delete features are not available. 
+ عرض الصفوف من 0 إلى 1 (المجموع 2, استغرق الاستعلام 0.0003 ثانية.)
+SELECT c.name, p.name AS product, o.quantity * p.price AS total FROM orders o JOIN customers c ON c.id = o.customer_id JOIN products p ON p.id = o.product_id WHERE o.status = 'paid';
+ جانبي [ تحرير مُضمّن ] [ تعديل ] [ شرح SQL ] [ أنشئ كود PHP ] [ تحديث ]
+ عرض الكل	|			عدد الأسطر: 
+25
+50
+100
+250
+500
+	تصفية الصفوف: 		
+Extra options
+name
+	
+product
+	
+total
+	
+
+سارة محمود
+	
+قهوة عربية محمصة 250 جم
+	
+360.00
+
+
+منى الحسن
+	
+فناجين قهوة، طقم 6
+	
+310.00
+ عرض الكل	|			عدد الأسطر: 
+25
+50
+100
+250
+500
+	تصفية الصفوف: 		
+عمليّات على نتائج الإستعلام
+ طباعة  نسخ إلى الحافظة  تصدير  عرض الرّسم البياني  إنشاء عرض

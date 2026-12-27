@@ -1,0 +1,5 @@
+
+Show query box
+ 3 rows affected. (Query took 0.0002 seconds.) [ROLLBACK occurred.]
+UPDATE products SET price = price * 1.10 WHERE stock > 10;
+[ Edit inline ] [ Edit ] [ Create PHP code ]
