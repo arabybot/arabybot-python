@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
 
-const U = 'http://localhost:8080/', V = process.env.OC, four = V.startsWith('4'), shots = process.argv[2];
+const U = 'http://localhost:8080/', V = process.env.OC, four = V.startsWith('4'), file = four ? 'turnstile_hcaptcha.ocmod.zip' : 'turnstile_hcaptcha-opencart3.ocmod.zip', shots = process.argv[2];
 const sql = (q) => execFileSync('docker', ['exec', 'db', 'mariadb', '-uroot', '-ppass', '-N', '-e', q, 'opencart'], { encoding: 'utf8' }).trim();
 const set = (key, value) => { sql(`DELETE FROM oc_setting WHERE store_id=0 AND \`key\`='${key}'`); sql(`INSERT INTO oc_setting SET store_id=0, code='${key.startsWith('config') ? 'config' : 'captcha_turnstile_hcaptcha'}', \`key\`='${key}', value='${Array.isArray(value) ? JSON.stringify(value) : value}', serialized=${Array.isArray(value) ? 1 : 0}`); };
 const customers = () => Number(sql('SELECT COUNT(*) FROM oc_customer'));
@@ -23,9 +23,9 @@ try {
   const go = (route, more = '') => page.goto(`${U}admin/index.php?route=${route}&user_token=${token}${more}`);
   await go('marketplace/installer'); await page.waitForTimeout(800);
   const choose = page.waitForEvent('filechooser'); await page.click('#button-upload');
-  await (await choose).setFiles(fileURLToPath(new URL(`../dist/opencart-${V[0]}/turnstile_hcaptcha.ocmod.zip`, import.meta.url)));
+  await (await choose).setFiles(fileURLToPath(new URL(`../dist/${file}`, import.meta.url)));
   if (four) { await page.locator('tr', { hasText: 'Turnstile and hCaptcha' }).locator('a.btn-success').click({ timeout: 20000 }); await page.locator('.alert-success').first().waitFor(); await page.waitForTimeout(2500); }
-  else await page.locator('#history', { hasText: 'turnstile_hcaptcha.ocmod.zip' }).waitFor({ timeout: 20000 });
+  else await page.locator('#history', { hasText: file }).waitFor({ timeout: 20000 });
   ok('uploaded and installed from the admin');
   await go('marketplace/extension', '&type=captcha'); const row = page.locator('#extension tr', { hasText: 'Turnstile and hCaptcha' });
   await row.locator('a.btn-success').click(); await row.locator('a.btn-primary').waitFor(); await page.waitForTimeout(500); await row.locator('a.btn-primary').click();
