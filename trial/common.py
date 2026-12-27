@@ -1,0 +1,106 @@
+"""Runs inside a real QGIS window (qgis --code): loads the plugin, drives it and writes what happened."""
+import json, os, sys, time, traceback
+import qgis.utils
+from qgis.core import *
+from qgis.gui import *
+from qgis.PyQt.QtCore import QCoreApplication, QEvent, QPoint, QSettings, QTimer, Qt, QVariant
+from qgis.PyQt.QtGui import QColor
+from qgis.PyQt.QtWidgets import QAction, QApplication, QDialog, QLabel
+from qgis.utils import iface
+
+OUT, NAME, LANG = os.environ['OUT'], os.environ['PLUGIN'], os.environ['UI']
+failed, passed = [], [0]
+
+
+def check(what, got, want):
+    if got == want:
+        passed[0] += 1
+    else:
+        failed.append(what)
+        print('  FAILED', what, '\n    got ', repr(got)[:700], '\n    want', repr(want)[:700], flush=True)
+
+
+def wait(seconds):
+    end = time.time() + seconds
+    while time.time() < end:
+        QCoreApplication.processEvents()
+        time.sleep(0.02)
+
+
+def shot(name, widget=None):
+    wait(0.8)
+    (widget or iface.mainWindow()).grab().save(os.path.join(OUT, name + '-' + LANG + '.png'))
+
+
+def field(name, kind=QVariant.String):
+    return QgsField(name, kind)
+
+
+def layer(name, fields, rows, crs='EPSG:4326'):
+    made = QgsVectorLayer('Point?crs=' + crs, name, 'memory')
+    made.dataProvider().addAttributes(fields)
+    made.updateFields()
+    for (lon, lat), values in rows:
+        one = QgsFeature(made.fields())
+        if lon is not None:
+            one.setGeometry(QgsGeometry.fromPointXY(QgsPointXY(lon, lat)))
+        one.setAttributes(values)
+        assert made.dataProvider().addFeatures([one])[0]
+    made.updateExtents()
+    return made
+
+
+def osm():
+    base = QgsRasterLayer('type=xyz&url=https://tile.openstreetmap.org/%7Bz%7D/%7Bx%7D/%7By%7D.png&zmin=0&zmax=19', 'OpenStreetMap', 'wms')
+    QgsProject.instance().addMapLayer(base)
+    return base
+
+
+def label(target, expression, color='#0f3d44', size=11):
+    fmt = QgsTextFormat()
+    fmt.setSize(size)
+    fmt.setColor(QColor(color))
+    halo = QgsTextBufferSettings()
+    halo.setEnabled(True)
+    halo.setSize(1.2)
+    fmt.setBuffer(halo)
+    settings = QgsPalLayerSettings()
+    settings.setFormat(fmt)
+    settings.fieldName, settings.isExpression = expression, True
+    target.setLabeling(QgsVectorLayerSimpleLabeling(settings))
+    target.setLabelsEnabled(True)
+    target.renderer().setSymbol(QgsMarkerSymbol.createSimple({'name': 'circle', 'color': color, 'outline_color': 'white', 'size': '3.6'}))
+    target.triggerRepaint()
+
+
+def zoom(box):
+    canvas = iface.mapCanvas()
+    QgsProject.instance().setCrs(QgsCoordinateReferenceSystem('EPSG:3857'))
+    change = QgsCoordinateTransform(QgsCoordinateReferenceSystem('EPSG:4326'), QgsCoordinateReferenceSystem('EPSG:3857'), QgsProject.instance())
+    canvas.setExtent(change.transformBoundingBox(QgsRectangle(*box)))
+    canvas.refresh()
+    canvas.waitWhileRendering()
+    wait(4)
+    canvas.waitWhileRendering()
+
+
+def run(work):
+    def go():
+        try:
+            window = iface.mainWindow()
+            window.resize(1600, 1000)
+            window.move(0, 0)
+            assert qgis.utils.loadPlugin(NAME), 'loadPlugin'
+            assert qgis.utils.startPlugin(NAME), 'startPlugin'
+            work(qgis.utils.plugins[NAME])
+            for _ in range(2):  # off and on again, as when a new version is installed
+                assert qgis.utils.unloadPlugin(NAME), 'unloadPlugin'
+                assert qgis.utils.loadPlugin(NAME) and qgis.utils.startPlugin(NAME), 'again'
+            check('off', qgis.utils.unloadPlugin(NAME), True)
+        except BaseException:
+            failed.append('stopped')
+            traceback.print_exc()
+        print('RESULT', NAME, Qgis.QGIS_VERSION, LANG, 'passed', passed[0], 'failed', len(failed), failed[:6], flush=True)
+        QgsProject.instance().setDirty(False)
+        os._exit(1 if failed else 0)
+    QTimer.singleShot(4000, go)

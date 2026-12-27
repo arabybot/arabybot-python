@@ -1,0 +1,16 @@
+"""Arabic text that shows as symbols: what happened to it, and the text it was.
+
+The letters are still there in nearly every case. Their bytes were read with the wrong table, so
+"السلام" became "Ø§Ù„Ø³Ù„Ø§Ù…", "ط§ظ„ط³ظ„ط§ظ…" or "ÇáÓáÇã". Writing the symbols back to bytes with that same
+table and reading them with the right one gives the letters again, as many times as it happened.
+
+This module knows nothing about QGIS and needs only Python.
+"""
+import base64
+import binascii
+import math
+import re
+import unicodedata
+
+# The upper half (bytes 80 to FF) of each table that text is read with by mistake. \0 is an unused byte.
+TABLES = {

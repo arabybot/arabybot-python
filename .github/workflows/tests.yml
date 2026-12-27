@@ -1,0 +1,43 @@
+name: QGIS plugins
+on:
+  push:
+    branches: [infra-qgis]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 34
+    steps:
+      - uses: actions/checkout@v7
+      - timeout-minutes: 28
+        run: |
+          set +e; O=$PWD/../out; mkdir -p $O; chmod 777 $O; exec > >(tee $O/sum.txt) 2>&1
+          s() { echo "== $1 $(date -u +%T)"; }
+          s unit; for d in ab ah; do (cd $d && python3 -B -m unittest discover tests 2>&1 | tail -4); done
+          s zip; for p in ab:whatsapp_links ah:arabic_text_repair; do d=${p%%:*}; n=${p##*:}; rm -rf /tmp/z && mkdir /tmp/z && cp -r $d/$n /tmp/z/ && cp $d/LICENSE $d/README.md /tmp/z/$n/ 2>/dev/null; find /tmp/z -name __pycache__ -prune -exec rm -rf {} +; (cd /tmp/z && zip -qr -X $O/$n.zip $n); unzip -l $O/$n.zip | tail -n +2; done
+          s checks; pip install -q flake8 bandit detect-secrets 2>&1 | tail -1
+          flake8 --max-line-length 170 ab/whatsapp_links ah/arabic_text_repair | head -40; bandit -q -r ab/whatsapp_links ah/arabic_text_repair 2>&1 | tail -30; detect-secrets scan --all-files ab/whatsapp_links ah/arabic_text_repair | jq -c .results
+          cat > /tmp/inside.sh <<'X'
+          export HOME=/tmp/home QT_QPA_PLATFORM=xcb PYTHONDONTWRITEBYTECODE=1 LANG=C.UTF-8 LC_ALL=C.UTF-8; mkdir -p $HOME
+          (apt-get update -qq; apt-get install -y -qq fonts-noto-core xvfb openbox) > /dev/null 2>&1
+          mkdir -p $HOME/.config/fontconfig; echo '<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "fonts.dtd"><fontconfig><alias><family>sans-serif</family><prefer><family>Noto Sans</family><family>Noto Sans Arabic</family></prefer></alias><alias><family>Sans</family><prefer><family>Noto Sans</family><family>Noto Sans Arabic</family></prefer></alias></fontconfig>' > $HOME/.config/fontconfig/fonts.conf; fc-cache -f
+          Xvfb :9 -screen 0 1600x1000x24 > /dev/null 2>&1 & sleep 2; export DISPLAY=:9; (openbox > /dev/null 2>&1 &) ; sleep 1
+          for UI in en ar fr; do for w in ah:arabic_text_repair ab:whatsapp_links; do
+            d=${w%%:*}; export PLUGIN=${w##*:} UI; P=/tmp/prof-$d-$UI; mkdir -p $P/profiles/default/python/plugins $P/profiles/default/QGIS; cp -r /src/$d/$PLUGIN $P/profiles/default/python/plugins/
+            printf '[locale]\noverrideFlag=true\nuserLocale=%s\nglobalLocale=%s\n[qgis]\ncheckVersion=false\nshowTips=false\nnewsFeed=false\n[app]\nallowVersionCheck=false\n' $UI $UI > $P/profiles/default/QGIS/QGIS3.ini; cp $P/profiles/default/QGIS/QGIS3.ini $P/profiles/default/QGIS/QGIS4.ini
+            echo "-- $V $PLUGIN $UI $(date -u +%T)"; TRIAL=/src/trial OUT=$OUTDIR timeout -k 5 170 qgis --nologo --noversioncheck --profiles-path $P --lang $UI --code /src/trial/try_$d.py 2>&1 | grep -vE "^$|propagateSizeHints|libEGL|dbus|QStandardPaths|XDG_RUNTIME|Cannot open.*org|QSslSocket|Fontconfig|qt.qpa|^Warning: QObject|GLX" | cut -c1-900 | tail -90
+          done; done
+          echo "-- qgis_process"; P=/tmp/prof-ah-en; export QGIS_CUSTOM_CONFIG_PATH=$P; mkdir -p $P/python/plugins; cp -r $P/profiles/default/python/plugins/* $P/python/plugins/ 2>/dev/null; printf 'id,name\n1,ÇáÞÇåÑÉ\n' > /tmp/x.csv
+          timeout 60 qgis_process plugins enable arabic_text_repair 2>&1 | tail -3; timeout 60 qgis_process run arabictextrepair:repair -- INPUT=/tmp/x.csv OUTPUT=/tmp/y.csv 2>&1 | tail -6; cat /tmp/y.csv
+          chmod -R a+rwX $OUTDIR
+          X
+          for V in 3.44 stable 3.34; do s "QGIS $V"; mkdir -p $O/$V; chmod 777 $O/$V; timeout -k 5 600 docker run --rm -v $PWD:/src:ro -v $O:/out -v /tmp/inside.sh:/inside.sh:ro -e V=$V -e OUTDIR=/out/$V qgis/qgis:$V bash /inside.sh; done
+          grep -h "^RESULT" $O/sum.txt
+          s end
+      - name: Report
+        if: always()
+        run: |
+          cd ../out && echo "$GITHUB_SHA" > sha; git init -q -b infra-qgis-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-qgis-report

@@ -1,0 +1,27 @@
+[general]
+name=WhatsApp Links
+qgisMinimumVersion=3.34
+qgisMaximumVersion=4.99
+supportsQt6=True
+hasProcessingProvider=yes
+version=1.0.0
+author=ArabyBot
+email=support@arabybot.com
+description=Open a WhatsApp chat from a feature, add chat links to a layer, and share a place on the map.
+about=For field teams, deliveries, surveys and anyone whose layers hold phone numbers.
+    - Processing tool: adds a field with a wa.me link for each feature. Numbers may be written in any usual way, the rules of every country are built in, and the reason is written next to each number that cannot be used. The message can hold fields and expressions.
+    - Layer action: click a feature on the map and its chat opens with your message already written.
+    - Map tool: click a place, get a short message with its name and a Google Maps or OpenStreetMap link, and choose the chat in WhatsApp.
+    - Expression functions: whatsapp_link(), whatsapp_number() and map_link(), for labels, forms, map tips and the field calculator.
+    Nothing is sent by itself: the plugin only writes links, and WhatsApp opens when you click one. No account, no key and no other software are needed. The windows are in English, Arabic and French.
+    Not affiliated with WhatsApp or Meta.
+homepage=https://arabybot.com/qgis/
+tracker=https://gitlab.com/arabybot/qgis-whatsapp-links/-/issues
+repository=https://gitlab.com/arabybot/qgis-whatsapp-links
+category=Web
+tags=whatsapp,phone,contact,message,chat,share,location,link,action,expression
+icon=icon.svg
+experimental=False
+deprecated=False
+changelog=1.0.0
+    - First version.

@@ -1,0 +1,26 @@
+[general]
+name=Arabic Text Repair
+qgisMinimumVersion=3.34
+qgisMaximumVersion=4.99
+supportsQt6=True
+hasProcessingProvider=yes
+version=1.0.0
+author=ArabyHost
+email=support@arabyhost.com
+description=Turns Arabic attributes that show as symbols, separate shapes or reversed words back into Arabic.
+about=Layers with Arabic names often arrive damaged: text in the attribute table that shows as symbols (UTF-8 or Windows-1256 read with the wrong table, once or more times), letters kept as separate shapes by a drawing or a PDF, or words in reverse order.
+    - Repair Arabic text: a Processing tool that repairs the text fields of any vector layer or table into a new layer, or in place while you edit. It can also repair the names of the fields and write all digits as 0123 or as Arabic digits.
+    - Find damaged Arabic text: lists each damaged value with the repaired text and what had happened to it, and changes nothing.
+    - Expression functions: repair_arabic() and is_damaged_arabic(), for labels, filters and the field calculator.
+    Values that are fine stay exactly as they are, in every language, so a table with mixed good and damaged rows is safe. Everything runs on your computer and no other software is needed. The windows are in English, Arabic and French.
+    This is not a tool for choosing the encoding of a whole file, which QGIS already has in the properties of a layer.
+homepage=https://arabyhost.com/qgis/
+tracker=https://gitlab.com/arabyhost/qgis-arabic-text-repair/-/issues
+repository=https://gitlab.com/arabyhost/qgis-arabic-text-repair
+category=Vector
+tags=arabic,encoding,mojibake,utf-8,windows-1256,attributes,text,repair,persian,urdu
+icon=icon.svg
+experimental=False
+deprecated=False
+changelog=1.0.0
+    - First version.
