@@ -1,0 +1,6 @@
+cd /w; n=$1; M=magick; command -v magick >/dev/null || M=convert; mkdir -p /usr/share/fonts/plex; cp /w/IBM*.ttf /usr/share/fonts/plex/; fc-cache -f; A="IBM Plex Sans Arabic"; F=IBMPlexSansArabic-Regular.ttf; B=IBMPlexSansArabic-Bold.ttf; echo "== $n $($M -version | head -1 | cut -c10-40)"
+$M -size 1200x800 xc:'#FBF8F1' -fill none -stroke '#1F5C4D' -strokewidth 10 -draw 'rectangle 34,34 1165,765' -stroke '#C9A227' -strokewidth 3 -draw 'rectangle 56,56 1143,743' /tmp/card.png
+T1="شهادة شكر"; T2="يوسف حسن عبد الرحمن"; T3="على حضوره دورة التصوير، ونتمنى له دوام النجاح."
+$M /tmp/card.png -font $B -fill '#1F5C4D' -pointsize 93 -gravity north -annotate +0+170 "$T1" -font $F -fill '#2B2B2B' -pointsize 64 -annotate +0+365 "$T2" -pointsize 37 -annotate +0+530 "$T3" /o/s/$n-annotate.png
+$M /tmp/card.png -background none -gravity center \( -fill '#1F5C4D' -font "$A Bold" -pointsize 70 pango:"$T1" \) -geometry +0-190 -composite \( -fill '#2B2B2B' -font "$A" -pointsize 48 pango:"$T2" \) -geometry +0-10 -composite \( -pointsize 28 -size 900x pango:"$T3" \) -geometry +0+150 -composite /o/s/$n-pango.png
+for g in NorthWest North NorthEast West Center East SouthWest South SouthEast; do $M -background white -font "$A" -pointsize 30 -gravity $g pango:"مرحبا بكم" /o/s/$n-g-$g.png; done
