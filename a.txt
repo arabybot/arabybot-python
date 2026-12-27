@@ -1,0 +1,67 @@
+7.0.04
+kataba | كَتَبَ | dur 0.605 | f0 88.1 | tiers 4
+   sentence: كَتَبَ=605 
+   clause: كَتَبَ=605 
+   word: كَتَبَ=535 
+   phoneme: k=55 a=126 t=47 a=139 b=96 a=72 
+kaataba | كاتَبَ | dur 0.699 | f0 87.6 | tiers 4
+   sentence: كاتَبَ=699 
+   clause: كاتَبَ=699 
+   word: كاتَبَ=629 
+   phoneme: k=55 a=220 t=47 a=140 b=95 a=72 
+sentence | السلام عليكم | dur 1.726 | f0 93.7 | tiers 4
+   sentence: السلام عليكم=1726 
+   clause: السلام عليكم=1725 
+   word: السلام=815 عليكم=812 
+   phoneme: ʔ=21 a=81 s=86 s=86 a=73 l=90 a=261 m=117 ʕ=159 l=113 i=365 k=53 m=122 
+question | هل وصلت الرسالة؟ | dur 1.587 | f0 92.9 | tiers 4
+   sentence: هل وصلت الرسالة؟=1587 
+   clause: هل وصلت الرسالة؟=1586 
+   word: هل=311 وصلت=428 الرسالة؟=734 
+   phoneme: h=74 a=194 l=43 w=139 s̪=137 l=98 t=54 ʔ=20 a=76 r=43 r=137 i=93 s=87 a=142 l=96 a=40 
+statement | وصلت الرسالة. | dur 1.260 | f0 86.4 | tiers 4
+   sentence: وصلت الرسالة.=1260 
+   clause: وصلت الرسالة.=1259 
+   word: وصلت=431 الرسالة.=742 
+   phoneme: w=136 s̪=137 l=104 t=54 ʔ=20 a=76 r=43 r=137 i=96 s=86 a=142 l=96 a=46 
+ma | ماء | dur 0.583 | f0 86.8 | tiers 4
+   sentence: ماء=583 
+   clause: ماء=582 
+   word: ماء=557 
+   phoneme: m=150 a=387 ʔ=20 
+sadd | سَدّ | dur 0.466 | f0 88.3 | tiers 4
+   sentence: سَدّ=466 
+   clause: سَدّ=465 
+   word: سَدّ=427 
+   phoneme: s=87 a=197 d=143 
+sad | سَد | dur 0.399 | f0 87.8 | tiers 4
+   sentence: سَد=399 
+   clause: سَد=398 
+   word: سَد=360 
+   phoneme: s=87 a=197 d=76 
+darasa | دَرَسَ | dur 0.506 | f0 84.2 | tiers 4
+   sentence: دَرَسَ=506 
+   clause: دَرَسَ=506 
+   word: دَرَسَ=467 
+   phoneme: d=27 a=133 r=90 a=49 s=87 a=81 
+darrasa | دَرَّسَ | dur 0.501 | f0 87.6 | tiers 4
+   sentence: دَرَّسَ=501 
+   clause: دَرَّسَ=501 
+   word: دَرَّسَ=462 
+   phoneme: d=27 a=151 r=63 r=66 s=86 a=69 
+teen | تين | dur 0.688 | f0 83.9 | tiers 4
+   sentence: تين=688 
+   clause: تين=687 
+   word: تين=605 
+   phoneme: t=48 i=421 n=136 
+toot | توت | dur 0.600 | f0 84.0 | tiers 4
+   sentence: توت=600 
+   clause: توت=600 
+   word: توت=518 
+   phoneme: t=48 u=416 t=54 
+taab | تاب | dur 0.660 | f0 84.6 | tiers 4
+   sentence: تاب=660 
+   clause: تاب=660 
+   word: تاب=578 
+   phoneme: t=48 a=447 b=83 
+exit 0

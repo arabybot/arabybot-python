@@ -1,0 +1,120 @@
+File type = "ooTextFile"
+Object class = "TextGrid"
+
+xmin = 0 
+xmax = 1.2599092970521542 
+tiers? <exists> 
+size = 4 
+item []: 
+    item [1]:
+        class = "IntervalTier" 
+        name = "sentence" 
+        xmin = 0 
+        xmax = 1.2599092970521542 
+        intervals: size = 1 
+        intervals [1]:
+            xmin = 0 
+            xmax = 1.2599092970521542 
+            text = "وصلت الرسالة." 
+    item [2]:
+        class = "IntervalTier" 
+        name = "clause" 
+        xmin = 0 
+        xmax = 1.2599092970521542 
+        intervals: size = 2 
+        intervals [1]:
+            xmin = 0 
+            xmax = 1.2590000000000001 
+            text = "وصلت الرسالة." 
+        intervals [2]:
+            xmin = 1.2590000000000001 
+            xmax = 1.2599092970521542 
+            text = "" 
+    item [3]:
+        class = "IntervalTier" 
+        name = "word" 
+        xmin = 0 
+        xmax = 1.2599092970521542 
+        intervals: size = 4 
+        intervals [1]:
+            xmin = 0 
+            xmax = 0.431 
+            text = "وصلت" 
+        intervals [2]:
+            xmin = 0.431 
+            xmax = 0.492 
+            text = "" 
+        intervals [3]:
+            xmin = 0.492 
+            xmax = 1.234 
+            text = "الرسالة." 
+        intervals [4]:
+            xmin = 1.234 
+            xmax = 1.2599092970521542 
+            text = "" 
+    item [4]:
+        class = "IntervalTier" 
+        name = "phoneme" 
+        xmin = 0 
+        xmax = 1.2599092970521542 
+        intervals: size = 15 
+        intervals [1]:
+            xmin = 0 
+            xmax = 0.136 
+            text = "w" 
+        intervals [2]:
+            xmin = 0.136 
+            xmax = 0.273 
+            text = "s̪" 
+        intervals [3]:
+            xmin = 0.273 
+            xmax = 0.377 
+            text = "l" 
+        intervals [4]:
+            xmin = 0.377 
+            xmax = 0.431 
+            text = "t" 
+        intervals [5]:
+            xmin = 0.431 
+            xmax = 0.492 
+            text = "" 
+        intervals [6]:
+            xmin = 0.492 
+            xmax = 0.512 
+            text = "ʔ" 
+        intervals [7]:
+            xmin = 0.512 
+            xmax = 0.588 
+            text = "a" 
+        intervals [8]:
+            xmin = 0.588 
+            xmax = 0.631 
+            text = "r" 
+        intervals [9]:
+            xmin = 0.631 
+            xmax = 0.768 
+            text = "r" 
+        intervals [10]:
+            xmin = 0.768 
+            xmax = 0.864 
+            text = "i" 
+        intervals [11]:
+            xmin = 0.864 
+            xmax = 0.9500000000000001 
+            text = "s" 
+        intervals [12]:
+            xmin = 0.9500000000000001 
+            xmax = 1.092 
+            text = "a" 
+        intervals [13]:
+            xmin = 1.092 
+            xmax = 1.188 
+            text = "l" 
+        intervals [14]:
+            xmin = 1.188 
+            xmax = 1.234 
+            text = "a" 
+        intervals [15]:
+            xmin = 1.234 
+            xmax = 1.2599092970521542 
+            text = "" 

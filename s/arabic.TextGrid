@@ -1,0 +1,36 @@
+File type = "ooTextFile"
+Object class = "TextGrid"
+
+xmin = 0 
+xmax = 0.699047619047619 
+tiers? <exists> 
+size = 2 
+item []: 
+    item [1]:
+        class = "IntervalTier" 
+        name = "كلمة" 
+        xmin = 0 
+        xmax = 0.699047619047619 
+        intervals: size = 1 
+        intervals [1]:
+            xmin = 0 
+            xmax = 0.699047619047619 
+            text = "كاتَبَ" 
+    item [2]:
+        class = "IntervalTier" 
+        name = "مقطع" 
+        xmin = 0 
+        xmax = 0.699047619047619 
+        intervals: size = 3 
+        intervals [1]:
+            xmin = 0 
+            xmax = 0.31457142857142856 
+            text = "كا" 
+        intervals [2]:
+            xmin = 0.31457142857142856 
+            xmax = 0.5033142857142857 
+            text = "تَ" 
+        intervals [3]:
+            xmin = 0.5033142857142857 
+            xmax = 0.699047619047619 
+            text = "بَ" 

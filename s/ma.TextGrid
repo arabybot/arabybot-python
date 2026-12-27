@@ -1,0 +1,68 @@
+File type = "ooTextFile"
+Object class = "TextGrid"
+
+xmin = 0 
+xmax = 0.5825396825396826 
+tiers? <exists> 
+size = 4 
+item []: 
+    item [1]:
+        class = "IntervalTier" 
+        name = "sentence" 
+        xmin = 0 
+        xmax = 0.5825396825396826 
+        intervals: size = 1 
+        intervals [1]:
+            xmin = 0 
+            xmax = 0.5825396825396826 
+            text = "ماء" 
+    item [2]:
+        class = "IntervalTier" 
+        name = "clause" 
+        xmin = 0 
+        xmax = 0.5825396825396826 
+        intervals: size = 2 
+        intervals [1]:
+            xmin = 0 
+            xmax = 0.582 
+            text = "ماء" 
+        intervals [2]:
+            xmin = 0.582 
+            xmax = 0.5825396825396826 
+            text = "" 
+    item [3]:
+        class = "IntervalTier" 
+        name = "word" 
+        xmin = 0 
+        xmax = 0.5825396825396826 
+        intervals: size = 2 
+        intervals [1]:
+            xmin = 0 
+            xmax = 0.557 
+            text = "ماء" 
+        intervals [2]:
+            xmin = 0.557 
+            xmax = 0.5825396825396826 
+            text = "" 
+    item [4]:
+        class = "IntervalTier" 
+        name = "phoneme" 
+        xmin = 0 
+        xmax = 0.5825396825396826 
+        intervals: size = 4 
+        intervals [1]:
+            xmin = 0 
+            xmax = 0.15 
+            text = "m" 
+        intervals [2]:
+            xmin = 0.15 
+            xmax = 0.537 
+            text = "a" 
+        intervals [3]:
+            xmin = 0.537 
+            xmax = 0.557 
+            text = "ʔ" 
+        intervals [4]:
+            xmin = 0.557 
+            xmax = 0.5825396825396826 
+            text = "" 

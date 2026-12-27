@@ -1,0 +1,152 @@
+File type = "ooTextFile"
+Object class = "TextGrid"
+
+xmin = 0 
+xmax = 1.586984126984127 
+tiers? <exists> 
+size = 4 
+item []: 
+    item [1]:
+        class = "IntervalTier" 
+        name = "sentence" 
+        xmin = 0 
+        xmax = 1.586984126984127 
+        intervals: size = 1 
+        intervals [1]:
+            xmin = 0 
+            xmax = 1.586984126984127 
+            text = "هل وصلت الرسالة؟" 
+    item [2]:
+        class = "IntervalTier" 
+        name = "clause" 
+        xmin = 0 
+        xmax = 1.586984126984127 
+        intervals: size = 2 
+        intervals [1]:
+            xmin = 0 
+            xmax = 1.586 
+            text = "هل وصلت الرسالة؟" 
+        intervals [2]:
+            xmin = 1.586 
+            xmax = 1.586984126984127 
+            text = "" 
+    item [3]:
+        class = "IntervalTier" 
+        name = "word" 
+        xmin = 0 
+        xmax = 1.586984126984127 
+        intervals: size = 7 
+        intervals [1]:
+            xmin = 0 
+            xmax = 0.013000000000000001 
+            text = "" 
+        intervals [2]:
+            xmin = 0.013000000000000001 
+            xmax = 0.324 
+            text = "هل" 
+        intervals [3]:
+            xmin = 0.324 
+            xmax = 0.339 
+            text = "" 
+        intervals [4]:
+            xmin = 0.339 
+            xmax = 0.767 
+            text = "وصلت" 
+        intervals [5]:
+            xmin = 0.767 
+            xmax = 0.8280000000000001 
+            text = "" 
+        intervals [6]:
+            xmin = 0.8280000000000001 
+            xmax = 1.562 
+            text = "الرسالة؟" 
+        intervals [7]:
+            xmin = 1.562 
+            xmax = 1.586984126984127 
+            text = "" 
+    item [4]:
+        class = "IntervalTier" 
+        name = "phoneme" 
+        xmin = 0 
+        xmax = 1.586984126984127 
+        intervals: size = 20 
+        intervals [1]:
+            xmin = 0 
+            xmax = 0.013000000000000001 
+            text = "" 
+        intervals [2]:
+            xmin = 0.013000000000000001 
+            xmax = 0.08700000000000001 
+            text = "h" 
+        intervals [3]:
+            xmin = 0.08700000000000001 
+            xmax = 0.281 
+            text = "a" 
+        intervals [4]:
+            xmin = 0.281 
+            xmax = 0.324 
+            text = "l" 
+        intervals [5]:
+            xmin = 0.324 
+            xmax = 0.339 
+            text = "" 
+        intervals [6]:
+            xmin = 0.339 
+            xmax = 0.47800000000000004 
+            text = "w" 
+        intervals [7]:
+            xmin = 0.47800000000000004 
+            xmax = 0.615 
+            text = "s̪" 
+        intervals [8]:
+            xmin = 0.615 
+            xmax = 0.713 
+            text = "l" 
+        intervals [9]:
+            xmin = 0.713 
+            xmax = 0.767 
+            text = "t" 
+        intervals [10]:
+            xmin = 0.767 
+            xmax = 0.8280000000000001 
+            text = "" 
+        intervals [11]:
+            xmin = 0.8280000000000001 
+            xmax = 0.848 
+            text = "ʔ" 
+        intervals [12]:
+            xmin = 0.848 
+            xmax = 0.924 
+            text = "a" 
+        intervals [13]:
+            xmin = 0.924 
+            xmax = 0.967 
+            text = "r" 
+        intervals [14]:
+            xmin = 0.967 
+            xmax = 1.104 
+            text = "r" 
+        intervals [15]:
+            xmin = 1.104 
+            xmax = 1.197 
+            text = "i" 
+        intervals [16]:
+            xmin = 1.197 
+            xmax = 1.284 
+            text = "s" 
+        intervals [17]:
+            xmin = 1.284 
+            xmax = 1.426 
+            text = "a" 
+        intervals [18]:
+            xmin = 1.426 
+            xmax = 1.522 
+            text = "l" 
+        intervals [19]:
+            xmin = 1.522 
+            xmax = 1.562 
+            text = "a" 
+        intervals [20]:
+            xmin = 1.562 
+            xmax = 1.586984126984127 
+            text = "" 
