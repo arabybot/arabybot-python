@@ -1,0 +1,78 @@
+431116 Amiri.ttf
+307592 Noto.ttf
+235924 Plex.ttf
+PHP 8.5.4 (cli) (built: Dec  6 2026 23:31:12) (NTS)
+-- gd
+8.5.4 2.3.3
+-- imagick
+ImageMagick 7.1.2-18 Q16 x86_64 23822 https://imagemagick.org
+-- dompdf
+dompdf dompdf/dompdf v3.1.6
+-- mpdf
+#7 /home/runner/work/arabybot-python/arabybot-python/p.php(7): Mpdf\Mpdf->__construct()
+#8 {main}
+  thrown in /home/runner/work/arabybot-python/arabybot-python/vendor/mpdf/mpdf/src/TTFontFile.php on line 1794
+-- tcpdf
+Stack trace:
+#0 {main}
+  thrown in /home/runner/work/arabybot-python/arabybot-python/p.php on line 8
+-- tcpdf_dejavu
+#2 /home/runner/work/arabybot-python/arabybot-python/p.php(9): TCPDF->__construct()
+#3 {main}
+  thrown in /home/runner/work/arabybot-python/arabybot-python/vendor/tecnickcom/tc-lib-pdf-font/src/Stack.php on line 260
+4 gems installed
+prawn 2.5.0
+go version go1.26.12 linux/amd64
+go: downloading github.com/pkg/errors v0.9.1
+github.com/fogleman/gg v1.3.0
+github.com/go-pdf/fpdf v0.9.0
+github.com/signintech/gopdf v0.41.0
+gofpdf <nil>
+<nil>
+<nil>
+gopdf <nil>
+openjdk version "25.0.5.1" 2026-11-17 LTS
+java 25.0.5.1
+java2d ok
+jfreechart ok
+pdfbox 3.0.8
+pdfbox ok
+itext ok
+openpdf new package
+openpdf ok
+pdfbox:jar:3.0.8
+openpdf:jar:3.0.8
+jfreechart:jar:1.5.6
+kernel:jar:9.8.2
+11.0.101
+info : PackageReference for package 'SkiaSharp' version '4.159.0' added to file '/home/runner/work/arabybot-python/arabybot-python/cs/cs.csproj'.
+info : PackageReference for package 'SkiaSharp.NativeAssets.Linux.NoDependencies' version '4.159.0' added to file '/home/runner/work/arabybot-python/arabybot-python/cs/cs.csproj'.
+info : PackageReference for package 'QuestPDF' version '2026.9.2' added to file '/home/runner/work/arabybot-python/arabybot-python/cs/cs.csproj'.
+info : PackageReference for package 'PDFsharp' version '6.5.1' added to file '/home/runner/work/arabybot-python/arabybot-python/cs/cs.csproj'.
+/home/runner/work/arabybot-python/arabybot-python/cs/Program.cs(4,226): warning CS0618: 'SKCanvas.DrawText(string, float, float, SKFont, SKPaint)' is obsolete: 'Use DrawText(string text, float x, float y, SKTextAlign textAlign, SKFont font, SKPaint paint) inst
+/home/runner/work/arabybot-python/arabybot-python/cs/Program.cs(5,70): warning CS0618: 'FontManager.RegisterFontWithCustomName(string, Stream)' is obsolete: 'Since version 2026.9 registering fonts under a custom name is no longer supported. Please use the Regi
+skiasharp ok
+questpdf ok
+pdfsharp ERR The loaded license is not valid.
+dompdf.pdf
+dompdf.png
+gd.png
+go-fpdf.pdf
+go-fpdf.png
+go-gg.png
+go-gopdf.pdf
+go-gopdf.png
+imagick.png
+itext.pdf
+itext.png
+java2d.png
+jfreechart.png
+pdfbox.pdf
+pdfbox.png
+prawn.pdf
+prawn.png
+prawn_rtl.pdf
+prawn_rtl.png
+questpdf.pdf
+questpdf.png
+skiasharp.png
