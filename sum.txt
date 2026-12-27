@@ -1,0 +1,133 @@
++ O=/home/runner/work/arabybot-python/arabybot-python/../out
++ cd ea
++ mkdir -p /tmp/t
++ cd /tmp/t
++ openssl req -x509 -newkey rsa:2048 -nodes -days 2 -keyout k.pem -out c.pem -subj /CN=app.arabybot.com -addext subjectAltName=DNS:app.arabybot.com
++ chmod 644 k.pem
++ cd -
+/home/runner/work/arabybot-python/arabybot-python/ea
++ docker build -q -t ea2 .
++ tail -1
+sha256:8af8041c6e7cda6d2aa797b041b521ab9c8986ab4ccb50253d372637b7a7e1e4
++ docker network create n1
+d181812f0a8e6f3a8bca84d6f6097af1b4420e07b42e635bfac2c6eb05db60f5
++ docker run -d --name es --network n1 -e discovery.type=single-node -e xpack.security.enabled=false -e 'ES_JAVA_OPTS=-Xms512m -Xmx512m' docker.elastic.co/elasticsearch/elasticsearch:9.2.0
+Unable to find image 'docker.elastic.co/elasticsearch/elasticsearch:9.2.0' locally
+9.2.0: Pulling from elasticsearch/elasticsearch
+d8a77dd039f1: Pulling fs layer
+4ca545ee6d5d: Pulling fs layer
+122fe0225786: Pulling fs layer
+671b963e8ee0: Pulling fs layer
+079deb9c51c2: Pulling fs layer
+c080d32a8301: Pulling fs layer
+c6433dd14992: Pulling fs layer
+25e2769ebd88: Pulling fs layer
+1f6404986616: Pulling fs layer
+daeb8e7399a5: Pulling fs layer
+4ca545ee6d5d: Download complete
+25e2769ebd88: Download complete
+c080d32a8301: Download complete
+d8a77dd039f1: Download complete
+671b963e8ee0: Download complete
+079deb9c51c2: Download complete
+1f6404986616: Download complete
+c6433dd14992: Download complete
+122fe0225786: Download complete
+c6433dd14992: Pull complete
+122fe0225786: Pull complete
+4ca545ee6d5d: Pull complete
+25e2769ebd88: Pull complete
+079deb9c51c2: Pull complete
+daeb8e7399a5: Download complete
+c080d32a8301: Pull complete
+d8a77dd039f1: Pull complete
+671b963e8ee0: Pull complete
+1f6404986616: Pull complete
+daeb8e7399a5: Pull complete
+Digest: sha256:5dde04a980faf9105d6380c39469c645579684f1eab571f224989c22253c13e3
+Status: Downloaded newer image for docker.elastic.co/elasticsearch/elasticsearch:9.2.0
+++ seq 60
++ for i in $(seq 60)
++ docker run --rm --network n1 curlimages/curl -s es:9200
+Unable to find image 'curlimages/curl:latest' locally
+latest: Pulling from curlimages/curl
+0cd08d6b3c73: Pulling fs layer
+0cd08d6b3c73: Download complete
+0cd08d6b3c73: Pull complete
+Digest: sha256:7e4453d5b75226300a567e6b7b865d8c0da503d1550bbf5cd57849d69c8d9d4c
+Status: Downloaded newer image for curlimages/curl:latest
++ sleep 2
++ for i in $(seq 60)
++ docker run --rm --network n1 curlimages/curl -s es:9200
++ sleep 2
++ for i in $(seq 60)
++ docker run --rm --network n1 curlimages/curl -s es:9200
++ sleep 2
++ for i in $(seq 60)
++ docker run --rm --network n1 curlimages/curl -s es:9200
++ sleep 2
++ for i in $(seq 60)
++ docker run --rm --network n1 curlimages/curl -s es:9200
++ sleep 2
++ for i in $(seq 60)
++ docker run --rm --network n1 curlimages/curl -s es:9200
++ sleep 2
++ for i in $(seq 60)
++ docker run --rm --network n1 curlimages/curl -s es:9200
++ break
++ docker run -d --name fake --network n1 --network-alias app.arabybot.com -v /tmp/t:/tmp/t -v /home/runner/work/arabybot-python/arabybot-python/ea/../fake.py:/fake.py python:3.13-slim python /fake.py 1
+Unable to find image 'python:3.13-slim' locally
+3.13-slim: Pulling from library/python
+4eff9693f143: Pulling fs layer
+6412bac4b93d: Pulling fs layer
+44740977dfa3: Pulling fs layer
+4eff9693f143: Download complete
+44740977dfa3: Download complete
+6412bac4b93d: Download complete
+745ddc684fd3: Download complete
+44740977dfa3: Pull complete
+5e8388030393: Download complete
+4eff9693f143: Pull complete
+6412bac4b93d: Pull complete
+Digest: sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+Status: Downloaded newer image for python:3.13-slim
+9f3530968ba20c90bcbef319b724acd32c26501e703416944e6e5495318d82ad
++ mkdir -p /tmp/t/rules
++ cat
++ cat
+++ date -u +%Y-%m-%dT%H:%M:%SZ
++ docker run --rm --network n1 curlimages/curl -s -XPOST 'es:9200/logs-1/_doc?refresh=true' -H 'content-type: application/json' -d '{"@timestamp":"2026-12-27T15:50:24Z","host":"web1"}'
+{"_index":"logs-1","_id":"GNgyuKIBcjQniNpcKl8W","_version":1,"result":"created","forced_refresh":true,"_shards":{"total":2,"successful":1,"failed":0},"_seq_no":0,"_primary_term":1}+ echo
+
++ docker run -d --name ea --network n1 -v /tmp/t:/tmp/t -v /tmp/t/config.yaml:/opt/elastalert/config.yaml -v /tmp/t/rules:/opt/elastalert/rules -e REQUESTS_CA_BUNDLE=/tmp/t/c.pem ea2 --verbose
+aae8b60f3e7eb81d4ef115b2a1877b0565444d47324c5adfd7f7af4beb48c5e9
++ sleep 45
++ docker logs ea
++ grep -iE 'arabybot|sent|error|traceback|alerts'
++ cut -c1-400
++ tail -25
+Reading index mapping 'es_mappings/8/elastalert_error.json'
+ERROR:elastalert:Error while running alert arabybot: Error posting ArabyBot alert to 1 of 2 numbers: 503 Server Error: Service Unavailable for url: https://app.arabybot.com/api/v1/messages/template. Details: {"success": false, "error_code": "TRY_AGAIN"}
+INFO:elastalert:Ran Failed logins from 2026-12-27 15:35 UTC to 2026-12-27 15:50 UTC: 1 query hits (0 already seen), 1 matches, 0 alerts sent
+INFO:elastalert:Alert 'Failed logins' sent to ArabyBot
+INFO:elastalert:Background alerts thread 1 pending alerts sent at 2026-12-27 15:50 UTC
+INFO:elastalert:Ran Failed logins from 2026-12-27 15:35 UTC to 2026-12-27 15:50 UTC: 1 query hits (1 already seen), 0 matches, 0 alerts sent
+INFO:elastalert:Background alerts thread 0 pending alerts sent at 2026-12-27 15:50 UTC
+INFO:elastalert:Background alerts thread 0 pending alerts sent at 2026-12-27 15:50 UTC
+INFO:elastalert:Ran Failed logins from 2026-12-27 15:35 UTC to 2026-12-27 15:50 UTC: 1 query hits (1 already seen), 0 matches, 0 alerts sent
+INFO:elastalert:Background alerts thread 0 pending alerts sent at 2026-12-27 15:50 UTC
+INFO:elastalert:Background alerts thread 0 pending alerts sent at 2026-12-27 15:50 UTC
+INFO:elastalert:Ran Failed logins from 2026-12-27 15:35 UTC to 2026-12-27 15:50 UTC: 1 query hits (1 already seen), 0 matches, 0 alerts sent
+INFO:elastalert:Background alerts thread 0 pending alerts sent at 2026-12-27 15:50 UTC
+INFO:elastalert:Ran Failed logins from 2026-12-27 15:36 UTC to 2026-12-27 15:51 UTC: 1 query hits (1 already seen), 0 matches, 0 alerts sent
+INFO:elastalert:Background alerts thread 0 pending alerts sent at 2026-12-27 15:51 UTC
+INFO:elastalert:Background alerts thread 0 pending alerts sent at 2026-12-27 15:51 UTC
+INFO:elastalert:Ran Failed logins from 2026-12-27 15:36 UTC to 2026-12-27 15:51 UTC: 1 query hits (1 already seen), 0 matches, 0 alerts sent
++ echo FAKE
+FAKE
++ docker logs fake
++ tail -20
+/api/v1/messages/template 503 {"success": false, "error_code": "TRY_AGAIN"} {"to": "12025550199", "reference": "elastalert-ebaf4ec41165067fd5a0d15234f2891ceee31e78ab48339db9ae6861497fe604", "template": "server_alert", "language": "ar", "variables": ["محاولة دخول فاشلة من web1; @timestamp: 2026-12-27T15:50:24Z; _id: GNgyuKIBcjQniNpcKl8W; _index: logs-1; host: web1; num_hits: 1; num_matches: 1"]}
+/api/v1/messages/template 200 {"success": true, "id": 1} {"to": "12025550123", "reference": "elastalert-2059365c04cdc68cea2a90f29ecc0d4d00b16896f7c9e1cebe2425345decd6a7", "template": "server_alert", "language": "ar", "variables": ["محاولة دخول فاشلة من web1; @timestamp: 2026-12-27T15:50:24Z; _id: GNgyuKIBcjQniNpcKl8W; _index: logs-1; host: web1; num_hits: 1; num_matches: 1"]}
+/api/v1/messages/template 200 {"success": true, "id": 2} {"to": "12025550199", "reference": "elastalert-ebaf4ec41165067fd5a0d15234f2891ceee31e78ab48339db9ae6861497fe604", "template": "server_alert", "language": "ar", "variables": ["محاولة دخول فاشلة من web1; @timestamp: 2026-12-27T15:50:24Z; _id: GNgyuKIBcjQniNpcKl8W; _index: logs-1; host: web1; num_hits: 1; num_matches: 1"]}
+/api/v1/messages/template 200 {"success": true, "duplicate": true, "id": 1} {"to": "12025550123", "reference": "elastalert-2059365c04cdc68cea2a90f29ecc0d4d00b16896f7c9e1cebe2425345decd6a7", "template": "server_alert", "language": "ar", "variables": ["محاولة دخول فاشلة من web1; @timestamp: 2026-12-27T15:50:24Z; _id: GNgyuKIBcjQniNpcKl8W; _index: logs-1; host: web1; num_hits: 1; num_matches: 1"]}
