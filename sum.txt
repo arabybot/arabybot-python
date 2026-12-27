@@ -1,0 +1,14 @@
+200 https://svnweb.freebsd.org/ports/head/graphics/ImageMagick7/
+200 https://svnweb.freebsd.org/
+403 http://www.enterprisetech.com/2014/07/16/convey-dell-fpga-appliance-accelerates-hyperscale-image-resizing/
+403 https://www.enterprisetech.com/
+200 https://cgit.freebsd.org/ports/tree/graphics/ImageMagick7
+svnweb.freebsd.org is an alias for wfe0.nyi.freebsd.org.
+wfe0.nyi.freebsd.org has address 96.47.72.84
+wfe0.nyi.freebsd.org has IPv6 address 2610:1c1:1:606c::50:15
+wfe0.nyi.freebsd.org mail is handled by 0 .
+www.enterprisetech.com has address 172.67.214.241
+www.enterprisetech.com has address 104.21.83.57
+www.enterprisetech.com has IPv6 address 2606:4700:3033::6815:5339
+www.enterprisetech.com has IPv6 address 2606:4700:3036::ac43:d6f1
+www.enterprisetech.com has HTTP service bindings 1 . alpn="h3,h2" ipv4hint=104.21.83.57,172.67.214.241 ech=AEX+DQBBIgAgACDA2+n2gpXPsq0Allme+7rQymm6ZYR/Wha8TuT4SWFwcQAEAAEAAQASY2xvdWRmbGFyZS1lY2guY29tAAA= ipv6hint=2606:4700:3033::6815:5339,2606:4700:3036::ac43:d6f1
