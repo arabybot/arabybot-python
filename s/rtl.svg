@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"  standalone="no"?>
+<svg 
+ width="800" height="450"
+ viewBox="0 0 800 450"
+ xmlns="http://www.w3.org/2000/svg"
+ xmlns:xlink="http://www.w3.org/1999/xlink"
+>
+
+<title>Gnuplot</title>
+<desc>Produced by GNUPLOT 6.0 patchlevel 2 </desc>
+
+<g id="gnuplot_canvas">
+
+<rect x="0" y="0" width="800" height="450" fill="none"/>
+<defs>
+
+	<circle id='gpDot' r='0.5' stroke-width='0.5' stroke='currentColor'/>
+	<path id='gpPt0' stroke-width='0.167' stroke='currentColor' d='M-1,0 h2 M0,-1 v2'/>
+	<path id='gpPt1' stroke-width='0.167' stroke='currentColor' d='M-1,-1 L1,1 M1,-1 L-1,1'/>
+	<path id='gpPt2' stroke-width='0.167' stroke='currentColor' d='M-1,0 L1,0 M0,-1 L0,1 M-1,-1 L1,1 M-1,1 L1,-1'/>
+	<rect id='gpPt3' stroke-width='0.167' stroke='currentColor' x='-1' y='-1' width='2' height='2'/>
+	<rect id='gpPt4' stroke-width='0.167' stroke='currentColor' fill='currentColor' x='-1' y='-1' width='2' height='2'/>
+	<circle id='gpPt5' stroke-width='0.167' stroke='currentColor' cx='0' cy='0' r='1'/>
+	<use xlink:href='#gpPt5' id='gpPt6' fill='currentColor' stroke='none'/>
+	<path id='gpPt7' stroke-width='0.167' stroke='currentColor' d='M0,-1.33 L-1.33,0.67 L1.33,0.67 z'/>
+	<use xlink:href='#gpPt7' id='gpPt8' fill='currentColor' stroke='none'/>
+	<use xlink:href='#gpPt7' id='gpPt9' stroke='currentColor' transform='rotate(180)'/>
+	<use xlink:href='#gpPt9' id='gpPt10' fill='currentColor' stroke='none'/>
+	<use xlink:href='#gpPt3' id='gpPt11' stroke='currentColor' transform='rotate(45)'/>
+	<use xlink:href='#gpPt11' id='gpPt12' fill='currentColor' stroke='none'/>
+	<path id='gpPt13' stroke-width='0.167' stroke='currentColor' d='M0,1.330 L1.265,0.411 L0.782,-1.067 L-0.782,-1.076 L-1.265,0.411 z'/>
+	<use xlink:href='#gpPt13' id='gpPt14' fill='currentColor' stroke='none'/>
+	<filter id='textbox' filterUnits='objectBoundingBox' x='0' y='0' height='1' width='1'>
+	  <feFlood flood-color='white' flood-opacity='1' result='bgnd'/>
+	  <feComposite in='SourceGraphic' in2='bgnd' operator='atop'/>
+	</filter>
+	<filter id='greybox' filterUnits='objectBoundingBox' x='0' y='0' height='1' width='1'>
+	  <feFlood flood-color='lightgrey' flood-opacity='1' result='grey'/>
+	  <feComposite in='SourceGraphic' in2='grey' operator='atop'/>
+	</filter>
+</defs>
+<g fill="none" color="white" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M72.80,402.00 L84.80,402.00 M766.39,402.00 L754.39,402.00  '/>	<g transform="translate(61.60,407.20)" stroke="none" fill="black" font-family="IBM Plex Sans Arabic" font-size="16.00"  text-anchor="end">
+		<text><tspan font-family="IBM Plex Sans Arabic" >-20</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M72.80,347.00 L84.80,347.00 M766.39,347.00 L754.39,347.00  '/>	<g transform="translate(61.60,352.20)" stroke="none" fill="black" font-family="IBM Plex Sans Arabic" font-size="16.00"  text-anchor="end">
+		<text><tspan font-family="IBM Plex Sans Arabic" > 0</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M72.80,292.00 L84.80,292.00 M766.39,292.00 L754.39,292.00  '/>	<g transform="translate(61.60,297.20)" stroke="none" fill="black" font-family="IBM Plex Sans Arabic" font-size="16.00"  text-anchor="end">
+		<text><tspan font-family="IBM Plex Sans Arabic" > 20</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M72.80,237.00 L84.80,237.00 M766.39,237.00 L754.39,237.00  '/>	<g transform="translate(61.60,242.20)" stroke="none" fill="black" font-family="IBM Plex Sans Arabic" font-size="16.00"  text-anchor="end">
+		<text><tspan font-family="IBM Plex Sans Arabic" > 40</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M72.80,182.01 L84.80,182.01 M766.39,182.01 L754.39,182.01  '/>	<g transform="translate(61.60,187.21)" stroke="none" fill="black" font-family="IBM Plex Sans Arabic" font-size="16.00"  text-anchor="end">
+		<text><tspan font-family="IBM Plex Sans Arabic" > 60</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M72.80,127.01 L84.80,127.01 M766.39,127.01 L754.39,127.01  '/>	<g transform="translate(61.60,132.21)" stroke="none" fill="black" font-family="IBM Plex Sans Arabic" font-size="16.00"  text-anchor="end">
+		<text><tspan font-family="IBM Plex Sans Arabic" > 80</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M72.80,72.01 L84.80,72.01 M766.39,72.01 L754.39,72.01  '/>	<g transform="translate(61.60,77.21)" stroke="none" fill="black" font-family="IBM Plex Sans Arabic" font-size="16.00"  text-anchor="end">
+		<text><tspan font-family="IBM Plex Sans Arabic" > 100</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M72.80,402.00 L72.80,390.00 M72.80,72.01 L72.80,84.01  '/>	<g transform="translate(72.80,431.20)" stroke="none" fill="black" font-family="IBM Plex Sans Arabic" font-size="16.00"  text-anchor="middle">
+		<text><tspan font-family="IBM Plex Sans Arabic" >-10</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M246.20,402.00 L246.20,390.00 M246.20,72.01 L246.20,84.01  '/>	<g transform="translate(246.20,431.20)" stroke="none" fill="black" font-family="IBM Plex Sans Arabic" font-size="16.00"  text-anchor="middle">
+		<text><tspan font-family="IBM Plex Sans Arabic" >-5</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M419.60,402.00 L419.60,390.00 M419.60,72.01 L419.60,84.01  '/>	<g transform="translate(419.60,431.20)" stroke="none" fill="black" font-family="IBM Plex Sans Arabic" font-size="16.00"  text-anchor="middle">
+		<text><tspan font-family="IBM Plex Sans Arabic" > 0</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M592.99,402.00 L592.99,390.00 M592.99,72.01 L592.99,84.01  '/>	<g transform="translate(592.99,431.20)" stroke="none" fill="black" font-family="IBM Plex Sans Arabic" font-size="16.00"  text-anchor="middle">
+		<text><tspan font-family="IBM Plex Sans Arabic" > 5</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M766.39,402.00 L766.39,390.00 M766.39,72.01 L766.39,84.01  '/>	<g transform="translate(766.39,431.20)" stroke="none" fill="black" font-family="IBM Plex Sans Arabic" font-size="16.00"  text-anchor="middle">
+		<text><tspan font-family="IBM Plex Sans Arabic" > 10</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M72.80,72.01 L72.80,402.00 L766.39,402.00 L766.39,72.01 L72.80,72.01 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+	<g id="gnuplot_plot_1" ><title>sin(x)</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(675.99,101.21)" stroke="none" fill="black" font-family="IBM Plex Sans Arabic" font-size="16.00"  text-anchor="end">
+		<text>sin(x)</text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(148,   0, 211)'  d='M687.19,96.01 L743.99,96.01 M72.80,345.51 L79.81,346.00 L86.81,346.53 L93.82,347.09 L100.82,347.64 L107.83,348.16
+		L114.84,348.64 L121.84,349.05 L128.85,349.37 L135.85,349.61 L142.86,349.73 L149.87,349.74 L156.87,349.65 L163.88,349.44
+		L170.88,349.14 L177.89,348.74 L184.90,348.28 L191.90,347.77 L198.91,347.22 L205.91,346.67 L212.92,346.13 L219.93,345.62
+		L226.93,345.17 L233.94,344.80 L240.94,344.51 L247.95,344.33 L254.95,344.25 L261.96,344.29 L268.97,344.44 L275.97,344.69
+		L282.98,345.03 L289.98,345.46 L296.99,345.95 L304.00,346.48 L311.00,347.03 L318.01,347.58 L325.01,348.11 L332.02,348.59
+		L339.03,349.01 L346.03,349.35 L353.04,349.59 L360.04,349.72 L367.05,349.75 L374.06,349.66 L381.06,349.47 L388.07,349.17
+		L395.07,348.79 L402.08,348.33 L409.09,347.82 L416.09,347.28 L423.10,346.72 L430.10,346.18 L437.11,345.67 L444.12,345.22
+		L451.12,344.83 L458.13,344.54 L465.13,344.34 L472.14,344.26 L479.15,344.28 L486.15,344.42 L493.16,344.66 L500.16,344.99
+		L507.17,345.41 L514.18,345.89 L521.18,346.42 L528.19,346.97 L535.19,347.53 L542.20,348.06 L549.21,348.54 L556.21,348.97
+		L563.22,349.32 L570.22,349.57 L577.23,349.71 L584.24,349.75 L591.24,349.67 L598.25,349.49 L605.25,349.21 L612.26,348.83
+		L619.26,348.38 L626.27,347.88 L633.28,347.34 L640.28,346.78 L647.29,346.24 L654.29,345.72 L661.30,345.26 L668.31,344.87
+		L675.31,344.56 L682.32,344.36 L689.32,344.26 L696.33,344.27 L703.34,344.40 L710.34,344.63 L717.35,344.96 L724.35,345.37
+		L731.36,345.84 L738.37,346.37 L745.37,346.92 L752.38,347.47 L759.38,348.00 L766.39,348.50  '/></g>
+	</g>
+	<g id="gnuplot_plot_2" ><title>x**2</title>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(675.99,125.21)" stroke="none" fill="black" font-family="IBM Plex Sans Arabic" font-size="16.00"  text-anchor="end">
+		<text>x**2</text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='rgb(  0, 158, 115)'  d='M687.19,120.01 L743.99,120.01 M72.80,72.01 L79.81,83.01 L86.81,93.78 L93.82,104.33 L100.82,114.66 L107.83,124.76
+		L114.84,134.63 L121.84,144.29 L128.85,153.71 L135.85,162.92 L142.86,171.89 L149.87,180.65 L156.87,189.18 L163.88,197.48
+		L170.88,205.56 L177.89,213.42 L184.90,221.05 L191.90,228.46 L198.91,235.64 L205.91,242.60 L212.92,249.33 L219.93,255.84
+		L226.93,262.13 L233.94,268.19 L240.94,274.02 L247.95,279.64 L254.95,285.02 L261.96,290.19 L268.97,295.12 L275.97,299.84
+		L282.98,304.33 L289.98,308.59 L296.99,312.63 L304.00,316.45 L311.00,320.04 L318.01,323.41 L325.01,326.55 L332.02,329.47
+		L339.03,332.16 L346.03,334.63 L353.04,336.87 L360.04,338.89 L367.05,340.69 L374.06,342.26 L381.06,343.61 L388.07,344.73
+		L395.07,345.63 L402.08,346.30 L409.09,346.75 L416.09,346.97 L423.10,346.97 L430.10,346.75 L437.11,346.30 L444.12,345.63
+		L451.12,344.73 L458.13,343.61 L465.13,342.26 L472.14,340.69 L479.15,338.89 L486.15,336.87 L493.16,334.63 L500.16,332.16
+		L507.17,329.47 L514.18,326.55 L521.18,323.41 L528.19,320.04 L535.19,316.45 L542.20,312.63 L549.21,308.59 L556.21,304.33
+		L563.22,299.84 L570.22,295.12 L577.23,290.19 L584.24,285.02 L591.24,279.64 L598.25,274.02 L605.25,268.19 L612.26,262.13
+		L619.26,255.84 L626.27,249.33 L633.28,242.60 L640.28,235.64 L647.29,228.46 L654.29,221.05 L661.30,213.42 L668.31,205.56
+		L675.31,197.48 L682.32,189.18 L689.32,180.65 L696.33,171.89 L703.34,162.92 L710.34,153.71 L717.35,144.29 L724.35,134.63
+		L731.36,124.76 L738.37,114.66 L745.37,104.33 L752.38,93.78 L759.38,83.01 L766.39,72.01  '/></g>
+	</g>
+<g fill="none" color="white" stroke="rgb(  0, 158, 115)" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="2.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="black" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<path stroke='black'  d='M72.80,72.01 L72.80,402.00 L766.39,402.00 L766.39,72.01 L72.80,72.01 Z  '/></g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+	<g transform="translate(419.59,41.21)" stroke="none" fill="black" font-family="IBM Plex Sans Arabic" font-size="16.00"  text-anchor="middle">
+		<text><tspan font-family="IBM Plex Sans Arabic" >‫أرسلنا 590 رسالة على WhatsApp (الخميس).‬</tspan></text>
+	</g>
+</g>
+<g fill="none" color="black" stroke="currentColor" stroke-width="1.00" stroke-linecap="butt" stroke-linejoin="miter">
+</g>
+</g>
+</svg>
+

@@ -1,0 +1,36 @@
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+0
+431116 Amiri.ttf
+235924 Plex.ttf
+Generation complete.
+Generation complete.
+Generation complete.
+-- week
+-- bars
+-- right
+-- months-EG
+-- months-SY
+-- months-LB
+-- digits
+-- rtl
+"week.gp" line 1: warning: iconv failed to convert degree sign
+
+Fontconfig error: No writable cache directories
+	/var/cache/fontconfig
+	/.cache/fontconfig
+
+Fontconfig error: No writable cache directories
+	/var/cache/fontconfig
+	/.cache/fontconfig
+Traceback (most recent call last):
+  File "/home/runner/work/arabybot-python/arabybot-python/show.py", line 1, in <module>
+    import sys,json; print(json.loads(sys.argv[sys.argv.index("-d")+1]))
+                                               ~~~~~~~~~~~~~~^^^^^^
+ValueError: list.index(x): x not in list
+s2.sh: 7: -H: not found
+2026-12-27.png
+DejaVu Sans Mono
+IBM Plex Sans Arabic
+Amiri Quran
+DejaVu Sans
+DejaVu Sans,DejaVu Sans Condensed
