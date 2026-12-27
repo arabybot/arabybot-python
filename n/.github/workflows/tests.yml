@@ -25,6 +25,7 @@ jobs:
         with:
           php-version: ${{ matrix.php }}
           extensions: intl, gd, sqlite3, pdo_sqlite
+          coverage: none
       - run: find . -name '*.php' -o -name '*.phtml' | xargs -n1 php -l
       - run: php tests/run.php
       - name: A real webtrees, a visitor and the owner

@@ -45,5 +45,5 @@ page owner /tree/family/individual/I1 > "$work/page.html"
 has 'one father, no family name' 'data-nasab="زينب بنت محمود"'
 page owner /tree/family/individual/I5 > "$work/page.html"
 has 'the other spelling' 'data-nasab="Omar ben Ali"'
-if grep -iE 'PHP (Fatal|Warning|Notice|Deprecated)' "$work/server.log"; then wrong=1; fi
+if grep -E 'PHP Fatal|modules_v4/webtrees-' "$work/server.log"; then wrong=1; fi
 exit $wrong

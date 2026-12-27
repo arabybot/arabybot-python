@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
-        with: {php-version: '${{ matrix.php }}', extensions: 'intl, gd, sqlite3, pdo_sqlite'}
+        with: {php-version: '${{ matrix.php }}', extensions: 'intl, gd, sqlite3, pdo_sqlite', coverage: none}
       - env: {GH_TOKEN: '${{ github.token }}', WANTED: '${{ matrix.webtrees }}'}
         run: |
           mkdir -p out; F="out/${{ matrix.webtrees }}-${{ matrix.php }}"

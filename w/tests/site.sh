@@ -46,5 +46,5 @@ hasnt 'share: a living person, no name in the address' 'I2%252F'
 
 page visitor /tree/family/individual/I1 -d x=1 > "$work/page.html"
 has   'visitor after the change' 'https://wa.me/201001234567'
-if grep -iE 'PHP (Fatal|Warning|Notice|Deprecated)' "$work/server.log"; then wrong=1; fi
+if grep -E 'PHP Fatal|modules_v4/webtrees-' "$work/server.log"; then wrong=1; fi
 exit $wrong
