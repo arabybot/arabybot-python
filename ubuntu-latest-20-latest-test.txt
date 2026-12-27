@@ -1,0 +1,101 @@
+
+> rtl-agent-chat@1.0.0 test
+> node --test
+
+TAP version 13
+# Subtest: a whole turn: thoughts, plan, tools, permission and the answer
+ok 1 - a whole turn: thoughts, plan, tools, permission and the answer
+  ---
+  duration_ms: 123.909924
+  ...
+# Subtest: stopping the agent also closes the question it asked
+ok 2 - stopping the agent also closes the question it asked
+  ---
+  duration_ms: 64.866763
+  ...
+# Subtest: a form is answered with its values
+ok 3 - a form is answered with its values
+  ---
+  duration_ms: 41.368314
+  ...
+# Subtest: letters that some readers take for the end of a line arrive whole
+ok 4 - letters that some readers take for the end of a line arrive whole
+  ---
+  duration_ms: 38.077727
+  ...
+# Subtest: settings, earlier conversations and a new one
+ok 5 - settings, earlier conversations and a new one
+  ---
+  duration_ms: 40.436422
+  ...
+# Subtest: the agent cannot use what this program did not offer
+ok 6 - the agent cannot use what this program did not offer
+  ---
+  duration_ms: 37.602158
+  ...
+# Subtest: signing in, before the first conversation and in the middle of one
+ok 7 - signing in, before the first conversation and in the middle of one
+  ---
+  duration_ms: 40.85122
+  ...
+# Subtest: leaving ends the agent, also behind another program and when it does not want to
+ok 8 - leaving ends the agent, also behind another program and when it does not want to
+  ---
+  duration_ms: 138.327912
+  ...
+# Subtest: what goes wrong is told
+ok 9 - what goes wrong is told
+  ---
+  duration_ms: 74.525059
+  ...
+# Subtest: only the page that was opened with the key gets in
+ok 10 - only the page that was opened with the key gets in
+  ---
+  duration_ms: 13.751701
+  ...
+# Subtest: the direction of a line follows its words, not its first letter
+ok 11 - the direction of a line follows its words, not its first letter
+  ---
+  duration_ms: 2.392064
+  ...
+# Subtest: commands, names and numbers inside a right-to-left line stay together
+ok 12 - commands, names and numbers inside a right-to-left line stay together
+  ---
+  duration_ms: 0.897958
+  ...
+# Subtest: nothing of the text is lost or added
+ok 13 - nothing of the text is lost or added
+  ---
+  duration_ms: 0.276912
+  ...
+# Subtest: what agents write is read as Markdown
+ok 14 - what agents write is read as Markdown
+  ---
+  duration_ms: 5.132578
+  ...
+# Subtest: a block of code that is still being written is shown as code
+ok 15 - a block of code that is still being written is shown as code
+  ---
+  duration_ms: 1.416251
+  ...
+# Subtest: HTML stays text and only web and mail links become links
+ok 16 - HTML stays text and only web and mail links become links
+  ---
+  duration_ms: 0.761054
+  ...
+# Subtest: a change is shown with the lines around it
+ok 17 - a change is shown with the lines around it
+  ---
+  duration_ms: 0.688135
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 674.03751
+exit 0
+1.0.0

@@ -1,0 +1,157 @@
+== claude-acp: ready after 7 s
+{
+ "agent": {
+  "name": "Claude Agent",
+  "command": "npx -y @agentclientprotocol/claude-agent-acp@0.120.1",
+  "version": "0.120.1"
+ },
+ "can": {
+  "images": true,
+  "load": true,
+  "list": true
+ },
+ "login": [],
+ "problem": null,
+ "options": [
+  "model:select",
+  "effort:select",
+  "ultracode:boolean",
+  "mode:select"
+ ]
+}
+after a message: login null [{"kind":"user","blocks":[{"type":"text","text":"السلام عليكم"}]}]
+== codex-acp: login after 6 s
+{
+ "agent": {
+  "name": "Codex",
+  "command": "npx -y @agentclientprotocol/codex-acp@2.18.0",
+  "version": "2.18.0"
+ },
+ "can": {
+  "images": true,
+  "load": true,
+  "list": true
+ },
+ "login": [
+  {
+   "id": "api-key",
+   "name": "API Key",
+   "description": "Use an API key to authenticate"
+  },
+  {
+   "id": "chat-gpt",
+   "name": "ChatGPT",
+   "description": "Use ChatGPT to authenticate"
+  },
+  {
+   "id": "chat-gpt-device-code",
+   "name": "ChatGPT (device code)",
+   "description": "Sign in to ChatGPT by opening a verification page and entering a one-time code"
+  }
+ ],
+ "problem": null
+}
+== gemini: login after 8 s
+{
+ "agent": {
+  "name": "Gemini CLI",
+  "command": "npx -y @google/gemini-cli@0.74.1 --acp",
+  "version": "0.74.1"
+ },
+ "can": {
+  "images": true,
+  "load": true,
+  "list": false
+ },
+ "login": [
+  {
+   "id": "oauth-personal",
+   "name": "Log in with Google",
+   "description": "Log in with your Google account"
+  },
+  {
+   "id": "gemini-api-key",
+   "name": "Gemini API key",
+   "description": "Use an API key with Gemini Developer API"
+  },
+  {
+   "id": "vertex-ai",
+   "name": "Vertex AI",
+   "description": "Use an API key with Vertex AI GenAI API"
+  },
+  {
+   "id": "gateway",
+   "name": "AI API Gateway",
+   "description": "Use a custom AI API Gateway"
+  }
+ ],
+ "problem": null
+}
+== fast-agent: ready after 5 s
+{
+ "agent": {
+  "name": "fast-agent-acp",
+  "command": "uvx fast-agent-acp==0.10.66 -x",
+  "version": "0.10.66"
+ },
+ "can": {
+  "images": true,
+  "load": true,
+  "list": true
+ },
+ "login": [
+  {
+   "id": "fast-agent-ai-secrets",
+   "name": "Configure fast-agent",
+   "description": "Set provider keys in fast-agent.secrets.yaml or env vars. See docs: [Configuration Reference](https://fast-agent.ai/ref/config_file/)"
+  }
+ ],
+ "problem": null,
+ "modes": [
+  "agent"
+ ]
+}
+after a message: login null [{"kind":"user","blocks":[{"type":"text","text":"السلام عليكم"}]}]
+== github-copilot-cli: login after 4 s
+{
+ "agent": {
+  "name": "Copilot",
+  "command": "npx -y @github/copilot@1.0.129 --acp",
+  "version": "1.0.129"
+ },
+ "can": {
+  "images": true,
+  "load": true,
+  "list": true
+ },
+ "login": [
+  {
+   "id": "copilot-login",
+   "name": "Log in with Copilot CLI",
+   "description": "Run `copilot login` in the terminal"
+  }
+ ],
+ "problem": null
+}
+== qwen-code: login after 6 s
+{
+ "agent": {
+  "name": "Qwen Code",
+  "command": "npx -y @qwen-code/qwen-code@0.32.0 --acp",
+  "version": "0.32.0"
+ },
+ "can": {
+  "images": true,
+  "load": true,
+  "list": true
+ },
+ "login": [
+  {
+   "id": "openai",
+   "name": "Use OpenAI API key",
+   "description": "Requires setting the `OPENAI_API_KEY` environment variable"
+  }
+ ],
+ "problem": null
+}
+exit 0

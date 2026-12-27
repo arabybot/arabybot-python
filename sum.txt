@@ -1,0 +1,52 @@
+== macos-latest-24-latest-real.txt
+== claude-acp: ready after 11 s
+== codex-acp: login after 8 s
+== gemini: login after 16 s
+== fast-agent: ready after 12 s
+== github-copilot-cli: login after 6 s
+== qwen-code: login after 8 s
+exit 0
+== macos-latest-24-latest-test.txt
+ℹ pass 17
+ℹ fail 0
+exit 0
+1.0.0
+== ubuntu-latest-20-latest-real.txt
+== claude-acp: ready after 7 s
+== codex-acp: login after 6 s
+== gemini: login after 7 s
+== fast-agent: ready after 5 s
+== github-copilot-cli: login after 4 s
+== qwen-code: login after 7 s
+exit 0
+== ubuntu-latest-20-latest-test.txt
+# pass 17
+# fail 0
+exit 0
+1.0.0
+== ubuntu-latest-24-latest-real.txt
+== claude-acp: ready after 7 s
+== codex-acp: login after 6 s
+== gemini: login after 8 s
+== fast-agent: ready after 5 s
+== github-copilot-cli: login after 4 s
+== qwen-code: login after 6 s
+exit 0
+== ubuntu-latest-24-latest-test.txt
+ℹ pass 17
+ℹ fail 0
+exit 0
+1.0.0
+== windows-latest-24-latest-real.txt
+== claude-acp: ready after 97 s
+== codex-acp: login after 31 s
+== gemini: login after 143 s
+== fast-agent: ready after 13 s
+== github-copilot-cli: login after 16 s
+== qwen-code: login after 48 s
+exit 0
+== windows-latest-24-latest-test.txt
+ℹ pass 17
+ℹ fail 0
+exit 0
+1.0.0

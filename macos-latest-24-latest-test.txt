@@ -1,0 +1,31 @@
+
+> rtl-agent-chat@1.0.0 test
+> node --test
+
+✔ a whole turn: thoughts, plan, tools, permission and the answer (153.779ms)
+✔ stopping the agent also closes the question it asked (84.54825ms)
+✔ a form is answered with its values (88.046625ms)
+✔ letters that some readers take for the end of a line arrive whole (78.879875ms)
+✔ settings, earlier conversations and a new one (60.464ms)
+✔ the agent cannot use what this program did not offer (73.853333ms)
+✔ signing in, before the first conversation and in the middle of one (75.520042ms)
+✔ leaving ends the agent, also behind another program and when it does not want to (158.73875ms)
+✔ what goes wrong is told (189.426166ms)
+✔ only the page that was opened with the key gets in (24.156292ms)
+✔ the direction of a line follows its words, not its first letter (1.899875ms)
+✔ commands, names and numbers inside a right-to-left line stay together (0.585541ms)
+✔ nothing of the text is lost or added (0.909542ms)
+✔ what agents write is read as Markdown (11.301333ms)
+✔ a block of code that is still being written is shown as code (0.343667ms)
+✔ HTML stays text and only web and mail links become links (0.470625ms)
+✔ a change is shown with the lines around it (0.414666ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1106.849208
+exit 0
+1.0.0
