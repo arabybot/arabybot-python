@@ -1,0 +1,111 @@
+
+Coverage XML written to file coverage.xml
+======================= 1 passed, 76 deselected in 2.65s =======================
+== new tests on the old code
+  +     b'0000267459 00000 n ',
+  +     b'0000267511 00000 n ',
+  +     b'0000267802 00000 n ',
+  +     b'0000276005 00000 n ',
+  +     b'0000276055 00000 n ',
+  +     b'0000277954 00000 n ',
+        b'trailer <<',
+        b'  /Info 2 0 R',
+        b'  /Root 1 0 R',
+        b'  /Size 28',
+  -     b'  /ID [<408eb11a6a3dd378cf509bb1ebef9445><b75613ec3b2aceeb588248458e09d9'
+  +     b'  /ID [<6111fdef7be9868c8c2f12d88e843245><5baf6582bf4fb01a93ea6f3540635b'
+  -     b'51>]',
+  ?       ^^
+  +     b'c8>]',
+  ?       ^^
+        b'>>',
+        b'startxref',
+  -     b'278007',
+  ?         ---
+  +     b'277976',
+  ?          +++
+        b'%%EOF',
+    ]
+====================== 14 failed, 63 deselected in 3.36s =======================
+== new tests with the fix
+test/text_region/test_text_columns.py::test_tcols_negative_gutter[-1] PASSED [ 70%]
+test/text_region/test_text_columns.py::test_tcols_negative_gutter[-0.5] PASSED [ 71%]
+test/text_region/test_text_columns.py::test_tcols_negative_gutter[nan] PASSED [ 72%]
+test/text_region/test_text_columns.py::test_tcols_negative_gutter[inf] PASSED [ 74%]
+test/text_region/test_text_columns.py::test_tcols_text_decoration_next_to_another_font_size[8-U] PASSED [ 75%]
+test/text_region/test_text_columns.py::test_tcols_text_decoration_next_to_another_font_size[8-S] PASSED [ 76%]
+test/text_region/test_text_columns.py::test_tcols_text_decoration_next_to_another_font_size[12-U] PASSED [ 77%]
+test/text_region/test_text_columns.py::test_tcols_text_decoration_next_to_another_font_size[12-S] PASSED [ 79%]
+test/text_region/test_text_columns.py::test_tcols_text_decoration_next_to_another_font_size[40-U] PASSED [ 80%]
+test/text_region/test_text_columns.py::test_tcols_text_decoration_next_to_another_font_size[40-S] PASSED [ 81%]
+test/text_region/test_text_columns.py::test_tcols_bidirectional_text[\u0633\u0639\u0631 \u0627\u0644\u0643\u062a\u0627\u0628 1,500 \u062c\u0646\u064a\u0647 \u064a\u0648\u0645 27/12/2026 \u0627\u0644\u0633\u0627\u0639\u0629 10:30.-None] PASSED [ 83%]
+test/text_region/test_text_columns.py::test_tcols_bidirectional_text[\u0633\u0639\u0631 \u0627\u0644\u0643\u062a\u0627\u0628 1,500 \u062c\u0646\u064a\u0647 \u064a\u0648\u0645 27/12/2026 \u0627\u0644\u0633\u0627\u0639\u0629 10:30.-rtl] PASSED [ 84%]
+test/text_region/test_text_columns.py::test_tcols_bidirectional_text[\u0633\u0639\u0631 \u0627\u0644\u0643\u062a\u0627\u0628 1,500 \u062c\u0646\u064a\u0647 \u064a\u0648\u0645 27/12/2026 \u0627\u0644\u0633\u0627\u0639\u0629 10:30.-ltr] PASSED [ 85%]
+test/text_region/test_text_columns.py::test_tcols_bidirectional_text[fpdf2 \u0645\u0643\u062a\u0628\u0629 \u0633\u0647\u0644\u0629\u060c \u0648\u0627\u0644\u0633\u0639\u0631 1,500 (\u0628\u062e\u0635\u0645 20%).-None] PASSED [ 87%]
+test/text_region/test_text_columns.py::test_tcols_bidirectional_text[fpdf2 \u0645\u0643\u062a\u0628\u0629 \u0633\u0647\u0644\u0629\u060c \u0648\u0627\u0644\u0633\u0639\u0631 1,500 (\u0628\u062e\u0635\u0645 20%).-rtl] PASSED [ 88%]
+test/text_region/test_text_columns.py::test_tcols_bidirectional_text[fpdf2 \u0645\u0643\u062a\u0628\u0629 \u0633\u0647\u0644\u0629\u060c \u0648\u0627\u0644\u0633\u0639\u0631 1,500 (\u0628\u062e\u0635\u0645 20%).-ltr] PASSED [ 89%]
+test/text_region/test_text_columns.py::test_tcols_bidirectional_text[The price of \u0627\u0644\u0643\u062a\u0627\u0628 is 1,500.-None] PASSED [ 90%]
+test/text_region/test_text_columns.py::test_tcols_bidirectional_text[The price of \u0627\u0644\u0643\u062a\u0627\u0628 is 1,500.-rtl] PASSED [ 92%]
+test/text_region/test_text_columns.py::test_tcols_bidirectional_text[The price of \u0627\u0644\u0643\u062a\u0627\u0628 is 1,500.-ltr] PASSED [ 93%]
+test/text_region/test_text_columns.py::test_tcols_bidirectional_text_in_several_pieces[pieces0] PASSED [ 94%]
+test/text_region/test_text_columns.py::test_tcols_bidirectional_text_in_several_pieces[pieces1] PASSED [ 96%]
+test/text_region/test_text_columns.py::test_tcols_bidirectional_text_in_several_pieces[pieces2] PASSED [ 97%]
+test/text_region/test_text_columns.py::test_tcols_text_after_right_to_left_text PASSED [ 98%]
+test/text_region/test_text_columns.py::test_tcols_bidirectional_html PASSED [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.4-final-0 ________________
+
+Coverage XML written to file coverage.xml
+============================== 77 passed in 3.53s ==============================
+== whole suite
+test/image/test_vector_image.py::test_svg_image_from_bytes_with_xml_whitespace[<svg\n-False]
+test/image/test_vector_image.py::test_svg_image_from_bytes_with_xml_whitespace[<svg\n-True]
+test/image/test_vector_image.py::test_svg_image_from_bytes_with_xml_whitespace[<svg\t-False]
+test/image/test_vector_image.py::test_svg_image_from_bytes_with_xml_whitespace[<svg\t-True]
+test/image/test_vector_image.py::test_svg_image_from_bytes_with_xml_whitespace[\xef\xbb\xbf<svg -False]
+test/image/test_vector_image.py::test_svg_image_from_bytes_with_xml_whitespace[\xef\xbb\xbf<svg -True]
+test/image/test_vector_image.py::test_svg_image_from_bytes_with_xml_whitespace[<?xml\nversion="1.0"?>\n<svg -False]
+test/image/test_vector_image.py::test_svg_image_from_bytes_with_xml_whitespace[<?xml\nversion="1.0"?>\n<svg -True]
+  /home/runner/work/arabybot-python/arabybot-python/r/test/image/test_vector_image.py:192: UserWarning: <svg> has no "viewBox", using its "width" & "height" as default "viewBox"
+    pdf.image(BytesIO(data) if as_stream else data)
+
+test/image/test_vector_image.py::test_svg_image_bounded_internal_entity
+  /home/runner/work/arabybot-python/arabybot-python/r/test/image/test_vector_image.py:271: UserWarning: <svg> has no "viewBox", using its "width" & "height" as default "viewBox"
+    image = pdf.image(BytesIO(svg))
+
+test/text/test_multi_cell.py::test_multi_cell_j_paragraphs
+  /home/runner/work/arabybot-python/arabybot-python/r/fpdf/fpdf.py:266: UserWarning: Dimensions for page format A5 were fixed in release 2.8.5
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.14.4-final-0 ________________
+
+Coverage XML written to file coverage.xml
+===== 3491 passed, 3 skipped, 2 xfailed, 33 warnings in 118.45s (0:01:58) ======
+== style
+would reformat /home/runner/work/arabybot-python/arabybot-python/r/test/text_region/test_text_columns.py
+
+Oh no! 💥 💔 💥
+2 files would be reformatted, 37 files would be left unchanged.
+************* Module test.text_region.test_text_columns
+test/text_region/test_text_columns.py:802:13: W0212: Access to a protected member _render_styled_text_line of a client class (protected-access)
+test/text_region/test_text_columns.py:867:4: W0632: Possible unbalanced tuple unpacking with sequence defined at line 801: left side has 1 label, right side has 0 values (unbalanced-tuple-unpacking)
+
+----------------------------------------------------------------------
+Your code has been rated at 9.99/10 -- below fail-under threshold (10)
+
+Success: no issues found in 37 source files
+0 errors, 0 warnings, 0 informations
+fpdf2 2.9.0 3.14.4
+auto-1.png
+auto.pdf
+cols-1.png
+cols.pdf
+noshape-1.png
+noshape.pdf
+ref-1.png
+ref.pdf
+rtl-1.png
+rtl.pdf
