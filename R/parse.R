@@ -106,8 +106,16 @@ read_entries <- function(text, wrong) {
 parse_zone <- function(text, origin = NULL) {
   faults <- list()
   wrong <- function(line, message) faults[[length(faults) + 1L]] <<- list(line = line, code = "syntax", message = message)
-  text <- sub("^\ufeff", "", enc2utf8(paste(text, collapse = "\n")))
-  if (!validUTF8(text)) text <- iconv(text, "UTF-8", "UTF-8", sub = "\ufffd")
+  text <- paste(enc2utf8(as.character(text)), collapse = "\n")
+  # Old files can hold lines in Latin-1. They are no valid UTF-8, and the text functions of R stop there.
+  if (!validUTF8(text)) {
+    text <- strsplit(text, "\n", fixed = TRUE, useBytes = TRUE)[[1]]
+    Encoding(text) <- "UTF-8"
+    odd <- !validUTF8(text)
+    text[odd] <- iconv(text[odd], "latin1", "UTF-8")
+    text <- paste(text, collapse = "\n")
+  }
+  text <- sub("^\ufeff", "", text)
   origin <- if (length(origin) && !is.na(origin)) tolower(gsub("^\\.+|\\.+$", "", origin)) else ""
   if (!nzchar(origin)) origin <- unknown_origin
   zone <- origin

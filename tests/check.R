@@ -110,6 +110,15 @@ clean("www IN TYPE65280 \\# 4 0A000001\n$INCLUDE other.zone\n$GENERATE 1-5 host$
 mistake("  A 192.0.2.1", 1, "syntax", "there is none", "")
 mistake("www \u0663 A 192.0.2.1", 1, "syntax", "\u201c\u0663\u201d is not a record type.")
 
+# lines in Latin-1 between lines in UTF-8, as one text and as a file
+old <- c(charToRaw(paste0(head, "b")), as.raw(0xfc), charToRaw("cher A 192.0.2.1\n"), charToRaw(enc2utf8("\u0645\u062a\u062c\u0631 A 192.0.2.1\n")))
+f <- check_zone(text = rawToChar(old))
+stopifnot(identical(f$line, 6:7), all(f$code == "not-ascii"), grepl("xn--bcher-kva", f$message[1], fixed = TRUE), grepl("xn--pgbep1f", f$message[2], fixed = TRUE))
+path <- tempfile(fileext = ".zone")
+writeBin(old, path)
+stopifnot(identical(check_zone(path)$message, f$message))
+unlink(path)
+
 # no cut makes it fall
 odd <- "\n\\ \"\\\n( ) ;\n$ORIGIN\n@\n@ TXT \"\"\n@ CAA 0\n@ SRV\n@ SOA\n_dmarc TXT \";;=;\"\n_dmarc TXT \"=\"\n_dmarc TXT \"\"\n.. A .\n@ MX 1 ..\n@ MX .\n@ IN SPF\n\u0645\u062a\u062c\u0631 A \u0645\u0635\u0631\n"
 raw <- charToRaw(enc2utf8(paste0(paste(readLines("zones/good.zone", encoding = "UTF-8"), collapse = "\n"), odd)))

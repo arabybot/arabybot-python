@@ -22,6 +22,8 @@ A data frame with the columns \code{change} (\code{"removed"} or \code{"added"})
 \seealso{\code{\link{read_zone}}}
 \examples{
 before <- read_zone(text = c("$ORIGIN example.com.", "@ 300 A 192.0.2.1", "www 300 CNAME @"))
-after <- read_zone(text = c("$ORIGIN example.com.", "www 60 CNAME example.com.", "@ 300 A 192.0.2.9"))
+after <- read_zone(text = c("$ORIGIN example.com.",
+                            "www 60 CNAME example.com.",
+                            "@ 300 A 192.0.2.9"))
 compare_zones(before, after)
 }
