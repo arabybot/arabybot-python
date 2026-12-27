@@ -1,0 +1,5 @@
+[33mwarn[39m:    WhatsApp: order #3 has no complete phone number, so "order_confirmed" was not sent.
+[31merror[39m:   An error occurred while processing order.placed:
+[31merror[39m:   Failed to send notification with id noti_01MATD7R1EZYW0BKRF4WH22VXK:
+Error: Failed to send notification with id noti_01MATD7R1EZYW0BKRF4WH22VXK:
+    at async whatsappOrderMessages (/tmp/tmp.4AOldmgY6x/shop/node_modules/medusa-notification-whatsapp/src/subscribers/whatsapp-order-messages.ts:60:3)

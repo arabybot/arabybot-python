@@ -1,0 +1,8 @@
+placed    {"to":"201001234567","reference":"order.placed-order_01MATD7C1P15KN2Z5ZVWAP9PXB","template":"order_confirmed","variables":["Mona","1","€30.00"],"language":"en"}
+shipped   {"to":"201001234567","reference":"shipment.created-ful_01MATD7D08QNKFVAC0BASVVNS8","template":"order_shipped","variables":["1","EG123"],"language":"en"}
+delivered {"to":"201001234567","reference":"delivery.created-ful_01MATD7D08QNKFVAC0BASVVNS8","template":"order_delivered","variables":["1"],"language":"ar"}
+canceled  {"to":"966501234567","reference":"order.canceled-order_01MATD7FH710C815VYXZV1VRRR","template":"order_canceled","variables":["2"],"language":"en"}
+no number, and left out by when: nothing sent
+Medusa keeps 5 notifications, e.g. {"id":"noti_01MATD7E6DPV79E1Z7M95K6S3J","to":"201001234567","channel":"whatsapp","template":"order_delivered","status":"success","external_id":"wamid.514","resource_id":"order_01MATD7C1P15KN2Z5ZVWAP9PXB","trigger_type":"delivery.created"}
+refused  : the order is placed, and its message is marked as failed
+{"url":"/api/v1/messages/text","status":200,"body":{"to":"201001234567","reference":"refund-1","text":"Your refund is on its way."}}

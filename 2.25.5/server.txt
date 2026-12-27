@@ -1,0 +1,93 @@
+[32minfo[39m:    redisUrl not found. A fake redis instance will be used.
+[32minfo[39m:    [Watcher] Using standard dev server (restart on file change)
+[32minfo[39m:    [Watcher] Watching filesystem to reload dev server on file change
+[32minfo[39m:    redisUrl not found. A fake redis instance will be used.
+- Creating server
+[32minfo[39m:    redisUrl not found. A fake redis instance will be used.
+[32minfo[39m:    Skipping instrumentation registration. No register function found.
+[32minfo[39m:    redisUrl not found. A fake redis instance will be used.
+[33mwarn[39m:    Local Event Bus installed. This is not recommended for production.
+[32minfo[39m:    Locking module: Using "in-memory" as default.
+[32m✔[39m Server is ready on port: 9000 – 1667ms
+[32mhttp[39m:    POST /auth/user/emailpass ← - (200) - 107.863 ms
+[32mhttp[39m:    GET /store/regions ← - (200) - 13.835 ms
+[32mhttp[39m:    GET /store/products?region_id=[redacted]&limit=1&fields=*variants ← - (200) - 66.017 ms
+[32mhttp[39m:    POST /store/carts ← - (200) - 171.738 ms
+[32mhttp[39m:    GET /store/shipping-options?cart_id=[redacted] ← - (200) - 61.891 ms
+[32mhttp[39m:    POST /store/carts/cart_01MATD7BK22HQ7QBHY93C81RJ6/shipping-methods ← - (200) - 153.553 ms
+[32mhttp[39m:    POST /store/payment-collections ← - (200) - 34.723 ms
+[32mhttp[39m:    POST /store/payment-collections/pay_col_01MATD7BXYNW9A2X7EKNEECGXA/payment-sessions ← - (200) - 33.873 ms
+[32minfo[39m:    Processing order.placed which has 1 subscribers
+[32mhttp[39m:    POST /store/carts/cart_01MATD7BK22HQ7QBHY93C81RJ6/complete ← - (200) - 211.822 ms
+[32mhttp[39m:    GET /admin/orders/order_01MATD7C1P15KN2Z5ZVWAP9PXB?fields=*items ← - (200) - 66.152 ms
+[32mhttp[39m:    GET /admin/stock-locations ← - (200) - 7.876 ms
+[32mhttp[39m:    POST /admin/orders/order_01MATD7C1P15KN2Z5ZVWAP9PXB/fulfillments?fields=*fulfillments ← - (200) - 132.276 ms
+[32minfo[39m:    Processing shipment.created which has 1 subscribers
+[32mhttp[39m:    POST /admin/orders/order_01MATD7C1P15KN2Z5ZVWAP9PXB/fulfillments/ful_01MATD7D08QNKFVAC0BASVVNS8/shipments ← - (200) - 83.141 ms
+[32minfo[39m:    Processing delivery.created which has 1 subscribers
+[32mhttp[39m:    POST /admin/orders/order_01MATD7C1P15KN2Z5ZVWAP9PXB/fulfillments/ful_01MATD7D08QNKFVAC0BASVVNS8/mark-as-delivered ← - (200) - 99.334 ms
+[32mhttp[39m:    POST /store/carts ← - (200) - 124.146 ms
+[32mhttp[39m:    GET /store/shipping-options?cart_id=[redacted] ← - (200) - 47.856 ms
+[32mhttp[39m:    POST /store/carts/cart_01MATD7F5M3481CR85V6WTC3CE/shipping-methods ← - (200) - 131.720 ms
+[32mhttp[39m:    POST /store/payment-collections ← - (200) - 23.182 ms
+[32mhttp[39m:    POST /store/payment-collections/pay_col_01MATD7FE8C8WFYWQJ23CZKG38/payment-sessions ← - (200) - 25.782 ms
+[32minfo[39m:    Processing order.placed which has 1 subscribers
+[32mhttp[39m:    POST /store/carts/cart_01MATD7F5M3481CR85V6WTC3CE/complete ← - (200) - 158.394 ms
+[32mhttp[39m:    GET /admin/orders/order_01MATD7FH710C815VYXZV1VRRR?fields=*items ← - (200) - 24.541 ms
+[32minfo[39m:    Processing order.canceled which has 1 subscribers
+[32mhttp[39m:    POST /admin/orders/order_01MATD7FH710C815VYXZV1VRRR/cancel ← - (200) - 134.167 ms
+[32mhttp[39m:    POST /store/carts ← - (200) - 110.230 ms
+[32mhttp[39m:    GET /store/shipping-options?cart_id=[redacted] ← - (200) - 43.451 ms
+[32mhttp[39m:    POST /store/carts/cart_01MATD7HEA7Y18PZPJK0VYQ0F3/shipping-methods ← - (200) - 117.411 ms
+[32mhttp[39m:    POST /store/payment-collections ← - (200) - 23.300 ms
+[32mhttp[39m:    POST /store/payment-collections/pay_col_01MATD7HP2YHV3ZGZT3G2GDQ2R/payment-sessions ← - (200) - 26.906 ms
+[32minfo[39m:    Processing order.placed which has 1 subscribers
+[33mwarn[39m:    WhatsApp: order #3 has no complete phone number, so "order_confirmed" was not sent.
+[32mhttp[39m:    POST /store/carts/cart_01MATD7HEA7Y18PZPJK0VYQ0F3/complete ← - (200) - 147.670 ms
+[32mhttp[39m:    GET /admin/orders/order_01MATD7HRZF1EY3AKYMHVY3W10?fields=*items ← - (200) - 20.819 ms
+[32mhttp[39m:    POST /store/carts ← - (200) - 108.300 ms
+[32mhttp[39m:    GET /store/shipping-options?cart_id=[redacted] ← - (200) - 42.039 ms
+[32mhttp[39m:    POST /store/carts/cart_01MATD7HXVR02B00WZ5444FDGQ/shipping-methods ← - (200) - 112.567 ms
+[32mhttp[39m:    POST /store/payment-collections ← - (200) - 21.128 ms
+[32mhttp[39m:    POST /store/payment-collections/pay_col_01MATD7J5B56NB9J140F8R1307/payment-sessions ← - (200) - 27.159 ms
+[32minfo[39m:    Processing order.placed which has 1 subscribers
+[32mhttp[39m:    POST /store/carts/cart_01MATD7HXVR02B00WZ5444FDGQ/complete ← - (200) - 154.155 ms
+[32mhttp[39m:    GET /admin/orders/order_01MATD7J85NKNGHWNBZJZM25RG?fields=*items ← - (200) - 22.815 ms
+[32mhttp[39m:    GET /admin/notifications?limit=50&fields=id,to,channel,template,status,external_id,resource_id,trigger_type ← - (200) - 9.981 ms
+[32minfo[39m:    redisUrl not found. A fake redis instance will be used.
+[32minfo[39m:    [Watcher] Using standard dev server (restart on file change)
+[32minfo[39m:    [Watcher] Watching filesystem to reload dev server on file change
+[32minfo[39m:    redisUrl not found. A fake redis instance will be used.
+- Creating server
+[32minfo[39m:    redisUrl not found. A fake redis instance will be used.
+[32minfo[39m:    Skipping instrumentation registration. No register function found.
+[32minfo[39m:    redisUrl not found. A fake redis instance will be used.
+[33mwarn[39m:    Local Event Bus installed. This is not recommended for production.
+[32minfo[39m:    Locking module: Using "in-memory" as default.
+[32m✔[39m Server is ready on port: 9000 – 1676ms
+[32mhttp[39m:    POST /auth/user/emailpass ← - (200) - 109.232 ms
+[32mhttp[39m:    GET /store/regions ← - (200) - 15.121 ms
+[32mhttp[39m:    GET /store/products?region_id=[redacted]&limit=1&fields=*variants ← - (200) - 60.665 ms
+[32mhttp[39m:    POST /store/carts ← - (200) - 190.612 ms
+[32mhttp[39m:    GET /store/shipping-options?cart_id=[redacted] ← - (200) - 76.643 ms
+[32mhttp[39m:    POST /store/carts/cart_01MATD7QCX5JVY9T2GTZJNG4PJ/shipping-methods ← - (200) - 161.810 ms
+[32mhttp[39m:    POST /store/payment-collections ← - (200) - 36.075 ms
+[32mhttp[39m:    POST /store/payment-collections/pay_col_01MATD7QS5R0WM5NJ014FSY7PC/payment-sessions ← - (200) - 34.387 ms
+[32minfo[39m:    Processing order.placed which has 1 subscribers
+[32mhttp[39m:    POST /store/carts/cart_01MATD7QCX5JVY9T2GTZJNG4PJ/complete ← - (200) - 210.511 ms
+[31merror[39m:   An error occurred while processing order.placed:
+[31merror[39m:   Failed to send notification with id noti_01MATD7R1EZYW0BKRF4WH22VXK:
+There is no template with this name on this number. (TEMPLATE_NOT_FOUND)
+Error: Failed to send notification with id noti_01MATD7R1EZYW0BKRF4WH22VXK:
+There is no template with this name on this number. (TEMPLATE_NOT_FOUND)
+    at promiseAll (/tmp/tmp.4AOldmgY6x/shop/node_modules/@medusajs/utils/src/common/promise-all.ts:35:13)
+    at processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async NotificationModuleService.createNotifications_ (/tmp/tmp.4AOldmgY6x/shop/node_modules/@medusajs/notification/src/services/notification-module-service.ts:189:7)
+    at async NotificationModuleService.createNotifications (/tmp/tmp.4AOldmgY6x/shop/node_modules/@medusajs/notification/src/services/notification-module-service.ts:84:34)
+    at async NotificationModuleService.descriptor.value (/tmp/tmp.4AOldmgY6x/shop/node_modules/@medusajs/utils/src/modules-sdk/decorators/inject-into-context.ts:27:14)
+    at async NotificationModuleService.descriptor.value (/tmp/tmp.4AOldmgY6x/shop/node_modules/@medusajs/utils/src/modules-sdk/decorators/emit-events.ts:26:22)
+    at async whatsappOrderMessages (/tmp/tmp.4AOldmgY6x/shop/node_modules/medusa-notification-whatsapp/src/subscribers/whatsapp-order-messages.ts:60:3)
+    at async subscriber (/tmp/tmp.4AOldmgY6x/shop/node_modules/@medusajs/framework/src/subscribers/subscriber-loader.ts:213:16)
+    at async EventEmitter.wrappedSubscriber (/tmp/tmp.4AOldmgY6x/shop/node_modules/@medusajs/event-bus-local/src/services/event-bus-local.ts:230:9)
+[32mhttp[39m:    GET /admin/orders/order_01MATD7QX21442WAZ6DS32PW4B?fields=*items ← - (200) - 78.804 ms
+[32mhttp[39m:    GET /admin/notifications?limit=50&fields=id,to,channel,template,status,external_id,resource_id,trigger_type ← - (200) - 8.192 ms

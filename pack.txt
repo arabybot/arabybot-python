@@ -1,0 +1,48 @@
+npm notice
+npm notice 📦  medusa-notification-whatsapp@1.0.0
+npm notice Tarball Contents
+npm notice 14.6kB .medusa/server/src/admin/index.js
+npm notice 14.6kB .medusa/server/src/admin/index.mjs
+npm notice 469B .medusa/server/src/lib/arabybot.d.ts
+npm notice 3.9kB .medusa/server/src/lib/arabybot.js
+npm notice 2.6kB .medusa/server/src/lib/orders.d.ts
+npm notice 3.8kB .medusa/server/src/lib/orders.js
+npm notice 436B .medusa/server/src/lib/phone.d.ts
+npm notice 2.2kB .medusa/server/src/lib/phone.js
+npm notice 125B .medusa/server/src/providers/whatsapp/index.d.ts
+npm notice 1.6kB .medusa/server/src/providers/whatsapp/index.js
+npm notice 1.3kB .medusa/server/src/providers/whatsapp/service.d.ts
+npm notice 6.9kB .medusa/server/src/providers/whatsapp/service.js
+npm notice 277B .medusa/server/src/subscribers/whatsapp-order-messages.d.ts
+npm notice 5.8kB .medusa/server/src/subscribers/whatsapp-order-messages.js
+npm notice 1.1kB LICENSE
+npm notice 6.5kB README.md
+npm notice 1.6kB package.json
+npm notice Tarball Details
+npm notice name: medusa-notification-whatsapp
+npm notice version: 1.0.0
+npm notice filename: medusa-notification-whatsapp-1.0.0.tgz
+npm notice package size: 17.9 kB
+npm notice unpacked size: 67.6 kB
+npm notice shasum: c00e6b9fd8af900f6ac5f95a87382467e38bff4b
+npm notice integrity: sha512-Jh57KzXU5Xh4H[...]w25+qwItqU1zQ==
+npm notice total files: 17
+npm notice
+medusa-notification-whatsapp-1.0.0.tgz
+package/LICENSE
+package/.medusa/server/src/lib/arabybot.js
+package/.medusa/server/src/admin/index.js
+package/.medusa/server/src/providers/whatsapp/index.js
+package/.medusa/server/src/lib/orders.js
+package/.medusa/server/src/lib/phone.js
+package/.medusa/server/src/providers/whatsapp/service.js
+package/.medusa/server/src/subscribers/whatsapp-order-messages.js
+package/package.json
+package/README.md
+package/.medusa/server/src/admin/index.mjs
+package/.medusa/server/src/lib/arabybot.d.ts
+package/.medusa/server/src/providers/whatsapp/index.d.ts
+package/.medusa/server/src/lib/orders.d.ts
+package/.medusa/server/src/lib/phone.d.ts
+package/.medusa/server/src/providers/whatsapp/service.d.ts
+package/.medusa/server/src/subscribers/whatsapp-order-messages.d.ts

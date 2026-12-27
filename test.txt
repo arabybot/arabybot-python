@@ -1,0 +1,92 @@
+
+> medusa-notification-whatsapp@1.0.0 test
+> node --test test/*.test.js
+
+TAP version 13
+# Subtest: writes to the shipping address first, then to the account, then to the billing address
+ok 1 - writes to the shipping address first, then to the account, then to the billing address
+  ---
+  duration_ms: 4.234523
+  type: 'test'
+  ...
+# Subtest: fills a message from functions and from plain values
+ok 2 - fills a message from functions and from plain values
+  ---
+  duration_ms: 0.751709
+  type: 'test'
+  ...
+# Subtest: finds its options in the configuration, whatever way the plugin was installed
+ok 3 - finds its options in the configuration, whatever way the plugin was installed
+  ---
+  duration_ms: 0.374574
+  type: 'test'
+  ...
+# Subtest: reads a number typed the local way with the country of the address
+ok 4 - reads a number typed the local way with the country of the address
+  ---
+  duration_ms: 5.767418
+  type: 'test'
+  ...
+# Subtest: a number with its country code wins over the country of the address
+ok 5 - a number with its country code wins over the country of the address
+  ---
+  duration_ms: 0.447205
+  type: 'test'
+  ...
+# Subtest: works without a country when the code is there
+ok 6 - works without a country when the code is there
+  ---
+  duration_ms: 0.551509
+  type: 'test'
+  ...
+# Subtest: gives null instead of guessing
+ok 7 - gives null instead of guessing
+  ---
+  duration_ms: 0.418993
+  type: 'test'
+  ...
+# Subtest: sends an approved template with its reference
+ok 8 - sends an approved template with its reference
+  ---
+  duration_ms: 15.572044
+  type: 'test'
+  ...
+# Subtest: sends a free text when there is no template
+ok 9 - sends a free text when there is no template
+  ---
+  duration_ms: 0.533902
+  type: 'test'
+  ...
+# Subtest: the language of a message wins over the one in the options
+ok 10 - the language of a message wins over the one in the options
+  ---
+  duration_ms: 0.510707
+  type: 'test'
+  ...
+# Subtest: does not ask ArabyBot about a message that WhatsApp would refuse
+ok 11 - does not ask ArabyBot about a message that WhatsApp would refuse
+  ---
+  duration_ms: 1.098906
+  type: 'test'
+  ...
+# Subtest: says why ArabyBot refused, without the key or the number
+ok 12 - says why ArabyBot refused, without the key or the number
+  ---
+  duration_ms: 1.651494
+  type: 'test'
+  ...
+# Subtest: stops Medusa at the start when the options are wrong
+ok 13 - stops Medusa at the start when the options are wrong
+  ---
+  duration_ms: 0.729259
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 498.298744

@@ -1,0 +1,29 @@
+
+> medusa-notification-whatsapp@1.0.0 build
+> medusa plugin:build
+
+ts-node cannot be loaded and used, if you are running in production don't forget to set your NODE_ENV to production
+Error: Cannot find module 'ts-node'
+Require stack:
+- /home/runner/work/arabybot-python/arabybot-python/node_modules/@medusajs/cli/cli.js
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    at Function._load (node:internal/modules/cjs/loader:1216:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+    at Object.<anonymous> (/home/runner/work/arabybot-python/arabybot-python/node_modules/@medusajs/cli/cli.js:67:20)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    '/home/runner/work/arabybot-python/arabybot-python/node_modules/@medusajs/cli/cli.js'
+  ]
+}
+[32minfo[39m:    Starting build...
+[32minfo[39m:    Compiling plugin source...
+[32minfo[39m:    Removing existing ".medusa/server" folder
+[32minfo[39m:    Compiling plugin admin extensions...
+[32minfo[39m:    Plugin build completed successfully (2.06s)
+[32minfo[39m:    Plugin admin extensions build completed successfully (2.09s)
