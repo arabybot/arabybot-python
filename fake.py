@@ -7,8 +7,8 @@ class H(BaseHTTPRequestHandler):
         d=json.loads(s.rfile.read(int(s.headers['Content-Length']))); code,b=200,{'success':True,'id':len(seen)+1}
         if s.headers['Authorization']!='Bearer abk_right': code,b=401,{'success':False,'error_code':'INVALID_KEY','message_en':'This key does not work.'}
         elif fail['n']>0: fail['n']-=1; code,b=503,{'success':False,'error_code':'TRY_AGAIN'}
-        elif d.get('reference') in seen: b={'success':True,'duplicate':True,'id':seen[d['reference']]}
-        else: seen[d.get('reference')]=len(seen)+1
+        elif d.get('reference') and d['reference'] in seen: b={'success':True,'duplicate':True,'id':seen[d['reference']]}
+        else: seen[d.get('reference') or len(seen)]=len(seen)+1
         print(s.path,code,json.dumps(b),json.dumps(d,ensure_ascii=False),flush=True)
         o=json.dumps(b).encode(); s.send_response(code); s.send_header('Content-Type','application/json'); s.send_header('Content-Length',str(len(o))); s.end_headers(); s.wfile.write(o)
     def log_message(*a): pass

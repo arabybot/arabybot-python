@@ -29,8 +29,10 @@ moduleconfig = {
         },
         "whatsapp_template": {
             "type": "string",
-            "description": "Name of an approved WhatsApp template with one body variable, which receives the message."
-            " Leave empty to send an ordinary text",
+            "description": (
+                "Name of an approved WhatsApp template with one body variable, which receives the message."
+                " Leave empty to send an ordinary text"
+            ),
         },
         "whatsapp_template_language": {
             "type": "string",

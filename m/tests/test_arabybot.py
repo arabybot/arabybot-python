@@ -143,6 +143,7 @@ def test_success_needs_an_accepted_message(status, payload, reason):
 @pytest.mark.parametrize("error", [requests.Timeout(KEY), requests.ConnectionError(NUMBER)])
 def test_network_errors_omit_credentials_and_numbers(error):
     with patch.object(arabybot.requests, "post", side_effect=error):
-        assert arabybot.handler(query())["error"] == (
-            "ArabyBot did not send to 1 of 1 numbers: the request failed or returned invalid JSON."
+        assert (
+            arabybot.handler(query())["error"]
+            == "ArabyBot did not send to 1 of 1 numbers: the request failed or returned invalid JSON."
         )
