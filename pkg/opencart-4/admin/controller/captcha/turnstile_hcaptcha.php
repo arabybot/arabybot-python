@@ -36,7 +36,7 @@ class TurnstileHcaptcha extends \Opencart\System\Engine\Controller {
 		$data['save'] = $this->url->link('extension/turnstile_hcaptcha/captcha/turnstile_hcaptcha.save', 'user_token=' . $this->session->data['user_token']);
 		$data['back'] = $this->url->link('marketplace/extension', 'user_token=' . $this->session->data['user_token'] . '&type=captcha');
 
-		foreach (['service', 'key', 'secret', 'theme', 'status'] as $field) {
+		foreach (['service', 'server', 'key', 'secret', 'theme', 'status'] as $field) {
 			$data[$field] = $this->config->get('captcha_turnstile_hcaptcha_' . $field);
 		}
 
@@ -61,15 +61,25 @@ class TurnstileHcaptcha extends \Opencart\System\Engine\Controller {
 			$json['error']['warning'] = $this->language->get('error_permission');
 		}
 
+		$own = ($this->request->post['captcha_turnstile_hcaptcha_service'] ?? '') == 'cap';
+
 		foreach (['key', 'secret'] as $field) {
 			$value = trim((string)($this->request->post['captcha_turnstile_hcaptcha_' . $field] ?? ''));
 
-			if (!preg_match('/^[\w-]{20,100}$/', $value)) {
+			if (!preg_match($own && $field == 'key' ? '/^[\w-]{6,100}$/' : '/^[\w-]{20,100}$/', $value)) {
 				$json['error'][$field] = $this->language->get('error_' . $field);
 			}
 
 			$this->request->post['captcha_turnstile_hcaptcha_' . $field] = $value;
 		}
+
+		$server = trim((string)($this->request->post['captcha_turnstile_hcaptcha_server'] ?? ''));
+
+		if ($own && !preg_match('#^https?://[\w.:-]+(/[\w./-]*)?$#', $server)) {
+			$json['error']['server'] = $this->language->get('error_server');
+		}
+
+		$this->request->post['captcha_turnstile_hcaptcha_server'] = $server;
 
 		if (!$json) {
 			// Setting

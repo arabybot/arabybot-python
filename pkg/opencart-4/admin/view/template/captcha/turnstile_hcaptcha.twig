@@ -22,7 +22,15 @@
           <div class="row mb-3">
             <label for="input-service" class="col-sm-2 col-form-label">{{ entry_service }}</label>
             <div class="col-sm-10">
-              <select name="captcha_turnstile_hcaptcha_service" id="input-service" class="form-select"><option value="turnstile"{% if service == 'turnstile' %} selected{% endif %}>{{ text_turnstile }}</option><option value="hcaptcha"{% if service == 'hcaptcha' %} selected{% endif %}>{{ text_hcaptcha }}</option></select>
+              <select name="captcha_turnstile_hcaptcha_service" id="input-service" class="form-select"><option value="turnstile"{% if service == 'turnstile' %} selected{% endif %}>{{ text_turnstile }}</option><option value="hcaptcha"{% if service == 'hcaptcha' %} selected{% endif %}>{{ text_hcaptcha }}</option><option value="cap"{% if service == 'cap' %} selected{% endif %}>{{ text_cap }}</option></select>
+            </div>
+          </div>
+          <div class="row mb-3" id="row-server"{% if service != 'cap' %} hidden{% endif %}>
+            <label for="input-server" class="col-sm-2 col-form-label">{{ entry_server }}</label>
+            <div class="col-sm-10">
+              <input type="text" name="captcha_turnstile_hcaptcha_server" value="{{ server }}" placeholder="https://cap.example.com" id="input-server" class="form-control" dir="ltr" autocomplete="off" spellcheck="false"/>
+              <div id="error-server" class="invalid-feedback"></div>
+              <div class="form-text">{{ help_server }}</div>
             </div>
           </div>
           <div class="row mb-3">
@@ -59,4 +67,7 @@
     </div>
   </div>
 </div>
+<script>
+document.getElementById('input-service').addEventListener('change', function () { document.getElementById('row-server').hidden = this.value !== 'cap'; });
+</script>
 {{ footer }}

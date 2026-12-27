@@ -29,6 +29,12 @@ class ControllerExtensionCaptchaTurnstileHcaptcha extends Controller {
 			$data['error_key'] = '';
 		}
 
+		if (isset($this->error['server'])) {
+			$data['error_server'] = $this->error['server'];
+		} else {
+			$data['error_server'] = '';
+		}
+
 		if (isset($this->error['secret'])) {
 			$data['error_secret'] = $this->error['secret'];
 		} else {
@@ -56,7 +62,7 @@ class ControllerExtensionCaptchaTurnstileHcaptcha extends Controller {
 
 		$data['cancel'] = $this->url->link('marketplace/extension', 'user_token=' . $this->session->data['user_token'] . '&type=captcha', true);
 
-		foreach (['service', 'key', 'secret', 'theme', 'status'] as $field) {
+		foreach (['service', 'server', 'key', 'secret', 'theme', 'status'] as $field) {
 			$data[$field] = $this->request->post['captcha_turnstile_hcaptcha_' . $field] ?? $this->config->get('captcha_turnstile_hcaptcha_' . $field);
 		}
 
@@ -72,15 +78,25 @@ class ControllerExtensionCaptchaTurnstileHcaptcha extends Controller {
 			$this->error['warning'] = $this->language->get('error_permission');
 		}
 
+		$own = ($this->request->post['captcha_turnstile_hcaptcha_service'] ?? '') == 'cap';
+
 		foreach (['key', 'secret'] as $field) {
 			$value = trim((string)($this->request->post['captcha_turnstile_hcaptcha_' . $field] ?? ''));
 
-			if (!preg_match('/^[\w-]{20,100}$/', $value)) {
+			if (!preg_match($own && $field == 'key' ? '/^[\w-]{6,100}$/' : '/^[\w-]{20,100}$/', $value)) {
 				$this->error[$field] = $this->language->get('error_' . $field);
 			}
 
 			$this->request->post['captcha_turnstile_hcaptcha_' . $field] = $value;
 		}
+
+		$server = trim((string)($this->request->post['captcha_turnstile_hcaptcha_server'] ?? ''));
+
+		if ($own && !preg_match('#^https?://[\w.:-]+(/[\w./-]*)?$#', $server)) {
+			$this->error['server'] = $this->language->get('error_server');
+		}
+
+		$this->request->post['captcha_turnstile_hcaptcha_server'] = $server;
 
 		return !$this->error;
 	}

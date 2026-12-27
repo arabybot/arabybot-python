@@ -1,11 +1,12 @@
 <?php
 /**
- * Turnstile or hCaptcha on the store's forms. MIT, ArabyHost.
+ * Turnstile, hCaptcha or Cap on the store's forms. MIT, ArabyHost.
  */
 class ControllerExtensionCaptchaTurnstileHcaptcha extends Controller {
 	const SERVICES = [
 		'turnstile' => ['https://challenges.cloudflare.com/turnstile/v0/siteverify', 'cf-turnstile-response'],
-		'hcaptcha'  => ['https://api.hcaptcha.com/siteverify', 'h-captcha-response']
+		'hcaptcha'  => ['https://api.hcaptcha.com/siteverify', 'h-captcha-response'],
+		'cap'       => ['', 'cap-token'] // the store's own server, from the settings
 	];
 
 	/**
@@ -18,6 +19,7 @@ class ControllerExtensionCaptchaTurnstileHcaptcha extends Controller {
 
 		$data['service'] = $this->service();
 		$data['site_key'] = $this->config->get('captcha_turnstile_hcaptcha_key');
+		$data['server'] = $this->server();
 		$data['theme'] = $this->config->get('captcha_turnstile_hcaptcha_theme') == 'dark' ? 'dark' : 'light';
 		$data['language'] = substr((string)($this->session->data['language'] ?? $this->config->get('config_language')), 0, 2);
 		$data['error_captcha'] = $error['captcha'] ?? '';
@@ -52,7 +54,7 @@ class ControllerExtensionCaptchaTurnstileHcaptcha extends Controller {
 			return '';
 		}
 
-		$answer = $this->ask(self::SERVICES[$service][0], ['secret' => $this->config->get('captcha_turnstile_hcaptcha_secret'), 'response' => $token]);
+		$answer = $this->ask($service == 'cap' ? $this->server() . 'siteverify' : self::SERVICES[$service][0], ['secret' => $this->config->get('captcha_turnstile_hcaptcha_secret'), 'response' => $token], $service == 'cap');
 
 		if ($answer === null) {
 			$this->log->write('Turnstile and hCaptcha: ' . $service . ' did not answer, a form was held back');
@@ -61,7 +63,7 @@ class ControllerExtensionCaptchaTurnstileHcaptcha extends Controller {
 		}
 
 		if (($answer['success'] ?? false) !== true) {
-			if (array_intersect((array)($answer['error-codes'] ?? []), ['invalid-input-secret', 'missing-input-secret', 'sitekey-secret-mismatch'])) {
+			if (array_intersect((array)($answer['error-codes'] ?? []), ['invalid-input-secret', 'missing-input-secret', 'sitekey-secret-mismatch']) || strpos((string)($answer['error'] ?? ''), 'secret') !== false) {
 				$this->log->write('Turnstile and hCaptcha: ' . $service . ' does not accept the secret key');
 			}
 
@@ -74,13 +76,20 @@ class ControllerExtensionCaptchaTurnstileHcaptcha extends Controller {
 	}
 
 	private function service(): string {
-		return $this->config->get('captcha_turnstile_hcaptcha_service') == 'hcaptcha' ? 'hcaptcha' : 'turnstile';
+		$service = (string)$this->config->get('captcha_turnstile_hcaptcha_service');
+
+		return isset(self::SERVICES[$service]) ? $service : 'turnstile';
 	}
 
-	private function ask(string $url, array $fields): ?array {
+	// Cap's address with the site key at its end, the same for the widget and for the check.
+	private function server() {
+		return rtrim((string)$this->config->get('captcha_turnstile_hcaptcha_server'), '/') . '/' . $this->config->get('captcha_turnstile_hcaptcha_key') . '/';
+	}
+
+	private function ask(string $url, array $fields, $json = false): ?array {
 		$curl = curl_init($url);
 
-		curl_setopt_array($curl, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => http_build_query($fields), CURLOPT_RETURNTRANSFER => true, CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_TIMEOUT => 10]);
+		curl_setopt_array($curl, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $json ? json_encode($fields) : http_build_query($fields), CURLOPT_HTTPHEADER => ['Content-Type: application/' . ($json ? 'json' : 'x-www-form-urlencoded')], CURLOPT_RETURNTRANSFER => true, CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_TIMEOUT => 10]);
 
 		$answer = json_decode((string)curl_exec($curl), true);
 

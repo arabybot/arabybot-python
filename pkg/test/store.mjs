@@ -1,5 +1,6 @@
 // Goes through a running store as its owner and as a visitor. Turnstile answers with its public test keys; hCaptcha's
-// widget is replaced by a stand-in that hands over the public test token, which hCaptcha's own server then checks.
+// widget is replaced by a stand-in that hands over the public test token, which hCaptcha's own server then checks. Cap is a
+// real server that store.sh starts.
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -10,7 +11,7 @@ const sql = (q) => execFileSync('docker', ['exec', 'db', 'mariadb', '-uroot', '-
 const set = (key, value) => { sql(`DELETE FROM oc_setting WHERE store_id=0 AND \`key\`='${key}'`); sql(`INSERT INTO oc_setting SET store_id=0, code='${key.startsWith('config') ? 'config' : 'captcha_turnstile_hcaptcha'}', \`key\`='${key}', value='${Array.isArray(value) ? JSON.stringify(value) : value}', serialized=${Array.isArray(value) ? 1 : 0}`); };
 const customers = () => Number(sql('SELECT COUNT(*) FROM oc_customer'));
 const field = (name) => `[name="captcha_turnstile_hcaptcha_${name}"]`;
-const browser = await chromium.launch({ executablePath: process.env.CHROME });
+const browser = await chromium.launch({ executablePath: process.env.CHROME, args: ['--host-resolver-rules=MAP cap.test 127.0.0.1'] });
 const shot = async (p, name) => { if (shots) await p.screenshot({ path: `${shots}/${V}-${name}.png`, fullPage: false }); };
 const ok = (what) => console.log(`ok ${V}: ${what}`);
 let page;
@@ -30,7 +31,10 @@ try {
   await row.locator('a.btn-success').click(); await row.locator('a.btn-primary').waitFor(); await page.waitForTimeout(500); await row.locator('a.btn-primary').click();
   await page.waitForSelector(field('key')); await page.fill(field('key'), 'x'); await page.fill(field('secret'), 'not a key');
   const save = () => page.click('button[form="form-captcha"]');
-  await save(); await page.getByText('This is not a secret key').waitFor(); ok('wrong keys are not saved');
+  await save(); await page.getByText('This is not a secret key').waitFor();
+  assert.equal(await page.locator('#input-server').isVisible(), false); await page.selectOption('#input-service', 'cap'); await page.fill('#input-server', 'cap.test');
+  await save(); await page.getByText('This is not an address').waitFor(); assert.equal(await page.locator('#input-server').isVisible(), true); await shot(page, 'cap-admin');
+  await page.selectOption('#input-service', 'turnstile'); await page.fill('#input-server', ''); ok('wrong keys and a wrong address are not saved');
   await page.fill(field('key'), '1x00000000000000000000AA'); await page.fill(field('secret'), '1x0000000000000000000000000000000AA');
   if (four) await page.check('#input-status'); else await page.selectOption('#input-status', '1');
   await save(); await page.locator('.alert-success').first().waitFor();
@@ -86,4 +90,20 @@ try {
   await page.goto(U + 'index.php?route=information/contact'); await solved('h-captcha-response'); assert.deepEqual(await page.evaluate(() => [window.seen.hl, window.seen.sitekey]), ['en', '10000000-ffff-ffff-ffff-000000000001']);
   await page.fill('#input-name', 'Sara Ali'); await page.fill('#input-email', 'sara@example.com'); await page.fill('#input-enquiry', 'Do you deliver to Alexandria?'); await send();
   await page.waitForURL(/success/, { timeout: 20000 }); ok('hCaptcha: a message is sent');
+
+  const cap = async (path, body, headers = {}) => (await fetch('http://127.0.0.1:3000' + path, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(body) })).json();
+  const session = await cap('/auth/login', { admin_key: process.env.CAP_ADMIN_KEY });
+  const made = await cap('/server/keys', { name: 'shop' }, { authorization: 'Bearer ' + btoa(JSON.stringify({ token: session.session_token, hash: session.hashed_token })) });
+  // Saved through the settings page this time, because Cap's short site key and its address have rules of their own.
+  page = await owner.newPage(); await go(four ? 'extension/turnstile_hcaptcha/captcha/turnstile_hcaptcha' : 'extension/captcha/turnstile_hcaptcha');
+  await page.selectOption('#input-service', 'cap'); await page.fill('#input-server', 'http://cap.test:3000/'); await page.fill(field('key'), made.siteKey); await page.fill(field('secret'), made.secretKey);
+  await save(); await page.locator('.alert-success').first().waitFor(); assert.equal(sql("SELECT value FROM oc_setting WHERE `key`='captcha_turnstile_hcaptcha_service'"), 'cap');
+  const write = async (tick) => {
+    await visitor(); await page.goto(U + 'index.php?route=information/contact'); await page.locator('cap-widget').waitFor(); await page.waitForFunction(() => customElements.get('cap-widget'));
+    if (tick) { await page.locator('cap-widget').click(); await solved('cap-token'); await page.waitForTimeout(700); await page.locator('cap-widget').scrollIntoViewIfNeeded(); await shot(page, 'cap-contact'); }
+    await page.fill('#input-name', 'Sara Ali'); await page.fill('#input-email', 'sara@example.com'); await page.fill('#input-enquiry', 'Do you deliver to Alexandria?'); await send();
+  };
+  await write(false); await said('The check is not complete');
+  await write(true); await page.waitForURL(/success/, { timeout: 20000 });
+  set('captcha_turnstile_hcaptcha_secret', 'sk-this-is-not-the-secret-of-this-key'); await write(true); await said('The check is not complete'); ok('Cap on a server of its own: saved, a message is sent, no check or a wrong secret and it is not');
 } catch (e) { await shot(page, 'failed'); console.log('FAILED', V, page.url().replace(/user_token=\w+/, '…'), String(e.message).slice(0, 400)); process.exitCode = 1; } finally { await browser.close(); }

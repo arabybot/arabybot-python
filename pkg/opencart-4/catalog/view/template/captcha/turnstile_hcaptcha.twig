@@ -8,6 +8,17 @@
 <script>
 (function () {
   var place = document.getElementById('{{ id }}'), name = '{{ service }}';
+  if (name === 'cap') { // an element of the page: it writes its own hidden field into the form
+    var box = document.createElement('cap-widget');
+    box.setAttribute('data-cap-api-endpoint', '{{ server }}'); box.setAttribute('data-cap-theme', '{{ theme }}'); box.setAttribute('data-cap-lang', '{{ language }}');
+    place.appendChild(box);
+    if (window.customElements.get('cap-widget') || document.getElementById('cap-script')) return;
+    var own = document.createElement('script');
+    own.id = 'cap-script'; own.src = 'https://cdn.jsdelivr.net/npm/cap-widget@0.1.69/cap.min.js'; own.crossOrigin = 'anonymous';
+    own.integrity = 'sha384-rUhgADsCWGL/OZbESx5emY1HFSQQ0XjeitUhXJi7xgRGT5u0tKKQ3jaxc3Lnfwq8';
+    document.head.appendChild(own);
+    return;
+  }
   function draw() {
     window[name].render(place, name === 'hcaptcha' ? { sitekey: '{{ site_key }}', theme: '{{ theme }}', hl: '{{ language }}' } : { sitekey: '{{ site_key }}', theme: '{{ theme }}', language: '{{ language }}', size: 'flexible' });
   }
