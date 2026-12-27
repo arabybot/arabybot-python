@@ -1,0 +1,21 @@
+curl: (60) SSL certificate OpenSSL verify result: certificate has expired (10)
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the webpage mentioned above.
+301 https://www.php-editors.com/articles/sql_phpmyadmin.php
+grep: x.html: No such file or directory
+curl: (60) SSL certificate OpenSSL verify result: certificate has expired (10)
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the webpage mentioned above.
+000 https://www.php-editors.com/
+curl: (28) Operation timed out after 20208 milliseconds with 0 bytes received
+301 https://demo.phpmyadmin.net/master-config/index.php?route=/changelog
+200 https://www.phpmyadmin.net/try/
+<title>Try · phpMyAdmin
+200 https://lua.org/manual/
+<TITLE>Lua: reference manuals
