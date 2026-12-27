@@ -3,12 +3,40 @@ cost_matrix <- function(values) matrix(values, nrow = length(symbol_codes), byro
 costs <- list(latin = cost_matrix(cost_latin), cross = cost_matrix(cost_cross))
 cuts <- list(latin = cut_latin, cross = cut_cross)
 
+# Sounds that are easily read for one another make a family. A sound that the other name has no partner for in its family
+# must be left out or changed into another family, and neither is cheap: that gives a lower bound without any alignment.
+families <- lapply(costs, function(cost) {
+  swap <- cost[, -1L]
+  family <- stats::cutree(stats::hclust(stats::as.dist(swap), "single"), h = 1.5)
+  across <- min(swap[outer(family, family, "!=")])
+  list(family = family, price = pmin(as.vector(tapply(cost[, 1L], family, min)), across))
+})
+
+count_sounds <- function(x, kind) {
+  parts <- strsplit(x, "")
+  family <- families[[kind]]$family[match(unlist(parts), symbol_codes)]
+  size <- max(families[[kind]]$family)
+  matrix(tabulate((family - 1L) * length(x) + rep(seq_along(x), lengths(parts)), length(x) * size), ncol = size)
+}
+
+least_distance <- function(i, j, counts, lengths, kind) {
+  price <- families[[kind]]$price
+  more <- less <- numeric(length(i))
+  for (f in seq_along(price)) {
+    d <- (counts[i, f] - counts[j, f]) * price[f]
+    more <- more + pmax(d, 0)
+    less <- less + pmax(-d, 0)
+  }
+  pmax(more, less) / sqrt((lengths[i] + lengths[j]) / 2)
+}
+
 # Sounds as a matrix of numbers: one row per name, 0 after the end.
 encode <- function(x) {
   parts <- strsplit(x, "")
   width <- max(1L, lengths(parts))
-  t(vapply(parts, function(p) c(match(p, symbol_codes), integer(width - length(p))), integer(width), USE.NAMES = FALSE)) -> m
-  if (width == 1L) matrix(m, ncol = 1L) else m
+  out <- matrix(0L, length(x), width)
+  out[cbind(rep(seq_along(x), lengths(parts)), sequence(lengths(parts)))] <- match(unlist(parts), symbol_codes)
+  out
 }
 
 # Weighted edit distance of a[i] and b[i] for all i at once: the loops run over letters, not over names.

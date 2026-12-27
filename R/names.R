@@ -2,12 +2,12 @@ glue_latin <- function(x) {
   x <- suball("[^a-z ]", "", suball("[-_.,;/]", " ", fold(x)))
   x <- paste0(" ", suball(" +", " ", x), " ")
   x <- suball(" (bin|ibn|ben|bint|bent|ould|wuld)(?= )", "", x)
-  x <- suball(" (abd[aeiou]*[lrsnzdt]?) ((?:al|el|ul|ar|er|as|es|an|en|ad|ed|at|et|az|ez|ash|esh|ach|ech) )?(?=[a-z])", " \\1_\\2", x)
+  x <- suball(" (abd[aeiou]*[lrsnzdt]?) (?:(al|el|ul|ar|er|as|es|an|en|ad|ed|at|et|az|ez|ash|esh|ach|ech) )?(?=[a-z])", " \\1_\\2_", x)
   x <- suball("(?<=[a-z]) (al|el|ad|ed|ud|ul|il) ?(din|deen|dine|dyn) ", "_\\1_\\2 ", x)
   x <- suball("(?<=[a-z]) ([aeu](?:l|d)d(?:in|een|ine)) ", "_\\1 ", x)
   x <- suball(" (al|el|ul|as(?= s)|es(?= s)|ar(?= r)|er(?= r)|an(?= n)|en(?= n)|ad(?= d)|ed(?= d)|at(?= t)|et(?= t)|az(?= z)|ez(?= z)|ash(?= sh)|esh(?= sh)|ech(?= ch)|ach(?= ch)) (?=[a-z]{2})", " \\1_", x)
   x <- suball(" (abu|abou|abo|bu|bou|umm|oum|um|om) (?=[a-z])", " \\1_", x)
-  suball("^ +| +$", "", suball("_ ", "_", x))
+  suball("^ +| +$", "", suball("_+", "_", x))
 }
 
 glue_arabic <- function(x) {
@@ -27,75 +27,70 @@ name_words <- function(x) {
   strsplit(x, " +")
 }
 
-# For pairs of names: the words of the shorter one, in their order, each against the best word of the longer one.
-score_pairs <- function(wx, wy, i, j, whole) {
-  words <- unique(c(unlist(wx), unlist(wy)))
-  if (!length(words)) return(rep(0, length(i)))
-  sounds <- name_sounds(words)
-  arabic <- is_arabic(words)
-  grid <- function(w) {
-    n <- lengths(w)
-    m <- matrix(0L, length(w), max(1L, n))
-    m[cbind(rep(seq_along(w), n), sequence(n))] <- match(unlist(w), words)
-    m
-  }
-  gx <- grid(wx)[i, , drop = FALSE]
-  gy <- grid(wy)[j, , drop = FALSE]
-  nx <- lengths(wx)[i]
-  ny <- lengths(wy)[j]
-  wide <- max(ncol(gx), ncol(gy))
-  pad <- function(m) cbind(m, matrix(0L, nrow(m), wide - ncol(m)))
-  gx <- pad(gx)
-  gy <- pad(gy)
-  turn <- nx > ny
-  a <- gx
-  a[turn, ] <- gy[turn, ]
-  b <- gy
-  b[turn, ] <- gx[turn, ]
-  na <- pmin(nx, ny)
-  nb <- pmax(nx, ny)
+word_grid <- function(w, words) {
+  n <- lengths(w)
+  out <- matrix(0L, length(w), max(1L, n))
+  out[cbind(rep(seq_along(w), n), sequence(n))] <- match(unlist(w), words)
+  out
+}
 
-  # each pair of words is compared once
-  size <- length(words) + 1
-  cells <- vector("list", wide * wide)
-  for (r in seq_len(wide)) for (s in r:wide) cells[[(r - 1L) * wide + s]] <- ifelse(a[, r] > 0L & b[, s] > 0L, a[, r] * size + b[, s], NA)
-  key <- unique(unlist(cells))
-  key <- key[!is.na(key)]
-  value <- word_similarity(key %/% size, key %% size, words, sounds, arabic)
-
-  best <- matrix(0, length(i), wide + 1L)
-  out <- rep(-Inf, length(i))
+# For pairs of names, given as rows of word numbers with 0 after the end: the words of the shorter name, in their order, each
+# against the best word of the longer one. value(i, j) is the similarity of words i and j.
+score_pairs <- function(a, b, whole, value) {
+  n <- nrow(a)
+  na <- rowSums(a > 0L)
+  nb <- rowSums(b > 0L)
+  wide <- max(ncol(a), ncol(b))
+  a <- cbind(a, matrix(0L, n, wide - ncol(a)))
+  b <- cbind(b, matrix(0L, n, wide - ncol(b)))
+  uneven <- na != nb
+  turn <- na > nb
+  shorter <- a
+  shorter[turn, ] <- b[turn, ]
+  b[turn, ] <- a[turn, ]
+  few <- pmin(na, nb)
+  many <- pmax(na, nb)
+  best <- matrix(0, n, wide + 1L)
+  out <- rep(-Inf, n)
   for (r in seq_len(wide)) {
     before <- best
     best[] <- -Inf
     for (s in seq_len(wide)) {
-      here <- if (s >= r) log(value[match(cells[[(r - 1L) * wide + s]], key)]) else rep(-Inf, length(i))
-      here[is.na(here)] <- -Inf
+      here <- rep(-Inf, n)
+      if (s >= r) {
+        both <- which(shorter[, r] > 0L & b[, s] > 0L)
+        here[both] <- log(value(shorter[both, r], b[both, s]))
+      }
       best[, s + 1L] <- pmax(best[, s], before[, s] + here)
     }
-    ends <- na == r
-    out[ends] <- best[cbind(which(ends), nb[ends] + 1L)] / r
+    ends <- which(few == r)
+    out[ends] <- best[cbind(ends, many[ends] + 1L)] / r
   }
   out <- exp(out)
-  if (whole) out[nx != ny] <- 0
+  if (whole) out[uneven] <- 0
   out
 }
 
-word_similarity <- function(i, j, words, sounds, arabic) {
-  out <- numeric(length(i))
-  same <- sounds[i] == sounds[j] & sounds[i] != ""
-  out[same] <- 1
-  todo <- which(!same & sounds[i] != "" & sounds[j] != "")
+# Similarities of words i and j; pairs that cannot be alike are left at next to nothing.
+word_similarity <- function(i, j, words, sounds = name_sounds(words), arabic = is_arabic(words)) {
+  out <- rep(1e-6, length(i))
+  heard <- sounds[i] != "" & sounds[j] != ""
+  out[heard & sounds[i] == sounds[j]] <- 1
   cross <- arabic[i] != arabic[j]
+  size <- nchar(sounds)
   for (kind in c("latin", "cross")) {
-    part <- todo[cross[todo] == (kind == "cross")]
+    part <- which(heard & out < 1 & cross == (kind == "cross"))
+    if (!length(part)) next
+    counts <- count_sounds(sounds, kind)
+    part <- part[least_distance(i[part], j[part], counts, size, kind) < cuts[[kind]][["at"]] + 3]
     for (piece in split(part, ceiling(seq_along(part) / 50000))) {
-      a <- ifelse(kind == "latin" | arabic[i[piece]], sounds[i[piece]], sounds[j[piece]])
-      b <- ifelse(kind == "latin" | arabic[i[piece]], sounds[j[piece]], sounds[i[piece]])
-      out[piece] <- sound_similarity(a, b, kind)
+      turn <- kind == "cross" & arabic[j[piece]]
+      a <- sounds[ifelse(turn, j[piece], i[piece])]
+      b <- sounds[ifelse(turn, i[piece], j[piece])]
+      out[piece] <- pmax(sound_similarity(a, b, kind), 1e-6)
     }
   }
-  pmax(out, 1e-6)
+  out
 }
 
 compare_names <- function(x, y, whole = FALSE) {
@@ -112,7 +107,20 @@ compare_names <- function(x, y, whole = FALSE) {
   uy <- unique(y[ok])
   wx <- name_words(ux)
   wy <- name_words(uy)
-  out[ok] <- score_pairs(wx, wy, match(x[ok], ux), match(y[ok], uy), whole)
+  words <- unique(c(unlist(wx), unlist(wy)))
+  if (!length(words)) {
+    out[ok] <- 0
+    return(out)
+  }
+  sounds <- name_sounds(words)
+  arabic <- is_arabic(words)
+  value <- function(i, j) {
+    key <- (i - 1) * length(words) + j
+    once <- !duplicated(key)
+    word_similarity(i[once], j[once], words, sounds, arabic)[match(key, key[once])]
+  }
+  out[ok] <- score_pairs(word_grid(wx, words)[match(x[ok], ux), , drop = FALSE],
+                         word_grid(wy, words)[match(y[ok], uy), , drop = FALSE], whole, value)
   out
 }
 
@@ -125,13 +133,22 @@ match_names <- function(x, table, threshold = 0.5, whole = FALSE) {
   score <- rep(NA_real_, length(x))
   ux <- unique(x[!is.na(x)])
   ut <- unique(table[!is.na(table)])
-  if (length(ux) && length(ut)) {
-    wx <- name_words(ux)
-    wt <- name_words(ut)
+  wx <- name_words(ux)
+  wt <- name_words(ut)
+  if (length(unlist(wx)) && length(unlist(wt))) {
+    words <- unlist(wt)[!duplicated(unlist(wt))]
+    grid <- word_grid(wt, words)
     step <- max(1L, floor(200000 / length(ut)))
     for (part in split(seq_along(ux), ceiling(seq_along(ux) / step))) {
-      s <- score_pairs(wx[part], wt, rep(seq_along(part), each = length(ut)), rep(seq_along(ut), length(part)), whole)
-      s <- matrix(s, nrow = length(ut))
+      asked <- unique(unlist(wx[part]))
+      all <- c(asked, words)
+      size <- length(asked)
+      table_of <- matrix(word_similarity(rep(seq_len(size), length(words)), size + rep(seq_along(words), each = size), all), size)
+      a <- word_grid(wx[part], asked)[rep(seq_along(part), each = length(ut)), , drop = FALSE]
+      b <- grid[rep(seq_along(ut), length(part)), , drop = FALSE]
+      # score_pairs() may turn a pair round, so the numbers of the table's words begin after those of the asked ones
+      b[b > 0L] <- b[b > 0L] + size
+      s <- matrix(score_pairs(a, b, whole, function(i, j) table_of[cbind(pmin(i, j), pmax(i, j) - size)]), nrow = length(ut))
       best <- max.col(t(s), ties.method = "first")
       top <- s[cbind(best, seq_along(part))]
       keep <- top >= threshold
