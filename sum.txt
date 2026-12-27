@@ -1,0 +1,96 @@
+ab ok   npm install --no-audit --no-fund
+ab ok   Start a local Convex deployment
+ab ok   npx convex env set ARABYBOT_SEND_KEY a-key-nobody-has
+ab ok   npm run build:codegen
+ab ok   npx convex dev --once --typecheck-components
+ab ok   The generated files in the repository are the current ones
+ab ok   npm run typecheck
+ab ok   npm test
+ab ok   Use the example app
+ab npm notice 1.1kB LICENSE
+ab npm notice 6.2kB README.md
+ab npm notice 6.7kB dist/client/index.d.ts
+ab npm notice 1.8kB dist/client/index.d.ts.map
+ab npm notice 1.3kB dist/client/index.js
+ab npm notice 1.1kB dist/component/_generated/api.d.ts
+ab npm notice 2.1kB dist/component/_generated/component.d.ts
+ab npm notice 1.8kB dist/component/_generated/component.d.ts.map
+ab npm notice 1.7kB dist/component/_generated/dataModel.d.ts
+ab npm notice 6.5kB dist/component/_generated/server.d.ts
+ab npm notice 1.9kB dist/component/_generated/server.d.ts.map
+ab npm notice 3.8kB dist/component/_generated/server.js
+ab npm notice 2.2kB dist/component/arabybot.js
+ab npm notice 2.2kB dist/component/arabybot.js.map
+ab npm notice 1.9kB dist/component/delivery.d.ts
+ab npm notice 5.7kB dist/component/delivery.js
+ab npm notice 7.3kB dist/component/delivery.js.map
+ab npm notice 2.3kB dist/component/messages.d.ts
+ab npm notice 4.8kB dist/component/messages.js
+ab npm notice 5.3kB dist/component/messages.js.map
+ab npm notice 8.8kB dist/component/schema.d.ts
+ab npm notice 2.3kB dist/component/schema.js
+ab npm notice 2.4kB dist/component/schema.js.map
+ab npm notice 2.2kB package.json
+ab npm notice 2.7kB src/client/index.ts
+ab npm notice 1.2kB src/component/_generated/api.ts
+ab npm notice 2.1kB src/component/_generated/component.ts
+ab npm notice 1.7kB src/component/_generated/dataModel.ts
+ab npm notice 6.9kB src/component/_generated/server.ts
+ab npm notice 2.6kB src/component/arabybot.ts
+ab npm notice 8.6kB src/component/component.test.ts
+ab npm notice 5.5kB src/component/delivery.ts
+ab npm notice 4.6kB src/component/messages.ts
+ab npm notice 2.2kB src/component/schema.ts
+ab npm notice package size: 29.8 kB
+ab npm notice unpacked size: 132.8 kB
+ab npm notice total files: 55
+ah ok   npm install --no-audit --no-fund
+ah ok   Start a local Convex deployment
+ah ok   npm run build:codegen
+ah ok   npx convex dev --once --typecheck-components
+ah ok   The generated files in the repository are the current ones
+ah ok   npm run typecheck
+ah ok   npm test
+ah ok   Use the example app
+ah npm notice 1.1kB LICENSE
+ah npm notice 5.4kB README.md
+ah npm notice 6.3kB dist/client/index.d.ts
+ah npm notice 1.6kB dist/client/index.d.ts.map
+ah npm notice 1.9kB dist/client/index.js
+ah npm notice 1.6kB dist/client/index.js.map
+ah npm notice 1.3kB dist/component/_generated/api.d.ts
+ah npm notice 2.4kB dist/component/_generated/component.d.ts
+ah npm notice 1.9kB dist/component/_generated/component.d.ts.map
+ah npm notice 1.7kB dist/component/_generated/dataModel.d.ts
+ah npm notice 6.5kB dist/component/_generated/server.d.ts
+ah npm notice 1.9kB dist/component/_generated/server.d.ts.map
+ah npm notice 3.8kB dist/component/_generated/server.js
+ah npm notice 4.2kB dist/component/checks.js
+ah npm notice 5.4kB dist/component/checks.js.map
+ah npm notice 2.4kB dist/component/domains.d.ts
+ah npm notice 3.8kB dist/component/domains.js
+ah npm notice 4.7kB dist/component/domains.js.map
+ah npm notice 1.0kB dist/component/names.js
+ah npm notice 1.1kB dist/component/names.js.map
+ah npm notice 4.2kB dist/component/registries.js
+ah npm notice 4.7kB dist/component/registries.js.map
+ah npm notice 8.4kB dist/component/schema.d.ts
+ah npm notice 1.5kB dist/component/schema.js
+ah npm notice 1.7kB dist/component/schema.js.map
+ah npm notice 1.3kB dist/component/warnings.js
+ah npm notice 1.3kB dist/component/warnings.js.map
+ah npm notice 2.1kB package.json
+ah npm notice 2.7kB src/client/index.ts
+ah npm notice 1.4kB src/component/_generated/api.ts
+ah npm notice 2.7kB src/component/_generated/component.ts
+ah npm notice 1.7kB src/component/_generated/dataModel.ts
+ah npm notice 7.1kB src/component/_generated/server.ts
+ah npm notice 3.9kB src/component/checks.ts
+ah npm notice 8.4kB src/component/component.test.ts
+ah npm notice 3.6kB src/component/domains.ts
+ah npm notice 4.4kB src/component/registries.ts
+ah npm notice 1.5kB src/component/schema.ts
+ah npm notice 1.4kB src/component/warnings.ts
+ah npm notice package size: 31.7 kB
+ah npm notice unpacked size: 139.0 kB
+ah npm notice total files: 70

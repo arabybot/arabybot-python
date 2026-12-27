@@ -1,0 +1,50 @@
+[
+  {
+    "checkedAt": 1798333520935,
+    "domain": "convex.dev",
+    "expiresOn": "2027-08-28",
+    "name": "convex.dev",
+    "owner": "nile",
+    "registrar": "Namecheap Inc.",
+    "status": "ok"
+  },
+  {
+    "checkedAt": 1798333520368,
+    "domain": "wikipedia.org",
+    "expiresOn": "2028-01-13",
+    "name": "www.wikipedia.org",
+    "owner": "nile",
+    "registrar": "MarkMonitor Inc.",
+    "status": "ok"
+  },
+  {
+    "checkedAt": 1798333522709,
+    "domain": "bbc.co.uk",
+    "expiresOn": "2034-12-13",
+    "name": "bbc.co.uk",
+    "owner": "nile",
+    "registrar": "British Broadcasting Corporation",
+    "status": "ok"
+  },
+  {
+    "checkedAt": 1798333522039,
+    "domain": "example.eg",
+    "expiresOn": null,
+    "name": "example.eg",
+    "owner": "nile",
+    "registrar": null,
+    "status": "no_date"
+  },
+  {
+    "checkedAt": 1798333522794,
+    "domain": "this-name-is-surely-free-20261227.com",
+    "expiresOn": null,
+    "name": "this-name-is-surely-free-20261227.com",
+    "owner": "nile",
+    "registrar": null,
+    "status": "not_found"
+  }
+]
+[
+  "this-name-is-surely-free-20261227.com: not_found"
+]

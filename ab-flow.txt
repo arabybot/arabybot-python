@@ -1,0 +1,99 @@
+=== npm install --no-audit --no-fund
+
+added 46 packages in 5s
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.27.0 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+=== Start a local Convex deployment
+Setting up a new project...
+Downloading Convex backend binary
+✔ Configured a local deployment for http://127.0.0.1:3210 and saved its:
+    name as CONVEX_DEPLOYMENT
+    client URL as VITE_CONVEX_URL
+    HTTP actions URL as VITE_CONVEX_SITE_URL
+ to .env.local
+
+Write your Convex functions in example/convex
+Give us feedback at https://convex.dev/community or support@convex.dev
+
+Convex AI files are not installed. Run npx convex ai-files install to get started or npx convex ai-files disable to hide this message.
+
+=== npx convex env set ARABYBOT_SEND_KEY a-key-nobody-has
+✔ Successfully set ARABYBOT_SEND_KEY (on anonymous deployment anonymous-ab)
+
+=== npm run build:codegen
+
+> convex-whatsapp-messages@1.0.0 build:codegen
+> convex codegen --component-dir ./src/component && npm run build
+
+Finding component definitions...
+Generating server code...
+Bundling component definitions...
+Bundling component schemas and implementations...
+Downloading current deployment state...
+Uploading functions to Convex...
+Generating TypeScript bindings...
+Running TypeScript...
+
+> convex-whatsapp-messages@1.0.0 build
+> tsc --project ./tsconfig.build.json
+
+
+=== npx convex dev --once --typecheck-components
+▌ Developing against deployment:
+▌ [Local] Port 3210 • No Convex account (run npx convex login to link to a project)
+▌ └─ http://127.0.0.1:3210
+- Preparing Convex functions...
+
+Convex AI files are not installed. Run npx convex ai-files install to get started or npx convex ai-files disable to hide this message.
+[32m✔[39m Installed component whatsapp.
+✔ 01:04:16 Convex functions ready! (1.52s)
+
+=== The generated files in the repository are the current ones
+
+=== npm run typecheck
+
+> convex-whatsapp-messages@1.0.0 typecheck
+> tsc --noEmit && tsc -p example/convex
+
+
+=== npm test
+
+> convex-whatsapp-messages@1.0.0 test
+> vitest run --typecheck
+
+[33mTesting types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.[39m
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/arabybot-python/arabybot-python/ab[39m
+
+ [32m✓[39m src/component/component.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 126[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+[2mType Errors [22m [2mno errors[22m
+[2m   Start at [22m 01:04:18
+[2m   Duration [22m 389ms[2m (tests 45%, transform 25%, environment 16%, import 12%, worker 2%)[22m
+
+
+=== Use the example app
+{
+  "createdAt": 1798333480491.431,
+  "error": {
+    "code": "INVALID_KEY",
+    "text": "ArabyBot does not know this send key. Create one in ArabyBot under Developer tools; it starts with abk_."
+  },
+  "id": "j5764zwwhpz02g9k1tghdk3n0n8mxhgm",
+  "reference": "shipped-j57dery6r0sak5cfts5m0sbcs58mwe6p",
+  "status": "failed",
+  "template": "order_shipped",
+  "to": "201000000000",
+  "updatedAt": 1798333480901
+}
+{
+  "call": "ArabyBot does not know this send key. Create one in ArabyBot under Developer tools; it starts with abk_.",
+  "shipped": true
+}
+

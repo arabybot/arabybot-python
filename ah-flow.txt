@@ -1,0 +1,128 @@
+=== npm install --no-audit --no-fund
+
+added 46 packages in 3s
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   esbuild@0.27.0 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+
+=== Start a local Convex deployment
+Setting up a new project...
+✔ Configured a local deployment for http://127.0.0.1:3212 and saved its:
+    name as CONVEX_DEPLOYMENT
+    client URL as VITE_CONVEX_URL
+    HTTP actions URL as VITE_CONVEX_SITE_URL
+ to .env.local
+
+Write your Convex functions in example/convex
+Give us feedback at https://convex.dev/community or support@convex.dev
+
+Convex AI files are not installed. Run npx convex ai-files install to get started or npx convex ai-files disable to hide this message.
+
+=== npm run build:codegen
+
+> convex-domain-expiry@1.0.0 build:codegen
+> convex codegen --component-dir ./src/component && npm run build
+
+Finding component definitions...
+Generating server code...
+Bundling component definitions...
+Bundling component schemas and implementations...
+Downloading current deployment state...
+Uploading functions to Convex...
+Generating TypeScript bindings...
+Running TypeScript...
+
+> convex-domain-expiry@1.0.0 build
+> tsc --project ./tsconfig.build.json
+
+
+=== npx convex dev --once --typecheck-components
+▌ Developing against deployment:
+▌ [Local] Port 3212 • No Convex account (run npx convex login to link to a project)
+▌ └─ http://127.0.0.1:3212
+- Preparing Convex functions...
+
+Convex AI files are not installed. Run npx convex ai-files install to get started or npx convex ai-files disable to hide this message.
+[32m✔[39m Installed component domainExpiry.
+✔ 01:04:56 Convex functions ready! (1.39s)
+
+=== The generated files in the repository are the current ones
+
+=== npm run typecheck
+
+> convex-domain-expiry@1.0.0 typecheck
+> tsc --noEmit && tsc -p example/convex
+
+
+=== npm test
+
+> convex-domain-expiry@1.0.0 test
+> vitest run --typecheck
+
+[33mTesting types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.[39m
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/arabybot-python/arabybot-python/ah[39m
+
+ [32m✓[39m src/component/component.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 100[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+[2mType Errors [22m [2mno errors[22m
+[2m   Start at [22m 01:04:59
+[2m   Duration [22m 355ms[2m (tests 40%, transform 28%, environment 17%, import 13%, worker 2%)[22m
+
+
+=== Use the example app
+[
+  {
+    "checkedAt": 1798333520935,
+    "domain": "convex.dev",
+    "expiresOn": "2027-08-28",
+    "name": "convex.dev",
+    "owner": "nile",
+    "registrar": "Namecheap Inc.",
+    "status": "ok"
+  },
+  {
+    "checkedAt": 1798333520368,
+    "domain": "wikipedia.org",
+    "expiresOn": "2028-01-13",
+    "name": "www.wikipedia.org",
+    "owner": "nile",
+    "registrar": "MarkMonitor Inc.",
+    "status": "ok"
+  },
+  {
+    "checkedAt": 1798333522709,
+    "domain": "bbc.co.uk",
+    "expiresOn": "2034-12-13",
+    "name": "bbc.co.uk",
+    "owner": "nile",
+    "registrar": "British Broadcasting Corporation",
+    "status": "ok"
+  },
+  {
+    "checkedAt": 1798333522039,
+    "domain": "example.eg",
+    "expiresOn": null,
+    "name": "example.eg",
+    "owner": "nile",
+    "registrar": null,
+    "status": "no_date"
+  },
+  {
+    "checkedAt": 1798333522794,
+    "domain": "this-name-is-surely-free-20261227.com",
+    "expiresOn": null,
+    "name": "this-name-is-surely-free-20261227.com",
+    "owner": "nile",
+    "registrar": null,
+    "status": "not_found"
+  }
+]
+[
+  "this-name-is-surely-free-20261227.com: not_found"
+]
+

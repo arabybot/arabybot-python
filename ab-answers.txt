@@ -1,0 +1,17 @@
+{
+  "createdAt": 1798333480491.431,
+  "error": {
+    "code": "INVALID_KEY",
+    "text": "ArabyBot does not know this send key. Create one in ArabyBot under Developer tools; it starts with abk_."
+  },
+  "id": "j5764zwwhpz02g9k1tghdk3n0n8mxhgm",
+  "reference": "shipped-j57dery6r0sak5cfts5m0sbcs58mwe6p",
+  "status": "failed",
+  "template": "order_shipped",
+  "to": "201000000000",
+  "updatedAt": 1798333480901
+}
+{
+  "call": "ArabyBot does not know this send key. Create one in ArabyBot under Developer tools; it starts with abk_.",
+  "shipped": true
+}
