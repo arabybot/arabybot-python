@@ -1,0 +1,81 @@
+grep: /tmp/p: No such file or directory
+1 openspf.org 000 Failed to connect to openspf.org port 80 after 122 ms: Could not connect to server -> http://openspf.org/ | 
+1 www.openspf.org 000 Failed to connect to www.openspf.org port 80 after 102 ms: Could not connect to server -> http://www.openspf.org/ | 
+1 passwordsgenerator.net 000 Could not resolve host: passwordsgenerator.net -> http://passwordsgenerator.net/ | 
+1 whois.net 000 Could not resolve host: whois.net -> http://whois.net/ | 
+1 allwhois.com 000 Connection timed out after 15002 milliseconds -> http://allwhois.com/ | 
+1 ccwhois.org 000 Could not resolve host: ccwhois.org -> http://ccwhois.org/ | 
+1 dnsreport.com 000 Could not resolve host: dnsreport.com -> http://dnsreport.com/ | 
+1 solvedns.com 000 Could not resolve host: solvedns.com -> http://solvedns.com/ | 
+1 htaccessredirect.net 000 Could not resolve host: htaccessredirect.net -> http://htaccessredirect.net/ | 
+1 checkgzipcompression.com 000 Connection timed out after 15002 milliseconds -> http://checkgzipcompression.com/ | 
+1 resizeimage.net 000 Could not resolve host: resizeimage.net -> http://resizeimage.net/ | 
+1 imageresize.org 301 SSL: no alternative certificate subject name matches target hostname 'imageresize.org' -> https://imageresize.org/ | 
+1 browsershots.org 000 Could not resolve host: browsershots.org -> http://browsershots.org/ | 
+1 dnsbllookup.com 000 Could not resolve host: dnsbllookup.com -> http://dnsbllookup.com/ | 
+1 idnpedia.com 000 Could not resolve host: idnpedia.com -> http://idnpedia.com/ | 
+1 whoisweb.net 302 Operation timed out after 15706 milliseconds with 0 bytes received -> https://member.whois.co.kr/sso/?tpf=check_login&agent_auth_key=4556060867262 | 
+1 crontab.org 000 Could not resolve host: crontab.org -> http://crontab.org/ | 
+1 responsivetest.net 000 Operation timed out after 15000 milliseconds with 0 bytes received -> http://responsivetest.net/ | 
+1 networkuptime.com 000 Operation timed out after 15002 milliseconds with 0 bytes received -> http://networkuptime.com/ | 
+1 barcodesymbols.com 000 Could not resolve host: barcodesymbols.com -> http://barcodesymbols.com/ | 
+1 pwnedpasswords.com 000 Could not resolve host: pwnedpasswords.com -> http://pwnedpasswords.com/ | 
+1 speedtestcustom.com 404  -> http://speedtestcustom.com/ | 
+1 googlepagerankcheck.com 000 Could not resolve host: googlepagerankcheck.com -> http://googlepagerankcheck.com/ | 
+1 brokendnssec.net 403  -> https://www.cloudflare.com/learning/dns/dnssec/how-dnssec-works/ | <title>Just a moment...
+1 dnssec-failed.org 504  -> http://dnssec-failed.org/ | <title>NO REDIRECT
+1 how2ssl.com 301 TLS connect error: error:0A000410:SSL routines::ssl/tls alert handshake failure -> https://geeklah.com/how2ssl.html | 
+1 loripsum.net 000 Could not resolve host: loripsum.net -> http://loripsum.net/ | 
+1 lorem-ipsum.es 000 Could not resolve host: lorem-ipsum.es -> http://lorem-ipsum.es/ | 
+1 csslint.net 404  -> https://csslint.net/ | <title>404 Not Found
+1 regexlib.com 302 Operation timed out after 15020 milliseconds with 0 bytes received -> https://regexlib.com/?AspxAutoDetectCookieSupport=1 | 
+1 url-checker.net 000 Could not resolve host: url-checker.net -> http://url-checker.net/ | 
+1 allredirects.org 000 Could not resolve host: allredirects.org -> http://allredirects.org/ | 
+1 email-checker.pro 000 Could not resolve host: email-checker.pro -> http://email-checker.pro/ | 
+1 dnspark.com 000 Could not resolve host: dnspark.com -> http://dnspark.com/ | 
+1 everydns.com 200  -> https://www.oracle.com/cloud/networking/dns/ | <title>Domain Name System (DNS)
+1 whatslink.co 200  -> https://chatbuilder.co/ | <title>ChatBuilder — IA no WhatsApp para vendas, reservas e agenda
+1 cronmaker.com 000 Connection timed out after 15002 milliseconds -> http://cronmaker.com/ | 
+1 permissions-calculator.org 000 Connection timed out after 15002 milliseconds -> http://permissions-calculator.org/ | 
+1 web-sniffer.net 000 Could not resolve host: web-sniffer.net -> http://web-sniffer.net/ | 
+1 unmaskparasites.com 200  -> https://vaynhanh.ai/ | <title>Vay Tiền Nhanh từ 26 App Vay Tiền Mặt Online Uy Tín 24/24
+2 openspf.org 000 Failed to connect to openspf.org port 80 after 95 ms: Could not connect to server -> http://openspf.org/ | 
+2 www.openspf.org 000 Failed to connect to www.openspf.org port 80 after 93 ms: Could not connect to server -> http://www.openspf.org/ | 
+2 passwordsgenerator.net 000 Could not resolve host: passwordsgenerator.net -> http://passwordsgenerator.net/ | 
+2 whois.net 000 Could not resolve host: whois.net -> http://whois.net/ | 
+2 allwhois.com 000 Connection timed out after 15003 milliseconds -> http://allwhois.com/ | 
+2 ccwhois.org 000 Could not resolve host: ccwhois.org -> http://ccwhois.org/ | 
+2 dnsreport.com 000 Could not resolve host: dnsreport.com -> http://dnsreport.com/ | 
+2 solvedns.com 000 Could not resolve host: solvedns.com -> http://solvedns.com/ | 
+2 htaccessredirect.net 000 Could not resolve host: htaccessredirect.net -> http://htaccessredirect.net/ | 
+2 checkgzipcompression.com 000 Connection timed out after 15002 milliseconds -> http://checkgzipcompression.com/ | 
+2 resizeimage.net 000 Could not resolve host: resizeimage.net -> http://resizeimage.net/ | 
+2 imageresize.org 301 SSL: no alternative certificate subject name matches target hostname 'imageresize.org' -> https://imageresize.org/ | 
+2 browsershots.org 000 Could not resolve host: browsershots.org -> http://browsershots.org/ | 
+2 dnsbllookup.com 000 Could not resolve host: dnsbllookup.com -> http://dnsbllookup.com/ | 
+2 idnpedia.com 000 Could not resolve host: idnpedia.com -> http://idnpedia.com/ | 
+2 whoisweb.net 302 Operation timed out after 15407 milliseconds with 0 bytes received -> https://member.whois.co.kr/sso/?tpf=check_login&agent_auth_key=4556060867262 | 
+2 crontab.org 000 Could not resolve host: crontab.org -> http://crontab.org/ | 
+2 responsivetest.net 000 Operation timed out after 15002 milliseconds with 0 bytes received -> http://responsivetest.net/ | 
+2 networkuptime.com 000 Operation timed out after 15002 milliseconds with 0 bytes received -> http://networkuptime.com/ | 
+2 barcodesymbols.com 000 Could not resolve host: barcodesymbols.com -> http://barcodesymbols.com/ | 
+2 pwnedpasswords.com 000 Could not resolve host: pwnedpasswords.com -> http://pwnedpasswords.com/ | 
+2 speedtestcustom.com 404  -> http://speedtestcustom.com/ | 
+2 googlepagerankcheck.com 000 Could not resolve host: googlepagerankcheck.com -> http://googlepagerankcheck.com/ | 
+2 brokendnssec.net 403  -> https://www.cloudflare.com/learning/dns/dnssec/how-dnssec-works/ | <title>Just a moment...
+2 dnssec-failed.org 504  -> http://dnssec-failed.org/ | <title>NO REDIRECT
+2 how2ssl.com 301 TLS connect error: error:0A000410:SSL routines::ssl/tls alert handshake failure -> https://geeklah.com/how2ssl.html | 
+2 loripsum.net 000 Could not resolve host: loripsum.net -> http://loripsum.net/ | 
+2 lorem-ipsum.es 000 Could not resolve host: lorem-ipsum.es -> http://lorem-ipsum.es/ | 
+2 csslint.net 404  -> https://csslint.net/ | <title>404 Not Found
+2 regexlib.com 200  -> https://regexlib.com/(X(1)A(qGcWWI0NktzRmHd9yN0TJYuxMPhmGzQD3Lg-fMuDs9BBHRah6xRnVX0iUPoW_htqs7LZ8WyoIi9KLfLsVt-tBNHHilKZ_1qzhb1kYjm9JO31njKWFP | <title>
+2 url-checker.net 000 Could not resolve host: url-checker.net -> http://url-checker.net/ | 
+2 allredirects.org 000 Could not resolve host: allredirects.org -> http://allredirects.org/ | 
+2 email-checker.pro 000 Could not resolve host: email-checker.pro -> http://email-checker.pro/ | 
+2 dnspark.com 000 Could not resolve host: dnspark.com -> http://dnspark.com/ | 
+2 everydns.com 200  -> https://www.oracle.com/cloud/networking/dns/ | <title>Domain Name System (DNS)
+2 whatslink.co 200  -> https://chatbuilder.co/ | <title>ChatBuilder — IA no WhatsApp para vendas, reservas e agenda
+2 cronmaker.com 000 Connection timed out after 15002 milliseconds -> http://cronmaker.com/ | 
+2 permissions-calculator.org 000 Connection timed out after 15002 milliseconds -> http://permissions-calculator.org/ | 
+2 web-sniffer.net 000 Could not resolve host: web-sniffer.net -> http://web-sniffer.net/ | 
+2 unmaskparasites.com 200  -> https://vaynhanh.ai/ | <title>Vay Tiền Nhanh từ 26 App Vay Tiền Mặt Online Uy Tín 24/24
