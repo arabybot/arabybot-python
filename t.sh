@@ -1,0 +1,2 @@
+. ./common.sh; sudo apt-get install -y poppler-utils >/dev/null 2>&1; cd cs; dotnet new console --force -n cs -o . >/dev/null 2>&1; for p in SkiaSharp SkiaSharp.NativeAssets.Linux.NoDependencies SkiaSharp.HarfBuzz HarfBuzzSharp HarfBuzzSharp.NativeAssets.Linux QuestPDF; do timeout 100 dotnet add package $p 2>&1 | grep -i error | head -2; done; cp B.txt Program.cs; timeout 200 dotnet run 2>&1 | grep -v warning | tail -8 | cut -c1-260; grep -oE 'Include="[^"]*" Version="[^"]*"' cs.csproj
+cd $O/s; for f in *.pdf; do pdftoppm -r 160 -singlefile -png $f ${f%.pdf}; done; ls; true
