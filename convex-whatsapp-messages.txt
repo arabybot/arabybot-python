@@ -1,0 +1,100 @@
+
+added 46 packages in 5s
+
+> convex-whatsapp-messages@1.0.0 test
+> vitest run --typecheck
+
+[33mTesting types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.[39m
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/arabybot-python/arabybot-python/convex-whatsapp-messages[39m
+
+ [32m✓[39m src/component/component.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 174[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+[2mType Errors [22m [2mno errors[22m
+[2m   Start at [22m 01:40:15
+[2m   Duration [22m 477ms[2m (tests 48%, transform 28%, environment 13%, import 10%, worker 1%)[22m
+
+
+> convex-whatsapp-messages@1.0.0 build
+> tsc --project ./tsconfig.build.json
+
+
+> convex-whatsapp-messages@1.0.0 prepack
+> npm run build
+
+
+> convex-whatsapp-messages@1.0.0 build
+> tsc --project ./tsconfig.build.json
+
+npm notice
+npm notice 📦  convex-whatsapp-messages@1.0.0
+npm notice Tarball Contents
+npm notice 1.1kB LICENSE
+npm notice 6.3kB README.md
+npm notice 6.7kB dist/client/index.d.ts
+npm notice 1.8kB dist/client/index.d.ts.map
+npm notice 1.3kB dist/client/index.js
+npm notice 999B dist/client/index.js.map
+npm notice 1.1kB dist/component/_generated/api.d.ts
+npm notice 744B dist/component/_generated/api.d.ts.map
+npm notice 712B dist/component/_generated/api.js
+npm notice 400B dist/component/_generated/api.js.map
+npm notice 2.1kB dist/component/_generated/component.d.ts
+npm notice 1.8kB dist/component/_generated/component.d.ts.map
+npm notice 212B dist/component/_generated/component.js
+npm notice 165B dist/component/_generated/component.js.map
+npm notice 1.7kB dist/component/_generated/dataModel.d.ts
+npm notice 653B dist/component/_generated/dataModel.d.ts.map
+npm notice 230B dist/component/_generated/dataModel.js
+npm notice 195B dist/component/_generated/dataModel.js.map
+npm notice 6.5kB dist/component/_generated/server.d.ts
+npm notice 1.9kB dist/component/_generated/server.d.ts.map
+npm notice 3.8kB dist/component/_generated/server.js
+npm notice 755B dist/component/_generated/server.js.map
+npm notice 649B dist/component/arabybot.d.ts
+npm notice 613B dist/component/arabybot.d.ts.map
+npm notice 2.2kB dist/component/arabybot.js
+npm notice 2.2kB dist/component/arabybot.js.map
+npm notice 949B dist/component/convex.config.d.ts
+npm notice 187B dist/component/convex.config.d.ts.map
+npm notice 539B dist/component/convex.config.js
+npm notice 539B dist/component/convex.config.js.map
+npm notice 1.9kB dist/component/delivery.d.ts
+npm notice 362B dist/component/delivery.d.ts.map
+npm notice 5.7kB dist/component/delivery.js
+npm notice 7.3kB dist/component/delivery.js.map
+npm notice 2.3kB dist/component/messages.d.ts
+npm notice 552B dist/component/messages.d.ts.map
+npm notice 4.8kB dist/component/messages.js
+npm notice 5.3kB dist/component/messages.js.map
+npm notice 8.8kB dist/component/schema.d.ts
+npm notice 572B dist/component/schema.d.ts.map
+npm notice 2.3kB dist/component/schema.js
+npm notice 2.4kB dist/component/schema.js.map
+npm notice 2.2kB package.json
+npm notice 2.7kB src/client/index.ts
+npm notice 1.2kB src/component/_generated/api.ts
+npm notice 2.1kB src/component/_generated/component.ts
+npm notice 1.7kB src/component/_generated/dataModel.ts
+npm notice 6.9kB src/component/_generated/server.ts
+npm notice 2.6kB src/component/arabybot.ts
+npm notice 8.6kB src/component/component.test.ts
+npm notice 479B src/component/convex.config.ts
+npm notice 5.5kB src/component/delivery.ts
+npm notice 4.6kB src/component/messages.ts
+npm notice 2.2kB src/component/schema.ts
+npm notice 581B src/test.ts
+npm notice Tarball Details
+npm notice name: convex-whatsapp-messages
+npm notice version: 1.0.0
+npm notice filename: convex-whatsapp-messages-1.0.0.tgz
+npm notice package size: 29.9 kB
+npm notice unpacked size: 132.9 kB
+npm notice shasum: 3f701fb7b18888ba3694c3f5b1a79e2d660e7fea
+npm notice integrity: sha512-PEi/2+jqFiZ3F[...]Yu/FQFR4ATUGw==
+npm notice total files: 55
+npm notice
+convex-whatsapp-messages-1.0.0.tgz

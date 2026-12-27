@@ -1,0 +1,115 @@
+
+added 46 packages in 9s
+
+> convex-domain-expiry@1.0.0 test
+> vitest run --typecheck
+
+[33mTesting types with tsc and vue-tsc is an experimental feature.
+Breaking changes might not follow SemVer, please pin Vitest's version when using it.[39m
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/home/runner/work/arabybot-python/arabybot-python/convex-domain-expiry[39m
+
+ [32m✓[39m src/component/component.test.ts [2m([22m[2m11 tests[22m[2m)[22m[32m 158[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m11 passed[39m[22m[90m (11)[39m
+[2mType Errors [22m [2mno errors[22m
+[2m   Start at [22m 01:40:06
+[2m   Duration [22m 508ms[2m (tests 41%, transform 33%, environment 13%, import 11%, worker 2%)[22m
+
+
+> convex-domain-expiry@1.0.0 build
+> tsc --project ./tsconfig.build.json
+
+
+> convex-domain-expiry@1.0.0 prepack
+> npm run build
+
+
+> convex-domain-expiry@1.0.0 build
+> tsc --project ./tsconfig.build.json
+
+npm notice
+npm notice 📦  convex-domain-expiry@1.0.0
+npm notice Tarball Contents
+npm notice 1.1kB LICENSE
+npm notice 5.6kB README.md
+npm notice 6.3kB dist/client/index.d.ts
+npm notice 1.6kB dist/client/index.d.ts.map
+npm notice 1.9kB dist/client/index.js
+npm notice 1.6kB dist/client/index.js.map
+npm notice 1.3kB dist/component/_generated/api.d.ts
+npm notice 958B dist/component/_generated/api.d.ts.map
+npm notice 712B dist/component/_generated/api.js
+npm notice 400B dist/component/_generated/api.js.map
+npm notice 2.4kB dist/component/_generated/component.d.ts
+npm notice 1.9kB dist/component/_generated/component.d.ts.map
+npm notice 212B dist/component/_generated/component.js
+npm notice 165B dist/component/_generated/component.js.map
+npm notice 1.7kB dist/component/_generated/dataModel.d.ts
+npm notice 653B dist/component/_generated/dataModel.d.ts.map
+npm notice 230B dist/component/_generated/dataModel.js
+npm notice 195B dist/component/_generated/dataModel.js.map
+npm notice 6.5kB dist/component/_generated/server.d.ts
+npm notice 1.9kB dist/component/_generated/server.d.ts.map
+npm notice 3.8kB dist/component/_generated/server.js
+npm notice 755B dist/component/_generated/server.js.map
+npm notice 970B dist/component/checks.d.ts
+npm notice 268B dist/component/checks.d.ts.map
+npm notice 4.2kB dist/component/checks.js
+npm notice 5.4kB dist/component/checks.js.map
+npm notice 924B dist/component/convex.config.d.ts
+npm notice 184B dist/component/convex.config.d.ts.map
+npm notice 520B dist/component/convex.config.js
+npm notice 562B dist/component/convex.config.js.map
+npm notice 109B dist/component/crons.d.ts
+npm notice 168B dist/component/crons.d.ts.map
+npm notice 267B dist/component/crons.js
+npm notice 357B dist/component/crons.js.map
+npm notice 2.4kB dist/component/domains.d.ts
+npm notice 546B dist/component/domains.d.ts.map
+npm notice 3.8kB dist/component/domains.js
+npm notice 4.7kB dist/component/domains.js.map
+npm notice 379B dist/component/names.d.ts
+npm notice 258B dist/component/names.d.ts.map
+npm notice 1.0kB dist/component/names.js
+npm notice 1.1kB dist/component/names.js.map
+npm notice 587B dist/component/registries.d.ts
+npm notice 578B dist/component/registries.d.ts.map
+npm notice 4.2kB dist/component/registries.js
+npm notice 4.7kB dist/component/registries.js.map
+npm notice 8.4kB dist/component/schema.d.ts
+npm notice 495B dist/component/schema.d.ts.map
+npm notice 1.5kB dist/component/schema.js
+npm notice 1.7kB dist/component/schema.js.map
+npm notice 807B dist/component/warnings.d.ts
+npm notice 551B dist/component/warnings.d.ts.map
+npm notice 1.3kB dist/component/warnings.js
+npm notice 1.3kB dist/component/warnings.js.map
+npm notice 2.1kB package.json
+npm notice 2.7kB src/client/index.ts
+npm notice 1.4kB src/component/_generated/api.ts
+npm notice 2.7kB src/component/_generated/component.ts
+npm notice 1.7kB src/component/_generated/dataModel.ts
+npm notice 7.1kB src/component/_generated/server.ts
+npm notice 3.9kB src/component/checks.ts
+npm notice 8.4kB src/component/component.test.ts
+npm notice 460B src/component/convex.config.ts
+npm notice 237B src/component/crons.ts
+npm notice 3.6kB src/component/domains.ts
+npm notice 995B src/component/names.ts
+npm notice 4.4kB src/component/registries.ts
+npm notice 1.5kB src/component/schema.ts
+npm notice 1.4kB src/component/warnings.ts
+npm notice 585B src/test.ts
+npm notice Tarball Details
+npm notice name: convex-domain-expiry
+npm notice version: 1.0.0
+npm notice filename: convex-domain-expiry-1.0.0.tgz
+npm notice package size: 31.8 kB
+npm notice unpacked size: 139.1 kB
+npm notice shasum: bea77810c930d865bef2a4720e53e6225b1a96d3
+npm notice integrity: sha512-a9bG8V058FO4G[...]yYZnt3WpU1Aag==
+npm notice total files: 70
+npm notice
+convex-domain-expiry-1.0.0.tgz
