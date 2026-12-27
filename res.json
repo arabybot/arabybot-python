@@ -1,0 +1,761 @@
+{
+ "ok": {
+  "t": "no mistake",
+  "bind": [
+   0,
+   "zone example.com/IN: loaded serial 2026122701\nOK"
+  ],
+  "nsd": [
+   0,
+   "zone example.com is ok"
+  ],
+  "knot": [
+   0,
+   "No error found"
+  ],
+  "pdns": [
+   0,
+   "Dec 27 18:44:01 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\nChecked 14 records of 'example.com', 0 errors, 0 warnings."
+  ],
+  "ours": [
+   0,
+   ""
+  ]
+ },
+ "mx-dot": {
+  "t": "MX target without its last dot",
+  "bind": [
+   0,
+   "zone example.com/IN: example.com/MX 'mail.example.com.example.com' has no address records (A or AAAA)\nzone example.com/IN: loaded serial 2026122701\nOK"
+  ],
+  "nsd": [
+   0,
+   "zone example.com is ok"
+  ],
+  "knot": [
+   0,
+   "No error found"
+  ],
+  "pdns": [
+   0,
+   "Dec 27 18:44:02 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\nChecked 14 records of 'example.com', 0 errors, 0 warnings."
+  ],
+  "ours": [
+   1,
+   "z/mx-dot.zone:11:22: error: The dot at the end is missing, so DNS reads mail.example.com.example.com."
+  ]
+ },
+ "ns-dot": {
+  "t": "NS target without its last dot",
+  "bind": [
+   1,
+   "zone example.com/IN: NS 'ns2.example.com.example.com' has no address records (A or AAAA)\nzone example.com/IN: not loaded due to errors."
+  ],
+  "nsd": [
+   0,
+   "zone example.com is ok"
+  ],
+  "knot": [
+   1,
+   "[example.com.] missing glue record\n\nError summary:\n   1\tmissing glue record"
+  ],
+  "pdns": [
+   0,
+   "Dec 27 18:44:02 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\nChecked 14 records of 'example.com', 0 errors, 0 warnings."
+  ],
+  "ours": [
+   1,
+   "z/ns-dot.zone:5:19: error: The dot at the end is missing, so DNS reads ns2.example.com.example.com."
+  ]
+ },
+ "cname-dot": {
+  "t": "CNAME target without its last dot",
+  "bind": [
+   0,
+   "zone example.com/IN: loaded serial 2026122701\nOK"
+  ],
+  "nsd": [
+   0,
+   "zone example.com is ok"
+  ],
+  "knot": [
+   0,
+   "No error found"
+  ],
+  "pdns": [
+   0,
+   "Dec 27 18:44:02 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\nChecked 15 records of 'example.com', 0 errors, 0 warnings."
+  ],
+  "ours": [
+   0,
+   "z/cname-dot.zone:16:19: warning: Without a dot at the end DNS takes this for a name inside the zone and reads shops.example.net.example.com."
+  ]
+ },
+ "cname-other": {
+  "t": "CNAME beside an MX record",
+  "bind": [
+   1,
+   "dns_master_load: /w/z/cname-other.zone:17: shop.example.com: CNAME and other data\nzone example.com/IN: loading from master file /w/z/cname-other.zone failed: CNAME and other data\nzone example.com/IN: not loaded due to errors."
+  ],
+  "nsd": [
+   1,
+   "[2026-12-27 18:44:02.774] nsd-checkzone[52]: error: CNAME and other data at the same name\nzone example.com file /w/z/cname-other.zone has 1 errors"
+  ],
+  "knot": [
+   1,
+   "[shop.example.com.] another record exists beside CNAME\n\nError summary:\n   1\tanother record exists beside CNAME\n\nerror: serious semantic error detected"
+  ],
+  "pdns": [
+   1,
+   "Dec 27 18:44:02 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\n[Error] CNAME shop.example.com found, but other records with same label exist.\nChecked 16 records of 'example.com', 1 errors, 0 warnings.\nDec 27 18:44:02 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\n[Error] CNAME shop.example.com found, but other records with same label exist.\nChecked 16 records of 'example.com', 1 errors, 0 warnings."
+  ],
+  "ours": [
+   1,
+   "z/cname-other.zone:16:13: error: A name with a CNAME can have no other record, and this one also has MX."
+  ]
+ },
+ "cname-two": {
+  "t": "two CNAME records on one name",
+  "bind": [
+   1,
+   "dns_master_load: /w/z/cname-two.zone:17: shop.example.com: multiple RRs of singleton type\nzone example.com/IN: loading from master file /w/z/cname-two.zone failed: multiple RRs of singleton type\nzone example.com/IN: not loaded due to errors."
+  ],
+  "nsd": [
+   1,
+   "[2026-12-27 18:44:03.052] nsd-checkzone[58]: error: /w/z/cname-two.zone:17: multiple CNAMEs at the same name\nzone example.com file /w/z/cname-two.zone has 1 errors"
+  ],
+  "knot": [
+   1,
+   "[shop.example.com.] multiple CNAME records\n\nError summary:\n   1\tmultiple CNAME records\n\nerror: serious semantic error detected"
+  ],
+  "pdns": [
+   1,
+   "Dec 27 18:44:03 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\n[Error] Duplicate CNAME found at 'shop.example.com'\nChecked 16 records of 'example.com', 1 errors, 0 warnings.\nDec 27 18:44:03 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\n[Error] Duplicate CNAME found at 'shop.example.com'\nChecked 16 records of 'example.com', 1 errors, 0 warnings."
+  ],
+  "ours": [
+   1,
+   "z/cname-two.zone:17:1: error: A name can have only one CNAME."
+  ]
+ },
+ "cname-self": {
+  "t": "CNAME that points to itself",
+  "bind": [
+   0,
+   "zone example.com/IN: loaded serial 2026122701\nOK"
+  ],
+  "nsd": [
+   0,
+   "zone example.com is ok"
+  ],
+  "knot": [
+   0,
+   "No error found"
+  ],
+  "pdns": [
+   0,
+   "Dec 27 18:44:03 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\nChecked 15 records of 'example.com', 0 errors, 0 warnings."
+  ],
+  "ours": [
+   1,
+   "z/cname-self.zone:16:19: error: The name points to itself."
+  ]
+ },
+ "cname-url": {
+  "t": "a web address as CNAME target",
+  "bind": [
+   0,
+   "zone example.com/IN: loaded serial 2026122701\nOK"
+  ],
+  "nsd": [
+   0,
+   "zone example.com is ok"
+  ],
+  "knot": [
+   1,
+   "error: failed to run semantic checks\nerror: [example.com.] zone loader, error in zone, file '/w/z/cname-url.zone', line 16 (invalid domain name character)\nerror: [example.com.] zone loader, failed to load, file '/w/z/cname-url.zone', 1 errors"
+  ],
+  "pdns": [
+   0,
+   "Dec 27 18:44:03 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\nChecked 15 records of 'example.com', 0 errors, 0 warnings."
+  ],
+  "ours": [
+   1,
+   "z/cname-url.zone:16:19: error: DNS holds names, not web addresses. Leave out “http://” and everything after the name."
+  ]
+ },
+ "mx-ip": {
+  "t": "MX that names an IP address",
+  "bind": [
+   0,
+   "/w/z/mx-ip.zone:11: warning: '192.0.2.20': MX is an address\nzone example.com/IN: example.com/MX '192.0.2.20.example.com' has no address records (A or AAAA)\nzone example.com/IN: loaded serial 2026122701\nOK"
+  ],
+  "nsd": [
+   0,
+   "zone example.com is ok"
+  ],
+  "knot": [
+   0,
+   "No error found"
+  ],
+  "pdns": [
+   0,
+   "Dec 27 18:44:03 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\nChecked 14 records of 'example.com', 0 errors, 0 warnings."
+  ],
+  "ours": [
+   1,
+   "z/mx-ip.zone:11:22: error: An MX record points to a name, not to an address."
+  ]
+ },
+ "mx-cname": {
+  "t": "MX that names a CNAME",
+  "bind": [
+   0,
+   "zone example.com/IN: example.com/MX 'mx2.example.com' is a CNAME (illegal)\nzone example.com/IN: loaded serial 2026122701\nOK"
+  ],
+  "nsd": [
+   0,
+   "zone example.com is ok"
+  ],
+  "knot": [
+   0,
+   "No error found"
+  ],
+  "pdns": [
+   0,
+   "Dec 27 18:44:04 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\n[Warning] 'example.com|MX has a target (mx2.example.com) that is a CNAME.\nChecked 16 records of 'example.com', 0 errors, 1 warnings."
+  ],
+  "ours": [
+   1,
+   "z/mx-cname.zone:17:22: error: mx2.example.com has a CNAME. The name in an MX record needs its own A or AAAA record."
+  ]
+ },
+ "mx-none": {
+  "t": "MX that names a host without address",
+  "bind": [
+   0,
+   "zone example.com/IN: example.com/MX 'mx9.example.com' has no address records (A or AAAA)\nzone example.com/IN: loaded serial 2026122701\nOK"
+  ],
+  "nsd": [
+   0,
+   "zone example.com is ok"
+  ],
+  "knot": [
+   0,
+   "No error found"
+  ],
+  "pdns": [
+   0,
+   "Dec 27 18:44:04 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\nChecked 15 records of 'example.com', 0 errors, 0 warnings."
+  ],
+  "ours": [
+   0,
+   "z/mx-none.zone:16:22: warning: mx9.example.com is not in this zone."
+  ]
+ },
+ "ns-cname": {
+  "t": "NS that names a CNAME",
+  "bind": [
+   1,
+   "zone example.com/IN: NS 'ns3.example.com' is a CNAME (illegal)\nzone example.com/IN: not loaded due to errors."
+  ],
+  "nsd": [
+   0,
+   "zone example.com is ok"
+  ],
+  "knot": [
+   1,
+   "[example.com.] missing glue record\n\nError summary:\n   1\tmissing glue record"
+  ],
+  "pdns": [
+   0,
+   "Dec 27 18:44:04 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\n[Warning] 'example.com|NS has a target (ns3.example.com) that is a CNAME.\nChecked 16 records of 'example.com', 0 errors, 1 warnings."
+  ],
+  "ours": [
+   1,
+   "z/ns-cname.zone:17:19: error: ns3.example.com has a CNAME. The name in an NS record needs its own A or AAAA record."
+  ]
+ },
+ "ns-glue": {
+  "t": "NS in the zone without address",
+  "bind": [
+   1,
+   "zone example.com/IN: NS 'ns4.example.com' has no address records (A or AAAA)\nzone example.com/IN: not loaded due to errors."
+  ],
+  "nsd": [
+   0,
+   "zone example.com is ok"
+  ],
+  "knot": [
+   1,
+   "[example.com.] missing glue record\n\nError summary:\n   1\tmissing glue record"
+  ],
+  "pdns": [
+   0,
+   "Dec 27 18:44:05 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\nChecked 15 records of 'example.com', 0 errors, 0 warnings."
+  ],
+  "ours": [
+   0,
+   "z/ns-glue.zone:16:19: warning: ns4.example.com is not in this zone."
+  ]
+ },
+ "srv-ip": {
+  "t": "SRV that names an IP address",
+  "bind": [
+   0,
+   "zone example.com/IN: _sip._tcp.example.com/SRV '192.0.2.20.example.com' has no address records (A or AAAA)\nzone example.com/IN: loaded serial 2026122701\nOK"
+  ],
+  "nsd": [
+   0,
+   "zone example.com is ok"
+  ],
+  "knot": [
+   0,
+   "No error found"
+  ],
+  "pdns": [
+   0,
+   "Dec 27 18:44:05 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\nChecked 16 records of 'example.com', 0 errors, 0 warnings."
+  ],
+  "ours": [
+   1,
+   "z/srv-ip.zone:16:29: error: An SRV record points to a name, not to an address."
+  ]
+ },
+ "txt-semi": {
+  "t": "DMARC record without quotation marks",
+  "bind": [
+   0,
+   "zone example.com/IN: loaded serial 2026122701\nOK"
+  ],
+  "nsd": [
+   0,
+   "zone example.com is ok"
+  ],
+  "knot": [
+   0,
+   "No error found"
+  ],
+  "pdns": [
+   0,
+   "Dec 27 18:44:05 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\nChecked 14 records of 'example.com', 0 errors, 0 warnings."
+  ],
+  "ours": [
+   1,
+   "z/txt-semi.zone:14:27: error: Without quotation marks a semicolon starts a comment. DNS sees nothing after “v=DMARC1”."
+  ]
+ },
+ "txt-space": {
+  "t": "SPF record without quotation marks",
+  "bind": [
+   0,
+   "zone example.com/IN: loaded serial 2026122701\nOK"
+  ],
+  "nsd": [
+   0,
+   "zone example.com is ok"
+  ],
+  "knot": [
+   0,
+   "No error found"
+  ],
+  "pdns": [
+   0,
+   "Dec 27 18:44:05 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\nChecked 14 records of 'example.com', 0 errors, 0 warnings."
+  ],
+  "ours": [
+   1,
+   "z/txt-space.zone:13:19: error: The text needs quotation marks. Without them DNS joins the words without the spaces."
+  ]
+ },
+ "txt-255": {
+  "t": "a text longer than 255 bytes in one string",
+  "bind": [
+   1,
+   "dns_rdata_fromtext: /w/z/txt-255.zone:16: syntax error\nzone example.com/IN: loading from master file /w/z/txt-255.zone failed: syntax error\nzone example.com/IN: not loaded due to errors."
+  ],
+  "nsd": [
+   1,
+   "[2026-12-27 18:44:05.992] nsd-checkzone[124]: error: /w/z/txt-255.zone:16: Invalid TXT in text\nzone example.com file /w/z/txt-255.zone has 1 errors"
+  ],
+  "knot": [
+   0,
+   "No error found"
+  ],
+  "pdns": [
+   0,
+   "Dec 27 18:44:06 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\nChecked 15 records of 'example.com', 0 errors, 0 warnings."
+  ],
+  "ours": [
+   1,
+   "z/txt-255.zone:16:19: error: One quoted text can hold 255 bytes and this has 300. Split it into several."
+  ]
+ },
+ "spf-two": {
+  "t": "two SPF records on one name",
+  "bind": [
+   0,
+   "zone example.com/IN: loaded serial 2026122701\nOK"
+  ],
+  "nsd": [
+   0,
+   "zone example.com is ok"
+  ],
+  "knot": [
+   0,
+   "No error found"
+  ],
+  "pdns": [
+   0,
+   "Dec 27 18:44:06 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\nChecked 15 records of 'example.com', 0 errors, 0 warnings."
+  ],
+  "ours": [
+   1,
+   "z/spf-two.zone:16:1: error: There may be only one SPF record for a name. With two, receivers use neither."
+  ]
+ },
+ "spf-ten": {
+  "t": "SPF with twelve lookups",
+  "bind": [
+   0,
+   "zone example.com/IN: loaded serial 2026122701\nOK"
+  ],
+  "nsd": [
+   0,
+   "zone example.com is ok"
+  ],
+  "knot": [
+   0,
+   "No error found"
+  ],
+  "pdns": [
+   0,
+   "Dec 27 18:44:06 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\nChecked 14 records of 'example.com', 0 errors, 0 warnings."
+  ],
+  "ours": [
+   1,
+   "z/spf-ten.zone:13:19: error: Receivers stop after 10 DNS lookups and reject the record. This one needs at least 12."
+  ]
+ },
+ "spf-plus": {
+  "t": "SPF that allows everybody (+all)",
+  "bind": [
+   0,
+   "zone example.com/IN: loaded serial 2026122701\nOK"
+  ],
+  "nsd": [
+   0,
+   "zone example.com is ok"
+  ],
+  "knot": [
+   0,
+   "No error found"
+  ],
+  "pdns": [
+   0,
+   "Dec 27 18:44:06 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\nChecked 14 records of 'example.com', 0 errors, 0 warnings."
+  ],
+  "ours": [
+   1,
+   "z/spf-plus.zone:13:19: error: “+all” lets every server in the world send mail as example.com. End with ~all or -all."
+  ]
+ },
+ "spf-word": {
+  "t": "SPF with a word that does not exist (ipv4:)",
+  "bind": [
+   0,
+   "zone example.com/IN: loaded serial 2026122701\nOK"
+  ],
+  "nsd": [
+   0,
+   "zone example.com is ok"
+  ],
+  "knot": [
+   0,
+   "No error found"
+  ],
+  "pdns": [
+   0,
+   "Dec 27 18:44:07 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\nChecked 14 records of 'example.com', 0 errors, 0 warnings."
+  ],
+  "ours": [
+   1,
+   "z/spf-word.zone:13:19: error: SPF does not know “ipv4:192.0.2.0/24”, so receivers reject the whole record."
+  ]
+ },
+ "spf-join": {
+  "t": "SPF in two strings without the space between",
+  "bind": [
+   0,
+   "zone example.com/IN: loaded serial 2026122701\nOK"
+  ],
+  "nsd": [
+   0,
+   "zone example.com is ok"
+  ],
+  "knot": [
+   0,
+   "No error found"
+  ],
+  "pdns": [
+   0,
+   "Dec 27 18:44:07 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\nChecked 14 records of 'example.com', 0 errors, 0 warnings."
+  ],
+  "ours": [
+   1,
+   "z/spf-join.zone:13:19: error: SPF does not know “mxip4:192.0.2.0/24”, so receivers reject the whole record."
+  ]
+ },
+ "dkim-cut": {
+  "t": "DKIM key with its end missing",
+  "bind": [
+   0,
+   "zone example.com/IN: loaded serial 2026122701\nOK"
+  ],
+  "nsd": [
+   0,
+   "zone example.com is ok"
+  ],
+  "knot": [
+   0,
+   "No error found"
+  ],
+  "pdns": [
+   0,
+   "Dec 27 18:44:07 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\nChecked 14 records of 'example.com', 0 errors, 0 warnings."
+  ],
+  "ours": [
+   1,
+   "z/dkim-cut.zone:15:24: error: The key in “p” is not complete. Copy it again, from its first to its last character."
+  ]
+ },
+ "dmarc-place": {
+  "t": "DMARC record on the domain itself",
+  "bind": [
+   0,
+   "zone example.com/IN: loaded serial 2026122701\nOK"
+  ],
+  "nsd": [
+   0,
+   "zone example.com is ok"
+  ],
+  "knot": [
+   0,
+   "No error found"
+  ],
+  "pdns": [
+   0,
+   "Dec 27 18:44:07 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\nChecked 14 records of 'example.com', 0 errors, 0 warnings."
+  ],
+  "ours": [
+   1,
+   "z/dmarc-place.zone:14:1: error: Receivers look for DMARC at _dmarc.example.com, not here."
+  ]
+ },
+ "dmarc-value": {
+  "t": "DMARC with a policy that does not exist",
+  "bind": [
+   0,
+   "zone example.com/IN: loaded serial 2026122701\nOK"
+  ],
+  "nsd": [
+   0,
+   "zone example.com is ok"
+  ],
+  "knot": [
+   0,
+   "No error found"
+  ],
+  "pdns": [
+   0,
+   "Dec 27 18:44:08 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\nChecked 14 records of 'example.com', 0 errors, 0 warnings."
+  ],
+  "ours": [
+   1,
+   "z/dmarc-value.zone:14:19: error: “p=block” is not allowed. It can be none or quarantine or reject."
+  ]
+ },
+ "a-private": {
+  "t": "A record with a private address",
+  "bind": [
+   0,
+   "zone example.com/IN: loaded serial 2026122701\nOK"
+  ],
+  "nsd": [
+   0,
+   "zone example.com is ok"
+  ],
+  "knot": [
+   0,
+   "No error found"
+  ],
+  "pdns": [
+   0,
+   "Dec 27 18:44:08 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\nChecked 15 records of 'example.com', 0 errors, 0 warnings."
+  ],
+  "ours": [
+   0,
+   "z/a-private.zone:16:19: note: This address works only inside your own network."
+  ]
+ },
+ "a-v6": {
+  "t": "A record with an IPv6 address",
+  "bind": [
+   1,
+   "dns_rdata_fromtext: /w/z/a-v6.zone:16: near '2001:db8::5': bad dotted quad\nzone example.com/IN: loading from master file /w/z/a-v6.zone failed: bad dotted quad\nzone example.com/IN: not loaded due to errors."
+  ],
+  "nsd": [
+   1,
+   "[2026-12-27 18:44:08.656] nsd-checkzone[184]: error: /w/z/a-v6.zone:16: Invalid address in A\nzone example.com file /w/z/a-v6.zone has 1 errors"
+  ],
+  "knot": [
+   1,
+   "error: [example.com.] zone loader, error in zone, file '/w/z/a-v6.zone', line 16 (invalid address character)\nerror: [example.com.] zone loader, failed to load, file '/w/z/a-v6.zone', 1 errors\nerror: failed to run semantic checks"
+  ],
+  "pdns": [
+   1,
+   "Dec 27 18:44:08 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\n[Error] Following record had a problem: \"app.example.com IN A 2001:db8::5\"\n[Error] Error was: Parsing record content (try 'pdnsutil check-zone'): unable to parse IP address\nChecked 15 records of 'example.com', 1 errors, 0 warnings.\nDec 27 18:44:08 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\n[Error] Following record had a problem: \"app.example.com IN A 2001:db8::5\"\n[Error] Error was: Parsing record content (try 'pdnsutil check-zone'): unable to parse IP address\nChecked 15 records of 'example.com', 1 errors, 0 warnings."
+  ],
+  "ours": [
+   1,
+   "z/a-v6.zone:16:19: error: An IPv6 address belongs in an AAAA record."
+  ]
+ },
+ "ttl-two": {
+  "t": "two lifetimes in one set of records",
+  "bind": [
+   0,
+   "/w/z/ttl-two.zone:17: TTL set to prior TTL (300)\nzone example.com/IN: loaded serial 2026122701\nOK"
+  ],
+  "nsd": [
+   0,
+   "[2026-12-27 18:44:08.920] nsd-checkzone[190]: warning: /w/z/ttl-two.zone:17: app.example.com. TTL 7200 does not match TTL 300 of A RRset\nzone example.com is ok"
+  ],
+  "knot": [
+   0,
+   "notice: [example.com.] zone loader, TTL mismatch, owner app.example.com., type A, TTL set to 7200\nNo error found"
+  ],
+  "pdns": [
+   1,
+   "Dec 27 18:44:09 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\n[Error] TTL mismatch in rrset: 'app.example.com IN A 192.0.2.31' (300 != 7200)\nChecked 16 records of 'example.com', 1 errors, 0 warnings.\nDec 27 18:44:09 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\n[Error] TTL mismatch in rrset: 'app.example.com IN A 192.0.2.31' (300 != 7200)\nChecked 16 records of 'example.com', 1 errors, 0 warnings."
+  ],
+  "ours": [
+   0,
+   "z/ttl-two.zone:17:1: warning: The A records of app.example.com have different lifetimes (TTL). DNS allows only one for all of them."
+  ]
+ },
+ "twice": {
+  "t": "the same record twice",
+  "bind": [
+   0,
+   "zone example.com/IN: loaded serial 2026122701\nOK"
+  ],
+  "nsd": [
+   0,
+   "zone example.com is ok"
+  ],
+  "knot": [
+   0,
+   "No error found"
+  ],
+  "pdns": [
+   1,
+   "Dec 27 18:44:09 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\n[Error] Duplicate record found in rrset: 'mail.example.com IN A 192.0.2.20'\nChecked 15 records of 'example.com', 1 errors, 0 warnings.\nDec 27 18:44:09 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\n[Error] Duplicate record found in rrset: 'mail.example.com IN A 192.0.2.20'\nChecked 15 records of 'example.com', 1 errors, 0 warnings."
+  ],
+  "ours": [
+   0,
+   "z/twice.zone:16:1: warning: The same record is there twice."
+  ]
+ },
+ "soa-short": {
+  "t": "SOA with a value missing",
+  "bind": [
+   1,
+   "dns_rdata_fromtext: /w/z/soa-short.zone:3: near eol: unexpected end of input\nzone example.com/IN: loading from master file /w/z/soa-short.zone failed: unexpected end of input\nzone example.com/IN: not loaded due to errors."
+  ],
+  "nsd": [
+   1,
+   "[2026-12-27 18:44:09.464] nsd-checkzone[202]: error: /w/z/soa-short.zone:3: Missing minimum in SOA\nzone example.com file /w/z/soa-short.zone has 1 errors"
+  ],
+  "knot": [
+   1,
+   "error: [example.com.] zone loader, error in zone, file '/w/z/soa-short.zone', line 3 (invalid time unit)\nerror: [example.com.] zone loader, failed to load, file '/w/z/soa-short.zone', 1 errors\nerror: failed to run semantic checks"
+  ],
+  "pdns": [
+   1,
+   "Dec 27 18:44:09 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\n[Error] SOA lookup failed for zone 'example.com': Out of range exception parsing 'ns1.example.com hostmaster.example.com 2026122701 7200 3600 1209600'\n[Info] SOA autocomplete is deprecated, missing field(s) in SOA content: example.com IN SOA 'ns1.example.com hostmaster.example.com 2026122701 7200 3600 1209600'\nChecked 14 records of 'example.com', 1 errors, 0 warnings.\nDec 27 18:44:09 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\n[Error] SOA lookup failed for zone 'example.com': Out of range exception parsing 'ns1.example.com hostmaster.example.com 2026122701 7200 3600 1209600'\n[Info] SOA autocomplete is deprecated, missing field(s) in SOA content: example.com IN SOA 'ns1.example.com hostmaster.example.com 2026122701 7200 3600 1209600'\nChecked 14 records of 'example.com', 1 errors, 0 warnings."
+  ],
+  "ours": [
+   1,
+   "z/soa-short.zone:3:13: error: An SOA record has 7 values, this one has 6."
+  ]
+ },
+ "caa-tag": {
+  "t": "CAA with a misspelled tag",
+  "bind": [
+   0,
+   "zone example.com/IN: loaded serial 2026122701\nOK"
+  ],
+  "nsd": [
+   0,
+   "zone example.com is ok"
+  ],
+  "knot": [
+   0,
+   "No error found"
+  ],
+  "pdns": [
+   0,
+   "Dec 27 18:44:09 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\nChecked 15 records of 'example.com', 0 errors, 0 warnings."
+  ],
+  "ours": [
+   0,
+   "z/caa-tag.zone:16:21: warning: “isue” is not a CAA tag. The usual ones are issue, issuewild and iodef."
+  ]
+ },
+ "host-under": {
+  "t": "underscore in a host name with an address",
+  "bind": [
+   0,
+   "/w/z/host-under.zone:16: my_app.example.com: bad owner name (check-names)\nzone example.com/IN: loaded serial 2026122701\nOK"
+  ],
+  "nsd": [
+   0,
+   "zone example.com is ok"
+  ],
+  "knot": [
+   0,
+   "No error found"
+  ],
+  "pdns": [
+   0,
+   "Dec 27 18:44:10 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\n[Info] my_app.example.com. record for 'A' is not a valid hostname.\nChecked 15 records of 'example.com', 0 errors, 0 warnings."
+  ],
+  "ours": [
+   0,
+   ""
+  ]
+ },
+ "idn": {
+  "t": "a name in Arabic letters",
+  "bind": [
+   0,
+   "/w/z/idn.zone:16: \\217\\133\\216\\170\\216\\172\\216\\177.example.com: bad owner name (check-names)\nzone example.com/IN: loaded serial 2026122701\nOK"
+  ],
+  "nsd": [
+   0,
+   "zone example.com is ok"
+  ],
+  "knot": [
+   1,
+   "error: [example.com.] zone loader, error in zone, file '/w/z/idn.zone', line 16 (owner is invalid)\nerror: [example.com.] zone loader, failed to load, file '/w/z/idn.zone', 1 errors\nerror: failed to run semantic checks"
+  ],
+  "pdns": [
+   0,
+   "Dec 27 18:44:10 [bindbackend] Done parsing domains, 0 rejected, 1 new, 0 removed\n[Info] \\217\\133\\216\\170\\216\\172\\216\\177.example.com. record for 'A' is not a valid hostname.\nChecked 15 records of 'example.com', 0 errors, 0 warnings."
+  ],
+  "ours": [
+   1,
+   "z/idn.zone:16:1: error: DNS holds ASCII only. Write xn--pgbep1f."
+  ]
+ }
+}
