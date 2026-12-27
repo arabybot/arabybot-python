@@ -1,0 +1,16 @@
+431116 Amiri.ttf
+235924 Plex.ttf
+questpdf_rtl ok
+skiasharp_hb ERR Unable to load shared library 'libHarfBuzzSharp' or one of its dependencies. In order to help diagnose loading problems, consider using a tool like strace. If you're using glibc, consider setting the LD_DEBUG environment variable: 
+/home/runner/work/arabybot-python/arabybot-python/cs/Program.cs(6,122): error CS1503: Argument 1: cannot convert from 'int' to 'SixLabors.ImageSharp.Configuration' [/home/runner/work/arabybot-python/arabybot-python/cs/cs.csproj]
+/home/runner/work/arabybot-python/arabybot-python/cs/Program.cs(6,131): error CS1503: Argument 3: cannot convert from 'SixLabors.ImageSharp.Color' to 'int' [/home/runner/work/arabybot-python/arabybot-python/cs/cs.csproj]
+/home/runner/work/arabybot-python/arabybot-python/cs/Program.cs(6,274): error CS1061: 'IImageProcessingContext' does not contain a definition for 'DrawText' and no accessible extension method 'DrawText' accepting a first argument of type 'IImageProcessingConte
+
+The build failed. Fix the build errors and run again.
+Include="QuestPDF" Version="2026.9.2"
+Include="SixLabors.ImageSharp.Drawing" Version="3.1.3"
+Include="SkiaSharp" Version="4.159.0"
+Include="SkiaSharp.HarfBuzz" Version="4.159.0"
+Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.159.0"
+questpdf_rtl.pdf
+questpdf_rtl.png
