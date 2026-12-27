@@ -1,0 +1,6 @@
+{
+  "to": "14155550123",
+  "template": "openobserve_alert",
+  "language": "en",
+  "variables": ["{alert_name}", "{stream_name}", "{alert_count}"]
+}
