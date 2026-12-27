@@ -1,0 +1,10 @@
+import {createRequire} from 'module'; const {chromium,firefox}=createRequire(process.cwd()+'/x.js')('playwright-core'); const O=process.env.O;
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--allow-file-access-from-files']}); console.log('chrome',b.version());
+async function shot(dir,page,name,w,h,sc,hash){ const x=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:sc,reducedMotion:'reduce'}); const g=await x.newPage(); const e=[]; g.on('pageerror',m=>e.push(m.message)); await g.goto('file://'+process.cwd()+'/'+dir+'/'+page,{waitUntil:'load'}); await g.waitForTimeout(700);
+  if(hash) await g.evaluate(s=>{const t=[...document.querySelectorAll('p')].find(p=>p.textContent.includes(s)); const d=document.querySelector('#doc-content'); const y=t.getBoundingClientRect().top; if(d&&d.scrollHeight>d.clientHeight+5) d.scrollTop+=y-d.getBoundingClientRect().top-24; else scrollBy(0,y-24)},hash);
+  await g.waitForTimeout(300); await g.screenshot({path:O+'/s/'+name+'.png'}); console.log(name,'errors',e.length); await x.close(); }
+await shot('o-1.18.0-rtl','classInvoice.html','after',1000,750,1.6,'تحسب الفئة المجموع'); await shot('o-1.18.0-plain','classInvoice.html','before',1000,750,1.6,'تحسب الفئة المجموع');
+for (const k of ['rtl','plain']) { const x=await b.newContext({viewport:{width:760,height:900},deviceScaleFactor:2}); const g=await x.newPage(); await g.goto('file://'+process.cwd()+'/o-1.18.0-'+k+'-flat/classInvoice.html'); await g.waitForTimeout(500); const f=g.locator('div.fragment',{hasText:'nullptr'}).first(); await f.scrollIntoViewIfNeeded(); await f.screenshot({path:O+'/s/code-'+k+'.png'}); console.log(k, await f.boundingBox()); await x.close(); }
+for (const v of ['1.9.8','1.12.0','1.15.0','1.18.0']) { await shot('o-'+v+'-rtl','classInvoice.html','c-'+v,1000,800,1); }
+await shot('o-awesome','classInvoice.html','awesome',1100,900,1,'تحسب الفئة المجموع'); await shot('o-awesome','index.html','awesome-i',1100,700,1);
+await b.close();

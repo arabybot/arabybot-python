@@ -1,0 +1,164 @@
+/* doxygen-rtl.css 1.0.0: right-to-left text for the HTML output of Doxygen
+   Arabic, Persian, Hebrew and Urdu documentation. Code stays left to right.
+
+   In your Doxyfile:   HTML_EXTRA_STYLESHEET = doxygen-rtl.css
+
+   The two side panels stay where Doxygen puts them, because its script
+   measures their width from the left edge of the window.
+
+   https://arabybot.com/tools/doxygen-arabic-rtl
+   Copyright (c) 2026 ArabyBot. MIT licence. */
+
+/* ---- 1. Text runs from right to left ---- */
+
+#titlearea table { width: 100%; }
+#titlearea td, #projectname, #projectbrief,
+div.contents, div.textblock, div.memdoc, div.headertitle, div.ingroups, div.toc,
+#nav-tree li, #nav-tree .item, ul.page-outline, .SRResult, #powerTip .ttdoc {
+	direction: rtl;
+	text-align: right;
+}
+#projectalign { padding-left: 0; padding-right: 0.5em; }
+#projectlogo { text-align: right; }
+div.headertitle { padding: 5px 10px 5px 5px; }
+div.summary { float: left; text-align: left; direction: rtl; padding: 0 0 0 5px; }
+div.ingroups { margin-right: 0; }
+
+/* ---- 2. Code runs from left to right ---- */
+
+div.fragment, div.line, pre, pre.fragment, pre.verbatim,
+div.memproto, div.memproto table, div.memtitle, h2.memtitle,
+div.compoundTemplParams, div.memTemplParams, div.memTemplate,
+td.memItemLeft, td.memItemRight, td.memTemplParams, td.memTemplItemLeft, td.memTemplItemRight,
+td.fieldtype, td.fieldinit, #powerTip .ttdeci, #powerTip .ttdef, .dyncontent, .dynsection {
+	direction: ltr;
+	text-align: left;
+}
+td.memItemLeft, td.memTemplItemLeft { text-align: right; }
+.dyncontent, .dynsection { text-align: center; }
+h2.memtitle { float: left; }
+
+/* Without this, a call with an Arabic text and a number after it is shown in the wrong order. */
+div.fragment span.stringliteral, div.fragment span.charliteral, div.fragment span.comment,
+div.fragment span.preprocessor { unicode-bidi: isolate; direction: ltr; }
+
+/* A name inside a sentence keeps its own direction: Invoice::total() stays whole. */
+div.contents code, div.contents tt, div.contents kbd, div.contents a, div.contents .paramname,
+div.contents span.tt, div.contents bdi, div.headertitle .title code, #nav-tree .label a, ul.page-outline a,
+.navpath li a, #main-menu a, #main-nav a, td.desc, .SRResult .SRSymbol, .SRResult .SRScope {
+	unicode-bidi: isolate;
+}
+div.contents code, div.contents tt, div.contents kbd, div.contents span.tt { direction: ltr; }
+div.contents a, #nav-tree .label a, ul.page-outline a, div.headertitle .title, #projectname,
+.navpath li a, #main-menu a, .SRResult a { unicode-bidi: plaintext; }
+div.memproto a, div.fragment a, td.memItemLeft a, td.memItemRight a, td.memTemplItemLeft a,
+td.memTemplItemRight a, td.memTemplParams a { unicode-bidi: normal; }
+div.headertitle .title, #projectname { text-align: right; }
+
+/* Doxygen's own sentences follow the language they are in: some are still in English. */
+p.definition, p.reference, p.implements, p.reimplemented, div.dynheader { unicode-bidi: plaintext; }
+
+/* ---- 3. The list of members: code to the left, its description to the right ---- */
+
+table.memberdecls { direction: ltr; }
+div.contents h1, div.contents h2, div.contents h3, div.contents h4, div.contents h5, div.contents h6 { margin-right: 0; margin-left: 15px; }
+div.contents h2.memtitle, div.contents h2.groupheader { margin-left: 0; }
+table.memberdecls h2.groupheader, table.memberdecls td.groupHeader, table.memberdecls div.groupHeader,
+table.memberdecls td.ititle, table.memberdecls td.mdescRight, table.memberdecls div.groupText,
+table.memberdecls td.inherit_header, .memberdecls-inline th {
+	direction: rtl;
+	text-align: right;
+}
+td.inherit_header { padding: 5px 5px 5px 0; }
+.memberdecls-inline th h3 { margin-left: 0; margin-right: 15px; }
+span.mlabels { margin-left: 8px; }
+
+/* ---- 4. Boxes, tables and lists ---- */
+
+dl.warning, dl.attention, dl.important, dl.note, dl.remark, dl.pre, dl.post, dl.invariant,
+dl.deprecated, dl.todo, dl.test, dl.bug {
+	border-left-width: 0;
+	border-right-width: 8px;
+	border-right-style: solid;
+	margin-right: 0;
+	padding-right: 10px;
+}
+dl.warning, dl.attention, dl.important { border-right-color: var(--warning-color-hl, #b61825); }
+dl.note, dl.remark { border-right-color: var(--note-color-hl, #f3a600); }
+dl.pre, dl.post, dl.invariant { border-right-color: var(--invariant-color-hl, #44b86f); }
+dl.deprecated { border-right-color: var(--deprecated-color-hl, #5b6269); }
+dl.todo { border-right-color: var(--todo-color-hl, #1879c4); }
+dl.test { border-right-color: var(--test-color-hl, #5f3dc4); }
+dl.bug { border-right-color: var(--bug-color-hl, #5b2bdd); }
+dl.section dd, dl.params dd, dl.retval dd, dl.exception dd, dl.tparams dd { margin-left: 0; margin-right: 40px; }
+dl.section.note dd, dl.section.warning dd, dl.section.attention dd, dl.section.important dd, dl.section.remark dd,
+dl.section.pre dd, dl.section.post dd, dl.section.invariant dd, dl.deprecated dd, dl.todo dd, dl.test dd, dl.bug dd {
+	margin-right: 0;
+}
+dl.reflist dd { margin: 0 0 10px 0; }
+dl.citelist dt { float: right; margin: 0 0 0 10px; text-align: left; }
+dl.citelist dd { margin: 2px 72px 2px 0; }
+td.paramname, td.paramdir { direction: ltr; text-align: right !important; }
+table.params td, table.retval td, table.exception td, table.tparams td { padding-left: 6px; padding-right: 0; }
+
+table.doxtable, table.markdownTable, table.fieldtable { direction: rtl; }
+.fieldtable td.fieldtype, .fieldtable td.fieldname, .fieldtable td.fieldinit {
+	border-right: 0;
+	border-left: 1px solid var(--memdef-border-color, #a8b8d9);
+}
+.fieldtable th, .memberdecls-inline th { text-align: right; }
+.directory td.desc { border-left: 0; border-right: 1px solid rgba(0, 0, 0, 0.05); }
+.directory td.entry { padding-right: 0; padding-left: 6px; }
+.directory .levels { text-align: left; }
+blockquote.doxtable, div.contents blockquote {
+	border-left: 0;
+	border-right: 2px solid var(--blockquote-border-color, #9cafd4);
+	margin: 0 4px 0 24px;
+	padding: 0 16px 0 12px;
+}
+div.toc { float: left; margin: 0 10px 10px 8px; }
+div.toc li { background-image: none; padding-left: 0; padding-right: 10px; }
+div.toc li[class^='level'] { margin-left: 0; margin-right: 15px; }
+div.toc li.level1 { margin-right: 0; }
+div.classindex ul, div.classindex dl { direction: ltr; text-align: left; }
+
+/* ---- 5. Trees: a closed branch points to the left, next to its label ---- */
+
+.directory .arrow, #nav-tree .arrow, ul.page-outline .arrow, .directory .icondoc, .directory .iconfolder { scale: -1 1; }
+#nav-tree span.arrowhead, ul.page-outline span.arrowhead { margin-right: 7px; }
+#nav-tree .selected { border-radius: 6px 0 0 6px; }
+#nav-tree .item { margin: 0 -5px 0 6px; padding: 0 5px 0 0; }
+#nav-tree { padding-left: 0; }
+#nav-sync { right: auto !important; left: 0; }
+
+/* ---- 6. The menu starts at the right, the search box sits at the left ---- */
+
+@media (min-width: 768px) {
+	#main-nav .sm-dox { display: flex; direction: rtl; }
+	#main-nav .sm-dox > li { float: none; }
+	#main-nav .sm-dox > li:last-child, #main-nav #searchBoxPos2 { margin: 0 auto 0 0; }
+	#main-nav .sm-dox li, #main-nav .sm-dox ul { direction: rtl; text-align: right; }
+	#main-nav .sm-dox a span.sub-arrow { right: auto; left: 10px; }
+	#main-nav .sm-dox a.has-submenu, #main-nav .sm-dox a.has-submenu:hover { padding-right: 12px; padding-left: 24px; }
+	#main-nav .sm-dox ul ul { margin-left: 0 !important; left: auto; right: 100%; }
+	#main-nav .sm-dox > li > ul:before { left: auto; right: 30px; }
+	#main-nav .sm-dox > li > ul:after { left: auto; right: 31px; }
+	#main-nav .sm-dox > li > ul { left: auto !important; right: 0 !important; margin-left: 0 !important; }
+	#main-nav .sm-dox ul a span.sub-arrow { scale: -1 1; }
+	#MSearchResultsWindow { right: auto; left: 4px; }
+}
+@media (max-width: 767px) {
+	#main-nav .sm-dox li, #main-nav .sm-dox ul, #main-menu li, #main-menu ul { direction: rtl; text-align: right; }
+	#main-menu a, #main-menu a:hover, #main-menu a:focus, #main-menu a:active { padding-right: 12px; padding-left: 43px; }
+	#main-menu a span.sub-arrow { right: auto; left: 3px; }
+	#main-menu ul a, #main-menu ul a:hover, #main-menu ul a:focus { border-left: 0; border-right: 8px solid transparent; }
+	#main-menu ul ul a, #main-menu ul ul a:hover, #main-menu ul ul a:focus { border-right-width: 16px; }
+}
+#MSearchBox { direction: ltr; }
+#titlearea #MSearchBox { right: auto; left: 5px; }
+#MSearchField { unicode-bidi: plaintext; }
+
+/* ---- 7. Letters: Arabic joins, so no letter spacing, and marks need room ---- */
+
+div.contents p, div.contents li, div.contents dd, div.contents td.mdescRight, div.contents td.fielddoc { line-height: 1.7; }
+div.fragment, div.fragment div.line { line-height: normal; }
