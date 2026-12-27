@@ -1,0 +1,111 @@
+[WARN] The following settings in pnpm-workspace.yaml are deprecated and pnpm 13 will not read them: "peerDependencyRules" (use "overrides" with ":peer").
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0","pnpm":"12.31.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/account: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/api: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/app-insights: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/cli: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-alipay-native: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-alipay-web: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-aliyun-dm: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-aliyun-sms: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-aliyun-sms-mas: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-amazon: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-apple: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-arabybot: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-aws-ses: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-azuread: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-didww-sms: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-dingtalk-web: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-discord: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-facebook: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-feishu-web: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-gatewayapi-sms: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-github: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-gitlab: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-google: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-http-email: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-http-sms: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-huggingface: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-kakao: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-kook: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-kwtsms: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-line: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-linkedin: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-logto-email: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-logto-sms: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-logto-social-demo: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-mailgun: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-mailjunky: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-mock-email: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-mock-email-alternative: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-mock-sms: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-mock-social: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-naver: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-oauth2: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-oidc: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-patreon: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-postmark: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-qq: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-resend-email: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-saml: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-sendgrid-email: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-siwe: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-slack: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-smsaero: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-smsbao-sms: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-smtp: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-smtp2go-email: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-tencent-sms: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-twilio-sms: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-vonage-sms: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-wechat-native: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-wechat-web: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-wecom: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-whatsapp: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-x: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-xiaomi: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-yunpian-sms: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/console: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/core: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/create: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/demo-app: wanted: {"node":"^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/device-demo-app: wanted: {"node":"^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/elements: wanted: {"node":"^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/experience: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/integration-tests: wanted: {"node":"^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/job-queue: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/phrases: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/phrases-experience: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/schemas: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/shared: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/toolkit/connector-kit: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/toolkit/core-kit: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/toolkit/language-kit: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/translate: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/tunnel: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+Packages are hard linked from the content-addressable store to the virtual store.
+  Content-addressable store is at: /home/runner/.local/share/pnpm/store/v11
+  Virtual store is at:             node_modules/.pnpm
+Progress: resolved 0, reused 0, downloaded 194, added 0
+Progress: resolved 0, reused 0, downloaded 652, added 0
+Progress: resolved 0, reused 0, downloaded 671, added 0
+Downloading posthog-js@1.268.6: 6.95 MB/6.95 MB, done
+Downloading react-icons@5.4.0: 22.22 MB/22.22 MB, done
+Downloading @swc/core-linux-x64-gnu@1.3.52: 16.89 MB/16.89 MB, done
+Downloading monaco-editor@0.47.0: 17.38 MB/17.38 MB, done
+Progress: resolved 2466, reused 0, downloaded 1129, added 1202
+Progress: resolved 2466, reused 0, downloaded 1395, added 1475
+Progress: resolved 2466, reused 0, downloaded 1803, added 1882
+Progress: resolved 2466, reused 0, downloaded 2206, added 2270
+Progress: resolved 2466, reused 0, downloaded 2385, added 2466, done
+Packages: +2466 (100% downloaded)
+↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓
+
+✓ Lockfile passes supply-chain policies
+✓ 2 project scripts ran: . pnpm:devPreinstall and . prepare
+✗ 33 packages are deprecated: @azure/core-http@3.0.4, @humanwhocodes/config-array@0.11.14, @humanwhocodes/object-schema@2.0.3 and 30 more (see "pnpm audit deprecations")
+✗ 1 package wants Node.js ^22.24.0 || ^24.24.0 || ^26.15.1, not 26.15.0: @logto/cloud@0.2.5-0d968a2 (see "pnpm audit engines")
+✗ 5 peer dependencies have issues: @types/react, koa, react-dom and 2 more (see "pnpm peers check")
+· 94 dependencies have newer versions: @apidevtools/swagger-parser, @aws-sdk/client-s3, @aws-sdk/client-sesv2 and 91 more (see "pnpm outdated")
+
+Done in 12.2s using pnpm v12.31.0

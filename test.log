@@ -1,0 +1,12 @@
+[WARN] The following settings in pnpm-workspace.yaml are deprecated and pnpm 13 will not read them: "peerDependencyRules" (use "overrides" with ":peer").
+$ vitest run src
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-arabybot[39m
+
+ [32m✓[39m src/index.test.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 106[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m25 passed[39m[22m[90m (25)[39m
+[2m   Start at [22m 16:20:22
+[2m   Duration [22m 501ms[2m (transform 113ms, setup 0ms, import 257ms, tests 106ms, environment 0ms)[22m
+

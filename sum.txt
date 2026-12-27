@@ -1,0 +1,94 @@
++ O=/home/runner/work/arabybot-python/arabybot-python/../out
++ R=/home/runner/work/arabybot-python/arabybot-python
++ node -v
+v26.15.0
++ df -h .
++ tail -1
+/dev/root       145G   59G   86G  41% /
++ free -g
++ sed -n 2p
+Mem:              15           1          12           0           1          14
++ git clone -q --depth 1 https://github.com/logto-io/logto.git full
++ cd full
++ git log -1 --format=%h
+8768ff2
++ grep -n '"packageManager"' package.json
++ grep -n '"node"' package.json
+42:    "node": "^22.24.0 || ^24.24.0 || ^26.15.1",
++ cp -r /home/runner/work/arabybot-python/arabybot-python/connector-arabybot packages/connectors/
++ cp /home/runner/work/arabybot-python/arabybot-python/arabybot-sms-connector.md .changeset/
++ npm i -g corepack@latest
++ corepack enable
++ pnpm -v
+! Corepack is about to download https://registry.npmjs.org/pnpm/-/pnpm-12.31.0.tgz
+Downloading the pnpm 12.31.0 binary for linux-x64...
+12.31.0
++ timeout 420 pnpm i --no-frozen-lockfile
++ echo 'install 0'
+install 0
++ tail -5 /home/runner/work/arabybot-python/arabybot-python/../out/install.log
+✗ 1 package wants Node.js ^22.24.0 || ^24.24.0 || ^26.15.1, not 26.15.0: @logto/cloud@0.2.5-0d968a2 (see "pnpm audit engines")
+✗ 5 peer dependencies have issues: @types/react, koa, react-dom and 2 more (see "pnpm peers check")
+· 94 dependencies have newer versions: @apidevtools/swagger-parser, @aws-sdk/client-s3, @aws-sdk/client-sesv2 and 91 more (see "pnpm outdated")
+
+Done in 12.2s using pnpm v12.31.0
++ git diff --stat
+ pnpm-lock.yaml | 55 +++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 55 insertions(+)
++ git diff pnpm-lock.yaml
++ wc -l /home/runner/work/arabybot-python/arabybot-python/../out/lock.diff
+66 /home/runner/work/arabybot-python/arabybot-python/../out/lock.diff
++ pnpm --filter @logto/connector-kit... build
++ echo 'kit 0'
+kit 0
++ tail -3 /home/runner/work/arabybot-python/arabybot-python/../out/kit.log
+[WARN] Unsupported engine for /home/runner/work/arabybot-python/arabybot-python/full/packages/tunnel: wanted: {"node":"^22.24.0 || ^24.24.0 || ^26.15.1"} (current: {"node":"26.15.0"})
+$ rm -rf lib/ && tsc -p tsconfig.build.json
+$ rm -rf lib/ && tsc
++ cd packages/connectors/connector-arabybot
++ for c in check build lint test
++ timeout 200 pnpm check
++ echo 'check exit 0'
+check exit 0
++ for c in check build lint test
++ timeout 200 pnpm build
++ echo 'build exit 0'
+build exit 0
++ for c in check build lint test
++ timeout 200 pnpm lint
++ echo 'lint exit 0'
+lint exit 0
++ for c in check build lint test
++ timeout 200 pnpm test
++ echo 'test exit 0'
+test exit 0
++ tail -45 /home/runner/work/arabybot-python/arabybot-python/../out/lint.log
+[WARN] The following settings in pnpm-workspace.yaml are deprecated and pnpm 13 will not read them: "peerDependencyRules" (use "overrides" with ":peer").
+$ eslint --ext .ts src
++ tail -20 /home/runner/work/arabybot-python/arabybot-python/../out/check.log
+[WARN] The following settings in pnpm-workspace.yaml are deprecated and pnpm 13 will not read them: "peerDependencyRules" (use "overrides" with ":peer").
+$ tsc --noEmit
++ tail -60 /home/runner/work/arabybot-python/arabybot-python/../out/test.log
+[WARN] The following settings in pnpm-workspace.yaml are deprecated and pnpm 13 will not read them: "peerDependencyRules" (use "overrides" with ":peer").
+$ vitest run src
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/runner/work/arabybot-python/arabybot-python/full/packages/connectors/connector-arabybot[39m
+
+ [32m✓[39m src/index.test.ts [2m([22m[2m25 tests[22m[2m)[22m[32m 106[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m25 passed[39m[22m[90m (25)[39m
+[2m   Start at [22m 16:20:22
+[2m   Duration [22m 501ms[2m (transform 113ms, setup 0ms, import 257ms, tests 106ms, environment 0ms)[22m
+
++ npx prettier --check . ../../../.changeset/arabybot-sms-connector.md
++ tail -8
+Checking formatting...
+[warn] lib/index.js
+[warn] tsconfig.json
+[warn] vitest.config.ts
+[warn] Code style issues found in 3 files. Run Prettier with --write to fix.
++ cd ../../..
++ npx changeset status
++ grep -i arabybot
+🦋  - @logto/connector-arabybot
