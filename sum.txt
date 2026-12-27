@@ -1,0 +1,33 @@
+431116 Amiri.ttf
+235924 Plex.ttf
+tcpdf
+-- mpdf_amiri
+mpdf_amiri mpdf/mpdf v8.3.2
+PHP Fatal error:  Uncaught Mpdf\Exception\FontException: GPOS Lookup Type 5, Format 3 not supported (ttfontsuni.php). in /home/runner/work/arabybot-python/arabybot-python/m/vendor/mpdf/mpdf/src/TTFontFile.php:1794
+Stack trace:
+-- mpdf_plex
+mpdf_plex mpdf/mpdf v8.3.2
+-- mpdf_auto
+mpdf_auto mpdf/mpdf v8.3.2
+-- tcpdf
+tcpdf tecnickcom/tcpdf 6.11.4
+TCPDF class
+-- tcpdf_dejavu
+tcpdf_dejavu tecnickcom/tcpdf 6.11.4
+TCPDF class
+-- imagemagick
+magick: no decode delegate for this image format `pango:السعر 1,500 جنيه على WhatsApp (خصم 10%).' @ error/constitute.c/ReadImage/752.
+-- plantuml
+https://github.com/plantuml/plantuml/releases/download/v1.2026.10/plantuml-1.2026.10.jar
+-- R
+Error in packageVersion("showtext") : 
+  there is no package called ‘showtext’
+Calls: cat -> packageVersion
+Execution halted
+-- octave
+    newplot at line 162 column 7
+    plot at line 233 column 3
+-- tex
+-- typst
+-- graphviz svg
+graphviz_svg.png im_label.png mpdf_auto.pdf mpdf_auto.png mpdf_plex.pdf mpdf_plex.png plantuml_png.png plantuml_svg.png tcpdf.pdf tcpdf.png tcpdf_dejavu.pdf tcpdf_dejavu.png tex_lualatex_lb.pdf tex_lualatex_lb.png tex_lualatex_pl.pdf tex_lualatex_pl.png tex_xelatex_pl.pdf tex_xelatex_pl.png tex_xelatex_po.pdf tex_xelatex_po.png tex_xelatex_xb.pdf tex_xelatex_xb.png typst_auto.pdf typst_auto.png typst_lang.pdf typst_lang.png typst_rtl.pdf typst_rtl.png 
