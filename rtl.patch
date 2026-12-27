@@ -1,0 +1,46 @@
+diff --git a/coders/caption.c b/coders/caption.c
+index c20bde2..b280d18 100644
+--- a/coders/caption.c
++++ b/coders/caption.c
+@@ -350,14 +350,15 @@ static Image *ReadCAPTIONImage(const ImageInfo *image_info,
+   AdjustTypeMetricBounds(&metrics);
+   (void) CloneString(&draw_info->text,caption);
+   caption=DestroyString(caption);
++  if ((draw_info->direction == RightToLeftDirection) &&
++      (draw_info->gravity == UndefinedGravity))
++    draw_info->gravity=NorthEastGravity;  /* lines start at the right edge */
+   left_bearing=((draw_info->gravity == UndefinedGravity) ||
+      (draw_info->gravity == NorthWestGravity) ||
+      (draw_info->gravity == WestGravity) ||
+      (draw_info->gravity == SouthWestGravity)) ? MagickTrue : MagickFalse;
+   (void) FormatLocaleString(geometry,MagickPathExtent,"%+g%+g",
+-    (draw_info->direction == RightToLeftDirection ? (double) image->columns-
+-    (draw_info->gravity == UndefinedGravity ? metrics.bounds.x2 : 0.0) :
+-    (left_bearing != MagickFalse ? metrics.bounds.x1 : 0.0)),
++    (left_bearing != MagickFalse ? metrics.bounds.x1 : 0.0),
+     (draw_info->gravity == UndefinedGravity ?
+     MagickMax(metrics.ascent,metrics.bounds.y2) : 0.0));
+   (void) CloneString(&draw_info->geometry,geometry);
+diff --git a/coders/label.c b/coders/label.c
+index 228a9e2..2ddd20c 100644
+--- a/coders/label.c
++++ b/coders/label.c
+@@ -322,14 +322,15 @@ static Image *ReadLABELImage(const ImageInfo *image_info,
+   /*
+     Draw label.
+   */
++  if ((draw_info->direction == RightToLeftDirection) &&
++      (draw_info->gravity == UndefinedGravity))
++    draw_info->gravity=NorthEastGravity;  /* lines start at the right edge */
+   left_bearing=((draw_info->gravity == UndefinedGravity) ||
+      (draw_info->gravity == NorthWestGravity) ||
+      (draw_info->gravity == WestGravity) ||
+      (draw_info->gravity == SouthWestGravity)) ? MagickTrue : MagickFalse;
+   (void) FormatLocaleString(geometry,MagickPathExtent,"%+g%+g",
+-    (draw_info->direction == RightToLeftDirection ? (double) image->columns-
+-    (draw_info->gravity == UndefinedGravity ? metrics.bounds.x2 : 0.0) :
+-    (left_bearing != MagickFalse ? metrics.bounds.x1 : 0.0)),
++    (left_bearing != MagickFalse ? metrics.bounds.x1 : 0.0),
+     (draw_info->gravity == UndefinedGravity ?
+     MagickMax(metrics.ascent,metrics.bounds.y2) : 0.0));
+   (void) CloneString(&draw_info->geometry,geometry);
