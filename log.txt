@@ -1,0 +1,202 @@
+
+ create-plugin@10.2.2  Scaffolding plugin...
+
+ ✓ Scaffolded arabybot-hijricalendar-panel panel plugin 
+ ✓ Added basic E2E test (Playwright)
+ ✓ Set up provisioning for basic dashboard and TestData data source instance
+ ✓ Configured development environment (Docker)
+ ✓ Added default GitHub actions for CI, releases and Grafana compatibility
+
+
+
+ create-plugin@10.2.2  Next steps:
+
+Run the following commands to get started:
+ • cd ./arabybot-hijricalendar-panel
+ • npm install to install frontend dependencies
+ • npm exec playwright install chromium to install e2e test dependencies
+ • npm run dev to build (and watch) the plugin frontend code
+ • docker compose up to start a grafana development server
+ • Open http://localhost:3000 in your browser to begin developing your plugin
+
+Note: We strongly recommend creating a new Git repository by running git init in ./arabybot-hijricalendar-panel before continuing.
+
+   Learn more about Grafana Plugin Development at https://grafana.com/developers/plugin-tools
+
+
+ create-plugin@10.2.2  Scaffolding plugin...
+
+ ✓ Scaffolded arabyhost-domainexpiry-datasource datasource plugin (with Go backend)
+ ✓ Added basic E2E test (Playwright)
+ ✓ Set up provisioning for data source instance
+ ✓ Configured development environment (Docker)
+ ✓ Added default GitHub actions for CI, releases and Grafana compatibility
+
+✔︎ Updated Grafana go sdk to v0.303.3 (latest)
+
+
+ create-plugin@10.2.2  Next steps:
+
+Run the following commands to get started:
+ • cd ./arabyhost-domainexpiry-datasource
+ • npm install to install frontend dependencies
+ • npm exec playwright install chromium to install e2e test dependencies
+ • npm run dev to build (and watch) the plugin frontend code
+ • mage -v build:linux to build the plugin backend code. Rerun this command every time you edit your backend files
+ • docker compose up to start a grafana development server
+ • Open http://localhost:3000 in your browser to begin developing your plugin
+
+Note: We strongly recommend creating a new Git repository by running git init in ./arabyhost-domainexpiry-datasource before continuing.
+
+   Learn more about Grafana Plugin Development at https://grafana.com/developers/plugin-tools
+
+total 16
+drwxr-xr-x  4 runner runner 4096 Dec 27 12:58 .
+drwxr-xr-x  5 runner runner 4096 Dec 27 12:58 ..
+drwxr-xr-x  9 runner runner 4096 Dec 27 12:58 arabybot-hijricalendar-panel
+drwxr-xr-x 10 runner runner 4096 Dec 27 12:58 arabyhost-domainexpiry-datasource
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: react-custom-scrollbars-2@4.5.0
+npm warn Found: react@19.3.1
+npm warn node_modules/react
+npm warn   react@"^19.0.0" from the root project
+npm warn   54 more (@grafana/data, react-dom, @grafana/i18n, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer react@"^0.14.0 || ^15.0.0 || ^16.0.0 || ^17.0.0 || ^18.0.0" from react-custom-scrollbars-2@4.5.0
+npm warn node_modules/react-custom-scrollbars-2
+npm warn   react-custom-scrollbars-2@"^4.5.0" from @grafana/ui@13.2.4
+npm warn   node_modules/@grafana/ui
+npm warn
+npm warn Conflicting peer dependency: react@18.3.1
+npm warn node_modules/react
+npm warn   peer react@"^0.14.0 || ^15.0.0 || ^16.0.0 || ^17.0.0 || ^18.0.0" from react-custom-scrollbars-2@4.5.0
+npm warn   node_modules/react-custom-scrollbars-2
+npm warn     react-custom-scrollbars-2@"^4.5.0" from @grafana/ui@13.2.4
+npm warn     node_modules/@grafana/ui
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: react-custom-scrollbars-2@4.5.0
+npm warn Found: react-dom@19.3.1
+npm warn node_modules/react-dom
+npm warn   react-dom@"^19.0.0" from the root project
+npm warn   37 more (@grafana/data, @grafana/runtime, @grafana/ui, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer react-dom@"^0.14.0 || ^15.0.0 || ^16.0.0 || ^17.0.0 || ^18.0.0" from react-custom-scrollbars-2@4.5.0
+npm warn node_modules/react-custom-scrollbars-2
+npm warn   react-custom-scrollbars-2@"^4.5.0" from @grafana/ui@13.2.4
+npm warn   node_modules/@grafana/ui
+npm warn
+npm warn Conflicting peer dependency: react-dom@18.3.1
+npm warn node_modules/react-dom
+npm warn   peer react-dom@"^0.14.0 || ^15.0.0 || ^16.0.0 || ^17.0.0 || ^18.0.0" from react-custom-scrollbars-2@4.5.0
+npm warn   node_modules/react-custom-scrollbars-2
+npm warn     react-custom-scrollbars-2@"^4.5.0" from @grafana/ui@13.2.4
+npm warn     node_modules/@grafana/ui
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: react-table@7.8.0
+npm warn Found: react@19.3.1
+npm warn node_modules/react
+npm warn   react@"^19.0.0" from the root project
+npm warn   54 more (@grafana/data, react-dom, @grafana/i18n, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer react@"^16.8.3 || ^17.0.0-0 || ^18.0.0" from react-table@7.8.0
+npm warn node_modules/react-table
+npm warn   react-table@"^7.8.0" from @grafana/ui@13.2.4
+npm warn   node_modules/@grafana/ui
+npm warn
+npm warn Conflicting peer dependency: react@18.3.1
+npm warn node_modules/react
+npm warn   peer react@"^16.8.3 || ^17.0.0-0 || ^18.0.0" from react-table@7.8.0
+npm warn   node_modules/react-table
+npm warn     react-table@"^7.8.0" from @grafana/ui@13.2.4
+npm warn     node_modules/@grafana/ui
+
+up to date, audited 1088 packages in 2m
+
+219 packages are looking for funding
+  run `npm fund` for details
+
+31 vulnerabilities (26 moderate, 5 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: react-custom-scrollbars-2@4.5.0
+npm warn Found: react@19.3.1
+npm warn node_modules/react
+npm warn   react@"^19.0.0" from the root project
+npm warn   54 more (@grafana/data, react-dom, @grafana/i18n, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer react@"^0.14.0 || ^15.0.0 || ^16.0.0 || ^17.0.0 || ^18.0.0" from react-custom-scrollbars-2@4.5.0
+npm warn node_modules/react-custom-scrollbars-2
+npm warn   react-custom-scrollbars-2@"^4.5.0" from @grafana/ui@13.2.4
+npm warn   node_modules/@grafana/ui
+npm warn
+npm warn Conflicting peer dependency: react@18.3.1
+npm warn node_modules/react
+npm warn   peer react@"^0.14.0 || ^15.0.0 || ^16.0.0 || ^17.0.0 || ^18.0.0" from react-custom-scrollbars-2@4.5.0
+npm warn   node_modules/react-custom-scrollbars-2
+npm warn     react-custom-scrollbars-2@"^4.5.0" from @grafana/ui@13.2.4
+npm warn     node_modules/@grafana/ui
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: react-custom-scrollbars-2@4.5.0
+npm warn Found: react-dom@19.3.1
+npm warn node_modules/react-dom
+npm warn   react-dom@"^19.0.0" from the root project
+npm warn   37 more (@grafana/data, @grafana/runtime, @grafana/ui, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer react-dom@"^0.14.0 || ^15.0.0 || ^16.0.0 || ^17.0.0 || ^18.0.0" from react-custom-scrollbars-2@4.5.0
+npm warn node_modules/react-custom-scrollbars-2
+npm warn   react-custom-scrollbars-2@"^4.5.0" from @grafana/ui@13.2.4
+npm warn   node_modules/@grafana/ui
+npm warn
+npm warn Conflicting peer dependency: react-dom@18.3.1
+npm warn node_modules/react-dom
+npm warn   peer react-dom@"^0.14.0 || ^15.0.0 || ^16.0.0 || ^17.0.0 || ^18.0.0" from react-custom-scrollbars-2@4.5.0
+npm warn   node_modules/react-custom-scrollbars-2
+npm warn     react-custom-scrollbars-2@"^4.5.0" from @grafana/ui@13.2.4
+npm warn     node_modules/@grafana/ui
+npm warn ERESOLVE overriding peer dependency
+npm warn While resolving: react-table@7.8.0
+npm warn Found: react@19.3.1
+npm warn node_modules/react
+npm warn   react@"^19.0.0" from the root project
+npm warn   54 more (@grafana/data, react-dom, @grafana/i18n, ...)
+npm warn
+npm warn Could not resolve dependency:
+npm warn peer react@"^16.8.3 || ^17.0.0-0 || ^18.0.0" from react-table@7.8.0
+npm warn node_modules/react-table
+npm warn   react-table@"^7.8.0" from @grafana/ui@13.2.4
+npm warn   node_modules/@grafana/ui
+npm warn
+npm warn Conflicting peer dependency: react@18.3.1
+npm warn node_modules/react
+npm warn   peer react@"^16.8.3 || ^17.0.0-0 || ^18.0.0" from react-table@7.8.0
+npm warn   node_modules/react-table
+npm warn     react-table@"^7.8.0" from @grafana/ui@13.2.4
+npm warn     node_modules/@grafana/ui
+
+up to date, audited 1088 packages in 17s
+
+219 packages are looking for funding
+  run `npm fund` for details
+
+31 vulnerabilities (26 moderate, 5 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+go version go1.27.3 linux/amd64
