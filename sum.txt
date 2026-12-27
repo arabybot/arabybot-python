@@ -1,0 +1,17 @@
+ar-php fda5d6d 2026-12-18
+3268:    public function utf8Glyphs($text, $max_chars = 50, $hindo = true, $forcertl = false)
+3269-    {
+3270-        $max_chars = (int)$max_chars;
+3271-        if ($max_chars < 1) {
+
+== ubuntu2404 PHP 8.3.6 imagick 3.7.0
+  card ok
+  par ok
+  pango: unable to open image `pango:<span font="IBM Plex Sans Arabic 28" foreground="#1B2A41">‏iPhone 17 متوفر الآن بخصم 20%، والسعر 1,500 جنيه</span>': No such file or directory @ error/blob.c/OpenBlob/2964
+  gd ok
+
+== alpine PHP 8.4.29 imagick 3.8.1
+  card ok
+  par ok
+  pango: no decode delegate for this image format `pango:<span font="IBM Plex Sans Arabic 28" foreground="#1B2A41">‏iPhone 17 متوفر الآن بخصم 20%، والسعر 1,500 جنيه</span>' @ error/constitute.c/ReadImageInternal/776
+  gd ok
