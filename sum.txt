@@ -1,0 +1,84 @@
+Unable to find image 'debian:13' locally
+b0a8c25fcc4a: Download complete
+864b5297b46d: Download complete
+== the three commands of the new text, asked for the password
+Re-type new password: 
+Adding password for user mona
+-rw-r--r-- 1 root root 43 Dec 27 18:02 /etc/squid/passwords
+Re-type new password: 
+Adding password for user omar
+mona:$apr1$f.d
+omar:$apr1$yZi
+Re-type new password: 
+Updating password for user omar
+2
+== -i
+Adding password for user sara
+OK 
+OK 
+OK 
+== a line pasted from the page
+t_bcrypt OK 
+t_apr1 OK 
+t_sha ERR Wrong password
+Deleting password for user mona
+omar sara t_bcrypt t_apr1 t_sha 
+== DES, 8 letters
+Adding password for user des8
+OK 
+== the page as the wiki builds it
+#!/bin/bash
+
+offline=""
+
+if [ ! -d .git -o ! -e README.md ]; then
+    echo "Please run from the root of the repo"
+    exit 1
+fi
+
+# should we run locally?
+if gem list --local jekyll-theme-slate | grep -q jekyll-theme-slate; then
+    echo "Running local configuration"
+    offline="true"
+    sed 's/^remote_theme.*/theme: jekyll-theme-slate/' docs/_config.yml >/tmp/_jekyll-local-config.yml
+fi
+
+for dir in _site docs/.jekyll-cache docs/.jekyll-metadata
+do
+    test -d "$dir" && rm -rf "$dir"
+done
+
+if [ "$offline" = "true" ] ; then
+    exec bundle exec jekyll serve --incremental --watch --source docs --config /tmp/_jekyll-local-config.yml
+fi
+
+exec bundle exec jekyll serve --incremental --watch --source docs
+Unable to find image 'ruby:3.3' locally
+3.3: Pulling from library/ruby
+b1f6b78086fc: Pulling fs layer
+dd02494ead16: Pulling fs layer
+47c4dc0feb40: Pulling fs layer
+27b6db632b65: Pulling fs layer
+698d49b613c7: Pulling fs layer
+a868eec19406: Pulling fs layer
+47c4dc0feb40: Download complete
+a868eec19406: Download complete
+698d49b613c7: Download complete
+dd02494ead16: Download complete
+27b6db632b65: Download complete
+6e2da37d45bd: Download complete
+0fcaace09c0e: Download complete
+698d49b613c7: Pull complete
+b1f6b78086fc: Download complete
+dd02494ead16: Pull complete
+a868eec19406: Pull complete
+b1f6b78086fc: Pull complete
+47c4dc0feb40: Pull complete
+27b6db632b65: Pull complete
+Digest: sha256:8a8d748085995df984541049220191b95ee4cdf295dca02fef2dfaaeba4b3cd8
+Status: Downloaded newer image for ruby:3.3
+  ╵
+    /tmp/jekyll-remote-theme-20261227-592-bl5e54/_sass/jekyll-theme-slate.scss 1:9  @import
+    /s/docs/assets/css/style.scss 1:9                                               root stylesheet
+                    done in 4.246 seconds.
+ Auto-regeneration: disabled. Use --watch to enable.

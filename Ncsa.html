@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang=" en-US">
+
+<head>
+    <meta charset='utf-8'>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,maximum-scale=2">
+    <link rel="stylesheet" type="text/css" media="screen"
+        href="/assets/css/style.css?v=">
+
+    <!-- Begin Jekyll SEO tag v2.9.1 -->
+<title>Authenticate with a NCSA httpd-style passwords file | Squid Web Cache wiki</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Authenticate with a NCSA httpd-style passwords file" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Squid Web Cache documentation" />
+<meta name="twitter:description" property="og:description" content="Squid Web Cache documentation" />
+<link rel="canonical" href="https://wiki.squid-cache.org/ConfigExamples/Authenticate/Ncsa" />
+<meta property="og:url" content="https://wiki.squid-cache.org/ConfigExamples/Authenticate/Ncsa" />
+<meta property="og:site_name" content="Squid Web Cache wiki" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Authenticate with a NCSA httpd-style passwords file" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"Squid Web Cache documentation","headline":"Authenticate with a NCSA httpd-style passwords file","url":"https://wiki.squid-cache.org/ConfigExamples/Authenticate/Ncsa"}</script>
+<!-- End Jekyll SEO tag -->
+
+    <!-- start custom head snippets, customize with your own _includes/head-custom.html file -->
+
+<!-- Setup Google Analytics -->
+
+
+
+<!-- You can set your favicon here -->
+<!-- link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" -->
+<link rel="shortcut icon" type="image/x-icon" href="https://wiki.squid-cache.org/assets/images/favicon.ico">
+
+<!-- end custom head snippets -->
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div id="header_wrap" class="outer">
+        <header class="inner">
+            
+
+            <h1 id="project_title"><a href="/" style="text-decoration: none">Squid Web Cache wiki</a></h1>
+            <h2 id="project_tagline">Squid Web Cache documentation</h2>
+
+            
+        </header>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div id="main_content_wrap" class="outer">
+        <section id="main_content" class="inner">
+        <h1 id="authenticate-with-a-ncsa-httpd-style-passwords-file">
+  
+  
+    <a href="#authenticate-with-a-ncsa-httpd-style-passwords-file">🔗</a> Authenticate with a NCSA httpd-style passwords file
+  
+  
+</h1>
+    
+
+<p>In this example a squid installation will use a NCSA-style passwords file to
+authenticate users</p>
+<h2 id="the-password-file">
+  
+  
+    <a href="#the-password-file">🔗</a> The password file
+  
+  
+</h2>
+    
+
+<p>The file is managed with <code class="language-plaintext highlighter-rouge">htpasswd</code>, which comes with Apache httpd. The
+package is called <code class="language-plaintext highlighter-rouge">apache2-utils</code> on Debian, Ubuntu and Alpine, and
+<code class="language-plaintext highlighter-rouge">httpd-tools</code> on Fedora and RHEL.</p>
+
+<p>To create a new password file:</p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>htpasswd -c /etc/squid/passwords username
+</code></pre></div></div>
+<blockquote>
+  <p><img class="emoji" title=":warning:" alt=":warning:" src="https://github.githubassets.com/images/icons/emoji/unicode/26a0.png" height="20" width="20"> <code class="language-plaintext highlighter-rouge">-c</code> replaces a file that already exists. Use it only for the
+    first user.</p>
+</blockquote>
+
+<p>To add a user, or to change a password:</p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>htpasswd /etc/squid/passwords username
+</code></pre></div></div>
+
+<p>To delete a user:</p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>htpasswd -D /etc/squid/passwords username
+</code></pre></div></div>
+
+<p>The first two commands ask for the password. In a script, <code class="language-plaintext highlighter-rouge">htpasswd -i</code>
+reads it from standard input.</p>
+
+<p>On a machine without <code class="language-plaintext highlighter-rouge">htpasswd</code>, this
+<a href="https://arabyhost.com/en/tools/htpasswd-generator/">htpasswd generator</a>
+works out the same line in the browser. Choose bcrypt or apr1 there, and
+add the line to the file.</p>
+
+<p>The <code class="language-plaintext highlighter-rouge">basic_ncsa_auth</code> helper accepts these kinds of lines:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>
+<code class="language-plaintext highlighter-rouge">htpasswd</code> option</th>
+      <th>Stored as</th>
+      <th>Accepted by Squid</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+<code class="language-plaintext highlighter-rouge">-m</code>, the default</td>
+      <td>MD5 (<code class="language-plaintext highlighter-rouge">$apr1$</code>)</td>
+      <td>yes</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">-B</code></td>
+      <td>bcrypt (<code class="language-plaintext highlighter-rouge">$2y$</code>)</td>
+      <td>if the crypt library of the system supports it</td>
+    </tr>
+    <tr>
+      <td>
+<code class="language-plaintext highlighter-rouge">-2</code>, <code class="language-plaintext highlighter-rouge">-5</code>
+</td>
+      <td>SHA-256 (<code class="language-plaintext highlighter-rouge">$5$</code>), SHA-512 (<code class="language-plaintext highlighter-rouge">$6$</code>)</td>
+      <td>if the crypt library of the system supports it</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">-d</code></td>
+      <td>DES</td>
+      <td>yes, for passwords of up to 8 characters</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">-s</code></td>
+      <td>SHA-1 (<code class="language-plaintext highlighter-rouge">{SHA}</code>)</td>
+      <td>no</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>bcrypt works with the Squid packages of Debian 12 and 13, Ubuntu 24.04,
+Fedora 45 and Alpine 3.23.</p>
+<h2 id="squid-configuration-file">
+  
+  
+    <a href="#squid-configuration-file">🔗</a> Squid Configuration File
+  
+  
+</h2>
+    
+
+<p>In squid.conf:</p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>auth_param basic program /usr/lib/squid/basic_ncsa_auth /etc/squid/passwords
+auth_param basic children 5
+auth_param basic credentialsttl 1 minute
+</code></pre></div></div>
+
+<p>The basic auth ACL controls to make use of it are:</p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>acl auth proxy_auth REQUIRED
+
+http_access deny !auth
+http_access allow auth
+http_access deny all
+</code></pre></div></div>
+<hr>
+<div class="language-plaintext highlighter-rouge">
+<pre class="highlight">
+⚠️ Disclaimer: Any example presented here is provided "as-is" with no support
+or guarantee of suitability. If you have any further questions about
+these examples please email the squid-users mailing list.
+</pre>
+</div>
+<p>Categories: <a href="/Categories/ConfigExample">ConfigExample</a></p>Navigation: <a href="/Search.html">Site Search</a>,
+            <a href="/SitePages.html">Site Pages</a>,
+            <a href="/Categories">Categories</a>, <a href="/ConfigExamples/Authenticate">🔼 go up</a></section>
+    </div>
+
+    <!-- FOOTER  -->
+    <div id="footer_wrap" class="outer">
+        <footer class="inner">
+            <p class="copyright">
+                Contents are © their respective authors, <br>licensed under the
+                <a href="http://creativecommons.org/licenses/by-sa/2.5/" target="_blank">Creative Commons Attribution Sharealike 2.5 License</a><br>
+                Last generated on 2026-12-27 18:03:03 +0000
+            </p>
+            <!-- <p>Published with <a href="https://pages.github.com">GitHub Pages</a></p> -->
+        </footer>
+    </div>
+</body>
+
+</html>
+
