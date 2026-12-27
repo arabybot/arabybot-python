@@ -1,0 +1,39 @@
+name: RTL Agent Chat
+on: {push: {branches: [infra-rac]}}
+permissions: {contents: write}
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, node: 20}
+          - {os: ubuntu-latest, node: 24}
+          - {os: windows-latest, node: 24}
+          - {os: macos-latest, node: 24}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 14
+    defaults: {run: {shell: bash}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '${{ matrix.node }}'}
+      - uses: astral-sh/setup-uv@v6
+      - run: |
+          mkdir -p out; F="out/${{ matrix.os }}-${{ matrix.node }}"
+          { npm test; echo "exit $?"; } > "$F-latest-test.txt" 2>&1 || true
+          mkdir "$RUNNER_TEMP/t"; T=$(npm pack --silent); npm install -g "./$T" > /dev/null 2>&1; rtl-agent-chat --version >> "$F-latest-test.txt" 2>&1 || true
+          { timeout 600 node fixtures/real.js claude-acp codex-acp gemini fast-agent github-copilot-cli qwen-code; echo "exit $?"; } > "$F-latest-real.txt" 2>&1 || true
+      - uses: actions/upload-artifact@v4
+        with: {name: 'o-${{ matrix.os }}-${{ matrix.node }}', path: out}
+  report:
+    needs: check
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {path: all, merge-multiple: true}
+      - run: |
+          cd all; printf %s "$GITHUB_SHA" > sha; for f in *-latest-*.txt; do echo "== $f"; grep -E "^(== |✖|ℹ (pass|fail)|# (pass|fail)|not ok|exit)|^1\.0" "$f" | head -30; done > sum.txt
+          git init -q -b infra-rac-report; git add -A -f; git -c user.name=t -c user.email=t@example.com commit -q -m "$GITHUB_SHA"; git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" infra-rac-report

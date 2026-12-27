@@ -1,0 +1,16 @@
+{
+  "name": "rtl-agent-chat",
+  "version": "1.0.0",
+  "description": "Chat with Claude Code, Codex, Gemini CLI and other coding agents in Arabic, Persian, Hebrew or Urdu: a local page where right-to-left text and code both read correctly.",
+  "type": "module",
+  "bin": { "rtl-agent-chat": "bin/rtl-agent-chat.js" },
+  "files": ["bin", "src", "public"],
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test" },
+  "keywords": ["acp", "agent-client-protocol", "claude-code", "codex", "gemini-cli", "coding-agent", "rtl", "bidi", "arabic", "hebrew", "persian", "urdu", "chat"],
+  "author": "ArabyBot <support@arabybot.com> (https://arabybot.com)",
+  "license": "MIT",
+  "homepage": "https://github.com/arabybot/rtl-agent-chat#readme",
+  "repository": { "type": "git", "url": "git+https://github.com/arabybot/rtl-agent-chat.git" },
+  "bugs": { "url": "https://github.com/arabybot/rtl-agent-chat/issues" }
+}
