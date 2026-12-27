@@ -1,0 +1,815 @@
+From 61823ea28b8bd8a7995c93ac031b2a2248c52705 Mon Sep 17 00:00:00 2001
+From: ArabyBot <support@arabybot.com>
+Date: Sun, 27 Dec 2026 16:55:57 +0000
+Subject: [PATCH] Add a WhatsApp alarm hook
+
+---
+ docs/en/changes/changes.md                    |   1 +
+ docs/en/setup/backend/backend-alarm.md        |  66 +++++++-
+ .../core/alarm/provider/AlarmHooksType.java   |   3 +-
+ .../alarm/provider/AlarmRulesWatcher.java     |   5 +
+ .../core/alarm/provider/NotifyHandler.java    |   2 +
+ .../oap/server/core/alarm/provider/Rules.java |   3 +
+ .../core/alarm/provider/RulesReader.java      |  65 ++++++--
+ .../whatsapp/WhatsAppHookCallback.java        |  97 +++++++++++
+ .../provider/whatsapp/WhatsAppSettings.java   |  58 +++++++
+ .../provider/AlarmModuleProviderTest.java     |   5 +-
+ .../core/alarm/provider/AlarmSecretsTest.java |   2 +
+ .../core/alarm/provider/RulesReaderTest.java  |  26 ++-
+ .../whatsapp/WhatsAppHookCallbackTest.java    | 155 ++++++++++++++++++
+ .../src/test/resources/alarm-settings.yml     |  29 ++++
+ .../src/main/resources/alarm-settings.yml     |  21 +++
+ 15 files changed, 520 insertions(+), 18 deletions(-)
+ create mode 100644 oap-server/server-alarm-plugin/src/main/java/org/apache/skywalking/oap/server/core/alarm/provider/whatsapp/WhatsAppHookCallback.java
+ create mode 100644 oap-server/server-alarm-plugin/src/main/java/org/apache/skywalking/oap/server/core/alarm/provider/whatsapp/WhatsAppSettings.java
+ create mode 100644 oap-server/server-alarm-plugin/src/test/java/org/apache/skywalking/oap/server/core/alarm/provider/whatsapp/WhatsAppHookCallbackTest.java
+
+diff --git a/docs/en/changes/changes.md b/docs/en/changes/changes.md
+index 8c07da4..102079c 100644
+--- a/docs/en/changes/changes.md
++++ b/docs/en/changes/changes.md
+@@ -215,6 +215,7 @@
+ * Elasticsearch: stop the top-N metrics query, the tag key autocomplete and the Zipkin trace search from fetching documents they never read. They read only an aggregation but set no `size`, so Elasticsearch added its default of up to 10 whole documents to every response. They now ask for none, as the topology and OTLP trace queries do.
+ * Elasticsearch: fix the hierarchy of an instance losing relations when it has more than 10. The query set no `size`, so Elasticsearch returned only its default of 10 and the rest were dropped silently. It now reads up to the smaller of `metadataQueryMaxSize` and `scrollingBatchSize`, 5000 by default.
+ * Keep secrets out of the OAP logs. Passwords, tokens, access keys and webhook URLs were printed when a system property overrides a setting (`-Dstorage.elasticsearch.password=...`), when a setting's value isn't valid YAML, such as a password starting with `@`, at every start with the Nacos dynamic configuration, for every dynamic configuration loaded from Nacos or Consul, including the alarm settings, and for a failed AWS Firehose request. A YAML mistake in `application.yml`, `bydb.yml`, `ai-evaluation.yml` or the alarm settings quoted the line in the error. The logs now name the setting, or the line and the column, without the value. The alarm hooks, the alarm settings and the dynamic log4j configuration are hidden from the debug and trace logs too.
++* Add a WhatsApp alarm hook (`whatsapp`), which posts alarms and recoveries to the messages API of the WhatsApp Business Platform as an approved message template, one request for each recipient. `messages-api-url` can point to a WhatsApp provider instead.
+ 
+ #### UI
+ 
+diff --git a/docs/en/setup/backend/backend-alarm.md b/docs/en/setup/backend/backend-alarm.md
+index 1f4deff..fa87e2e 100644
+--- a/docs/en/setup/backend/backend-alarm.md
++++ b/docs/en/setup/backend/backend-alarm.md
+@@ -510,9 +510,69 @@ discord:
+       username: robot
+ ```
+ 
++### WhatsApp
++The WhatsApp hook posts to the messages API of the WhatsApp Business Platform, one request for each alarm and recipient.
++
++WhatsApp delivers a message that a business starts only when it uses an approved
++[message template](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview). Follow the
++[Cloud API guide](https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started) to get a phone number ID and a
++permanent access token, and create a template in the `Utility` category for the alarms, and one for the recoveries if
++you want them. The body of each has one variable, which receives the alarm message, for example:
++`Apache SkyWalking Alarm: {{1}} Open the SkyWalking UI for the details.`
++
++Then configure as follows:
++```yml
++whatsapp:
++  default:
++    is-default: true
++    messages-api-url: https://graph.facebook.com/v26.0/dummy_phone_number_id/messages
++    access-token: dummy_token
++    # phone numbers with the country code, without "+"
++    recipients:
++    - "14155550123"
++    text-template: |-
++      {
++        "messaging_product": "whatsapp",
++        "type": "template",
++        "template": {
++          "name": "skywalking_alarm",
++          "language": {"code": "en"},
++          "components": [{"type": "body", "parameters": [{"type": "text", "text": "%s"}]}]
++        }
++      }
++    recovery-text-template: |-
++      {
++        "messaging_product": "whatsapp",
++        "type": "template",
++        "template": {
++          "name": "skywalking_alarm_recovered",
++          "language": {"code": "en"},
++          "components": [{"type": "body", "parameters": [{"type": "text", "text": "%s"}]}]
++        }
++      }
++```
++
++`text-template` and `recovery-text-template` are the request body as JSON, without the recipient: the hook adds it as
++`to`. Line breaks, tabs and repeated spaces in the alarm message become one space, because WhatsApp refuses a variable
++with a line break, a tab or more than four spaces in a row.
++
++`messages-api-url` can also be the API of a WhatsApp provider that takes a JSON body with `to` and the token as an
++`Authorization: Bearer` header. For example, for [ArabyBot](https://arabybot.com), a hosted (paid) service:
++```yml
++whatsapp:
++  default:
++    is-default: true
++    messages-api-url: https://app.arabybot.com/api/v1/messages/template
++    access-token: dummy_send_key
++    recipients:
++    - "14155550123"
++    text-template: '{"template": "skywalking_alarm", "language": "en", "variables": ["%s"]}'
++    recovery-text-template: '{"template": "skywalking_alarm_recovered", "language": "en", "variables": ["%s"]}'
++```
++
+ ### HTTP delivery timeout
+-Every HTTP-based hook (Webhook, Slack, WeChat, DingTalk, Feishu, WeLink, PagerDuty and Discord) bounds each HTTP request
+-it sends by one deadline, covering connecting, waiting for the response and reading the response body. A hook that sends
++Every HTTP-based hook (Webhook, Slack, WeChat, DingTalk, Feishu, WeLink, PagerDuty, Discord and WhatsApp) bounds each
++HTTP request it sends by one deadline, covering connecting, waiting for the response and reading the response body. A hook that sends
+ more than one request for an alarm gets the full deadline for each of them, for example WeLink fetching its access token
+ before sending the message. The gRPC hook does not use it.
+ 
+@@ -548,7 +608,7 @@ each finished alarm hook delivery records up to three metric families:
+ | `alarm_http_delivery_latency_seconds` | `hook_type` | Histogram of delivery wall time in seconds (`_bucket` / `_count` / `_sum`) |
+ 
+ Every series also carries `sw_backend_instance`.
+-`hook_type` is one of `webhook` / `slack` / `wechat` / `dingtalk` / `feishu` / `welink` / `pagerduty` / `discord` / `gRPC`.
++`hook_type` is one of `webhook` / `slack` / `wechat` / `dingtalk` / `feishu` / `welink` / `pagerduty` / `discord` / `whatsapp` / `gRPC`.
+ `status_class` is one of `2xx` / `3xx` / `4xx` / `5xx` / `other`. HTTP hooks record it after the whole response body has
+ been read; after a redirect it describes the final response. gRPC hooks do not record `alarm_http_delivery_status_total`.
+ `result` says why a delivery succeeded or failed:
+diff --git a/oap-server/server-alarm-plugin/src/main/java/org/apache/skywalking/oap/server/core/alarm/provider/AlarmHooksType.java b/oap-server/server-alarm-plugin/src/main/java/org/apache/skywalking/oap/server/core/alarm/provider/AlarmHooksType.java
+index 0e9c027..b111b39 100644
+--- a/oap-server/server-alarm-plugin/src/main/java/org/apache/skywalking/oap/server/core/alarm/provider/AlarmHooksType.java
++++ b/oap-server/server-alarm-plugin/src/main/java/org/apache/skywalking/oap/server/core/alarm/provider/AlarmHooksType.java
+@@ -27,5 +27,6 @@ public enum AlarmHooksType {
+     feishu,
+     welink,
+     discord,
+-    pagerduty
++    pagerduty,
++    whatsapp
+ }
+diff --git a/oap-server/server-alarm-plugin/src/main/java/org/apache/skywalking/oap/server/core/alarm/provider/AlarmRulesWatcher.java b/oap-server/server-alarm-plugin/src/main/java/org/apache/skywalking/oap/server/core/alarm/provider/AlarmRulesWatcher.java
+index 7d909fb..81f3100 100644
+--- a/oap-server/server-alarm-plugin/src/main/java/org/apache/skywalking/oap/server/core/alarm/provider/AlarmRulesWatcher.java
++++ b/oap-server/server-alarm-plugin/src/main/java/org/apache/skywalking/oap/server/core/alarm/provider/AlarmRulesWatcher.java
+@@ -41,6 +41,7 @@ import org.apache.skywalking.oap.server.core.alarm.provider.slack.SlackSettings;
+ import org.apache.skywalking.oap.server.core.alarm.provider.webhook.WebhookSettings;
+ import org.apache.skywalking.oap.server.core.alarm.provider.wechat.WechatSettings;
+ import org.apache.skywalking.oap.server.core.alarm.provider.welink.WeLinkSettings;
++import org.apache.skywalking.oap.server.core.alarm.provider.whatsapp.WhatsAppSettings;
+ import org.apache.skywalking.oap.server.library.module.ModuleManager;
+ import org.apache.skywalking.oap.server.library.module.ModuleProvider;
+ 
+@@ -190,4 +191,8 @@ public class AlarmRulesWatcher extends ConfigChangeWatcher implements AlarmRules
+     public Map<String, DiscordSettings> getDiscordSettings() {
+         return this.rules.getDiscordSettingsMap();
+     }
++
++    public Map<String, WhatsAppSettings> getWhatsAppSettings() {
++        return this.rules.getWhatsAppSettingsMap();
++    }
+ }
+diff --git a/oap-server/server-alarm-plugin/src/main/java/org/apache/skywalking/oap/server/core/alarm/provider/NotifyHandler.java b/oap-server/server-alarm-plugin/src/main/java/org/apache/skywalking/oap/server/core/alarm/provider/NotifyHandler.java
+index 30af5f0..542a156 100644
+--- a/oap-server/server-alarm-plugin/src/main/java/org/apache/skywalking/oap/server/core/alarm/provider/NotifyHandler.java
++++ b/oap-server/server-alarm-plugin/src/main/java/org/apache/skywalking/oap/server/core/alarm/provider/NotifyHandler.java
+@@ -50,6 +50,7 @@ import org.apache.skywalking.oap.server.core.alarm.provider.slack.SlackhookCallb
+ import org.apache.skywalking.oap.server.core.alarm.provider.webhook.WebhookCallback;
+ import org.apache.skywalking.oap.server.core.alarm.provider.wechat.WechatHookCallback;
+ import org.apache.skywalking.oap.server.core.alarm.provider.welink.WeLinkHookCallback;
++import org.apache.skywalking.oap.server.core.alarm.provider.whatsapp.WhatsAppHookCallback;
+ import org.apache.skywalking.oap.server.core.analysis.IDManager;
+ import org.apache.skywalking.oap.server.core.analysis.metrics.Metrics;
+ import org.apache.skywalking.oap.server.core.analysis.metrics.MetricsMetaInfo;
+@@ -269,6 +270,7 @@ public class NotifyHandler implements MetricsNotify {
+         allCallbacks.add(new WeLinkHookCallback(alarmRulesWatcher, httpClient, httpTimeout, deliveryMetrics));
+         allCallbacks.add(new PagerDutyHookCallback(alarmRulesWatcher, httpClient, httpTimeout, deliveryMetrics));
+         allCallbacks.add(new DiscordHookCallback(alarmRulesWatcher, httpClient, httpTimeout, deliveryMetrics));
++        allCallbacks.add(new WhatsAppHookCallback(alarmRulesWatcher, httpClient, httpTimeout, deliveryMetrics));
+         return allCallbacks;
+     }
+ }
+diff --git a/oap-server/server-alarm-plugin/src/main/java/org/apache/skywalking/oap/server/core/alarm/provider/Rules.java b/oap-server/server-alarm-plugin/src/main/java/org/apache/skywalking/oap/server/core/alarm/provider/Rules.java
+index 0ef71df..d3e924f 100644
+--- a/oap-server/server-alarm-plugin/src/main/java/org/apache/skywalking/oap/server/core/alarm/provider/Rules.java
++++ b/oap-server/server-alarm-plugin/src/main/java/org/apache/skywalking/oap/server/core/alarm/provider/Rules.java
+@@ -34,6 +34,7 @@ import org.apache.skywalking.oap.server.core.alarm.provider.slack.SlackSettings;
+ import org.apache.skywalking.oap.server.core.alarm.provider.webhook.WebhookSettings;
+ import org.apache.skywalking.oap.server.core.alarm.provider.wechat.WechatSettings;
+ import org.apache.skywalking.oap.server.core.alarm.provider.welink.WeLinkSettings;
++import org.apache.skywalking.oap.server.core.alarm.provider.whatsapp.WhatsAppSettings;
+ 
+ @Setter
+ @Getter
+@@ -49,6 +50,7 @@ public class Rules {
+     private Map<String, WeLinkSettings> weLinkSettingsMap;
+     private Map<String, PagerDutySettings> pagerDutySettingsMap;
+     private Map<String, DiscordSettings> discordSettingsMap;
++    private Map<String, WhatsAppSettings> whatsAppSettingsMap;
+ 
+     public Rules() {
+         this.rules = new ArrayList<>();
+@@ -61,5 +63,6 @@ public class Rules {
+         this.weLinkSettingsMap = new HashMap<>();
+         this.pagerDutySettingsMap = new HashMap<>();
+         this.discordSettingsMap = new HashMap<>();
++        this.whatsAppSettingsMap = new HashMap<>();
+     }
+ }
+diff --git a/oap-server/server-alarm-plugin/src/main/java/org/apache/skywalking/oap/server/core/alarm/provider/RulesReader.java b/oap-server/server-alarm-plugin/src/main/java/org/apache/skywalking/oap/server/core/alarm/provider/RulesReader.java
+index 1ec4ab1..2fd5e89 100644
+--- a/oap-server/server-alarm-plugin/src/main/java/org/apache/skywalking/oap/server/core/alarm/provider/RulesReader.java
++++ b/oap-server/server-alarm-plugin/src/main/java/org/apache/skywalking/oap/server/core/alarm/provider/RulesReader.java
+@@ -45,6 +45,7 @@ import org.apache.skywalking.oap.server.core.alarm.provider.grpc.GRPCAlarmSettin
+ import org.apache.skywalking.oap.server.core.alarm.provider.slack.SlackSettings;
+ import org.apache.skywalking.oap.server.core.alarm.provider.wechat.WechatSettings;
+ import org.apache.skywalking.oap.server.core.alarm.provider.welink.WeLinkSettings;
++import org.apache.skywalking.oap.server.core.alarm.provider.whatsapp.WhatsAppSettings;
+ import org.apache.skywalking.oap.server.library.util.CollectionUtils;
+ import org.apache.skywalking.oap.server.library.util.ConfigYamlLoader;
+ import org.yaml.snakeyaml.LoaderOptions;
+@@ -153,6 +154,7 @@ public class RulesReader {
+         readWeLinkConfig(hooks, rules);
+         readPagerDutyConfig(hooks, rules);
+         readDiscordConfig(hooks, rules);
++        readWhatsAppConfig(hooks, rules);
+     }
+ 
+     /**
+@@ -390,34 +392,36 @@ public class RulesReader {
+     }
+ 
+     /**
+-     * Rejects a malformed `events-api-url` while the config is being read, so a typo fails startup (or the dynamic
++     * Rejects a malformed endpoint while the config is being read, so a typo fails startup (or the dynamic
+      * config update) instead of surfacing later as a per-alarm {@link URI#create} failure inside the hook callback,
+      * where every alarm would be dropped with only an error log.
+      *
+-     * @param url      the configured endpoint
+-     * @param hookName the hook the endpoint belongs to, for the error message
++     * @param platform       the platform of the hook, for the messages
++     * @param hookName       the hook the endpoint belongs to, for the messages
++     * @param key            the setting that holds the endpoint
++     * @param url            the configured endpoint
++     * @param sentCredential what a request to the endpoint discloses, and where in the request
+      */
+-    private void validateEventsApiUrl(String url, String hookName) {
++    private void validateEndpoint(String platform, String hookName, String key, String url, String sentCredential) {
+         final URI uri;
+         try {
+             uri = new URI(url);
+         } catch (URISyntaxException e) {
+             throw new IllegalArgumentException(
+-                    "PagerDuty hook: [" + hookName + "] events-api-url is malformed: [" + url + "].", e);
++                    platform + " hook: [" + hookName + "] " + key + " is malformed: [" + url + "].", e);
+         }
+         final String scheme = uri.getScheme();
+         if (uri.getHost() == null
+                 || !("https".equalsIgnoreCase(scheme) || "http".equalsIgnoreCase(scheme))) {
+             throw new IllegalArgumentException(
+-                    "PagerDuty hook: [" + hookName + "] events-api-url must be an absolute http(s) URL, but was: ["
++                    platform + " hook: [" + hookName + "] " + key + " must be an absolute http(s) URL, but was: ["
+                             + url + "].");
+         }
+-        // The integration key travels in the request body, so a non-TLS endpoint puts a credential on the wire.
++        // The request carries a credential, so a non-TLS endpoint puts it on the wire.
+         if (!"https".equalsIgnoreCase(scheme)) {
+             log.warn(
+-                    "PagerDuty hook [{}] is configured with a non-https events-api-url [{}]. "
+-                            + "The integration key is sent in the request body and will not be encrypted.",
+-                    hookName, url
++                    "{} hook [{}] is configured with a non-https {} [{}]. {} and will not be encrypted.",
++                    platform, hookName, key, url, sentCredential
+             );
+         }
+     }
+@@ -443,7 +447,9 @@ public class RulesReader {
+             Object eventsApiUrl = config.get("events-api-url");
+             if (eventsApiUrl != null && StringUtil.isNotBlank(eventsApiUrl.toString())) {
+                 final String url = eventsApiUrl.toString().trim();
+-                validateEventsApiUrl(url, settings.getFormattedName());
++                validateEndpoint(
++                        "PagerDuty", settings.getFormattedName(), "events-api-url", url,
++                        "The integration key is sent in the request body");
+                 settings.setEventsApiUrl(url);
+             }
+ 
+@@ -495,6 +501,43 @@ public class RulesReader {
+         });
+     }
+ 
++    /**
++     * Read WhatsApp hook config into {@link WhatsAppSettings}
++     */
++    @SuppressWarnings("unchecked")
++    private void readWhatsAppConfig(Map hooks, Rules rules) {
++        Map configs = (Map) hooks.get(AlarmHooksType.whatsapp.name());
++        if (configs == null) {
++            return;
++        }
++        configs.forEach((k, v) -> {
++            Map<String, Object> config = (Map<String, Object>) v;
++            WhatsAppSettings settings = new WhatsAppSettings(
++                    k.toString(), AlarmHooksType.whatsapp, (Boolean) config.getOrDefault("is-default", false));
++            settings.setTextTemplate((String) config.getOrDefault("text-template", ""));
++            settings.setRecoveryTextTemplate((String) config.getOrDefault("recovery-text-template", ""));
++
++            final String url = config.getOrDefault("messages-api-url", "").toString().trim();
++            validateEndpoint(
++                    "WhatsApp", settings.getFormattedName(), "messages-api-url", url,
++                    "The access token is sent in the request header");
++            settings.setMessagesApiUrl(url);
++            settings.setAccessToken(config.getOrDefault("access-token", "").toString());
++
++            // An unquoted phone number is an integer in YAML.
++            List<Object> recipients = (List<Object>) config.get("recipients");
++            if (recipients != null) {
++                recipients.forEach(recipient -> settings.getRecipients().add(recipient.toString()));
++            }
++
++            rules.getWhatsAppSettingsMap().put(settings.getFormattedName(), settings);
++            if (settings.isDefault()) {
++                this.defaultHooks.add(settings.getFormattedName());
++            }
++            this.allHooks.add(settings.getFormattedName());
++        });
++    }
++
+     private void checkSpecificHooks(String ruleName, Set<String> hooks) {
+         if (!this.allHooks.containsAll(hooks)) {
+             throw new IllegalArgumentException("rule: [" + ruleName + "] contains invalid hooks." +
+diff --git a/oap-server/server-alarm-plugin/src/main/java/org/apache/skywalking/oap/server/core/alarm/provider/whatsapp/WhatsAppHookCallback.java b/oap-server/server-alarm-plugin/src/main/java/org/apache/skywalking/oap/server/core/alarm/provider/whatsapp/WhatsAppHookCallback.java
+new file mode 100644
+index 0000000..bc8712e
+--- /dev/null
++++ b/oap-server/server-alarm-plugin/src/main/java/org/apache/skywalking/oap/server/core/alarm/provider/whatsapp/WhatsAppHookCallback.java
+@@ -0,0 +1,97 @@
++/*
++ * Licensed to the Apache Software Foundation (ASF) under one or more
++ * contributor license agreements.  See the NOTICE file distributed with
++ * this work for additional information regarding copyright ownership.
++ * The ASF licenses this file to You under the Apache License, Version 2.0
++ * (the "License"); you may not use this file except in compliance with
++ * the License.  You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ *
++ */
++
++package org.apache.skywalking.oap.server.core.alarm.provider.whatsapp;
++
++import com.google.gson.Gson;
++import com.google.gson.JsonObject;
++import java.net.URI;
++import java.net.http.HttpClient;
++import java.time.Duration;
++import java.util.List;
++import java.util.Map;
++import lombok.extern.slf4j.Slf4j;
++import org.apache.skywalking.oap.server.core.alarm.AlarmHttpDeliveryMetrics;
++import org.apache.skywalking.oap.server.core.alarm.AlarmMessage;
++import org.apache.skywalking.oap.server.core.alarm.HttpAlarmCallback;
++import org.apache.skywalking.oap.server.core.alarm.provider.AlarmHooksType;
++import org.apache.skywalking.oap.server.core.alarm.provider.AlarmRulesWatcher;
++import org.apache.skywalking.oap.server.library.util.CollectionUtils;
++import org.apache.skywalking.oap.server.library.util.StringUtil;
++
++/**
++ * Send alarm messages through the messages API of the WhatsApp Business Platform.
++ */
++@Slf4j
++public class WhatsAppHookCallback extends HttpAlarmCallback {
++    private static final Gson GSON = new Gson();
++
++    private final AlarmRulesWatcher alarmRulesWatcher;
++
++    public WhatsAppHookCallback(final AlarmRulesWatcher alarmRulesWatcher, final HttpClient httpClient,
++                                final Duration httpTimeout, final AlarmHttpDeliveryMetrics deliveryMetrics) {
++        super(httpClient, httpTimeout, deliveryMetrics, AlarmHooksType.whatsapp.name());
++        this.alarmRulesWatcher = alarmRulesWatcher;
++    }
++
++    @Override
++    protected void doAlarmCallback(List<AlarmMessage> alarmMessages, boolean isRecovery) throws Exception {
++        final Map<String, WhatsAppSettings> settingsMap = alarmRulesWatcher.getWhatsAppSettings();
++        if (settingsMap == null || settingsMap.isEmpty()) {
++            return;
++        }
++
++        final Map<String, List<AlarmMessage>> groupedMessages = groupMessagesByHook(alarmMessages);
++        for (final Map.Entry<String, List<AlarmMessage>> entry : groupedMessages.entrySet()) {
++            final var hookName = entry.getKey();
++            final var messages = entry.getValue();
++            final var setting = settingsMap.get(hookName);
++            if (setting == null || CollectionUtils.isEmpty(setting.getRecipients()) || CollectionUtils.isEmpty(
++                messages)) {
++                continue;
++            }
++            final String template = isRecovery ? setting.getRecoveryTextTemplate() : setting.getTextTemplate();
++            if (StringUtil.isBlank(template)) {
++                continue;
++            }
++            final Map<String, String> headers = Map.of("Authorization", "Bearer " + setting.getAccessToken());
++            for (final var alarmMessage : messages) {
++                for (final var recipient : setting.getRecipients()) {
++                    try {
++                        post(
++                            URI.create(setting.getMessagesApiUrl()), getMessageBody(alarmMessage, recipient, template),
++                            headers
++                        );
++                    } catch (Exception e) {
++                        log.error("Failed to send alarm message to WhatsApp hook: {}", hookName, e);
++                    }
++                }
++            }
++        }
++    }
++
++    private String getMessageBody(final AlarmMessage alarmMessage, final String recipient, final String template) {
++        // WhatsApp refuses a template parameter that holds a line break, a tab or more than four spaces in a row.
++        final String text = alarmMessage.getAlarmMessage().replaceAll("\\s+", " ").trim();
++        final String quoted = GSON.toJson(text);
++        final JsonObject body = GSON.fromJson(
++            String.format(template, quoted.substring(1, quoted.length() - 1)), JsonObject.class);
++        body.addProperty("to", recipient);
++        return GSON.toJson(body);
++    }
++}
+diff --git a/oap-server/server-alarm-plugin/src/main/java/org/apache/skywalking/oap/server/core/alarm/provider/whatsapp/WhatsAppSettings.java b/oap-server/server-alarm-plugin/src/main/java/org/apache/skywalking/oap/server/core/alarm/provider/whatsapp/WhatsAppSettings.java
+new file mode 100644
+index 0000000..2e3cc3e
+--- /dev/null
++++ b/oap-server/server-alarm-plugin/src/main/java/org/apache/skywalking/oap/server/core/alarm/provider/whatsapp/WhatsAppSettings.java
+@@ -0,0 +1,58 @@
++/*
++ * Licensed to the Apache Software Foundation (ASF) under one or more
++ * contributor license agreements.  See the NOTICE file distributed with
++ * this work for additional information regarding copyright ownership.
++ * The ASF licenses this file to You under the Apache License, Version 2.0
++ * (the "License"); you may not use this file except in compliance with
++ * the License.  You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ *
++ */
++
++package org.apache.skywalking.oap.server.core.alarm.provider.whatsapp;
++
++import java.util.ArrayList;
++import java.util.List;
++import lombok.Getter;
++import lombok.Setter;
++import lombok.ToString;
++import org.apache.skywalking.oap.server.core.alarm.provider.AlarmHookSettings;
++import org.apache.skywalking.oap.server.core.alarm.provider.AlarmHooksType;
++
++@Setter
++@Getter
++@ToString
++public class WhatsAppSettings extends AlarmHookSettings {
++
++    /**
++     * The request body as a JSON object with one {@code %s} for the alarm message. The hook adds the recipient.
++     */
++    private String textTemplate;
++    private String recoveryTextTemplate;
++
++    /**
++     * Endpoint the message is posted to, such as {@code https://graph.facebook.com/<version>/<phone-number-id>/messages}.
++     */
++    private String messagesApiUrl;
++
++    @ToString.Exclude
++    private String accessToken;
++
++    /**
++     * Phone numbers with their country code. Each gets its own request, as the API takes one recipient per message.
++     */
++    private List<String> recipients = new ArrayList<>();
++
++    public WhatsAppSettings(final String name,
++                            final AlarmHooksType type,
++                            final boolean isDefault) {
++        super(name, type, isDefault);
++    }
++}
+diff --git a/oap-server/server-alarm-plugin/src/test/java/org/apache/skywalking/oap/server/core/alarm/provider/AlarmModuleProviderTest.java b/oap-server/server-alarm-plugin/src/test/java/org/apache/skywalking/oap/server/core/alarm/provider/AlarmModuleProviderTest.java
+index 6e4bce8..14203ee 100644
+--- a/oap-server/server-alarm-plugin/src/test/java/org/apache/skywalking/oap/server/core/alarm/provider/AlarmModuleProviderTest.java
++++ b/oap-server/server-alarm-plugin/src/test/java/org/apache/skywalking/oap/server/core/alarm/provider/AlarmModuleProviderTest.java
+@@ -126,7 +126,8 @@ public class AlarmModuleProviderTest {
+             "FeishuHookCallback", AlarmHooksType.feishu.name(),
+             "WeLinkHookCallback", AlarmHooksType.welink.name(),
+             "PagerDutyHookCallback", AlarmHooksType.pagerduty.name(),
+-            "DiscordHookCallback", AlarmHooksType.discord.name()
++            "DiscordHookCallback", AlarmHooksType.discord.name(),
++            "WhatsAppHookCallback", AlarmHooksType.whatsapp.name()
+         );
+         final List<HttpAlarmCallback> hooks = handler.buildCallbacks()
+                                                      .stream()
+@@ -210,7 +211,7 @@ public class AlarmModuleProviderTest {
+                                                      .filter(HttpAlarmCallback.class::isInstance)
+                                                      .map(HttpAlarmCallback.class::cast)
+                                                      .collect(Collectors.toList());
+-        assertEquals(8, hooks.size());
++        assertEquals(9, hooks.size());
+         for (final HttpAlarmCallback hook : hooks) {
+             final String name = hook.getClass().getSimpleName();
+             assertSame(client, ReflectUtil.getInternalState(hook, "httpClient"), name);
+diff --git a/oap-server/server-alarm-plugin/src/test/java/org/apache/skywalking/oap/server/core/alarm/provider/AlarmSecretsTest.java b/oap-server/server-alarm-plugin/src/test/java/org/apache/skywalking/oap/server/core/alarm/provider/AlarmSecretsTest.java
+index a7a7d22..53bafcd 100644
+--- a/oap-server/server-alarm-plugin/src/test/java/org/apache/skywalking/oap/server/core/alarm/provider/AlarmSecretsTest.java
++++ b/oap-server/server-alarm-plugin/src/test/java/org/apache/skywalking/oap/server/core/alarm/provider/AlarmSecretsTest.java
+@@ -65,6 +65,8 @@ public class AlarmSecretsTest {
+         "    default: {text-template: pagerduty-text, integration-keys: [s3cret]}",
+         "  discord:",
+         "    default: {text-template: discord-text, webhooks: [{url: 'https://hooks.example/s3cret', username: robot}]}",
++        "  whatsapp:",
++        "    default: {text-template: whatsapp-text, messages-api-url: 'https://c', access-token: s3cret, recipients: ['14155550123']}",
+         ""
+     );
+ 
+diff --git a/oap-server/server-alarm-plugin/src/test/java/org/apache/skywalking/oap/server/core/alarm/provider/RulesReaderTest.java b/oap-server/server-alarm-plugin/src/test/java/org/apache/skywalking/oap/server/core/alarm/provider/RulesReaderTest.java
+index f207d2c..6ad7a18 100644
+--- a/oap-server/server-alarm-plugin/src/test/java/org/apache/skywalking/oap/server/core/alarm/provider/RulesReaderTest.java
++++ b/oap-server/server-alarm-plugin/src/test/java/org/apache/skywalking/oap/server/core/alarm/provider/RulesReaderTest.java
+@@ -26,6 +26,7 @@ import org.apache.skywalking.oap.server.core.alarm.provider.slack.SlackSettings;
+ import org.apache.skywalking.oap.server.core.alarm.provider.webhook.WebhookSettings;
+ import org.apache.skywalking.oap.server.core.alarm.provider.wechat.WechatSettings;
+ import org.apache.skywalking.oap.server.core.alarm.provider.welink.WeLinkSettings;
++import org.apache.skywalking.oap.server.core.alarm.provider.whatsapp.WhatsAppSettings;
+ import org.apache.skywalking.oap.server.core.query.enumeration.Scope;
+ import org.apache.skywalking.oap.server.core.storage.annotation.Column;
+ import org.apache.skywalking.oap.server.core.storage.annotation.ValueColumnMetadata;
+@@ -92,6 +93,21 @@ public class RulesReaderTest {
+             + "        - dummy_key\n";
+     }
+ 
++    @Test
++    public void testReadWhatsAppRejectsInvalidMessagesApiUrl() {
++        for (String invalid : new String[] {
++            "",
++            "graph.facebook.com/v26.0/1/messages",
++            "ftp://graph.facebook.com/v26.0/1/messages"
++        }) {
++            IllegalArgumentException e = assertThrows(
++                IllegalArgumentException.class,
++                () -> new RulesReader(new StringReader(
++                    "hooks: {whatsapp: {default: {messages-api-url: '" + invalid + "'}}}"), null).readRules());
++            assertThat(e.getMessage()).startsWith("WhatsApp hook: [whatsapp.default] messages-api-url must be");
++        }
++    }
++
+     @Test
+     public void testReadRulesRejectsPeriodBelowOne() {
+         for (int invalid : new int[] {-1, 0}) {
+@@ -133,7 +149,7 @@ public class RulesReaderTest {
+         Assertions.assertEquals("Alarm caused by Rule service_percent_rule", ruleList.get(1).getMessage());
+ 
+         //endpoint_percent_rule's hooks
+-        Assertions.assertEquals(8, ruleList.get(0).getHooks().size());
++        Assertions.assertEquals(9, ruleList.get(0).getHooks().size());
+         //endpoint_percent_more_rule's hooks
+         Assertions.assertEquals(2, ruleList.get(2).getHooks().size());
+ 
+@@ -201,5 +217,13 @@ public class RulesReaderTest {
+         assertThat(weiWebHookUrls.get(0).getClientSecret()).isEqualTo("dummy_secret_key");
+         assertThat(weiWebHookUrls.get(0).getRobotName()).isEqualTo("robot");
+         assertThat(weiWebHookUrls.get(0).getGroupIds()).isEqualTo("dummy_group_id");
++
++        WhatsAppSettings whatsAppSettings = rules.getWhatsAppSettingsMap().get(AlarmHooksType.whatsapp.name() + ".default");
++        assertTrue(whatsAppSettings.isDefault());
++        assertThat(whatsAppSettings.getTextTemplate()).contains("skywalking_alarm\"");
++        assertThat(whatsAppSettings.getRecoveryTextTemplate()).contains("skywalking_alarm_recovered\"");
++        assertEquals("https://graph.facebook.com/v26.0/dummy_phone_number_id/messages", whatsAppSettings.getMessagesApiUrl());
++        assertEquals("dummy_token", whatsAppSettings.getAccessToken());
++        assertEquals(List.of("14155550123", "14155550124"), whatsAppSettings.getRecipients());
+     }
+ }
+diff --git a/oap-server/server-alarm-plugin/src/test/java/org/apache/skywalking/oap/server/core/alarm/provider/whatsapp/WhatsAppHookCallbackTest.java b/oap-server/server-alarm-plugin/src/test/java/org/apache/skywalking/oap/server/core/alarm/provider/whatsapp/WhatsAppHookCallbackTest.java
+new file mode 100644
+index 0000000..6f7946e
+--- /dev/null
++++ b/oap-server/server-alarm-plugin/src/test/java/org/apache/skywalking/oap/server/core/alarm/provider/whatsapp/WhatsAppHookCallbackTest.java
+@@ -0,0 +1,155 @@
++/*
++ * Licensed to the Apache Software Foundation (ASF) under one or more
++ * contributor license agreements.  See the NOTICE file distributed with
++ * this work for additional information regarding copyright ownership.
++ * The ASF licenses this file to You under the Apache License, Version 2.0
++ * (the "License"); you may not use this file except in compliance with
++ * the License.  You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ *
++ */
++
++package org.apache.skywalking.oap.server.core.alarm.provider.whatsapp;
++
++import com.google.gson.JsonObject;
++import com.google.gson.JsonParser;
++import com.linecorp.armeria.common.HttpHeaderNames;
++import com.linecorp.armeria.common.HttpResponse;
++import com.linecorp.armeria.common.HttpStatus;
++import com.linecorp.armeria.common.MediaType;
++import com.linecorp.armeria.server.ServerBuilder;
++import com.linecorp.armeria.testing.junit5.server.ServerExtension;
++import java.net.http.HttpClient;
++import java.time.Duration;
++import java.util.List;
++import java.util.concurrent.CopyOnWriteArrayList;
++import java.util.stream.Collectors;
++import org.apache.skywalking.oap.server.core.alarm.AlarmHttpDeliveryMetrics;
++import org.apache.skywalking.oap.server.core.alarm.AlarmMessage;
++import org.apache.skywalking.oap.server.core.alarm.AlarmRecoveryMessage;
++import org.apache.skywalking.oap.server.core.alarm.provider.AlarmHooksType;
++import org.apache.skywalking.oap.server.core.alarm.provider.AlarmRulesWatcher;
++import org.apache.skywalking.oap.server.core.alarm.provider.Rules;
++import org.apache.skywalking.oap.server.telemetry.none.MetricsCreatorNoop;
++import org.junit.jupiter.api.BeforeEach;
++import org.junit.jupiter.api.Test;
++import org.junit.jupiter.api.extension.RegisterExtension;
++
++import static org.junit.jupiter.api.Assertions.assertEquals;
++import static org.junit.jupiter.api.Assertions.assertTrue;
++
++public class WhatsAppHookCallbackTest {
++    private static final String TEMPLATE = "{\"messaging_product\": \"whatsapp\", \"type\": \"template\", \"template\": {"
++        + "\"name\": \"%s\", \"language\": {\"code\": \"en\"}, \"components\": ["
++        + "{\"type\": \"body\", \"parameters\": [{\"type\": \"text\", \"text\": \"%%s\"}]}]}}";
++
++    private static final List<JsonObject> RECEIVED = new CopyOnWriteArrayList<>();
++
++    @RegisterExtension
++    public static final ServerExtension SERVER = new ServerExtension() {
++        @Override
++        protected void configure(final ServerBuilder sb) {
++            sb.service("/v26.0/1/messages", (ctx, req) -> HttpResponse.of(req.aggregate().thenApply(r -> {
++                if (!"Bearer token".equals(r.headers().get(HttpHeaderNames.AUTHORIZATION))) {
++                    return HttpResponse.of(HttpStatus.UNAUTHORIZED);
++                }
++                final JsonObject body = JsonParser.parseString(r.contentUtf8()).getAsJsonObject();
++                RECEIVED.add(body);
++                return body.get("to").getAsString().equals("not-a-number")
++                    ? HttpResponse.of(HttpStatus.BAD_REQUEST)
++                    : HttpResponse.of(HttpStatus.OK, MediaType.JSON, "{\"messages\": [{\"id\": \"wamid.1\"}]}");
++            })));
++        }
++    };
++
++    private Rules rules;
++    private WhatsAppSettings settings;
++
++    @BeforeEach
++    public void setUp() {
++        RECEIVED.clear();
++        settings = new WhatsAppSettings("default", AlarmHooksType.whatsapp, true);
++        settings.setMessagesApiUrl("http://127.0.0.1:" + SERVER.httpPort() + "/v26.0/1/messages");
++        settings.setAccessToken("token");
++        settings.setRecipients(List.of("14155550123", "14155550124"));
++        settings.setTextTemplate(String.format(TEMPLATE, "skywalking_alarm"));
++        rules = new Rules();
++        rules.getWhatsAppSettingsMap().put(settings.getFormattedName(), settings);
++    }
++
++    @Test
++    public void shouldSendEveryAlarmToEveryRecipient() throws Exception {
++        newCallback().doAlarm(List.of(alarm("first"), alarm("second")));
++
++        assertEquals(
++            List.of("14155550123 first", "14155550124 first", "14155550123 second", "14155550124 second"),
++            RECEIVED.stream()
++                    .map(body -> body.get("to").getAsString() + " " + textOf(body))
++                    .collect(Collectors.toList()));
++        assertEquals("skywalking_alarm", templateOf(RECEIVED.get(0)).get("name").getAsString());
++        assertEquals("whatsapp", RECEIVED.get(0).get("messaging_product").getAsString());
++    }
++
++    @Test
++    public void shouldKeepTheBodyValidWhateverTheMessageHolds() throws Exception {
++        settings.setRecipients(List.of("14155550123"));
++
++        newCallback().doAlarm(List.of(alarm("Endpoint \"GET:/a\\b\" is slow\n\t100%s of      requests\n")));
++
++        assertEquals("Endpoint \"GET:/a\\b\" is slow 100%s of requests", textOf(RECEIVED.get(0)));
++    }
++
++    @Test
++    public void shouldSendTheOthersWhenOneRecipientIsRefused() throws Exception {
++        settings.setRecipients(List.of("not-a-number", "14155550123"));
++
++        newCallback().doAlarm(List.of(alarm("first")));
++
++        assertEquals(2, RECEIVED.size());
++        assertEquals("14155550123", RECEIVED.get(1).get("to").getAsString());
++    }
++
++    @Test
++    public void shouldSendRecoveriesOnlyWithTheirOwnTemplate() throws Exception {
++        final AlarmRecoveryMessage recovery = new AlarmRecoveryMessage(alarm("first"));
++
++        newCallback().doAlarmRecovery(List.of(recovery));
++        assertTrue(RECEIVED.isEmpty());
++
++        settings.setRecoveryTextTemplate(String.format(TEMPLATE, "skywalking_alarm_recovered"));
++        newCallback().doAlarmRecovery(List.of(recovery));
++        assertEquals(2, RECEIVED.size());
++        assertEquals("skywalking_alarm_recovered", templateOf(RECEIVED.get(0)).get("name").getAsString());
++    }
++
++    private WhatsAppHookCallback newCallback() {
++        return new WhatsAppHookCallback(
++            new AlarmRulesWatcher(rules, null, null), HttpClient.newHttpClient(), Duration.ofSeconds(12),
++            new AlarmHttpDeliveryMetrics(new MetricsCreatorNoop()));
++    }
++
++    private AlarmMessage alarm(final String text) {
++        final AlarmMessage message = new AlarmMessage();
++        message.setRuleName("service_resp_time_rule");
++        message.setAlarmMessage(text);
++        message.getHooks().add(settings.getFormattedName());
++        return message;
++    }
++
++    private static JsonObject templateOf(final JsonObject body) {
++        return body.getAsJsonObject("template");
++    }
++
++    private static String textOf(final JsonObject body) {
++        return templateOf(body).getAsJsonArray("components").get(0).getAsJsonObject()
++                               .getAsJsonArray("parameters").get(0).getAsJsonObject()
++                               .get("text").getAsString();
++    }
++}
+diff --git a/oap-server/server-alarm-plugin/src/test/resources/alarm-settings.yml b/oap-server/server-alarm-plugin/src/test/resources/alarm-settings.yml
+index 5b6a425..dcf38bc 100755
+--- a/oap-server/server-alarm-plugin/src/test/resources/alarm-settings.yml
++++ b/oap-server/server-alarm-plugin/src/test/resources/alarm-settings.yml
+@@ -182,3 +182,32 @@ hooks:
+         #    # below are dummy keys that should be replaced with your own integration keys.
+         - dummy_key
+         - dummy_key2
++
++  whatsapp:
++    default:
++      is-default: true
++      messages-api-url: https://graph.facebook.com/v26.0/dummy_phone_number_id/messages
++      access-token: dummy_token
++      recipients:
++        - "14155550123"
++        - 14155550124
++      text-template: |-
++        {
++          "messaging_product": "whatsapp",
++          "type": "template",
++          "template": {
++            "name": "skywalking_alarm",
++            "language": {"code": "en"},
++            "components": [{"type": "body", "parameters": [{"type": "text", "text": "%s"}]}]
++          }
++        }
++      recovery-text-template: |-
++        {
++          "messaging_product": "whatsapp",
++          "type": "template",
++          "template": {
++            "name": "skywalking_alarm_recovered",
++            "language": {"code": "en"},
++            "components": [{"type": "body", "parameters": [{"type": "text", "text": "%s"}]}]
++          }
++        }
+diff --git a/oap-server/server-starter/src/main/resources/alarm-settings.yml b/oap-server/server-starter/src/main/resources/alarm-settings.yml
+index 4092165..af604bf 100755
+--- a/oap-server/server-starter/src/main/resources/alarm-settings.yml
++++ b/oap-server/server-starter/src/main/resources/alarm-settings.yml
+@@ -174,3 +174,24 @@ hooks:
+ #          group-ids: "dummy_group_id"
+ #          # make a name you like for the robot, it will display in group
+ #          robot-name: robot
++#
++#  whatsapp:
++#    default:
++#      is-default: true
++#      # the messages endpoint of your phone number ID, or of your WhatsApp provider
++#      messages-api-url: https://graph.facebook.com/v26.0/dummy_phone_number_id/messages
++#      access-token: dummy_token
++#      # phone numbers with the country code, without "+"
++#      recipients:
++#        - "14155550123"
++#      # the request body without the recipient; "skywalking_alarm" is a message template that WhatsApp has approved
++#      text-template: |-
++#        {
++#          "messaging_product": "whatsapp",
++#          "type": "template",
++#          "template": {
++#            "name": "skywalking_alarm",
++#            "language": {"code": "en"},
++#            "components": [{"type": "body", "parameters": [{"type": "text", "text": "%s"}]}]
++#          }
++#        }
+-- 
+2.56.0
+

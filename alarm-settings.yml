@@ -1,0 +1,10 @@
+rules:
+  service_resp_time_rule:
+    expression: sum(service_resp_time > 100) >= 1
+    period: 2
+    silence-period: 10
+    message: "Response time of service {name} is more than 100ms in 1 minutes of last 2 minutes."
+hooks:
+  whatsapp:
+META
+ARABY
