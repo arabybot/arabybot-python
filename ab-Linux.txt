@@ -1,0 +1,69 @@
+ExifTool 13.50 on Linux
+== look
+2021:06:28 12:01:14  IMG-20210628-WA0074.jpg  (file name, day only)
+2025:11:05 09:56:01  صورة واتساب بتاريخ 1447-05-14 في 09.56.01_988375b7.jpg  (file name)
+2026:12:27 12:00:02  IMG-20261227-WA0002.png  (file name, day only)
+2026:12:27 12:00:03  STK-20261227-WA0003.webp  (file name, day only)
+2026:12:27 12:00:04  VID-20261227-WA0004.mp4  (file name, day only)
+2026:12:27 12:00:05  PTT-20261227-WA0005.opus  (file name, day only)
+2026:12:27 12:00:06  AUD-20261227-WA0006.m4a  (file name, day only)
+2026:12:27 12:00:07  DOC-20261227-WA0007.pdf  (file name, day only)
+2026:12:27 12:00:08  IMG-20261227-WA0008.jpg  (file name, day only)
+2026:12:27 12:00:09  DOC-20261227-WA0009.csv  (file name, day only)
+2026:12:27 12:00:10  DOC-20261227-WA0010.vcf  (file name, day only)
+2026:12:27 12:00:11  PTT-20261227-WA0011.opus  (file name, day only)
+2026:12:27 14:05:00  IMG-20261227-WA0012.jpg  (chat export)
+2026:12:27 14:05:01  IMG-20261227-WA0013.jpg  (chat export)
+2026:12:27 14:05:33  WhatsApp Image 2026-12-27 at 2.05.33 PM.jpeg  (file name)
+2026:12:27 21:09:00  VID-20261227-WA0014.mp4  (chat export)
+Warning: Invalid xref table - /home/runner/work/arabybot-python/arabybot-python/work ab/plain/DOC-20261227-WA0007.pdf
+== write
+Warning: Invalid xref table - /home/runner/work/arabybot-python/arabybot-python/work ab/plain/DOC-20261227-WA0007.pdf
+    5 directories scanned
+    2 files failed condition
+    7 image files updated
+    0 image files read
+    5 directories scanned
+    3 image files updated
+    5 directories scanned
+    5 image files updated
+== after
+    5 directories scanned
+   17 image files read
+AUD-20261227-WA0006.m4a | orig - | made 2026-12-27 120006 | track 2026-12-27 120006 | file 2026-12-27 120006
+DOC-20261227-WA0007.pdf | orig - | made - | track - | file 2026-12-27 120007
+DOC-20261227-WA0009.csv | orig - | made - | track - | file 2026-12-27 120009
+DOC-20261227-WA0010.vcf | orig - | made - | track - | file 2026-12-27 120010
+IMG-20210628-WA0074.jpg | orig 2021-06-28 120114 | made 2021-06-28 120114 | track - | file 2021-06-28 120114
+IMG-20261227-WA0002.png | orig 2026-12-27 120002 | made 2026-12-27 120002 | track - | file 2026-12-27 120002
+IMG-20261227-WA0008.jpg | orig 2019-01-02 030405 | made - | track - | file 2026-12-27 191440
+IMG-20261227-WA0012.jpg | orig 2026-12-27 140500 | made 2026-12-27 140500 | track - | file 2026-12-27 140500
+IMG-20261227-WA0013.jpg | orig 2026-12-27 140501 | made 2026-12-27 140501 | track - | file 2026-12-27 140501
+PTT-20261227-WA0005.opus | orig - | made - | track - | file 2026-12-27 120005
+PTT-20261227-WA0011.opus | orig - | made - | track - | file 2026-12-27 120011
+STK-20261227-WA0003.webp | orig 2026-12-27 120003 | made 2026-12-27 120003 | track - | file 2026-12-27 120003
+VID-20261227-WA0004.mp4 | orig - | made 2026-12-27 120004 | track 2026-12-27 120004 | file 2026-12-27 120004
+VID-20261227-WA0014.mp4 | orig - | made 2026-12-27 210900 | track 2026-12-27 210900 | file 2026-12-27 210900
+Warning: Invalid xref table - /home/runner/work/arabybot-python/arabybot-python/work ab/plain/DOC-20261227-WA0007.pdf
+WhatsApp Image 2026-12-27 at 2.05.33 PM.jpeg | orig 2026-12-27 140533 | made 2026-12-27 140533 | track - | file 2026-12-27 140533
+holiday.jpg | orig - | made - | track - | file 2026-12-27 191440
+صورة واتساب بتاريخ 1447-05-14 في 09.56.01_988375b7.jpg | orig 2025-11-05 095601 | made 2025-11-05 095601 | track - | file 2025-11-05 095601
+== twice
+Warning: Invalid xref table - /home/runner/work/arabybot-python/arabybot-python/work ab/plain/DOC-20261227-WA0007.pdf
+    5 directories scanned
+    9 files failed condition
+    0 image files read
+    5 directories scanned
+    3 files failed condition
+    0 image files read
+    5 directories scanned
+    5 image files updated
+== one line
+    1 directories scanned
+    1 image files updated
+[IFD0]          ModifyDate                      : 2026:12:27 12:00:21
+[ExifIFD]       DateTimeOriginal                : 2026:12:27 12:00:21
+[ExifIFD]       CreateDate                      : 2026:12:27 12:00:21
+== undo
+0
+ended with 1

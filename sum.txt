@@ -1,0 +1,1460 @@
+##### ab-Linux.txt
+ExifTool 13.50 on Linux
+== look
+2021:06:28 12:01:14  IMG-20210628-WA0074.jpg  (file name, day only)
+2025:11:05 09:56:01  صورة واتساب بتاريخ 1447-05-14 في 09.56.01_988375b7.jpg  (file name)
+2026:12:27 12:00:02  IMG-20261227-WA0002.png  (file name, day only)
+2026:12:27 12:00:03  STK-20261227-WA0003.webp  (file name, day only)
+2026:12:27 12:00:04  VID-20261227-WA0004.mp4  (file name, day only)
+2026:12:27 12:00:05  PTT-20261227-WA0005.opus  (file name, day only)
+2026:12:27 12:00:06  AUD-20261227-WA0006.m4a  (file name, day only)
+2026:12:27 12:00:07  DOC-20261227-WA0007.pdf  (file name, day only)
+2026:12:27 12:00:08  IMG-20261227-WA0008.jpg  (file name, day only)
+2026:12:27 12:00:09  DOC-20261227-WA0009.csv  (file name, day only)
+2026:12:27 12:00:10  DOC-20261227-WA0010.vcf  (file name, day only)
+2026:12:27 12:00:11  PTT-20261227-WA0011.opus  (file name, day only)
+2026:12:27 14:05:00  IMG-20261227-WA0012.jpg  (chat export)
+2026:12:27 14:05:01  IMG-20261227-WA0013.jpg  (chat export)
+2026:12:27 14:05:33  WhatsApp Image 2026-12-27 at 2.05.33 PM.jpeg  (file name)
+2026:12:27 21:09:00  VID-20261227-WA0014.mp4  (chat export)
+Warning: Invalid xref table - /home/runner/work/arabybot-python/arabybot-python/work ab/plain/DOC-20261227-WA0007.pdf
+== write
+Warning: Invalid xref table - /home/runner/work/arabybot-python/arabybot-python/work ab/plain/DOC-20261227-WA0007.pdf
+    5 directories scanned
+    2 files failed condition
+    7 image files updated
+    0 image files read
+    5 directories scanned
+    3 image files updated
+    5 directories scanned
+    5 image files updated
+== after
+    5 directories scanned
+   17 image files read
+AUD-20261227-WA0006.m4a | orig - | made 2026-12-27 120006 | track 2026-12-27 120006 | file 2026-12-27 120006
+DOC-20261227-WA0007.pdf | orig - | made - | track - | file 2026-12-27 120007
+DOC-20261227-WA0009.csv | orig - | made - | track - | file 2026-12-27 120009
+DOC-20261227-WA0010.vcf | orig - | made - | track - | file 2026-12-27 120010
+IMG-20210628-WA0074.jpg | orig 2021-06-28 120114 | made 2021-06-28 120114 | track - | file 2021-06-28 120114
+IMG-20261227-WA0002.png | orig 2026-12-27 120002 | made 2026-12-27 120002 | track - | file 2026-12-27 120002
+IMG-20261227-WA0008.jpg | orig 2019-01-02 030405 | made - | track - | file 2026-12-27 191440
+IMG-20261227-WA0012.jpg | orig 2026-12-27 140500 | made 2026-12-27 140500 | track - | file 2026-12-27 140500
+IMG-20261227-WA0013.jpg | orig 2026-12-27 140501 | made 2026-12-27 140501 | track - | file 2026-12-27 140501
+PTT-20261227-WA0005.opus | orig - | made - | track - | file 2026-12-27 120005
+PTT-20261227-WA0011.opus | orig - | made - | track - | file 2026-12-27 120011
+STK-20261227-WA0003.webp | orig 2026-12-27 120003 | made 2026-12-27 120003 | track - | file 2026-12-27 120003
+VID-20261227-WA0004.mp4 | orig - | made 2026-12-27 120004 | track 2026-12-27 120004 | file 2026-12-27 120004
+VID-20261227-WA0014.mp4 | orig - | made 2026-12-27 210900 | track 2026-12-27 210900 | file 2026-12-27 210900
+Warning: Invalid xref table - /home/runner/work/arabybot-python/arabybot-python/work ab/plain/DOC-20261227-WA0007.pdf
+WhatsApp Image 2026-12-27 at 2.05.33 PM.jpeg | orig 2026-12-27 140533 | made 2026-12-27 140533 | track - | file 2026-12-27 140533
+holiday.jpg | orig - | made - | track - | file 2026-12-27 191440
+صورة واتساب بتاريخ 1447-05-14 في 09.56.01_988375b7.jpg | orig 2025-11-05 095601 | made 2025-11-05 095601 | track - | file 2025-11-05 095601
+== twice
+Warning: Invalid xref table - /home/runner/work/arabybot-python/arabybot-python/work ab/plain/DOC-20261227-WA0007.pdf
+    5 directories scanned
+    9 files failed condition
+    0 image files read
+    5 directories scanned
+    3 files failed condition
+    0 image files read
+    5 directories scanned
+    5 image files updated
+== one line
+    1 directories scanned
+    1 image files updated
+[IFD0]          ModifyDate                      : 2026:12:27 12:00:21
+[ExifIFD]       DateTimeOriginal                : 2026:12:27 12:00:21
+[ExifIFD]       CreateDate                      : 2026:12:27 12:00:21
+== undo
+0
+ended with 1
+##### ab-Windows.txt
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+ExifTool 13.59 on MINGW64_NT-10.0-26100
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+== look
+	LANG = (unset)
+	LC_ALL = "C.UTF-8",
+    are supported and installed on your system.
+2021:06:28 12:01:14  IMG-20210628-WA0074.jpg  (file name, day only)
+2025:11:05 09:56:01  صورة واتساب بتاريخ 1447-05-14 في 09.56.01_988375b7.jpg  (file name)
+2026:12:27 12:00:02  IMG-20261227-WA0002.png  (file name, day only)
+2026:12:27 12:00:03  STK-20261227-WA0003.webp  (file name, day only)
+2026:12:27 12:00:04  VID-20261227-WA0004.mp4  (file name, day only)
+2026:12:27 12:00:05  PTT-20261227-WA0005.opus  (file name, day only)
+2026:12:27 12:00:06  AUD-20261227-WA0006.m4a  (file name, day only)
+2026:12:27 12:00:07  DOC-20261227-WA0007.pdf  (file name, day only)
+2026:12:27 12:00:08  IMG-20261227-WA0008.jpg  (file name, day only)
+2026:12:27 12:00:09  DOC-20261227-WA0009.csv  (file name, day only)
+2026:12:27 12:00:10  DOC-20261227-WA0010.vcf  (file name, day only)
+2026:12:27 12:00:11  PTT-20261227-WA0011.opus  (file name, day only)
+2026:12:27 14:05:00  IMG-20261227-WA0012.jpg  (chat export)
+2026:12:27 14:05:01  IMG-20261227-WA0013.jpg  (chat export)
+2026:12:27 14:05:33  WhatsApp Image 2026-12-27 at 2.05.33 PM.jpeg  (file name)
+2026:12:27 21:09:00  VID-20261227-WA0014.mp4  (chat export)
+Warning: Invalid xref table - D:/a/arabybot-python/arabybot-python/work ab/plain/DOC-20261227-WA0007.pdf
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Please check that your locale settings:
+perl: warning: Setting locale failed.
+== write
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+Warning: Invalid xref table - D:/a/arabybot-python/arabybot-python/work ab/plain/DOC-20261227-WA0007.pdf
+    5 directories scanned
+    2 files failed condition
+    7 image files updated
+    0 image files read
+    5 directories scanned
+    3 image files updated
+    5 directories scanned
+    5 image files updated
+== after
+	LANG = (unset)
+	LC_ALL = "C.UTF-8",
+    5 directories scanned
+    are supported and installed on your system.
+   17 image files read
+AUD-20261227-WA0006.m4a | orig - | made 2026-12-27 120006 | track 2026-12-27 120006 | file 2026-12-27 120006
+DOC-20261227-WA0007.pdf | orig - | made - | track - | file 2026-12-27 120007
+DOC-20261227-WA0009.csv | orig - | made - | track - | file 2026-12-27 120009
+DOC-20261227-WA0010.vcf | orig - | made - | track - | file 2026-12-27 120010
+IMG-20210628-WA0074.jpg | orig 2021-06-28 120114 | made 2021-06-28 120114 | track - | file 2021-06-28 120114
+IMG-20261227-WA0002.png | orig 2026-12-27 120002 | made 2026-12-27 120002 | track - | file 2026-12-27 120002
+IMG-20261227-WA0008.jpg | orig 2019-01-02 030405 | made - | track - | file 2026-12-27 191448
+IMG-20261227-WA0012.jpg | orig 2026-12-27 140500 | made 2026-12-27 140500 | track - | file 2026-12-27 140500
+IMG-20261227-WA0013.jpg | orig 2026-12-27 140501 | made 2026-12-27 140501 | track - | file 2026-12-27 140501
+PTT-20261227-WA0005.opus | orig - | made - | track - | file 2026-12-27 120005
+PTT-20261227-WA0011.opus | orig - | made - | track - | file 2026-12-27 120011
+STK-20261227-WA0003.webp | orig 2026-12-27 120003 | made 2026-12-27 120003 | track - | file 2026-12-27 120003
+VID-20261227-WA0004.mp4 | orig - | made 2026-12-27 120004 | track 2026-12-27 120004 | file 2026-12-27 120004
+VID-20261227-WA0014.mp4 | orig - | made 2026-12-27 210900 | track 2026-12-27 210900 | file 2026-12-27 210900
+Warning: Invalid xref table - D:/a/arabybot-python/arabybot-python/work ab/plain/DOC-20261227-WA0007.pdf
+WhatsApp Image 2026-12-27 at 2.05.33 PM.jpeg | orig 2026-12-27 140533 | made 2026-12-27 140533 | track - | file 2026-12-27 140533
+holiday.jpg | orig - | made - | track - | file 2026-12-27 191447
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Please check that your locale settings:
+perl: warning: Setting locale failed.
+صورة واتساب بتاريخ 1447-05-14 في 09.56.01_988375b7.jpg | orig 2025-11-05 095601 | made 2025-11-05 095601 | track - | file 2025-11-05 095601
+== twice
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+Warning: Invalid xref table - D:/a/arabybot-python/arabybot-python/work ab/plain/DOC-20261227-WA0007.pdf
+    5 directories scanned
+    9 files failed condition
+    0 image files read
+    5 directories scanned
+    3 files failed condition
+    0 image files read
+    5 directories scanned
+    5 image files updated
+== one line
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+    1 directories scanned
+    1 image files updated
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+[IFD0]          ModifyDate                      : 2026:12:27 12:00:21
+[ExifIFD]       DateTimeOriginal                : 2026:12:27 12:00:21
+[ExifIFD]       CreateDate                      : 2026:12:27 12:00:21
+== undo
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+0
+ended with 1
+##### ah-Linux.txt
+ExifTool 13.50 on Linux
+== check
+/2026/address.jpg: address "12 Nile Street"
+/2026/aimark.jpg: place 30.04440, 31.23570
+/2026/credentials.jpg: camera owner "Omar"; Pixel 5, 2023:02:12 13:44:28
+/2026/cropped.jpg: uncropped small copy
+/2026/folder.jpg: folder "C:\Users\omar\Desktop\new.psd"
+/2026/motion.jpg: short video inside
+/2026/owner.png: camera owner "Omar Ali"
+/2026/people.jpg: people "Omar, سارة"
+/2026/phone.webp: iPhone 17, 2026:12:27 14:05:33
+/2026/place.jpg: place 30.04440, 31.23570
+/2026/prompt.png: AI prompt "a red chair on a beach, photo Steps: 20, Sampler: Euler a, Seed: 1"
+/2026/serial.jpg: serial number 00482913
+/2026/south.jpg: place -33.92490, -18.42410
+/2026/صور/مكان.jpg: place 30.04440, 31.23570
+Warning: PrintConv ExposureCompensation: Argument "undef" isn't numeric in multiplication (*) - /2026/credentials.jpg
+exit 0
+== clean
+Warning: No writable tags set from /home/runner/work/arabybot-python/arabybot-python/work ah/2026/motion.jpg
+Warning: No writable tags set from /home/runner/work/arabybot-python/arabybot-python/work ah/2026/prompt.png
+Warning: No writable tags set from /home/runner/work/arabybot-python/arabybot-python/work ah/2026/people.jpg
+Warning: No writable tags set from /home/runner/work/arabybot-python/arabybot-python/work ah/2026/address.jpg
+Warning: No writable tags set from /home/runner/work/arabybot-python/arabybot-python/work ah/2026/folder.jpg
+Warning: No writable tags set from /home/runner/work/arabybot-python/arabybot-python/work ah/2026/south.jpg
+    3 directories scanned
+    5 files failed condition
+   14 image files updated
+    0 image files read
+== check again
+exit 2
+== kept
+[ExifTool]      ExifToolVersion                 : 13.50
+[IFD0]          Orientation                     : Rotate 90 CW
+[IFD0]          YCbCrPositioning                : Centered
+[IFD0]          Copyright                       : (c) Shop
+[IPTC]          CodedCharacterSet               : UTF8
+[IPTC]          EnvelopeRecordVersion           : 4
+[IPTC]          Credit                          : Shop
+[IPTC]          CopyrightNotice                 : © محل
+[IPTC]          ApplicationRecordVersion        : 4
+[XMP-x]         XMPToolkit                      : Image::ExifTool 13.50
+[XMP-iptcCore]  AltTextAccessibility            : كرسي
+[XMP-iptcExt]   DigitalSourceType               : http://cv.iptc.org/newscodes/digitalsourcetype/digitalCapture
+[XMP-dc]        Creator                         : Studio
+[XMP-dc]        Rights                          : (c) Shop
+[XMP-xmpRights] WebStatement                    : https://example.com/licence
+ProfileDescription              : sRGB built-in
+== phone
+[RIFF]          WebP_Flags                      : EXIF
+[RIFF]          ImageWidth                      : 64
+[RIFF]          ImageHeight                     : 48
+[RIFF]          VP8Version                      : 0 (bicubic reconstruction, normal loop)
+[RIFF]          ImageWidth                      : 64
+[RIFF]          HorizontalScale                 : 0
+[RIFF]          ImageHeight                     : 48
+[RIFF]          VerticalScale                   : 0
+[IFD0]          YCbCrPositioning                : Centered
+[ExifIFD]       ExifVersion                     : 0232
+[ExifIFD]       ComponentsConfiguration         : Y, Cb, Cr, -
+[ExifIFD]       ColorSpace                      : Uncalibrated
+== prompt
+[PNG]           ImageWidth                      : 64
+[PNG]           ImageHeight                     : 48
+[PNG]           BitDepth                        : 8
+[PNG]           ColorType                       : RGB
+[PNG]           Compression                     : Deflate/Inflate
+[PNG]           Filter                          : Adaptive
+[PNG]           Interlace                       : Noninterlaced
+== motion
+306
+5412
+== AI mark
+======== /home/runner/work/arabybot-python/arabybot-python/work ah/2026/aimark.jpg_original
+[CBOR]          ActionsDigitalSourceType        : http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia
+[Composite]     GPSPosition                     : 30 deg 2' 39.84" N, 31 deg 14' 8.52" E
+======== /home/runner/work/arabybot-python/arabybot-python/work ah/2026/aimark.jpg
+[XMP-iptcExt]   DigitalSourceType               : http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia
+    2 image files read
+== credentials
+======== /home/runner/work/arabybot-python/arabybot-python/work ah/2026/credentials.jpg
+======== /home/runner/work/arabybot-python/arabybot-python/work ah/2026/credentials.jpg_original
+[JUMBF]         JUMDType                        : (c2pa)-0011-0010-800000aa00389b71
+[JUMBF]         JUMDLabel                       : c2pa
+[JUMBF]         JUMDType                        : (c2ma)-0011-0010-800000aa00389b71
+[JUMBF]         JUMDLabel                       : com.truepic:urn:uuid:37742c5e-8a27-49fa-8302-3f079fcb76b9
+[JUMBF]         JUMDType                        : (c2as)-0011-0010-800000aa00389b71
+[JUMBF]         JUMDLabel                       : c2pa.assertions
+[JUMBF]         JUMDType                        : (cbor)-0011-0010-800000aa00389b71
+[JUMBF]         JUMDLabel                       : com.truepic.libc2pa
+[Jpeg2000]      ComTruepicLibc2paSalt           : 01f5f8e577a665b75691aafe54c3ae0c388735ff1aa4b2558e317548aeb81681
+[CBOR]          Git_hash                        : 023bb51
+[CBOR]          Lib_name                        : Truepic C2PA C++ Library
+[CBOR]          Lib_version                     : 2.5.1
+[CBOR]          Target_spec_version             : 1.2
+[JUMBF]         JUMDType                        : (json)-0011-0010-800000aa00389b71
+[JUMBF]         JUMDLabel                       : stds.exif
+[Jpeg2000]      StdsExifSalt                    : 96c66c9d5ca1ab50c390b9488438027f88145e1d1914f1907b54f665cd900f6b
+[JSON]          ContextEXIF                     : http://ns.adobe.com/EXIF/1.0/
+[JSON]          ContextEXIFEX                   : http://cipa.jp/EXIF/2.32/
+cut: write error: Broken pipe
+pictures unchanged
+== undo
+30 deg 2' 39.84" N, 31 deg 14' 8.52" E
+##### ah-Windows.txt
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+ExifTool 13.59 on MINGW64_NT-10.0-26100
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+== check
+	LANG = (unset)
+	LC_ALL = "C.UTF-8",
+    are supported and installed on your system.
+/2026/address.jpg: address "12 Nile Street"
+/2026/aimark.jpg: place 30.04440, 31.23570
+/2026/credentials.jpg
+/2026/credentials.jpg: camera owner "Omar"; Pixel 5, 2023:02:12 13:44:28
+/2026/cropped.jpg: uncropped small copy
+/2026/folder.jpg: folder "C:\Users\omar\Desktop\new.psd"
+/2026/motion.jpg: short video inside
+/2026/owner.png: camera owner "Omar Ali"
+/2026/people.jpg: people "Omar, ????"
+/2026/phone.webp: iPhone 17, 2026:12:27 14:05:33
+/2026/place.jpg: place 30.04440, 31.23570
+/2026/prompt.png: AI prompt "a red chair on a beach, photo Steps: 20, Sampler: Euler a, Seed: 1"
+/2026/serial.jpg: serial number 00482913
+/2026/south.jpg: place -33.92490, -18.42410
+/2026/صور/مكان.jpg: place 30.04440, 31.23570
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Please check that your locale settings:
+perl: warning: Setting locale failed.
+exit 0
+== clean
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+Warning: No writable tags set from D:/a/arabybot-python/arabybot-python/work ah/2026/address.jpg
+Warning: No writable tags set from D:/a/arabybot-python/arabybot-python/work ah/2026/folder.jpg
+Warning: No writable tags set from D:/a/arabybot-python/arabybot-python/work ah/2026/motion.jpg
+Warning: No writable tags set from D:/a/arabybot-python/arabybot-python/work ah/2026/people.jpg
+Warning: No writable tags set from D:/a/arabybot-python/arabybot-python/work ah/2026/prompt.png
+Warning: No writable tags set from D:/a/arabybot-python/arabybot-python/work ah/2026/south.jpg
+    3 directories scanned
+    5 files failed condition
+   14 image files updated
+    0 image files read
+== check again
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+exit 2
+== kept
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+[ExifTool]      ExifToolVersion                 : 13.59
+[IFD0]          Orientation                     : Rotate 90 CW
+[IFD0]          YCbCrPositioning                : Centered
+[IFD0]          Copyright                       : (c) Shop
+[IPTC]          CodedCharacterSet               : UTF8
+[IPTC]          EnvelopeRecordVersion           : 4
+[IPTC]          Credit                          : Shop
+[IPTC]          CopyrightNotice                 : � ???
+[IPTC]          ApplicationRecordVersion        : 4
+[XMP-x]         XMPToolkit                      : Image::ExifTool 13.59
+[XMP-iptcCore]  AltTextAccessibility            : ????
+[XMP-iptcExt]   DigitalSourceType               : http://cv.iptc.org/newscodes/digitalsourcetype/digitalCapture
+[XMP-dc]        Creator                         : Studio
+[XMP-dc]        Rights                          : (c) Shop
+[XMP-xmpRights] WebStatement                    : https://example.com/licence
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+ProfileDescription              : sRGB built-in
+== phone
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+[RIFF]          WebP_Flags                      : EXIF
+[RIFF]          ImageWidth                      : 64
+[RIFF]          ImageHeight                     : 48
+[RIFF]          VP8Version                      : 0 (bicubic reconstruction, normal loop)
+[RIFF]          ImageWidth                      : 64
+[RIFF]          HorizontalScale                 : 0
+[RIFF]          ImageHeight                     : 48
+[RIFF]          VerticalScale                   : 0
+[IFD0]          YCbCrPositioning                : Centered
+[ExifIFD]       ExifVersion                     : 0232
+[ExifIFD]       ComponentsConfiguration         : Y, Cb, Cr, -
+[ExifIFD]       ColorSpace                      : Uncalibrated
+== prompt
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+[PNG]           ImageWidth                      : 64
+[PNG]           ImageHeight                     : 48
+[PNG]           BitDepth                        : 8
+[PNG]           ColorType                       : RGB
+[PNG]           Compression                     : Deflate/Inflate
+[PNG]           Filter                          : Adaptive
+[PNG]           Interlace                       : Noninterlaced
+== motion
+306
+5412
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+== AI mark
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+======== D:/a/arabybot-python/arabybot-python/work ah/2026/aimark.jpg_original
+[CBOR]          ActionsDigitalSourceType        : http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia
+[Composite]     GPSPosition                     : 30 deg 2' 39.84" N, 31 deg 14' 8.52" E
+======== D:/a/arabybot-python/arabybot-python/work ah/2026/aimark.jpg
+[XMP-iptcExt]   DigitalSourceType               : http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia
+    2 image files read
+== credentials
+======== D:/a/arabybot-python/arabybot-python/work ah/2026/credentials.jpg
+======== D:/a/arabybot-python/arabybot-python/work ah/2026/credentials.jpg_original
+[JUMBF]         JUMDType                        : (c2pa)-0011-0010-800000aa00389b71
+[JUMBF]         JUMDLabel                       : c2pa
+[JUMBF]         JUMDType                        : (c2ma)-0011-0010-800000aa00389b71
+[JUMBF]         JUMDLabel                       : com.truepic:urn:uuid:37742c5e-8a27-49fa-8302-3f079fcb76b9
+[JUMBF]         JUMDType                        : (c2as)-0011-0010-800000aa00389b71
+[JUMBF]         JUMDLabel                       : c2pa.assertions
+[JUMBF]         JUMDType                        : (cbor)-0011-0010-800000aa00389b71
+[JUMBF]         JUMDLabel                       : com.truepic.libc2pa
+[Jpeg2000]      ComTruepicLibc2paSalt           : 01f5f8e577a665b75691aafe54c3ae0c388735ff1aa4b2558e317548aeb81681
+[CBOR]          Git_hash                        : 023bb51
+[CBOR]          Lib_name                        : Truepic C2PA C++ Library
+[CBOR]          Lib_version                     : 2.5.1
+[CBOR]          Target_spec_version             : 1.2
+[JUMBF]         JUMDType                        : (json)-0011-0010-800000aa00389b71
+[JUMBF]         JUMDLabel                       : stds.exif
+[Jpeg2000]      StdsExifSalt                    : 96c66c9d5ca1ab50c390b9488438027f88145e1d1914f1907b54f665cd900f6b
+[JSON]          ContextEXIF                     : http://ns.adobe.com/EXIF/1.0/
+[JSON]          ContextEXIFEX                   : http://cipa.jp/EXIF/2.32/
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+pictures unchanged
+== undo
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+30 deg 2' 39.84" N, 31 deg 14' 8.52" E
+##### js-Linux.txt
+node v24.24.0
+Hijri days checked: 18072
+ok 39, wrong 0
+-- jsab/IMG-20261227-WA0012.jpg
+[ExifTool]      Validate                        : 5 Warnings
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0x9101 ComponentsConfiguration
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0xa001 ColorSpace
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0xa002 ExifImageWidth
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0xa003 ExifImageHeight
+[ExifTool]      Warning                         : Missing required JPEG IFD0 tag 0x0213 YCbCrPositioning
+[ExifIFD]       DateTimeOriginal                : 2026:12:27 12:00:12
+[ExifIFD]       CreateDate                      : 2026:12:27 12:00:12
+[ExifIFD]       ExifVersion                     : 0232
+[File]          ImageDataHash                   : 4fd0fc773f6b8ada096df39af182ab49
+-- jsab/IMG-20261227-WA0013.jpg
+[ExifTool]      Validate                        : 5 Warnings
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0x9101 ComponentsConfiguration
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0xa001 ColorSpace
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0xa002 ExifImageWidth
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0xa003 ExifImageHeight
+[ExifTool]      Warning                         : Missing required JPEG IFD0 tag 0x0213 YCbCrPositioning
+[IFD0]          Orientation                     : Rotate 90 CW
+[ExifIFD]       DateTimeOriginal                : 2026:12:27 12:00:13
+[ExifIFD]       CreateDate                      : 2026:12:27 12:00:13
+[ExifIFD]       ExifVersion                     : 0232
+[File]          ImageDataHash                   : dcf84b8995277b74b435b4ef5bd7db23
+-- jsab/IMG-20261227-WA0014.jpg
+[ExifTool]      Validate                        : 5 Warnings
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0x9101 ComponentsConfiguration
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0xa001 ColorSpace
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0xa002 ExifImageWidth
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0xa003 ExifImageHeight
+[ExifTool]      Warning                         : Missing required JPEG IFD0 tag 0x0213 YCbCrPositioning
+[IFD0]          Orientation                     : Rotate 90 CW
+[ExifIFD]       DateTimeOriginal                : 2026:12:27 12:00:14
+[ExifIFD]       CreateDate                      : 2026:12:27 12:00:14
+[ExifIFD]       ExifVersion                     : 0232
+[File]          ImageDataHash                   : dcf84b8995277b74b435b4ef5bd7db23
+-- jsab/IMG-20261227-WA0015.jpg
+[ExifTool]      Validate                        : 4 Warnings
+[ExifTool]      Warning                         : Non-standard format (int8u) for ExifIFD 0x9286 UserComment
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0x9101 ComponentsConfiguration
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0xa001 ColorSpace
+[ExifTool]      Warning                         : Missing required JPEG IFD0 tag 0x0213 YCbCrPositioning
+[IFD0]          Orientation                     : Rotate 180
+[ExifIFD]       DateTimeOriginal                : 2026:12:27 12:00:15
+[ExifIFD]       CreateDate                      : 2026:12:27 12:00:15
+[IFD0]          Make                            : Maker
+[ExifIFD]       UserComment                     : hello there
+[ExifIFD]       ExifVersion                     : 0232
+[File]          ImageDataHash                   : dcf84b8995277b74b435b4ef5bd7db23
+-- jsab/صورة واتساب بتاريخ 1447-05-14 في 09.56.01_988375b7.jpg
+[ExifTool]      Validate                        : 5 Warnings
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0x9101 ComponentsConfiguration
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0xa001 ColorSpace
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0xa002 ExifImageWidth
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0xa003 ExifImageHeight
+[ExifTool]      Warning                         : Missing required JPEG IFD0 tag 0x0213 YCbCrPositioning
+[ExifIFD]       DateTimeOriginal                : 2025:11:05 09:56:01
+[ExifIFD]       CreateDate                      : 2025:11:05 09:56:01
+[ExifIFD]       ExifVersion                     : 0232
+[File]          ImageDataHash                   : 4fd0fc773f6b8ada096df39af182ab49
+-- jsab/VID-20261227-WA0004.mp4
+[ExifTool]      Validate                        : OK
+[QuickTime]     CreateDate                      : 2026:12:27 12:00:04+00:00
+[Track1]        TrackCreateDate                 : 2026:12:27 12:00:04+00:00
+[Track1]        MediaCreateDate                 : 2026:12:27 12:00:04+00:00
+[File]          ImageDataHash                   : 4bd83996131a46f9fbfc783750cdcd1a
+======== fx/plain.jpg
+4fd0fc773f6b8ada096df39af182ab49
+======== fx/turned-le.jpg
+dcf84b8995277b74b435b4ef5bd7db23
+======== fx/plain.mp4
+4bd83996131a46f9fbfc783750cdcd1a
+    3 image files read
+== web photos
+address.jpg 64x48: {"kind":"address","text":"12 Nile Street"} | keeps - | thumb -
+aimark.jpg 64x48: {"kind":"place","lat":30.044400000000003,"lon":31.2357} | keeps ai | thumb -
+clean.jpg 64x48: nothing | keeps - | thumb -
+credentials.jpg 4032x3024: {"kind":"device","text":"Google Pixel 5","time":"2023-02-12 13:44:28"} {"kind":"owner","text":"Omar"} | keeps turn | thumb -
+cropped.jpg 400x150: {"kind":"thumb"} | keeps - | thumb 948
+folder.jpg 64x48: {"kind":"folder","text":"C:\\Users\\omar\\Desktop\\new.psd"} | keeps - | thumb -
+motion.jpg 64x48: {"kind":"video","bytes":2241} | keeps - | thumb -
+nothing.jpg 64x48: nothing | keeps - | thumb -
+owner.png 64x48: {"kind":"owner","text":"Omar Ali"} | keeps - | thumb -
+people.jpg 64x48: {"kind":"people","text":"Omar, سارة"} | keeps - | thumb -
+phone.webp 64x48: {"kind":"device","text":"iPhone 17","time":"2026-12-27 14:05:33"} | keeps - | thumb -
+place.jpg 64x48: {"kind":"place","lat":30.044400000000003,"lon":31.2357} | keeps copyright,creator,credit,licence,text,colour,turn | thumb -
+prompt.png 64x48: {"kind":"prompt","text":"a red chair on a beach, photo Steps: 20, Sampler: Euler a, Seed: 1"} | keeps - | thumb -
+rights.jpg 64x48: nothing | keeps copyright,creator,text,ai | thumb -
+serial.jpg 64x48: {"kind":"serial","text":"00482913"} | keeps - | thumb -
+south.jpg 64x48: {"kind":"place","lat":-33.9249,"lon":-18.4241} | keeps - | thumb -
+uncropped.jpg 300x400: nothing | keeps - | thumb -
+zero.jpg 64x48: nothing | keeps - | thumb -
+ok 72, wrong 0
+== ExifTool on the cleaned ones
+exit 2
+======== jsah/aimark.jpg
+======== jsah/serial.jpg
+[ExifTool]      Validate                        : 5 Warnings
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0x9000 ExifVersion
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0x9101 ComponentsConfiguration
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0xa002 ExifImageWidth
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0xa003 ExifImageHeight
+[ExifTool]      Warning                         : Missing required JPEG IFD0 tag 0x0213 YCbCrPositioning
+======== jsah/uncropped.jpg
+[ExifTool]      Validate                        : 5 Warnings
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0x9000 ExifVersion
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0x9101 ComponentsConfiguration
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0xa002 ExifImageWidth
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0xa003 ExifImageHeight
+[ExifTool]      Warning                         : Missing required JPEG IFD0 tag 0x0213 YCbCrPositioning
+======== jsah/owner.png
+======== jsah/motion.jpg
+======== jsah/prompt.png
+======== jsah/cropped.jpg
+[ExifTool]      Validate                        : 5 Warnings
+-- jsah/place.jpg
+[ExifTool]      ExifToolVersion                 : 13.50
+[JFIF]          JFIFVersion                     : 1.01
+[JFIF]          ResolutionUnit                  : None
+[JFIF]          XResolution                     : 1
+[JFIF]          YResolution                     : 1
+[IFD0]          Orientation                     : Rotate 90 CW
+[IFD0]          Copyright                       : (c) Shop
+[XMP-dc]        Creator                         : Studio
+[XMP-dc]        Rights                          : (c) Shop
+[XMP-xmpRights] WebStatement                    : https://example.com/licence
+[XMP-iptcCore]  AltTextAccessibility            : كرسي
+[XMP-iptcExt]   DigitalSourceType               : http://cv.iptc.org/newscodes/digitalsourcetype/digitalCapture
+[IPTC]          CodedCharacterSet               : UTF8
+[IPTC]          Credit                          : Shop
+[IPTC]          CopyrightNotice                 : © محل
+-- jsah/rights.jpg
+[ExifTool]      ExifToolVersion                 : 13.50
+[JFIF]          JFIFVersion                     : 1.01
+[JFIF]          ResolutionUnit                  : None
+[JFIF]          XResolution                     : 1
+[JFIF]          YResolution                     : 1
+[IFD0]          Artist                          : Studio
+[IFD0]          Copyright                       : (c) Shop
+[XMP-dc]        Description                     : A chair
+[XMP-iptcExt]   DigitalSourceType               : http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia
+-- jsah/owner.png
+[ExifTool]      ExifToolVersion                 : 13.50
+[PNG]           ImageWidth                      : 64
+[PNG]           ImageHeight                     : 48
+[PNG]           BitDepth                        : 1
+[PNG]           ColorType                       : Palette
+[PNG]           Compression                     : Deflate/Inflate
+[PNG]           Filter                          : Adaptive
+[PNG]           Interlace                       : Noninterlaced
+[PNG]           WhitePointX                     : 0.3127
+[PNG]           WhitePointY                     : 0.329
+[PNG]           RedX                            : 0.64
+[PNG]           RedY                            : 0.33
+[PNG]           GreenX                          : 0.3
+[PNG]           GreenY                          : 0.6
+[PNG]           BlueX                           : 0.15
+[PNG]           BlueY                           : 0.06
+[PNG]           Palette                         : 0 128 128
+[ExifIFD]       ColorSpace                      : Uncalibrated
+-- jsah/phone.webp
+[ExifTool]      ExifToolVersion                 : 13.50
+[RIFF]          WebP_Flags                      : EXIF
+[RIFF]          ImageWidth                      : 64
+[RIFF]          ImageHeight                     : 48
+[RIFF]          VP8Version                      : 0 (bicubic reconstruction, normal loop)
+[RIFF]          ImageWidth                      : 64
+[RIFF]          HorizontalScale                 : 0
+[RIFF]          ImageHeight                     : 48
+[RIFF]          VerticalScale                   : 0
+[ExifIFD]       ColorSpace                      : Uncalibrated
+-- jsah/prompt.png
+[ExifTool]      ExifToolVersion                 : 13.50
+[PNG]           ImageWidth                      : 64
+[PNG]           ImageHeight                     : 48
+[PNG]           BitDepth                        : 8
+[PNG]           ColorType                       : RGB
+[PNG]           Compression                     : Deflate/Inflate
+[PNG]           Filter                          : Adaptive
+[PNG]           Interlace                       : Noninterlaced
+-- jsah/credentials.jpg
+[ExifTool]      ExifToolVersion                 : 13.50
+[IFD0]          Orientation                     : Rotate 90 CW
+[ExifIFD]       ColorSpace                      : sRGB
+pictures compared
+##### js-Windows.txt
+node v22.24.0
+Hijri days checked: 18072
+ok 39, wrong 0
+-- jsab/IMG-20261227-WA0012.jpg
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+[ExifTool]      Validate                        : 5 Warnings
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0x9101 ComponentsConfiguration
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0xa001 ColorSpace
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0xa002 ExifImageWidth
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0xa003 ExifImageHeight
+[ExifTool]      Warning                         : Missing required JPEG IFD0 tag 0x0213 YCbCrPositioning
+[ExifIFD]       DateTimeOriginal                : 2026:12:27 12:00:12
+[ExifIFD]       CreateDate                      : 2026:12:27 12:00:12
+[ExifIFD]       ExifVersion                     : 0232
+[File]          ImageDataHash                   : 4fd0fc773f6b8ada096df39af182ab49
+-- jsab/IMG-20261227-WA0013.jpg
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+[ExifTool]      Validate                        : 5 Warnings
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0x9101 ComponentsConfiguration
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0xa001 ColorSpace
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0xa002 ExifImageWidth
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0xa003 ExifImageHeight
+[ExifTool]      Warning                         : Missing required JPEG IFD0 tag 0x0213 YCbCrPositioning
+[IFD0]          Orientation                     : Rotate 90 CW
+[ExifIFD]       DateTimeOriginal                : 2026:12:27 12:00:13
+[ExifIFD]       CreateDate                      : 2026:12:27 12:00:13
+[ExifIFD]       ExifVersion                     : 0232
+[File]          ImageDataHash                   : dcf84b8995277b74b435b4ef5bd7db23
+-- jsab/IMG-20261227-WA0014.jpg
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+[ExifTool]      Validate                        : 5 Warnings
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0x9101 ComponentsConfiguration
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0xa001 ColorSpace
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0xa002 ExifImageWidth
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0xa003 ExifImageHeight
+[ExifTool]      Warning                         : Missing required JPEG IFD0 tag 0x0213 YCbCrPositioning
+[IFD0]          Orientation                     : Rotate 90 CW
+[ExifIFD]       DateTimeOriginal                : 2026:12:27 12:00:14
+[ExifIFD]       CreateDate                      : 2026:12:27 12:00:14
+[ExifIFD]       ExifVersion                     : 0232
+[File]          ImageDataHash                   : dcf84b8995277b74b435b4ef5bd7db23
+-- jsab/IMG-20261227-WA0015.jpg
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+[ExifTool]      Validate                        : 4 Warnings
+[ExifTool]      Warning                         : Non-standard format (int8u) for ExifIFD 0x9286 UserComment
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0x9101 ComponentsConfiguration
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0xa001 ColorSpace
+[ExifTool]      Warning                         : Missing required JPEG IFD0 tag 0x0213 YCbCrPositioning
+[IFD0]          Orientation                     : Rotate 180
+[ExifIFD]       DateTimeOriginal                : 2026:12:27 12:00:15
+[ExifIFD]       CreateDate                      : 2026:12:27 12:00:15
+[IFD0]          Make                            : Maker
+[ExifIFD]       UserComment                     : hello there
+[ExifIFD]       ExifVersion                     : 0232
+[File]          ImageDataHash                   : dcf84b8995277b74b435b4ef5bd7db23
+-- jsab/صورة واتساب بتاريخ 1447-05-14 في 09.56.01_988375b7.jpg
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+No matching files
+-- jsab/VID-20261227-WA0004.mp4
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+[ExifTool]      Validate                        : OK
+[QuickTime]     CreateDate                      : 2026:12:27 12:00:04+00:00
+[Track1]        TrackCreateDate                 : 2026:12:27 12:00:04+00:00
+[Track1]        MediaCreateDate                 : 2026:12:27 12:00:04+00:00
+[File]          ImageDataHash                   : 4bd83996131a46f9fbfc783750cdcd1a
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+======== fx/plain.jpg
+4fd0fc773f6b8ada096df39af182ab49
+======== fx/turned-le.jpg
+dcf84b8995277b74b435b4ef5bd7db23
+======== fx/plain.mp4
+4bd83996131a46f9fbfc783750cdcd1a
+    3 image files read
+== web photos
+address.jpg 64x48: {"kind":"address","text":"12 Nile Street"} | keeps - | thumb -
+aimark.jpg 64x48: {"kind":"place","lat":30.044400000000003,"lon":31.2357} | keeps ai | thumb -
+clean.jpg 64x48: nothing | keeps - | thumb -
+credentials.jpg 4032x3024: {"kind":"device","text":"Google Pixel 5","time":"2023-02-12 13:44:28"} {"kind":"owner","text":"Omar"} | keeps turn | thumb -
+cropped.jpg 400x150: {"kind":"thumb"} | keeps - | thumb 948
+folder.jpg 64x48: {"kind":"folder","text":"C:\\Users\\omar\\Desktop\\new.psd"} | keeps - | thumb -
+motion.jpg 64x48: {"kind":"video","bytes":2241} | keeps - | thumb -
+nothing.jpg 64x48: nothing | keeps - | thumb -
+owner.png 64x48: {"kind":"owner","text":"Omar Ali"} | keeps - | thumb -
+people.jpg 64x48: {"kind":"people","text":"Omar, ????"} | keeps - | thumb -
+phone.webp 64x48: {"kind":"device","text":"iPhone 17","time":"2026-12-27 14:05:33"} | keeps - | thumb -
+place.jpg 64x48: {"kind":"place","lat":30.044400000000003,"lon":31.2357} | keeps copyright,creator,credit,licence,colour,turn | thumb -
+prompt.png 64x48: {"kind":"prompt","text":"a red chair on a beach, photo Steps: 20, Sampler: Euler a, Seed: 1"} | keeps - | thumb -
+rights.jpg 64x48: nothing | keeps copyright,creator,text,ai | thumb -
+serial.jpg 64x48: {"kind":"serial","text":"00482913"} | keeps - | thumb -
+south.jpg 64x48: {"kind":"place","lat":-33.9249,"lon":-18.4241} | keeps - | thumb -
+uncropped.jpg 300x400: nothing | keeps - | thumb -
+zero.jpg 64x48: nothing | keeps - | thumb -
+ok 72, wrong 0
+== ExifTool on the cleaned ones
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+exit 2
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+======== jsah/address.jpg
+======== jsah/aimark.jpg
+======== jsah/clean.jpg
+======== jsah/credentials.jpg
+[ExifTool]      Validate                        : 5 Warnings
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0x9000 ExifVersion
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0x9101 ComponentsConfiguration
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0xa002 ExifImageWidth
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0xa003 ExifImageHeight
+[ExifTool]      Warning                         : Missing required JPEG IFD0 tag 0x0213 YCbCrPositioning
+======== jsah/cropped.jpg
+[ExifTool]      Validate                        : 5 Warnings
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0x9000 ExifVersion
+[ExifTool]      Warning                         : Missing required JPEG ExifIFD tag 0x9101 ComponentsConfiguration
+-- jsah/place.jpg
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+[ExifTool]      ExifToolVersion                 : 13.59
+[JFIF]          JFIFVersion                     : 1.01
+[JFIF]          ResolutionUnit                  : None
+[JFIF]          XResolution                     : 1
+[JFIF]          YResolution                     : 1
+[IFD0]          Orientation                     : Rotate 90 CW
+[IFD0]          Copyright                       : (c) Shop
+[XMP-dc]        Creator                         : Studio
+[XMP-dc]        Rights                          : (c) Shop
+[XMP-xmpRights] WebStatement                    : https://example.com/licence
+[XMP-iptcCore]  AltTextAccessibility            : ????
+[XMP-iptcExt]   DigitalSourceType               : http://cv.iptc.org/newscodes/digitalsourcetype/digitalCapture
+[IPTC]          CodedCharacterSet               : UTF8
+[IPTC]          Credit                          : Shop
+[IPTC]          CopyrightNotice                 : � ???
+-- jsah/rights.jpg
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+[ExifTool]      ExifToolVersion                 : 13.59
+[JFIF]          JFIFVersion                     : 1.01
+[JFIF]          ResolutionUnit                  : None
+[JFIF]          XResolution                     : 1
+[JFIF]          YResolution                     : 1
+[IFD0]          Artist                          : Studio
+[IFD0]          Copyright                       : (c) Shop
+[XMP-dc]        Description                     : A chair
+[XMP-iptcExt]   DigitalSourceType               : http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia
+-- jsah/owner.png
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+[ExifTool]      ExifToolVersion                 : 13.59
+[PNG]           ImageWidth                      : 64
+[PNG]           ImageHeight                     : 48
+[PNG]           BitDepth                        : 1
+[PNG]           ColorType                       : Palette
+[PNG]           Compression                     : Deflate/Inflate
+[PNG]           Filter                          : Adaptive
+[PNG]           Interlace                       : Noninterlaced
+[PNG]           WhitePointX                     : 0.3127
+[PNG]           WhitePointY                     : 0.329
+[PNG]           RedX                            : 0.64
+[PNG]           RedY                            : 0.33
+[PNG]           GreenX                          : 0.3
+[PNG]           GreenY                          : 0.6
+[PNG]           BlueX                           : 0.15
+[PNG]           BlueY                           : 0.06
+[PNG]           Palette                         : 0 128 128
+[ExifIFD]       ColorSpace                      : Uncalibrated
+-- jsah/phone.webp
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+[ExifTool]      ExifToolVersion                 : 13.59
+[RIFF]          WebP_Flags                      : EXIF
+[RIFF]          ImageWidth                      : 64
+[RIFF]          ImageHeight                     : 48
+[RIFF]          VP8Version                      : 0 (bicubic reconstruction, normal loop)
+[RIFF]          ImageWidth                      : 64
+[RIFF]          HorizontalScale                 : 0
+[RIFF]          ImageHeight                     : 48
+[RIFF]          VerticalScale                   : 0
+[ExifIFD]       ColorSpace                      : Uncalibrated
+-- jsah/prompt.png
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+[ExifTool]      ExifToolVersion                 : 13.59
+[PNG]           ImageWidth                      : 64
+[PNG]           ImageHeight                     : 48
+[PNG]           BitDepth                        : 8
+[PNG]           ColorType                       : RGB
+[PNG]           Compression                     : Deflate/Inflate
+[PNG]           Filter                          : Adaptive
+[PNG]           Interlace                       : Noninterlaced
+-- jsah/credentials.jpg
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+[ExifTool]      ExifToolVersion                 : 13.59
+[IFD0]          Orientation                     : Rotate 90 CW
+[ExifIFD]       ColorSpace                      : sRGB
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	LANG = (unset)
+    are supported and installed on your system.
+perl: warning: Falling back to the standard locale ("C").
+pictures compared
