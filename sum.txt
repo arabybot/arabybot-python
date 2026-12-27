@@ -1,0 +1,187 @@
++ O=/home/runner/work/arabybot-python/arabybot-python/../out
++ R=/home/runner/work/arabybot-python/arabybot-python
++ node -v
+v24.24.0
++ mkdir -p /tmp/t/logs
++ cd /tmp/t
++ openssl req -x509 -newkey rsa:2048 -nodes -days 2 -keyout k.pem -out c.pem -subj /CN=app.arabybot.com -addext subjectAltName=DNS:app.arabybot.com,DNS:graph.facebook.com
++ chmod 644 k.pem
++ python3 blocks.py
++ cat /tmp/t/profiles.yaml
+name: default_ip_remediation
+#debug: true
+filters:
+ - Alert.Remediation == true && Alert.GetScope() == "Ip"
+decisions:
+ - type: ban
+   duration: 4h
+#duration_expr: Sprintf('%dh', (GetDecisionsCount(Alert.GetValue()) + 1) * 4)
+notifications:
+  - http_default
+on_success: break
++ docker network create n1
+aa657485d0f373e25da5243e2ba778c63f25ea0c30543dc7d41be643557bcd78
++ docker run -d --name fake --network n1 --network-alias app.arabybot.com --network-alias graph.facebook.com -v /tmp/t:/tmp/t -v /home/runner/work/arabybot-python/arabybot-python/fake.py:/fake.py python:3.13-slim python /fake.py
+Unable to find image 'python:3.13-slim' locally
+3.13-slim: Pulling from library/python
+4eff9693f143: Pulling fs layer
+44740977dfa3: Pulling fs layer
+95e67d9a68c4: Pulling fs layer
+6412bac4b93d: Pulling fs layer
+4eff9693f143: Download complete
+44740977dfa3: Download complete
+95e67d9a68c4: Download complete
+6412bac4b93d: Download complete
+745ddc684fd3: Download complete
+5e8388030393: Download complete
+95e67d9a68c4: Pull complete
+44740977dfa3: Pull complete
+6412bac4b93d: Pull complete
+4eff9693f143: Pull complete
+Digest: sha256:8ecf205d1da0963036b80808e1d91b2a92c6eb305ecf9e663b5b4934e33d0f1f
+Status: Downloaded newer image for python:3.13-slim
+c97ea69d1001295cb9c1d810b43dc6fb50593c87a8451151cf03f911173cf69e
++ :
++ printf 'filenames:\n  - /logs/auth.log\nlabels:\n  type: syslog\n'
++ docker run -d --name cs --network n1 -e COLLECTIONS=crowdsecurity/sshd -e DISABLE_ONLINE_API=true -v /tmp/t/logs:/logs -v /tmp/t/acquis.yaml:/etc/crowdsec/acquis.yaml crowdsecurity/crowdsec:latest
+Unable to find image 'crowdsecurity/crowdsec:latest' locally
+latest: Pulling from crowdsecurity/crowdsec
+07c52833e468: Pulling fs layer
+590e4565acc3: Pulling fs layer
+4e24f33e614d: Pulling fs layer
+a075c5dda350: Pulling fs layer
+459743c61bba: Pulling fs layer
+0eb28a4e1941: Pulling fs layer
+7de8060e6a45: Pulling fs layer
+19c8b1055745: Pulling fs layer
+19c8b1055745: Download complete
+a075c5dda350: Download complete
+590e4565acc3: Download complete
+459743c61bba: Download complete
+44136fa355b3: Already exists
+07c52833e468: Download complete
+0eb28a4e1941: Download complete
+764fe889b2ef: Download complete
+7de8060e6a45: Download complete
+4e24f33e614d: Download complete
+0eb28a4e1941: Pull complete
+19c8b1055745: Pull complete
+a075c5dda350: Pull complete
+590e4565acc3: Pull complete
+7de8060e6a45: Pull complete
+459743c61bba: Pull complete
+4e24f33e614d: Pull complete
+07c52833e468: Pull complete
+Digest: sha256:37c8e8120838a18e1e27e1cd175764018143121972f3934ae801129fcc3c3c42
+Status: Downloaded newer image for crowdsecurity/crowdsec:latest
+2c0c669308973924723e5c5fb0881653ac8537301b621265205317eda8d7384b
+++ seq 25
++ for i in $(seq 25)
++ docker exec cs cscli lapi status
++ sleep 2
++ for i in $(seq 25)
++ docker exec cs cscli lapi status
++ sleep 2
++ for i in $(seq 25)
++ docker exec cs cscli lapi status
++ sleep 2
++ for i in $(seq 25)
++ docker exec cs cscli lapi status
++ sleep 2
++ for i in $(seq 25)
++ docker exec cs cscli lapi status
++ sleep 2
++ for i in $(seq 25)
++ docker exec cs cscli lapi status
++ sleep 2
++ for i in $(seq 25)
++ docker exec cs cscli lapi status
++ sleep 2
++ for i in $(seq 25)
++ docker exec cs cscli lapi status
++ sleep 2
++ for i in $(seq 25)
++ docker exec cs cscli lapi status
++ sleep 2
++ for i in $(seq 25)
++ docker exec cs cscli lapi status
++ sleep 2
++ for i in $(seq 25)
++ docker exec cs cscli lapi status
++ sleep 2
++ for i in $(seq 25)
++ docker exec cs cscli lapi status
++ sleep 2
++ for i in $(seq 25)
++ docker exec cs cscli lapi status
++ sleep 2
++ for i in $(seq 25)
++ docker exec cs cscli lapi status
++ sleep 2
++ for i in $(seq 25)
++ docker exec cs cscli lapi status
++ sleep 2
++ for i in $(seq 25)
++ docker exec cs cscli lapi status
++ sleep 2
++ for i in $(seq 25)
++ docker exec cs cscli lapi status
++ sleep 2
++ for i in $(seq 25)
++ docker exec cs cscli lapi status
++ sleep 2
++ for i in $(seq 25)
++ docker exec cs cscli lapi status
++ sleep 2
++ for i in $(seq 25)
++ docker exec cs cscli lapi status
++ sleep 2
++ for i in $(seq 25)
++ docker exec cs cscli lapi status
++ sleep 2
++ for i in $(seq 25)
++ docker exec cs cscli lapi status
++ sleep 2
++ for i in $(seq 25)
++ docker exec cs cscli lapi status
++ sleep 2
++ for i in $(seq 25)
++ docker exec cs cscli lapi status
++ sleep 2
++ for i in $(seq 25)
++ docker exec cs cscli lapi status
++ sleep 2
++ docker ps -a --format '{{.Names}} {{.Status}}'
+cs Exited (0) 50 seconds ago
+fake Up 58 seconds
++ docker logs cs
++ tail -25
++ cut -c1-300
+patterns/smb
+patterns/ssh
+patterns/tcpdump
+postoverflows/
+postoverflows/s00-enrich/
+postoverflows/s00-enrich/rdns.yaml -> /etc/crowdsec/hub/postoverflows/s00-enrich/crowdsecurity/rdns.yaml
+postoverflows/s01-whitelist/
+postoverflows/s01-whitelist/cdn-whitelist.yaml -> /etc/crowdsec/hub/postoverflows/s01-whitelist/crowdsecurity/cdn-whitelist.yaml
+postoverflows/s01-whitelist/google-special-crawlers-whitelist.yaml -> /etc/crowdsec/hub/postoverflows/s01-whitelist/crowdsecurity/google-special-crawlers-whitelist.yaml
+postoverflows/s01-whitelist/seo-bots-whitelist.yaml -> /etc/crowdsec/hub/postoverflows/s01-whitelist/crowdsecurity/seo-bots-whitelist.yaml
+scenarios/
+scenarios/ssh-bf.yaml -> /etc/crowdsec/hub/scenarios/crowdsecurity/ssh-bf.yaml
+scenarios/ssh-cve-2024-6387.yaml -> /etc/crowdsec/hub/scenarios/crowdsecurity/ssh-cve-2024-6387.yaml
+scenarios/ssh-generic-test.yaml -> /etc/crowdsec/hub/scenarios/crowdsecurity/ssh-generic-test.yaml
+scenarios/ssh-refused-conn.yaml -> /etc/crowdsec/hub/scenarios/crowdsecurity/ssh-refused-conn.yaml
+scenarios/ssh-slow-bf.yaml -> /etc/crowdsec/hub/scenarios/crowdsecurity/ssh-slow-bf.yaml
+scenarios/ssh-time-based-bf.yaml -> /etc/crowdsec/hub/scenarios/crowdsecurity/ssh-time-based-bf.yaml
+
+sent 2,675,354 bytes  received 1,363 bytes  5,353,434.00 bytes/sec
+total size is 2,669,139  speedup is 1.00
+No volume mounted for /var/lib/crowdsec/data
+This directory is used to store the crowdsec local database (if using sqlite) and datafiles used by the parsers and scenarios.
+It is mandatory to mount a volume to this directory to persist the database and any datafiles downloaded from the hub.
+If you are doing a log replay or using a remote database (mysql, postgresql) on a LAPI-only container, you can set the environment variable CROWDSEC_BYPASS_DB_VOLUME_CHECK to skip this check.
+Exiting...
++ docker inspect -f '{{.State.Running}}' cs
++ grep -q true
++ exit 0
