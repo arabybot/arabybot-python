@@ -67,9 +67,14 @@ func look(ctx context.Context, host, port string, internal bool, roots *x509.Cer
 		return Answer{State: Silent}
 	}
 	defer func() { _ = line.Close() }()
-	// The certificate is judged below and not here, because the date of a bad one is wanted too. Nothing is sent or read.
-	session := tls.Client(line, &tls.Config{ServerName: host, InsecureSkipVerify: true}) // #nosec G402
-	if err := session.HandshakeContext(ctx); err != nil {
+	session := tls.Client(line, &tls.Config{ServerName: host, RootCAs: roots, MinVersion: tls.VersionTLS12})
+	err = session.HandshakeContext(ctx)
+	// A certificate that is over or belongs to another site ends the connection, and comes back with the reason: its date is wanted too.
+	var bad *tls.CertificateVerificationError
+	switch {
+	case errors.As(err, &bad):
+		return judge(bad.UnverifiedCertificates, host, roots, time.Now())
+	case err != nil:
 		return Answer{State: Silent}
 	}
 	return judge(session.ConnectionState().PeerCertificates, host, roots, time.Now())
