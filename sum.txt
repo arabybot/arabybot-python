@@ -1,0 +1,54 @@
+There are no windows in the stack
+Invalid window '%1'
+Usage: windowmove [options] [window=%1] x y
+--sync      - only exit once the window has moved
+--relative  - make movements relative to the current window position
+If you use literal 'x' or 'y' for the x coordinates, then the current
+coordinate will be used. This is useful for moving the window along
+only one axis.
+There are no windows in the stack
+Invalid window '%1'
+Invalid argument count, got 3, expected 2
+Usage: windowsize [--sync] [--usehints] [window=%1] width height
+If no window is given, %1 is used. See WINDOW STACK in xdotool(1)
+--usehints  - Use window sizing hints (like font size in terminals)
+--sync      - only exit once the window has resized
+import: missing an image filename `/home/runner/work/arabybot-python/arabybot-python/../out/s/editor.png' @ error/import.c/ImportImageCommand/1289.
+There are no windows in the stack
+Invalid window '%1'
+Usage: windowminimize [options] [window=%1]
+--sync    - only exit once the window has minimized (is not visible)
+If no window is given, %1 is used. See WINDOW STACK in xdotool(1)
+24 F2 1979 ; i 0.105-0.526 421ms F1 279 F2 2188 ; n 0.526-0.649 123ms F1 321 F2 1716 ; | f0 min 75 max 94 end 79 dur 0.674
+طين | t̪ 0.057-0.089 32ms F1 556 F2 1673 ; i. 0.089-0.513 424ms F1 337 F2 2142 ; n 0.513-0.645 132ms F1 322 F2 1721 ; | f0 min 75 max 97 end 79 dur 0.671
+تاب | t 0.057-0.105 48ms F1 1049 F2 1981 ; a 0.105-0.421 316ms F1 832 F2 1364 ; b 0.421-0.517 96ms F1 277 F2 2141 ; a 0.517-0.587 70ms F1 838 F2 1366 ; | f0 min 76 max 96 end 79 dur 0.613
+طاب | t̪ 0.057-0.089 32ms F1 556 F2 1673 ; a. 0.089-0.405 316ms F1 723 F2 1068 ; b 0.405-0.501 96ms F1 740 F2 1693 ; a 0.501-0.571 70ms F1 830 F2 1355 ; | f0 min 75 max 97 end 80 dur 0.596
+سام | s 0.013-0.100 87ms F1 1066 F2 1671 ; a 0.100-0.268 168ms F1 835 F2 1354 ; m 0.268-0.425 157ms F1 251 F2 1076 ; a 0.425-0.488 63ms F1 839 F2 1356 ; | f0 min 84 max 92 end 88 dur 0.514
+صام | s̪ 0.057-0.194 137ms F1 1598 F2 2751 ; a. 0.194-0.496 302ms F1 720 F2 1072 ; m 0.496-0.598 102ms F1 190 F2 1076 ; a 0.598-0.638 40ms F1 831 F2 1353 ; | f0 min 75 max 95 end 80 dur 0.663
+نور | n 0-0.171 171ms F1 389 F2 1698 ; u 0.171-0.577 406ms F1 331 F2 842 ; r 0.577-0.650 73ms F1 1121 F2 1891 ; | f0 min 75 max 95 end 80 dur 0.675
+سؤال | h 0.013-0.087 74ms F1 902 F2 1568 ; a 0.087-0.281 194ms F1 822 F2 1346 ; l 0.281-0.322 41ms F1 354 F2 1567 ; w 0.337-0.478 141ms F1 372 F2 867 ; s̪ 0.478-0.615 137ms F1 1603 F2 2758 ; l 0.615-0.713 98ms F1 355 F2 1573 ; t 0.713-0.767 54ms F1 711 F2 1878 ; ʔ 0.828-0.848 20ms F1 818 F2 1327 ; a 0.848-0.924 76ms F1 835 F2 1361 ; r 0.924-0.967 43ms F1 495 F2 1449 ; r 0.967-1.104 137ms F1 333 F2 1625 ; i 1.104-1.196 92ms F1 278 F2 2185 ; s 1.196-1.282 86ms F1 1086 F2 1671 ; a 1.282-1.424 142ms F1 830 F2 1367 ; l 1.424-1.520 96ms F1 484 F2 1346 ; a 1.520-1.561 41ms F1 843 F2 1372 ; | f0 min 76 max 107 end 86 dur 1.586
+خبر | w 0-0.139 139ms F1 374 F2 856 ; s̪ 0.139-0.275 136ms F1 1600 F2 2717 ; l 0.275-0.378 103ms F1 353 F2 1568 ; t 0.378-0.432 54ms F1 718 F2 1881 ; ʔ 0.493-0.513 20ms F1 874 F2 1349 ; a 0.513-0.588 75ms F1 833 F2 1362 ; r 0.588-0.632 44ms F1 495 F2 1432 ; r 0.632-0.768 136ms F1 342 F2 1617 ; i 0.768-0.863 95ms F1 276 F2 2193 ; s 0.863-0.949 86ms F1 1107 F2 1668 ; a 0.949-1.092 143ms F1 838 F2 1364 ; l 1.092-1.187 95ms F1 484 F2 1339 ; a 1.187-1.234 47ms F1 833 F2 1363 ; | f0 min 75 max 468 end 213 dur 1.260
+grids ok
+exit 0
+figures ok
+exit 0
+انتهى: 3 ملف
+exit 0
+file,label,start_s,duration_ms,f0_hz,f1_hz,f2_hz
+كاتب,ك,0.241,22,114,398,1721
+كاتب,ألف,0.263,174,107,568,1644
+كاتب,ت,0.437,113,119,508,1772
+كاتب,كسرة,0.550,50,110,330,1726
+كاتب,ب,0.600,60,94,159,1733
+كتب,ك,0.257,33,118,384,1760
+كتب,فتحة,0.290,77,112,533,1511
+كتب,ت,0.367,90,110,1151,2316
+كتب,فتحة,0.457,78,96,571,1417
+كتب,ب,0.535,30,87,1220,2311
+كتب,فتحة,0.565,65,94,1180,2237
+كتّب,ك,0.222,33,--undefined--,338,1720
+كتّب,فتحة,0.255,41,102,483,1591
+كتّب,تّ,0.296,174,--undefined--,1657,2477
+كتّب,فتحة,0.470,70,91,517,1509
+كتّب,ب,0.540,68,95,204,1487
+كتّب,فتحة,0.608,72,101,586,1057
