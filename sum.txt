@@ -1,0 +1,268 @@
+icu4j 79.1
+total 26856
+drwxr-xr-x  2 runner runner     4096 Dec 28 03:14 .
+drwxrwxrwt 12 root   root       4096 Dec 28 03:14 ..
+-rw-r--r--  1 runner runner  2717208 Dec 28 03:14 h2.jar
+-rw-r--r--  1 runner runner  2651157 Dec 28 03:14 h2old.jar
+-rw-r--r--  1 runner runner 15257985 Dec 28 03:14 icu.jar
+-rw-r--r--  1 runner runner  1911507 Dec 28 03:14 l-analysis-common.jar
+-rw-r--r--  1 runner runner  3770658 Dec 28 03:14 l-core.jar
+-rw-r--r--  1 runner runner   511689 Dec 28 03:14 l-queries.jar
+-rw-r--r--  1 runner runner   422910 Dec 28 03:14 l-queryparser.jar
+-rw-r--r--  1 runner runner   233028 Dec 28 03:14 l-sandbox.jar
+OpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)
+##### 2.6.260 without icu4j
+java 25.0.5.1 icu4j on classpath: false
+== no collation | jdbc:h2:mem:t1
+hamza above      = LIKE IN LIKE%:  - - - Y
+hamza below      = LIKE IN LIKE%:  - - - Y
+madda            = LIKE IN LIKE%:  - - - Y
+teh marbuta      = LIKE IN LIKE%:  - - - -
+alef maksura     = LIKE IN LIKE%:  - - - -
+hamza on waw     = LIKE IN LIKE%:  - - - -
+hamza on yeh     = LIKE IN LIKE%:  - - - -
+vowel marks      = LIKE IN LIKE%:  - - - Y
+tatweel          = LIKE IN LIKE%:  - - - Y
+digits           = LIKE IN LIKE%:  - - - -
+yeh at the end   = LIKE IN LIKE%:  - - - -
+Persian yeh      = LIKE IN LIKE%:  - - - Y
+ERR Function "VERSION" not found; SQL statement:
+order no collation: آدم | أحمد | إبراهيم | ئاراس | اسماء | باسم | ةتت | سعاد | مؤمن | منى | هند | وليد | يوسف | پرویز | ژاله | گلنار | 
+== ar STRENGTH PRIMARY | jdbc:h2:mem:t2;COLLATION='ar STRENGTH PRIMARY'
+ERR Syntax error in SQL statement "SET COLLATION [*]'ar STRENGTH PRIMARY'"; expected "identifier"; SQL statement:
+ERR order ar STRENGTH PRIMARY Syntax error in SQL statement "SET COLLATION [*]'ar STRENGTH PRIMARY'"; expected "identifier"; SQL statement:
+== ar STRENGTH SECONDARY | jdbc:h2:mem:t3;COLLATION='ar STRENGTH SECONDARY'
+ERR Syntax error in SQL statement "SET COLLATION [*]'ar STRENGTH SECONDARY'"; expected "identifier"; SQL statement:
+ERR order ar STRENGTH SECONDARY Syntax error in SQL statement "SET COLLATION [*]'ar STRENGTH SECONDARY'"; expected "identifier"; SQL statement:
+== ENGLISH STRENGTH PRIMARY | jdbc:h2:mem:t4;COLLATION='ENGLISH STRENGTH PRIMARY'
+ERR Syntax error in SQL statement "SET COLLATION [*]'ENGLISH STRENGTH PRIMARY'"; expected "identifier"; SQL statement:
+ERR order ENGLISH STRENGTH PRIMARY Syntax error in SQL statement "SET COLLATION [*]'ENGLISH STRENGTH PRIMARY'"; expected "identifier"; SQL statement:
+== ICU4J_ar STRENGTH PRIMARY | jdbc:h2:mem:t5;COLLATION='ICU4J_ar STRENGTH PRIMARY'
+ERR Syntax error in SQL statement "SET COLLATION [*]'ICU4J_ar STRENGTH PRIMARY'"; expected "identifier"; SQL statement:
+ERR order ICU4J_ar STRENGTH PRIMARY Syntax error in SQL statement "SET COLLATION [*]'ICU4J_ar STRENGTH PRIMARY'"; expected "identifier"; SQL statement:
+== ICU4J_ar STRENGTH SECONDARY | jdbc:h2:mem:t6;COLLATION='ICU4J_ar STRENGTH SECONDARY'
+ERR Syntax error in SQL statement "SET COLLATION [*]'ICU4J_ar STRENGTH SECONDARY'"; expected "identifier"; SQL statement:
+ERR order ICU4J_ar STRENGTH SECONDARY Syntax error in SQL statement "SET COLLATION [*]'ICU4J_ar STRENGTH SECONDARY'"; expected "identifier"; SQL statement:
+== DEFAULT_ar STRENGTH PRIMARY | jdbc:h2:mem:t7;COLLATION='DEFAULT_ar STRENGTH PRIMARY'
+ERR Syntax error in SQL statement "SET COLLATION [*]'DEFAULT_ar STRENGTH PRIMARY'"; expected "identifier"; SQL statement:
+ERR order DEFAULT_ar STRENGTH PRIMARY Syntax error in SQL statement "SET COLLATION [*]'DEFAULT_ar STRENGTH PRIMARY'"; expected "identifier"; SQL statement:
+== MODE=MySQL | jdbc:h2:mem:my;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE
+hamza above      = LIKE IN LIKE%:  - - - Y
+hamza below      = LIKE IN LIKE%:  - - - Y
+madda            = LIKE IN LIKE%:  - - - Y
+teh marbuta      = LIKE IN LIKE%:  - - - -
+alef maksura     = LIKE IN LIKE%:  - - - -
+hamza on waw     = LIKE IN LIKE%:  - - - -
+hamza on yeh     = LIKE IN LIKE%:  - - - -
+vowel marks      = LIKE IN LIKE%:  - - - Y
+tatweel          = LIKE IN LIKE%:  - - - Y
+digits           = LIKE IN LIKE%:  - - - -
+yeh at the end   = LIKE IN LIKE%:  - - - -
+Persian yeh      = LIKE IN LIKE%:  - - - Y
+ERR Function "version" not found; SQL statement:
+== MODE=PostgreSQL | jdbc:h2:mem:pg;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE
+ERR Syntax error in SQL statement "create table p(id int [*]auto_increment primary key, name varchar(80))"; expected "ARRAY, INVISIBLE, VISIBLE, NOT NULL, DEFAULT, GENERATED, ON UPDATE, NOT NULL, DEFAULT ON NULL, SEQUENCE, SELECTIVITY, COMMENT, CONSTRAINT, COMMENT, PRIMARY KEY, UNIQUE, NOT NULL, CHECK, REFERENCES, ,, )"; SQL statement:
+== MODE=MSSQLServer | jdbc:h2:mem:ms;MODE=MSSQLServer
+ERR Syntax error in SQL statement "create table p(id int [*]auto_increment primary key, name varchar(80))"; expected "ARRAY, INVISIBLE, VISIBLE, NOT NULL, DEFAULT, GENERATED, ON UPDATE, NOT NULL, DEFAULT ON NULL, SEQUENCE, SELECTIVITY, COMMENT, CONSTRAINT, COMMENT, PRIMARY KEY, UNIQUE, NOT NULL, CHECK, REFERENCES, ,, )"; SQL statement:
+key hamza above      = Y  prefix Y
+key hamza below      = Y  prefix Y
+key madda            = Y  prefix Y
+key teh marbuta      = Y  prefix Y
+key alef maksura     = Y  prefix Y
+key hamza on waw     = Y  prefix Y
+key hamza on yeh     = Y  prefix Y
+key vowel marks      = Y  prefix Y
+key tatweel          = Y  prefix Y
+key digits           = Y  prefix Y
+key yeh at the end   = Y  prefix Y
+key Persian yeh      = Y  prefix Y
+   أحمد -> احمد
+   إيمان -> ايمان
+   آمال -> امال
+   فاطمة -> فاطمه
+   مصطفى -> مصطفي
+   مؤمن -> مومن
+   رائد -> رايد
+   مُحَمَّد -> محمد
+   محـــمد -> محمد
+   ٢٠٢٦ -> 2026
+   سامي -> سامي
+   یاسر -> ياسر
+PLAN eq SELECT     "PUBLIC"."P"."ID",     "PUBLIC"."P"."NAME",     "PUBLIC"."P"."NAME_KEY" FROM "PUBLIC"."P"     /* PUBLIC.P_KEY: NAME_KEY = U&'\0627\062d\0645\062f' */     /* scanCount: 2 */ WHERE "NAME_KEY" = U&'\0627\062d\0645\062f'
+PLAN prefix SELECT     "PUBLIC"."P"."ID",     "PUBLIC"."P"."NAME",     "PUBLIC"."P"."NAME_KEY" FROM "PUBLIC"."P"     /* PUBLIC.P_KEY: NAME_KEY >= U&'\0627\062d\0645'         AND NAME_KEY < U&'\0627\062d\0646'      */     /* scanCount: 2 */ WHERE "NAME_KEY" LIKE U&'\0627\062d\0645%'
+ms 0.470641 rows 1 column with index
+ms 150.396342 rows 1 function on every row
+unique key refuses the second: Unique index or primary key violation: "PUBLIC.CONSTRAINT_55 UNIQUE ON PUBLIC.U(K NULLS FIRST) VALUES ( /* 1 */ U&'\\0627\\062d\\0645\\062f' )"; SQL statement:
+collation unique refuses the second: Syntax error in SQL statement "SET COLLATION [*]'DEFAULT_ar STRENGTH PRIMARY'"; expected "identifier"; SQL statement:
+fulltext native القاهرة 1
+fulltext native القاهره 0
+fulltext native الاحد 0
+fulltext native الأحد 1
+fulltext native الشحن 1
+fulltext native شحن 0
+fulltext native استرجاع 0
+fulltext lucene القاهرة 1
+fulltext lucene القاهره 0
+fulltext lucene الاحد 0
+fulltext lucene الأحد 1
+fulltext lucene الشحن 1
+fulltext lucene شحن 0
+fulltext lucene استرجاع 0
+##### 2.6.260 with icu4j
+java 25.0.5.1 icu4j on classpath: true
+== no collation | jdbc:h2:mem:t1i
+hamza above      = LIKE IN LIKE%:  - - - Y
+hamza below      = LIKE IN LIKE%:  - - - Y
+madda            = LIKE IN LIKE%:  - - - Y
+teh marbuta      = LIKE IN LIKE%:  - - - -
+alef maksura     = LIKE IN LIKE%:  - - - -
+hamza on waw     = LIKE IN LIKE%:  - - - -
+hamza on yeh     = LIKE IN LIKE%:  - - - -
+vowel marks      = LIKE IN LIKE%:  - - - Y
+tatweel          = LIKE IN LIKE%:  - - - Y
+digits           = LIKE IN LIKE%:  - - - -
+yeh at the end   = LIKE IN LIKE%:  - - - -
+Persian yeh      = LIKE IN LIKE%:  - - - Y
+ERR Function "VERSION" not found; SQL statement:
+order no collation: آدم | أحمد | إبراهيم | ئاراس | اسماء | باسم | ةتت | سعاد | مؤمن | منى | هند | وليد | يوسف | پرویز | ژاله | گلنار | 
+== ar STRENGTH PRIMARY | jdbc:h2:mem:t2i;COLLATION='ar STRENGTH PRIMARY'
+ERR Syntax error in SQL statement "SET COLLATION [*]'ar STRENGTH PRIMARY'"; expected "identifier"; SQL statement:
+ERR order ar STRENGTH PRIMARY Syntax error in SQL statement "SET COLLATION [*]'ar STRENGTH PRIMARY'"; expected "identifier"; SQL statement:
+== ar STRENGTH SECONDARY | jdbc:h2:mem:t3i;COLLATION='ar STRENGTH SECONDARY'
+ERR Syntax error in SQL statement "SET COLLATION [*]'ar STRENGTH SECONDARY'"; expected "identifier"; SQL statement:
+ERR order ar STRENGTH SECONDARY Syntax error in SQL statement "SET COLLATION [*]'ar STRENGTH SECONDARY'"; expected "identifier"; SQL statement:
+== ENGLISH STRENGTH PRIMARY | jdbc:h2:mem:t4i;COLLATION='ENGLISH STRENGTH PRIMARY'
+ERR Syntax error in SQL statement "SET COLLATION [*]'ENGLISH STRENGTH PRIMARY'"; expected "identifier"; SQL statement:
+ERR order ENGLISH STRENGTH PRIMARY Syntax error in SQL statement "SET COLLATION [*]'ENGLISH STRENGTH PRIMARY'"; expected "identifier"; SQL statement:
+== ICU4J_ar STRENGTH PRIMARY | jdbc:h2:mem:t5i;COLLATION='ICU4J_ar STRENGTH PRIMARY'
+ERR Syntax error in SQL statement "SET COLLATION [*]'ICU4J_ar STRENGTH PRIMARY'"; expected "identifier"; SQL statement:
+ERR order ICU4J_ar STRENGTH PRIMARY Syntax error in SQL statement "SET COLLATION [*]'ICU4J_ar STRENGTH PRIMARY'"; expected "identifier"; SQL statement:
+== ICU4J_ar STRENGTH SECONDARY | jdbc:h2:mem:t6i;COLLATION='ICU4J_ar STRENGTH SECONDARY'
+ERR Syntax error in SQL statement "SET COLLATION [*]'ICU4J_ar STRENGTH SECONDARY'"; expected "identifier"; SQL statement:
+ERR order ICU4J_ar STRENGTH SECONDARY Syntax error in SQL statement "SET COLLATION [*]'ICU4J_ar STRENGTH SECONDARY'"; expected "identifier"; SQL statement:
+== DEFAULT_ar STRENGTH PRIMARY | jdbc:h2:mem:t7i;COLLATION='DEFAULT_ar STRENGTH PRIMARY'
+ERR Syntax error in SQL statement "SET COLLATION [*]'DEFAULT_ar STRENGTH PRIMARY'"; expected "identifier"; SQL statement:
+ERR order DEFAULT_ar STRENGTH PRIMARY Syntax error in SQL statement "SET COLLATION [*]'DEFAULT_ar STRENGTH PRIMARY'"; expected "identifier"; SQL statement:
+== MODE=MySQL | jdbc:h2:mem:my;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE
+hamza above      = LIKE IN LIKE%:  - - - Y
+hamza below      = LIKE IN LIKE%:  - - - Y
+madda            = LIKE IN LIKE%:  - - - Y
+teh marbuta      = LIKE IN LIKE%:  - - - -
+alef maksura     = LIKE IN LIKE%:  - - - -
+hamza on waw     = LIKE IN LIKE%:  - - - -
+hamza on yeh     = LIKE IN LIKE%:  - - - -
+vowel marks      = LIKE IN LIKE%:  - - - Y
+tatweel          = LIKE IN LIKE%:  - - - Y
+digits           = LIKE IN LIKE%:  - - - -
+yeh at the end   = LIKE IN LIKE%:  - - - -
+Persian yeh      = LIKE IN LIKE%:  - - - Y
+ERR Function "version" not found; SQL statement:
+== MODE=PostgreSQL | jdbc:h2:mem:pg;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE
+ERR Syntax error in SQL statement "create table p(id int [*]auto_increment primary key, name varchar(80))"; expected "ARRAY, INVISIBLE, VISIBLE, NOT NULL, DEFAULT, GENERATED, ON UPDATE, NOT NULL, DEFAULT ON NULL, SEQUENCE, SELECTIVITY, COMMENT, CONSTRAINT, COMMENT, PRIMARY KEY, UNIQUE, NOT NULL, CHECK, REFERENCES, ,, )"; SQL statement:
+== MODE=MSSQLServer | jdbc:h2:mem:ms;MODE=MSSQLServer
+ERR Syntax error in SQL statement "create table p(id int [*]auto_increment primary key, name varchar(80))"; expected "ARRAY, INVISIBLE, VISIBLE, NOT NULL, DEFAULT, GENERATED, ON UPDATE, NOT NULL, DEFAULT ON NULL, SEQUENCE, SELECTIVITY, COMMENT, CONSTRAINT, COMMENT, PRIMARY KEY, UNIQUE, NOT NULL, CHECK, REFERENCES, ,, )"; SQL statement:
+key hamza above      = Y  prefix Y
+key hamza below      = Y  prefix Y
+key madda            = Y  prefix Y
+key teh marbuta      = Y  prefix Y
+key alef maksura     = Y  prefix Y
+key hamza on waw     = Y  prefix Y
+key hamza on yeh     = Y  prefix Y
+key vowel marks      = Y  prefix Y
+key tatweel          = Y  prefix Y
+key digits           = Y  prefix Y
+key yeh at the end   = Y  prefix Y
+key Persian yeh      = Y  prefix Y
+   أحمد -> احمد
+   إيمان -> ايمان
+   آمال -> امال
+   فاطمة -> فاطمه
+   مصطفى -> مصطفي
+   مؤمن -> مومن
+   رائد -> رايد
+   مُحَمَّد -> محمد
+   محـــمد -> محمد
+   ٢٠٢٦ -> 2026
+   سامي -> سامي
+   یاسر -> ياسر
+PLAN eq SELECT     "PUBLIC"."P"."ID",     "PUBLIC"."P"."NAME",     "PUBLIC"."P"."NAME_KEY" FROM "PUBLIC"."P"     /* PUBLIC.P_KEY: NAME_KEY = U&'\0627\062d\0645\062f' */     /* scanCount: 2 */ WHERE "NAME_KEY" = U&'\0627\062d\0645\062f'
+PLAN prefix SELECT     "PUBLIC"."P"."ID",     "PUBLIC"."P"."NAME",     "PUBLIC"."P"."NAME_KEY" FROM "PUBLIC"."P"     /* PUBLIC.P_KEY: NAME_KEY >= U&'\0627\062d\0645'         AND NAME_KEY < U&'\0627\062d\0646'      */     /* scanCount: 2 */ WHERE "NAME_KEY" LIKE U&'\0627\062d\0645%'
+ms 0.489236 rows 1 column with index
+ms 175.432931 rows 1 function on every row
+unique key refuses the second: Unique index or primary key violation: "PUBLIC.CONSTRAINT_55 UNIQUE ON PUBLIC.U(K NULLS FIRST) VALUES ( /* 1 */ U&'\\0627\\062d\\0645\\062f' )"; SQL statement:
+collation unique refuses the second: Syntax error in SQL statement "SET COLLATION [*]'ICU4J_ar STRENGTH PRIMARY'"; expected "identifier"; SQL statement:
+fulltext native القاهرة 1
+fulltext native القاهره 0
+fulltext native الاحد 0
+fulltext native الأحد 1
+fulltext native الشحن 1
+fulltext native شحن 0
+fulltext native استرجاع 0
+fulltext lucene القاهرة 1
+fulltext lucene القاهره 0
+fulltext lucene الاحد 0
+fulltext lucene الأحد 1
+fulltext lucene الشحن 1
+fulltext lucene شحن 0
+fulltext lucene استرجاع 0
+##### 2.3.232 without icu4j
+java 25.0.5.1 icu4j on classpath: false
+== no collation | jdbc:h2:mem:t1
+hamza above      = LIKE IN LIKE%:  - - - Y
+hamza below      = LIKE IN LIKE%:  - - - Y
+madda            = LIKE IN LIKE%:  - - - Y
+teh marbuta      = LIKE IN LIKE%:  - - - -
+alef maksura     = LIKE IN LIKE%:  - - - -
+hamza on waw     = LIKE IN LIKE%:  - - - -
+hamza on yeh     = LIKE IN LIKE%:  - - - -
+vowel marks      = LIKE IN LIKE%:  - - - Y
+tatweel          = LIKE IN LIKE%:  - - - Y
+digits           = LIKE IN LIKE%:  - - - -
+yeh at the end   = LIKE IN LIKE%:  - - - -
+Persian yeh      = LIKE IN LIKE%:  - - - Y
+ERR Function "VERSION" not found; SQL statement:
+order no collation: آدم | أحمد | إبراهيم | ئاراس | اسماء | باسم | ةتت | سعاد | مؤمن | منى | هند | وليد | يوسف | پرویز | ژاله | گلنار | 
+== ar STRENGTH PRIMARY | jdbc:h2:mem:t2;COLLATION='ar STRENGTH PRIMARY'
+ERR Syntax error in SQL statement "SET COLLATION [*]'ar STRENGTH PRIMARY'"; expected "identifier"; SQL statement:
+ERR order ar STRENGTH PRIMARY Syntax error in SQL statement "SET COLLATION [*]'ar STRENGTH PRIMARY'"; expected "identifier"; SQL statement:
+== ar STRENGTH SECONDARY | jdbc:h2:mem:t3;COLLATION='ar STRENGTH SECONDARY'
+ERR Syntax error in SQL statement "SET COLLATION [*]'ar STRENGTH SECONDARY'"; expected "identifier"; SQL statement:
+ERR order ar STRENGTH SECONDARY Syntax error in SQL statement "SET COLLATION [*]'ar STRENGTH SECONDARY'"; expected "identifier"; SQL statement:
+== ENGLISH STRENGTH PRIMARY | jdbc:h2:mem:t4;COLLATION='ENGLISH STRENGTH PRIMARY'
+ERR Syntax error in SQL statement "SET COLLATION [*]'ENGLISH STRENGTH PRIMARY'"; expected "identifier"; SQL statement:
+ERR order ENGLISH STRENGTH PRIMARY Syntax error in SQL statement "SET COLLATION [*]'ENGLISH STRENGTH PRIMARY'"; expected "identifier"; SQL statement:
+== ICU4J_ar STRENGTH PRIMARY | jdbc:h2:mem:t5;COLLATION='ICU4J_ar STRENGTH PRIMARY'
+ERR Syntax error in SQL statement "SET COLLATION [*]'ICU4J_ar STRENGTH PRIMARY'"; expected "identifier"; SQL statement:
+ERR order ICU4J_ar STRENGTH PRIMARY Syntax error in SQL statement "SET COLLATION [*]'ICU4J_ar STRENGTH PRIMARY'"; expected "identifier"; SQL statement:
+== ICU4J_ar STRENGTH SECONDARY | jdbc:h2:mem:t6;COLLATION='ICU4J_ar STRENGTH SECONDARY'
+ERR Syntax error in SQL statement "SET COLLATION [*]'ICU4J_ar STRENGTH SECONDARY'"; expected "identifier"; SQL statement:
+ERR order ICU4J_ar STRENGTH SECONDARY Syntax error in SQL statement "SET COLLATION [*]'ICU4J_ar STRENGTH SECONDARY'"; expected "identifier"; SQL statement:
+== DEFAULT_ar STRENGTH PRIMARY | jdbc:h2:mem:t7;COLLATION='DEFAULT_ar STRENGTH PRIMARY'
+ERR Syntax error in SQL statement "SET COLLATION [*]'DEFAULT_ar STRENGTH PRIMARY'"; expected "identifier"; SQL statement:
+ERR order DEFAULT_ar STRENGTH PRIMARY Syntax error in SQL statement "SET COLLATION [*]'DEFAULT_ar STRENGTH PRIMARY'"; expected "identifier"; SQL statement:
+== MODE=MySQL | jdbc:h2:mem:my;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE
+hamza above      = LIKE IN LIKE%:  - - - Y
+hamza below      = LIKE IN LIKE%:  - - - Y
+madda            = LIKE IN LIKE%:  - - - Y
+teh marbuta      = LIKE IN LIKE%:  - - - -
+alef maksura     = LIKE IN LIKE%:  - - - -
+hamza on waw     = LIKE IN LIKE%:  - - - -
+hamza on yeh     = LIKE IN LIKE%:  - - - -
+vowel marks      = LIKE IN LIKE%:  - - - Y
+tatweel          = LIKE IN LIKE%:  - - - Y
+digits           = LIKE IN LIKE%:  - - - -
+yeh at the end   = LIKE IN LIKE%:  - - - -
+Persian yeh      = LIKE IN LIKE%:  - - - Y
+ERR Function "version" not found; SQL statement:
+== MODE=PostgreSQL | jdbc:h2:mem:pg;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE
+ERR Syntax error in SQL statement "create table p(id int [*]auto_increment primary key, name varchar(80))"; expected "ARRAY, INVISIBLE, VISIBLE, NOT NULL, DEFAULT, GENERATED, ON UPDATE, NOT NULL, DEFAULT ON NULL, SEQUENCE, SELECTIVITY, COMMENT, CONSTRAINT, COMMENT, PRIMARY KEY, UNIQUE, NOT NULL, CHECK, REFERENCES, ,, )"; SQL statement:
+== MODE=MSSQLServer | jdbc:h2:mem:ms;MODE=MSSQLServer
+ERR Syntax error in SQL statement "create table p(id int [*]auto_increment primary key, name varchar(80))"; expected "ARRAY, INVISIBLE, VISIBLE, NOT NULL, DEFAULT, GENERATED, ON UPDATE, NOT NULL, DEFAULT ON NULL, SEQUENCE, SELECTIVITY, COMMENT, CONSTRAINT, COMMENT, PRIMARY KEY, UNIQUE, NOT NULL, CHECK, REFERENCES, ,, )"; SQL statement:
+key hamza above      = Y  prefix Y
+key hamza below      = Y  prefix Y
+key madda            = Y  prefix Y
+key teh marbuta      = Y  prefix Y
+key alef maksura     = Y  prefix Y
+key hamza on waw     = Y  prefix Y
+key hamza on yeh     = Y  prefix Y
+key vowel marks      = Y  prefix Y
