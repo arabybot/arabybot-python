@@ -1,0 +1,93 @@
+--- small start
+/dev/vda1      ext4  2.4G  1.6G  766M  69% /
+vda        8G disk        
+├─vda1   2.5G part ext4   /
+├─vda14    4M part        
+├─vda15  106M part vfat   /boot/efi
+└─vda16  913M part ext4   /boot
+Re-reading the partition table failed.: Device or resource busy
+The kernel still uses the old table. The new table will be used at the next reboot or after you run partprobe(8) or partx(8).
+Syncing disks.
+vda                8G
+|-vda1  2099200  2.5G
+|-vda2  7340032    1G
+|-vda14    2048    4M
+|-vda15   10240  106M
+`-vda16  227328  913M
+NAME      TYPE       SIZE USED PRIO
+/dev/vda2 partition 1024M   0B   -2
+LABEL=cloudimg-rootfs	/	 ext4	discard,commit=30,errors=remount-ro	0 1
+LABEL=BOOT	/boot	ext4	defaults	0 2
+LABEL=UEFI	/boot/efi	vfat	umask=0077	0 1
+UUID=37a12bb8-9c8c-40d4-9e14-0adf0f5a4924 none swap sw 0 0
+--- disk 24G, swap behind the system
+/dev/vda1      ext4  2.4G  1.8G  649M  73% /
+vda       24G disk        
+├─vda1   2.5G part ext4   /
+├─vda2     1G part swap   [SWAP]
+├─vda14    4M part        
+├─vda15  106M part vfat   /boot/efi
+└─vda16  913M part ext4   /boot
+--- commands
++ growpart /dev/vda 1
+NOCHANGE: partition 1 could only be grown by 33 [fudge=2048]
++ swapoff /dev/vda2
++ cp /etc/fstab /etc/fstab.old
++ sed -i '/ swap /d' /etc/fstab
++ sfdisk --delete --no-reread --force /dev/vda 2
+GPT PMBR size mismatch (16777215 != 50331647) will be corrected by write.
+The backup GPT table is not on the end of the device. This problem will be corrected by write.
+
+The partition table has been altered.
+Calling ioctl() to re-read partition table.
+Re-reading the partition table failed.: Device or resource busy
+The kernel still uses the old table. The new table will be used at the next reboot or after you run partprobe(8) or partx(8).
+Syncing disks.
++ partx -d --nr 2 /dev/vda
++ growpart /dev/vda 1
+CHANGED: partition=1 start=2099200 old: size=5240799 end=7339998 new: size=48232415 end=50331614
+++ findmnt -no FSTYPE /
++ T=ext4
++ '[' ext4 = ext4 ']'
++ resize2fs /dev/vda1
+resize2fs 1.47.0 (5-Feb-2023)
+Filesystem at /dev/vda1 is mounted on /; on-line resizing required
+old_desc_blocks = 1, new_desc_blocks = 3
+The filesystem on /dev/vda1 is now 6029051 (4k) blocks long.
+
++ '[' ext4 = xfs ']'
++ dd if=/dev/zero of=/swapfile bs=1M count=1024 status=none
++ chmod 600 /swapfile
++ mkswap /swapfile
+Setting up swapspace version 1, size = 1024 MiB (1073737728 bytes)
+no label, UUID=ce7e6173-4d29-485d-8b77-7518d70dbfba
++ swapon /swapfile
++ echo '/swapfile none swap sw 0 0'
++ set +x
+NAME      TYPE  SIZE USED PRIO
+/swapfile file 1024M   0B   -2
+LABEL=cloudimg-rootfs	/	 ext4	discard,commit=30,errors=remount-ro	0 1
+LABEL=BOOT	/boot	ext4	defaults	0 2
+LABEL=UEFI	/boot/efi	vfat	umask=0077	0 1
+/swapfile none swap sw 0 0
+/dev/vda1      ext4   23G  2.8G   20G  13% /
+vda       24G disk        
+├─vda1    23G part ext4   /
+├─vda14    4M part        
+├─vda15  106M part vfat   /boot/efi
+└─vda16  913M part ext4   /boot
+--- after a restart
+back after 10 s
+NAME      TYPE  SIZE USED PRIO
+/swapfile file 1024M   0B   -2
+running
+Startup finished in 2.799s (kernel) + 2.934s (userspace) = 5.733s 
+1: OK
+2: OK
+3: OK
+/dev/vda1      ext4   23G  2.8G   20G  13% /
+vda       24G disk        
+├─vda1    23G part ext4   /
+├─vda14    4M part        
+├─vda15  106M part vfat   /boot/efi
+└─vda16  913M part ext4   /boot

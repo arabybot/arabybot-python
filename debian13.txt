@@ -1,0 +1,72 @@
+--- small start
+/dev/vda1      ext4  7.7G  693M  6.7G  10% /
+vda        8G disk      
+├─vda1   7.9G part ext4 /
+├─vda14    3M part      
+└─vda15  124M part vfat /boot/efi
+Failed to add #16 partition: No space left on device
+Leaving.
+
+vda               8G
+|-vda1  262144  7.9G
+|-vda14   2048    3M
+`-vda15   8192  124M
+mkswap: cannot determine size of /dev/: Block device required
+swapon: cannot open UUID=: No such file or directory
+PARTUUID=599eef9f-1a8f-454a-ab06-83ca0a8abc05 / ext4 rw,discard,errors=remount-ro,x-systemd.growfs 0 1
+PARTUUID=1545f92f-4aad-4b6f-8675-09bc65d98f65 /boot/efi vfat defaults,umask=077 0 2
+UUID= none swap sw 0 0
+--- disk 24G, swap behind the system
+/dev/vda1      ext4   24G  807M   22G   4% /
+vda       24G disk      
+├─vda1  23.9G part ext4 /
+├─vda14    3M part      
+└─vda15  124M part vfat /boot/efi
+--- commands
+cat: /sys/class/block//partition: No such file or directory
++ growpart /dev/vda 1
+NOCHANGE: partition 1 is size 50069471. it cannot be grown
++ swapoff
+swapoff: bad usage
+Try 'swapoff --help' for more information.
++ cp /etc/fstab /etc/fstab.old
++ sed -i '/ swap /d' /etc/fstab
++ sfdisk --delete --no-reread --force /dev/vda
+
+The partition table has been altered.
+Calling ioctl() to re-read partition table.
+Re-reading the partition table failed.: Device or resource busy
+The kernel still uses the old table. The new table will be used at the next reboot or after you run partprobe(8) or partx(8).
+Syncing disks.
++ partx -d --nr /dev/vda
+partx: failed to parse --nr <M-N> range
++ growpart /dev/vda 1
+FAILED: failed to get start and end for /dev/vda1 in /dev/vda
+++ findmnt -no FSTYPE /
++ T=ext4
++ '[' ext4 = ext4 ']'
++ resize2fs /dev/vda1
+resize2fs 1.47.2 (1-Jan-2025)
+The filesystem is already 6258683 (4k) blocks long.  Nothing to do!
+
++ '[' ext4 = xfs ']'
++ dd if=/dev/zero of=/swapfile bs=1M count=1024 status=none
++ chmod 600 /swapfile
++ mkswap /swapfile
+Setting up swapspace version 1, size = 1024 MiB (1073737728 bytes)
+no label, UUID=64b5c897-bc34-49ad-b914-26dd60a8ac02
++ swapon /swapfile
++ echo '/swapfile none swap sw 0 0'
++ set +x
+NAME      TYPE  SIZE USED PRIO
+/swapfile file 1024M   0B   -2
+PARTUUID=599eef9f-1a8f-454a-ab06-83ca0a8abc05 / ext4 rw,discard,errors=remount-ro,x-systemd.growfs 0 1
+PARTUUID=1545f92f-4aad-4b6f-8675-09bc65d98f65 /boot/efi vfat defaults,umask=077 0 2
+/swapfile none swap sw 0 0
+/dev/vda1      ext4   24G  1.8G   21G   8% /
+vda       24G disk      
+├─vda1  23.9G part ext4 /
+├─vda14    3M part      
+└─vda15  124M part vfat 
+--- after a restart
+back after 462 s
