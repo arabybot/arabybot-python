@@ -1,0 +1,30 @@
+artifacts.software-univention.de/nubus/images/keycloak:26.8.3-nubus1
+docker.io/library/postgres:16
+mvn 0
+keycloak
+The WhatsApp step is in the container. Keycloak starts again and needs about a minute.
+== with the file
+bound whatsapp-2fa
+UPDATE 2
+LOGIN other -> 500 {"error":"HTTP 500 Internal Server Error","error_description":"For more on this error consult the server log."}
+LOGIN member -> 500 {"error":"HTTP 500 Internal Server Error","error_description":"For more on this error consult the server log."}
+== new container without the file
+LOGIN other -> 500 {"error":"HTTP 500 Internal Server Error","error_description":"For more on this error consult the server log."}
+LOGIN member -> 500 {"error":"HTTP 500 Internal Server Error","error_description":"For more on this error consult the server log."}
+admin REST in master works: True
+2026-12-28 10:28:35,451 SEVERE [freemarker.runtime] (executor-thread-1) Error executing FreeMarker template: freemarker.core.InvalidReferenceException: The following has evaluated to null or missing:
+2026-12-28 10:28:35,453 ERROR [org.keycloak.forms.login.freemarker.FreeMarkerLoginFormsProvider] (executor-thread-1) Failed to process template: org.keycloak.theme.FreeMarkerException: Failed to process template login.ftl
+2026-12-28 10:28:35,455 ERROR [org.keycloak.headers.DefaultSecurityHeadersProvider] (executor-thread-1) MediaType not set on path /realms/ucs/protocol/openid-connect/auth, with response status 500
+2026-12-28 10:28:35,456 ERROR [org.keycloak.services.error.KeycloakErrorHandler] (executor-thread-1) Uncaught server error: jakarta.ws.rs.InternalServerErrorException: HTTP 500 Internal Server Error
+== way out: bind browser again
+bound browser
+LOGIN other -> 500 {"error":"HTTP 500 Internal Server Error","error_description":"For more on this error consult the server log."}
+LOGIN member -> 500 {"error":"HTTP 500 Internal Server Error","error_description":"For more on this error consult the server log."}
+bound whatsapp-2fa
+LOGIN other -> 500 {"error":"HTTP 500 Internal Server Error","error_description":"For more on this error consult the server log."}
+LOGIN member -> 500 {"error":"HTTP 500 Internal Server Error","error_description":"For more on this error consult the server log."}
+== the script again
+keycloak
+The WhatsApp step is in the container. Keycloak starts again and needs about a minute.
+LOGIN other -> 500 {"error":"HTTP 500 Internal Server Error","error_description":"For more on this error consult the server log."}
+LOGIN member -> 500 {"error":"HTTP 500 Internal Server Error","error_description":"For more on this error consult the server log."}
