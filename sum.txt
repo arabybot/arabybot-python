@@ -1,0 +1,6 @@
+head: cannot open '/home/runner/work/arabybot-python/out/robots.txt' for reading: No such file or directory
+head: cannot open '/home/runner/work/arabybot-python/out/sggrobots.txt' for reading: No such file or directory
+grep: /home/runner/work/arabybot-python/out/robots.txt: No such file or directory
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/arabybot-python/out/r26.html'
