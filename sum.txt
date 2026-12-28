@@ -1,0 +1,483 @@
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+PHP 8.5.4 (cli) (built: Dec  6 2026 23:31:12) (NTS)
+[PHP Modules] amqp apcu bcmath bz2 calendar Core ctype curl date dba dom enchant exif FFI fileinfo filter ftp gd gettext gmp hash iconv igbinary imagick intl json ldap lexbor libxml mbstring memcache memcached mongodb msgpack mysqli mysqlnd odbc openssl pcntl pcre PDO pdo_dblib PDO_Firebird pdo_mysql PDO_ODBC pdo_pgsql pdo_sqlite pgsql Phar posix pspell random readline redis Reflection session shmop SimpleXML snmp soap sockets sodium SPL sqlite3 standard sysvmsg sysvsem sysvshm tidy tokenizer uri xdebug xml xmlreader xmlwriter xsl yaml Zend OPcache zip zlib zmq  [Zend Modules] Xdebug Zend OPcache  found 0 vulnerabilities
+Chrome Headless Shell 161.0.8219.4 (playwright chromium-headless-shell v1260) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1260
+-rw-r--r-- 1 runner runner 595805 Dec 28 15:42 www/6.3.4/index.php
+-rw-r--r-- 1 runner runner 507471 Dec 28 15:42 www/5.4.1/index.php
+NOTICE:  table "customers" does not exist, skipping
+NOTICE:  table "other" does not exist, skipping
+NOTICE:  table "posts" does not exist, skipping
+#### 6.3.4 maria Database: shop - 127.0.0.1:3307 - Adminer
+-- customers ["سارة","José","Příliš žluťoučký kůň","Привет, мир","Καλημέρα","你好，世界","مرحبا","هذا نص طويل هذا نص طويل هذا نص طويل هذا ","سارة سارة","سارة سارة","a:1:{s:4:\"name\";s:16:\"سارة\";}","a:1:{s:4:\"name\";s:16:\"سارة\";}","L'été d'\"Ève\""]
+box [{"text":"name: 11 values on this page Show all rows to repair, Prepare the repair","links":[["Show all rows to repair","?server=127.0.0.1:3307&username=root&db=shop&sql=SELECT+%60name%60%2C+CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+AS+fixed%0AFROM+%60customers%60%0AWHERE+CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+USING+utf8mb4%29+AS+BINARY%29+USING+latin1%29+USING+utf8mb4%29+AS+BINARY%29+%3D+CAST%28CONVERT%28%60name%60+USING+utf8mb4%29+AS+BINARY%29%0A%09AND+CHAR_LENGTH%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29%29+%3C+CHAR_LENGTH%28%60name%60%29%0A%09AND+%60name%60+NOT+LIKE+%27%25s%3A%25%3A%22%25%27%0ALIMIT+100%3B"],["Prepare the repair","?server=127.0.0.1:3307&username=root&db=shop&sql=--+Back+up+the+table+first.%0ASET
+FAILED maria locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('#content input[type=submit]').first()
+    - locator resolved to <input type="submit" value="Search" class="hidden" form="jump-form"/>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for el
+#### 6.3.4 mysql Database: shop - 127.0.0.1:3308 - Adminer
+-- customers ["سارة","José","Příliš žluťoučký kůň","Привет, мир","Καλημέρα","你好，世界","مرحبا","هذا نص طويل هذا نص طويل هذا نص طويل هذا ","سارة سارة","سارة سارة","a:1:{s:4:\"name\";s:16:\"سارة\";}","a:1:{s:4:\"name\";s:16:\"سارة\";}","L'été d'\"Ève\""]
+box [{"text":"name: 11 values on this page Show all rows to repair, Prepare the repair","links":[["Show all rows to repair","?server=127.0.0.1:3308&username=root&db=shop&sql=SELECT+%60name%60%2C+CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+AS+fixed%0AFROM+%60customers%60%0AWHERE+CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+USING+utf8mb4%29+AS+BINARY%29+USING+latin1%29+USING+utf8mb4%29+AS+BINARY%29+%3D+CAST%28CONVERT%28%60name%60+USING+utf8mb4%29+AS+BINARY%29%0A%09AND+CHAR_LENGTH%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29%29+%3C+CHAR_LENGTH%28%60name%60%29%0A%09AND+%60name%60+NOT+LIKE+%27%25s%3A%25%3A%22%25%27%0ALIMIT+100%3B"],["Prepare the repair","?server=127.0.0.1:3308&username=root&db=shop&sql=--+Back+up+the+table+first.%0ASET
+FAILED mysql locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('#content input[type=submit]').first()
+    - locator resolved to <input type="submit" value="Search" class="hidden" form="jump-form"/>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for el
+#### 6.3.4 pg Schema: public - 127.0.0.1:5433 - Adminer
+-- customers ["سارة","José","Příliš žluťoučký kůň","Привет, мир","Καλημέρα","你好，世界","مرحبا","هذا نص طويل هذا نص طويل هذا نص طويل هذا ","سارة سارة","سارة سارة","a:1:{s:4:\"name\";s:16:\"سارة\";}","a:1:{s:4:\"name\";s:16:\"سارة\";}","L'été d'\"Ève\""]
+box [{"text":"name: 11 values on this page Prepare the repair of this page","links":[["Prepare the repair of this page","?pgsql=127.0.0.1:5433&username=postgres&db=shop&ns=public&sql=--+Back+up+the+table+first.%0AUPDATE+%22customers%22+SET+%22name%22+%3D+%27%D8%B3%D8%A7%D8%B1%D8%A9%27+WHERE+%22id%22+%3D+%271%27+AND+%22name%22+%3D+%27%C3%98%C2%B3%C3%98%C2%A7%C3%98%C2%B1%C3%98%C2%A9%27%3B%0AUPDATE+%22customers%22+SET+%22name%22+%3D+%27Jos%C3%A9%27+WHERE+%22id%22+%3D+%272%27+AND+%22name%22+%3D+%27Jos%C3%83%C2%A9%27%3B%0AUPDATE+%22customers%22+SET+%22name%22+%3D+%27P%C5%99%C3%ADli%C5%A1+%C5%BElu%C5%A5ou%C4%8Dk%C3%BD+k%C5%AF%C5%88%27+WHERE+%22id%22+%3D+%273%27+AND+%22name%22+%3D+%27P%C3%85%E2%84%A2%C3%83%C2%ADli%C3%85%C2%A1+%C3%85%C2%BElu%C3%85%C2%A5ou%C3%84%C2%8Dk%C3%83%C2%BD+k%C3%85%C2%AF%C3%85%CB%86%27%3B%0AUPDATE+%22customers%22+SET+%22name%22+%3D+%27%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C+%D
+FAILED pg locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('#content input[type=submit]').first()
+    - locator resolved to <input type="submit" value="Search" class="hidden" form="jump-form"/>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for el
+#### 6.3.4 sqlite Database: /home/runner/work/arabybot-python/arabybot-python/shop.sqlite - Adminer
+-- customers ["سارة","José","Příliš žluťoučký kůň","Привет, мир","Καλημέρα","你好，世界","مرحبا","هذا نص طويل هذا نص طويل هذا نص طويل هذا ","سارة سارة","سارة سارة","a:1:{s:4:\"name\";s:16:\"سارة\";}","a:1:{s:4:\"name\";s:16:\"سارة\";}","L'été d'\"Ève\""]
+box [{"text":"name: 11 values on this page Prepare the repair of this page","links":[["Prepare the repair of this page","?sqlite=&username=&db=/home/runner/work/arabybot-python/arabybot-python/shop.sqlite&sql=--+Back+up+the+table+first.%0AUPDATE+%22customers%22+SET+%22name%22+%3D+%27%D8%B3%D8%A7%D8%B1%D8%A9%27+WHERE+%22id%22+%3D+%271%27+AND+%22name%22+%3D+%27%C3%98%C2%B3%C3%98%C2%A7%C3%98%C2%B1%C3%98%C2%A9%27%3B%0AUPDATE+%22customers%22+SET+%22name%22+%3D+%27Jos%C3%A9%27+WHERE+%22id%22+%3D+%272%27+AND+%22name%22+%3D+%27Jos%C3%83%C2%A9%27%3B%0AUPDATE+%22customers%22+SET+%22name%22+%3D+%27P%C5%99%C3%ADli%C5%A1+%C5%BElu%C5%A5ou%C4%8Dk%C3%BD+k%C5%AF%C5%88%27+WHERE+%22id%22+%3D+%273%27+AND+%22name%22+%3D+%27P%C3%85%E2%84%A2%C3%83%C2%ADli%C3%85%C2%A1+%C3%85%C2%BElu%C3%85%C2%A5ou%C3%84%C2%8Dk%C3%83%C2%BD+k%C3%85%C2%AF%C3%85%CB%86%27%3B%0AUPDATE+%22customers%22+SET+%22name%22+%3D+%27%D0%9F%D1%80%D0%
+FAILED sqlite locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('#content input[type=submit]').first()
+    - locator resolved to <input type="submit" value="Search" class="hidden" form="jump-form"/>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for el
+old [["السلام عليكم","Stored as: ÇáÓáÇã Úáíßã"],["منتدى الكتب","Stored as: ãäÊÏì ÇáßÊÈ"]]
+[{"text":"name: 2 values on this page Show all rows to repair, Prepare the repair\n","links":[["Show all rows to repair","?server=127.0.0.1:3307&username=root&db=two&sql=SELECT+%60name%60%2C+CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+cp1256%29+AS+fixed%0AFROM+%60posts%60%0AWHERE+CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+cp1256%29+USING+cp1256%29+AS+BINARY%29+USING+latin1%29+USING+utf8mb4%29+AS+BINARY%29+%3D+CAST%28CONVERT%28%60name%60+USING+utf8mb4%29+AS+BINARY%29%0A%09AND+LENGTH%28%60name%60%29+%3E+CHAR_LENGTH%28%60name%60%29+AND+CHAR_LENGTH%28%60name%60%29+%3E+1+AND+%60name%60+NOT+REGEXP+%27%5BA-Za-z%5D%27%0A%09AND+%60name%60+NOT+LIKE+%27%25s%3A%25%3A%22%25%27%0ALIMIT+100%3B"],["Prepare the repair","?server=127.0.0.1:3307&username=root&db=two&sql=--+Back+up+the+table+first.%0ASET+SESSION+sql_mode+%3D+%27%27%3B%0AUPDATE+%60posts%60%0ASET+%60name%60+%3D+CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+cp1256%29%0AWHERE+CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+cp1256%29+USING+cp1256%29+AS+BINARY%29+USING+latin1%29+USING+utf8mb4%29+AS+BINARY%29+%3D+CAST%28CONVERT%28%60name%60+USING+utf8mb4%29+AS+BINARY%29%0A%09AND+LENGTH%28%60name%60%29+%3E+CHAR_LENGTH%28%60name%60%29+AND+CHAR_LENGTH%28%60name%60%29+%3E+1+AND+%60name%60+NOT+REGEXP+%27%5BA-Za-z%5D%27%0A%09AND+%60name%60+NOT+LIKE+%27%25s%3A%25%3A%22%25%27%3B"]]}]
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('#content input[type=submit]').first()
+    - locator resolved to <input type="submit" value="Search" class="hidden" form="jump-form"/>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+      - waiting 100ms
+    58 × waiting for element to be visible, enabled and stable
+       - element is not visible
+     - retrying click action
+       - waiting 500ms
+
+    at run (/home/runner/work/arabybot-python/arabybot-python/a.mjs:5:211)
+    at async file:///home/runner/work/arabybot-python/arabybot-python/a.mjs:20:11 {
+  log: [
+    "  - waiting for locator('#content input[type=submit]').first()",
+    '    - locator resolved to <input type="submit" value="Search" class="hidden" form="jump-form"/>',
+    '  - attempting click action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not visible',
+    '    - retrying click action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not visible',
+    '    - retrying click action',
+    '      - waiting 100ms',
+    '    58 × waiting for element to be visible, enabled and stable',
+    '       - element is not visible',
+    '     - retrying click action',
+    '       - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.24.0
+../out/before.txt:56
+../out/after.txt:56
+== after maria customers
+1	Damaged, Arabic	DIFFERENT	Ø³Ø§Ø±Ø©
+2	Damaged, French	DIFFERENT	JosÃ©
+3	Damaged, Czech	DIFFERENT	PÅ™Ã­liÅ¡ Å¾luÅ¥ouÄkÃ½ kÅ¯Åˆ
+4	Damaged, Russian	DIFFERENT	ÐŸÑ€Ð¸Ð²ÐµÑ‚, Ð¼Ð¸Ñ€
+5	Damaged, Greek	DIFFERENT	ÎšÎ±Î»Î·Î¼Î­ÏÎ±
+6	Damaged, Chinese	DIFFERENT	ä½ å¥½ï¼Œä¸–ç•Œ
+7	Damaged twice	DIFFERENT	Ã™â€¦Ã˜Â±Ã˜Â­Ã˜Â¨Ã˜Â§
+8	Damaged, long	DIFFERENT	Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠ
+18	Quote's	DIFFERENT	L'Ã©tÃ© d'"Ãˆve"
+== after mysql customers
+1	Damaged, Arabic	DIFFERENT	Ø³Ø§Ø±Ø©
+2	Damaged, French	DIFFERENT	JosÃ©
+3	Damaged, Czech	DIFFERENT	PÅ™Ã­liÅ¡ Å¾luÅ¥ouÄkÃ½ kÅ¯Åˆ
+4	Damaged, Russian	DIFFERENT	ÐŸÑ€Ð¸Ð²ÐµÑ‚, Ð¼Ð¸Ñ€
+5	Damaged, Greek	DIFFERENT	ÎšÎ±Î»Î·Î¼Î­ÏÎ±
+6	Damaged, Chinese	DIFFERENT	ä½ å¥½ï¼Œä¸–ç•Œ
+7	Damaged twice	DIFFERENT	Ã™â€¦Ã˜Â±Ã˜Â­Ã˜Â¨Ã˜Â§
+8	Damaged, long	DIFFERENT	Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠ
+18	Quote's	DIFFERENT	L'Ã©tÃ© d'"Ãˆve"
+== after pg customers
+1|Damaged, Arabic|DIFFERENT|Ø³Ø§Ø±Ø©
+2|Damaged, French|DIFFERENT|JosÃ©
+3|Damaged, Czech|DIFFERENT|PÅ™Ã­liÅ¡ Å¾luÅ¥ouÄkÃ½ kÅ¯Åˆ
+4|Damaged, Russian|DIFFERENT|ÐŸÑ€Ð¸Ð²ÐµÑ‚, Ð¼Ð¸Ñ€
+5|Damaged, Greek|DIFFERENT|ÎšÎ±Î»Î·Î¼Î­ÏÎ±
+6|Damaged, Chinese|DIFFERENT|ä½ å¥½ï¼Œä¸–ç•Œ
+7|Damaged twice|DIFFERENT|Ã™â€¦Ã˜Â±Ã˜Â­Ã˜Â¨Ã˜Â§
+8|Damaged, long|DIFFERENT|Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ 
+18|Quote's|DIFFERENT|L'Ã©tÃ© d'"Ãˆve"
+== after sqlite customers
+1|Damaged, Arabic|DIFFERENT|Ø³Ø§Ø±Ø©
+2|Damaged, French|DIFFERENT|JosÃ©
+3|Damaged, Czech|DIFFERENT|PÅ™Ã­liÅ¡ Å¾luÅ¥ouÄkÃ½ kÅ¯Åˆ
+4|Damaged, Russian|DIFFERENT|ÐŸÑ€Ð¸Ð²ÐµÑ‚, Ð¼Ð¸Ñ€
+5|Damaged, Greek|DIFFERENT|ÎšÎ±Î»Î·Î¼Î­ÏÎ±
+6|Damaged, Chinese|DIFFERENT|ä½ å¥½ï¼Œä¸–ç•Œ
+7|Damaged twice|DIFFERENT|Ã™â€¦Ã˜Â±Ã˜Â­Ã˜Â¨Ã˜Â§
+8|Damaged, long|DIFFERENT|Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ 
+18|Quote's|DIFFERENT|L'Ã©tÃ© d'"Ãˆve"
+== after maria other
+1	Windows-1256	DIFFERENT	ط§ظ„ط³ظ„ط§ظ… ط¹ظ„ظٹظƒظ… ظٹط§ ط³ظٹط¯طھظٹ
+2	Windows-1250	DIFFERENT	DobrĂ˝ den, pĹ™ĂˇtelĂ©
+3	Windows-1251	DIFFERENT	Р”РѕР±СЂС‹Р№ РґРµРЅСЊ
+== after mysql other
+1	Windows-1256	DIFFERENT	ط§ظ„ط³ظ„ط§ظ… ط¹ظ„ظٹظƒظ… ظٹط§ ط³ظٹط¯طھظٹ
+2	Windows-1250	DIFFERENT	DobrĂ˝ den, pĹ™ĂˇtelĂ©
+3	Windows-1251	DIFFERENT	Р”РѕР±СЂС‹Р№ РґРµРЅСЊ
+== after pg other
+1|Windows-1256|DIFFERENT|ط§ظ„ط³ظ„ط§ظ… ط¹ظ„ظٹظƒظ… ظٹط§ ط³ظٹط¯طھظٹ
+2|Windows-1250|DIFFERENT|DobrĂ˝ den, pĹ™ĂˇtelĂ©
+3|Windows-1251|DIFFERENT|Р”РѕР±СЂС‹Р№ РґРµРЅСЊ
+== after sqlite other
+1|Windows-1256|DIFFERENT|ط§ظ„ط³ظ„ط§ظ… ط¹ظ„ظٹظƒظ… ظٹط§ ط³ظٹط¯طھظٹ
+2|Windows-1250|DIFFERENT|DobrĂ˝ den, pĹ™ĂˇtelĂ©
+3|Windows-1251|DIFFERENT|Р”РѕР±СЂС‹Р№ РґРµРЅСЊ
+== after maria posts
+1	Old Arabic	DIFFERENT	ÇáÓáÇã Úáíßã
+2	Old Arabic	DIFFERENT	ãäÊÏì ÇáßÊÈ
+== after mysql posts
+1	Old Arabic	DIFFERENT	ÇáÓáÇã Úáíßã
+2	Old Arabic	DIFFERENT	ãäÊÏì ÇáßÊÈ
+== after pg posts
+1|Old Arabic|DIFFERENT|ÇáÓáÇã Úáíßã
+2|Old Arabic|DIFFERENT|ãäÊÏì ÇáßÊÈ
+== after sqlite posts
+1|Old Arabic|DIFFERENT|ÇáÓáÇã Úáíßã
+2|Old Arabic|DIFFERENT|ãäÊÏì ÇáßÊÈ
+#### 5.4.1 maria Database: shop - 127.0.0.1:3307 - Adminer
+-- customers ["سارة","José","Příliš žluťoučký kůň","Привет, мир","Καλημέρα","你好，世界","مرحبا","هذا نص طويل هذا نص طويل هذا نص طويل هذا ","سارة سارة","سارة سارة","a:1:{s:4:\"name\";s:16:\"سارة\";}","a:1:{s:4:\"name\";s:16:\"سارة\";}","L'été d'\"Ève\""]
+box [{"text":"name: 11 values on this page Show all rows to repair, Prepare the repair\n","links":[["Show all rows to repair","?server=127.0.0.1%3A3307&username=root&db=shop&sql=SELECT+%60name%60%2C+CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+AS+fixed%0AFROM+%60customers%60%0AWHERE+CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+USING+utf8mb4%29+AS+BINARY%29+USING+latin1%29+USING+utf8mb4%29+AS+BINARY%29+%3D+CAST%28CONVERT%28%60name%60+USING+utf8mb4%29+AS+BINARY%29%0A%09AND+CHAR_LENGTH%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29%29+%3C+CHAR_LENGTH%28%60name%60%29%0A%09AND+%60name%60+NOT+LIKE+%27%25s%3A%25%3A%22%25%27%0ALIMIT+100%3B"],["Prepare the repair","?server=127.0.0.1%3A3307&username=root&db=shop&sql=--+Back+up+the+table+first.
+look 15 rows []
+-- Back up the table first.
+SET SESSION sql_mode = '';
+UPDATE `customers`
+SET `name` = CONVERT(CAST(CONVERT(`name` USING latin1) AS BINARY) USING utf8mb4)
+WHERE CAST(CONVERT(CONVERT(CAST(CONVERT(CONVERT(CAST(CONVERT(`name` USING latin1) AS BINARY) USING utf8mb4) USING utf8mb4) AS BINARY) USING latin1) USING utf8mb4) AS BINARY) = CAST(CONVERT(`name` USING utf8mb4) AS BINARY)
+	AND CHAR_LENGTH(CONVERT(CAST(CONVERT(`name` USING latin1) AS BINARY) USING utf8mb4)) < CHAR_LENGTH(`name`)
+	AND `name` NOT LIKE '%s:%:"%';
+repair ["Query executed OK, 0 rows affected. (0.000 s) Edit","Query executed OK, 9 rows affected. (0.001 s) Edit, Warnings"]
+box [{"text":"name: 3 values on this page Show all rows to repair, Prepare the repair\n","links":[["Show all rows to repair","?server=127.0.0.1%3A3307&username=root&db=shop&sql=SELECT+%60name%60%2C+CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+AS+fixed%0AFROM+%60customers%60%0AWHERE+CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+USING+utf8mb4%29+AS+BINARY%29+USING+latin1%29+USING+utf8mb4%29+AS+BINARY%29+%3D+CAST%28CONVERT%28%60name%60+USING+utf8mb4%29+AS+BINARY%29%0A%09AND+CHAR_LENGTH%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29%29+%3C+CHAR_LENGTH%28%60name%60%29%0A%09AND+%60name%60+NOT+LIKE+%27%25s%3A%25%3A%22%25%27%0ALIMIT+100%3B"],["Prepare the repair","?server=127.0.0.1%3A3307&username=root&db=shop&sql=--+Back+up+the+table+first.%
+look 16 rows []
+repair ["Query executed OK, 0 rows affected. (0.000 s) Edit","Query executed OK, 1 row affected. (0.001 s) Edit, Warnings"]
+box [{"text":"name: 2 values on this page Show all rows to repair, Prepare the repair\n","links":[["Show all rows to repair","?server=127.0.0.1%3A3307&username=root&db=shop&sql=SELECT+%60name%60%2C+CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+AS+fixed%0AFROM+%60customers%60%0AWHERE+CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+USING+utf8mb4%29+AS+BINARY%29+USING+latin1%29+USING+utf8mb4%29+AS+BINARY%29+%3D+CAST%28CONVERT%28%60name%60+USING+utf8mb4%29+AS+BINARY%29%0A%09AND+CHAR_LENGTH%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29%29+%3C+CHAR_LENGTH%28%60name%60%29%0A%09AND+%60name%60+NOT+LIKE+%27%25s%3A%25%3A%22%25%27%0ALIMIT+100%3B"],["Prepare the repair","?server=127.0.0.1%3A3307&username=root&db=shop&sql=--+Back+up+the+table+first.%
+look 16 rows ["No rows."]
+repair ["Query executed OK, 0 rows affected. (0.001 s) Edit","Query executed OK, 0 rows affected. (0.001 s) Edit, Warnings"]
+-- other ["السلام عليكم يا سيدتي","Dobrý den, přátelé","Добрый день"]
+box [{"text":"name: 3 values on this page Prepare the repair of this page\n","links":[["Prepare the repair of this page","?server=127.0.0.1%3A3307&username=root&db=shop&sql=--+Back+up+the+table+first.%0AUPDATE+%60other%60+SET+%60name%60+%3D+%27%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85+%D9%8A%D8%A7+%D8%B3%D9%8A%D8%AF%D8%AA%D9%8A%27+WHERE+%60id%60+%3D+%271%27+AND+%60name%60+%3D+%27%D8%B7%C2%A7%D8%B8%E2%80%9E%D8%B7%C2%B3%D8%B8%E2%80%9E%D8%B7%C2%A7%D8%B8%E2%80%A6+%D8%B7%C2%B9%D8%B8%E2%80%9E%D8%B8%D9%B9%D8%B8%C6%92%D8%B8%E2%80%A6+%D8%B8%D9%B9%D8%B7%C2%A7+%D8%B7%C2%B3%D8%B8%D9%B9%D8%B7%C2%AF%D8%B7%DA%BE%D8%B8%D9%B9%27%3B%0AUPDATE+%60other%60+SET+%60name%60+%3D+%27Dobr%C3%BD+den%2C+p%C5%99%C3%A1tel%C3%A9%27+WHERE+%60id%60+%3D+%272%27+AND+%60name%60+%3D+%27Dobr%C4%82%CB%9D+den%2C+p%C4%B9%E2%84%A2%C4%82%CB%87tel%C4%82%C2%A9%27%3B%0AUPDATE+%60other%60+SET+%60name%60+%3D+%27%D
+-- Back up the table first.
+UPDATE `other` SET `name` = 'السلام عليكم يا سيدتي' WHERE `id` = '1' AND `name` = 'ط§ظ„ط³ظ„ط§ظ… ط¹ظ„ظٹظƒظ… ظٹط§ ط³ظٹط¯طھظٹ';
+UPDATE `other` SET `name` = 'Dobrý den, přátelé' WHERE `id` = '2' AND `name` = 'DobrĂ˝ den, pĹ™ĂˇtelĂ©';
+UPDATE `other` SET `name` = 'Добрый день' WHERE `id` = '3' AND `name` = 'Р”РѕР±СЂС‹Р№ РґРµРЅСЊ';
+
+repair ["Query executed OK, 1 row affected. (0.003 s) Edit","Query executed OK, 1 row affected. (0.001 s) Edit","Query executed OK, 1 row affected. (0.001 s) Edit"]
+box null
+-- posts []
+box null
+-- labelled ["سارة"]
+box [{"text":"name: 1 value on this page The column is not in UTF-8. Correct its character set, not the rows.\n","links":[["The column is not in UTF-8. Correct its character set, not the rows.","https://arabyhost.com/en/guides/repair-garbled-text-mariadb/"]]}]
+errors []
+#### 5.4.1 mysql Database: shop - 127.0.0.1:3308 - Adminer
+-- customers ["سارة","José","Příliš žluťoučký kůň","Привет, мир","Καλημέρα","你好，世界","مرحبا","هذا نص طويل هذا نص طويل هذا نص طويل هذا ","سارة سارة","سارة سارة","a:1:{s:4:\"name\";s:16:\"سارة\";}","a:1:{s:4:\"name\";s:16:\"سارة\";}","L'été d'\"Ève\""]
+box [{"text":"name: 11 values on this page Show all rows to repair, Prepare the repair\n","links":[["Show all rows to repair","?server=127.0.0.1%3A3308&username=root&db=shop&sql=SELECT+%60name%60%2C+CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+AS+fixed%0AFROM+%60customers%60%0AWHERE+CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+USING+utf8mb4%29+AS+BINARY%29+USING+latin1%29+USING+utf8mb4%29+AS+BINARY%29+%3D+CAST%28CONVERT%28%60name%60+USING+utf8mb4%29+AS+BINARY%29%0A%09AND+CHAR_LENGTH%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29%29+%3C+CHAR_LENGTH%28%60name%60%29%0A%09AND+%60name%60+NOT+LIKE+%27%25s%3A%25%3A%22%25%27%0ALIMIT+100%3B"],["Prepare the repair","?server=127.0.0.1%3A3308&username=root&db=shop&sql=--+Back+up+the+table+first.
+look 13 rows []
+-- Back up the table first.
+SET SESSION sql_mode = '';
+UPDATE `customers`
+SET `name` = CONVERT(CAST(CONVERT(`name` USING latin1) AS BINARY) USING utf8mb4)
+WHERE CAST(CONVERT(CONVERT(CAST(CONVERT(CONVERT(CAST(CONVERT(`name` USING latin1) AS BINARY) USING utf8mb4) USING utf8mb4) AS BINARY) USING latin1) USING utf8mb4) AS BINARY) = CAST(CONVERT(`name` USING utf8mb4) AS BINARY)
+	AND CHAR_LENGTH(CONVERT(CAST(CONVERT(`name` USING latin1) AS BINARY) USING utf8mb4)) < CHAR_LENGTH(`name`)
+	AND `name` NOT LIKE '%s:%:"%';
+repair ["Query executed OK, 0 rows affected. (0.000 s) Edit","Query executed OK, 9 rows affected. (0.002 s) Edit, Warnings"]
+box [{"text":"name: 3 values on this page Show all rows to repair, Prepare the repair\n","links":[["Show all rows to repair","?server=127.0.0.1%3A3308&username=root&db=shop&sql=SELECT+%60name%60%2C+CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+AS+fixed%0AFROM+%60customers%60%0AWHERE+CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+USING+utf8mb4%29+AS+BINARY%29+USING+latin1%29+USING+utf8mb4%29+AS+BINARY%29+%3D+CAST%28CONVERT%28%60name%60+USING+utf8mb4%29+AS+BINARY%29%0A%09AND+CHAR_LENGTH%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29%29+%3C+CHAR_LENGTH%28%60name%60%29%0A%09AND+%60name%60+NOT+LIKE+%27%25s%3A%25%3A%22%25%27%0ALIMIT+100%3B"],["Prepare the repair","?server=127.0.0.1%3A3308&username=root&db=shop&sql=--+Back+up+the+table+first.%
+look 8 rows []
+repair ["Query executed OK, 0 rows affected. (0.000 s) Edit","Query executed OK, 1 row affected. (0.001 s) Edit, Warnings"]
+box [{"text":"name: 2 values on this page Show all rows to repair, Prepare the repair\n","links":[["Show all rows to repair","?server=127.0.0.1%3A3308&username=root&db=shop&sql=SELECT+%60name%60%2C+CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+AS+fixed%0AFROM+%60customers%60%0AWHERE+CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+USING+utf8mb4%29+AS+BINARY%29+USING+latin1%29+USING+utf8mb4%29+AS+BINARY%29+%3D+CAST%28CONVERT%28%60name%60+USING+utf8mb4%29+AS+BINARY%29%0A%09AND+CHAR_LENGTH%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29%29+%3C+CHAR_LENGTH%28%60name%60%29%0A%09AND+%60name%60+NOT+LIKE+%27%25s%3A%25%3A%22%25%27%0ALIMIT+100%3B"],["Prepare the repair","?server=127.0.0.1%3A3308&username=root&db=shop&sql=--+Back+up+the+table+first.%
+look 7 rows ["No rows."]
+repair ["Query executed OK, 0 rows affected. (0.000 s) Edit","Query executed OK, 0 rows affected. (0.001 s) Edit, Warnings"]
+-- other ["السلام عليكم يا سيدتي","Dobrý den, přátelé","Добрый день"]
+box [{"text":"name: 3 values on this page Prepare the repair of this page\n","links":[["Prepare the repair of this page","?server=127.0.0.1%3A3308&username=root&db=shop&sql=--+Back+up+the+table+first.%0AUPDATE+%60other%60+SET+%60name%60+%3D+%27%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85+%D9%8A%D8%A7+%D8%B3%D9%8A%D8%AF%D8%AA%D9%8A%27+WHERE+%60id%60+%3D+%271%27+AND+%60name%60+%3D+%27%D8%B7%C2%A7%D8%B8%E2%80%9E%D8%B7%C2%B3%D8%B8%E2%80%9E%D8%B7%C2%A7%D8%B8%E2%80%A6+%D8%B7%C2%B9%D8%B8%E2%80%9E%D8%B8%D9%B9%D8%B8%C6%92%D8%B8%E2%80%A6+%D8%B8%D9%B9%D8%B7%C2%A7+%D8%B7%C2%B3%D8%B8%D9%B9%D8%B7%C2%AF%D8%B7%DA%BE%D8%B8%D9%B9%27%3B%0AUPDATE+%60other%60+SET+%60name%60+%3D+%27Dobr%C3%BD+den%2C+p%C5%99%C3%A1tel%C3%A9%27+WHERE+%60id%60+%3D+%272%27+AND+%60name%60+%3D+%27Dobr%C4%82%CB%9D+den%2C+p%C4%B9%E2%84%A2%C4%82%CB%87tel%C4%82%C2%A9%27%3B%0AUPDATE+%60other%60+SET+%60name%60+%3D+%27%D
+-- Back up the table first.
+UPDATE `other` SET `name` = 'السلام عليكم يا سيدتي' WHERE `id` = '1' AND `name` = 'ط§ظ„ط³ظ„ط§ظ… ط¹ظ„ظٹظƒظ… ظٹط§ ط³ظٹط¯طھظٹ';
+UPDATE `other` SET `name` = 'Dobrý den, přátelé' WHERE `id` = '2' AND `name` = 'DobrĂ˝ den, pĹ™ĂˇtelĂ©';
+UPDATE `other` SET `name` = 'Добрый день' WHERE `id` = '3' AND `name` = 'Р”РѕР±СЂС‹Р№ РґРµРЅСЊ';
+
+repair ["Query executed OK, 1 row affected. (0.001 s) Edit","Query executed OK, 1 row affected. (0.001 s) Edit","Query executed OK, 1 row affected. (0.001 s) Edit"]
+box null
+-- posts []
+box null
+-- labelled ["سارة"]
+box [{"text":"name: 1 value on this page The column is not in UTF-8. Correct its character set, not the rows.\n","links":[["The column is not in UTF-8. Correct its character set, not the rows.","https://arabyhost.com/en/guides/repair-garbled-text-mariadb/"]]}]
+errors []
+#### 5.4.1 pg Schema: public - 127.0.0.1:5433 - Adminer
+-- customers ["سارة","José","Příliš žluťoučký kůň","Привет, мир","Καλημέρα","你好，世界","مرحبا","هذا نص طويل هذا نص طويل هذا نص طويل هذا ","سارة سارة","سارة سارة","a:1:{s:4:\"name\";s:16:\"سارة\";}","a:1:{s:4:\"name\";s:16:\"سارة\";}","L'été d'\"Ève\""]
+box [{"text":"name: 11 values on this page Prepare the repair of this page\n","links":[["Prepare the repair of this page","?pgsql=127.0.0.1%3A5433&username=postgres&db=shop&ns=public&sql=--+Back+up+the+table+first.%0AUPDATE+%22customers%22+SET+%22name%22+%3D+%27%D8%B3%D8%A7%D8%B1%D8%A9%27+WHERE+%22id%22+%3D+%271%27+AND+%22name%22+%3D+%27%C3%98%C2%B3%C3%98%C2%A7%C3%98%C2%B1%C3%98%C2%A9%27%3B%0AUPDATE+%22customers%22+SET+%22name%22+%3D+%27Jos%C3%A9%27+WHERE+%22id%22+%3D+%272%27+AND+%22name%22+%3D+%27Jos%C3%83%C2%A9%27%3B%0AUPDATE+%22customers%22+SET+%22name%22+%3D+%27P%C5%99%C3%ADli%C5%A1+%C5%BElu%C5%A5ou%C4%8Dk%C3%BD+k%C5%AF%C5%88%27+WHERE+%22id%22+%3D+%273%27+AND+%22name%22+%3D+%27P%C3%85%E2%84%A2%C3%83%C2%ADli%C3%85%C2%A1+%C3%85%C2%BElu%C3%85%C2%A5ou%C3%84%C2%8Dk%C3%83%C2%BD+k%C3%85%C2%AF%C3%85%CB%86%27%3B%0AUPDATE+%22customers%22+SET+%22name%22+%3D+%27%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2
+-- Back up the table first.
+UPDATE "customers" SET "name" = 'سارة' WHERE "id" = '1' AND "name" = 'Ø³Ø§Ø±Ø©';
+UPDATE "customers" SET "name" = 'José' WHERE "id" = '2' AND "name" = 'JosÃ©';
+UPDATE "customers" SET "name" = 'Příliš žluťoučký kůň' WHERE "id" = '3' AND "name" = 'PÅ™Ã­liÅ¡ Å¾luÅ¥ouÄkÃ½ kÅ¯Åˆ';
+UPDATE "customers" SET "name" = 'Привет, мир' WHERE "id" = '4' AND "name" = 'ÐŸÑ€Ð¸Ð²ÐµÑ‚, Ð¼Ð¸Ñ€';
+UPDATE "customers" SET "name" = 'Καλημέρα' WHERE "id" = '5' AND "name" = 'ÎšÎ±Î»Î·Î¼Î­ÏÎ±';
+UPDATE "customers" SET "name" = '你好，世界' WHERE "id" = '6' AND "name" = 'ä½ å¥½ï¼Œä¸–ç•Œ';
+UPDATE "customers" SET "name" = 'مرحبا' WHERE "id" = '7' AND "name" = 'Ã™â€¦Ã˜Â±Ã˜Â­Ã˜Â¨Ã˜Â§';
+UPDATE "customers" SET "name" = 'هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل ' WHERE "id" = '8' AND "name" = 'Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡
+repair ["Query executed OK, 1 row affected. (0.001 s) Edit","Query executed OK, 1 row affected. (0.000 s) Edit","Query executed OK, 1 row affected. (0.000 s) Edit","Query executed OK, 1 row affected. (0.000 s) Edit","Query executed OK, 1 row affected. (0.000 s) Edit","Query executed OK, 0 rows affected. (0.000 s) Edit","Query executed OK, 1 row affected. (0.000 s) Edit","Query executed OK, 1 row affected. (0.000 s)","Query executed OK, 1 row affected. (0.000 s) Edit","Query executed OK, 1 row affected. (0.000 s) Edit"]
+box [{"text":"name: 2 values on this page Prepare the repair of this page\n","links":[["Prepare the repair of this page","?pgsql=127.0.0.1%3A5433&username=postgres&db=shop&ns=public&sql=--+Back+up+the+table+first.%0AUPDATE+%22customers%22+SET+%22name%22+%3D+%27%E4%BD%A0%E5%A5%BD%EF%BC%8C%E4%B8%96%E7%95%8C%27+WHERE+%22id%22+%3D+%276%27+AND+%22name%22+%3D+%27%C3%A4%C2%BD%C2%A0%C3%A5%C2%A5%C2%BD%C3%AF%C2%BC%C5%92%C3%A4%C2%B8%E2%80%93%C3%A7%E2%80%A2%C5%92%27%3B%0A"]]},{"text":"want: 2 values on this page Prepare the repair of this page\n","links":[["Prepare the repair of this page","?pgsql=127.0.0.1%3A5433&username=postgres&db=shop&ns=public&sql=--+Back+up+the+table+first.%0AUPDATE+%22customers%22+SET+%22want%22+%3D+%27%D8%B3%D8%A7%D8%B1%D8%A9+%D8%B3%D8%A7%D8%B1%D8%A9%27+WHERE+%22id%22+%3D+%2714%27+AND+%22want%22+%3D+%27%D8%B3%D8%A7%D8%B1%D8%A9+%C3%98%C2%B3%C3%98%C2%A7%C3%98%C2%B1%C3%98%C2%A9%27
+repair ["Query executed OK, 0 rows affected. (0.001 s) Edit"]
+box [{"text":"name: 2 values on this page Prepare the repair of this page\n","links":[["Prepare the repair of this page","?pgsql=127.0.0.1%3A5433&username=postgres&db=shop&ns=public&sql=--+Back+up+the+table+first.%0AUPDATE+%22customers%22+SET+%22name%22+%3D+%27%E4%BD%A0%E5%A5%BD%EF%BC%8C%E4%B8%96%E7%95%8C%27+WHERE+%22id%22+%3D+%276%27+AND+%22name%22+%3D+%27%C3%A4%C2%BD%C2%A0%C3%A5%C2%A5%C2%BD%C3%AF%C2%BC%C5%92%C3%A4%C2%B8%E2%80%93%C3%A7%E2%80%A2%C5%92%27%3B%0A"]]},{"text":"want: 2 values on this page Prepare the repair of this page\n","links":[["Prepare the repair of this page","?pgsql=127.0.0.1%3A5433&username=postgres&db=shop&ns=public&sql=--+Back+up+the+table+first.%0AUPDATE+%22customers%22+SET+%22want%22+%3D+%27%D8%B3%D8%A7%D8%B1%D8%A9+%D8%B3%D8%A7%D8%B1%D8%A9%27+WHERE+%22id%22+%3D+%2714%27+AND+%22want%22+%3D+%27%D8%B3%D8%A7%D8%B1%D8%A9+%C3%98%C2%B3%C3%98%C2%A7%C3%98%C2%B1%C3%98%C2%A9%27
+repair ["Query executed OK, 0 rows affected. (0.001 s) Edit"]
+-- other ["السلام عليكم يا سيدتي","Dobrý den, přátelé","Добрый день"]
+box [{"text":"name: 3 values on this page Prepare the repair of this page\n","links":[["Prepare the repair of this page","?pgsql=127.0.0.1%3A5433&username=postgres&db=shop&ns=public&sql=--+Back+up+the+table+first.%0AUPDATE+%22other%22+SET+%22name%22+%3D+%27%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85+%D9%8A%D8%A7+%D8%B3%D9%8A%D8%AF%D8%AA%D9%8A%27+WHERE+%22id%22+%3D+%271%27+AND+%22name%22+%3D+%27%D8%B7%C2%A7%D8%B8%E2%80%9E%D8%B7%C2%B3%D8%B8%E2%80%9E%D8%B7%C2%A7%D8%B8%E2%80%A6+%D8%B7%C2%B9%D8%B8%E2%80%9E%D8%B8%D9%B9%D8%B8%C6%92%D8%B8%E2%80%A6+%D8%B8%D9%B9%D8%B7%C2%A7+%D8%B7%C2%B3%D8%B8%D9%B9%D8%B7%C2%AF%D8%B7%DA%BE%D8%B8%D9%B9%27%3B%0AUPDATE+%22other%22+SET+%22name%22+%3D+%27Dobr%C3%BD+den%2C+p%C5%99%C3%A1tel%C3%A9%27+WHERE+%22id%22+%3D+%272%27+AND+%22name%22+%3D+%27Dobr%C4%82%CB%9D+den%2C+p%C4%B9%E2%84%A2%C4%82%CB%87tel%C4%82%C2%A9%27%3B%0AUPDATE+%22other%22+SET+%22name
+-- Back up the table first.
+UPDATE "other" SET "name" = 'السلام عليكم يا سيدتي' WHERE "id" = '1' AND "name" = 'ط§ظ„ط³ظ„ط§ظ… ط¹ظ„ظٹظƒظ… ظٹط§ ط³ظٹط¯طھظٹ';
+UPDATE "other" SET "name" = 'Dobrý den, přátelé' WHERE "id" = '2' AND "name" = 'DobrĂ˝ den, pĹ™ĂˇtelĂ©';
+UPDATE "other" SET "name" = 'Добрый день' WHERE "id" = '3' AND "name" = 'Р”РѕР±СЂС‹Р№ РґРµРЅСЊ';
+
+repair ["Query executed OK, 1 row affected. (0.001 s) Edit","Query executed OK, 1 row affected. (0.000 s) Edit","Query executed OK, 1 row affected. (0.000 s) Edit"]
+box null
+-- posts []
+box null
+errors []
+#### 5.4.1 sqlite Login - Adminer
+-- customers []
+box null
+-- other []
+box null
+-- posts []
+box null
+errors []
+== after maria customers
+== after mysql customers
+== after pg customers
+6|Damaged, Chinese|DIFFERENT|ä½ å¥½ï¼Œä¸–ç•Œ
+14|Half and half|DIFFERENT|سارة سارة
+== after sqlite customers
+1|Damaged, Arabic|DIFFERENT|Ø³Ø§Ø±Ø©
+2|Damaged, French|DIFFERENT|JosÃ©
+3|Damaged, Czech|DIFFERENT|PÅ™Ã­liÅ¡ Å¾luÅ¥ouÄkÃ½ kÅ¯Åˆ
+4|Damaged, Russian|DIFFERENT|ÐŸÑ€Ð¸Ð²ÐµÑ‚, Ð¼Ð¸Ñ€
+5|Damaged, Greek|DIFFERENT|ÎšÎ±Î»Î·Î¼Î­ÏÎ±
+6|Damaged, Chinese|DIFFERENT|ä½ å¥½ï¼Œä¸–ç•Œ
+7|Damaged twice|DIFFERENT|Ã™â€¦Ã˜Â±Ã˜Â­Ã˜Â¨Ã˜Â§
+8|Damaged, long|DIFFERENT|Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ 
+18|Quote's|DIFFERENT|L'Ã©tÃ© d'"Ãˆve"
+== after maria other
+== after mysql other
+== after pg other
+== after sqlite other
+1|Windows-1256|DIFFERENT|ط§ظ„ط³ظ„ط§ظ… ط¹ظ„ظٹظƒظ… ظٹط§ ط³ظٹط¯طھظٹ
+2|Windows-1250|DIFFERENT|DobrĂ˝ den, pĹ™ĂˇtelĂ©
+3|Windows-1251|DIFFERENT|Р”РѕР±СЂС‹Р№ РґРµРЅСЊ
+== after maria posts
+1	Old Arabic	DIFFERENT	ÇáÓáÇã Úáíßã
+2	Old Arabic	DIFFERENT	ãäÊÏì ÇáßÊÈ
+== after mysql posts
+1	Old Arabic	DIFFERENT	ÇáÓáÇã Úáíßã
+2	Old Arabic	DIFFERENT	ãäÊÏì ÇáßÊÈ
+== after pg posts
+1|Old Arabic|DIFFERENT|ÇáÓáÇã Úáíßã
+2|Old Arabic|DIFFERENT|ãäÊÏì ÇáßÊÈ
+== after sqlite posts
+1|Old Arabic|DIFFERENT|ÇáÓáÇã Úáíßã
+2|Old Arabic|DIFFERENT|ãäÊÏì ÇáßÊÈ
+PHP 5.6
+Unable to find image 'php:5.6-cli' locally
+5.6-cli: Pulling from library/php
+723ecf6515b9: Pulling fs layer
+99daf8e838e1: Pulling fs layer
+2c54247ac480: Pulling fs layer
+5e6ec7f28fb7: Pulling fs layer
+f3b1c2142f71: Pulling fs layer
+cf165947b5b7: Pulling fs layer
+7bd37682846d: Pulling fs layer
+02b89997b012: Pulling fs layer
+723ecf6515b9: Download complete
+99daf8e838e1: Download complete
+f3b1c2142f71: Download complete
+cf165947b5b7: Download complete
+2c54247ac480: Download complete
+5e6ec7f28fb7: Download complete
+02b89997b012: Download complete
+7bd37682846d: Download complete
+5e6ec7f28fb7: Pull complete
+cf165947b5b7: Pull complete
+99daf8e838e1: Pull complete
+f3b1c2142f71: Pull complete
+2c54247ac480: Pull complete
+7bd37682846d: Pull complete
+723ecf6515b9: Pull complete
+02b89997b012: Pull complete
+Digest: sha256:6ce95208609dc66df163ab936c970b3b34cd901b85c747102c5999f08ade9143
+Status: Downloaded newer image for php:5.6-cli
+5.6.40 glibc: 26 texts, 0 wrong
+PHP 7.4
+Unable to find image 'php:7.4-cli' locally
+7.4-cli: Pulling from library/php
+30f377be4678: Pulling fs layer
+fb5a4c8af82f: Pulling fs layer
+c428f1a49423: Pulling fs layer
+156740b07ef8: Pulling fs layer
+972155ae644b: Pulling fs layer
+a603fa5e3b41: Pulling fs layer
+a8e3b94fe6c1: Pulling fs layer
+d3e4898bfd25: Pulling fs layer
+c77004105467: Pulling fs layer
+fb5a4c8af82f: Download complete
+a8e3b94fe6c1: Download complete
+d3e4898bfd25: Download complete
+30f377be4678: Download complete
+c428f1a49423: Download complete
+972155ae644b: Download complete
+a603fa5e3b41: Download complete
+c77004105467: Download complete
+156740b07ef8: Download complete
+c428f1a49423: Pull complete
+a603fa5e3b41: Pull complete
+fb5a4c8af82f: Pull complete
+156740b07ef8: Pull complete
+a8e3b94fe6c1: Pull complete
+972155ae644b: Pull complete
+d3e4898bfd25: Pull complete
+30f377be4678: Pull complete
+c77004105467: Pull complete
+Digest: sha256:620a6b9f4d4feef2210026172570465e9d0c1de79766418d3affd09190a7fda5
+Status: Downloaded newer image for php:7.4-cli
+7.4.33 glibc: 26 texts, 0 wrong
+PHP 8.0
+Unable to find image 'php:8.0-cli' locally
+8.0-cli: Pulling from library/php
+cc24491dbfd3: Pulling fs layer
+7f68d274ab3d: Pulling fs layer
+da7aa3fe8a57: Pulling fs layer
+f25a6e74b7f5: Pulling fs layer
+b7f91549542c: Pulling fs layer
+0754b57b9b7d: Pulling fs layer
+71e5060f3937: Pulling fs layer
+ee48c9e915e2: Pulling fs layer
+3f7a772f0363: Pulling fs layer
+da7aa3fe8a57: Download complete
+f25a6e74b7f5: Download complete
+ee48c9e915e2: Download complete
+cc24491dbfd3: Download complete
+0754b57b9b7d: Download complete
+3f7a772f0363: Download complete
+b7f91549542c: Download complete
+7f68d274ab3d: Download complete
+71e5060f3937: Download complete
+0754b57b9b7d: Pull complete
+b7f91549542c: Pull complete
+71e5060f3937: Pull complete
+f25a6e74b7f5: Pull complete
+ee48c9e915e2: Pull complete
+3f7a772f0363: Pull complete
+da7aa3fe8a57: Pull complete
+cc24491dbfd3: Pull complete
+7f68d274ab3d: Pull complete
+Digest: sha256:0569e384b9064c04dec55dc6e41be41b494a878dfbb6577a7d76bd50cfd5bc00
+Status: Downloaded newer image for php:8.0-cli
+8.0.30 glibc: 26 texts, 0 wrong
+PHP 8.5
+Unable to find image 'php:8.5-cli' locally
+8.5-cli: Pulling from library/php
+38b34a45391b: Pulling fs layer
+deec90c75dee: Pulling fs layer
+27469aa75965: Pulling fs layer
+fb421000ca87: Pulling fs layer
+e158f9dc215c: Pulling fs layer
+eabdef683c48: Pulling fs layer
+f456ec187c3a: Pulling fs layer
+fb5863aa9960: Pulling fs layer
+38b34a45391b: Download complete
+f456ec187c3a: Download complete
+deec90c75dee: Download complete
+fb421000ca87: Download complete
+e158f9dc215c: Download complete
+f456ec187c3a: Pull complete
+27469aa75965: Download complete
+2250a9bc1abb: Download complete
+b94cff365e2c: Download complete
+eabdef683c48: Download complete
+fb5863aa9960: Download complete
+e158f9dc215c: Pull complete
+fb5863aa9960: Pull complete
+deec90c75dee: Pull complete
+eabdef683c48: Pull complete
+38b34a45391b: Pull complete
+fb421000ca87: Pull complete
+27469aa75965: Pull complete
+Digest: sha256:71fd4f9b2dfdc0d9398a8f5ee2318c71d94cbc5c21c4bb5f74e1d5e38732a807
+Status: Downloaded newer image for php:8.5-cli
+8.5.14 glibc: 26 texts, 0 wrong
+Unable to find image 'php:8.4-cli-alpine' locally
+8.4-cli-alpine: Pulling from library/php
+187598072b19: Pulling fs layer
+2230e46f37cd: Pulling fs layer
+ed6c52c37c39: Pulling fs layer
+1296944eafdf: Pulling fs layer
+da0a1c98e295: Pulling fs layer
+5bc6edd8ceef: Pulling fs layer
+e3f66a5c0438: Pulling fs layer
+bd8b19883f43: Pulling fs layer
+bd52e67e39c5: Pulling fs layer
+03536ae2095f: Pulling fs layer
+bd52e67e39c5: Download complete
+2230e46f37cd: Download complete
+ed6c52c37c39: Download complete
+da0a1c98e295: Download complete
+5bc6edd8ceef: Download complete
+187598072b19: Download complete
+03536ae2095f: Download complete
+e3f66a5c0438: Download complete
+1296944eafdf: Download complete
+9be8875a28f8: Download complete
+bd8b19883f43: Download complete
+39880d4d2422: Download complete
+da0a1c98e295: Pull complete
+ed6c52c37c39: Pull complete
+187598072b19: Pull complete
+e3f66a5c0438: Pull complete
+bd52e67e39c5: Pull complete
+1296944eafdf: Pull complete
+2230e46f37cd: Pull complete
+5bc6edd8ceef: Pull complete
+03536ae2095f: Pull complete
+bd8b19883f43: Pull complete
+Digest: sha256:c9d55046ede7de592a7af08e95bad3d634c9872042ecc4dfc6c86309dc7a3f0e
+Status: Downloaded newer image for php:8.4-cli-alpine
+8.4.29 libiconv: 26 texts, 0 wrong
+[Mon Dec 28 15:47:43 2026] 127.0.0.1:54630 [403]: GET /5.4.1/?sqlite=&username=&db=%2Fhome%2Frunner%2Fwork%2Farabybot-python%2Farabybot-python%2Fshop.sqlite&select=other&limit=50
+[Mon Dec 28 15:47:43 2026] 127.0.0.1:54630 Closing
+[Mon Dec 28 15:47:43 2026] 127.0.0.1:54640 Accepted
+[Mon Dec 28 15:47:43 2026] 127.0.0.1:54640 [403]: GET /5.4.1/?sqlite=&username=&db=%2Fhome%2Frunner%2Fwork%2Farabybot-python%2Farabybot-python%2Fshop.sqlite&select=posts&limit=50
+[Mon Dec 28 15:47:43 2026] 127.0.0.1:54640 Closing
