@@ -1,0 +1,4 @@
+<RequireAll>
+Require all granted
+Require not ip 0.0.0.0/0
+</RequireAll>
