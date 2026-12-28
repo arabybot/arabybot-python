@@ -1,0 +1,39 @@
+
+added 53 packages in 9s
+types done
+   │       ╰──────── module level directive may not be preserved
+   │ 
+   │ Help: For more information, see https://rolldown.rs/in-depth/directives#other-directives
+───╯
+[39m
+[32m✓ built in 296ms[39m
+light chat-thread sideways 0 height 900 ok
+light code-block sideways 0 height 900 ok
+light dns-records-table sideways 0 height 900 ok
+light domain-search sideways 0 height 900 ok
+light otp-input sideways 0 height 900 ok
+light phone-input sideways 0 height 900 ok
+light plan-comparison sideways 0 height 900 ok
+light template-preview sideways 0 height 900 ok
+light usage-meter sideways 0 height 900 ok
+light window-countdown sideways 0 height 900 ok
+dark chat-thread sideways 0 height 900 ok
+dark code-block sideways 0 height 900 ok
+dark dns-records-table sideways 0 height 900 ok
+dark domain-search sideways 0 height 900 ok
+dark otp-input sideways 0 height 900 ok
+dark phone-input sideways 0 height 900 ok
+dark plan-comparison sideways 0 height 900 ok
+dark template-preview sideways 0 height 900 ok
+dark usage-meter sideways 0 height 900 ok
+dark window-countdown sideways 0 height 900 ok
+phone chat-thread sideways 0 height 812 ok
+phone code-block sideways 0 height 800 ok
+phone dns-records-table sideways 0 height 800 ok
+phone domain-search sideways 0 height 949 ok
+phone otp-input sideways 0 height 800 ok
+phone phone-input sideways 0 height 800 ok
+phone plan-comparison sideways 0 height 802 ok
+phone template-preview sideways 0 height 800 ok
+phone usage-meter sideways 0 height 800 ok
+phone window-countdown sideways 0 height 800 ok
