@@ -1,0 +1,34 @@
+docker.io/library/httpd:2.4
+docker.io/curlimages/curl:latest
+docker: Error response from daemon: Invalid container name (w), only [a-zA-Z0-9][a-zA-Z0-9_.-] are allowed
+
+Run 'docker run --help' for more information
+error: no such object: w
+web server at 
+inet 172.17.0.2
+apache low/index.html 000
+apache low/admin-ajax.php 000
+apache high/index.html 000
+apache high/admin-ajax.php 000
+apache low2/index.html 000
+apache low2/admin-ajax.php 000
+apache high2/index.html 000
+apache high2/admin-ajax.php 000
+apache low3/index.html 000
+apache low3/admin-ajax.php 000
+apache high3/index.html 000
+apache high3/admin-ajax.php 000
+apache a1/index.html 000
+apache a1/admin-ajax.php 000
+apache a3/index.html 000
+apache a3/admin-ajax.php 000
+apache a5/index.html 000
+apache a5/admin-ajax.php 000
+apache a6/index.html 000
+apache a6/admin-ajax.php 000
+apache c1/index.html 000
+apache c1/admin-ajax.php 000
+apache c2/index.html 000
+apache c2/admin-ajax.php 000
+Error response from daemon: No such container: w
+Error response from daemon: No such container: w
