@@ -1,0 +1,377 @@
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+PHP 8.5.4 (cli) (built: Dec  6 2026 23:31:12) (NTS)
+[PHP Modules] amqp apcu bcmath bz2 calendar Core ctype curl date dba dom enchant exif FFI fileinfo filter ftp gd gettext gmp hash iconv igbinary imagick intl json ldap lexbor libxml mbstring memcache memcached mongodb msgpack mysqli mysqlnd odbc openssl pcntl pcre PDO pdo_dblib PDO_Firebird pdo_mysql PDO_ODBC pdo_pgsql pdo_sqlite pgsql Phar posix pspell random readline redis Reflection session shmop SimpleXML snmp soap sockets sodium SPL sqlite3 standard sysvmsg sysvsem sysvshm tidy tokenizer uri xdebug xml xmlreader xmlwriter xsl yaml Zend OPcache zip zlib zmq  [Zend Modules] Xdebug Zend OPcache  found 0 vulnerabilities
+Chrome Headless Shell 161.0.8219.4 (playwright chromium-headless-shell v1260) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1260
+-rw-r--r-- 1 runner runner 595805 Dec 28 15:51 www/6.3.4/index.php
+-rw-r--r-- 1 runner runner 507471 Dec 28 15:51 www/5.4.1/index.php
+NOTICE:  table "customers" does not exist, skipping
+NOTICE:  table "other" does not exist, skipping
+NOTICE:  table "posts" does not exist, skipping
+NOTICE:  table "clients" does not exist, skipping
+#### 6.3.4 maria Database: shop - 127.0.0.1:3307 - Adminer 
+-- customers ["سارة","José","Příliš žluťoučký kůň","Привет, мир","Καλημέρα","你好，世界","مرحبا","هذا نص طويل هذا نص طويل هذا نص طويل هذا ","سارة سارة","سارة سارة","a:1:{s:4:\"name\";s:16:\"سارة\";}","a:1:{s:4:\"name\";s:16:\"سارة\";}","سطر أول\nسطر ثان","10 000 €","فاتورة رقم ١٥ لِحُسام","L'été d'\"Ève\""]
+box [{"text":"name: 14 values on this page Show all rows to repair, Prepare the repair","links":[["Show all rows to repair","?server=127.0.0.1:3307&username=root&db=shop&sql=SELECT+%60name%60%2C+CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+AS+fixed%0AFROM+%60customers%60%0AWHERE+CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+USING+utf8mb4%29+AS+BINARY%29+USING+latin1%29+USING+utf8mb4%29+AS+BINARY%29+%3D+CAST%28CONVERT%28%60name%60+USING+utf8mb4%29+AS+BINARY%29%0A%09AND+CHAR_LENGTH%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29%29+%3C+CHAR_LENGTH%28%60name%60%29%0A%09AND+%60name%60+NOT+LIKE+%27%25s%3A%25%3A%22%25%27%0ALIMIT+100%3B"],["Prepare the repair","?server=127.0.0.1:3307&username=root&db=shop&sql=--+Back+up+the+table+first.%0ASET
+look 18 rows []
+-- Back up the table first.
+SET SESSION sql_mode = '';
+UPDATE `customers`
+SET `name` = CONVERT(CAST(CONVERT(`name` USING latin1) AS BINARY) USING utf8mb4)
+WHERE CAST(CONVERT(CONVERT(CAST(CONVERT(CONVERT(CAST(CONVERT(`name` USING latin1) AS BINARY) USING utf8mb4) USING utf8mb4) AS BINARY) USING latin1) USING utf8mb4) AS BINARY) = CAST(CONVERT(`name` USING utf8mb4) AS BINARY)
+	AND CHAR_LENGTH(CONVERT(CAST(CONVERT(`name` USING latin1) AS BINARY) USING utf8mb4)) < CHAR_LENGTH(`name`)
+	AND `name` NOT LIKE '%s:%:"%';
+repair ["Query executed OK, 0 rows affected. (0.000 s) Edit","Query executed OK, 12 rows affected. (0.002 s) Edit, Warnings"]
+box [{"text":"name: 3 values on this page Show all rows to repair, Prepare the repair\n","links":[["Show all rows to repair","?server=127.0.0.1:3307&username=root&db=shop&sql=SELECT+%60name%60%2C+CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+AS+fixed%0AFROM+%60customers%60%0AWHERE+CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+USING+utf8mb4%29+AS+BINARY%29+USING+latin1%29+USING+utf8mb4%29+AS+BINARY%29+%3D+CAST%28CONVERT%28%60name%60+USING+utf8mb4%29+AS+BINARY%29%0A%09AND+CHAR_LENGTH%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29%29+%3C+CHAR_LENGTH%28%60name%60%29%0A%09AND+%60name%60+NOT+LIKE+%27%25s%3A%25%3A%22%25%27%0ALIMIT+100%3B"],["Prepare the repair","?server=127.0.0.1:3307&username=root&db=shop&sql=--+Back+up+the+table+first.%0ASE
+look 19 rows []
+repair ["Query executed OK, 0 rows affected. (0.000 s) Edit","Query executed OK, 1 row affected. (0.001 s) Edit, Warnings"]
+box [{"text":"name: 2 values on this page Show all rows to repair, Prepare the repair\n","links":[["Show all rows to repair","?server=127.0.0.1:3307&username=root&db=shop&sql=SELECT+%60name%60%2C+CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+AS+fixed%0AFROM+%60customers%60%0AWHERE+CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+USING+utf8mb4%29+AS+BINARY%29+USING+latin1%29+USING+utf8mb4%29+AS+BINARY%29+%3D+CAST%28CONVERT%28%60name%60+USING+utf8mb4%29+AS+BINARY%29%0A%09AND+CHAR_LENGTH%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29%29+%3C+CHAR_LENGTH%28%60name%60%29%0A%09AND+%60name%60+NOT+LIKE+%27%25s%3A%25%3A%22%25%27%0ALIMIT+100%3B"],["Prepare the repair","?server=127.0.0.1:3307&username=root&db=shop&sql=--+Back+up+the+table+first.%0ASE
+look 19 rows ["No rows."]
+repair ["Query executed OK, 0 rows affected. (0.000 s) Edit","Query executed OK, 0 rows affected. (0.001 s) Edit, Warnings"]
+-- other ["السلام عليكم يا سيدتي","Dobrý den, přátelé","Добрый день"]
+box [{"text":"name: 3 values on this page Prepare the repair of this page\n","links":[["Prepare the repair of this page","?server=127.0.0.1:3307&username=root&db=shop&sql=--+Back+up+the+table+first.%0AUPDATE+%60other%60+SET+%60name%60+%3D+%27%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85+%D9%8A%D8%A7+%D8%B3%D9%8A%D8%AF%D8%AA%D9%8A%27+WHERE+%60id%60+%3D+%271%27+AND+%60name%60+%3D+%27%D8%B7%C2%A7%D8%B8%E2%80%9E%D8%B7%C2%B3%D8%B8%E2%80%9E%D8%B7%C2%A7%D8%B8%E2%80%A6+%D8%B7%C2%B9%D8%B8%E2%80%9E%D8%B8%D9%B9%D8%B8%C6%92%D8%B8%E2%80%A6+%D8%B8%D9%B9%D8%B7%C2%A7+%D8%B7%C2%B3%D8%B8%D9%B9%D8%B7%C2%AF%D8%B7%DA%BE%D8%B8%D9%B9%27%3B%0AUPDATE+%60other%60+SET+%60name%60+%3D+%27Dobr%C3%BD+den%2C+p%C5%99%C3%A1tel%C3%A9%27+WHERE+%60id%60+%3D+%272%27+AND+%60name%60+%3D+%27Dobr%C4%82%CB%9D+den%2C+p%C4%B9%E2%84%A2%C4%82%CB%87tel%C4%82%C2%A9%27%3B%0AUPDATE+%60other%60+SET+%60name%60+%3D+%27%D0%
+-- Back up the table first.
+UPDATE `other` SET `name` = 'السلام عليكم يا سيدتي' WHERE `id` = '1' AND `name` = 'ط§ظ„ط³ظ„ط§ظ… ط¹ظ„ظٹظƒظ… ظٹط§ ط³ظٹط¯طھظٹ';
+UPDATE `other` SET `name` = 'Dobrý den, přátelé' WHERE `id` = '2' AND `name` = 'DobrĂ˝ den, pĹ™ĂˇtelĂ©';
+UPDATE `other` SET `name` = 'Добрый день' WHERE `id` = '3' AND `name` = 'Р”РѕР±СЂС‹Р№ РґРµРЅСЊ';
+
+repair ["Query executed OK, 1 row affected. (0.001 s) Edit","Query executed OK, 1 row affected. (0.000 s) Edit","Query executed OK, 1 row affected. (0.001 s) Edit"]
+box null
+-- posts []
+box null
+-- labelled ["سارة"]
+box [{"text":"name: 1 value on this page The column is not in UTF-8. Correct its character set, not the rows.\n","links":[["The column is not in UTF-8. Correct its character set, not the rows.","https://arabyhost.com/en/guides/repair-garbled-text-mariadb/"]]}]
+-- clients ["سارة محمود","القاهرة","José Muñoz","Málaga","Jiří Dvořák","Plzeň","Наталья Орлова","Казань"]
+box [{"text":"name: 4 values on this page Show all rows to repair, Prepare the repair","links":[["Show all rows to repair","?server=127.0.0.1:3307&username=root&db=shop&sql=SELECT+%60name%60%2C+CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+AS+fixed%0AFROM+%60clients%60%0AWHERE+CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+USING+utf8mb4%29+AS+BINARY%29+USING+latin1%29+USING+utf8mb4%29+AS+BINARY%29+%3D+CAST%28CONVERT%28%60name%60+USING+utf8mb4%29+AS+BINARY%29%0A%09AND+CHAR_LENGTH%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29%29+%3C+CHAR_LENGTH%28%60name%60%29%0A%09AND+%60name%60+NOT+LIKE+%27%25s%3A%25%3A%22%25%27%0ALIMIT+100%3B"],["Prepare the repair","?server=127.0.0.1:3307&username=root&db=shop&sql=--+Back+up+the+table+first.%0ASET+SE
+look 7 rows []
+-- Back up the table first.
+SET SESSION sql_mode = '';
+UPDATE `clients`
+SET `name` = CONVERT(CAST(CONVERT(`name` USING latin1) AS BINARY) USING utf8mb4)
+WHERE CAST(CONVERT(CONVERT(CAST(CONVERT(CONVERT(CAST(CONVERT(`name` USING latin1) AS BINARY) USING utf8mb4) USING utf8mb4) AS BINARY) USING latin1) USING utf8mb4) AS BINARY) = CAST(CONVERT(`name` USING utf8mb4) AS BINARY)
+	AND CHAR_LENGTH(CONVERT(CAST(CONVERT(`name` USING latin1) AS BINARY) USING utf8mb4)) < CHAR_LENGTH(`name`)
+	AND `name` NOT LIKE '%s:%:"%';
+repair ["Query executed OK, 0 rows affected. (0.000 s) Edit","Query executed OK, 4 rows affected. (0.001 s) Edit, Warnings"]
+box [{"text":"city: 4 values on this page Show all rows to repair, Prepare the repair\n","links":[["Show all rows to repair","?server=127.0.0.1:3307&username=root&db=shop&sql=SELECT+%60city%60%2C+CONVERT%28CAST%28CONVERT%28%60city%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+AS+fixed%0AFROM+%60clients%60%0AWHERE+CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28%60city%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+USING+utf8mb4%29+AS+BINARY%29+USING+latin1%29+USING+utf8mb4%29+AS+BINARY%29+%3D+CAST%28CONVERT%28%60city%60+USING+utf8mb4%29+AS+BINARY%29%0A%09AND+CHAR_LENGTH%28CONVERT%28CAST%28CONVERT%28%60city%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29%29+%3C+CHAR_LENGTH%28%60city%60%29%0A%09AND+%60city%60+NOT+LIKE+%27%25s%3A%25%3A%22%25%27%0ALIMIT+100%3B"],["Prepare the repair","?server=127.0.0.1:3307&username=root&db=shop&sql=--+Back+up+the+table+first.%0ASET+
+errors []
+#### 6.3.4 mysql Database: shop - 127.0.0.1:3308 - Adminer 
+-- customers ["سارة","José","Příliš žluťoučký kůň","Привет, мир","Καλημέρα","你好，世界","مرحبا","هذا نص طويل هذا نص طويل هذا نص طويل هذا ","سارة سارة","سارة سارة","a:1:{s:4:\"name\";s:16:\"سارة\";}","a:1:{s:4:\"name\";s:16:\"سارة\";}","سطر أول\nسطر ثان","10 000 €","فاتورة رقم ١٥ لِحُسام","L'été d'\"Ève\""]
+box [{"text":"name: 14 values on this page Show all rows to repair, Prepare the repair","links":[["Show all rows to repair","?server=127.0.0.1:3308&username=root&db=shop&sql=SELECT+%60name%60%2C+CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+AS+fixed%0AFROM+%60customers%60%0AWHERE+CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+USING+utf8mb4%29+AS+BINARY%29+USING+latin1%29+USING+utf8mb4%29+AS+BINARY%29+%3D+CAST%28CONVERT%28%60name%60+USING+utf8mb4%29+AS+BINARY%29%0A%09AND+CHAR_LENGTH%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29%29+%3C+CHAR_LENGTH%28%60name%60%29%0A%09AND+%60name%60+NOT+LIKE+%27%25s%3A%25%3A%22%25%27%0ALIMIT+100%3B"],["Prepare the repair","?server=127.0.0.1:3308&username=root&db=shop&sql=--+Back+up+the+table+first.%0ASET
+look 16 rows []
+-- Back up the table first.
+SET SESSION sql_mode = '';
+UPDATE `customers`
+SET `name` = CONVERT(CAST(CONVERT(`name` USING latin1) AS BINARY) USING utf8mb4)
+WHERE CAST(CONVERT(CONVERT(CAST(CONVERT(CONVERT(CAST(CONVERT(`name` USING latin1) AS BINARY) USING utf8mb4) USING utf8mb4) AS BINARY) USING latin1) USING utf8mb4) AS BINARY) = CAST(CONVERT(`name` USING utf8mb4) AS BINARY)
+	AND CHAR_LENGTH(CONVERT(CAST(CONVERT(`name` USING latin1) AS BINARY) USING utf8mb4)) < CHAR_LENGTH(`name`)
+	AND `name` NOT LIKE '%s:%:"%';
+repair ["Query executed OK, 0 rows affected. (0.000 s) Edit","Query executed OK, 12 rows affected. (0.003 s) Edit, Warnings"]
+box [{"text":"name: 3 values on this page Show all rows to repair, Prepare the repair\n","links":[["Show all rows to repair","?server=127.0.0.1:3308&username=root&db=shop&sql=SELECT+%60name%60%2C+CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+AS+fixed%0AFROM+%60customers%60%0AWHERE+CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+USING+utf8mb4%29+AS+BINARY%29+USING+latin1%29+USING+utf8mb4%29+AS+BINARY%29+%3D+CAST%28CONVERT%28%60name%60+USING+utf8mb4%29+AS+BINARY%29%0A%09AND+CHAR_LENGTH%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29%29+%3C+CHAR_LENGTH%28%60name%60%29%0A%09AND+%60name%60+NOT+LIKE+%27%25s%3A%25%3A%22%25%27%0ALIMIT+100%3B"],["Prepare the repair","?server=127.0.0.1:3308&username=root&db=shop&sql=--+Back+up+the+table+first.%0ASE
+look 9 rows []
+repair ["Query executed OK, 0 rows affected. (0.000 s) Edit","Query executed OK, 1 row affected. (0.002 s) Edit, Warnings"]
+box [{"text":"name: 2 values on this page Show all rows to repair, Prepare the repair\n","links":[["Show all rows to repair","?server=127.0.0.1:3308&username=root&db=shop&sql=SELECT+%60name%60%2C+CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+AS+fixed%0AFROM+%60customers%60%0AWHERE+CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+USING+utf8mb4%29+AS+BINARY%29+USING+latin1%29+USING+utf8mb4%29+AS+BINARY%29+%3D+CAST%28CONVERT%28%60name%60+USING+utf8mb4%29+AS+BINARY%29%0A%09AND+CHAR_LENGTH%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29%29+%3C+CHAR_LENGTH%28%60name%60%29%0A%09AND+%60name%60+NOT+LIKE+%27%25s%3A%25%3A%22%25%27%0ALIMIT+100%3B"],["Prepare the repair","?server=127.0.0.1:3308&username=root&db=shop&sql=--+Back+up+the+table+first.%0ASE
+look 8 rows ["No rows."]
+repair ["Query executed OK, 0 rows affected. (0.000 s) Edit","Query executed OK, 0 rows affected. (0.001 s) Edit, Warnings"]
+-- other ["السلام عليكم يا سيدتي","Dobrý den, přátelé","Добрый день"]
+box [{"text":"name: 3 values on this page Prepare the repair of this page\n","links":[["Prepare the repair of this page","?server=127.0.0.1:3308&username=root&db=shop&sql=--+Back+up+the+table+first.%0AUPDATE+%60other%60+SET+%60name%60+%3D+%27%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85+%D9%8A%D8%A7+%D8%B3%D9%8A%D8%AF%D8%AA%D9%8A%27+WHERE+%60id%60+%3D+%271%27+AND+%60name%60+%3D+%27%D8%B7%C2%A7%D8%B8%E2%80%9E%D8%B7%C2%B3%D8%B8%E2%80%9E%D8%B7%C2%A7%D8%B8%E2%80%A6+%D8%B7%C2%B9%D8%B8%E2%80%9E%D8%B8%D9%B9%D8%B8%C6%92%D8%B8%E2%80%A6+%D8%B8%D9%B9%D8%B7%C2%A7+%D8%B7%C2%B3%D8%B8%D9%B9%D8%B7%C2%AF%D8%B7%DA%BE%D8%B8%D9%B9%27%3B%0AUPDATE+%60other%60+SET+%60name%60+%3D+%27Dobr%C3%BD+den%2C+p%C5%99%C3%A1tel%C3%A9%27+WHERE+%60id%60+%3D+%272%27+AND+%60name%60+%3D+%27Dobr%C4%82%CB%9D+den%2C+p%C4%B9%E2%84%A2%C4%82%CB%87tel%C4%82%C2%A9%27%3B%0AUPDATE+%60other%60+SET+%60name%60+%3D+%27%D0%
+-- Back up the table first.
+UPDATE `other` SET `name` = 'السلام عليكم يا سيدتي' WHERE `id` = '1' AND `name` = 'ط§ظ„ط³ظ„ط§ظ… ط¹ظ„ظٹظƒظ… ظٹط§ ط³ظٹط¯طھظٹ';
+UPDATE `other` SET `name` = 'Dobrý den, přátelé' WHERE `id` = '2' AND `name` = 'DobrĂ˝ den, pĹ™ĂˇtelĂ©';
+UPDATE `other` SET `name` = 'Добрый день' WHERE `id` = '3' AND `name` = 'Р”РѕР±СЂС‹Р№ РґРµРЅСЊ';
+
+repair ["Query executed OK, 1 row affected. (0.001 s) Edit","Query executed OK, 1 row affected. (0.003 s) Edit","Query executed OK, 1 row affected. (0.001 s) Edit"]
+box null
+-- posts []
+box null
+-- labelled ["سارة"]
+box [{"text":"name: 1 value on this page The column is not in UTF-8. Correct its character set, not the rows.\n","links":[["The column is not in UTF-8. Correct its character set, not the rows.","https://arabyhost.com/en/guides/repair-garbled-text-mariadb/"]]}]
+-- clients ["سارة محمود","القاهرة","José Muñoz","Málaga","Jiří Dvořák","Plzeň","Наталья Орлова","Казань"]
+box [{"text":"name: 4 values on this page Show all rows to repair, Prepare the repair","links":[["Show all rows to repair","?server=127.0.0.1:3308&username=root&db=shop&sql=SELECT+%60name%60%2C+CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+AS+fixed%0AFROM+%60clients%60%0AWHERE+CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+USING+utf8mb4%29+AS+BINARY%29+USING+latin1%29+USING+utf8mb4%29+AS+BINARY%29+%3D+CAST%28CONVERT%28%60name%60+USING+utf8mb4%29+AS+BINARY%29%0A%09AND+CHAR_LENGTH%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29%29+%3C+CHAR_LENGTH%28%60name%60%29%0A%09AND+%60name%60+NOT+LIKE+%27%25s%3A%25%3A%22%25%27%0ALIMIT+100%3B"],["Prepare the repair","?server=127.0.0.1:3308&username=root&db=shop&sql=--+Back+up+the+table+first.%0ASET+SE
+look 6 rows []
+-- Back up the table first.
+SET SESSION sql_mode = '';
+UPDATE `clients`
+SET `name` = CONVERT(CAST(CONVERT(`name` USING latin1) AS BINARY) USING utf8mb4)
+WHERE CAST(CONVERT(CONVERT(CAST(CONVERT(CONVERT(CAST(CONVERT(`name` USING latin1) AS BINARY) USING utf8mb4) USING utf8mb4) AS BINARY) USING latin1) USING utf8mb4) AS BINARY) = CAST(CONVERT(`name` USING utf8mb4) AS BINARY)
+	AND CHAR_LENGTH(CONVERT(CAST(CONVERT(`name` USING latin1) AS BINARY) USING utf8mb4)) < CHAR_LENGTH(`name`)
+	AND `name` NOT LIKE '%s:%:"%';
+repair ["Query executed OK, 0 rows affected. (0.000 s) Edit","Query executed OK, 4 rows affected. (0.001 s) Edit, Warnings"]
+box [{"text":"city: 4 values on this page Show all rows to repair, Prepare the repair\n","links":[["Show all rows to repair","?server=127.0.0.1:3308&username=root&db=shop&sql=SELECT+%60city%60%2C+CONVERT%28CAST%28CONVERT%28%60city%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+AS+fixed%0AFROM+%60clients%60%0AWHERE+CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28%60city%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+USING+utf8mb4%29+AS+BINARY%29+USING+latin1%29+USING+utf8mb4%29+AS+BINARY%29+%3D+CAST%28CONVERT%28%60city%60+USING+utf8mb4%29+AS+BINARY%29%0A%09AND+CHAR_LENGTH%28CONVERT%28CAST%28CONVERT%28%60city%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29%29+%3C+CHAR_LENGTH%28%60city%60%29%0A%09AND+%60city%60+NOT+LIKE+%27%25s%3A%25%3A%22%25%27%0ALIMIT+100%3B"],["Prepare the repair","?server=127.0.0.1:3308&username=root&db=shop&sql=--+Back+up+the+table+first.%0ASET+
+errors []
+#### 6.3.4 pg Schema: public - 127.0.0.1:5433 - Adminer 
+-- customers ["سارة","José","Příliš žluťoučký kůň","Привет, мир","Καλημέρα","你好，世界","مرحبا","هذا نص طويل هذا نص طويل هذا نص طويل هذا ","سارة سارة","a:1:{s:4:\"name\";s:16:\"سارة\";}","a:1:{s:4:\"name\";s:16:\"سارة\";}","سطر أول\nسطر ثان","10 000 €","فاتورة رقم ١٥ لِحُسام","L'été d'\"Ève\""]
+box [{"text":"name: 14 values on this page Prepare the repair of this page:\n","links":[],"area":2300},{"text":"want: 1 value on this page","links":[],"area":2300}]
+-- other ["السلام عليكم يا سيدتي","Dobrý den, přátelé","Добрый день"]
+box [{"text":"name: 3 values on this page Prepare the repair of this page\n","links":[["Prepare the repair of this page","?pgsql=127.0.0.1:5433&username=postgres&db=shop&ns=public&sql=--+Back+up+the+table+first.%0AUPDATE+%22other%22+SET+%22name%22+%3D+%27%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85+%D9%8A%D8%A7+%D8%B3%D9%8A%D8%AF%D8%AA%D9%8A%27+WHERE+%22id%22+%3D+%271%27+AND+%22name%22+%3D+%27%D8%B7%C2%A7%D8%B8%E2%80%9E%D8%B7%C2%B3%D8%B8%E2%80%9E%D8%B7%C2%A7%D8%B8%E2%80%A6+%D8%B7%C2%B9%D8%B8%E2%80%9E%D8%B8%D9%B9%D8%B8%C6%92%D8%B8%E2%80%A6+%D8%B8%D9%B9%D8%B7%C2%A7+%D8%B7%C2%B3%D8%B8%D9%B9%D8%B7%C2%AF%D8%B7%DA%BE%D8%B8%D9%B9%27%3B%0AUPDATE+%22other%22+SET+%22name%22+%3D+%27Dobr%C3%BD+den%2C+p%C5%99%C3%A1tel%C3%A9%27+WHERE+%22id%22+%3D+%272%27+AND+%22name%22+%3D+%27Dobr%C4%82%CB%9D+den%2C+p%C4%B9%E2%84%A2%C4%82%CB%87tel%C4%82%C2%A9%27%3B%0AUPDATE+%22other%22+SET+%22name%2
+-- Back up the table first.
+UPDATE "other" SET "name" = 'السلام عليكم يا سيدتي' WHERE "id" = '1' AND "name" = 'ط§ظ„ط³ظ„ط§ظ… ط¹ظ„ظٹظƒظ… ظٹط§ ط³ظٹط¯طھظٹ';
+UPDATE "other" SET "name" = 'Dobrý den, přátelé' WHERE "id" = '2' AND "name" = 'DobrĂ˝ den, pĹ™ĂˇtelĂ©';
+UPDATE "other" SET "name" = 'Добрый день' WHERE "id" = '3' AND "name" = 'Р”РѕР±СЂС‹Р№ РґРµРЅСЊ';
+
+repair ["Query executed OK, 1 row affected. (0.001 s) Edit","Query executed OK, 1 row affected. (0.001 s) Edit","Query executed OK, 1 row affected. (0.000 s) Edit"]
+box null
+-- posts []
+box null
+-- clients ["سارة محمود","القاهرة","José Muñoz","Málaga","Jiří Dvořák","Plzeň","Наталья Орлова","Казань"]
+box [{"text":"name: 4 values on this page Prepare the repair of this page","links":[["Prepare the repair of this page","?pgsql=127.0.0.1:5433&username=postgres&db=shop&ns=public&sql=--+Back+up+the+table+first.%0AUPDATE+%22clients%22+SET+%22name%22+%3D+%27%D8%B3%D8%A7%D8%B1%D8%A9+%D9%85%D8%AD%D9%85%D9%88%D8%AF%27+WHERE+%22id%22+%3D+%271%27+AND+%22name%22+%3D+%27%C3%98%C2%B3%C3%98%C2%A7%C3%98%C2%B1%C3%98%C2%A9+%C3%99%E2%80%A6%C3%98%C2%AD%C3%99%E2%80%A6%C3%99%CB%86%C3%98%C2%AF%27%3B%0AUPDATE+%22clients%22+SET+%22name%22+%3D+%27Jos%C3%A9+Mu%C3%B1oz%27+WHERE+%22id%22+%3D+%272%27+AND+%22name%22+%3D+%27Jos%C3%83%C2%A9+Mu%C3%83%C2%B1oz%27%3B%0AUPDATE+%22clients%22+SET+%22name%22+%3D+%27Ji%C5%99%C3%AD+Dvo%C5%99%C3%A1k%27+WHERE+%22id%22+%3D+%274%27+AND+%22name%22+%3D+%27Ji%C3%85%E2%84%A2%C3%83%C2%AD+Dvo%C3%85%E2%84%A2%C3%83%C2%A1k%27%3B%0AUPDATE+%22clients%22+SET+%22name%22+%3D+%27%D0%9D%D0%B0%D1%82%D
+-- Back up the table first.
+UPDATE "clients" SET "name" = 'سارة محمود' WHERE "id" = '1' AND "name" = 'Ø³Ø§Ø±Ø© Ù…Ø­Ù…ÙˆØ¯';
+UPDATE "clients" SET "name" = 'José Muñoz' WHERE "id" = '2' AND "name" = 'JosÃ© MuÃ±oz';
+UPDATE "clients" SET "name" = 'Jiří Dvořák' WHERE "id" = '4' AND "name" = 'JiÅ™Ã­ DvoÅ™Ã¡k';
+UPDATE "clients" SET "name" = 'Наталья Орлова' WHERE "id" = '5' AND "name" = 'ÐÐ°Ñ‚Ð°Ð»ÑŒÑ ÐžÑ€Ð»Ð¾Ð²Ð°';
+
+repair ["Query executed OK, 1 row affected. (0.001 s) Edit","Query executed OK, 1 row affected. (0.000 s) Edit","Query executed OK, 1 row affected. (0.000 s) Edit","Query executed OK, 1 row affected. (0.000 s) Edit"]
+box [{"text":"city: 4 values on this page Prepare the repair of this page\n","links":[["Prepare the repair of this page","?pgsql=127.0.0.1:5433&username=postgres&db=shop&ns=public&sql=--+Back+up+the+table+first.%0AUPDATE+%22clients%22+SET+%22city%22+%3D+%27%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%27+WHERE+%22id%22+%3D+%271%27+AND+%22city%22+%3D+%27%C3%98%C2%A7%C3%99%E2%80%9E%C3%99%E2%80%9A%C3%98%C2%A7%C3%99%E2%80%A1%C3%98%C2%B1%C3%98%C2%A9%27%3B%0AUPDATE+%22clients%22+SET+%22city%22+%3D+%27M%C3%A1laga%27+WHERE+%22id%22+%3D+%272%27+AND+%22city%22+%3D+%27M%C3%83%C2%A1laga%27%3B%0AUPDATE+%22clients%22+SET+%22city%22+%3D+%27Plze%C5%88%27+WHERE+%22id%22+%3D+%274%27+AND+%22city%22+%3D+%27Plze%C3%85%CB%86%27%3B%0AUPDATE+%22clients%22+SET+%22city%22+%3D+%27%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C%27+WHERE+%22id%22+%3D+%275%27+AND+%22city%22+%3D+%27%C3%90%C5%A1%C3%90%C2%B0%C3%90%C2%B7%C3%90%C2%B0%C3%90
+errors []
+#### 6.3.4 sqlite Database: /home/runner/work/arabybot-python/arabybot-python/shop.sqlite - Adminer 
+-- customers ["سارة","José","Příliš žluťoučký kůň","Привет, мир","Καλημέρα","你好，世界","مرحبا","هذا نص طويل هذا نص طويل هذا نص طويل هذا ","سارة سارة","a:1:{s:4:\"name\";s:16:\"سارة\";}","a:1:{s:4:\"name\";s:16:\"سارة\";}","سطر أول\nسطر ثان","10 000 €","فاتورة رقم ١٥ لِحُسام","L'été d'\"Ève\""]
+box [{"text":"name: 14 values on this page Prepare the repair of this page:\n","links":[],"area":2255},{"text":"want: 1 value on this page","links":[],"area":2255}]
+-- other ["السلام عليكم يا سيدتي","Dobrý den, přátelé","Добрый день"]
+box [{"text":"name: 3 values on this page Prepare the repair of this page\n","links":[["Prepare the repair of this page","?sqlite=&username=&db=/home/runner/work/arabybot-python/arabybot-python/shop.sqlite&sql=--+Back+up+the+table+first.%0AUPDATE+%22other%22+SET+%22name%22+%3D+%27%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85+%D9%8A%D8%A7+%D8%B3%D9%8A%D8%AF%D8%AA%D9%8A%27+WHERE+%22id%22+%3D+%271%27+AND+%22name%22+%3D+%27%D8%B7%C2%A7%D8%B8%E2%80%9E%D8%B7%C2%B3%D8%B8%E2%80%9E%D8%B7%C2%A7%D8%B8%E2%80%A6+%D8%B7%C2%B9%D8%B8%E2%80%9E%D8%B8%D9%B9%D8%B8%C6%92%D8%B8%E2%80%A6+%D8%B8%D9%B9%D8%B7%C2%A7+%D8%B7%C2%B3%D8%B8%D9%B9%D8%B7%C2%AF%D8%B7%DA%BE%D8%B8%D9%B9%27%3B%0AUPDATE+%22other%22+SET+%22name%22+%3D+%27Dobr%C3%BD+den%2C+p%C5%99%C3%A1tel%C3%A9%27+WHERE+%22id%22+%3D+%272%27+AND+%22name%22+%3D+%27Dobr%C4%82%CB%9D+den%2C+p%C4%B9%E2%84%A2%C4%82%CB%87tel%C4%82%C2%A9%27%3B%0AUPDATE
+-- Back up the table first.
+UPDATE "other" SET "name" = 'السلام عليكم يا سيدتي' WHERE "id" = '1' AND "name" = 'ط§ظ„ط³ظ„ط§ظ… ط¹ظ„ظٹظƒظ… ظٹط§ ط³ظٹط¯طھظٹ';
+UPDATE "other" SET "name" = 'Dobrý den, přátelé' WHERE "id" = '2' AND "name" = 'DobrĂ˝ den, pĹ™ĂˇtelĂ©';
+UPDATE "other" SET "name" = 'Добрый день' WHERE "id" = '3' AND "name" = 'Р”РѕР±СЂС‹Р№ РґРµРЅСЊ';
+
+repair ["Query executed OK, 1 row affected. (0.001 s) Edit","Query executed OK, 1 row affected. (0.001 s) Edit","Query executed OK, 1 row affected. (0.001 s) Edit"]
+box null
+-- posts []
+box null
+-- clients ["سارة محمود","القاهرة","José Muñoz","Málaga","Jiří Dvořák","Plzeň","Наталья Орлова","Казань"]
+box [{"text":"name: 4 values on this page Prepare the repair of this page","links":[["Prepare the repair of this page","?sqlite=&username=&db=/home/runner/work/arabybot-python/arabybot-python/shop.sqlite&sql=--+Back+up+the+table+first.%0AUPDATE+%22clients%22+SET+%22name%22+%3D+%27%D8%B3%D8%A7%D8%B1%D8%A9+%D9%85%D8%AD%D9%85%D9%88%D8%AF%27+WHERE+%22id%22+%3D+%271%27+AND+%22name%22+%3D+%27%C3%98%C2%B3%C3%98%C2%A7%C3%98%C2%B1%C3%98%C2%A9+%C3%99%E2%80%A6%C3%98%C2%AD%C3%99%E2%80%A6%C3%99%CB%86%C3%98%C2%AF%27%3B%0AUPDATE+%22clients%22+SET+%22name%22+%3D+%27Jos%C3%A9+Mu%C3%B1oz%27+WHERE+%22id%22+%3D+%272%27+AND+%22name%22+%3D+%27Jos%C3%83%C2%A9+Mu%C3%83%C2%B1oz%27%3B%0AUPDATE+%22clients%22+SET+%22name%22+%3D+%27Ji%C5%99%C3%AD+Dvo%C5%99%C3%A1k%27+WHERE+%22id%22+%3D+%274%27+AND+%22name%22+%3D+%27Ji%C3%85%E2%84%A2%C3%83%C2%AD+Dvo%C3%85%E2%84%A2%C3%83%C2%A1k%27%3B%0AUPDATE+%22clients%22+SET+%22name%22+%
+-- Back up the table first.
+UPDATE "clients" SET "name" = 'سارة محمود' WHERE "id" = '1' AND "name" = 'Ø³Ø§Ø±Ø© Ù…Ø­Ù…ÙˆØ¯';
+UPDATE "clients" SET "name" = 'José Muñoz' WHERE "id" = '2' AND "name" = 'JosÃ© MuÃ±oz';
+UPDATE "clients" SET "name" = 'Jiří Dvořák' WHERE "id" = '4' AND "name" = 'JiÅ™Ã­ DvoÅ™Ã¡k';
+UPDATE "clients" SET "name" = 'Наталья Орлова' WHERE "id" = '5' AND "name" = 'ÐÐ°Ñ‚Ð°Ð»ÑŒÑ ÐžÑ€Ð»Ð¾Ð²Ð°';
+
+repair ["Query executed OK, 1 row affected. (0.001 s) Edit","Query executed OK, 1 row affected. (0.001 s) Edit","Query executed OK, 1 row affected. (0.001 s) Edit","Query executed OK, 1 row affected. (0.001 s) Edit"]
+box [{"text":"city: 4 values on this page Prepare the repair of this page\n","links":[["Prepare the repair of this page","?sqlite=&username=&db=/home/runner/work/arabybot-python/arabybot-python/shop.sqlite&sql=--+Back+up+the+table+first.%0AUPDATE+%22clients%22+SET+%22city%22+%3D+%27%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%27+WHERE+%22id%22+%3D+%271%27+AND+%22city%22+%3D+%27%C3%98%C2%A7%C3%99%E2%80%9E%C3%99%E2%80%9A%C3%98%C2%A7%C3%99%E2%80%A1%C3%98%C2%B1%C3%98%C2%A9%27%3B%0AUPDATE+%22clients%22+SET+%22city%22+%3D+%27M%C3%A1laga%27+WHERE+%22id%22+%3D+%272%27+AND+%22city%22+%3D+%27M%C3%83%C2%A1laga%27%3B%0AUPDATE+%22clients%22+SET+%22city%22+%3D+%27Plze%C5%88%27+WHERE+%22id%22+%3D+%274%27+AND+%22city%22+%3D+%27Plze%C3%85%CB%86%27%3B%0AUPDATE+%22clients%22+SET+%22city%22+%3D+%27%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C%27+WHERE+%22id%22+%3D+%275%27+AND+%22city%22+%3D+%27%C3%90%C5%A1%C3%90%C2%B0%C3%
+errors []
+old [["السلام عليكم","Stored as: ÇáÓáÇã Úáíßã"],["منتدى الكتب","Stored as: ãäÊÏì ÇáßÊÈ"]]
+[{"text":"name: 2 values on this page Show all rows to repair, Prepare the repair\n","links":[["Show all rows to repair","?server=127.0.0.1:3307&username=root&db=two&sql=SELECT+%60name%60%2C+CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+cp1256%29+AS+fixed%0AFROM+%60posts%60%0AWHERE+CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+cp1256%29+USING+cp1256%29+AS+BINARY%29+USING+latin1%29+USING+utf8mb4%29+AS+BINARY%29+%3D+CAST%28CONVERT%28%60name%60+USING+utf8mb4%29+AS+BINARY%29%0A%09AND+LENGTH%28%60name%60%29+%3E+CHAR_LENGTH%28%60name%60%29+AND+CHAR_LENGTH%28%60name%60%29+%3E+1+AND+%60name%60+NOT+REGEXP+%27%5BA-Za-z%5D%27%0A%09AND+%60name%60+NOT+LIKE+%27%25s%3A%25%3A%22%25%27%0ALIMIT+100%3B"],["Prepare the repair","?server=127.0.0.1:3307&username=root&db=two&sql=--+Back+up+the+table+first.%0ASET+SESSION+sql_mode+%3D+%27%27%3B%0AUPDATE+%60posts%60%0ASET+%60name%60+%3D+CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+cp1256%29%0AWHERE+CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+cp1256%29+USING+cp1256%29+AS+BINARY%29+USING+latin1%29+USING+utf8mb4%29+AS+BINARY%29+%3D+CAST%28CONVERT%28%60name%60+USING+utf8mb4%29+AS+BINARY%29%0A%09AND+LENGTH%28%60name%60%29+%3E+CHAR_LENGTH%28%60name%60%29+AND+CHAR_LENGTH%28%60name%60%29+%3E+1+AND+%60name%60+NOT+REGEXP+%27%5BA-Za-z%5D%27%0A%09AND+%60name%60+NOT+LIKE+%27%25s%3A%25%3A%22%25%27%3B"]]}]
+-- Back up the table first.
+SET SESSION sql_mode = '';
+UPDATE `posts`
+SET `name` = CONVERT(CAST(CONVERT(`name` USING latin1) AS BINARY) USING cp1256)
+WHERE CAST(CONVERT(CONVERT(CAST(CONVERT(CONVERT(CAST(CONVERT(`name` USING latin1) AS BINARY) USING cp1256) USING cp1256) AS BINARY) USING latin1) USING utf8mb4) AS BINARY) = CAST(CONVERT(`name` USING utf8mb4) AS BINARY)
+	AND LENGTH(`name`) > CHAR_LENGTH(`name`) AND CHAR_LENGTH(`name`) > 1 AND `name` NOT REGEXP '[A-Za-z]'
+	AND `name` NOT LIKE '["Query executed OK, 0 rows affected. (0.000 s) Edit","Query executed OK, 2 rows affected. (0.001 s) Edit, Warnings"]:%:"%';
+box after null
+hint Garbled text, it reads: سارةfire(qs('select', qsl('td').previousSibling), 'change'); | Ø³Ø§Ø±Ø©
+inline Ø³Ø§Ø±Ø©
+../out/before.txt:70
+../out/after.txt:34
+== after maria customers
+== after mysql customers
+== after pg customers
+1|Damaged, Arabic|DIFFERENT|Ø³Ø§Ø±Ø©
+2|Damaged, French|DIFFERENT|JosÃ©
+3|Damaged, Czech|DIFFERENT|PÅ™Ã­liÅ¡ Å¾luÅ¥ouÄkÃ½ kÅ¯Åˆ
+4|Damaged, Russian|DIFFERENT|ÐŸÑ€Ð¸Ð²ÐµÑ‚, Ð¼Ð¸Ñ€
+5|Damaged, Greek|DIFFERENT|ÎšÎ±Î»Î·Î¼Î­ÏÎ±
+6|Damaged, Chinese|DIFFERENT|ä½ å¥½ï¼Œä¸–ç•Œ
+7|Damaged twice|DIFFERENT|Ã™â€¦Ã˜Â±Ã˜Â­Ã˜Â¨Ã˜Â§
+8|Damaged, long|DIFFERENT|Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ 
+14|Half and half|DIFFERENT|سارة Ø³Ø§Ø±Ø©
+18|Two lines|DIFFERENT|Ø³Ø·Ø± Ø£ÙˆÙ„
+19|Hard space|DIFFERENT|10Â 000Â â‚¬
+20|Invoice|DIFFERENT|ÙØ§ØªÙˆØ±Ø© Ø±Ù‚Ù… Ù¡Ù¥ Ù„ÙØ­ÙØ³Ø§Ù…
+21|Quote's|DIFFERENT|L'Ã©tÃ© d'"Ãˆve"
+== after sqlite customers
+1|Damaged, Arabic|DIFFERENT|Ø³Ø§Ø±Ø©
+2|Damaged, French|DIFFERENT|JosÃ©
+3|Damaged, Czech|DIFFERENT|PÅ™Ã­liÅ¡ Å¾luÅ¥ouÄkÃ½ kÅ¯Åˆ
+4|Damaged, Russian|DIFFERENT|ÐŸÑ€Ð¸Ð²ÐµÑ‚, Ð¼Ð¸Ñ€
+5|Damaged, Greek|DIFFERENT|ÎšÎ±Î»Î·Î¼Î­ÏÎ±
+6|Damaged, Chinese|DIFFERENT|ä½ å¥½ï¼Œä¸–ç•Œ
+7|Damaged twice|DIFFERENT|Ã™â€¦Ã˜Â±Ã˜Â­Ã˜Â¨Ã˜Â§
+8|Damaged, long|DIFFERENT|Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ 
+14|Half and half|DIFFERENT|سارة Ø³Ø§Ø±Ø©
+18|Two lines|DIFFERENT|Ø³Ø·Ø± Ø£ÙˆÙ„
+19|Hard space|DIFFERENT|10Â 000Â â‚¬
+20|Invoice|DIFFERENT|ÙØ§ØªÙˆØ±Ø© Ø±Ù‚Ù… Ù¡Ù¥ Ù„ÙØ­ÙØ³Ø§Ù…
+21|Quote's|DIFFERENT|L'Ã©tÃ© d'"Ãˆve"
+== after maria other
+== after mysql other
+== after pg other
+== after sqlite other
+== after maria posts
+1	Old Arabic	DIFFERENT	ÇáÓáÇã Úáíßã
+2	Old Arabic	DIFFERENT	ãäÊÏì ÇáßÊÈ
+== after mysql posts
+1	Old Arabic	DIFFERENT	ÇáÓáÇã Úáíßã
+2	Old Arabic	DIFFERENT	ãäÊÏì ÇáßÊÈ
+== after pg posts
+1|Old Arabic|DIFFERENT|ÇáÓáÇã Úáíßã
+2|Old Arabic|DIFFERENT|ãäÊÏì ÇáßÊÈ
+== after sqlite posts
+1|Old Arabic|DIFFERENT|ÇáÓáÇã Úáíßã
+2|Old Arabic|DIFFERENT|ãäÊÏì ÇáßÊÈ
+#### 5.4.1 maria Database: shop - 127.0.0.1:3307 - Adminer 
+-- customers ["سارة","José","Příliš žluťoučký kůň","Привет, мир","Καλημέρα","你好，世界","مرحبا","هذا نص طويل هذا نص طويل هذا نص طويل هذا ","سارة سارة","سارة سارة","a:1:{s:4:\"name\";s:16:\"سارة\";}","a:1:{s:4:\"name\";s:16:\"سارة\";}","سطر أول\nسطر ثان","10 000 €","فاتورة رقم ١٥ لِحُسام","L'été d'\"Ève\""]
+box [{"text":"name: 14 values on this page Show all rows to repair, Prepare the repair\n","links":[["Show all rows to repair","?server=127.0.0.1%3A3307&username=root&db=shop&sql=SELECT+%60name%60%2C+CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+AS+fixed%0AFROM+%60customers%60%0AWHERE+CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+USING+utf8mb4%29+AS+BINARY%29+USING+latin1%29+USING+utf8mb4%29+AS+BINARY%29+%3D+CAST%28CONVERT%28%60name%60+USING+utf8mb4%29+AS+BINARY%29%0A%09AND+CHAR_LENGTH%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29%29+%3C+CHAR_LENGTH%28%60name%60%29%0A%09AND+%60name%60+NOT+LIKE+%27%25s%3A%25%3A%22%25%27%0ALIMIT+100%3B"],["Prepare the repair","?server=127.0.0.1%3A3307&username=root&db=shop&sql=--+Back+up+the+table+first.
+look 18 rows []
+-- Back up the table first.
+SET SESSION sql_mode = '';
+UPDATE `customers`
+SET `name` = CONVERT(CAST(CONVERT(`name` USING latin1) AS BINARY) USING utf8mb4)
+WHERE CAST(CONVERT(CONVERT(CAST(CONVERT(CONVERT(CAST(CONVERT(`name` USING latin1) AS BINARY) USING utf8mb4) USING utf8mb4) AS BINARY) USING latin1) USING utf8mb4) AS BINARY) = CAST(CONVERT(`name` USING utf8mb4) AS BINARY)
+	AND CHAR_LENGTH(CONVERT(CAST(CONVERT(`name` USING latin1) AS BINARY) USING utf8mb4)) < CHAR_LENGTH(`name`)
+	AND `name` NOT LIKE '%s:%:"%';
+repair ["Query executed OK, 0 rows affected. (0.000 s) Edit","Query executed OK, 12 rows affected. (0.001 s) Edit, Warnings"]
+box [{"text":"name: 3 values on this page Show all rows to repair, Prepare the repair\n","links":[["Show all rows to repair","?server=127.0.0.1%3A3307&username=root&db=shop&sql=SELECT+%60name%60%2C+CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+AS+fixed%0AFROM+%60customers%60%0AWHERE+CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+USING+utf8mb4%29+AS+BINARY%29+USING+latin1%29+USING+utf8mb4%29+AS+BINARY%29+%3D+CAST%28CONVERT%28%60name%60+USING+utf8mb4%29+AS+BINARY%29%0A%09AND+CHAR_LENGTH%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29%29+%3C+CHAR_LENGTH%28%60name%60%29%0A%09AND+%60name%60+NOT+LIKE+%27%25s%3A%25%3A%22%25%27%0ALIMIT+100%3B"],["Prepare the repair","?server=127.0.0.1%3A3307&username=root&db=shop&sql=--+Back+up+the+table+first.%
+look 19 rows []
+repair ["Query executed OK, 0 rows affected. (0.000 s) Edit","Query executed OK, 1 row affected. (0.057 s) Edit, Warnings"]
+box [{"text":"name: 2 values on this page Show all rows to repair, Prepare the repair\n","links":[["Show all rows to repair","?server=127.0.0.1%3A3307&username=root&db=shop&sql=SELECT+%60name%60%2C+CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+AS+fixed%0AFROM+%60customers%60%0AWHERE+CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+USING+utf8mb4%29+AS+BINARY%29+USING+latin1%29+USING+utf8mb4%29+AS+BINARY%29+%3D+CAST%28CONVERT%28%60name%60+USING+utf8mb4%29+AS+BINARY%29%0A%09AND+CHAR_LENGTH%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29%29+%3C+CHAR_LENGTH%28%60name%60%29%0A%09AND+%60name%60+NOT+LIKE+%27%25s%3A%25%3A%22%25%27%0ALIMIT+100%3B"],["Prepare the repair","?server=127.0.0.1%3A3307&username=root&db=shop&sql=--+Back+up+the+table+first.%
+look 19 rows ["No rows."]
+repair ["Query executed OK, 0 rows affected. (0.000 s) Edit","Query executed OK, 0 rows affected. (0.000 s) Edit, Warnings"]
+-- other ["السلام عليكم يا سيدتي","Dobrý den, přátelé","Добрый день"]
+box [{"text":"name: 3 values on this page Prepare the repair of this page\n","links":[["Prepare the repair of this page","?server=127.0.0.1%3A3307&username=root&db=shop&sql=--+Back+up+the+table+first.%0AUPDATE+%60other%60+SET+%60name%60+%3D+%27%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85+%D9%8A%D8%A7+%D8%B3%D9%8A%D8%AF%D8%AA%D9%8A%27+WHERE+%60id%60+%3D+%271%27+AND+%60name%60+%3D+%27%D8%B7%C2%A7%D8%B8%E2%80%9E%D8%B7%C2%B3%D8%B8%E2%80%9E%D8%B7%C2%A7%D8%B8%E2%80%A6+%D8%B7%C2%B9%D8%B8%E2%80%9E%D8%B8%D9%B9%D8%B8%C6%92%D8%B8%E2%80%A6+%D8%B8%D9%B9%D8%B7%C2%A7+%D8%B7%C2%B3%D8%B8%D9%B9%D8%B7%C2%AF%D8%B7%DA%BE%D8%B8%D9%B9%27%3B%0AUPDATE+%60other%60+SET+%60name%60+%3D+%27Dobr%C3%BD+den%2C+p%C5%99%C3%A1tel%C3%A9%27+WHERE+%60id%60+%3D+%272%27+AND+%60name%60+%3D+%27Dobr%C4%82%CB%9D+den%2C+p%C4%B9%E2%84%A2%C4%82%CB%87tel%C4%82%C2%A9%27%3B%0AUPDATE+%60other%60+SET+%60name%60+%3D+%27%D
+-- Back up the table first.
+UPDATE `other` SET `name` = 'السلام عليكم يا سيدتي' WHERE `id` = '1' AND `name` = 'ط§ظ„ط³ظ„ط§ظ… ط¹ظ„ظٹظƒظ… ظٹط§ ط³ظٹط¯طھظٹ';
+UPDATE `other` SET `name` = 'Dobrý den, přátelé' WHERE `id` = '2' AND `name` = 'DobrĂ˝ den, pĹ™ĂˇtelĂ©';
+UPDATE `other` SET `name` = 'Добрый день' WHERE `id` = '3' AND `name` = 'Р”РѕР±СЂС‹Р№ РґРµРЅСЊ';
+
+repair ["Query executed OK, 1 row affected. (0.001 s) Edit","Query executed OK, 1 row affected. (0.001 s) Edit","Query executed OK, 1 row affected. (0.000 s) Edit"]
+box null
+-- posts []
+box null
+-- labelled ["سارة"]
+box [{"text":"name: 1 value on this page The column is not in UTF-8. Correct its character set, not the rows.\n","links":[["The column is not in UTF-8. Correct its character set, not the rows.","https://arabyhost.com/en/guides/repair-garbled-text-mariadb/"]]}]
+-- clients ["سارة محمود","القاهرة","José Muñoz","Málaga","Jiří Dvořák","Plzeň","Наталья Орлова","Казань"]
+box [{"text":"name: 4 values on this page Show all rows to repair, Prepare the repair\n","links":[["Show all rows to repair","?server=127.0.0.1%3A3307&username=root&db=shop&sql=SELECT+%60name%60%2C+CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+AS+fixed%0AFROM+%60clients%60%0AWHERE+CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+USING+utf8mb4%29+AS+BINARY%29+USING+latin1%29+USING+utf8mb4%29+AS+BINARY%29+%3D+CAST%28CONVERT%28%60name%60+USING+utf8mb4%29+AS+BINARY%29%0A%09AND+CHAR_LENGTH%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29%29+%3C+CHAR_LENGTH%28%60name%60%29%0A%09AND+%60name%60+NOT+LIKE+%27%25s%3A%25%3A%22%25%27%0ALIMIT+100%3B"],["Prepare the repair","?server=127.0.0.1%3A3307&username=root&db=shop&sql=--+Back+up+the+table+first.%0A
+look 7 rows []
+-- Back up the table first.
+SET SESSION sql_mode = '';
+UPDATE `clients`
+SET `name` = CONVERT(CAST(CONVERT(`name` USING latin1) AS BINARY) USING utf8mb4)
+WHERE CAST(CONVERT(CONVERT(CAST(CONVERT(CONVERT(CAST(CONVERT(`name` USING latin1) AS BINARY) USING utf8mb4) USING utf8mb4) AS BINARY) USING latin1) USING utf8mb4) AS BINARY) = CAST(CONVERT(`name` USING utf8mb4) AS BINARY)
+	AND CHAR_LENGTH(CONVERT(CAST(CONVERT(`name` USING latin1) AS BINARY) USING utf8mb4)) < CHAR_LENGTH(`name`)
+	AND `name` NOT LIKE '%s:%:"%';
+repair ["Query executed OK, 0 rows affected. (0.000 s) Edit","Query executed OK, 4 rows affected. (0.001 s) Edit, Warnings"]
+box [{"text":"city: 4 values on this page Show all rows to repair, Prepare the repair\n","links":[["Show all rows to repair","?server=127.0.0.1%3A3307&username=root&db=shop&sql=SELECT+%60city%60%2C+CONVERT%28CAST%28CONVERT%28%60city%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+AS+fixed%0AFROM+%60clients%60%0AWHERE+CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28%60city%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+USING+utf8mb4%29+AS+BINARY%29+USING+latin1%29+USING+utf8mb4%29+AS+BINARY%29+%3D+CAST%28CONVERT%28%60city%60+USING+utf8mb4%29+AS+BINARY%29%0A%09AND+CHAR_LENGTH%28CONVERT%28CAST%28CONVERT%28%60city%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29%29+%3C+CHAR_LENGTH%28%60city%60%29%0A%09AND+%60city%60+NOT+LIKE+%27%25s%3A%25%3A%22%25%27%0ALIMIT+100%3B"],["Prepare the repair","?server=127.0.0.1%3A3307&username=root&db=shop&sql=--+Back+up+the+table+first.%0A
+errors []
+#### 5.4.1 mysql Database: shop - 127.0.0.1:3308 - Adminer 
+-- customers ["سارة","José","Příliš žluťoučký kůň","Привет, мир","Καλημέρα","你好，世界","مرحبا","هذا نص طويل هذا نص طويل هذا نص طويل هذا ","سارة سارة","سارة سارة","a:1:{s:4:\"name\";s:16:\"سارة\";}","a:1:{s:4:\"name\";s:16:\"سارة\";}","سطر أول\nسطر ثان","10 000 €","فاتورة رقم ١٥ لِحُسام","L'été d'\"Ève\""]
+box [{"text":"name: 14 values on this page Show all rows to repair, Prepare the repair\n","links":[["Show all rows to repair","?server=127.0.0.1%3A3308&username=root&db=shop&sql=SELECT+%60name%60%2C+CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+AS+fixed%0AFROM+%60customers%60%0AWHERE+CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+USING+utf8mb4%29+AS+BINARY%29+USING+latin1%29+USING+utf8mb4%29+AS+BINARY%29+%3D+CAST%28CONVERT%28%60name%60+USING+utf8mb4%29+AS+BINARY%29%0A%09AND+CHAR_LENGTH%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29%29+%3C+CHAR_LENGTH%28%60name%60%29%0A%09AND+%60name%60+NOT+LIKE+%27%25s%3A%25%3A%22%25%27%0ALIMIT+100%3B"],["Prepare the repair","?server=127.0.0.1%3A3308&username=root&db=shop&sql=--+Back+up+the+table+first.
+look 16 rows []
+-- Back up the table first.
+SET SESSION sql_mode = '';
+UPDATE `customers`
+SET `name` = CONVERT(CAST(CONVERT(`name` USING latin1) AS BINARY) USING utf8mb4)
+WHERE CAST(CONVERT(CONVERT(CAST(CONVERT(CONVERT(CAST(CONVERT(`name` USING latin1) AS BINARY) USING utf8mb4) USING utf8mb4) AS BINARY) USING latin1) USING utf8mb4) AS BINARY) = CAST(CONVERT(`name` USING utf8mb4) AS BINARY)
+	AND CHAR_LENGTH(CONVERT(CAST(CONVERT(`name` USING latin1) AS BINARY) USING utf8mb4)) < CHAR_LENGTH(`name`)
+	AND `name` NOT LIKE '%s:%:"%';
+repair ["Query executed OK, 0 rows affected. (0.000 s) Edit","Query executed OK, 12 rows affected. (0.007 s) Edit, Warnings"]
+box [{"text":"name: 3 values on this page Show all rows to repair, Prepare the repair\n","links":[["Show all rows to repair","?server=127.0.0.1%3A3308&username=root&db=shop&sql=SELECT+%60name%60%2C+CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+AS+fixed%0AFROM+%60customers%60%0AWHERE+CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+USING+utf8mb4%29+AS+BINARY%29+USING+latin1%29+USING+utf8mb4%29+AS+BINARY%29+%3D+CAST%28CONVERT%28%60name%60+USING+utf8mb4%29+AS+BINARY%29%0A%09AND+CHAR_LENGTH%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29%29+%3C+CHAR_LENGTH%28%60name%60%29%0A%09AND+%60name%60+NOT+LIKE+%27%25s%3A%25%3A%22%25%27%0ALIMIT+100%3B"],["Prepare the repair","?server=127.0.0.1%3A3308&username=root&db=shop&sql=--+Back+up+the+table+first.%
+look 9 rows []
+repair ["Query executed OK, 0 rows affected. (0.000 s) Edit","Query executed OK, 1 row affected. (0.001 s) Edit, Warnings"]
+box [{"text":"name: 2 values on this page Show all rows to repair, Prepare the repair\n","links":[["Show all rows to repair","?server=127.0.0.1%3A3308&username=root&db=shop&sql=SELECT+%60name%60%2C+CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+AS+fixed%0AFROM+%60customers%60%0AWHERE+CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+USING+utf8mb4%29+AS+BINARY%29+USING+latin1%29+USING+utf8mb4%29+AS+BINARY%29+%3D+CAST%28CONVERT%28%60name%60+USING+utf8mb4%29+AS+BINARY%29%0A%09AND+CHAR_LENGTH%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29%29+%3C+CHAR_LENGTH%28%60name%60%29%0A%09AND+%60name%60+NOT+LIKE+%27%25s%3A%25%3A%22%25%27%0ALIMIT+100%3B"],["Prepare the repair","?server=127.0.0.1%3A3308&username=root&db=shop&sql=--+Back+up+the+table+first.%
+look 8 rows ["No rows."]
+repair ["Query executed OK, 0 rows affected. (0.000 s) Edit","Query executed OK, 0 rows affected. (0.000 s) Edit, Warnings"]
+-- other ["السلام عليكم يا سيدتي","Dobrý den, přátelé","Добрый день"]
+box [{"text":"name: 3 values on this page Prepare the repair of this page\n","links":[["Prepare the repair of this page","?server=127.0.0.1%3A3308&username=root&db=shop&sql=--+Back+up+the+table+first.%0AUPDATE+%60other%60+SET+%60name%60+%3D+%27%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85+%D9%8A%D8%A7+%D8%B3%D9%8A%D8%AF%D8%AA%D9%8A%27+WHERE+%60id%60+%3D+%271%27+AND+%60name%60+%3D+%27%D8%B7%C2%A7%D8%B8%E2%80%9E%D8%B7%C2%B3%D8%B8%E2%80%9E%D8%B7%C2%A7%D8%B8%E2%80%A6+%D8%B7%C2%B9%D8%B8%E2%80%9E%D8%B8%D9%B9%D8%B8%C6%92%D8%B8%E2%80%A6+%D8%B8%D9%B9%D8%B7%C2%A7+%D8%B7%C2%B3%D8%B8%D9%B9%D8%B7%C2%AF%D8%B7%DA%BE%D8%B8%D9%B9%27%3B%0AUPDATE+%60other%60+SET+%60name%60+%3D+%27Dobr%C3%BD+den%2C+p%C5%99%C3%A1tel%C3%A9%27+WHERE+%60id%60+%3D+%272%27+AND+%60name%60+%3D+%27Dobr%C4%82%CB%9D+den%2C+p%C4%B9%E2%84%A2%C4%82%CB%87tel%C4%82%C2%A9%27%3B%0AUPDATE+%60other%60+SET+%60name%60+%3D+%27%D
+-- Back up the table first.
+UPDATE `other` SET `name` = 'السلام عليكم يا سيدتي' WHERE `id` = '1' AND `name` = 'ط§ظ„ط³ظ„ط§ظ… ط¹ظ„ظٹظƒظ… ظٹط§ ط³ظٹط¯طھظٹ';
+UPDATE `other` SET `name` = 'Dobrý den, přátelé' WHERE `id` = '2' AND `name` = 'DobrĂ˝ den, pĹ™ĂˇtelĂ©';
+UPDATE `other` SET `name` = 'Добрый день' WHERE `id` = '3' AND `name` = 'Р”РѕР±СЂС‹Р№ РґРµРЅСЊ';
+
+repair ["Query executed OK, 1 row affected. (0.001 s) Edit","Query executed OK, 1 row affected. (0.001 s) Edit","Query executed OK, 1 row affected. (0.001 s) Edit"]
+box null
+-- posts []
+box null
+-- labelled ["سارة"]
+box [{"text":"name: 1 value on this page The column is not in UTF-8. Correct its character set, not the rows.\n","links":[["The column is not in UTF-8. Correct its character set, not the rows.","https://arabyhost.com/en/guides/repair-garbled-text-mariadb/"]]}]
+-- clients ["سارة محمود","القاهرة","José Muñoz","Málaga","Jiří Dvořák","Plzeň","Наталья Орлова","Казань"]
+box [{"text":"name: 4 values on this page Show all rows to repair, Prepare the repair\n","links":[["Show all rows to repair","?server=127.0.0.1%3A3308&username=root&db=shop&sql=SELECT+%60name%60%2C+CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+AS+fixed%0AFROM+%60clients%60%0AWHERE+CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+USING+utf8mb4%29+AS+BINARY%29+USING+latin1%29+USING+utf8mb4%29+AS+BINARY%29+%3D+CAST%28CONVERT%28%60name%60+USING+utf8mb4%29+AS+BINARY%29%0A%09AND+CHAR_LENGTH%28CONVERT%28CAST%28CONVERT%28%60name%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29%29+%3C+CHAR_LENGTH%28%60name%60%29%0A%09AND+%60name%60+NOT+LIKE+%27%25s%3A%25%3A%22%25%27%0ALIMIT+100%3B"],["Prepare the repair","?server=127.0.0.1%3A3308&username=root&db=shop&sql=--+Back+up+the+table+first.%0A
+look 6 rows []
+-- Back up the table first.
+SET SESSION sql_mode = '';
+UPDATE `clients`
+SET `name` = CONVERT(CAST(CONVERT(`name` USING latin1) AS BINARY) USING utf8mb4)
+WHERE CAST(CONVERT(CONVERT(CAST(CONVERT(CONVERT(CAST(CONVERT(`name` USING latin1) AS BINARY) USING utf8mb4) USING utf8mb4) AS BINARY) USING latin1) USING utf8mb4) AS BINARY) = CAST(CONVERT(`name` USING utf8mb4) AS BINARY)
+	AND CHAR_LENGTH(CONVERT(CAST(CONVERT(`name` USING latin1) AS BINARY) USING utf8mb4)) < CHAR_LENGTH(`name`)
+	AND `name` NOT LIKE '%s:%:"%';
+repair ["Query executed OK, 0 rows affected. (0.000 s) Edit","Query executed OK, 4 rows affected. (0.001 s) Edit, Warnings"]
+box [{"text":"city: 4 values on this page Show all rows to repair, Prepare the repair\n","links":[["Show all rows to repair","?server=127.0.0.1%3A3308&username=root&db=shop&sql=SELECT+%60city%60%2C+CONVERT%28CAST%28CONVERT%28%60city%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+AS+fixed%0AFROM+%60clients%60%0AWHERE+CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28CONVERT%28CAST%28CONVERT%28%60city%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29+USING+utf8mb4%29+AS+BINARY%29+USING+latin1%29+USING+utf8mb4%29+AS+BINARY%29+%3D+CAST%28CONVERT%28%60city%60+USING+utf8mb4%29+AS+BINARY%29%0A%09AND+CHAR_LENGTH%28CONVERT%28CAST%28CONVERT%28%60city%60+USING+latin1%29+AS+BINARY%29+USING+utf8mb4%29%29+%3C+CHAR_LENGTH%28%60city%60%29%0A%09AND+%60city%60+NOT+LIKE+%27%25s%3A%25%3A%22%25%27%0ALIMIT+100%3B"],["Prepare the repair","?server=127.0.0.1%3A3308&username=root&db=shop&sql=--+Back+up+the+table+first.%0A
+errors []
+#### 5.4.1 pg Schema: public - 127.0.0.1:5433 - Adminer 
+-- customers ["سارة","José","Příliš žluťoučký kůň","Привет, мир","Καλημέρα","你好，世界","مرحبا","هذا نص طويل هذا نص طويل هذا نص طويل هذا ","سارة سارة","a:1:{s:4:\"name\";s:16:\"سارة\";}","a:1:{s:4:\"name\";s:16:\"سارة\";}","سطر أول\nسطر ثان","10 000 €","فاتورة رقم ١٥ لِحُسام","L'été d'\"Ève\""]
+box [{"text":"name: 14 values on this page Prepare the repair of this page:-- Back up the table first.\nUPDATE \"customers\" SET \"name\" = 'سارة' WHERE \"id\" = '1' AND \"name\" = 'Ø³Ø§Ø±Ø©';\nUPDATE \"customers\" SET \"name\" = 'José' WHERE \"id\" = '2' AND \"name\" = 'JosÃ©';\nUPDATE \"customers\" SET \"name\" = 'Příliš žluťoučký kůň' WHERE \"id\" = '3' AND \"name\" = 'PÅ™Ã­liÅ¡ Å¾luÅ¥ouÄkÃ½ kÅ¯Åˆ';\nUPDATE \"customers\" SET \"name\" = 'Привет, мир' WHERE \"id\" = '4' AND \"name\" = 'ÐŸÑ€Ð¸Ð²ÐµÑ‚, Ð¼Ð¸Ñ€';\nUPDATE \"customers\" SET \"name\" = 'Καλημέρα' WHERE \"id\" = '5' AND \"name\" = 'ÎšÎ±Î»Î·Î¼Î­ÏÎ±';\nUPDATE \"customers\" SET \"name\" = '你好，世界' WHERE \"id\" = '6' AND \"name\" = convert_from('\\xc3a4c2bdc2a0c3a5c2a5c2bdc3afc2bcc592c3a4c2b8e28093c3a7e280a2c592', 'UTF8');\nUPDATE \"customers\" SET \"name\" = 'مرحبا' WHERE \"id\" = '7' AND \"name\" = 'Ã™â€¦Ã˜Â±Ã˜Â­Ã˜Â¨Ã˜Â§';\nUPDATE \"
+-- other ["السلام عليكم يا سيدتي","Dobrý den, přátelé","Добрый день"]
+box [{"text":"name: 3 values on this page Prepare the repair of this page\n","links":[["Prepare the repair of this page","?pgsql=127.0.0.1%3A5433&username=postgres&db=shop&ns=public&sql=--+Back+up+the+table+first.%0AUPDATE+%22other%22+SET+%22name%22+%3D+%27%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85+%D8%B9%D9%84%D9%8A%D9%83%D9%85+%D9%8A%D8%A7+%D8%B3%D9%8A%D8%AF%D8%AA%D9%8A%27+WHERE+%22id%22+%3D+%271%27+AND+%22name%22+%3D+%27%D8%B7%C2%A7%D8%B8%E2%80%9E%D8%B7%C2%B3%D8%B8%E2%80%9E%D8%B7%C2%A7%D8%B8%E2%80%A6+%D8%B7%C2%B9%D8%B8%E2%80%9E%D8%B8%D9%B9%D8%B8%C6%92%D8%B8%E2%80%A6+%D8%B8%D9%B9%D8%B7%C2%A7+%D8%B7%C2%B3%D8%B8%D9%B9%D8%B7%C2%AF%D8%B7%DA%BE%D8%B8%D9%B9%27%3B%0AUPDATE+%22other%22+SET+%22name%22+%3D+%27Dobr%C3%BD+den%2C+p%C5%99%C3%A1tel%C3%A9%27+WHERE+%22id%22+%3D+%272%27+AND+%22name%22+%3D+%27Dobr%C4%82%CB%9D+den%2C+p%C4%B9%E2%84%A2%C4%82%CB%87tel%C4%82%C2%A9%27%3B%0AUPDATE+%22other%22+SET+%22name
+-- Back up the table first.
+UPDATE "other" SET "name" = 'السلام عليكم يا سيدتي' WHERE "id" = '1' AND "name" = 'ط§ظ„ط³ظ„ط§ظ… ط¹ظ„ظٹظƒظ… ظٹط§ ط³ظٹط¯طھظٹ';
+UPDATE "other" SET "name" = 'Dobrý den, přátelé' WHERE "id" = '2' AND "name" = 'DobrĂ˝ den, pĹ™ĂˇtelĂ©';
+UPDATE "other" SET "name" = 'Добрый день' WHERE "id" = '3' AND "name" = 'Р”РѕР±СЂС‹Р№ РґРµРЅСЊ';
+
+repair ["Query executed OK, 1 row affected. (0.001 s) Edit","Query executed OK, 1 row affected. (0.000 s) Edit","Query executed OK, 1 row affected. (0.000 s) Edit"]
+box null
+-- posts []
+box null
+-- clients ["سارة محمود","القاهرة","José Muñoz","Málaga","Jiří Dvořák","Plzeň","Наталья Орлова","Казань"]
+box [{"text":"name: 4 values on this page Prepare the repair of this page\n","links":[["Prepare the repair of this page","?pgsql=127.0.0.1%3A5433&username=postgres&db=shop&ns=public&sql=--+Back+up+the+table+first.%0AUPDATE+%22clients%22+SET+%22name%22+%3D+%27%D8%B3%D8%A7%D8%B1%D8%A9+%D9%85%D8%AD%D9%85%D9%88%D8%AF%27+WHERE+%22id%22+%3D+%271%27+AND+%22name%22+%3D+%27%C3%98%C2%B3%C3%98%C2%A7%C3%98%C2%B1%C3%98%C2%A9+%C3%99%E2%80%A6%C3%98%C2%AD%C3%99%E2%80%A6%C3%99%CB%86%C3%98%C2%AF%27%3B%0AUPDATE+%22clients%22+SET+%22name%22+%3D+%27Jos%C3%A9+Mu%C3%B1oz%27+WHERE+%22id%22+%3D+%272%27+AND+%22name%22+%3D+%27Jos%C3%83%C2%A9+Mu%C3%83%C2%B1oz%27%3B%0AUPDATE+%22clients%22+SET+%22name%22+%3D+%27Ji%C5%99%C3%AD+Dvo%C5%99%C3%A1k%27+WHERE+%22id%22+%3D+%274%27+AND+%22name%22+%3D+%27Ji%C3%85%E2%84%A2%C3%83%C2%AD+Dvo%C3%85%E2%84%A2%C3%83%C2%A1k%27%3B%0AUPDATE+%22clients%22+SET+%22name%22+%3D+%27%D0%9D%D0%B0%D1%
+-- Back up the table first.
+UPDATE "clients" SET "name" = 'سارة محمود' WHERE "id" = '1' AND "name" = 'Ø³Ø§Ø±Ø© Ù…Ø­Ù…ÙˆØ¯';
+UPDATE "clients" SET "name" = 'José Muñoz' WHERE "id" = '2' AND "name" = 'JosÃ© MuÃ±oz';
+UPDATE "clients" SET "name" = 'Jiří Dvořák' WHERE "id" = '4' AND "name" = 'JiÅ™Ã­ DvoÅ™Ã¡k';
+UPDATE "clients" SET "name" = 'Наталья Орлова' WHERE "id" = '5' AND "name" = 'ÐÐ°Ñ‚Ð°Ð»ÑŒÑ ÐžÑ€Ð»Ð¾Ð²Ð°';
+
+repair ["Query executed OK, 1 row affected. (0.001 s) Edit","Query executed OK, 1 row affected. (0.001 s) Edit","Query executed OK, 1 row affected. (0.000 s) Edit","Query executed OK, 1 row affected. (0.150 s) Edit"]
+box [{"text":"city: 4 values on this page Prepare the repair of this page\n","links":[["Prepare the repair of this page","?pgsql=127.0.0.1%3A5433&username=postgres&db=shop&ns=public&sql=--+Back+up+the+table+first.%0AUPDATE+%22clients%22+SET+%22city%22+%3D+%27%D8%A7%D9%84%D9%82%D8%A7%D9%87%D8%B1%D8%A9%27+WHERE+%22id%22+%3D+%271%27+AND+%22city%22+%3D+%27%C3%98%C2%A7%C3%99%E2%80%9E%C3%99%E2%80%9A%C3%98%C2%A7%C3%99%E2%80%A1%C3%98%C2%B1%C3%98%C2%A9%27%3B%0AUPDATE+%22clients%22+SET+%22city%22+%3D+%27M%C3%A1laga%27+WHERE+%22id%22+%3D+%272%27+AND+%22city%22+%3D+%27M%C3%83%C2%A1laga%27%3B%0AUPDATE+%22clients%22+SET+%22city%22+%3D+%27Plze%C5%88%27+WHERE+%22id%22+%3D+%274%27+AND+%22city%22+%3D+%27Plze%C3%85%CB%86%27%3B%0AUPDATE+%22clients%22+SET+%22city%22+%3D+%27%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%8C%27+WHERE+%22id%22+%3D+%275%27+AND+%22city%22+%3D+%27%C3%90%C5%A1%C3%90%C2%B0%C3%90%C2%B7%C3%90%C2%B0%C3%
+errors []
+#### 5.4.1 sqlite Login - Adminer Database does not support password.
+-- customers []
+FAILED sqlite page.screenshot: Target page, context or browser has been closed
+== after maria customers
+== after mysql customers
+== after pg customers
+1|Damaged, Arabic|DIFFERENT|Ø³Ø§Ø±Ø©
+2|Damaged, French|DIFFERENT|JosÃ©
+3|Damaged, Czech|DIFFERENT|PÅ™Ã­liÅ¡ Å¾luÅ¥ouÄkÃ½ kÅ¯Åˆ
+4|Damaged, Russian|DIFFERENT|ÐŸÑ€Ð¸Ð²ÐµÑ‚, Ð¼Ð¸Ñ€
+5|Damaged, Greek|DIFFERENT|ÎšÎ±Î»Î·Î¼Î­ÏÎ±
+6|Damaged, Chinese|DIFFERENT|ä½ å¥½ï¼Œä¸–ç•Œ
+7|Damaged twice|DIFFERENT|Ã™â€¦Ã˜Â±Ã˜Â­Ã˜Â¨Ã˜Â§
+8|Damaged, long|DIFFERENT|Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ 
+14|Half and half|DIFFERENT|سارة Ø³Ø§Ø±Ø©
+18|Two lines|DIFFERENT|Ø³Ø·Ø± Ø£ÙˆÙ„
+19|Hard space|DIFFERENT|10Â 000Â â‚¬
+20|Invoice|DIFFERENT|ÙØ§ØªÙˆØ±Ø© Ø±Ù‚Ù… Ù¡Ù¥ Ù„ÙØ­ÙØ³Ø§Ù…
+21|Quote's|DIFFERENT|L'Ã©tÃ© d'"Ãˆve"
+== after sqlite customers
+1|Damaged, Arabic|DIFFERENT|Ø³Ø§Ø±Ø©
+2|Damaged, French|DIFFERENT|JosÃ©
+3|Damaged, Czech|DIFFERENT|PÅ™Ã­liÅ¡ Å¾luÅ¥ouÄkÃ½ kÅ¯Åˆ
+4|Damaged, Russian|DIFFERENT|ÐŸÑ€Ð¸Ð²ÐµÑ‚, Ð¼Ð¸Ñ€
+5|Damaged, Greek|DIFFERENT|ÎšÎ±Î»Î·Î¼Î­ÏÎ±
+6|Damaged, Chinese|DIFFERENT|ä½ å¥½ï¼Œä¸–ç•Œ
+7|Damaged twice|DIFFERENT|Ã™â€¦Ã˜Â±Ã˜Â­Ã˜Â¨Ã˜Â§
+8|Damaged, long|DIFFERENT|Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ 
+14|Half and half|DIFFERENT|سارة Ø³Ø§Ø±Ø©
+18|Two lines|DIFFERENT|Ø³Ø·Ø± Ø£ÙˆÙ„
+19|Hard space|DIFFERENT|10Â 000Â â‚¬
+20|Invoice|DIFFERENT|ÙØ§ØªÙˆØ±Ø© Ø±Ù‚Ù… Ù¡Ù¥ Ù„ÙØ­ÙØ³Ø§Ù…
+21|Quote's|DIFFERENT|L'Ã©tÃ© d'"Ãˆve"
+== after maria other
+== after mysql other
+== after pg other
+== after sqlite other
+1|Windows-1256|DIFFERENT|ط§ظ„ط³ظ„ط§ظ… ط¹ظ„ظٹظƒظ… ظٹط§ ط³ظٹط¯طھظٹ
+2|Windows-1250|DIFFERENT|DobrĂ˝ den, pĹ™ĂˇtelĂ©
+3|Windows-1251|DIFFERENT|Р”РѕР±СЂС‹Р№ РґРµРЅСЊ
+== after maria posts
+1	Old Arabic	DIFFERENT	ÇáÓáÇã Úáíßã
+2	Old Arabic	DIFFERENT	ãäÊÏì ÇáßÊÈ
+== after mysql posts
+1	Old Arabic	DIFFERENT	ÇáÓáÇã Úáíßã
+2	Old Arabic	DIFFERENT	ãäÊÏì ÇáßÊÈ
+== after pg posts
+1|Old Arabic|DIFFERENT|ÇáÓáÇã Úáíßã
+2|Old Arabic|DIFFERENT|ãäÊÏì ÇáßÊÈ
+== after sqlite posts
+1|Old Arabic|DIFFERENT|ÇáÓáÇã Úáíßã
+2|Old Arabic|DIFFERENT|ãäÊÏì ÇáßÊÈ
+[Mon Dec 28 15:54:48 2026] PHP 8.6.1 Development Server (http://[::]:8080) started
+8.6.1 libiconv
+docker 8081 Select: clients - maria - Adminer ["سارة محمود","القاهرة","José Muñoz","Málaga","Jiří Dvořák","Plzeň","Наталья Орлова","Казань"]
+docker 8082 Select: clients - maria - Adminer []
