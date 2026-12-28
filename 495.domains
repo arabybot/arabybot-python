@@ -34,11 +34,12 @@ line() { printf '  %-32s %s\n' "$1" "$2"; }
 # get <address>: the answer on standard output
 get() { fetch -q -T 20 -o - --user-agent='freebsd-domain-expiry/1.0.0 (+https://arabyhost.com)' "$1" 2> /dev/null; }
 
-# whole <address>: the same, with the request in one piece. fetch(1) sends it line by line, and the registry of .com and .net hangs up on that.
+# whole <address>: the same, with the request in one piece. fetch(1) sends it line by line, and the
+# registry of .com and .net hangs up on that.
 whole() {
     rest=${1#https://}; host=${rest%%/*}; port=443
     case $host in *:*) port=${host##*:} ;; esac
-    printf 'GET /%s HTTP/1.0\r\nHost: %s\r\nAccept: */*\r\nUser-Agent: freebsd-domain-expiry/1.0.0 (+https://arabyhost.com)\r\nConnection: close\r\n\r\n' "${rest#*/}" "$host" |
+    printf 'GET /%s HTTP/1.1\r\nHost: %s\r\nAccept: */*\r\nUser-Agent: freebsd-domain-expiry/1.0.0 (+https://arabyhost.com)\r\nConnection: close\r\n\r\n' "${rest#*/}" "$host" |
         timeout 25 openssl s_client -quiet -connect "${host%%:*}:$port" -servername "${host%%:*}" -verify 9 -verify_return_error \
             -verify_hostname "${host%%:*}" 2> /dev/null | awk 'NR == 1 && $2 != 200 { exit } { print }'
 }
@@ -84,7 +85,7 @@ domain() {
         line "$1" "no answer from the registry, or the name is not registered"; failed=1; return
     fi
     end=$(printf '%s' "$answer" | tr -d '\n' | sed 's/"eventAction"[ ]*:[ ]*"registrar expiration"/x/g' | tr '{}' '\n\n' |
-        grep -E '"eventAction"[ ]*:[ ]*"expiration"' | sed -n 's/.*"eventDate"[ ]*:[ ]*"\([0-9-]*\).*/\1/p' | head -1)
+        grep -E '"eventAction"[ ]*:[ ]*"expiration"' | sed -n 's/.*"eventDate"[ ]*:[ ]*"\([0-9]\{4\}-[0-9]\{2\}-[0-9]\{2\}\)[T "].*/\1/p' | head -1)
     if [ -z "$end" ]; then
         line "$1" "its registry does not publish the date"; failed=1; return
     fi

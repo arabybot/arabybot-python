@@ -3,7 +3,7 @@ echo "== beside periodic itself"
 mkdir -p /usr/local/etc/periodic/daily; install -m 755 495.domains /usr/local/etc/periodic/daily/
 cat >> /etc/periodic.conf <<'C'
 daily_domains_enable="YES"
-daily_domains_list="freebsd.org arabyhost.com arabybot.com wikipedia.org gov.sa denic.de"
+daily_domains_list="freebsd.org arabyhost.com arabybot.com wikipedia.org archive.net example.info google.shop web.dev gov.sa denic.de"
 daily_domains_certificates="www.freebsd.org arabyhost.com"
 daily_domains_verbose="YES"
 daily_output="/tmp/daily"

@@ -37,7 +37,7 @@ def hang_up_on_pieces():
         try:
             visitor, _ = door.accept()
             request = visitor.recv(4096).decode()
-            if "\r\n\r\n" in request:
+            if "\r\n\r\n" in request and " HTTP/1.1\r\n" in request:
                 asked.append(request.split("\r\n")[0])
                 file = ROOT / "domain" / request.split()[1].split("/")[-1]
                 body = file.read_bytes() if file.is_file() else b'{"eventAction":"expiration","eventDate":"2020-01-01T00:00:00Z"}'
@@ -54,6 +54,7 @@ def setUpModule():
     for name, end in {"soon": 12, "today": 0, "later": 200, "gone": -4}.items():
         (ROOT / "domain" / (name + ".example")).write_text(json.dumps({"events": [first, seller, {"eventAction": "expiration", "eventDate": day(end) + "T04:00:00Z"}]}))
     (ROOT / "domain/turned.example").write_text('{\n "events" : [ {\n "eventDate" : "%sT23:59:59.0Z",\n "eventAction" : "expiration" } ] }' % day(3))
+    (ROOT / "domain/cut.example").write_text('{"events":[{"eventDate":"2099-01-1')
     (ROOT / "domain/silent.example").write_text(json.dumps({"events": [first, seller]}))
     (ROOT / "dns.json").write_text(json.dumps({"version": "1.0", "services": [
         [["other"], ["http://none.invalid/"]], [["test", "example"], ["https://localhost:8443/"]], [["strict"], ["https://localhost:8444/v1/"]], [["wrong"], ["https://127.0.0.1:8444/v1/"]]]}, indent=2))
@@ -97,9 +98,9 @@ class Domains(unittest.TestCase):
         self.assertEqual(run("now", enable="NO", list="later.example")[1], ["later.example domain ends on %s, in 200 days" % day(200)])
 
     def test_what_cannot_be_known_is_said(self):
-        code, lines, _text = run(list="silent.example nobody.example a.none name.other -x.example a..example word a;id.example $(id).example")
+        code, lines, _text = run(list="silent.example cut.example nobody.example a.none name.other -x.example a..example word a;id.example $(id).example")
         self.assertEqual(code, 3)
-        self.assertEqual(lines, ["silent.example its registry does not publish the date",
+        self.assertEqual(lines, ["silent.example its registry does not publish the date", "cut.example its registry does not publish the date",
                                  "nobody.example no answer from the registry, or the name is not registered",
                                  "a.none the registry of .none has no public address to ask", "name.other the registry of .other has no public address to ask",
                                  "-x.example is not the name of a domain", "a..example is not the name of a domain", "word is not the name of a domain",
@@ -109,7 +110,7 @@ class Domains(unittest.TestCase):
         asked.clear()
         code, lines, text = run(list="shop.strict nobody.strict")
         self.assertEqual((code, lines), (1, ["shop.strict domain ends in 3 days, on " + day(3), "nobody.strict no answer from the registry, or the name is not registered"]), text)
-        self.assertIn("GET /v1/domain/shop.strict HTTP/1.0", asked)
+        self.assertIn("GET /v1/domain/shop.strict HTTP/1.1", asked)
 
     def test_a_registry_with_a_wrong_certificate_is_not_believed(self):
         self.assertEqual(run(list="shop.wrong")[:2], (3, ["shop.wrong no answer from the registry, or the name is not registered"]))
