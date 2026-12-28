@@ -1,0 +1,21 @@
+sed -i "s#glob('~/.vim/doc/\*.arx',0,1)#glob('~/.vim/pack/arabic/start/vim-arabic/doc/*.arx',0,1)#" links.vim
+vim -u $HOME/.vimrc -N -es -S links.vim < /dev/null > /dev/null 2>&1; cat links.txt
+one(){ n=$1; shift; "$@" > /dev/null 2>&1 & P=$!; sleep 7; import -window root $O/$n.png; kill $P; sleep 1; }
+t(){ n=$1; shift; one $n xfce4-terminal --disable-server --hide-menubar --hide-scrollbar --geometry 92x34 --color-bg='#fffdf6' --color-text='#1d1d1d' -x bash -c "$*"; }
+cp $HOME/.vim/pack/arabic/start/vim-arabic/tutor/tutor1.ar .
+t help 'vim -c help -c only'
+t en 'vim -c "help help.txt@en" -c only'
+t arabic 'vim -c "help arabic.txt" -c only'
+t arabic2 'vim -c "help arabic-terminal" -c only -c "normal zt"'
+t arabic3 'vim -c "help arabickeymap" -c only -c "normal zt"'
+t usr01 'vim -c "help 01.2" -c only -c "normal zt"'
+t usr02 'vim -c "help 02.7" -c only -c "normal zt"'
+t usr02b 'vim -c "help help-summary" -c only -c "normal 30jzt"'
+t tut1 'vim tutor1.ar'
+t tut2 'vim tutor1.ar -c "/1.1.2:" -c "normal kzt"'
+t tut3 'vim tutor1.ar -c "/1.2.2:" -c "normal kzt"'
+t tut4 'vim tutor1.ar -c "/1.4.4:" -c "normal kzt"'
+t tut5 'vim tutor1.ar -c "/1.5.3:" -c "normal kzt"'
+t tut6 'vim tutor1.ar -c "/1.6.4:" -c "normal kzt"'
+t tut7 'vim tutor1.ar -c "/1.7.3:" -c "normal kzt"'
+one mlhelp mlterm -g 92x34 -e bash -c 'vim -c help -c only'

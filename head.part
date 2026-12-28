@@ -1,0 +1,6 @@
+O=$PWD/../out/s; export DISPLAY=:99
+Xvfb :99 -screen 0 1000x760x24 > /dev/null 2>&1 & sleep 2
+(openbox > /dev/null 2>&1 &) ; sleep 1
+vim -es -c "helptags vim-arabic/doc" -c q; cp vim-arabic/doc/tags-ar ../out/s/tags-ar.txt
+which zip || sudo apt-get install -y zip > /dev/null 2>&1; zip -qr vim-arabic-help-1.0.zip vim-arabic; unzip -l vim-arabic-help-1.0.zip | tail -12
+P=$HOME/.vim/pack/arabic/start; mkdir -p $P; unzip -q vim-arabic-help-1.0.zip -d $P; cat $P/vim-arabic/vimrc-arabic.vim >> $HOME/.vimrc; ls $P/vim-arabic/doc

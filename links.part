@@ -1,0 +1,21 @@
+cat > links.vim <<'V'
+let bad=[] | let n=0 | let ar=0
+for f in glob('~/.vim/doc/*.arx',0,1)
+  for l in readfile(f)
+    let i=0
+    while 1
+      let m=matchstrpos(l,'|\zs[^| \t]\+\ze|',i)
+      if m[1]<0 | break | endif
+      let i=m[2]+1 | let n+=1
+      try
+        silent exe 'help '.escape(m[0],'|"')
+        if expand('%:e')=='arx' | let ar+=1 | endif
+        helpclose
+      catch
+        call add(bad,fnamemodify(f,':t').': '.m[0].' '.v:exception)
+      endtry
+    endwhile
+  endfor
+endfor
+call writefile(['links '.n.' arabic targets '.ar]+bad,'links.txt') | qa!
+V
