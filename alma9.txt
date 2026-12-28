@@ -1,0 +1,74 @@
+--- OS
+AlmaLinux 9.9 (Chartreuse Bobcat)
+5.14.0-741.27.1.el9_9.x86_64
+/usr/bin/cloud-init 24.4-8.el9_8.1.alma.1
+/usr/bin/growpart
+/usr/sbin/parted
+/usr/sbin/sgdisk
+BIOS
+gpt
+enabled
+--- 1. first start, disk 12G
+/dev/vda4      xfs    11G  887M  9.9G   9% /
+vda      12G disk        
+├─vda1    1M part        
+├─vda2  200M part vfat   /boot/efi
+├─vda3    1G part xfs    /boot
+└─vda4 10.8G part xfs    /
+--- 2. disk 24G, after shutdown and start
+/dev/vda4      xfs    23G  1.2G   22G   5% /
+vda      24G disk        
+├─vda1    1M part        
+├─vda2  200M part vfat   /boot/efi
+├─vda3    1G part xfs    /boot
+└─vda4 22.8G part xfs    /
+2026-12-28 16:26:15,497 - cc_resizefs.py[DEBUG]: resize_info: dev=/dev/vda4 mnt_point=/ path=/
+2026-12-28 16:26:15,497 - cc_resizefs.py[DEBUG]: Resizing / (xfs) using xfs_growfs /
+2026-12-28 16:26:17,635 - cc_resizefs.py[DEBUG]: Resized root filesystem (type=xfs, val=True)
+2026-12-28 16:26:17,636 - handlers.py[DEBUG]: finish: init-network/config-resizefs: SUCCESS: config-resizefs ran successfully and took 2.139 seconds
+--- 3. disk 36G while running, nothing typed yet
+{"return": {}}
+/dev/vda4      xfs    23G  1.2G   22G   5% /
+vda      36G disk        
+├─vda1    1M part        
+├─vda2  200M part vfat   /boot/efi
+├─vda3    1G part xfs    /boot
+└─vda4 22.8G part xfs    /
+--- 4. plain restart of the running system
+[   20.381013] vda: detected capacity change from 50331648 to 75497472
+/dev/vda4      xfs    35G  1.3G   34G   4% /
+vda      36G disk        
+├─vda1    1M part        
+├─vda2  200M part vfat   /boot/efi
+├─vda3    1G part xfs    /boot
+└─vda4 34.8G part xfs    /
+--- 5. cloud-init switched off, disk 48G, start
+/dev/vda4      xfs    35G  1.3G   34G   4% /
+vda      48G disk        
+├─vda1    1M part        
+├─vda2  200M part vfat   /boot/efi
+├─vda3    1G part xfs    /boot
+└─vda4 34.8G part xfs    /
+--- 6. commands
+root on /dev/vda4 (xfs)
+$ growpart /dev/vda 4
+CHANGED: partition=4 start=2510848 old: size=72986591 end=75497438 new: size=98152415 end=100663262
+exit 0
+$ xfs_growfs /
+realtime =none                   extsz=4096   blocks=0, rtextents=0
+data blocks changed from 9123323 to 12269051
+/dev/vda4      xfs    47G  1.4G   46G   3% /
+vda      48G disk        
+├─vda1    1M part        
+├─vda2  200M part vfat   /boot/efi
+├─vda3    1G part xfs    /boot
+└─vda4 46.8G part xfs    /
+--- 7. files
+      1 1: OK
+      1 2: OK
+      1 3: OK
+      1 4: OK
+      1 5: OK
+$ growpart again
+NOCHANGE: partition 4 is size 98152415. it cannot be grown
+--- done

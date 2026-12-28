@@ -1,0 +1,68 @@
+--- OS
+Arch Linux
+7.3.8-arch1-1
+/usr/bin/cloud-init 26.2.1
+/usr/bin/growpart
+/usr/bin/sgdisk
+BIOS
+NAME           TYPE SIZE USED PRIO
+/swap/swapfile file 512M   0B   -1
+gpt
+not-found
+--- 1. first start, disk 12G
+/dev/vda3      btrfs   12G  1.2G   11G  10% /
+vda      12G disk       
+|-vda1    1M part       
+|-vda2  300M part vfat  /efi
+`-vda3 11.7G part btrfs /
+--- 2. disk 24G, after shutdown and start
+/dev/vda3      btrfs   24G  1.4G   23G   6% /
+vda      24G disk       
+|-vda1    1M part       
+|-vda2  300M part vfat  /efi
+`-vda3 23.7G part btrfs /
+2026-12-28 16:31:34,822 - cc_resizefs.py[DEBUG]: resize_info: dev=/dev/vda3 mnt_point=/ path=/
+2026-12-28 16:31:34,834 - cc_resizefs.py[DEBUG]: Resizing / (btrfs) using btrfs filesystem resize --enqueue max /
+2026-12-28 16:31:34,840 - cc_resizefs.py[DEBUG]: Resized root filesystem (type=btrfs, val=True)
+2026-12-28 16:31:34,841 - handlers.py[DEBUG]: finish: init-network/config-resizefs: SUCCESS: config-resizefs ran successfully and took 0.019 seconds (duration: 0.019s)
+--- 3. disk 36G while running, nothing typed yet
+{"return": {}}
+/dev/vda3      btrfs   24G  1.4G   23G   6% /
+vda      36G disk       
+|-vda1    1M part       
+|-vda2  300M part vfat  /efi
+`-vda3 23.7G part btrfs /
+--- 4. plain restart of the running system
+[   85.837173] [     T10] vda: detected capacity change from 50331648 to 75497472
+/dev/vda3      btrfs   36G  1.4G   35G   4% /
+vda      36G disk       
+|-vda1    1M part       
+|-vda2  300M part vfat  /efi
+`-vda3 35.7G part btrfs /
+--- 5. cloud-init switched off, disk 48G, start
+/dev/vda3      btrfs   36G  1.4G   35G   4% /
+vda      48G disk       
+|-vda1    1M part       
+|-vda2  300M part vfat  /efi
+`-vda3 35.7G part btrfs /
+--- 6. commands
+root on /dev/vda3 (btrfs)
+$ growpart /dev/vda 3
+CHANGED: partition=3 start=618496 old: size=74876928 end=75495423 new: size=100042752 end=100661247
+exit 0
+$ btrfs filesystem resize max /
+Resize device id 1 (/dev/vda3) from 35.70GiB to max
+/dev/vda3      btrfs   48G  1.4G   47G   3% /
+vda      48G disk       
+|-vda1    1M part       
+|-vda2  300M part vfat  /efi
+`-vda3 47.7G part btrfs /
+--- 7. files
+      1 1: OK
+      1 2: OK
+      1 3: OK
+      1 4: OK
+      1 5: OK
+$ growpart again
+NOCHANGE: partition 3 size is 51221889024 bytes (100042752 sectors of 512). it cannot be grown
+--- done

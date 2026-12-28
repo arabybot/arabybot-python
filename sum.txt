@@ -1,0 +1,751 @@
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+crw-rw---- 1 root kvm 10, 232 Dec 28 16:22 /dev/kvm
+/dev/root       145G   59G   86G  41% /
+=== alma10
+--- OS
+AlmaLinux 10.3 (Mauve Lion)
+6.12.0-264.24.1.el10_3.x86_64
+/usr/bin/cloud-init 24.4-7.el10_2.1.alma.1
+/usr/bin/growpart
+/usr/sbin/parted
+BIOS
+gpt
+enabled
+--- 1. first start, disk 12G
+/dev/vda4      xfs    11G  934M  9.9G   9% /
+vda      12G disk      
+├─vda1    1M part      
+├─vda2  200M part vfat /boot/efi
+├─vda3    1G part xfs  /boot
+└─vda4 10.8G part xfs  /
+--- 2. disk 24G, after shutdown and start
+/dev/vda4      xfs    23G  1.4G   22G   6% /
+vda      24G disk      
+├─vda1    1M part      
+├─vda2  200M part vfat /boot/efi
+├─vda3    1G part xfs  /boot
+└─vda4 22.8G part xfs  /
+2026-12-28 16:27:53,601 - cc_resizefs.py[DEBUG]: resize_info: dev=/dev/vda4 mnt_point=/ path=/
+2026-12-28 16:27:53,601 - cc_resizefs.py[DEBUG]: Resizing / (xfs) using xfs_growfs /
+2026-12-28 16:27:53,629 - cc_resizefs.py[DEBUG]: Resized root filesystem (type=xfs, val=True)
+2026-12-28 16:27:53,629 - handlers.py[DEBUG]: finish: init-network/config-resizefs: SUCCESS: config-resizefs ran successfully and took 0.028 seconds
+--- 3. disk 36G while running, nothing typed yet
+{"return": {}}
+/dev/vda4      xfs    23G  1.4G   22G   6% /
+vda      36G disk      
+├─vda1    1M part      
+├─vda2  200M part vfat /boot/efi
+├─vda3    1G part xfs  /boot
+└─vda4 22.8G part xfs  /
+--- 4. plain restart of the running system
+[   15.832932] vda: detected capacity change from 50331648 to 75497472
+/dev/vda4      xfs    35G  1.6G   34G   5% /
+vda      36G disk      
+├─vda1    1M part      
+├─vda2  200M part vfat /boot/efi
+├─vda3    1G part xfs  /boot
+└─vda4 34.8G part xfs  /
+--- 5. cloud-init switched off, disk 48G, start
+/dev/vda4      xfs    35G  1.6G   34G   5% /
+vda      48G disk      
+├─vda1    1M part      
+├─vda2  200M part vfat /boot/efi
+├─vda3    1G part xfs  /boot
+└─vda4 34.8G part xfs  /
+--- 6. commands
+root on /dev/vda4 (xfs)
+$ growpart /dev/vda 4
+CHANGED: partition=4 start=2510848 old: size=72986591 end=75497438 new: size=98152415 end=100663262
+exit 0
+$ xfs_growfs /
+         =                       zoned=0      start=0 reserved=0
+data blocks changed from 9123323 to 12269051
+/dev/vda4      xfs    47G  1.8G   45G   4% /
+vda      48G disk      
+├─vda1    1M part      
+├─vda2  200M part vfat /boot/efi
+├─vda3    1G part xfs  /boot
+└─vda4 46.8G part xfs  /
+--- 7. files
+      1 1: OK
+      1 2: OK
+      1 3: OK
+      1 4: OK
+      1 5: OK
+$ growpart again
+NOCHANGE: partition 4 is size 98152415. it cannot be grown
+--- done
+=== alma9
+--- OS
+AlmaLinux 9.9 (Chartreuse Bobcat)
+5.14.0-741.27.1.el9_9.x86_64
+/usr/bin/cloud-init 24.4-8.el9_8.1.alma.1
+/usr/bin/growpart
+/usr/sbin/parted
+/usr/sbin/sgdisk
+BIOS
+gpt
+enabled
+--- 1. first start, disk 12G
+/dev/vda4      xfs    11G  887M  9.9G   9% /
+vda      12G disk        
+├─vda1    1M part        
+├─vda2  200M part vfat   /boot/efi
+├─vda3    1G part xfs    /boot
+└─vda4 10.8G part xfs    /
+--- 2. disk 24G, after shutdown and start
+/dev/vda4      xfs    23G  1.2G   22G   5% /
+vda      24G disk        
+├─vda1    1M part        
+├─vda2  200M part vfat   /boot/efi
+├─vda3    1G part xfs    /boot
+└─vda4 22.8G part xfs    /
+2026-12-28 16:26:15,497 - cc_resizefs.py[DEBUG]: resize_info: dev=/dev/vda4 mnt_point=/ path=/
+2026-12-28 16:26:15,497 - cc_resizefs.py[DEBUG]: Resizing / (xfs) using xfs_growfs /
+2026-12-28 16:26:17,635 - cc_resizefs.py[DEBUG]: Resized root filesystem (type=xfs, val=True)
+2026-12-28 16:26:17,636 - handlers.py[DEBUG]: finish: init-network/config-resizefs: SUCCESS: config-resizefs ran successfully and took 2.139 seconds
+--- 3. disk 36G while running, nothing typed yet
+{"return": {}}
+/dev/vda4      xfs    23G  1.2G   22G   5% /
+vda      36G disk        
+├─vda1    1M part        
+├─vda2  200M part vfat   /boot/efi
+├─vda3    1G part xfs    /boot
+└─vda4 22.8G part xfs    /
+--- 4. plain restart of the running system
+[   20.381013] vda: detected capacity change from 50331648 to 75497472
+/dev/vda4      xfs    35G  1.3G   34G   4% /
+vda      36G disk        
+├─vda1    1M part        
+├─vda2  200M part vfat   /boot/efi
+├─vda3    1G part xfs    /boot
+└─vda4 34.8G part xfs    /
+--- 5. cloud-init switched off, disk 48G, start
+/dev/vda4      xfs    35G  1.3G   34G   4% /
+vda      48G disk        
+├─vda1    1M part        
+├─vda2  200M part vfat   /boot/efi
+├─vda3    1G part xfs    /boot
+└─vda4 34.8G part xfs    /
+--- 6. commands
+root on /dev/vda4 (xfs)
+$ growpart /dev/vda 4
+CHANGED: partition=4 start=2510848 old: size=72986591 end=75497438 new: size=98152415 end=100663262
+exit 0
+$ xfs_growfs /
+realtime =none                   extsz=4096   blocks=0, rtextents=0
+data blocks changed from 9123323 to 12269051
+/dev/vda4      xfs    47G  1.4G   46G   3% /
+vda      48G disk        
+├─vda1    1M part        
+├─vda2  200M part vfat   /boot/efi
+├─vda3    1G part xfs    /boot
+└─vda4 46.8G part xfs    /
+--- 7. files
+      1 1: OK
+      1 2: OK
+      1 3: OK
+      1 4: OK
+      1 5: OK
+$ growpart again
+NOCHANGE: partition 4 is size 98152415. it cannot be grown
+--- done
+=== arch
+--- OS
+Arch Linux
+7.3.8-arch1-1
+/usr/bin/cloud-init 26.2.1
+/usr/bin/growpart
+/usr/bin/sgdisk
+BIOS
+NAME           TYPE SIZE USED PRIO
+/swap/swapfile file 512M   0B   -1
+gpt
+not-found
+--- 1. first start, disk 12G
+/dev/vda3      btrfs   12G  1.2G   11G  10% /
+vda      12G disk       
+|-vda1    1M part       
+|-vda2  300M part vfat  /efi
+`-vda3 11.7G part btrfs /
+--- 2. disk 24G, after shutdown and start
+/dev/vda3      btrfs   24G  1.4G   23G   6% /
+vda      24G disk       
+|-vda1    1M part       
+|-vda2  300M part vfat  /efi
+`-vda3 23.7G part btrfs /
+2026-12-28 16:31:34,822 - cc_resizefs.py[DEBUG]: resize_info: dev=/dev/vda3 mnt_point=/ path=/
+2026-12-28 16:31:34,834 - cc_resizefs.py[DEBUG]: Resizing / (btrfs) using btrfs filesystem resize --enqueue max /
+2026-12-28 16:31:34,840 - cc_resizefs.py[DEBUG]: Resized root filesystem (type=btrfs, val=True)
+2026-12-28 16:31:34,841 - handlers.py[DEBUG]: finish: init-network/config-resizefs: SUCCESS: config-resizefs ran successfully and took 0.019 seconds (duration: 0.019s)
+--- 3. disk 36G while running, nothing typed yet
+{"return": {}}
+/dev/vda3      btrfs   24G  1.4G   23G   6% /
+vda      36G disk       
+|-vda1    1M part       
+|-vda2  300M part vfat  /efi
+`-vda3 23.7G part btrfs /
+--- 4. plain restart of the running system
+[   85.837173] [     T10] vda: detected capacity change from 50331648 to 75497472
+/dev/vda3      btrfs   36G  1.4G   35G   4% /
+vda      36G disk       
+|-vda1    1M part       
+|-vda2  300M part vfat  /efi
+`-vda3 35.7G part btrfs /
+--- 5. cloud-init switched off, disk 48G, start
+/dev/vda3      btrfs   36G  1.4G   35G   4% /
+vda      48G disk       
+|-vda1    1M part       
+|-vda2  300M part vfat  /efi
+`-vda3 35.7G part btrfs /
+--- 6. commands
+root on /dev/vda3 (btrfs)
+$ growpart /dev/vda 3
+CHANGED: partition=3 start=618496 old: size=74876928 end=75495423 new: size=100042752 end=100661247
+exit 0
+$ btrfs filesystem resize max /
+Resize device id 1 (/dev/vda3) from 35.70GiB to max
+/dev/vda3      btrfs   48G  1.4G   47G   3% /
+vda      48G disk       
+|-vda1    1M part       
+|-vda2  300M part vfat  /efi
+`-vda3 47.7G part btrfs /
+--- 7. files
+      1 1: OK
+      1 2: OK
+      1 3: OK
+      1 4: OK
+      1 5: OK
+$ growpart again
+NOCHANGE: partition 3 size is 51221889024 bytes (100042752 sectors of 512). it cannot be grown
+--- done
+=== debian12
+--- OS
+Debian GNU/Linux 12 (bookworm)
+6.1.0-59-amd64
+/usr/bin/cloud-init 22.4.2
+/usr/bin/growpart
+/usr/sbin/sgdisk
+BIOS
+gpt
+enabled
+--- 1. first start, disk 12G
+/dev/vda1      ext4   12G 1002M   11G   9% /
+vda       12G disk        
+├─vda1  11.9G part ext4   /
+├─vda14    3M part        
+└─vda15  124M part vfat   /boot/efi
+--- 2. disk 24G, after shutdown and start
+/dev/vda1      ext4   24G  1.2G   22G   6% /
+vda       24G disk        
+├─vda1  23.9G part ext4   /
+├─vda14    3M part        
+└─vda15  124M part vfat   /boot/efi
+2026-12-28 16:27:55,155 - cc_resizefs.py[DEBUG]: resize_info: dev=/dev/vda1 mnt_point=/ path=/
+2026-12-28 16:27:55,155 - cc_resizefs.py[DEBUG]: Resizing / (ext4) using resize2fs /dev/vda1
+2026-12-28 16:27:55,222 - cc_resizefs.py[DEBUG]: Resized root filesystem (type=ext4, val=True)
+2026-12-28 16:27:55,222 - handlers.py[DEBUG]: finish: init-network/config-resizefs: SUCCESS: config-resizefs ran successfully
+--- 3. disk 36G while running, nothing typed yet
+{"return": {}}
+/dev/vda1      ext4   24G  1.2G   22G   6% /
+vda       36G disk        
+├─vda1  23.9G part ext4   /
+├─vda14    3M part        
+└─vda15  124M part vfat   /boot/efi
+--- 4. plain restart of the running system
+[   12.635986] vda: detected capacity change from 50331648 to 75497472
+/dev/vda1      ext4   36G  1.2G   33G   4% /
+vda       36G disk        
+├─vda1  35.9G part ext4   /
+├─vda14    3M part        
+└─vda15  124M part vfat   /boot/efi
+--- 5. cloud-init switched off, disk 48G, start
+/dev/vda1      ext4   48G  1.2G   44G   3% /
+vda       48G disk        
+├─vda1  47.9G part ext4   /
+├─vda14    3M part        
+└─vda15  124M part vfat   /boot/efi
+--- 6. commands
+root on /dev/vda1 (ext4)
+$ growpart /dev/vda 1
+NOCHANGE: partition 1 is size 100401119. it cannot be grown
+exit 1
+$ resize2fs /dev/vda1
+resize2fs 1.47.0 (5-Feb-2023)
+The filesystem is already 12550139 (4k) blocks long.  Nothing to do!
+
+/dev/vda1      ext4   48G  1.2G   44G   3% /
+vda       48G disk        
+├─vda1  47.9G part ext4   /
+├─vda14    3M part        
+└─vda15  124M part vfat   /boot/efi
+--- 7. files
+      1 1: OK
+      1 2: OK
+      1 3: OK
+      1 4: OK
+      1 5: OK
+$ growpart again
+NOCHANGE: partition 1 is size 100401119. it cannot be grown
+--- done
+=== debian13
+--- OS
+Debian GNU/Linux 13 (trixie)
+6.12.122+deb13-amd64
+/usr/bin/cloud-init 25.1.4
+/usr/bin/growpart
+/usr/sbin/sgdisk
+BIOS
+gpt
+not-found
+--- 1. first start, disk 12G
+/dev/vda1      ext4   12G  693M   11G   7% /
+vda       12G disk      
+├─vda1  11.9G part ext4 /
+├─vda14    3M part      
+└─vda15  124M part vfat /boot/efi
+--- 2. disk 24G, after shutdown and start
+/dev/vda1      ext4   24G  884M   22G   4% /
+vda       24G disk      
+├─vda1  23.9G part ext4 /
+├─vda14    3M part      
+└─vda15  124M part vfat /boot/efi
+2026-12-28 16:26:15,266 - cc_resizefs.py[DEBUG]: resize_info: dev=/dev/vda1 mnt_point=/ path=/
+2026-12-28 16:26:15,266 - cc_resizefs.py[DEBUG]: Resizing / (ext4) using resize2fs /dev/vda1
+2026-12-28 16:26:15,447 - cc_resizefs.py[DEBUG]: Resized root filesystem (type=ext4, val=True)
+2026-12-28 16:26:15,447 - handlers.py[DEBUG]: finish: init-network/config-resizefs: SUCCESS: config-resizefs ran successfully and took 0.182 seconds
+--- 3. disk 36G while running, nothing typed yet
+{"return": {}}
+/dev/vda1      ext4   24G  884M   22G   4% /
+vda       36G disk      
+├─vda1  23.9G part ext4 /
+├─vda14    3M part      
+└─vda15  124M part vfat /boot/efi
+--- 4. plain restart of the running system
+[   15.948224] vda: detected capacity change from 50331648 to 75497472
+/dev/vda1      ext4   36G  884M   33G   3% /
+vda       36G disk      
+├─vda1  35.9G part ext4 /
+├─vda14    3M part      
+└─vda15  124M part vfat /boot/efi
+--- 5. cloud-init switched off, disk 48G, start
+/dev/vda1      ext4   48G  884M   45G   2% /
+vda       48G disk      
+├─vda1  47.9G part ext4 /
+├─vda14    3M part      
+└─vda15  124M part vfat /boot/efi
+--- 6. commands
+root on /dev/vda1 (ext4)
+$ growpart /dev/vda 1
+NOCHANGE: partition 1 is size 100401119. it cannot be grown
+exit 1
+$ resize2fs /dev/vda1
+resize2fs 1.47.2 (1-Jan-2025)
+The filesystem is already 12550139 (4k) blocks long.  Nothing to do!
+
+/dev/vda1      ext4   48G  884M   45G   2% /
+vda       48G disk      
+├─vda1  47.9G part ext4 /
+├─vda14    3M part      
+└─vda15  124M part vfat /boot/efi
+--- 7. files
+      1 1: OK
+      1 2: OK
+      1 3: OK
+      1 4: OK
+      1 5: OK
+$ growpart again
+NOCHANGE: partition 1 is size 100401119. it cannot be grown
+--- done
+=== rocky9
+--- OS
+Rocky Linux 9.9 (Blue Onyx)
+5.14.0-741.22.1.el9_9.x86_64
+/usr/bin/cloud-init 24.4-8.el9_8.1.rocky.0.1
+/usr/bin/growpart
+/usr/sbin/parted
+/usr/sbin/sgdisk
+BIOS
+gpt
+enabled
+--- 1. first start, disk 12G
+/dev/vda4      xfs    11G  1.1G  9.9G  10% /
+vda      12G disk        
+├─vda1    2M part        
+├─vda2  100M part vfat   /efi
+├─vda3 1000M part xfs    /boot
+└─vda4 10.9G part xfs    /
+--- 2. disk 24G, after shutdown and start
+/dev/vda4      xfs    23G  1.4G   22G   6% /
+vda      24G disk        
+├─vda1    2M part        
+├─vda2  100M part vfat   /efi
+├─vda3 1000M part xfs    /boot
+└─vda4 22.9G part xfs    /
+2026-12-28 16:26:24,170 - cc_resizefs.py[DEBUG]: resize_info: dev=/dev/vda4 mnt_point=/ path=/
+2026-12-28 16:26:24,170 - cc_resizefs.py[DEBUG]: Resizing / (xfs) using xfs_growfs /
+2026-12-28 16:26:24,213 - cc_resizefs.py[DEBUG]: Resized root filesystem (type=xfs, val=True)
+2026-12-28 16:26:24,214 - handlers.py[DEBUG]: finish: init-network/config-resizefs: SUCCESS: config-resizefs ran successfully and took 0.044 seconds
+--- 3. disk 36G while running, nothing typed yet
+{"return": {}}
+/dev/vda4      xfs    23G  1.4G   22G   6% /
+vda      36G disk        
+├─vda1    2M part        
+├─vda2  100M part vfat   /efi
+├─vda3 1000M part xfs    /boot
+└─vda4 22.9G part xfs    /
+--- 4. plain restart of the running system
+[   13.327413] vda: detected capacity change from 50331648 to 75497472
+/dev/vda4      xfs    35G  1.4G   34G   4% /
+vda      36G disk        
+├─vda1    2M part        
+├─vda2  100M part vfat   /efi
+├─vda3 1000M part xfs    /boot
+└─vda4 34.9G part xfs    /
+--- 5. cloud-init switched off, disk 48G, start
+/dev/vda4      xfs    35G  1.4G   34G   4% /
+vda      48G disk        
+├─vda1    2M part        
+├─vda2  100M part vfat   /efi
+├─vda3 1000M part xfs    /boot
+└─vda4 34.9G part xfs    /
+--- 6. commands
+root on /dev/vda4 (xfs)
+$ growpart /dev/vda 4
+CHANGED: partition=4 start=2258944 old: size=73238495 end=75497438 new: size=98404319 end=100663262
+exit 0
+$ xfs_growfs /
+realtime =none                   extsz=4096   blocks=0, rtextents=0
+data blocks changed from 9154811 to 12300539
+/dev/vda4      xfs    47G  1.5G   46G   4% /
+vda      48G disk        
+├─vda1    2M part        
+├─vda2  100M part vfat   /efi
+├─vda3 1000M part xfs    /boot
+└─vda4 46.9G part xfs    /
+--- 7. files
+      1 1: OK
+      1 2: OK
+      1 3: OK
+      1 4: OK
+      1 5: OK
+$ growpart again
+NOCHANGE: partition 4 is size 98404319. it cannot be grown
+--- done
+=== rocky9lvm
+--- OS
+Rocky Linux 9.9 (Blue Onyx)
+5.14.0-741.22.1.el9_9.x86_64
+/usr/bin/cloud-init 24.4-8.el9_8.1.rocky.0.1
+/usr/bin/growpart
+/usr/sbin/parted
+/usr/sbin/sgdisk
+BIOS
+gpt
+enabled
+--- 1. first start, disk 12G
+/dev/mapper/rocky-lvroot xfs   8.8G  1.1G  7.7G  12% /
+vda                12G disk             
+├─vda1              2M part             
+├─vda2            100M part vfat        /efi
+├─vda3           1000M part xfs         /boot
+└─vda4            8.9G part LVM2_member 
+  └─rocky-lvroot  8.8G lvm  xfs         /
+--- 2. disk 24G, after shutdown and start
+/dev/mapper/rocky-lvroot xfs   8.8G  1.3G  7.6G  14% /
+vda                24G disk             
+├─vda1              2M part             
+├─vda2            100M part vfat        /efi
+├─vda3           1000M part xfs         /boot
+└─vda4            8.9G part LVM2_member 
+  └─rocky-lvroot  8.8G lvm  xfs         /
+2026-12-28 16:28:53,620 - cc_resizefs.py[DEBUG]: resize_info: dev=/dev/mapper/rocky-lvroot mnt_point=/ path=/
+2026-12-28 16:28:53,620 - cc_resizefs.py[DEBUG]: Resizing / (xfs) using xfs_growfs /
+2026-12-28 16:28:53,627 - cc_resizefs.py[DEBUG]: Resized root filesystem (type=xfs, val=True)
+2026-12-28 16:28:53,628 - handlers.py[DEBUG]: finish: init-network/config-resizefs: SUCCESS: config-resizefs ran successfully and took 0.008 seconds
+--- 3. disk 36G while running, nothing typed yet
+{"return": {}}
+/dev/mapper/rocky-lvroot xfs   8.8G  1.3G  7.6G  14% /
+vda                36G disk             
+├─vda1              2M part             
+├─vda2            100M part vfat        /efi
+├─vda3           1000M part xfs         /boot
+└─vda4            8.9G part LVM2_member 
+  └─rocky-lvroot  8.8G lvm  xfs         /
+--- 4. plain restart of the running system
+[   13.287727] vda: detected capacity change from 50331648 to 75497472
+/dev/mapper/rocky-lvroot xfs   8.8G  1.3G  7.6G  14% /
+vda                36G disk             
+├─vda1              2M part             
+├─vda2            100M part vfat        /efi
+├─vda3           1000M part xfs         /boot
+└─vda4            8.9G part LVM2_member 
+  └─rocky-lvroot  8.8G lvm  xfs         /
+--- 5. cloud-init switched off, disk 48G, start
+/dev/mapper/rocky-lvroot xfs   8.8G  1.3G  7.6G  14% /
+vda                48G disk             
+├─vda1              2M part             
+├─vda2            100M part vfat        /efi
+├─vda3           1000M part xfs         /boot
+└─vda4            8.9G part LVM2_member 
+  └─rocky-lvroot  8.8G lvm  xfs         /
+--- 6. commands
+root on /dev/mapper/rocky-lvroot (xfs)
+$ growpart /dev/vda 4
+CHANGED: partition=4 start=2258944 old: size=18712543 end=20971486 new: size=98404319 end=100663262
+exit 0
+$ pvresize /dev/vda4
+  Physical volume "/dev/vda4" changed
+  1 physical volume(s) resized or updated / 0 physical volume(s) not resized
+$ lvextend -l +100%FREE /dev/mapper/rocky-lvroot
+  Size of logical volume rocky/lvroot changed from <8.79 GiB (2250 extents) to <46.92 GiB (12011 extents).
+  Logical volume rocky/lvroot successfully resized.
+$ xfs_growfs /
+realtime =none                   extsz=4096   blocks=0, rtextents=0
+data blocks changed from 2304000 to 12299264
+/dev/mapper/rocky-lvroot xfs    47G  1.5G   46G   4% /
+vda                48G disk             
+├─vda1              2M part             
+├─vda2            100M part vfat        /efi
+├─vda3           1000M part xfs         /boot
+└─vda4           46.9G part LVM2_member 
+  └─rocky-lvroot 46.9G lvm  xfs         /
+--- 7. files
+      1 1: OK
+      1 2: OK
+      1 3: OK
+      1 4: OK
+      1 5: OK
+$ growpart again
+--- done
+=== ubuntu2204
+--- OS
+Ubuntu 22.04.5 LTS
+5.15.0-208-generic
+/usr/bin/cloud-init 26.1-0ubuntu1~22.04.2
+/usr/bin/growpart
+/usr/sbin/parted
+/usr/sbin/sgdisk
+BIOS
+gpt
+enabled
+--- 1. first start, disk 12G
+/dev/vda1      ext4   12G  1.7G  9.9G  15% /
+vda       12G disk        
+├─vda1  11.9G part ext4   /
+├─vda14    4M part        
+└─vda15  106M part vfat   /boot/efi
+--- 2. disk 24G, after shutdown and start
+/dev/vda1      ext4   24G  1.9G   22G   8% /
+vda       24G disk        
+├─vda1  23.9G part ext4   /
+├─vda14    4M part        
+└─vda15  106M part vfat   /boot/efi
+2026-12-28 16:29:42,379 - cc_resizefs.py[DEBUG]: resize_info: dev=/dev/vda1 mnt_point=/ path=/
+2026-12-28 16:29:42,379 - cc_resizefs.py[DEBUG]: Resizing / (ext4) using resize2fs /dev/vda1
+2026-12-28 16:29:42,468 - cc_resizefs.py[DEBUG]: Resized root filesystem (type=ext4, val=True)
+2026-12-28 16:29:42,469 - handlers.py[DEBUG]: finish: init-network/config-resizefs: SUCCESS: config-resizefs ran successfully and took 0.091 seconds (duration: 0.091s)
+--- 3. disk 36G while running, nothing typed yet
+{"return": {}}
+/dev/vda1      ext4   24G  1.9G   22G   8% /
+vda       36G disk        
+├─vda1  23.9G part ext4   /
+├─vda14    4M part        
+└─vda15  106M part vfat   /boot/efi
+--- 4. plain restart of the running system
+[   11.779266] loop3: detected capacity change from 0 to 8
+[   15.864936] vda: detected capacity change from 50331648 to 75497472
+/dev/vda1      ext4   35G  1.9G   33G   6% /
+vda       36G disk        
+├─vda1  35.9G part ext4   /
+├─vda14    4M part        
+└─vda15  106M part vfat   /boot/efi
+--- 5. cloud-init switched off, disk 48G, start
+/dev/vda1      ext4   35G  1.9G   33G   6% /
+vda       48G disk        
+├─vda1  35.9G part ext4   /
+├─vda14    4M part        
+└─vda15  106M part vfat   /boot/efi
+--- 6. commands
+root on /dev/vda1 (ext4)
+$ growpart /dev/vda 1
+CHANGED: partition=1 start=227328 old: size=75270111 end=75497439 new: size=100435935 end=100663263
+exit 0
+$ resize2fs /dev/vda1
+resize2fs 1.46.5 (30-Dec-2021)
+Filesystem at /dev/vda1 is mounted on /; on-line resizing required
+old_desc_blocks = 5, new_desc_blocks = 6
+The filesystem on /dev/vda1 is now 12554491 (4k) blocks long.
+
+/dev/vda1      ext4   47G  1.9G   45G   4% /
+vda       48G disk        
+├─vda1  47.9G part ext4   /
+├─vda14    4M part        
+└─vda15  106M part vfat   /boot/efi
+--- 7. files
+      1 1: OK
+      1 2: OK
+      1 3: OK
+      1 4: OK
+      1 5: OK
+$ growpart again
+NOCHANGE: partition 1 is size 100435935. it cannot be grown
+--- done
+=== ubuntu2404
+--- OS
+Ubuntu 24.04.5 LTS
+6.8.0-155-generic
+/usr/bin/cloud-init 26.2-0ubuntu1~24.04.3
+/usr/bin/growpart
+/usr/sbin/parted
+/usr/sbin/sgdisk
+BIOS
+gpt
+enabled
+--- 1. first start, disk 12G
+/dev/vda1      ext4   11G  1.6G  9.0G  16% /
+vda       12G disk        
+├─vda1    11G part ext4   /
+├─vda14    4M part        
+├─vda15  106M part vfat   /boot/efi
+└─vda16  913M part ext4   /boot
+--- 2. disk 24G, after shutdown and start
+/dev/vda1      ext4   23G  1.8G   21G   9% /
+vda       24G disk        
+├─vda1    23G part ext4   /
+├─vda14    4M part        
+├─vda15  106M part vfat   /boot/efi
+└─vda16  913M part ext4   /boot
+2026-12-28 16:26:23,299 - cc_resizefs.py[DEBUG]: resize_info: dev=/dev/vda1 mnt_point=/ path=/
+2026-12-28 16:26:23,299 - cc_resizefs.py[DEBUG]: Resizing / (ext4) using resize2fs /dev/vda1
+2026-12-28 16:26:23,386 - cc_resizefs.py[DEBUG]: Resized root filesystem (type=ext4, val=True)
+2026-12-28 16:26:23,387 - handlers.py[DEBUG]: finish: init-network/config-resizefs: SUCCESS: config-resizefs ran successfully and took 0.088 seconds (duration: 0.088s)
+--- 3. disk 36G while running, nothing typed yet
+{"return": {}}
+/dev/vda1      ext4   23G  1.8G   21G   9% /
+vda       36G disk        
+├─vda1    23G part ext4   /
+├─vda14    4M part        
+├─vda15  106M part vfat   /boot/efi
+└─vda16  913M part ext4   /boot
+--- 4. plain restart of the running system
+[   12.598789] loop0: detected capacity change from 0 to 8
+[   16.175814] vda: detected capacity change from 50331648 to 75497472
+/dev/vda1      ext4   34G  1.8G   33G   6% /
+vda       36G disk        
+├─vda1    35G part ext4   /
+├─vda14    4M part        
+├─vda15  106M part vfat   /boot/efi
+└─vda16  913M part ext4   /boot
+--- 5. cloud-init switched off, disk 48G, start
+/dev/vda1      ext4   34G  1.8G   33G   6% /
+vda       48G disk        
+├─vda1    35G part ext4   /
+├─vda14    4M part        
+├─vda15  106M part vfat   /boot/efi
+└─vda16  913M part ext4   /boot
+--- 6. commands
+root on /dev/vda1 (ext4)
+$ growpart /dev/vda 1
+CHANGED: partition=1 start=2099200 old: size=73398239 end=75497438 new: size=98564063 end=100663262
+exit 0
+$ resize2fs /dev/vda1
+resize2fs 1.47.0 (5-Feb-2023)
+Filesystem at /dev/vda1 is mounted on /; on-line resizing required
+old_desc_blocks = 5, new_desc_blocks = 6
+The filesystem on /dev/vda1 is now 12320507 (4k) blocks long.
+
+/dev/vda1      ext4   46G  1.8G   44G   4% /
+vda       48G disk        
+├─vda1    47G part ext4   /
+├─vda14    4M part        
+├─vda15  106M part vfat   /boot/efi
+└─vda16  913M part ext4   /boot
+--- 7. files
+      1 1: OK
+      1 2: OK
+      1 3: OK
+      1 4: OK
+      1 5: OK
+$ growpart again
+NOCHANGE: partition 1 is size 98564063. it cannot be grown
+--- done
+=== ubuntu2604
+--- OS
+Ubuntu 26.04.1 LTS
+7.0.0-48-generic
+/usr/bin/cloud-init 26.2-0ubuntu1~26.04.3
+/usr/bin/growpart
+/usr/sbin/parted
+/usr/sbin/sgdisk
+BIOS
+gpt
+not-found
+--- 1. first start, disk 12G
+/dev/vda1      ext4   11G  1.9G  8.7G  18% /
+vda       12G disk      
+├─vda1  10.9G part ext4 /
+├─vda13 1023M part ext4 /boot
+├─vda14    4M part      
+└─vda15  106M part vfat /boot/efi
+--- 2. disk 24G, after shutdown and start
+/dev/vda1      ext4   23G  2.1G   21G  10% /
+vda       24G disk      
+├─vda1  22.9G part ext4 /
+├─vda13 1023M part ext4 /boot
+├─vda14    4M part      
+└─vda15  106M part vfat /boot/efi
+2026-12-28 16:28:25,164 - cc_resizefs.py[DEBUG]: resize_info: dev=/dev/vda1 mnt_point=/ path=/
+2026-12-28 16:28:25,164 - cc_resizefs.py[DEBUG]: Resizing / (ext4) using resize2fs /dev/vda1
+2026-12-28 16:28:25,262 - cc_resizefs.py[DEBUG]: Resized root filesystem (type=ext4, val=True)
+2026-12-28 16:28:25,262 - handlers.py[DEBUG]: finish: init-network/config-resizefs: SUCCESS: config-resizefs ran successfully and took 0.098 seconds (duration: 0.098s)
+--- 3. disk 36G while running, nothing typed yet
+{"return": {}}
+/dev/vda1      ext4   23G  2.1G   21G  10% /
+vda       36G disk      
+├─vda1  22.9G part ext4 /
+├─vda13 1023M part ext4 /boot
+├─vda14    4M part      
+└─vda15  106M part vfat /boot/efi
+--- 4. plain restart of the running system
+[   15.533870] loop0: detected capacity change from 0 to 8
+[   18.326307] vda: detected capacity change from 50331648 to 75497472
+/dev/vda1      ext4   34G  2.1G   32G   7% /
+vda       36G disk      
+├─vda1  34.9G part ext4 /
+├─vda13 1023M part ext4 /boot
+├─vda14    4M part      
+└─vda15  106M part vfat /boot/efi
+--- 5. cloud-init switched off, disk 48G, start
+/dev/vda1      ext4   34G  2.1G   32G   7% /
+vda       48G disk      
+├─vda1  34.9G part ext4 /
+├─vda13 1023M part ext4 /boot
+├─vda14    4M part      
+└─vda15  106M part vfat /boot/efi
+--- 6. commands
+root on /dev/vda1 (ext4)
+$ growpart /dev/vda 1
+CHANGED: partition=1 start=2324480 old: size=73172959 end=75497438 new: size=98338783 end=100663262
+exit 0
+$ resize2fs /dev/vda1
+resize2fs 1.47.2 (1-Jan-2025)
+Filesystem at /dev/vda1 is mounted on /; on-line resizing required
+old_desc_blocks = 5, new_desc_blocks = 6
+The filesystem on /dev/vda1 is now 12292347 (4k) blocks long.
+
+/dev/vda1      ext4   46G  2.1G   44G   5% /
+vda       48G disk      
+├─vda1  46.9G part ext4 /
+├─vda13 1023M part ext4 /boot
+├─vda14    4M part      
+└─vda15  106M part vfat /boot/efi
+--- 7. files
+      1 1: OK
+      1 2: OK
+      1 3: OK
+      1 4: OK
+      1 5: OK
+$ growpart again
+NOCHANGE: partition 1 is size 98338783. it cannot be grown
+--- done

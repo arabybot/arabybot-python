@@ -1,0 +1,68 @@
+--- OS
+Debian GNU/Linux 13 (trixie)
+6.12.122+deb13-amd64
+/usr/bin/cloud-init 25.1.4
+/usr/bin/growpart
+/usr/sbin/sgdisk
+BIOS
+gpt
+not-found
+--- 1. first start, disk 12G
+/dev/vda1      ext4   12G  693M   11G   7% /
+vda       12G disk      
+├─vda1  11.9G part ext4 /
+├─vda14    3M part      
+└─vda15  124M part vfat /boot/efi
+--- 2. disk 24G, after shutdown and start
+/dev/vda1      ext4   24G  884M   22G   4% /
+vda       24G disk      
+├─vda1  23.9G part ext4 /
+├─vda14    3M part      
+└─vda15  124M part vfat /boot/efi
+2026-12-28 16:26:15,266 - cc_resizefs.py[DEBUG]: resize_info: dev=/dev/vda1 mnt_point=/ path=/
+2026-12-28 16:26:15,266 - cc_resizefs.py[DEBUG]: Resizing / (ext4) using resize2fs /dev/vda1
+2026-12-28 16:26:15,447 - cc_resizefs.py[DEBUG]: Resized root filesystem (type=ext4, val=True)
+2026-12-28 16:26:15,447 - handlers.py[DEBUG]: finish: init-network/config-resizefs: SUCCESS: config-resizefs ran successfully and took 0.182 seconds
+--- 3. disk 36G while running, nothing typed yet
+{"return": {}}
+/dev/vda1      ext4   24G  884M   22G   4% /
+vda       36G disk      
+├─vda1  23.9G part ext4 /
+├─vda14    3M part      
+└─vda15  124M part vfat /boot/efi
+--- 4. plain restart of the running system
+[   15.948224] vda: detected capacity change from 50331648 to 75497472
+/dev/vda1      ext4   36G  884M   33G   3% /
+vda       36G disk      
+├─vda1  35.9G part ext4 /
+├─vda14    3M part      
+└─vda15  124M part vfat /boot/efi
+--- 5. cloud-init switched off, disk 48G, start
+/dev/vda1      ext4   48G  884M   45G   2% /
+vda       48G disk      
+├─vda1  47.9G part ext4 /
+├─vda14    3M part      
+└─vda15  124M part vfat /boot/efi
+--- 6. commands
+root on /dev/vda1 (ext4)
+$ growpart /dev/vda 1
+NOCHANGE: partition 1 is size 100401119. it cannot be grown
+exit 1
+$ resize2fs /dev/vda1
+resize2fs 1.47.2 (1-Jan-2025)
+The filesystem is already 12550139 (4k) blocks long.  Nothing to do!
+
+/dev/vda1      ext4   48G  884M   45G   2% /
+vda       48G disk      
+├─vda1  47.9G part ext4 /
+├─vda14    3M part      
+└─vda15  124M part vfat /boot/efi
+--- 7. files
+      1 1: OK
+      1 2: OK
+      1 3: OK
+      1 4: OK
+      1 5: OK
+$ growpart again
+NOCHANGE: partition 1 is size 100401119. it cannot be grown
+--- done

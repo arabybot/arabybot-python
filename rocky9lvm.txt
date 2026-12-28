@@ -1,0 +1,85 @@
+--- OS
+Rocky Linux 9.9 (Blue Onyx)
+5.14.0-741.22.1.el9_9.x86_64
+/usr/bin/cloud-init 24.4-8.el9_8.1.rocky.0.1
+/usr/bin/growpart
+/usr/sbin/parted
+/usr/sbin/sgdisk
+BIOS
+gpt
+enabled
+--- 1. first start, disk 12G
+/dev/mapper/rocky-lvroot xfs   8.8G  1.1G  7.7G  12% /
+vda                12G disk             
+├─vda1              2M part             
+├─vda2            100M part vfat        /efi
+├─vda3           1000M part xfs         /boot
+└─vda4            8.9G part LVM2_member 
+  └─rocky-lvroot  8.8G lvm  xfs         /
+--- 2. disk 24G, after shutdown and start
+/dev/mapper/rocky-lvroot xfs   8.8G  1.3G  7.6G  14% /
+vda                24G disk             
+├─vda1              2M part             
+├─vda2            100M part vfat        /efi
+├─vda3           1000M part xfs         /boot
+└─vda4            8.9G part LVM2_member 
+  └─rocky-lvroot  8.8G lvm  xfs         /
+2026-12-28 16:28:53,620 - cc_resizefs.py[DEBUG]: resize_info: dev=/dev/mapper/rocky-lvroot mnt_point=/ path=/
+2026-12-28 16:28:53,620 - cc_resizefs.py[DEBUG]: Resizing / (xfs) using xfs_growfs /
+2026-12-28 16:28:53,627 - cc_resizefs.py[DEBUG]: Resized root filesystem (type=xfs, val=True)
+2026-12-28 16:28:53,628 - handlers.py[DEBUG]: finish: init-network/config-resizefs: SUCCESS: config-resizefs ran successfully and took 0.008 seconds
+--- 3. disk 36G while running, nothing typed yet
+{"return": {}}
+/dev/mapper/rocky-lvroot xfs   8.8G  1.3G  7.6G  14% /
+vda                36G disk             
+├─vda1              2M part             
+├─vda2            100M part vfat        /efi
+├─vda3           1000M part xfs         /boot
+└─vda4            8.9G part LVM2_member 
+  └─rocky-lvroot  8.8G lvm  xfs         /
+--- 4. plain restart of the running system
+[   13.287727] vda: detected capacity change from 50331648 to 75497472
+/dev/mapper/rocky-lvroot xfs   8.8G  1.3G  7.6G  14% /
+vda                36G disk             
+├─vda1              2M part             
+├─vda2            100M part vfat        /efi
+├─vda3           1000M part xfs         /boot
+└─vda4            8.9G part LVM2_member 
+  └─rocky-lvroot  8.8G lvm  xfs         /
+--- 5. cloud-init switched off, disk 48G, start
+/dev/mapper/rocky-lvroot xfs   8.8G  1.3G  7.6G  14% /
+vda                48G disk             
+├─vda1              2M part             
+├─vda2            100M part vfat        /efi
+├─vda3           1000M part xfs         /boot
+└─vda4            8.9G part LVM2_member 
+  └─rocky-lvroot  8.8G lvm  xfs         /
+--- 6. commands
+root on /dev/mapper/rocky-lvroot (xfs)
+$ growpart /dev/vda 4
+CHANGED: partition=4 start=2258944 old: size=18712543 end=20971486 new: size=98404319 end=100663262
+exit 0
+$ pvresize /dev/vda4
+  Physical volume "/dev/vda4" changed
+  1 physical volume(s) resized or updated / 0 physical volume(s) not resized
+$ lvextend -l +100%FREE /dev/mapper/rocky-lvroot
+  Size of logical volume rocky/lvroot changed from <8.79 GiB (2250 extents) to <46.92 GiB (12011 extents).
+  Logical volume rocky/lvroot successfully resized.
+$ xfs_growfs /
+realtime =none                   extsz=4096   blocks=0, rtextents=0
+data blocks changed from 2304000 to 12299264
+/dev/mapper/rocky-lvroot xfs    47G  1.5G   46G   4% /
+vda                48G disk             
+├─vda1              2M part             
+├─vda2            100M part vfat        /efi
+├─vda3           1000M part xfs         /boot
+└─vda4           46.9G part LVM2_member 
+  └─rocky-lvroot 46.9G lvm  xfs         /
+--- 7. files
+      1 1: OK
+      1 2: OK
+      1 3: OK
+      1 4: OK
+      1 5: OK
+$ growpart again
+--- done
