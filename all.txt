@@ -1,0 +1,1156 @@
+-rw-r--r-- 1 runner runner 146 Dec 28 01:24 q.cp1256
+######## 3
+==== 3 ar_key
+==== 3 alt
+==== 3 a
+
+          ID KA                                                                                                                                                                                                                                                                        EQ           ST           CO           LI 
+============ =============================================================================== ============ ============ ============ ============ 
+           1 احمد                                                                                                                                                                                                                                                                       1            1            1            1 
+           2 ايمان                                                                                                                                                                                                                                                                      1            1            1            1 
+           3 امال                                                                                                                                                                                                                                                                       1            1            1            1 
+           4 علي                                                                                                                                                                                                                                                                        1            1            1            1 
+           5 هبه                                                                                                                                                                                                                                                                        1            1            1            1 
+           6 محمد                                                                                                                                                                                                                                                                       1            1            1            1 
+           7 محمد                                                                                                                                                                                                                                                                       1            1            1            1 
+           8 سوال                                                                                                                                                                                                                                                                       1            1            1            1 
+           9 فايز                                                                                                                                                                                                                                                                       1            1            1            1 
+          10 010                                                                                                                                                                                                                                                                        1            1            1            1 
+          11 شي                                                                                                                                                                                                                                                                         0            0            0            0 
+
+
+AR_KEY                                                                                                                                                                                                                                                          AR_KEY                                                                                                                                                                                                                                                          AR_KEY                                                                                                                                                                                                                                                          
+=============================================================================== =============================================================================== =============================================================================== 
+ÉMILE ALI                                                                                                                                                                                                                                                       <null>                                                                                                                                                                                                                                                          كيان                                                                                                                                                                                                                                                            
+
+
+        CASE         CASE         CASE 
+============ ============ ============ 
+           0            0            0 
+
+
+CONSTANT 
+======== 
+START    
+
+
+PLAN (CUSTOMERS NATURAL)
+Current memory = 20516384
+Delta memory = 5552
+Max memory = 20608160
+Elapsed time = 0.035 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 207248
+
+PLAN (CUSTOMERS NATURAL)
+
+          ID NAME                                                                                                 
+============ =============================================================================== 
+      200001 أحمد فؤاد                                                                                            
+      200002 احمد فواد                                                                                            
+      200003 أَحمد فُؤاد                                                                                          
+
+Current memory = 20522496
+Delta memory = 6112
+Max memory = 20608160
+Elapsed time = 4.316 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 207248
+Current memory = 20569520
+Delta memory = 47024
+Max memory = 88752416
+Elapsed time = 2.539 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 9
+Writes = 169
+Fetches = 207685
+Current memory = 20563920
+Delta memory = -7776
+Max memory = 88752416
+Elapsed time = 0.001 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 2
+
+PLAN (CUSTOMERS INDEX (CUSTOMERS_AR_NAME))
+
+          ID NAME                                                                                                 
+============ =============================================================================== 
+      200001 أحمد فؤاد                                                                                            
+      200002 احمد فواد                                                                                            
+      200003 أَحمد فُؤاد                                                                                          
+
+Current memory = 20600544
+Delta memory = 32240
+Max memory = 88752416
+Elapsed time = 0.001 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 22
+
+PLAN (CUSTOMERS INDEX (CUSTOMERS_AR_NAME))
+
+          ID NAME                                                                                                 
+============ =============================================================================== 
+      200001 أحمد فؤاد                                                                                            
+      200002 احمد فواد                                                                                            
+      200003 أَحمد فُؤاد                                                                                          
+
+Current memory = 20601024
+Delta memory = 480
+Max memory = 88752416
+Elapsed time = 0.000 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 13
+
+PLAN (CUSTOMERS NATURAL)
+
+                COUNT 
+===================== 
+                    3 
+
+Current memory = 20600272
+Delta memory = -752
+Max memory = 88752416
+Elapsed time = 2.141 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 207248
+
+PLAN (CUSTOMERS NATURAL)
+
+                COUNT 
+===================== 
+               200003 
+
+Current memory = 20635616
+Delta memory = 35344
+Max memory = 88752416
+Elapsed time = 1.411 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 17
+Writes = 0
+Fetches = 207291
+
+PLAN (CUSTOMERS NATURAL)
+
+                COUNT 
+===================== 
+               200003 
+
+Current memory = 20723968
+Delta memory = 88352
+Max memory = 88752416
+Elapsed time = 1.208 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 1
+Writes = 0
+Fetches = 207291
+
+PLAN (CUSTOMERS NATURAL)
+
+                COUNT 
+===================== 
+               200003 
+
+Current memory = 20723968
+Delta memory = 0
+Max memory = 88752416
+Elapsed time = 2.106 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 207247
+
+CONSTANT 
+======== 
+STORED   
+
+
+PLAN (CUSTOMERS NATURAL)
+
+                COUNT 
+===================== 
+                    3 
+
+Current memory = 21326240
+Delta memory = 9456
+Max memory = 88752416
+Elapsed time = 0.075 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 2962
+Writes = 1
+Fetches = 323948
+
+PLAN (CUSTOMERS INDEX (CUSTOMERS_NAME_KEY))
+
+          ID NAME                                                                                                 
+============ =============================================================================== 
+      200001 أحمد فؤاد                                                                                            
+      200002 احمد فواد                                                                                            
+      200003 أَحمد فُؤاد                                                                                          
+
+Current memory = 21327264
+Delta memory = 1024
+Max memory = 88752416
+Elapsed time = 0.001 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 7
+Writes = 0
+Fetches = 14
+CUSTOMERS_AR_NAME INDEX ON CUSTOMERS COMPUTED BY (ar_key(name))
+CUSTOMERS_NAME_KEY INDEX ON CUSTOMERS(NAME_KEY) 
+RDB$PRIMARY2 UNIQUE INDEX ON CUSTOMERS(ID) 
+RDB$PRIMARY1 UNIQUE INDEX ON P(ID) 
+==== 3 w
+
+          ID NAME                                                         
+============ ============================================================ 
+           1 أحمد فؤاد                                                    
+           2 احمد فواد                                                    
+
+
+PLAN (INV INDEX (INV_AR))
+
+          ID NAME                                                         
+============ ============================================================ 
+           3 هبة                                                          
+           4 هبه                                                          
+
+
+PLAN (INV ORDER INV_AR)
+
+          ID NAME                                                         
+============ ============================================================ 
+           1 أحمد فؤاد                                                    
+           2 احمد فواد                                                    
+           3 هبة                                                          
+           4 هبه                                                          
+
+==== 3 win1256 client
+146 /tmp/q.sql
+
+PLAN (INV INDEX (INV_AR))
+
+          ID NAME                                                         
+============ ============================================================ 
+           1 أحمد فؤاد                                                    
+           2 احمد فواد                                                    
+
+
+PLAN (CUSTOMERS INDEX (CUSTOMERS_AR_NAME))
+
+          ID 
+============ 
+      200001 
+      200002 
+      200003 
+
+==== 3 gbak
+restored
+Statement failed, SQLSTATE = 42000
+Dynamic SQL Error
+-SQL error code = -104
+-Token unknown - line 1, column 78
+-xd8a3d8add985d8af20d981d988
+
+PLAN (CUSTOMERS NATURAL)
+
+                COUNT 
+===================== 
+               200003 
+
+CUSTOMERS_AR_NAME INDEX ON CUSTOMERS COMPUTED BY (ar_key(name))
+CUSTOMERS_NAME_KEY INDEX ON CUSTOMERS(NAME_KEY) 
+RDB$PRIMARY2 UNIQUE INDEX ON CUSTOMERS(ID) 
+INV_AR INDEX ON INV COMPUTED BY (ar_key(name))
+RDB$PRIMARY3 UNIQUE INDEX ON INV(ID) 
+RDB$PRIMARY1 UNIQUE INDEX ON P(ID) 
+######## 4
+==== 4 ar_key
+==== 4 alt
+==== 4 a
+
+          ID KA                                                                                                                                                                                                                                                                        EQ           ST           CO           LI 
+============ =============================================================================================================================================================================================================================================================== ============ ============ ============ ============ 
+           1 احمد                                                                                                                                                                                                                                                                       1            1            1            1 
+           2 ايمان                                                                                                                                                                                                                                                                      1            1            1            1 
+           3 امال                                                                                                                                                                                                                                                                       1            1            1            1 
+           4 علي                                                                                                                                                                                                                                                                        1            1            1            1 
+           5 هبه                                                                                                                                                                                                                                                                        1            1            1            1 
+           6 محمد                                                                                                                                                                                                                                                                       1            1            1            1 
+           7 محمد                                                                                                                                                                                                                                                                       1            1            1            1 
+           8 سوال                                                                                                                                                                                                                                                                       1            1            1            1 
+           9 فايز                                                                                                                                                                                                                                                                       1            1            1            1 
+          10 010                                                                                                                                                                                                                                                                        1            1            1            1 
+          11 شي                                                                                                                                                                                                                                                                         0            0            0            0 
+
+
+AR_KEY                                                                                                                                                                                                                                                          AR_KEY                                                                                                                                                                                                                                                          AR_KEY                                                                                                                                                                                                                                                          
+=============================================================================================================================================================================================================================================================== =============================================================================================================================================================================================================================================================== =============================================================================================================================================================================================================================================================== 
+ÉMILE ALI                                                                                                                                                                                                                                                       <null>                                                                                                                                                                                                                                                          كيان                                                                                                                                                                                                                                                            
+
+
+        CASE         CASE         CASE 
+============ ============ ============ 
+           0            0            0 
+
+
+CONSTANT 
+======== 
+START    
+
+
+PLAN (CUSTOMERS NATURAL)
+Current memory = 20662512
+Delta memory = 4512
+Max memory = 20760592
+Elapsed time = 0.040 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 739
+Writes = 0
+Fetches = 207816
+
+PLAN (CUSTOMERS NATURAL)
+
+          ID NAME                                                                                                 
+============ ==================================================================================================== 
+      200001 أحمد فؤاد                                                                                            
+      200002 احمد فواد                                                                                            
+      200003 أَحمد فُؤاد                                                                                          
+
+Current memory = 20668368
+Delta memory = 5856
+Max memory = 20760592
+Elapsed time = 4.227 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 207816
+Current memory = 20729584
+Delta memory = 61216
+Max memory = 88909024
+Elapsed time = 2.396 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 29
+Writes = 171
+Fetches = 208254
+Current memory = 20724112
+Delta memory = -8112
+Max memory = 88909024
+Elapsed time = 0.000 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 2
+
+PLAN (CUSTOMERS INDEX (CUSTOMERS_AR_NAME))
+
+          ID NAME                                                                                                 
+============ ==================================================================================================== 
+      200001 أحمد فؤاد                                                                                            
+      200002 احمد فواد                                                                                            
+      200003 أَحمد فُؤاد                                                                                          
+
+Current memory = 20759232
+Delta memory = 29840
+Max memory = 88909024
+Elapsed time = 0.001 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 4
+Writes = 0
+Fetches = 22
+
+PLAN (CUSTOMERS INDEX (CUSTOMERS_AR_NAME))
+
+          ID NAME                                                                                                 
+============ ==================================================================================================== 
+      200001 أحمد فؤاد                                                                                            
+      200002 احمد فواد                                                                                            
+      200003 أَحمد فُؤاد                                                                                          
+
+Current memory = 20759712
+Delta memory = 480
+Max memory = 88909024
+Elapsed time = 0.001 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 13
+
+PLAN (CUSTOMERS NATURAL)
+
+                COUNT 
+===================== 
+                    3 
+
+Current memory = 20759536
+Delta memory = -176
+Max memory = 88909024
+Elapsed time = 2.095 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 1951
+Writes = 0
+Fetches = 207816
+
+PLAN (CUSTOMERS NATURAL)
+
+                COUNT 
+===================== 
+               200003 
+
+Current memory = 20790208
+Delta memory = 30672
+Max memory = 88909024
+Elapsed time = 1.346 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 19
+Writes = 0
+Fetches = 207865
+
+PLAN (CUSTOMERS NATURAL)
+
+                COUNT 
+===================== 
+               200003 
+
+Current memory = 20866352
+Delta memory = 76144
+Max memory = 88909024
+Elapsed time = 1.179 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 1
+Writes = 0
+Fetches = 207865
+
+PLAN (CUSTOMERS NATURAL)
+
+                COUNT 
+===================== 
+               200003 
+
+Current memory = 20866352
+Delta memory = 0
+Max memory = 88909024
+Elapsed time = 2.055 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 207815
+
+CONSTANT 
+======== 
+STORED   
+
+
+PLAN (CUSTOMERS NATURAL)
+
+                COUNT 
+===================== 
+                    3 
+
+Current memory = 21446656
+Delta memory = 8784
+Max memory = 88909024
+Elapsed time = 0.086 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 2884
+Writes = 1
+Fetches = 301980
+
+PLAN (CUSTOMERS INDEX (CUSTOMERS_NAME_KEY))
+
+          ID NAME                                                                                                 
+============ ==================================================================================================== 
+      200001 أحمد فؤاد                                                                                            
+      200002 احمد فواد                                                                                            
+      200003 أَحمد فُؤاد                                                                                          
+
+Current memory = 21446592
+Delta memory = -64
+Max memory = 88909024
+Elapsed time = 0.001 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 7
+Writes = 0
+Fetches = 14
+CUSTOMERS_AR_NAME INDEX ON CUSTOMERS COMPUTED BY (ar_key(name))
+CUSTOMERS_NAME_KEY INDEX ON CUSTOMERS(NAME_KEY) 
+RDB$PRIMARY2 UNIQUE INDEX ON CUSTOMERS(ID) 
+RDB$PRIMARY1 UNIQUE INDEX ON P(ID) 
+==== 4 w
+
+          ID NAME                                                         
+============ ============================================================ 
+           1 أحمد فؤاد                                                    
+           2 احمد فواد                                                    
+
+
+PLAN (INV INDEX (INV_AR))
+
+          ID NAME                                                         
+============ ============================================================ 
+           3 هبة                                                          
+           4 هبه                                                          
+
+
+PLAN (INV ORDER INV_AR)
+
+          ID NAME                                                         
+============ ============================================================ 
+           1 أحمد فؤاد                                                    
+           2 احمد فواد                                                    
+           3 هبة                                                          
+           4 هبه                                                          
+
+==== 4 win1256 client
+146 /tmp/q.sql
+
+PLAN (INV INDEX (INV_AR))
+
+          ID NAME                                                         
+============ ============================================================ 
+           1 أحمد فؤاد                                                    
+           2 احمد فواد                                                    
+
+
+PLAN (CUSTOMERS INDEX (CUSTOMERS_AR_NAME))
+
+          ID 
+============ 
+      200001 
+      200002 
+      200003 
+
+==== 4 gbak
+restored
+Statement failed, SQLSTATE = 42000
+Dynamic SQL Error
+-SQL error code = -104
+-Token unknown - line 1, column 78
+-xd8a3d8add985d8af20d981d988
+
+PLAN (CUSTOMERS NATURAL)
+
+                COUNT 
+===================== 
+               200003 
+
+CUSTOMERS_AR_NAME INDEX ON CUSTOMERS COMPUTED BY (ar_key(name))
+CUSTOMERS_NAME_KEY INDEX ON CUSTOMERS(NAME_KEY) 
+RDB$PRIMARY2 UNIQUE INDEX ON CUSTOMERS(ID) 
+INV_AR INDEX ON INV COMPUTED BY (ar_key(name))
+RDB$PRIMARY3 UNIQUE INDEX ON INV(ID) 
+RDB$PRIMARY1 UNIQUE INDEX ON P(ID) 
+######## 5
+==== 5 ar_key
+==== 5 alt
+==== 5 a
+
+          ID KA                                                                                                                                                                                                                                                                        EQ           ST           CO           LI 
+============ =============================================================================================================================================================================================================================================================== ============ ============ ============ ============ 
+           1 احمد                                                                                                                                                                                                                                                                       1            1            1            1 
+           2 ايمان                                                                                                                                                                                                                                                                      1            1            1            1 
+           3 امال                                                                                                                                                                                                                                                                       1            1            1            1 
+           4 علي                                                                                                                                                                                                                                                                        1            1            1            1 
+           5 هبه                                                                                                                                                                                                                                                                        1            1            1            1 
+           6 محمد                                                                                                                                                                                                                                                                       1            1            1            1 
+           7 محمد                                                                                                                                                                                                                                                                       1            1            1            1 
+           8 سوال                                                                                                                                                                                                                                                                       1            1            1            1 
+           9 فايز                                                                                                                                                                                                                                                                       1            1            1            1 
+          10 010                                                                                                                                                                                                                                                                        1            1            1            1 
+          11 شي                                                                                                                                                                                                                                                                         0            0            0            0 
+
+
+AR_KEY                                                                                                                                                                                                                                                          AR_KEY                                                                                                                                                                                                                                                          AR_KEY                                                                                                                                                                                                                                                          
+=============================================================================================================================================================================================================================================================== =============================================================================================================================================================================================================================================================== =============================================================================================================================================================================================================================================================== 
+ÉMILE ALI                                                                                                                                                                                                                                                       <null>                                                                                                                                                                                                                                                          كيان                                                                                                                                                                                                                                                            
+
+
+        CASE         CASE         CASE 
+============ ============ ============ 
+           0            0            0 
+
+
+CONSTANT 
+======== 
+START    
+
+
+PLAN (CUSTOMERS NATURAL)
+Current memory = 20527248
+Delta memory = 13744
+Max memory = 20570400
+Elapsed time = 0.029 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 207496
+
+PLAN (CUSTOMERS NATURAL)
+
+          ID NAME                                                                                                 
+============ ==================================================================================================== 
+      200001 أحمد فؤاد                                                                                            
+      200002 احمد فواد                                                                                            
+      200003 أَحمد فُؤاد                                                                                          
+
+Current memory = 20545392
+Delta memory = 18144
+Max memory = 20570400
+Elapsed time = 4.340 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 207496
+Current memory = 20551664
+Delta memory = 6272
+Max memory = 88733712
+Elapsed time = 2.439 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 17
+Writes = 169
+Fetches = 207917
+Current memory = 20546240
+Delta memory = -8128
+Max memory = 88733712
+Elapsed time = 0.000 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 2
+
+PLAN (CUSTOMERS INDEX (CUSTOMERS_AR_NAME))
+
+          ID NAME                                                                                                 
+============ ==================================================================================================== 
+      200001 أحمد فؤاد                                                                                            
+      200002 احمد فواد                                                                                            
+      200003 أَحمد فُؤاد                                                                                          
+
+Current memory = 20582576
+Delta memory = 30928
+Max memory = 88733712
+Elapsed time = 0.001 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 3
+Writes = 0
+Fetches = 22
+
+PLAN (CUSTOMERS INDEX (CUSTOMERS_AR_NAME))
+
+          ID NAME                                                                                                 
+============ ==================================================================================================== 
+      200001 أحمد فؤاد                                                                                            
+      200002 احمد فواد                                                                                            
+      200003 أَحمد فُؤاد                                                                                          
+
+Current memory = 20601536
+Delta memory = 18960
+Max memory = 88733712
+Elapsed time = 0.001 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 13
+
+PLAN (CUSTOMERS NATURAL)
+
+                COUNT 
+===================== 
+                    3 
+
+Current memory = 20621200
+Delta memory = 19664
+Max memory = 88733712
+Elapsed time = 2.167 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 207496
+
+PLAN (CUSTOMERS NATURAL)
+
+                COUNT 
+===================== 
+               200003 
+
+Current memory = 20672800
+Delta memory = 51600
+Max memory = 88733712
+Elapsed time = 1.331 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 19
+Writes = 0
+Fetches = 207545
+
+PLAN (CUSTOMERS NATURAL)
+
+                COUNT 
+===================== 
+               200003 
+
+Current memory = 20766384
+Delta memory = 93584
+Max memory = 88733712
+Elapsed time = 1.230 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 1
+Writes = 0
+Fetches = 207545
+
+PLAN (CUSTOMERS NATURAL)
+
+                COUNT 
+===================== 
+               200003 
+
+Current memory = 20782592
+Delta memory = 16208
+Max memory = 88733712
+Elapsed time = 2.127 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 207495
+
+CONSTANT 
+======== 
+STORED   
+
+
+PLAN (CUSTOMERS NATURAL)
+
+                COUNT 
+===================== 
+                    3 
+
+Current memory = 21285456
+Delta memory = 18896
+Max memory = 88733712
+Elapsed time = 0.073 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 2722
+Writes = 1
+Fetches = 297056
+
+PLAN (CUSTOMERS INDEX (CUSTOMERS_NAME_KEY))
+
+          ID NAME                                                                                                 
+============ ==================================================================================================== 
+      200001 أحمد فؤاد                                                                                            
+      200002 احمد فواد                                                                                            
+      200003 أَحمد فُؤاد                                                                                          
+
+Current memory = 21301904
+Delta memory = 16448
+Max memory = 88733712
+Elapsed time = 0.001 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 7
+Writes = 0
+Fetches = 14
+CUSTOMERS_AR_NAME INDEX ON CUSTOMERS COMPUTED BY (ar_key(name))
+CUSTOMERS_NAME_KEY INDEX ON CUSTOMERS(NAME_KEY) 
+RDB$PRIMARY2 UNIQUE INDEX ON CUSTOMERS(ID) 
+RDB$PRIMARY1 UNIQUE INDEX ON P(ID) 
+==== 5 w
+
+          ID NAME                                                         
+============ ============================================================ 
+           1 أحمد فؤاد                                                    
+           2 احمد فواد                                                    
+
+
+PLAN (INV INDEX (INV_AR))
+
+          ID NAME                                                         
+============ ============================================================ 
+           3 هبة                                                          
+           4 هبه                                                          
+
+
+PLAN (INV ORDER INV_AR)
+
+          ID NAME                                                         
+============ ============================================================ 
+           1 أحمد فؤاد                                                    
+           2 احمد فواد                                                    
+           3 هبة                                                          
+           4 هبه                                                          
+
+==== 5 win1256 client
+146 /tmp/q.sql
+
+PLAN (INV INDEX (INV_AR))
+
+          ID NAME                                                         
+============ ============================================================ 
+           1 أحمد فؤاد                                                    
+           2 احمد فواد                                                    
+
+
+PLAN (CUSTOMERS INDEX (CUSTOMERS_AR_NAME))
+
+          ID 
+============ 
+      200001 
+      200002 
+      200003 
+
+==== 5 gbak
+restored
+Statement failed, SQLSTATE = 42000
+Dynamic SQL Error
+-SQL error code = -104
+-Token unknown - line 1, column 78
+-xd8a3d8add985d8af20d981d988
+
+PLAN (CUSTOMERS NATURAL)
+
+                COUNT 
+===================== 
+               200003 
+
+CUSTOMERS_AR_NAME INDEX ON CUSTOMERS COMPUTED BY (ar_key(name))
+CUSTOMERS_NAME_KEY INDEX ON CUSTOMERS(NAME_KEY) 
+RDB$PRIMARY2 UNIQUE INDEX ON CUSTOMERS(ID) 
+INV_AR INDEX ON INV COMPUTED BY (ar_key(name))
+RDB$PRIMARY3 UNIQUE INDEX ON INV(ID) 
+RDB$PRIMARY1 UNIQUE INDEX ON P(ID) 
+######## 6-snapshot
+==== 6-snapshot ar_key
+==== 6-snapshot alt
+==== 6-snapshot a
+
+          ID KA                                                                                                                                                                                                                                                                        EQ           ST           CO           LI 
+============ =============================================================================================================================================================================================================================================================== ============ ============ ============ ============ 
+           1 احمد                                                                                                                                                                                                                                                                       1            1            1            1 
+           2 ايمان                                                                                                                                                                                                                                                                      1            1            1            1 
+           3 امال                                                                                                                                                                                                                                                                       1            1            1            1 
+           4 علي                                                                                                                                                                                                                                                                        1            1            1            1 
+           5 هبه                                                                                                                                                                                                                                                                        1            1            1            1 
+           6 محمد                                                                                                                                                                                                                                                                       1            1            1            1 
+           7 محمد                                                                                                                                                                                                                                                                       1            1            1            1 
+           8 سوال                                                                                                                                                                                                                                                                       1            1            1            1 
+           9 فايز                                                                                                                                                                                                                                                                       1            1            1            1 
+          10 010                                                                                                                                                                                                                                                                        1            1            1            1 
+          11 شي                                                                                                                                                                                                                                                                         0            0            0            0 
+
+
+AR_KEY                                                                                                                                                                                                                                                          AR_KEY                                                                                                                                                                                                                                                          AR_KEY                                                                                                                                                                                                                                                          
+=============================================================================================================================================================================================================================================================== =============================================================================================================================================================================================================================================================== =============================================================================================================================================================================================================================================================== 
+ÉMILE ALI                                                                                                                                                                                                                                                       <null>                                                                                                                                                                                                                                                          كيان                                                                                                                                                                                                                                                            
+
+
+        CASE         CASE         CASE 
+============ ============ ============ 
+           0            0            0 
+
+
+CONSTANT 
+======== 
+START    
+
+
+PLAN ("PUBLIC"."CUSTOMERS" NATURAL)
+Current memory = 22310800
+Delta memory = 33120
+Max memory = 22500800
+Elapsed time = 0.032 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 207507
+
+PLAN ("PUBLIC"."CUSTOMERS" NATURAL)
+
+          ID NAME                                                                                                 
+============ ==================================================================================================== 
+      200001 أحمد فؤاد                                                                                            
+      200002 احمد فواد                                                                                            
+      200003 أَحمد فُؤاد                                                                                          
+
+Current memory = 22348208
+Delta memory = 37408
+Max memory = 22500800
+Elapsed time = 2.642 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 1
+Writes = 0
+Fetches = 207513
+Current memory = 22339808
+Delta memory = -8400
+Max memory = 90664816
+Elapsed time = 3.189 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 27
+Writes = 163
+Fetches = 208119
+Current memory = 22323328
+Delta memory = -28704
+Max memory = 90664816
+Elapsed time = 0.000 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 2
+
+PLAN ("PUBLIC"."CUSTOMERS" INDEX ("PUBLIC"."CUSTOMERS_AR_NAME"))
+
+          ID NAME                                                                                                 
+============ ==================================================================================================== 
+      200001 أحمد فؤاد                                                                                            
+      200002 احمد فواد                                                                                            
+      200003 أَحمد فُؤاد                                                                                          
+
+Current memory = 22427264
+Delta memory = 79488
+Max memory = 90664816
+Elapsed time = 0.001 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 14
+Writes = 0
+Fetches = 43
+
+PLAN ("PUBLIC"."CUSTOMERS" INDEX ("PUBLIC"."CUSTOMERS_AR_NAME"))
+
+          ID NAME                                                                                                 
+============ ==================================================================================================== 
+      200001 أحمد فؤاد                                                                                            
+      200002 احمد فواد                                                                                            
+      200003 أَحمد فُؤاد                                                                                          
+
+Current memory = 22465504
+Delta memory = 38240
+Max memory = 90664816
+Elapsed time = 0.001 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 24
+
+PLAN ("PUBLIC"."CUSTOMERS" NATURAL)
+
+                COUNT 
+===================== 
+                    3 
+
+Current memory = 22503664
+Delta memory = 38160
+Max memory = 90664816
+Elapsed time = 2.680 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 1871
+Writes = 0
+Fetches = 207511
+
+PLAN ("PUBLIC"."CUSTOMERS" NATURAL)
+
+                COUNT 
+===================== 
+               200003 
+
+Current memory = 22590608
+Delta memory = 86944
+Max memory = 90664816
+Elapsed time = 1.616 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 21
+Writes = 0
+Fetches = 207552
+
+PLAN ("PUBLIC"."CUSTOMERS" NATURAL)
+
+                COUNT 
+===================== 
+               200003 
+
+Current memory = 22722384
+Delta memory = 131776
+Max memory = 90664816
+Elapsed time = 1.499 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 2
+Writes = 0
+Fetches = 207552
+
+PLAN ("PUBLIC"."CUSTOMERS" NATURAL)
+
+                COUNT 
+===================== 
+               200003 
+
+Current memory = 22757952
+Delta memory = 35568
+Max memory = 90664816
+Elapsed time = 2.632 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 207509
+
+CONSTANT 
+======== 
+STORED   
+
+
+PLAN ("PUBLIC"."CUSTOMERS" NATURAL)
+
+                COUNT 
+===================== 
+                    3 
+
+Current memory = 23124192
+Delta memory = 38832
+Max memory = 90664816
+Elapsed time = 0.079 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 2726
+Writes = 0
+Fetches = 297069
+
+PLAN ("PUBLIC"."CUSTOMERS" INDEX ("PUBLIC"."CUSTOMERS_NAME_KEY"))
+
+          ID NAME                                                                                                 
+============ ==================================================================================================== 
+      200001 أحمد فؤاد                                                                                            
+      200002 احمد فواد                                                                                            
+      200003 أَحمد فُؤاد                                                                                          
+
+Current memory = 23160048
+Delta memory = 35856
+Max memory = 90664816
+Elapsed time = 0.001 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 15
+Writes = 0
+Fetches = 23
+PUBLIC.CUSTOMERS_AR_NAME INDEX ON PUBLIC.CUSTOMERS
+ COMPUTED BY (ar_key(name))
+PUBLIC.CUSTOMERS_NAME_KEY INDEX ON PUBLIC.CUSTOMERS(NAME_KEY) 
+PUBLIC.RDB$PRIMARY2 UNIQUE INDEX ON PUBLIC.CUSTOMERS(ID) 
+PUBLIC.RDB$PRIMARY1 UNIQUE INDEX ON PUBLIC.P(ID) 
+==== 6-snapshot w
+
+          ID NAME                                                         
+============ ============================================================ 
+           1 أحمد فؤاد                                                    
+           2 احمد فواد                                                    
+
+
+PLAN ("PUBLIC"."INV" INDEX ("PUBLIC"."INV_AR"))
+
+          ID NAME                                                         
+============ ============================================================ 
+           3 هبة                                                          
+           4 هبه                                                          
+
+
+PLAN SORT ("PUBLIC"."INV" NATURAL)
+
+          ID NAME                                                         
+============ ============================================================ 
+           1 أحمد فؤاد                                                    
+           2 احمد فواد                                                    
+           3 هبة                                                          
+           4 هبه                                                          
+
+==== 6-snapshot win1256 client
+146 /tmp/q.sql
+
+PLAN ("PUBLIC"."INV" INDEX ("PUBLIC"."INV_AR"))
+
+          ID NAME                                                         
+============ ============================================================ 
+           1 أحمد فؤاد                                                    
+           2 احمد فواد                                                    
+
+
+PLAN ("PUBLIC"."CUSTOMERS" INDEX ("PUBLIC"."CUSTOMERS_AR_NAME"))
+
+          ID 
+============ 
+      200001 
+      200002 
+      200003 
+
+==== 6-snapshot gbak
+restored
+Statement failed, SQLSTATE = 42000
+Dynamic SQL Error
+-SQL error code = -104
+-Token unknown - line 1, column 78
+-xd8a3d8add985d8af20d981d988
+
+PLAN ("PUBLIC"."CUSTOMERS" NATURAL)
+
+                COUNT 
+===================== 
+               200003 
+
+PUBLIC.CUSTOMERS_AR_NAME INDEX ON PUBLIC.CUSTOMERS
+ COMPUTED BY (ar_key(name))
+PUBLIC.CUSTOMERS_NAME_KEY INDEX ON PUBLIC.CUSTOMERS(NAME_KEY) 
+PUBLIC.RDB$PRIMARY2 UNIQUE INDEX ON PUBLIC.CUSTOMERS(ID) 
+PUBLIC.INV_AR INDEX ON PUBLIC.INV
+ COMPUTED BY (ar_key(name))
+PUBLIC.RDB$PRIMARY3 UNIQUE INDEX ON PUBLIC.INV(ID) 
+PUBLIC.RDB$PRIMARY1 UNIQUE INDEX ON PUBLIC.P(ID) 
