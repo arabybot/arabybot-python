@@ -1,0 +1,64 @@
+== Coco/R for TypeScript
+Coco/R (Apr 20, 2022)
+checking
+  Htaccess deletable
+  Arguments deletable
+parser
+ + scanner
+ generated
+0 errors detected
+Coco/R (Apr 20, 2022)
+checking
+parser
+ + scanner
+ generated
+0 errors detected
+== compile
+== the grammars with the original Coco/R for Java
+Coco/R (Nov 23, 2023)
+checking
+  Htaccess deletable
+  Arguments deletable
+parser + scanner generated
+0 errors detected
+Coco/R (Nov 23, 2023)
+checking
+parser + scanner generated
+0 errors detected
+== a real Apache
+Server version: Apache/2.4.66 (Ubuntu)
+codeigniter concrete dokuwiki drupal grav h5bp joomla kirby laravel magento mediawiki nextcloud october opencart typo3 DIFF "<IfModule mod_nothing.c>\nOptions -Indexes" | Apache: Expected </IfModule> before end of configuration | we: []
+DIFF "<IfModule !mod_headers.c>\nOptions -Indexes" | Apache: Expected </IfModule> before end of configuration | we: []
+REAL real/codeigniter Apache 200  | lines 50 entries 18 findings []
+REAL real/concrete Apache 200  | lines 61 entries 40 findings []
+REAL real/dokuwiki Apache 200  | lines 44 entries 8 findings []
+REAL real/drupal Apache 200  | lines 209 entries 66 findings ["36n:php:php_value"]
+REAL real/grav Apache 200  | lines 137 entries 37 findings []
+REAL real/h5bp Apache 200  | lines 1293 entries 115 findings []
+REAL real/joomla Apache 200  | lines 173 entries 41 findings []
+REAL real/kirby Apache 200  | lines 72 entries 23 findings []
+REAL real/laravel Apache 200  | lines 26 entries 14 findings []
+REAL real/magento Apache 404  | lines 8 entries 7 findings []
+REAL real/mediawiki Apache 200  | lines 17 entries 8 findings ["5n:php:php_flag"]
+REAL real/nextcloud Apache 200  | lines 203 entries 66 findings ["63n:php:php_value","64n:php:php_value","83n:extra:ModPagespeed~mod_pagespeed"]
+REAL real/october Apache 404  | lines 81 entries 30 findings []
+REAL real/opencart Apache 200  | lines 102 entries 23 findings []
+REAL real/typo3 Apache 200  | lines 395 entries 163 findings []
+DIFF after the repair of unclosed "<IfModule mod_headers.c>Header set A b</IfModule>\n</IfModule>" | Apache: takes it (200) | we: [{"level":"error","code":"sameLine","line":1,"words":["<IfModule>"]}]
+same answer 499 different 3
+CLAIM ruleSlash ^/x.html$ never matches -> 200 {"date":"Mon, 28 Dec 2026 03:36:26 GMT","etag":"W/\"6-663a960df60f9\""}
+CLAIM ruleSlash ^x.html$ matches -> 302 {"location":"http://localhost/gone","date":"Mon, 28 Dec 2026 03:36:26 GMT"}
+CLAIM expiresCapital Access plus 1 month -> 200 {"date":"Mon, 28 Dec 2026 03:36:26 GMT","expires":"Mon, 28 Dec 2026 03:36:26 GMT","etag":"W/\"6-663a960df64e1\""}
+CLAIM expires access plus 1 month -> 200 {"date":"Mon, 28 Dec 2026 03:36:26 GMT","expires":"Wed, 27 Jan 2027 03:36:26 GMT","etag":"W/\"6-663a960df68c9\""}
+CLAIM conditionText HTTP_HOST without %{} -> 200 {"date":"Mon, 28 Dec 2026 03:36:26 GMT","etag":"W/\"6-663a960df6cb1\""}
+CLAIM redirectAll Redirect 301 /new.html, asking for y.html -> 301 {"location":"http://localhost/new.html","date":"Mon, 28 Dec 2026 03:36:26 GMT"}
+CLAIM redirectFrom Redirect x.html /new -> 200 {"date":"Mon, 28 Dec 2026 03:36:26 GMT","etag":"W/\"6-663a960df7099\""}
+CLAIM engineOff rules without RewriteEngine On -> 200 {"date":"Mon, 28 Dec 2026 03:36:26 GMT","etag":"W/\"6-663a960df7099\""}
+CLAIM empty Options, then a list of the folder -> 200 {"date":"Mon, 28 Dec 2026 03:36:26 GMT"}
+CLAIM listing Options +Indexes -> 200 {"date":"Mon, 28 Dec 2026 03:36:26 GMT"}
+CLAIM accessMixed Require all denied + Allow from all -> 403 {"date":"Mon, 28 Dec 2026 03:36:26 GMT"}
+CLAIM accessMixed Require all granted + Deny from all -> 403 {"date":"Mon, 28 Dec 2026 03:36:26 GMT"}
+CLAIM loop https without a condition -> 302 {"location":"http://localhost/t/claim-h1/x.html","date":"Mon, 28 Dec 2026 03:36:26 GMT"}
+CLAIM errorAway ErrorDocument 404 http://... -> 302 {"location":"http://localhost/","date":"Mon, 28 Dec 2026 03:36:26 GMT"}
+CLAIM errorDocument 404 /... -> 404 {"date":"Mon, 28 Dec 2026 03:36:26 GMT","etag":"W/\"6-663a960df953f\""}
+CLAIM redirectLast R without L, a later rule still runs -> 302 {"date":"Mon, 28 Dec 2026 03:36:26 GMT"}
