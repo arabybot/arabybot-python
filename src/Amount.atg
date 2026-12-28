@@ -1,0 +1,269 @@
+﻿/*------------------------------------------------------------------------
+Arabic amounts in words: an attributed grammar for Coco/R (TypeScript).
+
+  خمسة وعشرون ألفًا ومئتان وخمسون جنيهًا   ->  25250 EGP
+  تلات تلاف وربعمية وخمسين ونص             ->  3450.5
+
+It reads the words of written Arabic and those of the spoken dialects.
+The text goes through Prepare() in Words.ts first, which removes the vowel
+signs and folds the letters that people spell in more than one way:
+  أ إ آ -> ا      ى -> ي      ئ -> ي      ة -> ه
+So مئة, مية and ميه are all "ميه" below, and ألف is "الف".
+
+The word "and" is written together with the next word (وعشرون). The scanner
+takes the longest token it knows, so it cuts the word in the right place by
+itself, and "ثلاثمئة" is read as "ثلاث" "ميه" without a rule of its own.
+
+(c) 2026 ArabyBot, https://arabybot.com - MIT licence
+------------------------------------------------------------------------*/
+import {Sum, Money, IsUnit} from "./Sum";
+
+COMPILER Amount
+
+    public sum = new Sum();
+    public money = new Money();
+
+    // "ربع" is a quarter, but it is also the "four" of "ربعمية" (400)
+    private IsFraction(): boolean {
+        if (this.la.val == "نصف" || this.la.val == "نص") return true;
+        if (this.la.val != "ربع") return false;
+        this.scanner.ResetPeek();
+        let next = this.scanner.Peek().val;
+        return next != "ميه" && next != "مايه";
+    }
+
+    // Without vowel signs ألفًا (a thousand) and ألفا (two thousand, right before
+    // the thing counted) are the same letters: "خمسة عشر ألفًا" but "ألفا جنيه".
+    private OneOrTwo(): number {
+        return !this.sum.HasValue() && IsUnit(this.la.val) ? 2 : 1;
+    }
+
+/*----------------------------------------------------------------------*/
+CHARACTERS
+    digit = "0123456789".
+    tab = '\t'.
+    cr = '\r'.
+    lf = '\n'.
+
+TOKENS
+    number = digit { digit } { ',' digit digit digit } [ '.' digit { digit } ].
+
+IGNORE tab + cr + lf
+
+/*----------------------------------------------------------------------*/
+PRODUCTIONS
+
+Amount
+=   [ "فقط" ] [ "ب" ]
+    [ ( "سالب" | "ناقص" )           (. this.sum.negative = true; .)
+    ]
+    ( Number
+      [ Currency [ Nation ] Rest ]
+    | OneCurrency Rest
+    | TwoCurrency Rest
+    )
+    [ "فقط" ] [ "لا" "غير" ] [ "فقط" ].
+
+/*------------------------------- the number ---------------------------*/
+Number
+=   Term { "و" Term }
+    [ "الا"                         (. this.sum.Minus(this.t); .)
+      ( IF (this.IsFraction()) Fraction
+      | Simple
+      )                             (. this.sum.EndMinus(); .)
+    ]
+    [ "فاصله" { "صفر"               (. this.sum.DecimalZero(); .)
+              }                     (. this.sum.StartDecimals(this.t); .)
+      [ Term { "و" Term } ]         (. this.sum.EndDecimals(); .)
+    ].
+
+Term                                (. this.sum.NewTerm(); .)
+=   IF (this.IsFraction()) Fraction
+|   Simple { Scale }
+|   Scale { Scale }
+|   "صفر"                           (. this.sum.Zero(this.t); .)
+|   number                          (. this.sum.Digits(this.t); .)
+    { Scale }.
+
+Fraction                            (. let part = 0; .)
+=   ( ( "نصف" | "نص" )              (. part = 0.5; .)
+    | "ربع"                         (. part = 0.25; .)
+    )                               (. this.sum.Fraction(this.t, part); .)
+    [ Scale | WholeScale ].
+
+/* نصف المليون: the scale with "the", after a fraction */
+WholeScale
+=   "الالف"                         (. this.sum.Scale(this.t, 1, 1); .)
+|   "المليون"                       (. this.sum.Scale(this.t, 2, 1); .)
+|   ( "المليار" | "البليون" )       (. this.sum.Scale(this.t, 3, 1); .)
+|   ( "التريليون" | "الترليون" )    (. this.sum.Scale(this.t, 4, 1); .)
+.
+
+/* one, two or three digits: خمسة / خمسة عشر / خمسمئة / خمسون / مئتان */
+Simple                              (. let n = 0; .)
+=   Unit<out n>
+    (   Ten1                        (. this.sum.Add(this.t, 10 + n); .)
+    |   ( "ميه" | "مايه" )          (. this.sum.Add(this.t, n * 100); .)
+    |                               (. this.sum.Add(this.t, n); .)
+    )
+|   ( ( "تلت" | "ثلث" )             (. n = 3; .)
+    | ( "تمن" | "ثمن" )             (. n = 8; .)
+    )                               /* a third and an eighth, but not before these: */
+    (   ( "ميه" | "مايه" )          (. this.sum.Add(this.t, n * 100); .)
+    |   "تلاف"                      (. this.sum.Add(this.t, n); this.sum.Scale(this.t, 1, 1); .)
+    )
+|   Ten1                            (. this.sum.Add(this.t, 10); .)
+|   Teen<out n>                     (. this.sum.Add(this.t, n); .)
+|   Tens<out n>                     (. this.sum.Add(this.t, n); .)
+|   ( "ميه" | "مايه" )              (. this.sum.Add(this.t, 100); .)
+|   TwoHundred                      (. this.sum.Add(this.t, 200); .)
+.
+
+Ten1 = "عشر" | "عشره".
+
+TwoHundred
+=   "ميتان" | "ميتين" | "مايتان" | "مايتين" | "متين" | "ميتا" | "ميتي" | "مايتا" | "مايتي".
+
+Unit<out number n>                  (. n = 0; .)
+=   ( "واحد" | "واحده" | "وحده" | "احد" | "احدي" )                  (. n = 1; .)
+|   ( "اثنان" | "اثنين" | "اثنتان" | "اثنتين" | "ثنتين" | "ثنين"
+    | "اتنين" | "تنين" | "اثنا" | "اثني" | "اثنتا" | "اثنتي" )      (. n = 2; .)
+|   ( "ثلاثه" | "ثلاث" | "تلاته" | "تلات" )                         (. n = 3; .)
+|   ( "اربعه" | "اربع" | "ربع" )                                    (. n = 4; .)
+|   ( "خمسه" | "خمس" )                                              (. n = 5; .)
+|   ( "سته" | "ست" )                                                (. n = 6; .)
+|   ( "سبعه" | "سبع" )                                              (. n = 7; .)
+|   ( "ثمانيه" | "ثماني" | "ثمان" | "تمانيه" | "تماني" | "تمان" )   (. n = 8; .)
+|   ( "تسعه" | "تسع" )                                              (. n = 9; .)
+.
+
+/* the dialects say eleven to nineteen in one word */
+Teen<out number n>                  (. n = 0; .)
+=   ( "حداشر" | "احداشر" | "احدعش" | "حدعش" | "ادعش" )              (. n = 11; .)
+|   ( "اتناشر" | "اطناشر" | "طناشر" | "اثنعش" | "اثناعش" | "اطنعش" ) (. n = 12; .)
+|   ( "تلتاشر" | "تلاتاشر" | "تلطاشر" | "تلطعش" | "ثلاثطعش" | "ثلطعش" ) (. n = 13; .)
+|   ( "اربعتاشر" | "اربعطاشر" | "اربعطعش" )                         (. n = 14; .)
+|   ( "خمستاشر" | "خمسطاشر" | "خمسطعش" )                            (. n = 15; .)
+|   ( "ستاشر" | "سطاشر" | "سطعش" )                                  (. n = 16; .)
+|   ( "سبعتاشر" | "سبعطاشر" | "سبعطعش" )                            (. n = 17; .)
+|   ( "تمنتاشر" | "تمنطاشر" | "تمنطعش" | "ثمنطعش" | "ثمانطعش" )     (. n = 18; .)
+|   ( "تسعتاشر" | "تسعطاشر" | "تسعطعش" )                            (. n = 19; .)
+.
+
+Tens<out number n>                  (. n = 0; .)
+=   ( "عشرون" | "عشرين" )                                           (. n = 20; .)
+|   ( "ثلاثون" | "ثلاثين" | "تلاتين" )                              (. n = 30; .)
+|   ( "اربعون" | "اربعين" )                                         (. n = 40; .)
+|   ( "خمسون" | "خمسين" )                                           (. n = 50; .)
+|   ( "ستون" | "ستين" )                                             (. n = 60; .)
+|   ( "سبعون" | "سبعين" )                                           (. n = 70; .)
+|   ( "ثمانون" | "ثمانين" | "تمانين" )                              (. n = 80; .)
+|   ( "تسعون" | "تسعين" )                                           (. n = 90; .)
+.
+
+Scale
+=   ( "الف" | "الاف" | "تلاف" | "الوف" )                             (. this.sum.Scale(this.t, 1, 1); .)
+|   "الفا"                                                          (. this.sum.Scale(this.t, 1, this.OneOrTwo()); .)
+|   ( "الفان" | "الفين" )                                           (. this.sum.Scale(this.t, 1, 2); .)
+|   "مليونا"                                                        (. this.sum.Scale(this.t, 2, this.OneOrTwo()); .)
+|   ( "مليون" | "ملايين" )                                          (. this.sum.Scale(this.t, 2, 1); .)
+|   ( "مليونان" | "مليونين" )                                       (. this.sum.Scale(this.t, 2, 2); .)
+|   ( "مليارا" | "بليونا" )                                         (. this.sum.Scale(this.t, 3, this.OneOrTwo()); .)
+|   ( "مليار" | "مليارات" | "بليون" | "بلايين" )                    (. this.sum.Scale(this.t, 3, 1); .)
+|   ( "ملياران" | "مليارين" | "بليونان" | "بليونين" )               (. this.sum.Scale(this.t, 3, 2); .)
+|   ( "تريليونا" | "ترليونا" )                                      (. this.sum.Scale(this.t, 4, this.OneOrTwo()); .)
+|   ( "تريليون" | "تريليونات" | "ترليون" | "ترليونات" )             (. this.sum.Scale(this.t, 4, 1); .)
+|   ( "تريليونان" | "تريليونين" | "ترليونان" | "ترليونين" )         (. this.sum.Scale(this.t, 4, 2); .)
+.
+
+/*------------------------------- the money ----------------------------*/
+
+/* what comes after the main unit: ... جنيهًا وخمسة وعشرون قرشًا / ... جنيه ونص */
+Rest
+=   [ "و"
+      ( IF (this.IsFraction())
+        ( "نصف" | "نص"              (. this.money.part = 0.5; .)
+        | "ربع"                     (. this.money.part = 0.25; .)
+        )
+      |                             (. this.money.main = this.sum; this.sum = new Sum(); .)
+        ( Number SmallUnit
+        | TwoSmall
+        )                           (. this.money.small = this.sum; this.sum = this.money.main; .)
+      )
+    ].
+
+Currency
+=   ( "جنيه" | "جنيها" | "جنيهات" )                 (. this.money.Unit(this.t, "pound"); .)
+|   ( "ريال" | "ريالا" | "ريالات" )                 (. this.money.Unit(this.t, "riyal"); .)
+|   ( "درهم" | "درهما" | "دراهم" )                  (. this.money.Unit(this.t, "dirham"); .)
+|   ( "دينار" | "دينارا" | "دنانير" )               (. this.money.Unit(this.t, "dinar"); .)
+|   ( "ليره" | "ليرات" )                            (. this.money.Unit(this.t, "lira"); .)
+|   ( "دولار" | "دولارا" | "دولارات" )              (. this.money.Unit(this.t, "dollar"); .)
+|   "يورو"                                          (. this.money.Unit(this.t, "euro"); .)
+.
+
+/* جنيه / جنيه واحد */
+OneCurrency
+=   Currency [ Nation ]                             (. this.sum.Add(this.t, 1); .)
+    [ "واحد" | "واحده" ].
+
+TwoCurrency
+=   (   ( "جنيهان" | "جنيهين" )                     (. this.money.Unit(this.t, "pound"); .)
+    |   ( "ريالان" | "ريالين" )                     (. this.money.Unit(this.t, "riyal"); .)
+    |   ( "درهمان" | "درهمين" )                     (. this.money.Unit(this.t, "dirham"); .)
+    |   ( "ديناران" | "دينارين" )                   (. this.money.Unit(this.t, "dinar"); .)
+    |   ( "ليرتان" | "ليرتين" )                     (. this.money.Unit(this.t, "lira"); .)
+    |   ( "دولاران" | "دولارين" )                   (. this.money.Unit(this.t, "dollar"); .)
+    )                                               (. this.sum.Add(this.t, 2); .)
+    [ TwoNation ].
+
+Nation
+=   ( "مصري" | "مصريا"                              (. this.money.Country(this.t, "EG"); .)
+    | "سعودي" | "سعوديا"                            (. this.money.Country(this.t, "SA"); .)
+    | "قطري" | "قطريا"                              (. this.money.Country(this.t, "QA"); .)
+    | "عماني" | "عمانيا"                            (. this.money.Country(this.t, "OM"); .)
+    | "يمني" | "يمنيا"                              (. this.money.Country(this.t, "YE"); .)
+    | "اماراتي" | "اماراتيا"                        (. this.money.Country(this.t, "AE"); .)
+    | "مغربي" | "مغربيا"                            (. this.money.Country(this.t, "MA"); .)
+    | "كويتي" | "كويتيا"                            (. this.money.Country(this.t, "KW"); .)
+    | "بحريني" | "بحرينيا"                          (. this.money.Country(this.t, "BH"); .)
+    | "اردني" | "اردنيا"                            (. this.money.Country(this.t, "JO"); .)
+    | "عراقي" | "عراقيا"                            (. this.money.Country(this.t, "IQ"); .)
+    | "تونسي" | "تونسيا"                            (. this.money.Country(this.t, "TN"); .)
+    | "ليبي" | "ليبيا"                              (. this.money.Country(this.t, "LY"); .)
+    | "جزاءري" | "جزاءريا" | "جزايري" | "جزايريا"   (. this.money.Country(this.t, "DZ"); .)
+    | "سوداني" | "سودانيا"                          (. this.money.Country(this.t, "SD"); .)
+    | "سوري" | "سوريه"                              (. this.money.Country(this.t, "SY"); .)
+    | "لبناني" | "لبنانيه"                          (. this.money.Country(this.t, "LB"); .)
+    | "تركي" | "تركيه"                              (. this.money.Country(this.t, "TR"); .)
+    | "امريكي" | "امريكيا"                          (. this.money.Country(this.t, "US"); .)
+    ).
+
+TwoNation
+=   ( "مصريان" | "مصريين"                           (. this.money.Country(this.t, "EG"); .)
+    | "سعوديان" | "سعوديين"                         (. this.money.Country(this.t, "SA"); .)
+    | "اماراتيان" | "اماراتيين"                     (. this.money.Country(this.t, "AE"); .)
+    | "كويتيان" | "كويتيين"                         (. this.money.Country(this.t, "KW"); .)
+    | "امريكيان" | "امريكيين"                       (. this.money.Country(this.t, "US"); .)
+    ).
+
+SmallUnit
+=   ( "قرش" | "قرشا" | "قروش"                       (. this.money.Small(this.t, "piastre"); .)
+    | "هلله" | "هللات"                              (. this.money.Small(this.t, "halala"); .)
+    | "فلس" | "فلسا" | "فلوس"                       (. this.money.Small(this.t, "fils"); .)
+    | "سنت" | "سنتا" | "سنتات"                      (. this.money.Small(this.t, "cent"); .)
+    | "مليم" | "مليما" | "مليمات"                   (. this.money.Small(this.t, "millime"); .)
+    | "سنتيم" | "سنتيما" | "سنتيمات"                (. this.money.Small(this.t, "centime"); .)
+    | "بيسه" | "بيسات"                              (. this.money.Small(this.t, "baisa"); .)
+    ).
+
+TwoSmall
+=   ( "قرشان" | "قرشين"                             (. this.money.Small(this.t, "piastre"); .)
+    | "هللتان" | "هللتين"                           (. this.money.Small(this.t, "halala"); .)
+    | "فلسان" | "فلسين"                             (. this.money.Small(this.t, "fils"); .)
+    | "سنتان" | "سنتين"                             (. this.money.Small(this.t, "cent"); .)
+    | "مليمان" | "مليمين"                           (. this.money.Small(this.t, "millime"); .)
+    )                                               (. this.sum.Add(this.t, 2); .)
+.
+
+END Amount.
