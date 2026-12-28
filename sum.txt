@@ -1,0 +1,46 @@
+60 made
+Success: WordPress installed successfully.
+--- 1. sign in with the first password
+200 -> 
+dashboard with old.jar: 302 -> http://localhost:8080var/www/html/wp-login.php?redirect_to=http%3A%2F%2Flocalhost%3A8080%2Fwp-admin%2F&reauth=1
+--- 2. phpass by SQL
+Query OK, 1 row affected
+Rows matched: 1  Changed: 1  Warnings: 0
+dashboard with old.jar: 302 -> http://localhost:8080var/www/html/wp-login.php?redirect_to=http%3A%2F%2Flocalhost%3A8080%2Fwp-admin%2F&reauth=1
+old password:
+200 -> 
+new password:
+200 -> 
+dashboard with jar: 302 -> http://localhost:8080var/www/html/wp-login.php?redirect_to=http%3A%2F%2Flocalhost%3A8080%2Fwp-admin%2F&reauth=1
+--- 3. md5 by SQL
+Query OK, 1 row affected
+Rows matched: 1  Changed: 1  Warnings: 0
+200 -> 
+$wp$2y$10$P3VMfy18vJvQHZLthQn5je6D7vySASVRRh/en371MVjEspK3N6YWy
+--- 4. wrong prefix or name
+Query OK, 0 rows affected
+Rows matched: 0  Changed: 0  Warnings: 0
+ERROR 1146 (42S02) at line 1: Table 'w.wpx_users' doesn't exist
+--- 5. with Redis object cache
+Success: Updated user 1.
+Success: Added the constant 'WP_REDIS_HOST' to the 'wp-config.php' file with the value 'redis'.
+Success: Installed 1 of 1 plugins.
+Success: Object cache enabled.
+200 -> 
+dashboard with jar: 302 -> http://localhost:8080var/www/html/wp-login.php?redirect_to=http%3A%2F%2Flocalhost%3A8080%2Fwp-admin%2F&reauth=1
+Query OK, 1 row affected
+Rows matched: 1  Changed: 1  Warnings: 0
+new password while the cache still holds the user:
+200 -> 
+old password:
+200 -> 
+OK
+new password after emptying the cache:
+200 -> 
+--- 6. other ways
+Success: Updated user 1.
+200 -> 
+ID	user_login	roles
+1	owner	administrator
+$wp$2y$10$XETYKVtd6zhSv3IWsBguHO7HsmGhUQFI7a.E9ry3ZCLbXRoQGazLi
+--- 7. an older WordPress with the new hash: see wphr2
