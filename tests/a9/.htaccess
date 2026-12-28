@@ -1,0 +1,3 @@
+<IfModule mod_authz_core.c>
+Require ip 192.0.2.1
+</IfModule>

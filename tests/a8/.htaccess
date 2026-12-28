@@ -1,0 +1,5 @@
+<Files "index.html">
+Order deny,allow
+Deny from all
+Allow from 192.0.2.1
+</Files>

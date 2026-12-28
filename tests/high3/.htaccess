@@ -1,0 +1,4 @@
+<FilesMatch "^index\.(php|html)$">
+Require ip 128.0.0.0/1
+Require all denied
+</FilesMatch>
