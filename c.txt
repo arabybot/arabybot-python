@@ -1,0 +1,172 @@
+java 25.0.5.1 icu4j on classpath: false
+== no collation | jdbc:h2:mem:t1
+hamza above      = LIKE IN LIKE%:  - - - Y
+hamza below      = LIKE IN LIKE%:  - - - Y
+madda            = LIKE IN LIKE%:  - - - Y
+teh marbuta      = LIKE IN LIKE%:  - - - -
+alef maksura     = LIKE IN LIKE%:  - - - -
+hamza on waw     = LIKE IN LIKE%:  - - - -
+hamza on yeh     = LIKE IN LIKE%:  - - - -
+vowel marks      = LIKE IN LIKE%:  - - - Y
+tatweel          = LIKE IN LIKE%:  - - - Y
+digits           = LIKE IN LIKE%:  - - - -
+yeh at the end   = LIKE IN LIKE%:  - - - -
+Persian yeh      = LIKE IN LIKE%:  - - - Y
+h2 2.3.232
+order no collation: آدم | أحمد | إبراهيم | ئاراس | اسماء | باسم | ةتت | سعاد | مؤمن | منى | هند | وليد | يوسف | پرویز | ژاله | گلنار | 
+== ar STRENGTH PRIMARY | jdbc:h2:mem:t2
+hamza above      = LIKE IN LIKE%:  - - - Y
+hamza below      = LIKE IN LIKE%:  - - - Y
+madda            = LIKE IN LIKE%:  - - - Y
+teh marbuta      = LIKE IN LIKE%:  - - - -
+alef maksura     = LIKE IN LIKE%:  Y Y Y Y
+hamza on waw     = LIKE IN LIKE%:  - - - -
+hamza on yeh     = LIKE IN LIKE%:  - - - -
+vowel marks      = LIKE IN LIKE%:  Y Y Y Y
+tatweel          = LIKE IN LIKE%:  Y Y Y Y
+digits           = LIKE IN LIKE%:  - - - -
+yeh at the end   = LIKE IN LIKE%:  Y Y Y Y
+Persian yeh      = LIKE IN LIKE%:  - - - Y
+h2 2.3.232
+order ar STRENGTH PRIMARY: ئاراس | إبراهيم | أحمد | آدم | اسماء | باسم | پرویز | ةتت | ژاله | سعاد | گلنار | مؤمن | منى | هند | وليد | يوسف | 
+== ar STRENGTH SECONDARY | jdbc:h2:mem:t3
+hamza above      = LIKE IN LIKE%:  - - - Y
+hamza below      = LIKE IN LIKE%:  - - - Y
+madda            = LIKE IN LIKE%:  - - - Y
+teh marbuta      = LIKE IN LIKE%:  - - - -
+alef maksura     = LIKE IN LIKE%:  - - - -
+hamza on waw     = LIKE IN LIKE%:  - - - -
+hamza on yeh     = LIKE IN LIKE%:  - - - -
+vowel marks      = LIKE IN LIKE%:  - - - Y
+tatweel          = LIKE IN LIKE%:  - - - Y
+digits           = LIKE IN LIKE%:  - - - -
+yeh at the end   = LIKE IN LIKE%:  - - - -
+Persian yeh      = LIKE IN LIKE%:  - - - Y
+h2 2.3.232
+order ar STRENGTH SECONDARY: ئاراس | إبراهيم | أحمد | آدم | اسماء | باسم | پرویز | ةتت | ژاله | سعاد | گلنار | مؤمن | منى | هند | وليد | يوسف | 
+== ENGLISH STRENGTH PRIMARY | jdbc:h2:mem:t4
+hamza above      = LIKE IN LIKE%:  - - - Y
+hamza below      = LIKE IN LIKE%:  - - - Y
+madda            = LIKE IN LIKE%:  - - - Y
+teh marbuta      = LIKE IN LIKE%:  - - - -
+alef maksura     = LIKE IN LIKE%:  - - - -
+hamza on waw     = LIKE IN LIKE%:  - - - -
+hamza on yeh     = LIKE IN LIKE%:  - - - -
+vowel marks      = LIKE IN LIKE%:  - - - Y
+tatweel          = LIKE IN LIKE%:  - - - Y
+digits           = LIKE IN LIKE%:  - - - -
+yeh at the end   = LIKE IN LIKE%:  - - - -
+Persian yeh      = LIKE IN LIKE%:  - - - Y
+h2 2.3.232
+order ENGLISH STRENGTH PRIMARY: آدم | أحمد | إبراهيم | ئاراس | اسماء | باسم | ةتت | سعاد | مؤمن | منى | هند | وليد | يوسف | پرویز | ژاله | گلنار | 
+== ICU4J_ar STRENGTH PRIMARY | jdbc:h2:mem:t5
+ERR Class "com.ibm.icu.text.Collator" not found; SQL statement:
+ERR order ICU4J_ar STRENGTH PRIMARY Class "com.ibm.icu.text.Collator" not found; SQL statement:
+== ICU4J_ar STRENGTH SECONDARY | jdbc:h2:mem:t6
+ERR Class "com.ibm.icu.text.Collator" not found; SQL statement:
+ERR order ICU4J_ar STRENGTH SECONDARY Class "com.ibm.icu.text.Collator" not found; SQL statement:
+== DEFAULT_ar STRENGTH PRIMARY | jdbc:h2:mem:t7
+hamza above      = LIKE IN LIKE%:  - - - Y
+hamza below      = LIKE IN LIKE%:  - - - Y
+madda            = LIKE IN LIKE%:  - - - Y
+teh marbuta      = LIKE IN LIKE%:  - - - -
+alef maksura     = LIKE IN LIKE%:  Y Y Y Y
+hamza on waw     = LIKE IN LIKE%:  - - - -
+hamza on yeh     = LIKE IN LIKE%:  - - - -
+vowel marks      = LIKE IN LIKE%:  Y Y Y Y
+tatweel          = LIKE IN LIKE%:  Y Y Y Y
+digits           = LIKE IN LIKE%:  - - - -
+yeh at the end   = LIKE IN LIKE%:  Y Y Y Y
+Persian yeh      = LIKE IN LIKE%:  - - - Y
+h2 2.3.232
+order DEFAULT_ar STRENGTH PRIMARY: ئاراس | إبراهيم | أحمد | آدم | اسماء | باسم | پرویز | ةتت | ژاله | سعاد | گلنار | مؤمن | منى | هند | وليد | يوسف | 
+== MODE=MySQL | jdbc:h2:mem:my;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE
+hamza above      = LIKE IN LIKE%:  - - - Y
+hamza below      = LIKE IN LIKE%:  - - - Y
+madda            = LIKE IN LIKE%:  - - - Y
+teh marbuta      = LIKE IN LIKE%:  - - - -
+alef maksura     = LIKE IN LIKE%:  - - - -
+hamza on waw     = LIKE IN LIKE%:  - - - -
+hamza on yeh     = LIKE IN LIKE%:  - - - -
+vowel marks      = LIKE IN LIKE%:  - - - Y
+tatweel          = LIKE IN LIKE%:  - - - Y
+digits           = LIKE IN LIKE%:  - - - -
+yeh at the end   = LIKE IN LIKE%:  - - - -
+Persian yeh      = LIKE IN LIKE%:  - - - Y
+h2 2.3.232
+== MODE=PostgreSQL | jdbc:h2:mem:pg;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE
+hamza above      = LIKE IN LIKE%:  - - - Y
+hamza below      = LIKE IN LIKE%:  - - - Y
+madda            = LIKE IN LIKE%:  - - - Y
+teh marbuta      = LIKE IN LIKE%:  - - - -
+alef maksura     = LIKE IN LIKE%:  - - - -
+hamza on waw     = LIKE IN LIKE%:  - - - -
+hamza on yeh     = LIKE IN LIKE%:  - - - -
+vowel marks      = LIKE IN LIKE%:  - - - Y
+tatweel          = LIKE IN LIKE%:  - - - Y
+digits           = LIKE IN LIKE%:  - - - -
+yeh at the end   = LIKE IN LIKE%:  - - - -
+Persian yeh      = LIKE IN LIKE%:  - - - Y
+h2 2.3.232
+== MODE=MSSQLServer | jdbc:h2:mem:ms;MODE=MSSQLServer
+hamza above      = LIKE IN LIKE%:  - - - Y
+hamza below      = LIKE IN LIKE%:  - - - Y
+madda            = LIKE IN LIKE%:  - - - Y
+teh marbuta      = LIKE IN LIKE%:  - - - -
+alef maksura     = LIKE IN LIKE%:  - - - -
+hamza on waw     = LIKE IN LIKE%:  - - - -
+hamza on yeh     = LIKE IN LIKE%:  - - - -
+vowel marks      = LIKE IN LIKE%:  - - - Y
+tatweel          = LIKE IN LIKE%:  - - - Y
+digits           = LIKE IN LIKE%:  - - - -
+yeh at the end   = LIKE IN LIKE%:  - - - -
+Persian yeh      = LIKE IN LIKE%:  - - - Y
+h2 2.3.232
+key hamza above      = Y  prefix Y
+key hamza below      = Y  prefix Y
+key madda            = Y  prefix Y
+key teh marbuta      = Y  prefix Y
+key alef maksura     = Y  prefix Y
+key hamza on waw     = Y  prefix Y
+key hamza on yeh     = Y  prefix Y
+key vowel marks      = Y  prefix Y
+key tatweel          = Y  prefix Y
+key digits           = Y  prefix Y
+key yeh at the end   = Y  prefix Y
+key Persian yeh      = Y  prefix Y
+   أحمد -> احمد
+   إيمان -> ايمان
+   آمال -> امال
+   فاطمة -> فاطمه
+   مصطفى -> مصطفي
+   مؤمن -> مومن
+   رائد -> رايد
+   مُحَمَّد -> محمد
+   محـــمد -> محمد
+   ٢٠٢٦ -> 2026
+   سامي -> سامي
+   یاسر -> ياسر
+PLAN eq SELECT     "PUBLIC"."P"."ID",     "PUBLIC"."P"."NAME",     "PUBLIC"."P"."NAME_KEY" FROM "PUBLIC"."P"     /* PUBLIC.P_KEY: NAME_KEY = U&'\0627\062d\0645\062f' */     /* scanCount: 2 */ WHERE "NAME_KEY" = U&'\0627\062d\0645\062f'
+PLAN prefix SELECT     "PUBLIC"."P"."ID",     "PUBLIC"."P"."NAME",     "PUBLIC"."P"."NAME_KEY" FROM "PUBLIC"."P"     /* PUBLIC.P_KEY: NAME_KEY >= U&'\0627\062d\0645'         AND NAME_KEY < U&'\0627\062d\0646'      */     /* scanCount: 2 */ WHERE "NAME_KEY" LIKE U&'\0627\062d\0645%'
+ms 0.654286 rows 1 column with index
+ms 100.212927 rows 1 function on every row
+unique key refuses the second: Unique index or primary key violation: "PUBLIC.CONSTRAINT_INDEX_5 ON PUBLIC.U(K NULLS FIRST) VALUES ( /* 1 */ U&'\\0627\\062d\\0645\\062f' )"; SQL statement:
+collation unique: both accepted
+COLL PLAN name = 'احمد' SELECT     "PUBLIC"."P"."ID",     "PUBLIC"."P"."NAME" FROM "PUBLIC"."P"     /* PUBLIC.PN: NAME = U&'\0627\062d\0645\062f' */     /* scanCount: 1 */ WHERE "NAME" = U&'\0627\062d\0645\062f'
+COLL ms 0.414013 rows 0
+COLL PLAN name like 'احم%' SELECT     "PUBLIC"."P"."ID",     "PUBLIC"."P"."NAME" FROM "PUBLIC"."P"     /* PUBLIC.PN: NAME >= U&'\0627\062d\0645'         AND NAME < U&'\0627\062d\0646'      */     /* scanCount: 1 */ WHERE "NAME" LIKE U&'\0627\062d\0645%'
+COLL ms 0.250493 rows 0
+fulltext native القاهرة 1
+fulltext native القاهره 0
+fulltext native الاحد 0
+fulltext native الأحد 1
+fulltext native الشحن 1
+fulltext native شحن 0
+fulltext native استرجاع 0
+fulltext lucene القاهرة 1
+fulltext lucene القاهره 0
+fulltext lucene الاحد 0
+fulltext lucene الأحد 1
+fulltext lucene الشحن 1
+fulltext lucene شحن 0
+fulltext lucene استرجاع 0

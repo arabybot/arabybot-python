@@ -1,0 +1,49 @@
+## mysql 8.4
+8.4.13
+utf8mb4_0900_ai_ci
+hamza above	0	0
+hamza below	0	0
+madda	0	0
+teh marbuta	0	0
+alef maksura	0	0
+hamza on waw	0	0
+hamza on yeh	0	0
+vowel marks	1	0
+tatweel	1	0
+digits	1	1
+yeh at the end	0	0
+Persian yeh	0	0
+mysql: [Warning] Using a password on the command line interface can be insecure.
+## mariadb 11.8
+11.8.10-MariaDB-ubu2404
+utf8mb4_uca1400_ai_ci
+hamza above	0	0
+hamza below	0	0
+madda	0	0
+teh marbuta	0	0
+alef maksura	0	0
+hamza on waw	0	0
+hamza on yeh	0	0
+vowel marks	1	0
+tatweel	1	0
+digits	1	1
+yeh at the end	0	0
+Persian yeh	0	0
+
+## postgres 18
+PostgreSQL 18.7 (Debian 18.7-1.pgdg13+5) on x86_64-pc-linux-gnu, compiled by gcc (Debian 14.2.0-19) 14.2.0, 64-bit
+CREATE TABLE
+INSERT 0 12
+hamza above|f|f
+hamza below|f|f
+madda|f|f
+teh marbuta|f|f
+alef maksura|f|f
+hamza on waw|f|f
+hamza on yeh|f|f
+vowel marks|f|f
+tatweel|f|f
+digits|f|f
+yeh at the end|f|f
+Persian yeh|f|f
+
