@@ -1,0 +1,66 @@
+plugins {
+    id 'com.gradle.plugin-publish' version '2.2.1'
+}
+
+group = 'com.arabybot'
+version = '1.0.0'
+
+repositories { mavenCentral() }
+
+java {
+    withSourcesJar()
+    withJavadocJar()
+}
+
+sourceSets { functionalTest }
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.compilerArgs << '-Xlint:all,-options,-serial,-processing'
+}
+tasks.named('compileJava') { options.release = 8 }
+tasks.withType(Javadoc).configureEach { options.addBooleanOption('Xdoclint:all,-missing', true) }
+
+gradlePlugin {
+    website = 'https://arabybot.com/integrations/gradle?lang=en'
+    vcsUrl = 'https://github.com/arabybot/ci-whatsapp'
+    testSourceSets sourceSets.functionalTest
+    plugins {
+        whatsapp {
+            id = 'com.arabybot.whatsapp'
+            implementationClass = 'com.arabybot.gradle.WhatsAppPlugin'
+            displayName = 'WhatsApp messages'
+            description = 'Tells your team on WhatsApp when a build fails, with the reason, and sends a message from any task, for example after a release. Uses Meta\'s official WhatsApp Business API through ArabyBot.'
+            tags = ['whatsapp', 'notification', 'notify', 'alerts', 'ci', 'messaging']
+            compatibility(it) {
+                features {
+                    configurationCache = true
+                }
+            }
+        }
+    }
+}
+
+dependencies {
+    functionalTestImplementation platform('org.junit:junit-bom:5.14.1')
+    functionalTestImplementation 'org.junit.jupiter:junit-jupiter'
+    functionalTestRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+def functionalTest = tasks.register('functionalTest', Test) {
+    testClassesDirs = sourceSets.functionalTest.output.classesDirs
+    classpath = sourceSets.functionalTest.runtimeClasspath
+    useJUnitPlatform()
+    systemProperty 'gradleVersions', providers.gradleProperty('gradleVersions').getOrElse(gradle.gradleVersion)
+    testLogging { events 'passed', 'failed', 'skipped'; exceptionFormat = 'full' }
+}
+tasks.named('check') { dependsOn functionalTest }
+
+publishing {
+    publications.withType(MavenPublication).configureEach {
+        pom {
+            licenses { license { name = 'MIT License'; url = 'https://opensource.org/license/mit' } }
+            organization { name = 'ArabyBot'; url = 'https://arabybot.com/?lang=en' }
+        }
+    }
+}
