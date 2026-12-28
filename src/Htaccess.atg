@@ -8,14 +8,14 @@ in Lint.ts, which gets one call for each directive and section.
 
 (c) 2026 ArabyHost, https://arabyhost.com - MIT licence
 ------------------------------------------------------------------------*/
-import {Lint, Arg} from "./Lint";
+import {Lint, Arg, Unquote} from "./Lint";
 
 COMPILER Htaccess
 
     public lint: Lint;
 
     private Name(): string {              // <IfModule -> IfModule, </IfModule -> IfModule
-        return this.t.val.replace(/^<\/?/, "");
+        return this.t.val.replace("<", "").replace("/", "");
     }
 
     private ClosesThis(): boolean {
@@ -96,8 +96,7 @@ Arguments<out Arg[] args>           (. args = []; let arg: Arg; .)
 
 Argument<out Arg arg>               (. arg = new Arg("word", "", this.la); .)
 =   word                            (. arg = new Arg("word", this.t.val, this.t); .)
-|   string2                         (. arg = new Arg("quoted", this.t.val.slice(1, -1).replace(/\\(["\\])/g, "$1"), this.t); .)
-|   string1                         (. arg = new Arg("quoted", this.t.val.slice(1, -1).replace(/\\(['\\])/g, "$1"), this.t); .)
+|   ( string2 | string1 )           (. arg = new Arg("quoted", Unquote(this.t.val), this.t); .)
 |   ( open2 | open1 )               (. arg = new Arg("open", this.t.val.slice(1), this.t); .)
 |   ( lessThan | section | sectionEnd )
                                     (. arg = new Arg("word", this.t.val, this.t); .)

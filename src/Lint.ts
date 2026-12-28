@@ -8,6 +8,12 @@ export class Arg {
     }
 }
 
+/** Takes the quotes off: inside them \" is a quote and \\ a backslash, and nothing else changes. */
+export function Unquote(text: string): string {
+    const quote = text[0];
+    return text.slice(1, -1).replace(/\\(["'\\])/g, (all, ch) => ch == quote || ch == "\\" ? ch : all);
+}
+
 export type Level = "error" | "warning" | "note";
 
 /** One remark. The page turns code and words into a sentence in the visitor's language. */
