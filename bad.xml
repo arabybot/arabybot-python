@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://www.tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="ar">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>صفحة من «مئة كلمة» المنسوبة إلى علي بن أبي طالب</title>
+        <respStmt><resp>النسخ والترميز</resp><name>عربي هوست</name></respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <publisher>عربي هوست</publisher>
+        <date when="2026-12-28">28 ديسمبر 2026</date>
+        <availability><licence target="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</licence></availability>
+      </publicationStmt>
+      <sourceDesc>
+        <msDesc>
+          <msIdentifier>
+            <settlement>بالتيمور</settlement>
+            <repository>متحف والترز للفنون</repository>
+            <idno>W.615</idno>
+          </msIdentifier>
+          <history><origin><origDate notBefore="1400" notAfter="1500">القرن التاسع الهجري، الخامس عشر الميلادي</origDate></origin></history>
+        </msDesc>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <editorialDecl>
+        <normalization><p>الأقوال العربية كما في المخطوط. والأبيات الفارسية بالإملاء الحديث.</p></normalization>
+      </editorialDecl>
+    </encodingDesc>
+    <profileDesc>
+      <langUsage><language ident="ar">العربية</language><language ident="fa">الفارسية</language></langUsage>
+    </profileDesc>
+  </teiHeader>
+  <facsimile>
+    <graphic xml:id="f12b" url="page.jpg"/>
+  </facsimile>
+  <text>
+    <body>
+      <pb n="12ب" facs="#f12b"/>
+      <div type="saying">
+        <ab rend="blue">الحكمةُ ضالّةُ المؤمن</ab>
+        <lg xml:lang="fa">
+          <l><verse>هر که چیزی نفیس گم شودش</verse> <seg>بسته دارد به جستنش همت</seg></l>
+          <l><seg>جان آنکس که مؤمن پاکست</seg> <seg>هم بدان سان طلب کند حکمت</seg></l>
+        </lg>
+      </div>
+      <div type="saying">
+        <ab rend="gold">الشَّرُّ جامعٌ <choice><sic>لِمُساوي</sic><corr>لِمَساوي</corr></choice> العُيوب</ab>
+        <lg xml:lang="fa">
+          <l><seg>تا توانی مگرد گرد بدی</seg> <seg>که ترا هست طینت طاهر</seg></l>
+          <l><seg>کز بدی فضل تو شود پنهان</seg> <seg>وز بدی عیب تو شود ظاهر</seg></l>
+        </lg>
+      </div>
+      <div type="saying">
+        <ab rend="blue">كثرةُ الوفاقِ نفاق وكثرةُ الخلافِ <unclear reason="flaking">شقاق</unclear></ab>
+        <lg xml:lang="fa">
+          <l><seg>در وفاق کسان غلو مکنید</seg> <seg>که از آن تهمت ریا زاید</seg></l>
+          <l><seg>وز خلاف مدام دور شوید</seg> <seg>که از آن دشمنی بیفزاید</seg></l>
+        </lg>
+      </div>
+    </body>
+  </text>
+</TEI>

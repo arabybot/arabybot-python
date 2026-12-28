@@ -1,0 +1,3 @@
+import {chromium} from 'playwright'; const b=await chromium.launch();
+for (const [n,w,h] of [['d',1200,900],['m',390,900]]){const p=await b.newPage({viewport:{width:w,height:h}}); p.on('console',m=>console.log(n,m.text())); p.on('pageerror',e=>console.log(n,'ERR',e.message)); await p.goto('http://127.0.0.1:8080/',{waitUntil:'networkidle'}); await p.waitForTimeout(800); await p.screenshot({path:`../out/s/${n}.png`,fullPage:true}); console.log(n,await p.evaluate(()=>[document.documentElement.scrollWidth,document.querySelector('#text').innerText.slice(0,200),getComputedStyle(document.querySelector('tei-seg')).direction,document.querySelector('tei-lg').lang].join(' | ')))}
+await b.close();

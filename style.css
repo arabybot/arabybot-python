@@ -1,0 +1,14 @@
+body { display: flex; flex-wrap: wrap; gap: 32px; max-width: 1080px; margin: 32px auto; padding: 0 16px; font: 20px/1.9 "Amiri", "Traditional Arabic", serif; background: #faf6ec; color: #2b2418 }
+body > img { flex: 1 1 320px; min-width: 0; max-width: 480px; align-self: flex-start }
+#text { flex: 1 1 360px }
+
+tei-ab { display: block; font-size: 1.5em; text-align: center }
+tei-ab[rend="blue"] { color: #24449c }
+tei-ab[rend="gold"] { color: #8a6414 }
+
+tei-l { display: flex; gap: 24px }
+tei-l > tei-seg { flex: 1 }
+tei-lg { display: block; margin-bottom: 28px }
+
+tei-sic { display: none }
+tei-corr, tei-unclear { border-bottom: 2px dotted currentColor }

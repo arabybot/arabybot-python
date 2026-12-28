@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="ar">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt><title>مثال التاريخ الهجري</title></titleStmt>
+      <publicationStmt><p>تجربة</p></publicationStmt>
+      <sourceDesc><p>تجربة</p></sourceDesc>
+    </fileDesc>
+    <profileDesc>
+      <calendarDesc><calendar xml:id="hijri"><p>التقويم الهجري</p></calendar></calendarDesc>
+    </profileDesc>
+  </teiHeader>
+  <text><body>
+    <p>فرغ منه <persName>يحيى بن محمود</persName> في <date calendar="#hijri" datingMethod="#hijri" when-custom="0634-09-06" when="1237-05-03">سادس رمضان سنة أربع وثلاثين وستمئة</date> في <placeName>بغداد</placeName>.</p>
+  </body></text>
+</TEI>
