@@ -1,0 +1,314 @@
+== links from here
+502  <- https://git.savannah.gnu.org/cgit/bash.git/tree/
+404  <- http://cgit.git.savannah.gnu.org/cgit/bash.git?h=devel
+502  <- http://git.savannah.gnu.org/cgit/bash.git?h=devel
+000 Failed to connect to www.openpkg.org port 80 after 696 ms: Could not connect to server <- http://www.openpkg.org
+000 Failed to connect to download.openpkg.org port 80 after 372 ms: Could not connect to server <- http://download.openpkg.org/packages/current/source/CORE/bash-5.2.37-20240924.src.rpm
+000 Failed to connect to download.openpkg.org port 80 after 339 ms: Could not connect to server <- http://download.openpkg.org/packages/current/source/CORE/
+000 Failed to connect to www.openpkg.org port 80 after 342 ms: Could not connect to server <- http://www.openpkg.org/download/
+500  <- http://www.unixpackages.com
+404  <- http://hpux.connect.org.uk/hppd/hpux/Shells/bash-5.2.37/
+000 Could not resolve host: www.pcwdld.com <- http://www.pcwdld.com/the-gnu-bourne-again-shell
+000 Could not resolve host: www.pcwdld.com <- http://www.pcwdld.com
+== versions
+almalinux:8 | AlmaLinux 8.10 (Cerulean Leopard) | 4.4.20(1)-release
+almalinux:9 | AlmaLinux 9.9 (Chartreuse Bobcat) | 5.1.8(1)-release
+almalinux:10 | AlmaLinux 10.3 (Mauve Lion) | 5.2.26(1)-release
+ubuntu:22.04 | Ubuntu 22.04.5 LTS | 5.1.16(1)-release
+ubuntu:24.04 | Ubuntu 24.04.5 LTS | 5.2.21(1)-release
+ubuntu:26.04 | Ubuntu 26.04.1 LTS | 5.3.9(1)-release
+debian:12 | Debian GNU/Linux 12 (bookworm) | 5.2.15(1)-release
+debian:13 | Debian GNU/Linux 13 (trixie) | 5.2.37(1)-release
+debian:testing | Debian GNU/Linux forky/sid | 5.3.15(1)-release
+fedora:latest | Fedora Linux 45 (Container Image) | 5.3.15(1)-release
+opensuse/tumbleweed | openSUSE Tumbleweed | 5.3.20(1)-release
+archlinux:latest | Arch Linux | 5.3.20(1)-release
+amazonlinux:2023 | Amazon Linux 2023.12.20261219 | 5.2.15(1)-release
+alpine:latest | Alpine Linux v3.25 | 5.3.9(1)-release
+=== /home/runner/work/arabybot-python/out/ar-alma8.txt
+######## 4.4.20(1)-release
+---- C
+locale LC_ALL=C LANG=unset charmap=ANSI_X3.4-1968
+length: 8 with vowels 16
+first two: م
+printf width: [محمد  ]
+printf %ls   : [محمد  ]
+   p   r   e   c   i   s   i   o   n   :       [ 331 205   ]  \n
+range ء-ي: no
+class alpha: no
+range takes latin: no
+replace in bash: ااا�ما� ااا�ا�ا�هيم ااا�م
+sed: ااا�ما� ااا�ا�ا�هيم ااا�م
+tr: ����م�� ��������هيم ����م
+tr digits: 95919599
+sed: -e expression #1, char 34: strings for `y' command are different lengths
+sed digits: 
+bash digits: 0501050�
+sort: آدم أحمد إبراهيم اسماء باسم فاطمة يوسف پرویز 
+ls: تقرير يناير.txt
+glob: تقرير يناير.txt
+تقرير يناير.txt
+cut -c1-3:  d9 85 d8 0a
+wc -m: 8
+grep -c with range: 0
+---- C.UTF-8
+locale LC_ALL=C.UTF-8 LANG=unset charmap=UTF-8
+length: 4 with vowels 8
+first two: مح
+printf width: [محمد  ]
+printf %ls   : [محمد  ]
+   p   r   e   c   i   s   i   o   n   :       [ 331 205   ]  \n
+range ء-ي: matches
+class alpha: matches
+range takes latin: no
+replace in bash: احمد ابراهيم ادم
+sed: احمد ابراهيم ادم
+tr: ����م�� ��������هيم ����م
+tr digits: 95919599
+sed digits: 2026
+bash digits: 2026
+sort: آدم أحمد إبراهيم اسماء باسم فاطمة يوسف پرویز 
+ls: تقرير يناير.txt
+glob: تقرير يناير.txt
+تقرير يناير.txt
+cut -c1-3:  d9 85 d8 ad d9 85 0a
+wc -m: 4
+grep -c with range: 1
+---- ar_EG.UTF-8
+locale LC_ALL=ar_EG.UTF-8 LANG=unset charmap=UTF-8
+length: 4 with vowels 8
+first two: مح
+printf width: [محمد  ]
+printf %ls   : [محمد  ]
+   p   r   e   c   i   s   i   o   n   :       [ 331 205   ]  \n
+range ء-ي: matches
+class alpha: matches
+range takes latin: no
+replace in bash: احمد ابراهيم ادم
+sed: احمد ابراهيم ادم
+tr: ����م�� ��������هيم ����م
+tr digits: 95919599
+sed digits: 2026
+bash digits: 2026
+sort: آدم أحمد إبراهيم اسماء باسم پرویز فاطمة يوسف 
+ls: تقرير يناير.txt
+glob: تقرير يناير.txt
+تقرير يناير.txt
+cut -c1-3:  d9 85 d8 ad d9 85 0a
+wc -m: 4
+grep -c with range: 1
+---- en_US.UTF-8
+locale LC_ALL=en_US.UTF-8 LANG=unset charmap=UTF-8
+length: 4 with vowels 8
+first two: مح
+printf width: [محمد  ]
+printf %ls   : [محمد  ]
+   p   r   e   c   i   s   i   o   n   :       [ 331 205   ]  \n
+range ء-ي: matches
+class alpha: matches
+range takes latin: no
+replace in bash: احمد ابراهيم ادم
+sed: احمد ابراهيم ادم
+tr: ����م�� ��������هيم ����م
+tr digits: 95919599
+sed digits: 2026
+bash digits: 2026
+sort: آدم أحمد إبراهيم اسماء باسم پرویز فاطمة يوسف 
+ls: تقرير يناير.txt
+glob: تقرير يناير.txt
+تقرير يناير.txt
+cut -c1-3:  d9 85 d8 ad d9 85 0a
+wc -m: 4
+grep -c with range: 1
+=== /home/runner/work/arabybot-python/out/ar-24.04.txt
+######## 5.2.21(1)-release
+---- C
+locale LC_ALL=C LANG=unset charmap=ANSI_X3.4-1968
+length: 8 with vowels 16
+first two: م
+printf width: [محمد  ]
+printf %ls   : [محمد  ]
+   p   r   e   c   i   s   i   o   n   :       [ 331 205   ]  \n
+range ء-ي: no
+class alpha: no
+range takes latin: no
+replace in bash: ااا�ما� ااا�ا�ا�هيم ااا�م
+sed: ااا�ما� ااا�ا�ا�هيم ااا�م
+tr: ����م�� ��������هيم ����م
+tr digits: 95919599
+sed: -e expression #1, char 34: strings for `y' command are different lengths
+sed digits: 
+bash digits: 0501050�
+sort: آدم أحمد إبراهيم اسماء باسم فاطمة يوسف پرویز 
+ls: تقرير يناير.txt
+glob: تقرير يناير.txt
+تقرير يناير.txt
+cut -c1-3:  d9 85 d8 0a
+wc -m: 8
+grep -c with range: 0
+---- C.UTF-8
+locale LC_ALL=C.UTF-8 LANG=unset charmap=UTF-8
+length: 4 with vowels 8
+first two: مح
+printf width: [محمد  ]
+printf %ls   : [محمد  ]
+   p   r   e   c   i   s   i   o   n   :       [ 331 205   ]  \n
+range ء-ي: no
+class alpha: matches
+range takes latin: no
+replace in bash: احمد ابراهيم ادم
+sed: احمد ابراهيم ادم
+tr: ����م�� ��������هيم ����م
+tr digits: 95919599
+sed digits: 2026
+bash digits: 2026
+sort: آدم أحمد إبراهيم اسماء باسم فاطمة يوسف پرویز 
+ls: تقرير يناير.txt
+glob: تقرير يناير.txt
+تقرير يناير.txt
+cut -c1-3:  d9 85 d8 0a
+wc -m: 4
+grep -c with range: grep: Invalid collation character
+---- ar_EG.UTF-8
+locale LC_ALL=ar_EG.UTF-8 LANG=unset charmap=UTF-8
+length: 4 with vowels 8
+first two: مح
+printf width: [محمد  ]
+printf %ls   : [محمد  ]
+   p   r   e   c   i   s   i   o   n   :       [ 331 205   ]  \n
+range ء-ي: matches
+class alpha: matches
+range takes latin: no
+replace in bash: احمد ابراهيم ادم
+sed: احمد ابراهيم ادم
+tr: ����م�� ��������هيم ����م
+tr digits: 95919599
+sed digits: 2026
+bash digits: 2026
+sort: آدم أحمد إبراهيم اسماء باسم پرویز فاطمة يوسف 
+ls: تقرير يناير.txt
+glob: تقرير يناير.txt
+تقرير يناير.txt
+cut -c1-3:  d9 85 d8 0a
+wc -m: 4
+grep -c with range: 1
+---- en_US.UTF-8
+locale LC_ALL=en_US.UTF-8 LANG=unset charmap=UTF-8
+length: 4 with vowels 8
+first two: مح
+printf width: [محمد  ]
+printf %ls   : [محمد  ]
+   p   r   e   c   i   s   i   o   n   :       [ 331 205   ]  \n
+range ء-ي: matches
+class alpha: matches
+range takes latin: no
+replace in bash: احمد ابراهيم ادم
+sed: احمد ابراهيم ادم
+tr: ����م�� ��������هيم ����م
+tr digits: 95919599
+sed digits: 2026
+bash digits: 2026
+sort: آدم أحمد إبراهيم اسماء باسم پرویز فاطمة يوسف 
+ls: تقرير يناير.txt
+glob: تقرير يناير.txt
+تقرير يناير.txt
+cut -c1-3:  d9 85 d8 0a
+wc -m: 4
+grep -c with range: 1
+=== /home/runner/work/arabybot-python/out/ar-26.04.txt
+######## 5.3.9(1)-release
+---- C
+locale LC_ALL=C LANG=unset charmap=ANSI_X3.4-1968
+length: 8 with vowels 16
+first two: م
+printf width: [محمد  ]
+printf %ls   : [محمد  ]
+   p   r   e   c   i   s   i   o   n   :       [ 331 205   ]  \n
+range ء-ي: no
+class alpha: no
+range takes latin: no
+replace in bash: ااا�ما� ااا�ا�ا�هيم ااا�م
+sed: ااا�ما� ااا�ا�ا�هيم ااا�م
+tr: ����م�� ��������هيم ����م
+tr digits: 95919599
+sed: -e expression #1, char 34: strings for `y' command are different lengths
+sed digits: 
+bash digits: 0501050�
+sort: آدم أحمد إبراهيم اسماء باسم فاطمة يوسف پرویز 
+ls: تقرير يناير.txt
+glob: تقرير يناير.txt
+تقرير يناير.txt
+cut -c1-3:  d9 85 d8 0a
+wc -m: 4
+grep -c with range: 0
+---- C.UTF-8
+locale LC_ALL=C.UTF-8 LANG=unset charmap=UTF-8
+length: 4 with vowels 8
+first two: مح
+printf width: [محمد  ]
+printf %ls   : [محمد      ]
+   p   r   e   c   i   s   i   o   n   :       [ 331 205   ]  \n
+/h/ar.sh: line 10: [[: invalid regular expression `^[ء-ي]+$': Invalid collation character
+range ء-ي: no
+class alpha: matches
+/h/ar.sh: line 12: [[: invalid regular expression `^[ء-ي]+$': Invalid collation character
+range takes latin: no
+replace in bash: احمد ابراهيم ادم
+sed: احمد ابراهيم ادم
+tr: ����م�� ��������هيم ����م
+tr digits: 95919599
+sed digits: 2026
+bash digits: 2026
+sort: آدم أحمد إبراهيم اسماء باسم فاطمة يوسف پرویز 
+ls: تقرير يناير.txt
+glob: تقرير يناير.txt
+تقرير يناير.txt
+cut -c1-3:  d9 85 d8 ad d9 85 0a
+wc -m: 4
+grep -c with range: grep: Invalid collation character
+---- ar_EG.UTF-8
+locale LC_ALL=ar_EG.UTF-8 LANG=unset charmap=UTF-8
+length: 4 with vowels 8
+first two: مح
+printf width: [محمد  ]
+printf %ls   : [محمد      ]
+   p   r   e   c   i   s   i   o   n   :       [ 331 205   ]  \n
+range ء-ي: matches
+class alpha: matches
+range takes latin: no
+replace in bash: احمد ابراهيم ادم
+sed: احمد ابراهيم ادم
+tr: ����م�� ��������هيم ����م
+tr digits: 95919599
+sed digits: 2026
+bash digits: 2026
+sort: آدم إبراهيم أحمد اسماء باسم پرویز فاطمة يوسف 
+ls: تقرير يناير.txt
+glob: تقرير يناير.txt
+تقرير يناير.txt
+cut -c1-3:  d9 85 d8 ad d9 85 0a
+wc -m: 4
+grep -c with range: 1
+---- en_US.UTF-8
+locale LC_ALL=en_US.UTF-8 LANG=unset charmap=UTF-8
+length: 4 with vowels 8
+first two: مح
+printf width: [محمد  ]
+printf %ls   : [محمد      ]
+   p   r   e   c   i   s   i   o   n   :       [ 331 205   ]  \n
+range ء-ي: matches
+class alpha: matches
+range takes latin: no
+replace in bash: احمد ابراهيم ادم
+sed: احمد ابراهيم ادم
+tr: ����م�� ��������هيم ����م
+tr digits: 95919599
+sed digits: 2026
+bash digits: 2026
+sort: آدم أحمد إبراهيم اسماء باسم پرویز فاطمة يوسف 
+ls: تقرير يناير.txt
+glob: تقرير يناير.txt
+تقرير يناير.txt
+cut -c1-3:  d9 85 d8 ad d9 85 0a
+wc -m: 4
+grep -c with range: 1

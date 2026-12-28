@@ -1,0 +1,96 @@
+######## 5.3.9(1)-release
+---- C
+locale LC_ALL=C LANG=unset charmap=ANSI_X3.4-1968
+length: 8 with vowels 16
+first two: م
+printf width: [محمد  ]
+printf %ls   : [محمد  ]
+   p   r   e   c   i   s   i   o   n   :       [ 331 205   ]  \n
+range ء-ي: no
+class alpha: no
+range takes latin: no
+replace in bash: ااا�ما� ااا�ا�ا�هيم ااا�م
+sed: ااا�ما� ااا�ا�ا�هيم ااا�م
+tr: ����م�� ��������هيم ����م
+tr digits: 95919599
+sed: -e expression #1, char 34: strings for `y' command are different lengths
+sed digits: 
+bash digits: 0501050�
+sort: آدم أحمد إبراهيم اسماء باسم فاطمة يوسف پرویز 
+ls: تقرير يناير.txt
+glob: تقرير يناير.txt
+تقرير يناير.txt
+cut -c1-3:  d9 85 d8 0a
+wc -m: 4
+grep -c with range: 0
+---- C.UTF-8
+locale LC_ALL=C.UTF-8 LANG=unset charmap=UTF-8
+length: 4 with vowels 8
+first two: مح
+printf width: [محمد  ]
+printf %ls   : [محمد      ]
+   p   r   e   c   i   s   i   o   n   :       [ 331 205   ]  \n
+/h/ar.sh: line 10: [[: invalid regular expression `^[ء-ي]+$': Invalid collation character
+range ء-ي: no
+class alpha: matches
+/h/ar.sh: line 12: [[: invalid regular expression `^[ء-ي]+$': Invalid collation character
+range takes latin: no
+replace in bash: احمد ابراهيم ادم
+sed: احمد ابراهيم ادم
+tr: ����م�� ��������هيم ����م
+tr digits: 95919599
+sed digits: 2026
+bash digits: 2026
+sort: آدم أحمد إبراهيم اسماء باسم فاطمة يوسف پرویز 
+ls: تقرير يناير.txt
+glob: تقرير يناير.txt
+تقرير يناير.txt
+cut -c1-3:  d9 85 d8 ad d9 85 0a
+wc -m: 4
+grep -c with range: grep: Invalid collation character
+---- ar_EG.UTF-8
+locale LC_ALL=ar_EG.UTF-8 LANG=unset charmap=UTF-8
+length: 4 with vowels 8
+first two: مح
+printf width: [محمد  ]
+printf %ls   : [محمد      ]
+   p   r   e   c   i   s   i   o   n   :       [ 331 205   ]  \n
+range ء-ي: matches
+class alpha: matches
+range takes latin: no
+replace in bash: احمد ابراهيم ادم
+sed: احمد ابراهيم ادم
+tr: ����م�� ��������هيم ����م
+tr digits: 95919599
+sed digits: 2026
+bash digits: 2026
+sort: آدم إبراهيم أحمد اسماء باسم پرویز فاطمة يوسف 
+ls: تقرير يناير.txt
+glob: تقرير يناير.txt
+تقرير يناير.txt
+cut -c1-3:  d9 85 d8 ad d9 85 0a
+wc -m: 4
+grep -c with range: 1
+---- en_US.UTF-8
+locale LC_ALL=en_US.UTF-8 LANG=unset charmap=UTF-8
+length: 4 with vowels 8
+first two: مح
+printf width: [محمد  ]
+printf %ls   : [محمد      ]
+   p   r   e   c   i   s   i   o   n   :       [ 331 205   ]  \n
+range ء-ي: matches
+class alpha: matches
+range takes latin: no
+replace in bash: احمد ابراهيم ادم
+sed: احمد ابراهيم ادم
+tr: ����م�� ��������هيم ����م
+tr digits: 95919599
+sed digits: 2026
+bash digits: 2026
+sort: آدم أحمد إبراهيم اسماء باسم پرویز فاطمة يوسف 
+ls: تقرير يناير.txt
+glob: تقرير يناير.txt
+تقرير يناير.txt
+cut -c1-3:  d9 85 d8 ad d9 85 0a
+wc -m: 4
+grep -c with range: 1
