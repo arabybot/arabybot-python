@@ -7,8 +7,8 @@ import org.eclipse.core.commands.ExecutionException;
 import org.eclipse.core.resources.IContainer;
 import org.eclipse.core.resources.IResource;
 import org.eclipse.core.runtime.Adapters;
-import org.eclipse.core.runtime.ILog;
 import org.eclipse.core.runtime.IStatus;
+import org.eclipse.core.runtime.Platform;
 import org.eclipse.jface.dialogs.ErrorDialog;
 import org.eclipse.jface.dialogs.MessageDialog;
 import org.eclipse.jface.window.Window;
@@ -43,7 +43,7 @@ public final class PublishHandler extends AbstractHandler {
         }
         IStatus kept = settings.keepToken();
         if (!kept.isOK()) {
-            ILog.of(PublishHandler.class).log(kept);
+            Platform.getLog(PublishHandler.class).log(kept);
             ErrorDialog.openError(shell, Texts.get("title"), null, kept);
         }
         new PublishJob(folder, settings, Log.show()).schedule();
