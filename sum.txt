@@ -1,0 +1,17 @@
+first part of my address low
+low/index.html 200
+low/admin-ajax.php 200
+low/other.php 200
+high/index.html 200
+high/admin-ajax.php 200
+high/other.php 200
+HTTP/2 200 
+content-type: text/html; charset=utf-8
+last-modified: Mon, 28 Dec 2026 08:16:19 GMT
+accept-ranges: bytes
+content-length: 18
+date: Mon, 28 Dec 2026 08:16:44 GMT
+server: LiteSpeed
+p3p: policyref=\"/w3c/p3p.xml\", CP=\"IDC DSP COR ADM DEVi TAIi PSA PSD IVAi IVDi CONi HIS OUR IND CNT\"
+alt-svc: h3=":443"; ma=2592000, h3-29=":443"; ma=2592000
+
