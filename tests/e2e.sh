@@ -17,7 +17,7 @@ clamd_on() { sudo systemctl start clamav-daemon.socket clamav-daemon; for _ in $
 clamd_off() { sudo systemctl stop clamav-daemon clamav-daemon.socket; sudo rm -f /run/clamav/clamd.ctl; }
 
 # WordPress
-printf 'FROM php:%s-cli\nRUN (apt-get update -q && apt-get install -yq --no-install-recommends libpng-dev && docker-php-ext-install mysqli gd) > /dev/null 2>&1\n' "$PHP" | docker build -q -t "wp-php:$PHP" - > /dev/null
+printf 'FROM php:%s-cli-alpine\nRUN (apk add --no-cache libpng-dev && docker-php-ext-install mysqli gd) > /dev/null 2>&1\n' "$PHP" | docker build -q -t "wp-php:$PHP" - > /dev/null
 in_php() { docker run --rm -i --network host -v "$W:$W" -v /run/clamav:/run/clamav -v /var/run/mysqld:/var/run/mysqld -u "$(id -u):$(id -g)" -e HOME="$W" -w "$W/site" "wp-php:$PHP" "$@"; }
 wp() { in_php php -d memory_limit=512M "$W/wp.phar" "$@"; }
 curl -sSL https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar -o "$W/wp.phar"; curl -sSL https://wordpress.org/latest.tar.gz | tar xz -C "$W"; mv "$W/wordpress" "$W/site"
@@ -37,7 +37,7 @@ add_action( 'clamd_upload_check_result', function ( ...$what ) { error_log( 'HOO
 add_filter( 'pre_wp_mail', '__return_true' );
 add_action( 'init', function () { if ( isset( $_GET['dump'] ) ) { wp_send_json( array( 'files' => $_FILES, 'left' => array_map( 'file_exists', array_filter( (array) ( $_FILES['deep']['tmp_name']['a'] ?? array() ), 'is_string' ) ) ) ); } } );
 P
-docker run -d --rm --name "web$PHP" --network host -v "$W:$W" -v /run/clamav:/run/clamav -u "$(id -u):$(id -g)" -w "$W/site" "wp-php:$PHP" php -d upload_max_filesize=64M -d post_max_size=70M -d memory_limit=512M -S 127.0.0.1:8088 > /dev/null
+docker run -d --rm --name "web$PHP" --network host -v "$W:$W" -v /run/clamav:/run/clamav -u "$(id -u):$(id -g)" -w "$W/site" "wp-php:$PHP" php -d opcache.revalidate_freq=0 -d upload_max_filesize=64M -d post_max_size=70M -d memory_limit=512M -S 127.0.0.1:8088 > /dev/null
 for _ in $(seq 40); do curl -s -o /dev/null $SITE/ && break; sleep 0.5; done
 PASS=$(wp user application-password create admin test --porcelain); cd "$W" || exit 1
 printf %s "$EICAR" > bad.txt; echo "a clean text" > good.txt
