@@ -47,10 +47,10 @@ It compares letters and knows no grammar: `كتاب` does not find `كتب`. It 
 ## Build and test
 
 ```bash
-mvn verify                                  # Eclipse 2022-12
-mvn verify -Declipse.release=2026-12
+mvn verify                                                          # Eclipse 2022-12, with Java 21
+mvn verify -Declipse.release=2026-12 -Declipse.java=JavaSE-25       # with Java 25
 ```
 
-Java 21 and Maven 3.9 build it. The tests start a real Eclipse, open the dialog, type, tick and press Search, so on a server run them under `xvfb-run`. The update site is then in `com.arabybot.eclipse.search.site/target/repository`.
+Maven 3.9 builds it. The tests start a real Eclipse, open the dialog, type, tick and press Search, so on a server run them under `xvfb-run`. The update site is then in `com.arabybot.eclipse.search.site/target/repository`.
 
 MIT licence. Made by [ArabyBot](https://arabybot.com/?lang=en), Arabic customer service on WhatsApp, Instagram and Messenger. Eclipse is a trademark of the Eclipse Foundation; this plug-in is not affiliated with it.
