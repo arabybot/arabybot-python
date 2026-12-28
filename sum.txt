@@ -1,0 +1,102 @@
+== kamailio on debian:13
+Unable to find image 'debian:13' locally
+13: Pulling from library/debian
+b0a8c25fcc4a: Pulling fs layer
+b0a8c25fcc4a: Download complete
+864b5297b46d: Download complete
+b0a8c25fcc4a: Pull complete
+Digest: sha256:db311a288aef4e4e0a3c2c1de9a948150774c7a16ac449fc117c899faff8902c
+Status: Downloaded newer image for debian:13
+version: kamailio 6.0.1 (x86_64/linux) 
+kamailio-extra-modules:amd64: /usr/lib/x86_64-linux-gnu/kamailio/modules/http_async_client.so
+kamailio: /usr/lib/x86_64-linux-gnu/kamailio/modules/htable.so
+kamailio: /usr/lib/x86_64-linux-gnu/kamailio/modules/topos_htable.so
+kamailio: /usr/lib/x86_64-linux-gnu/kamailio/modules/textops.so
+kamailio: /usr/lib/x86_64-linux-gnu/kamailio/modules/textopsx.so
+Aliases: 
+             udp: localhost:5060
+             *: 127.0.0.1:*
+
+Listening on 
+             udp: 127.0.0.1:5060
+Aliases: 
+             udp: localhost:5060
+             *: 127.0.0.1:*
+
+Ok. Key set to new value.
+Ok. Key set to new value.
+Ok. Key set to new value.
+ok   register 101
+ok   register 102
+ok   register 103
+ok   register 104
+ok   answered: silence  [100, 180, 200]
+ok   busy  [100, 180, 486]
+ok   the caller gives up  [100, 180, 487]
+ok   same caller again: silence  [100, 180, 487]
+ok   nobody picks up  [100, 180, 408]
+ok   no caller number  [100, 180, 486]
+ok   a user without a WhatsApp number: silence  [100, 180, 486]
+FAIL quotes in the caller  [100, 180, 486]: got [('201001234567', 'missed_call_staff', ['01002222', '102'], True)] wanted [('201001234567', 'missed_call_staff', ['010022', '102'], True)]
+SOME FAILED: quotes in the caller  [100, 180, 486]
+[0;39;49m[0;36;49m16(4441) INFO: <script>: arabybot: missed call reported
+[0;39;49m[0;36;49m16(4441) INFO: <script>: arabybot: missed call reported
+[0;39;49m[0;36;49m16(4441) INFO: <script>: arabybot: missed call reported
+[0;39;49m[0;36;49m16(4441) INFO: <script>: arabybot: missed call reported
+[0;39;49m[0;36;49m16(4441) INFO: <script>: arabybot: missed call reported
+== kamailio on debian:sid
+Unable to find image 'debian:sid' locally
+sid: Pulling from library/debian
+f92402774096: Pulling fs layer
+f92402774096: Download complete
+7a66beb72ce8: Download complete
+f92402774096: Pull complete
+Digest: sha256:b0f6e1fc2c96ae35458c7cb139100f2453c68977d8962bf7d25b0ab06dea6225
+Status: Downloaded newer image for debian:sid
+version: kamailio 6.1.6 (x86_64/linux) 
+kamailio-extra-modules:amd64: /usr/lib/x86_64-linux-gnu/kamailio/modules/http_async_client.so
+kamailio: /usr/lib/x86_64-linux-gnu/kamailio/modules/htable.so
+kamailio: /usr/lib/x86_64-linux-gnu/kamailio/modules/topos_htable.so
+kamailio: /usr/lib/x86_64-linux-gnu/kamailio/modules/textops.so
+kamailio: /usr/lib/x86_64-linux-gnu/kamailio/modules/textopsx.so
+Aliases: 
+             udp: localhost:5060
+             *: 127.0.0.1:*
+
+Listening on 
+             udp: 127.0.0.1:5060
+Aliases: 
+             udp: localhost:5060
+             *: 127.0.0.1:*
+
+Ok. Key set to new value.
+Ok. Key set to new value.
+Ok. Key set to new value.
+ok   register 101
+ok   register 102
+ok   register 103
+ok   register 104
+ok   answered: silence  [100, 180, 200]
+ok   busy  [100, 180, 486]
+ok   the caller gives up  [100, 180, 487]
+ok   same caller again: silence  [100, 180, 487]
+ok   nobody picks up  [100, 180, 408]
+ok   no caller number  [100, 180, 486]
+ok   a user without a WhatsApp number: silence  [100, 180, 486]
+FAIL quotes in the caller  [100, 180, 486]: got [('201001234567', 'missed_call_staff', ['01002222', '102'], True)] wanted [('201001234567', 'missed_call_staff', ['010022', '102'], True)]
+SOME FAILED: quotes in the caller  [100, 180, 486]
+[0;39;49m[0;36;49m16(3165) INFO: <script>: arabybot: missed call reported
+[0;39;49m[0;36;49m16(3165) INFO: <script>: arabybot: missed call reported
+[0;39;49m[0;36;49m16(3165) INFO: <script>: arabybot: missed call reported
+[0;39;49m[0;36;49m16(3165) INFO: <script>: arabybot: missed call reported
+[0;39;49m[0;36;49m16(3165) INFO: <script>: arabybot: missed call reported
+== kamailio's own packages
+Digest: sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
+Status: Downloaded newer image for ubuntu:24.04
+Fetched 20.4 kB in 1s (25.8 kB/s)
+Reading package lists...
+kamailio-microhttpd-modules - Microhttpd module for the Kamailio SIP server
+kamailio:
+  Installed: (none)
+  Candidate: 6.0.9+ubuntu24.04
+  Version table:
