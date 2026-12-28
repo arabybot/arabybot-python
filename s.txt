@@ -1,0 +1,12 @@
+java 17.0.21.1 charset windows-1252
+encoding null: name stored right 0, one_spelling works 0
+encoding UTF-8: name stored right 1, one_spelling works 1
+java 17.0.21.1 charset UTF-8
+encoding null: name stored right 1, one_spelling works 1
+encoding UTF-8: name stored right 1, one_spelling works 1
+java 17.0.21.1 charset UTF-8
+encoding null: name stored right 1, one_spelling works 1
+encoding UTF-8: name stored right 1, one_spelling works 1
+java 25.0.5.1 charset UTF-8
+encoding null: name stored right 1, one_spelling works 1
+encoding UTF-8: name stored right 1, one_spelling works 1
