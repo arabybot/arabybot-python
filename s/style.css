@@ -1,0 +1,23 @@
+body { max-width: 1040px; margin: 24px auto; padding: 0 16px; background: #faf6ec; color: #2b2418;
+       font: 20px/1.9 Amiri, "Traditional Arabic", serif }
+
+/* الصورة بجوار النص، وفوقه على الهاتف */
+tei-tei { display: flex; flex-wrap: wrap; gap: 32px; margin-top: 16px }
+tei-facsimile { flex: 1 1 300px }
+tei-facsimile img { width: 100% }
+tei-text { flex: 1 1 340px }
+
+/* الأقوال بلون الحبر في المخطوط */
+tei-ab { display: block; font-size: 1.5em; line-height: 1.6; text-align: center }
+tei-ab[rend="blue"] { color: #24449c }
+tei-ab[rend="gold"] { color: #8a6414 }
+
+/* البيت: شطران متقابلان */
+tei-lg { display: block; margin-bottom: 28px }
+tei-l { display: flex; gap: 20px }
+tei-l > tei-seg { flex: 1 }
+
+/* التصحيح ظاهر، وما كتبه الناسخ عند الضغط على الزر */
+tei-corr, tei-unclear { border-bottom: 2px dotted }
+tei-sic, .as-written tei-corr { display: none }
+.as-written tei-sic { display: inline }
