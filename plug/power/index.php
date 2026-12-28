@@ -15,7 +15,7 @@ const LONGEST = 20000;       // bytes one report may have
 const KEPT = 400 * 86400;    // cuts older than this are dropped
 
 $settings = (is_file(__DIR__.'/config.php') ? require __DIR__.'/config.php' : []) + [
-    'secret' => '', 'name' => '', 'language' => 'en', 'timezone' => 'UTC', 'days' => 30, 'folder' => __DIR__.'/data',
+    'secret' => '', 'name' => '', 'language' => 'en', 'timezone' => 'UTC', 'days' => 30, 'view' => '', 'folder' => __DIR__.'/data',
 ];
 date_default_timezone_set(in_array($settings['timezone'], timezone_identifiers_list(), true) ? $settings['timezone'] : 'UTC');
 
@@ -215,6 +215,14 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     exit("ok\n");
 }
 
+// With a view key in config.php the page opens only at its full address, …/power/?k=<the key>.
+$view = (string) $settings['view'];
+if ($view !== '' && ! hash_equals($view, is_string($_GET['k'] ?? null) ? $_GET['k'] : '')) {
+    http_response_code(404);
+    header('Content-Type: text/plain; charset=utf-8');
+    exit("Nothing here.\n");
+}
+
 $log = $store->read();
 
 if (isset($_GET['csv'])) {
@@ -264,6 +272,7 @@ header('Content-Type: text/html; charset=utf-8');
 header('Cache-Control: no-cache');
 header("Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; img-src data:");
 header('X-Content-Type-Options: nosniff');
+header('Referrer-Policy: no-referrer');
 ?>
 <!doctype html>
 <html lang="<?= $language ?>" dir="<?= $language === 'ar' ? 'rtl' : 'ltr' ?>">
@@ -364,7 +373,7 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 <?php } ?>
 </table>
 <?php } ?>
-<footer><span><?= sprintf(h($say['updated']), '<bdi>'.date('H:i', $now).'</bdi>') ?></span><?php if ($log['cuts']) { ?><a href="?csv=1"><?= h($say['download']) ?></a><?php } ?><a href="https://arabyhost.com<?= $language === 'ar' ? '' : '/en' ?>/guides/power-outage-log-nut/"><?= h($say['made']) ?></a></footer>
+<footer><span><?= sprintf(h($say['updated']), '<bdi>'.date('H:i', $now).'</bdi>') ?></span><?php if ($log['cuts']) { ?><a href="?csv=1<?= $view === '' ? '' : '&amp;k='.h(rawurlencode($view)) ?>"><?= h($say['download']) ?></a><?php } ?><a href="https://arabyhost.com<?= $language === 'ar' ? '' : '/en' ?>/guides/power-outage-log-nut/"><?= h($say['made']) ?></a></footer>
 </main>
 </body>
 </html>

@@ -160,5 +160,16 @@ strange = urllib.parse.urlencode({"status": "OL<script>", "charge": "1e999", "ch
 urllib.request.urlopen(urllib.request.Request(ADDRESS, strange, {"X-Power-Key": SECRET}))
 assert "<script" not in page() and page().rstrip().endswith("</html>")
 
+print("== a page for those who have the key")
+config.write_text(config.read_text().replace("'view' => ''", "'view' => 'night shift'"))
+for query, code in (("", 404), ("?k=day", 404), ("?k[]=night+shift", 404), ("?csv=1", 404)):
+    try:
+        urllib.request.urlopen(ADDRESS + query)
+        raise SystemExit("open: " + query)
+    except urllib.error.HTTPError as error:
+        assert error.code == code and error.read() == b"Nothing here.\n"
+assert "?csv=1&amp;k=night%20shift" in page("?k=night+shift") and page("?csv=1&k=night%20shift").startswith("began")
+report()  # the computer needs its own secret only
+
 shown = subprocess.run("ps -eo args | grep -c '[X]-Power-Key: %s'" % SECRET, shell=True, stdout=subprocess.PIPE).stdout
 print("ALL GOOD", shown)

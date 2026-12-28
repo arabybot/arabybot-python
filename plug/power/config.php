@@ -15,4 +15,7 @@ return [
 
     // How many days the page draws, 7 to 90.
     'days' => 30,
+
+    // Who may see the page? Empty: everybody who has the address. With a word here, only …/power/?k=that-word opens it.
+    'view' => '',
 ];
