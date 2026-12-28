@@ -110,9 +110,9 @@ certificate() {
     told "$1" "$end" "$daily_domains_certificate_days" certificate
 }
 
-case "$daily_domains_enable:$1" in
-    [Yy][Ee][Ss]:*) ;;
-    *:now) daily_domains_verbose=YES ;;
+case "$1:$daily_domains_enable" in
+    now:*) daily_domains_verbose=YES ;;
+    *:[Yy][Ee][Ss]) ;;
     *) exit 0 ;;
 esac
 if [ -z "$daily_domains_list$daily_domains_certificates" ]; then

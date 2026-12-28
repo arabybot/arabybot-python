@@ -9,4 +9,4 @@ daily_domains_verbose="YES"
 daily_output="/tmp/daily"
 C
 periodic /usr/local/etc/periodic/daily; cat /tmp/daily | head -60
-/usr/local/etc/periodic/daily/495.domains; echo "code $?"
+sed -i "" "/verbose/d" /etc/periodic.conf; /usr/local/etc/periodic/daily/495.domains now; echo "code $?"; /usr/local/etc/periodic/daily/495.domains; echo "code $?"

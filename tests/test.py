@@ -95,7 +95,8 @@ class Domains(unittest.TestCase):
 
     def test_every_name_when_asked(self):
         self.assertEqual(run(list="later.example", verbose="yes")[:2], (0, ["later.example domain ends on %s, in 200 days" % day(200)]))
-        self.assertEqual(run("now", enable="NO", list="later.example")[1], ["later.example domain ends on %s, in 200 days" % day(200)])
+        for enable in ("NO", "YES"):
+            self.assertEqual(run("now", enable=enable, list="later.example", verbose="NO")[1], ["later.example domain ends on %s, in 200 days" % day(200)])
 
     def test_what_cannot_be_known_is_said(self):
         code, lines, _text = run(list="silent.example cut.example nobody.example a.none name.other -x.example a..example word a;id.example $(id).example")
