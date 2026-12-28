@@ -1,0 +1,4 @@
+<RequireAny>
+Require ip 128.0.0.0/1
+Require all denied
+</RequireAny>

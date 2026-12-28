@@ -1,0 +1,5 @@
+Require ip 128.0.0.0/1
+Require all denied
+<FilesMatch "^admin-(ajax|post)\.php$">
+    Require all granted
+</FilesMatch>
