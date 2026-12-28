@@ -1,0 +1,132 @@
+JAVA_HOME_11_X64=/usr/lib/jvm/temurin-11-jdk-amd64
+JAVA_HOME_25_X64=/usr/lib/jvm/temurin-25-jdk-amd64
+JAVA_HOME=/usr/lib/jvm/temurin-25-jdk-amd64
+JAVA_HOME_21_X64=/usr/lib/jvm/temurin-21-jdk-amd64
+JAVA_HOME_17_X64=/usr/lib/jvm/temurin-17-jdk-amd64
+Gradle 8.14.3
+Launcher JVM:  21.0.13.1 (Eclipse Adoptium 21.0.13.1+2-LTS)
+Daemon JVM:    /usr/lib/jvm/temurin-21-jdk-amd64 (no JDK specified, using current Java home)
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :compileJava
+> Task :pluginDescriptors
+> Task :processResources
+> Task :classes
+> Task :compileFunctionalTestJava
+> Task :processFunctionalTestResources NO-SOURCE
+> Task :functionalTestClasses
+> Task :pluginUnderTestMetadata
+
+> Task :functionalTest
+
+CpanelDeployTest > saysWhatWentWrong(String) > [1] 7.6.4 FAILED
+    org.opentest4j.AssertionFailedError: 
+    FAILURE: Build failed with an exception.
+
+    * What went wrong:
+    Could not open settings generic class cache for settings file '/tmp/junit-7284109667692492815/project/settings.gradle' (/home/runner/work/arabybot-python/arabybot-python/gradle/build/tmp/functionalTest/work/.gradle-test-kit/caches/7.6.4/scripts/6aleiy3c7b1t4iyn5dew6oll0).
+    > BUG! exception in phase 'semantic analysis' in source unit '_BuildScript_' Unsupported class file major version 65
+
+    * Try:
+    > Run with --stacktrace option to get the stack trace.
+    > Run with --info or --debug option to get more log output.
+    > Run with --scan to get full insights.
+
+    * Get more help at https://help.gradle.org
+
+    BUILD FAILED in 2s
+     ==> expected: <true> but was: <false>
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+        at app//org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+        at app//org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+        at app//org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+        at app//com.arabyhost.gradle.CpanelDeployTest.assertFails(CpanelDeployTest.java:121)
+        at app//com.arabyhost.gradle.CpanelDeployTest.saysWhatWentWrong(CpanelDeployTest.java:107)
+
+CpanelDeployTest > saysWhatWentWrong(String) > [2] 8.14.3 PASSED
+
+CpanelDeployTest > saysWhatWentWrong(String) > [3] 9.2.1 PASSED
+
+CpanelDeployTest > publishesEverythingTwiceWithTheConfigurationCache(String) > [1] 7.6.4 FAILED
+    org.gradle.testkit.runner.UnexpectedBuildFailure: Unexpected build execution failure in /tmp/junit-3971632552347635/project with arguments [deployToCpanel, --configuration-cache, -PcpanelToken=TESTTOKEN1234567890, --warning-mode=fail]
+
+    Output:
+    Configuration cache is an incubating feature.
+    Calculating task graph as no configuration cache is available for tasks: deployToCpanel
+
+    FAILURE: Build failed with an exception.
+
+    * What went wrong:
+    Could not open settings generic class cache for settings file '/tmp/junit-3971632552347635/project/settings.gradle' (/home/runner/work/arabybot-python/arabybot-python/gradle/build/tmp/functionalTest/work/.gradle-test-kit/caches/7.6.4/scripts/6aleiy3c7b1t4iyn5dew6oll0).
+    > BUG! exception in phase 'semantic analysis' in source unit '_BuildScript_' Unsupported class file major version 65
+
+    * Try:
+    > Run with --stacktrace option to get the stack trace.
+    > Run with --info or --debug option to get more log output.
+    > Run with --scan to get full insights.
+
+    * Get more help at https://help.gradle.org
+
+    BUILD FAILED in 234ms
+    Configuration cache entry stored.
+        at app//org.gradle.testkit.runner.internal.DefaultGradleRunner.lambda$build$2(DefaultGradleRunner.java:274)
+        at app//org.gradle.testkit.runner.internal.DefaultGradleRunner.run(DefaultGradleRunner.java:367)
+        at app//org.gradle.testkit.runner.internal.DefaultGradleRunner.build(DefaultGradleRunner.java:272)
+        at app//com.arabyhost.gradle.CpanelDeployTest.publishesEverythingTwiceWithTheConfigurationCache(CpanelDeployTest.java:81)
+
+CpanelDeployTest > publishesEverythingTwiceWithTheConfigurationCache(String) > [2] 8.14.3 PASSED
+
+CpanelDeployTest > publishesEverythingTwiceWithTheConfigurationCache(String) > [3] 9.2.1 PASSED
+
+6 tests completed, 2 failed
+
+> Task :functionalTest FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':functionalTest'.
+> There were failing tests. See the report at: file:///home/runner/work/arabybot-python/arabybot-python/gradle/build/reports/tests/functionalTest/index.html
+
+* Try:
+> Run with --scan to get full insights.
+
+BUILD FAILED in 1m 3s
+6 actionable tasks: 6 executed
+/home/runner/work/arabybot-python/arabybot-python/gradle/src/main/java/com/arabyhost/gradle/Deployment.java:50: warning: no @param for patterns
+    public void include(String... patterns) {
+                ^
+29 warnings
+
+> Task :javadocJar
+> Task :sourcesJar
+> Task :assemble
+> Task :generateMetadataFileForPluginMavenPublication
+> Task :generatePomFileForPluginMavenPublication
+> Task :publishPlugins FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':publishPlugins'.
+> Unauthorized!
+    Login from command line using:
+      gradle login
+    or login and download user API keys on:
+      https://plugins.gradle.org/user/login
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 7s
+10 actionable tasks: 7 executed, 3 up-to-date
+total 156
+drwxr-xr-x  2 runner runner   4096 Dec 28 08:05 .
+drwxr-xr-x 13 runner runner   4096 Dec 28 08:05 ..
+-rw-r--r--  1 runner runner 116108 Dec 28 08:05 cpanel-deploy-gradle-plugin-1.0.0-javadoc.jar
+-rw-r--r--  1 runner runner  10308 Dec 28 08:05 cpanel-deploy-gradle-plugin-1.0.0-sources.jar
+-rw-r--r--  1 runner runner  19523 Dec 28 08:05 cpanel-deploy-gradle-plugin-1.0.0.jar
