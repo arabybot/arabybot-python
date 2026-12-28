@@ -1,0 +1,6 @@
+_dmarc.example.com.	3600	IN	TXT	"v=DMARC1;p=reject"
+_sip._tcp.example.com.	43200	IN	SRV	10 5 5060 sip.example.com.
+example.com.	14400	IN	MX	10 mx1.example.net.
+example.com.	1800	IN	A	192.0.2.10
+example.com.	1800	IN	NS	ns1.digitalocean.com.
+www.example.com.	43200	IN	CNAME	example.com.
