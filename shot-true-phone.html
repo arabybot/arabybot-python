@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html class="login-pf" lang="de" dir="ltr">
+
+<head><base href="http://localhost:32774/">
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+            <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>Anmeldung bei ucs</title>
+        <link rel="icon" href="/resources/w7ora/login/UCS/img/favicon.ico" />
+        <link href="/resources/w7ora/common/keycloak/vendor/patternfly-v4/patternfly.min.css" rel="stylesheet" />
+        <link href="/resources/w7ora/common/keycloak/vendor/patternfly-v3/css/patternfly.min.css" rel="stylesheet" />
+        <link href="/resources/w7ora/common/keycloak/vendor/patternfly-v3/css/patternfly-additions.min.css" rel="stylesheet" />
+        <link href="/resources/w7ora/common/keycloak/lib/pficon/pficon.css" rel="stylesheet" />
+        <link href="/resources/w7ora/login/UCS/css/login.css" rel="stylesheet" />
+        <link href="/resources/w7ora/login/UCS/css/styles.css" rel="stylesheet" />
+        <link rel="stylesheet" type="text/css" href="/univention/login/css/custom.css">
+        <link rel="icon" href="/favicon.ico">
+        <link rel="stylesheet" type="text/css" href="/univention/theme.css">
+        <link rel="stylesheet" type="text/css" href="/univention/login/css/custom.css">
+        <script src="/resources/w7ora/login/UCS/univention.js" type="text/javascript"></script>
+    <script type="importmap">
+        {
+            "imports": {
+                "rfc4648": "/resources/w7ora/common/keycloak/vendor/rfc4648/rfc4648.js"
+            }
+        }
+    </script>
+    <script src="/resources/w7ora/login/UCS/js/menu-button-links.js" type="module"></script>
+    <script type="module">
+        import { startSessionPolling } from "/resources/w7ora/login/UCS/js/authChecker.js";
+
+        startSessionPolling(
+            "/realms/ucs/login-actions/restart?client_id=app&tab_id=LcCZv5A9d80&client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6OTk5OS9zaWduZWQtaW4iLCJydCI6ImNvZGUifQ&skip_logout=true"
+        );
+    </script>
+    <script type="module">
+        document.addEventListener("click", (event) => {
+            const link = event.target.closest("a[data-once-link]");
+
+            if (!link) {
+                return;
+            }
+
+            if (link.getAttribute("aria-disabled") === "true") {
+                event.preventDefault();
+                return;
+            }
+
+            const { disabledClass } = link.dataset;
+
+            if (disabledClass) {
+                link.classList.add(...disabledClass.trim().split(/\s+/));
+            }
+
+            link.setAttribute("role", "link");
+            link.setAttribute("aria-disabled", "true");
+        });
+    </script>
+</head>
+
+<body class="" data-page-id="login-arabybot-whatsapp-phone">
+<div class="cookie-banner hidden">
+    <div class="modal-wrapper--isVisible modal-wrapper--isVisibleFullscreen">
+        <section class="dialog cookie-banner-modal" role="dialog" aria-modal="true" aria-labelledby="cookie-title" aria-describedby="cookie-text">
+            <header class="dialog__header">
+                <h3>
+                    <span class="cookie-title" id="cookie-title">title</span>
+                </h3>
+            </header>
+            <div class="cookie-banner-text">
+                <div id="cookie-text">text</div>
+            </div>
+            <footer>
+                <button class="cookie-banner-button">
+                    <span>Annehmen</span>
+                </button>
+            </footer>
+        </section>
+        <script>displayCookieBanner("/univention/meta.json", "de");</script>
+    </div>
+</div>
+<div class="login-pf-page">
+    <header id="kc-header" class="login-pf-page-header">
+        <div id="kc-header-wrapper"
+             class="">ucs</div>
+    </header>
+    <main class="card-pf">
+        <header class="login-pf-header">
+                <div class="pf-c-dropdown" id="kc-locale">
+                    <div id="kc-locale-wrapper" class="">
+                        <div id="kc-locale-dropdown" class="menu-button-links ">
+                            <button tabindex="1" id="kc-current-locale-link" aria-label="languages" aria-haspopup="true" aria-expanded="false" aria-controls="language-switch1">Deutsch</button>
+                            <ul role="menu" tabindex="-1" aria-labelledby="kc-current-locale-link" aria-activedescendant="" id="language-switch1" class="pf-c-dropdown__menu pf-m-align-right">
+                                    <li class="" role="none">
+                                        <a role="menuitem" id="language-1" class="pf-c-dropdown__menu-item" href="/realms/ucs/login-actions/required-action?client_id=app&amp;tab_id=LcCZv5A9d80&amp;client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6OTk5OS9zaWduZWQtaW4iLCJydCI6ImNvZGUifQ&amp;execution=ARABYBOT_WHATSAPP_SETUP&amp;kc_locale=ar">Arabisch (العربية)</a>
+                                    </li>
+                                    <li class="" role="none">
+                                        <a role="menuitem" id="language-2" class="pf-c-dropdown__menu-item" href="/realms/ucs/login-actions/required-action?client_id=app&amp;tab_id=LcCZv5A9d80&amp;client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6OTk5OS9zaWduZWQtaW4iLCJydCI6ImNvZGUifQ&amp;execution=ARABYBOT_WHATSAPP_SETUP&amp;kc_locale=de">Deutsch</a>
+                                    </li>
+                                    <li class="" role="none">
+                                        <a role="menuitem" id="language-3" class="pf-c-dropdown__menu-item" href="/realms/ucs/login-actions/required-action?client_id=app&amp;tab_id=LcCZv5A9d80&amp;client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6OTk5OS9zaWduZWQtaW4iLCJydCI6ImNvZGUifQ&amp;execution=ARABYBOT_WHATSAPP_SETUP&amp;kc_locale=en">Englisch (English)</a>
+                                    </li>
+                                    <li class="" role="none">
+                                        <a role="menuitem" id="language-4" class="pf-c-dropdown__menu-item" href="/realms/ucs/login-actions/required-action?client_id=app&amp;tab_id=LcCZv5A9d80&amp;client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6OTk5OS9zaWduZWQtaW4iLCJydCI6ImNvZGUifQ&amp;execution=ARABYBOT_WHATSAPP_SETUP&amp;kc_locale=fr">Französisch (Français)</a>
+                                    </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <h1 id="kc-page-title">        WhatsApp-Nummer hinzufügen
+</h1>
+      </header>
+      <div id="kc-content">
+        <div id="kc-content-wrapper">
+
+
+        <form id="kc-arabybot-phone-form" class="form-horizontal" action="http://localhost:32774/realms/ucs/login-actions/required-action?session_code=M_eNwPMptXQAgFOJJVUtkg40P1Hv8n8CWI4MFNzCqbc&amp;execution=ARABYBOT_WHATSAPP_SETUP&amp;client_id=app&amp;tab_id=LcCZv5A9d80&amp;client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6OTk5OS9zaWduZWQtaW4iLCJydCI6ImNvZGUifQ" method="post">
+            <p>Ab jetzt erhalten Sie bei jeder Anmeldung einen Code per WhatsApp.</p>
+    <div class="form-group">
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+            <label for="phone" class="pf-c-form__label pf-c-form__label-text">
+                <span class="">WhatsApp-Nummer</span>
+            </label>
+        </div>
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+            
+            <input id="phone" name="phone" type="tel" value="" dir="ltr" autofocus required
+                   inputmode="tel" autocomplete="tel"
+                   class="pf-c-form-control"
+                   aria-describedby="phone-hint"
+                   aria-invalid="false"/>
+            
+            <small id="phone-hint">Mit Ländervorwahl, zum Beispiel +49 151 23456789</small>
+        </div>
+    </div>
+            <div class="form-group">
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+    <button id="arabybot-login" name="login" type="submit" value="true"
+            class="pf-c-button pf-m-primary pf-m-block btn-lg">Code senden</button>
+                </div>
+            </div>
+        </form>
+
+
+
+
+        </div>
+      </div>
+
+    </main>
+  </div>
+</body>
+</html>

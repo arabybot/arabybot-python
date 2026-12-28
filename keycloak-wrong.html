@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html class="login-pf" lang="en" dir="ltr">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+            <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>Sign in to shop</title>
+        <link rel="icon" href="/resources/xkb6k/login/keycloak/img/favicon.ico" />
+        <link href="/resources/xkb6k/common/keycloak/vendor/patternfly-v4/patternfly.min.css" rel="stylesheet" />
+        <link href="/resources/xkb6k/common/keycloak/vendor/patternfly-v3/css/patternfly.min.css" rel="stylesheet" />
+        <link href="/resources/xkb6k/common/keycloak/vendor/patternfly-v3/css/patternfly-additions.min.css" rel="stylesheet" />
+        <link href="/resources/xkb6k/common/keycloak/lib/pficon/pficon.css" rel="stylesheet" />
+        <link href="/resources/xkb6k/login/keycloak/css/login.css" rel="stylesheet" />
+    <script type="importmap">
+        {
+            "imports": {
+                "rfc4648": "/resources/xkb6k/common/keycloak/vendor/rfc4648/rfc4648.js"
+            }
+        }
+    </script>
+    <script src="/resources/xkb6k/login/keycloak/js/menu-button-links.js" type="module"></script>
+    <script type="module">
+        import { startSessionPolling } from "/resources/xkb6k/login/keycloak/js/authChecker.js";
+
+        startSessionPolling(
+            "/realms/shop/login-actions/restart?client_id=app&tab_id=NCHTO2_lJVM&client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6OTk5OS9zaWduZWQtaW4iLCJydCI6ImNvZGUifQ&skip_logout=true"
+        );
+    </script>
+    <script type="module">
+        document.addEventListener("click", (event) => {
+            const link = event.target.closest("a[data-once-link]");
+
+            if (!link) {
+                return;
+            }
+
+            if (link.getAttribute("aria-disabled") === "true") {
+                event.preventDefault();
+                return;
+            }
+
+            const { disabledClass } = link.dataset;
+
+            if (disabledClass) {
+                link.classList.add(...disabledClass.trim().split(/\s+/));
+            }
+
+            link.setAttribute("role", "link");
+            link.setAttribute("aria-disabled", "true");
+        });
+    </script>
+<SCRIPT> if (typeof history.replaceState === 'function') {  history.replaceState({}, "some title", "http://localhost:32777/realms/shop/login-actions/required-action?execution=ARABYBOT_WHATSAPP_SETUP&client_id=app&tab_id=NCHTO2_lJVM&client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6OTk5OS9zaWduZWQtaW4iLCJydCI6ImNvZGUifQ"); }</SCRIPT></head>
+
+<body class="" data-page-id="login-arabybot-whatsapp-code">
+<div class="login-pf-page">
+    <div id="kc-header" class="login-pf-page-header">
+        <div id="kc-header-wrapper"
+             class="">shop</div>
+    </div>
+    <div class="card-pf">
+        <header class="login-pf-header">
+                <div class="pf-c-dropdown" id="kc-locale">
+                    <div id="kc-locale-wrapper" class="">
+                        <div id="kc-locale-dropdown" class="menu-button-links ">
+                            <button tabindex="1" id="kc-current-locale-link" aria-label="languages" aria-haspopup="true" aria-expanded="false" aria-controls="language-switch1">English</button>
+                            <ul role="menu" tabindex="-1" aria-labelledby="kc-current-locale-link" aria-activedescendant="" id="language-switch1" class="pf-c-dropdown__menu pf-m-align-right">
+                                    <li class="" role="none">
+                                        <a role="menuitem" id="language-1" class="pf-c-dropdown__menu-item" href="/realms/shop/login-actions/required-action?client_id=app&amp;tab_id=NCHTO2_lJVM&amp;client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6OTk5OS9zaWduZWQtaW4iLCJydCI6ImNvZGUifQ&amp;execution=ARABYBOT_WHATSAPP_SETUP&amp;kc_locale=ar">Arabic (العربية)</a>
+                                    </li>
+                                    <li class="" role="none">
+                                        <a role="menuitem" id="language-2" class="pf-c-dropdown__menu-item" href="/realms/shop/login-actions/required-action?client_id=app&amp;tab_id=NCHTO2_lJVM&amp;client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6OTk5OS9zaWduZWQtaW4iLCJydCI6ImNvZGUifQ&amp;execution=ARABYBOT_WHATSAPP_SETUP&amp;kc_locale=en">English</a>
+                                    </li>
+                                    <li class="" role="none">
+                                        <a role="menuitem" id="language-3" class="pf-c-dropdown__menu-item" href="/realms/shop/login-actions/required-action?client_id=app&amp;tab_id=NCHTO2_lJVM&amp;client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6OTk5OS9zaWduZWQtaW4iLCJydCI6ImNvZGUifQ&amp;execution=ARABYBOT_WHATSAPP_SETUP&amp;kc_locale=fr">French (Français)</a>
+                                    </li>
+                                    <li class="" role="none">
+                                        <a role="menuitem" id="language-4" class="pf-c-dropdown__menu-item" href="/realms/shop/login-actions/required-action?client_id=app&amp;tab_id=NCHTO2_lJVM&amp;client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6OTk5OS9zaWduZWQtaW4iLCJydCI6ImNvZGUifQ&amp;execution=ARABYBOT_WHATSAPP_SETUP&amp;kc_locale=de">German (Deutsch)</a>
+                                    </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <h1 id="kc-page-title">        Enter the code from WhatsApp
+</h1>
+      </header>
+      <div id="kc-content">
+        <div id="kc-content-wrapper">
+
+
+        <form id="kc-arabybot-code-form" class="form-horizontal" action="http://localhost:32777/realms/shop/login-actions/required-action?session_code=CALMsce7yapdbxQVUW9ptCKc0Fd5ot5xQJL2z2WM6Ds&amp;execution=ARABYBOT_WHATSAPP_SETUP&amp;client_id=app&amp;tab_id=NCHTO2_lJVM&amp;client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6OTk5OS9zaWduZWQtaW4iLCJydCI6ImNvZGUifQ" method="post">
+                <p>We sent a code on WhatsApp to <bdi dir="ltr">•••• 4567</bdi></p>
+    <div class="form-group">
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+            <label for="code" class="pf-c-form__label pf-c-form__label-text">
+                <span class="">Code</span>
+            </label>
+        </div>
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+            
+            <input id="code" name="code" type="text" value="" dir="ltr" autofocus required
+                   inputmode="numeric" autocomplete="one-time-code"
+                   class="pf-c-form-control"
+                   
+                   aria-invalid="true"/>
+            
+                <div class="">
+                    <div class=" ">
+                        <span id="input-error-code" class="pf-c-form__helper-text pf-m-error required kc-feedback-text" aria-live="polite">
+                            This code is not right. Check it and try again.
+                        </span>
+                    </div>
+                </div>
+            
+        </div>
+    </div>
+            <div class="form-group">
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+    <button id="arabybot-login" name="login" type="submit" value="true"
+            class="pf-c-button pf-m-primary pf-m-block btn-lg">Continue</button>
+    <button id="arabybot-resend" name="resend" type="submit" value="true" formnovalidate
+            class="pf-c-button pf-m-link pf-m-block">Send a new code</button>
+    <button id="arabybot-change" name="change" type="submit" value="true" formnovalidate
+            class="pf-c-button pf-m-link pf-m-block">Use another number</button>
+                </div>
+            </div>
+        </form>
+
+
+
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>
