@@ -5,6 +5,7 @@ import http.server
 import json
 import os
 import pathlib
+import socket
 import ssl
 import subprocess
 import tempfile
@@ -27,6 +28,25 @@ class Registry(http.server.SimpleHTTPRequestHandler):
         asked.append(args[0])
 
 
+def hang_up_on_pieces():
+    """A registry like the one of .com: the whole request in the first piece, or no answer."""
+    context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    context.load_cert_chain(str(ROOT / "cert.pem"), str(ROOT / "key.pem"))
+    door = context.wrap_socket(socket.create_server(("127.0.0.1", 8444)), server_side=True)
+    while True:
+        try:
+            visitor, _ = door.accept()
+            request = visitor.recv(4096).decode()
+            if "\r\n\r\n" in request:
+                asked.append(request.split("\r\n")[0])
+                file = ROOT / "domain" / request.split()[1].split("/")[-1]
+                body = file.read_bytes() if file.is_file() else b'{"eventAction":"expiration","eventDate":"2020-01-01T00:00:00Z"}'
+                visitor.sendall(b"HTTP/1.1 %s\r\nContent-Type: application/rdap+json\r\n\r\n" % (b"200 OK" if file.is_file() else b"404 Not Found") + body)
+            visitor.close()
+        except OSError:
+            pass
+
+
 def setUpModule():
     (ROOT / "domain").mkdir()
     first = {"eventAction": "registration", "eventDate": "2001-01-01T00:00:00Z"}
@@ -36,7 +56,9 @@ def setUpModule():
     (ROOT / "domain/turned.example").write_text('{\n "events" : [ {\n "eventDate" : "%sT23:59:59.0Z",\n "eventAction" : "expiration" } ] }' % day(3))
     (ROOT / "domain/silent.example").write_text(json.dumps({"events": [first, seller]}))
     (ROOT / "dns.json").write_text(json.dumps({"version": "1.0", "services": [
-        [["other"], ["http://none.invalid/"]], [["test", "example"], ["https://localhost:8443/"]], [["last"], ["https://localhost:8443/no/"]]]}, indent=2))
+        [["other"], ["http://none.invalid/"]], [["test", "example"], ["https://localhost:8443/"]], [["strict"], ["https://localhost:8444/v1/"]], [["wrong"], ["https://127.0.0.1:8444/v1/"]]]}, indent=2))
+    (ROOT / "domain/shop.strict").write_text((ROOT / "domain/turned.example").read_text())
+    (ROOT / "domain/shop.wrong").write_text((ROOT / "domain/turned.example").read_text())
     subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-keyout", str(ROOT / "key.pem"), "-out", str(ROOT / "cert.pem"),
                     "-days", "9", "-subj", "/CN=localhost", "-addext", "subjectAltName=DNS:localhost"], check=True, stderr=subprocess.DEVNULL)
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 8443), functools.partial(Registry, directory=str(ROOT)))
@@ -44,13 +66,14 @@ def setUpModule():
     context.load_cert_chain(str(ROOT / "cert.pem"), str(ROOT / "key.pem"))
     server.socket = context.wrap_socket(server.socket, server_side=True)
     threading.Thread(target=server.serve_forever, daemon=True).start()
+    threading.Thread(target=hang_up_on_pieces, daemon=True).start()
 
 
 def run(*arguments, **settings):
     given = {"enable": "YES", "state": str(ROOT / "state"), "registries": "https://localhost:8443/dns.json"}
     given.update(settings)
     done = subprocess.run([str(PROGRAM), *arguments], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True,
-                          env=dict({"PATH": "/bin:/usr/bin", "SSL_CA_CERT_FILE": str(ROOT / "cert.pem")}, **{"daily_domains_" + k: v for k, v in given.items()}))
+                          env=dict({"PATH": "/bin:/usr/bin", "SSL_CA_CERT_FILE": str(ROOT / "cert.pem"), "SSL_CERT_FILE": str(ROOT / "cert.pem")}, **{"daily_domains_" + k: v for k, v in given.items()}))
     lines = [" ".join(x.split()) for x in done.stdout.split("\n") if x.startswith("  ")]
     return done.returncode, lines, done.stdout
 
@@ -81,6 +104,15 @@ class Domains(unittest.TestCase):
                                  "a.none the registry of .none has no public address to ask", "name.other the registry of .other has no public address to ask",
                                  "-x.example is not the name of a domain", "a..example is not the name of a domain", "word is not the name of a domain",
                                  "a;id.example is not the name of a domain", "$(id).example is not the name of a domain"])
+
+    def test_a_registry_that_wants_the_request_in_one_piece(self):
+        asked.clear()
+        code, lines, text = run(list="shop.strict nobody.strict")
+        self.assertEqual((code, lines), (1, ["shop.strict domain ends in 3 days, on " + day(3), "nobody.strict no answer from the registry, or the name is not registered"]), text)
+        self.assertIn("GET /v1/domain/shop.strict HTTP/1.0", asked)
+
+    def test_a_registry_with_a_wrong_certificate_is_not_believed(self):
+        self.assertEqual(run(list="shop.wrong")[:2], (3, ["shop.wrong no answer from the registry, or the name is not registered"]))
 
     def test_something_ends_and_something_failed(self):
         self.assertEqual(run(list="nobody.example soon.example")[0], 1)
