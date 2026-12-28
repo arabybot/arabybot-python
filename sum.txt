@@ -1,0 +1,171 @@
+Unable to find image 'debian:13' locally
+13: Pulling from library/debian
+b0a8c25fcc4a: Pulling fs layer
+b0a8c25fcc4a: Download complete
+864b5297b46d: Download complete
+b0a8c25fcc4a: Pull complete
+Digest: sha256:db311a288aef4e4e0a3c2c1de9a948150774c7a16ac449fc117c899faff8902c
+Status: Downloaded newer image for debian:13
+install exit 0
+0 added, 0 removed; done.
+Running hooks in /etc/ca-certificates/update.d...
+done.
+bacula-bscan 15.0.3-3
+bacula-common 15.0.3-3
+bacula-common-sqlite3 15.0.3-3
+bacula-console 15.0.3-3
+bacula-director-sqlite3 15.0.3-3
+bacula-fd 15.0.3-3
+bacula-sd 15.0.3-3
+  -rw------- 1 root   root    500 Dec 28 18:07 /etc/bacula/common_default_passwords
+  
+  /etc/bacula:
+  total 40
+  drwxr-xr-x 3 root   root    4096 Dec 28 18:07 .
+  drwxr-xr-x 1 root   root    4096 Dec 28 18:07 ..
+  -rw-r----- 1 root   bacula  1123 Dec 28 18:07 bacula-fd.conf
+  -rw-r----- 1 bacula bacula 10050 Dec 28 18:07 bacula-sd.conf
+  -rw-r----- 1 root   bacula   278 Dec 28 18:07 bconsole.conf
+  -rw------- 1 root   root     500 Dec 28 18:07 common_default_passwords
+  drwxr-xr-x 2 root   root    4096 Dec 28 18:07 scripts
+  
+  /var/lib/bacula:
+  total 408
+  drwxr-x--- 2 bacula bacula   4096 Dec 28 18:07 .
+  drwxr-xr-x 1 root   root     4096 Dec 28 18:07 ..
+  -rw-r----- 1 bacula bacula 401408 Dec 28 18:07 bacula.db
+sed: can't read /etc/bacula/bacula-dir.conf: No such file or directory
+==== SD
+Storage {                             # definition of myself
+  Name = backup.example.com-sd
+  SDPort = 9103                  # Director's port
+  WorkingDirectory = "/var/lib/bacula"
+  Pid Directory = "/run/bacula"
+  Plugin Directory = "/usr/lib/bacula"
+  Maximum Concurrent Jobs = 20
+  Encryption Command = "/etc/bacula/scripts/key-manager.py getkey"
+  SDAddress = 127.0.0.1
+}
+Director {
+  Name = backup.example.com-dir
+  Password = "***"
+}
+Director {
+  Name = backup.example.com-mon
+  Password = "***"
+  Monitor = yes
+}
+Autochanger {
+  Name = FileChgr1
+  Device = FileChgr1-Dev1, FileChgr1-Dev2
+  Changer Command = ""
+  Changer Device = /dev/null
+}
+Device {
+  Name = FileChgr1-Dev1
+  Media Type = File1
+  Archive Device = /nonexistent/path/to/file/archive/dir
+  LabelMedia = yes;                   # lets Bacula label unlabeled media
+  Random Access = Yes;
+  AutomaticMount = yes;               # when device opened, read it
+  RemovableMedia = no;
+  AlwaysOpen = no;
+  Maximum Concurrent Jobs = 5
+}
+Device {
+  Name = FileChgr1-Dev2
+  Media Type = File1
+  Archive Device = /nonexistent/path/to/file/archive/dir
+  LabelMedia = yes;                   # lets Bacula label unlabeled media
+  Random Access = Yes;
+  AutomaticMount = yes;               # when device opened, read it
+  RemovableMedia = no;
+  AlwaysOpen = no;
+  Maximum Concurrent Jobs = 5
+}
+Autochanger {
+  Name = FileChgr2
+  Device = FileChgr2-Dev1, FileChgr2-Dev2
+  Changer Command = ""
+  Changer Device = /dev/null
+}
+Device {
+  Name = FileChgr2-Dev1
+  Media Type = File2
+  Archive Device = /nonexistent/path/to/file/archive/dir
+  LabelMedia = yes;                   # lets Bacula label unlabeled media
+  Random Access = Yes;
+  AutomaticMount = yes;               # when device opened, read it
+  RemovableMedia = no;
+  AlwaysOpen = no;
+  Maximum Concurrent Jobs = 5
+}
+Device {
+  Name = FileChgr2-Dev2
+  Media Type = File2
+  Archive Device = /nonexistent/path/to/file/archive/dir
+  LabelMedia = yes;                   # lets Bacula label unlabeled media
+  Random Access = Yes;
+  AutomaticMount = yes;               # when device opened, read it
+  RemovableMedia = no;
+  AlwaysOpen = no;
+  Maximum Concurrent Jobs = 5
+}
+Messages {
+  Name = Standard
+  director = backup.example.com-dir = all
+}
+==== FD
+Director {
+  Name = backup.example.com-dir
+  Password = "***"
+}
+Director {
+  Name = backup.example.com-mon
+  Password = "***"
+  Monitor = yes
+}
+FileDaemon {                          # this is me
+  Name = backup.example.com-fd
+  FDport = 9102                  # where we listen for the director
+  WorkingDirectory = /var/lib/bacula
+  Pid Directory = /run/bacula
+  Maximum Concurrent Jobs = 20
+  Plugin Directory = /usr/lib/bacula
+  FDAddress = 127.0.0.1
+}
+Messages {
+  Name = Standard
+  director = backup.example.com-dir = all, !skipped, !restored, !verified, !saved
+}
+==== CONSOLE
+#
+# Bacula User Agent (or Console) Configuration File
+#
+# Copyright (C) 2000-2023 Kern Sibbald
+# License: BSD 2-Clause; see file LICENSE-FOSS
+#
+
+Director {
+  Name = backup.example.com-dir
+  DIRport = 9101
+  address = localhost
+  Password = "***"
+}
+/t/srv.sh: line 10: bacula-dir: command not found
+sd config ok
+fd config ok
+bacula-fd
+bacula-sd
+bacula-fd.service
+bacula-sd.service
+cat: /lib/systemd/system/bacula-director.service: No such file or directory
+uid=100(bacula) gid=101(bacula) groups=101(bacula),26(tape)
+Starting Bacula Storage daemon...: bacula-sd.
+Starting Bacula File daemon...: bacula-fd.
+grep: /etc/init.d/bacula-director: No such file or directory
+bacula-director: unrecognized service
+bacula      4093  0.0  0.0 263112  7772 ?        Ssl  18:07   0:00 /usr/sbin/bacula-sd -u bacula -g tape -c /etc/bacula/bacula-sd.conf
+root        4105  0.0  0.0 181040  8560 ?        Ssl  18:07   0:00 /usr/sbin/bacula-fd -u root -g root -c /etc/bacula/bacula-fd.conf
+Connecting to Director localhost:9101
+[CE0019] Unable to connect to Director daemon on localhost:9101. ERR=Connection refused
