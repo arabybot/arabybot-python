@@ -192,6 +192,7 @@ Rest
         )
       |                             (. this.money.main = this.sum; this.sum = new Sum(); .)
         ( Number SmallUnit
+        | OneSmall
         | TwoSmall
         )                           (. this.money.small = this.sum; this.sum = this.money.main; .)
       )
@@ -267,6 +268,11 @@ SmallUnit
 |   ( "بيسه" | "بيسات" )                          (. this.money.Small(this.t, "baisa"); .)
 |   ( "درهم" | "درهما" | "دراهم" )                (. this.money.Small(this.t, "dirham"); .)
 .
+
+/* قرش / قرش واحد */
+OneSmall
+=   SmallUnit                                       (. this.sum.Add(this.t, 1); .)
+    [ "واحد" | "واحده" ].
 
 TwoSmall
 =   (   ( "قرشان" | "قرشين" )                     (. this.money.Small(this.t, "piastre"); .)
