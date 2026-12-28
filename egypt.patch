@@ -1,0 +1,53 @@
+diff --git a/africa b/africa
+index 2965736a..437b1a99 100644
+--- a/africa
++++ b/africa
+@@ -155,6 +155,28 @@ Zone	Africa/Abidjan	-0:16:08 -	LMT	1912 Jan  1
+ # Egypt was mean noon at the Great Pyramid, 2:04:30.5, but apparently this
+ # did not apply to Cairo, Alexandria, or Port Said.
+ 
++# From ArabyHost (2026-12-28):
++# Scans of Egypt's official gazette show when summer time was in force
++# after 1956.  Each scan is linked from the page cited.
++# * Law 108 of 1957: from May 1 through the end of September each year,
++#   starting 1957-05-10.  https://manshurat.org/node/40157
++# * Law 87 of 1975 repealed Law 108 of 1957 as of 1975-09-01.
++#   https://manshurat.org/node/30723
++# * Law 51 of 1982: from May 1 through the end of September each year except
++#   during Ramadan, starting 1982-07-25.  https://manshurat.org/node/32831
++# * Law 4 of 1985 repealed Law 51 of 1982 as of 1985-05-01.
++#   https://manshurat.org/node/32973
++# * Law 141 of 1988: same rule as in 1982, in force 1988-05-13.
++#   https://manshurat.org/node/31631
++#   Ramadan 1408 ended in Egypt on 1988-05-16: Law 144 of 1988 is dated
++#   "24 Shawwal 1408 (9 June 1988)".  https://manshurat.org/node/13874
++# * Law 14 of 1995: from the last Friday in April through the last Thursday
++#   in September.  https://manshurat.org/node/28713
++# So there was no DST in 1976/1981 and 1985/1987.  The 1982 law also
++# excluded Ramadan in 1983 (June 11 through July 10) and in 1984 (starting
++# June 1), but we have not seen whether clocks changed for it, so the 1983
++# and 1984 data are left alone.
++
+ # Rule	NAME	FROM	TO	-	IN	ON	AT	SAVE	LETTER/S
+ Rule	Egypt	1940	only	-	Jul	15	0:00	1:00	S
+ Rule	Egypt	1940	only	-	Oct	 1	0:00	0	-
+@@ -167,12 +189,16 @@ Rule	Egypt	1945	only	-	Apr	16	0:00	1:00	S
+ Rule	Egypt	1957	only	-	May	10	0:00	1:00	S
+ Rule	Egypt	1957	1958	-	Oct	 1	0:00	0	-
+ Rule	Egypt	1958	only	-	May	 1	0:00	1:00	S
+-Rule	Egypt	1959	1981	-	May	 1	1:00	1:00	S
++Rule	Egypt	1959	1975	-	May	 1	1:00	1:00	S
+ Rule	Egypt	1959	1965	-	Sep	30	3:00	0	-
+-Rule	Egypt	1966	1994	-	Oct	 1	3:00	0	-
++Rule	Egypt	1966	1974	-	Oct	 1	3:00	0	-
++Rule	Egypt	1975	only	-	Sep	 1	0:00	0	-
+ Rule	Egypt	1982	only	-	Jul	25	1:00	1:00	S
++Rule	Egypt	1982	1984	-	Oct	 1	3:00	0	-
+ Rule	Egypt	1983	only	-	Jul	12	1:00	1:00	S
+-Rule	Egypt	1984	1988	-	May	 1	1:00	1:00	S
++Rule	Egypt	1984	only	-	May	 1	1:00	1:00	S
++Rule	Egypt	1988	only	-	May	17	1:00	1:00	S
++Rule	Egypt	1988	1994	-	Oct	 1	3:00	0	-
+ Rule	Egypt	1989	only	-	May	 6	1:00	1:00	S
+ Rule	Egypt	1990	1994	-	May	 1	1:00	1:00	S
+ # IATA (after 1990) says transitions are at 0:00.
