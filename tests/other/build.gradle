@@ -1,0 +1,12 @@
+// The same jar in a Gradle build.
+configurations { cpanel }
+dependencies { cpanel files('ant-cpanel.jar') }
+
+tasks.register('deploy') {
+    doLast {
+        ant.taskdef(name: 'cpanel', classname: 'com.arabyhost.ant.DeployTask', classpath: configurations.cpanel.asPath)
+        ant.cpanel(host: project.property('host'), username: 'demo', tokenfile: project.property('token')) {
+            fileset(dir: 'dist')
+        }
+    }
+}
