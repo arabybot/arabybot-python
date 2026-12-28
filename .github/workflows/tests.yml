@@ -1,0 +1,18 @@
+name: Reachability
+on:
+  push:
+    branches: [infra-fbar2]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: mkdir -p ../out; bash t.sh > ../out/sum.txt 2>&1; true
+      - name: Report
+        run: |
+          cd ../out && echo "$GITHUB_SHA" > sha; git init -q -b infra-fbar2-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-fbar2-report
