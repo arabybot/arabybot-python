@@ -1,0 +1,429 @@
+node:internal/modules/esm/resolve:272
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/runner/work/arabybot-python/arabybot-python/wphash.mjs' imported from /home/runner/work/arabybot-python/arabybot-python/gen.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:272:11)
+    at moduleResolve (node:internal/modules/esm/resolve:879:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+    at #resolve (node:internal/modules/esm/loader:687:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33)
+    at ModuleJob.link (node:internal/modules/esm/module_job:381:17) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///home/runner/work/arabybot-python/arabybot-python/wphash.mjs'
+}
+
+Node.js v24.24.0
+chmod: cannot access 'ours.json': No such file or directory
+Unable to find image 'mariadb:11.4' locally
+11.4: Pulling from library/mariadb
+2c01ac0d3e37: Pulling fs layer
+761d7affc000: Pulling fs layer
+973cd1c1109b: Pulling fs layer
+be8a7e450335: Pulling fs layer
+6004fad32bba: Pulling fs layer
+64970272dd7f: Pulling fs layer
+01a266c5e83b: Pulling fs layer
+2c9a382274cb: Pulling fs layer
+2c01ac0d3e37: Download complete
+761d7affc000: Download complete
+6004fad32bba: Download complete
+64970272dd7f: Download complete
+01a266c5e83b: Download complete
+2c9a382274cb: Download complete
+b0c8279afd9c: Download complete
+5fcdf1e7dbfd: Download complete
+973cd1c1109b: Download complete
+be8a7e450335: Download complete
+6004fad32bba: Pull complete
+973cd1c1109b: Pull complete
+01a266c5e83b: Pull complete
+761d7affc000: Pull complete
+64970272dd7f: Pull complete
+2c9a382274cb: Pull complete
+be8a7e450335: Pull complete
+2c01ac0d3e37: Pull complete
+Digest: sha256:a106fece95d9c406df814614fb6c7922df0687a04b38810c794223e12758eca0
+Status: Downloaded newer image for mariadb:11.4
+=== wordpress:5.9-php7.4
+Success: WordPress installed successfully.
+[28-Dec-2026 16:50:15 UTC] PHP Warning:  file_get_contents(/w/ours.json): failed to open stream: No such file or directory in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 2
+Warning: file_get_contents(/w/ours.json): failed to open stream: No such file or directory in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 2
+[28-Dec-2026 16:50:15 UTC] PHP Warning:  Invalid argument supplied for foreach() in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 3
+Warning: Invalid argument supplied for foreach() in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 3
+WordPress 5.9.3 PHP 7.4.29
+[28-Dec-2026 16:50:15 UTC] PHP Warning:  array_column() expects parameter 1 to be array, null given in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 6
+Warning: array_column() expects parameter 1 to be array, null given in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 6
+[28-Dec-2026 16:50:15 UTC] PHP Warning:  array_unique() expects parameter 1 to be array, null given in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 6
+Warning: array_unique() expects parameter 1 to be array, null given in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 6
+[28-Dec-2026 16:50:15 UTC] PHP Warning:  Invalid argument supplied for foreach() in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 6
+Warning: Invalid argument supplied for foreach() in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 6
+  its own hash starts with 
+[28-Dec-2026 16:50:15 UTC] PHP Warning:  file_get_contents(/w/ours.json): failed to open stream: No such file or directory in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 2
+Warning: file_get_contents(/w/ours.json): failed to open stream: No such file or directory in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 2
+[28-Dec-2026 16:50:15 UTC] PHP Warning:  Invalid argument supplied for foreach() in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 3
+Warning: Invalid argument supplied for foreach() in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 3
+  column user_pass: varchar(255)
+=== wordpress:6.4-php8.2
+Success: WordPress installed successfully.
+[28-Dec-2026 16:50:35 UTC] PHP Warning:  file_get_contents(/w/ours.json): Failed to open stream: No such file or directory in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 2
+Warning: file_get_contents(/w/ours.json): Failed to open stream: No such file or directory in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 2
+[28-Dec-2026 16:50:35 UTC] PHP Warning:  foreach() argument must be of type array|object, null given in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 3
+Warning: foreach() argument must be of type array|object, null given in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 3
+WordPress 6.4.3 PHP 8.2.17
+[28-Dec-2026 16:50:35 UTC] PHP Fatal error:  Uncaught TypeError: array_column(): Argument #1 ($array) must be of type array, null given in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code:6
+Stack trace:
+#0 phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code(6): array_column(NULL, 'p')
+#1 phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85): eval()
+#2 phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(59): EvalFile_Command::execute_eval('/w/wp.php', Array, false)
+#3 [internal function]: EvalFile_Command->__invoke(Array, Array)
+#4 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Dispatcher/CommandFactory.php(100): call_user_func(Array, Array, Array)
+#5 [internal function]: WP_CLI\Dispatcher\CommandFactory::WP_CLI\Dispatcher\{closure}(Array, Array)
+#6 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Dispatcher/Subcommand.php(497): call_user_func(Object(Closure), Array, Array)
+#7 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(470): WP_CLI\Dispatcher\Subcommand->invoke(Array, Array, Array)
+#8 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(493): WP_CLI\Runner->run_command(Array, Array)
+#9 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(136): WP_CLI\Runner->run_command_and_exit()
+#10 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(1228): WP_CLI\Runner->do_early_invoke('before_wp_load')
+#11 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Bootstrap/LaunchRunner.php(28): WP_CLI\Runner->start()
+#12 phar:///wp/vendor/wp-cli/wp-cli/php/bootstrap.php(84): WP_CLI\Bootstrap\LaunchRunner->process(Object(WP_CLI\Bootstrap\BootstrapState))
+#13 phar:///wp/vendor/wp-cli/wp-cli/php/wp-cli.php(35): WP_CLI\bootstrap()
+#14 phar:///wp/php/boot-phar.php(20): include('phar:///wp/vend...')
+#15 /wp(4): include('phar:///wp/php/...')
+#16 {main}
+  thrown in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 6
+Fatal error: Uncaught TypeError: array_column(): Argument #1 ($array) must be of type array, null given in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code:6
+Stack trace:
+#0 phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code(6): array_column(NULL, 'p')
+#1 phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85): eval()
+#2 phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(59): EvalFile_Command::execute_eval('/w/wp.php', Array, false)
+#3 [internal function]: EvalFile_Command->__invoke(Array, Array)
+#4 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Dispatcher/CommandFactory.php(100): call_user_func(Array, Array, Array)
+#5 [internal function]: WP_CLI\Dispatcher\CommandFactory::WP_CLI\Dispatcher\{closure}(Array, Array)
+#6 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Dispatcher/Subcommand.php(497): call_user_func(Object(Closure), Array, Array)
+#7 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(470): WP_CLI\Dispatcher\Subcommand->invoke(Array, Array, Array)
+#8 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(493): WP_CLI\Runner->run_command(Array, Array)
+#9 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(136): WP_CLI\Runner->run_command_and_exit()
+#10 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(1228): WP_CLI\Runner->do_early_invoke('before_wp_load')
+#11 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Bootstrap/LaunchRunner.php(28): WP_CLI\Runner->start()
+#12 phar:///wp/vendor/wp-cli/wp-cli/php/bootstrap.php(84): WP_CLI\Bootstrap\LaunchRunner->process(Object(WP_CLI\Bootstrap\BootstrapState))
+#13 phar:///wp/vendor/wp-cli/wp-cli/php/wp-cli.php(35): WP_CLI\bootstrap()
+#14 phar:///wp/php/boot-phar.php(20): include('phar:///wp/vend...')
+#15 /wp(4): include('phar:///wp/php/...')
+#16 {main}
+  thrown in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 6
+[28-Dec-2026 16:50:35 UTC] PHP Warning:  file_get_contents(/w/ours.json): Failed to open stream: No such file or directory in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 2
+Warning: file_get_contents(/w/ours.json): Failed to open stream: No such file or directory in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 2
+[28-Dec-2026 16:50:35 UTC] PHP Warning:  foreach() argument must be of type array|object, null given in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 3
+Warning: foreach() argument must be of type array|object, null given in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 3
+  column user_pass: varchar(255)
+=== wordpress:6.7-php8.3
+Success: WordPress installed successfully.
+[28-Dec-2026 16:50:53 UTC] PHP Warning:  file_get_contents(/w/ours.json): Failed to open stream: No such file or directory in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 2
+Warning: file_get_contents(/w/ours.json): Failed to open stream: No such file or directory in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 2
+[28-Dec-2026 16:50:53 UTC] PHP Warning:  foreach() argument must be of type array|object, null given in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 3
+Warning: foreach() argument must be of type array|object, null given in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 3
+WordPress 6.7.2 PHP 8.3.20
+[28-Dec-2026 16:50:53 UTC] PHP Fatal error:  Uncaught TypeError: array_column(): Argument #1 ($array) must be of type array, null given in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code:6
+Stack trace:
+#0 phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code(6): array_column(NULL, 'p')
+#1 phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85): eval()
+#2 phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(59): EvalFile_Command::execute_eval('/w/wp.php', Array, false)
+#3 [internal function]: EvalFile_Command->__invoke(Array, Array)
+#4 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Dispatcher/CommandFactory.php(100): call_user_func(Array, Array, Array)
+#5 [internal function]: WP_CLI\Dispatcher\CommandFactory::WP_CLI\Dispatcher\{closure}(Array, Array)
+#6 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Dispatcher/Subcommand.php(497): call_user_func(Object(Closure), Array, Array)
+#7 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(470): WP_CLI\Dispatcher\Subcommand->invoke(Array, Array, Array)
+#8 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(493): WP_CLI\Runner->run_command(Array, Array)
+#9 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(136): WP_CLI\Runner->run_command_and_exit()
+#10 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(1228): WP_CLI\Runner->do_early_invoke('before_wp_load')
+#11 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Bootstrap/LaunchRunner.php(28): WP_CLI\Runner->start()
+#12 phar:///wp/vendor/wp-cli/wp-cli/php/bootstrap.php(84): WP_CLI\Bootstrap\LaunchRunner->process(Object(WP_CLI\Bootstrap\BootstrapState))
+#13 phar:///wp/vendor/wp-cli/wp-cli/php/wp-cli.php(35): WP_CLI\bootstrap()
+#14 phar:///wp/php/boot-phar.php(20): include('phar:///wp/vend...')
+#15 /wp(4): include('phar:///wp/php/...')
+#16 {main}
+  thrown in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 6
+Fatal error: Uncaught TypeError: array_column(): Argument #1 ($array) must be of type array, null given in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code:6
+Stack trace:
+#0 phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code(6): array_column(NULL, 'p')
+#1 phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85): eval()
+#2 phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(59): EvalFile_Command::execute_eval('/w/wp.php', Array, false)
+#3 [internal function]: EvalFile_Command->__invoke(Array, Array)
+#4 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Dispatcher/CommandFactory.php(100): call_user_func(Array, Array, Array)
+#5 [internal function]: WP_CLI\Dispatcher\CommandFactory::WP_CLI\Dispatcher\{closure}(Array, Array)
+#6 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Dispatcher/Subcommand.php(497): call_user_func(Object(Closure), Array, Array)
+#7 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(470): WP_CLI\Dispatcher\Subcommand->invoke(Array, Array, Array)
+#8 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(493): WP_CLI\Runner->run_command(Array, Array)
+#9 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(136): WP_CLI\Runner->run_command_and_exit()
+#10 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(1228): WP_CLI\Runner->do_early_invoke('before_wp_load')
+#11 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Bootstrap/LaunchRunner.php(28): WP_CLI\Runner->start()
+#12 phar:///wp/vendor/wp-cli/wp-cli/php/bootstrap.php(84): WP_CLI\Bootstrap\LaunchRunner->process(Object(WP_CLI\Bootstrap\BootstrapState))
+#13 phar:///wp/vendor/wp-cli/wp-cli/php/wp-cli.php(35): WP_CLI\bootstrap()
+#14 phar:///wp/php/boot-phar.php(20): include('phar:///wp/vend...')
+#15 /wp(4): include('phar:///wp/php/...')
+#16 {main}
+  thrown in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 6
+[28-Dec-2026 16:50:53 UTC] PHP Warning:  file_get_contents(/w/ours.json): Failed to open stream: No such file or directory in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 2
+Warning: file_get_contents(/w/ours.json): Failed to open stream: No such file or directory in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 2
+[28-Dec-2026 16:50:53 UTC] PHP Warning:  foreach() argument must be of type array|object, null given in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 3
+Warning: foreach() argument must be of type array|object, null given in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 3
+  column user_pass: varchar(255)
+=== wordpress:6.8-php8.3
+Success: WordPress installed successfully.
+[28-Dec-2026 16:51:13 UTC] PHP Warning:  file_get_contents(/w/ours.json): Failed to open stream: No such file or directory in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 2
+Warning: file_get_contents(/w/ours.json): Failed to open stream: No such file or directory in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 2
+[28-Dec-2026 16:51:13 UTC] PHP Warning:  foreach() argument must be of type array|object, null given in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 3
+Warning: foreach() argument must be of type array|object, null given in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 3
+WordPress 6.8.3 PHP 8.3.28
+[28-Dec-2026 16:51:13 UTC] PHP Fatal error:  Uncaught TypeError: array_column(): Argument #1 ($array) must be of type array, null given in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code:6
+Stack trace:
+#0 phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code(6): array_column(NULL, 'p')
+#1 phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85): eval()
+#2 phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(59): EvalFile_Command::execute_eval('/w/wp.php', Array, false)
+#3 [internal function]: EvalFile_Command->__invoke(Array, Array)
+#4 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Dispatcher/CommandFactory.php(100): call_user_func(Array, Array, Array)
+#5 [internal function]: WP_CLI\Dispatcher\CommandFactory::WP_CLI\Dispatcher\{closure}(Array, Array)
+#6 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Dispatcher/Subcommand.php(497): call_user_func(Object(Closure), Array, Array)
+#7 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(470): WP_CLI\Dispatcher\Subcommand->invoke(Array, Array, Array)
+#8 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(493): WP_CLI\Runner->run_command(Array, Array)
+#9 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(136): WP_CLI\Runner->run_command_and_exit()
+#10 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(1228): WP_CLI\Runner->do_early_invoke('before_wp_load')
+#11 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Bootstrap/LaunchRunner.php(28): WP_CLI\Runner->start()
+#12 phar:///wp/vendor/wp-cli/wp-cli/php/bootstrap.php(84): WP_CLI\Bootstrap\LaunchRunner->process(Object(WP_CLI\Bootstrap\BootstrapState))
+#13 phar:///wp/vendor/wp-cli/wp-cli/php/wp-cli.php(35): WP_CLI\bootstrap()
+#14 phar:///wp/php/boot-phar.php(20): include('phar:///wp/vend...')
+#15 /wp(4): include('phar:///wp/php/...')
+#16 {main}
+  thrown in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 6
+Fatal error: Uncaught TypeError: array_column(): Argument #1 ($array) must be of type array, null given in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code:6
+Stack trace:
+#0 phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code(6): array_column(NULL, 'p')
+#1 phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85): eval()
+#2 phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(59): EvalFile_Command::execute_eval('/w/wp.php', Array, false)
+#3 [internal function]: EvalFile_Command->__invoke(Array, Array)
+#4 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Dispatcher/CommandFactory.php(100): call_user_func(Array, Array, Array)
+#5 [internal function]: WP_CLI\Dispatcher\CommandFactory::WP_CLI\Dispatcher\{closure}(Array, Array)
+#6 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Dispatcher/Subcommand.php(497): call_user_func(Object(Closure), Array, Array)
+#7 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(470): WP_CLI\Dispatcher\Subcommand->invoke(Array, Array, Array)
+#8 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(493): WP_CLI\Runner->run_command(Array, Array)
+#9 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(136): WP_CLI\Runner->run_command_and_exit()
+#10 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(1228): WP_CLI\Runner->do_early_invoke('before_wp_load')
+#11 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Bootstrap/LaunchRunner.php(28): WP_CLI\Runner->start()
+#12 phar:///wp/vendor/wp-cli/wp-cli/php/bootstrap.php(84): WP_CLI\Bootstrap\LaunchRunner->process(Object(WP_CLI\Bootstrap\BootstrapState))
+#13 phar:///wp/vendor/wp-cli/wp-cli/php/wp-cli.php(35): WP_CLI\bootstrap()
+#14 phar:///wp/php/boot-phar.php(20): include('phar:///wp/vend...')
+#15 /wp(4): include('phar:///wp/php/...')
+#16 {main}
+  thrown in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 6
+[28-Dec-2026 16:51:13 UTC] PHP Warning:  file_get_contents(/w/ours.json): Failed to open stream: No such file or directory in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 2
+Warning: file_get_contents(/w/ours.json): Failed to open stream: No such file or directory in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 2
+[28-Dec-2026 16:51:13 UTC] PHP Warning:  foreach() argument must be of type array|object, null given in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 3
+Warning: foreach() argument must be of type array|object, null given in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 3
+  column user_pass: varchar(255)
+=== wordpress:6.9-php8.4
+Success: WordPress installed successfully.
+[28-Dec-2026 16:51:33 UTC] PHP Warning:  file_get_contents(/w/ours.json): Failed to open stream: No such file or directory in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 2
+Warning: file_get_contents(/w/ours.json): Failed to open stream: No such file or directory in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 2
+[28-Dec-2026 16:51:33 UTC] PHP Warning:  foreach() argument must be of type array|object, null given in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 3
+Warning: foreach() argument must be of type array|object, null given in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 3
+WordPress 6.9.4 PHP 8.4.21
+[28-Dec-2026 16:51:33 UTC] PHP Fatal error:  Uncaught TypeError: array_column(): Argument #1 ($array) must be of type array, null given in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code:6
+Stack trace:
+#0 phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code(6): array_column(NULL, 'p')
+#1 phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85): eval()
+#2 phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(59): EvalFile_Command::execute_eval('/w/wp.php', Array, false)
+#3 [internal function]: EvalFile_Command->__invoke(Array, Array)
+#4 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Dispatcher/CommandFactory.php(100): call_user_func(Array, Array, Array)
+#5 [internal function]: WP_CLI\Dispatcher\CommandFactory::{closure:WP_CLI\Dispatcher\CommandFactory::create_subcommand():97}(Array, Array)
+#6 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Dispatcher/Subcommand.php(497): call_user_func(Object(Closure), Array, Array)
+#7 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(470): WP_CLI\Dispatcher\Subcommand->invoke(Array, Array, Array)
+#8 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(493): WP_CLI\Runner->run_command(Array, Array)
+#9 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(136): WP_CLI\Runner->run_command_and_exit()
+#10 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(1228): WP_CLI\Runner->do_early_invoke('before_wp_load')
+#11 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Bootstrap/LaunchRunner.php(28): WP_CLI\Runner->start()
+#12 phar:///wp/vendor/wp-cli/wp-cli/php/bootstrap.php(84): WP_CLI\Bootstrap\LaunchRunner->process(Object(WP_CLI\Bootstrap\BootstrapState))
+#13 phar:///wp/vendor/wp-cli/wp-cli/php/wp-cli.php(35): WP_CLI\bootstrap()
+#14 phar:///wp/php/boot-phar.php(20): include('phar:///wp/vend...')
+#15 /wp(4): include('phar:///wp/php/...')
+#16 {main}
+  thrown in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 6
+Fatal error: Uncaught TypeError: array_column(): Argument #1 ($array) must be of type array, null given in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code:6
+Stack trace:
+#0 phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code(6): array_column(NULL, 'p')
+#1 phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85): eval()
+#2 phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(59): EvalFile_Command::execute_eval('/w/wp.php', Array, false)
+#3 [internal function]: EvalFile_Command->__invoke(Array, Array)
+#4 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Dispatcher/CommandFactory.php(100): call_user_func(Array, Array, Array)
+#5 [internal function]: WP_CLI\Dispatcher\CommandFactory::{closure:WP_CLI\Dispatcher\CommandFactory::create_subcommand():97}(Array, Array)
+#6 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Dispatcher/Subcommand.php(497): call_user_func(Object(Closure), Array, Array)
+#7 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(470): WP_CLI\Dispatcher\Subcommand->invoke(Array, Array, Array)
+#8 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(493): WP_CLI\Runner->run_command(Array, Array)
+#9 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(136): WP_CLI\Runner->run_command_and_exit()
+#10 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(1228): WP_CLI\Runner->do_early_invoke('before_wp_load')
+#11 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Bootstrap/LaunchRunner.php(28): WP_CLI\Runner->start()
+#12 phar:///wp/vendor/wp-cli/wp-cli/php/bootstrap.php(84): WP_CLI\Bootstrap\LaunchRunner->process(Object(WP_CLI\Bootstrap\BootstrapState))
+#13 phar:///wp/vendor/wp-cli/wp-cli/php/wp-cli.php(35): WP_CLI\bootstrap()
+#14 phar:///wp/php/boot-phar.php(20): include('phar:///wp/vend...')
+#15 /wp(4): include('phar:///wp/php/...')
+#16 {main}
+  thrown in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 6
+[28-Dec-2026 16:51:33 UTC] PHP Warning:  file_get_contents(/w/ours.json): Failed to open stream: No such file or directory in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 2
+Warning: file_get_contents(/w/ours.json): Failed to open stream: No such file or directory in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 2
+[28-Dec-2026 16:51:33 UTC] PHP Warning:  foreach() argument must be of type array|object, null given in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 3
+Warning: foreach() argument must be of type array|object, null given in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 3
+  column user_pass: varchar(255)
+=== wordpress:latest
+Unable to find image 'wordpress:latest' locally
+latest: Pulling from library/wordpress
+546185a387da: Pulling fs layer
+034ed71cfa90: Pulling fs layer
+05e5401de8a8: Pulling fs layer
+95e67d9a68c4: Pulling fs layer
+43cdf1ea7971: Pulling fs layer
+28dbb1d608c8: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+eebf671e0be0: Pulling fs layer
+c0283b3cb57c: Pulling fs layer
+a9c65b90e42f: Pulling fs layer
+51b982dcdee4: Pulling fs layer
+cddc00c97ed2: Pulling fs layer
+f889ccf5f546: Pulling fs layer
+d219c93576f8: Pulling fs layer
+374d1f1ef851: Pulling fs layer
+24473e05c9eb: Pulling fs layer
+b3d7dcc6a79a: Pulling fs layer
+f37939a8c4ab: Pulling fs layer
+5359d3a1a03a: Pulling fs layer
+320e1ffe098f: Pulling fs layer
+1dd7bc401bae: Pulling fs layer
+8ee4fb6efed3: Pulling fs layer
+97f73f3c16f8: Pulling fs layer
+12c41abcdd34: Pulling fs layer
+4f4fb700ef54: Already exists
+05a262a429b6: Download complete
+546185a387da: Download complete
+034ed71cfa90: Download complete
+28dbb1d608c8: Download complete
+05e5401de8a8: Download complete
+d219c93576f8: Download complete
+c0283b3cb57c: Download complete
+b3d7dcc6a79a: Download complete
+eebf671e0be0: Download complete
+f889ccf5f546: Download complete
+374d1f1ef851: Download complete
+320e1ffe098f: Download complete
+12c41abcdd34: Download complete
+97f73f3c16f8: Download complete
+43cdf1ea7971: Download complete
+24473e05c9eb: Download complete
+1dd7bc401bae: Download complete
+8fb83e0c9104: Download complete
+51b982dcdee4: Download complete
+5359d3a1a03a: Download complete
+a9c65b90e42f: Download complete
+f37939a8c4ab: Download complete
+95e67d9a68c4: Download complete
+cddc00c97ed2: Download complete
+8ee4fb6efed3: Download complete
+95e67d9a68c4: Pull complete
+034ed71cfa90: Pull complete
+8ee4fb6efed3: Pull complete
+546185a387da: Pull complete
+c0283b3cb57c: Pull complete
+eebf671e0be0: Pull complete
+43cdf1ea7971: Pull complete
+f889ccf5f546: Pull complete
+51b982dcdee4: Pull complete
+4f4fb700ef54: Pull complete
+28dbb1d608c8: Pull complete
+12c41abcdd34: Pull complete
+97f73f3c16f8: Pull complete
+1dd7bc401bae: Pull complete
+5359d3a1a03a: Pull complete
+a9c65b90e42f: Pull complete
+cddc00c97ed2: Pull complete
+b3d7dcc6a79a: Pull complete
+374d1f1ef851: Pull complete
+24473e05c9eb: Pull complete
+05e5401de8a8: Pull complete
+d219c93576f8: Pull complete
+320e1ffe098f: Pull complete
+f37939a8c4ab: Pull complete
+Digest: sha256:02ef7e6591ddaf2d34d17412c4b2119a49097a125739e59ff4cac4c7866e47e8
+Status: Downloaded newer image for wordpress:latest
+26ab66c81a0dafab1d1de52eb3ccd0bd4a62055a332abaa95b27744caf4ccadc
+Success: WordPress installed successfully.
+[28-Dec-2026 16:51:54 UTC] PHP Warning:  file_get_contents(/w/ours.json): Failed to open stream: No such file or directory in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 2
+Warning: file_get_contents(/w/ours.json): Failed to open stream: No such file or directory in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 2
+[28-Dec-2026 16:51:54 UTC] PHP Warning:  foreach() argument must be of type array|object, null given in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 3
+Warning: foreach() argument must be of type array|object, null given in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 3
+WordPress 7.2 PHP 8.3.38
+[28-Dec-2026 16:51:54 UTC] PHP Fatal error:  Uncaught TypeError: array_column(): Argument #1 ($array) must be of type array, null given in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code:6
+Stack trace:
+#0 phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code(6): array_column(NULL, 'p')
+#1 phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85): eval()
+#2 phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(59): EvalFile_Command::execute_eval('/w/wp.php', Array, false)
+#3 [internal function]: EvalFile_Command->__invoke(Array, Array)
+#4 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Dispatcher/CommandFactory.php(100): call_user_func(Array, Array, Array)
+#5 [internal function]: WP_CLI\Dispatcher\CommandFactory::WP_CLI\Dispatcher\{closure}(Array, Array)
+#6 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Dispatcher/Subcommand.php(497): call_user_func(Object(Closure), Array, Array)
+#7 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(470): WP_CLI\Dispatcher\Subcommand->invoke(Array, Array, Array)
+#8 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(493): WP_CLI\Runner->run_command(Array, Array)
+#9 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(136): WP_CLI\Runner->run_command_and_exit()
+#10 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(1228): WP_CLI\Runner->do_early_invoke('before_wp_load')
+#11 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Bootstrap/LaunchRunner.php(28): WP_CLI\Runner->start()
+#12 phar:///wp/vendor/wp-cli/wp-cli/php/bootstrap.php(84): WP_CLI\Bootstrap\LaunchRunner->process(Object(WP_CLI\Bootstrap\BootstrapState))
+#13 phar:///wp/vendor/wp-cli/wp-cli/php/wp-cli.php(35): WP_CLI\bootstrap()
+#14 phar:///wp/php/boot-phar.php(20): include('phar:///wp/vend...')
+#15 /wp(4): include('phar:///wp/php/...')
+#16 {main}
+  thrown in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 6
+Fatal error: Uncaught TypeError: array_column(): Argument #1 ($array) must be of type array, null given in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code:6
+Stack trace:
+#0 phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code(6): array_column(NULL, 'p')
+#1 phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85): eval()
+#2 phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(59): EvalFile_Command::execute_eval('/w/wp.php', Array, false)
+#3 [internal function]: EvalFile_Command->__invoke(Array, Array)
+#4 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Dispatcher/CommandFactory.php(100): call_user_func(Array, Array, Array)
+#5 [internal function]: WP_CLI\Dispatcher\CommandFactory::WP_CLI\Dispatcher\{closure}(Array, Array)
+#6 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Dispatcher/Subcommand.php(497): call_user_func(Object(Closure), Array, Array)
+#7 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(470): WP_CLI\Dispatcher\Subcommand->invoke(Array, Array, Array)
+#8 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(493): WP_CLI\Runner->run_command(Array, Array)
+#9 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(136): WP_CLI\Runner->run_command_and_exit()
+#10 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Runner.php(1228): WP_CLI\Runner->do_early_invoke('before_wp_load')
+#11 phar:///wp/vendor/wp-cli/wp-cli/php/WP_CLI/Bootstrap/LaunchRunner.php(28): WP_CLI\Runner->start()
+#12 phar:///wp/vendor/wp-cli/wp-cli/php/bootstrap.php(84): WP_CLI\Bootstrap\LaunchRunner->process(Object(WP_CLI\Bootstrap\BootstrapState))
+#13 phar:///wp/vendor/wp-cli/wp-cli/php/wp-cli.php(35): WP_CLI\bootstrap()
+#14 phar:///wp/php/boot-phar.php(20): include('phar:///wp/vend...')
+#15 /wp(4): include('phar:///wp/php/...')
+#16 {main}
+  thrown in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 6
+[28-Dec-2026 16:51:55 UTC] PHP Warning:  file_get_contents(/w/ours.json): Failed to open stream: No such file or directory in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 2
+Warning: file_get_contents(/w/ours.json): Failed to open stream: No such file or directory in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 2
+[28-Dec-2026 16:51:55 UTC] PHP Warning:  foreach() argument must be of type array|object, null given in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 3
+Warning: foreach() argument must be of type array|object, null given in phar:///wp/vendor/wp-cli/eval-command/src/EvalFile_Command.php(85) : eval()'d code on line 3
+  column user_pass: varchar(255)
+node:internal/modules/esm/resolve:272
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/runner/work/arabybot-python/arabybot-python/wphash.mjs' imported from /home/runner/work/arabybot-python/arabybot-python/gen.mjs
+    at finalizeResolution (node:internal/modules/esm/resolve:272:11)
+    at moduleResolve (node:internal/modules/esm/resolve:879:10)
+    at defaultResolve (node:internal/modules/esm/resolve:1006:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)
+    at #resolve (node:internal/modules/esm/loader:687:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33)
+    at ModuleJob.link (node:internal/modules/esm/module_job:381:17) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///home/runner/work/arabybot-python/arabybot-python/wphash.mjs'
+}
+
+Node.js v24.24.0
