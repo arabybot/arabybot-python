@@ -43,7 +43,7 @@ def clock(ahead=0):
 def web(on):
     global server
     if on:
-        server = subprocess.Popen(["php", "-d", "auto_prepend_file=/tmp/now.php", "-S", "127.0.0.1:8098", "-t", str(SITE)],
+        server = subprocess.Popen(["php", "-d", "opcache.enable=0", "-d", "auto_prepend_file=/tmp/now.php", "-S", "127.0.0.1:8098", "-t", str(SITE)],
                                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         time.sleep(1.5)
     else:
@@ -86,7 +86,8 @@ settings.write_text((HERE / "computer/power-log.conf").read_text().replace("http
 for path in NUT.iterdir():
     shutil.chown(str(path), "root", "nut")
     path.chmod(0o640)
-run("systemctl", "stop", "nut-monitor", "nut-server", good=None)
+# systemd would start a second driver for the same UPS as soon as ups.conf changes, and the two would push each other out
+run("systemctl", "mask", "--now", "nut-monitor", "nut-server", "nut-driver-enumerator.path", "nut-driver-enumerator.service", "nut-driver@office", good=None)
 run("upsdrvctl", "start")
 run("upsd")
 time.sleep(3)
