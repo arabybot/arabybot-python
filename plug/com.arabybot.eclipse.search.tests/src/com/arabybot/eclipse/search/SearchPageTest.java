@@ -1,7 +1,6 @@
 package com.arabybot.eclipse.search;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.ByteArrayInputStream;
@@ -31,6 +30,8 @@ import org.eclipse.swt.widgets.Display;
 import org.eclipse.swt.widgets.Event;
 import org.eclipse.swt.widgets.Shell;
 import org.eclipse.swt.widgets.Text;
+import org.eclipse.swt.widgets.Tree;
+import org.eclipse.swt.widgets.TreeItem;
 import org.eclipse.ui.IWorkbenchPage;
 import org.eclipse.ui.PlatformUI;
 import org.eclipse.ui.handlers.IHandlerService;
@@ -109,12 +110,44 @@ class SearchPageTest {
         String word = "\\u0645\\u062A\\u0623\\u062E\\u0631";
         editor.getSite().getSelectionProvider().setSelection(new TextSelection(all.indexOf(word), word.length()));
         List<String> shown = new ArrayList<>();
-        TreeMap<String, Integer> found = search("dialog", dialog -> shown.add(all(dialog, Combo.class).get(0).getText()));
+        TreeMap<String, Integer> found = search(null, dialog -> shown.add(all(dialog, Combo.class).get(0).getText()));
         assertEquals("متأخر", shown.get(0));
         assertEquals("{messages_ar.properties=1}", found.toString());
-        wait(2000);
+        page().closeAllEditors(false);
+    }
+
+    /** Makes the two pictures of the readme. */
+    @Test
+    void pictures() throws Exception {
+        Shell window = page().getWorkbenchWindow().getShell();
+        window.setBounds(0, 0, 1280, 800);
+        wait(500);
+        search("dialog", dialog -> {
+            type(dialog, 0, "الطلب");
+            dialog.setLocation(380, 90);
+        });
+        wait(1500);
+        for (Tree tree : all(window, Tree.class)) {
+            for (int depth = 0; depth < 5; depth++) {
+                expand(tree, tree.getItems());
+            }
+        }
+        IDE.openEditor(page(), shop.getFile("src/messages_ar.properties"), "org.eclipse.ui.DefaultTextEditor");
+        wait(2500);
         shoot("results");
         page().closeAllEditors(false);
+    }
+
+    private static void expand(Tree tree, TreeItem[] items) {
+        for (TreeItem item : items) {
+            if (!item.getExpanded() && item.getItemCount() > 0) {
+                Event event = new Event();
+                event.item = item;
+                tree.notifyListeners(SWT.Expand, event);
+                item.setExpanded(true);
+            }
+            expand(tree, item.getItems());
+        }
     }
 
     @Test
@@ -162,8 +195,7 @@ class SearchPageTest {
             wait(200);
         } while (NewSearchUI.isQueryRunning(query) && System.currentTimeMillis() < end);
         AbstractTextSearchResult result = (AbstractTextSearchResult) query.getSearchResult();
-        assertNotNull(result.getLabel());
-        System.out.println(result.getLabel());
+        assertTrue(result.getLabel().startsWith("'\u2068"), result.getLabel());
         TreeMap<String, Integer> found = new TreeMap<>();
         for (Object file : result.getElements()) {
             found.put(((IFile) file).getName(), result.getMatchCount(file));
