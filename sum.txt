@@ -1,0 +1,118 @@
+WordPress 7.2, PHP 8.5.14, ClamAV 1.5.5
+base64: Broken pipe
+== clamd is off
+ok   Site Health says that clamd does not answer
+ok   and what that means
+ok   a file is refused while nobody can check it
+== clamd is on
+ok   Site Health is good
+{"label":"ClamAV checks what is uploaded","status":"good","badge":{"label":"Security","color":"blue"},"description":"<p>clamd answers at unix:///run/clamav/clamd.ctl: PONG</p>","test":"clamd_upload_check"}
+VERSION says: COMMAND UNAVAILABLE
+ok   a clean text is accepted
+ok   a clean picture is accepted
+ok   an infected file is refused, REST with a form
+ok   an infected file is refused, REST with a raw body
+ok   a clean raw body is accepted
+ok   an infected file is refused, XML-RPC
+ok   a clean one is accepted, XML-RPC
+== a contact form
+ok   Contact Form 7 sends a clean attachment
+ok   Contact Form 7 refuses an infected one
+{"contact_form_id":10,"status":"validation_failed","message":"One or more fields have an error. Please check and try again.","invalid_fields":[{"field":"cv","message":"There was an error uploading the file.","idref":null,"error_id":"wpcf7-f10-o1-ve-cv"}],"posted_data_hash":"","into":"#wpcf7-f10-o1"}
+
+== fields inside fields
+{"files":{"deep":{"name":{"a":{"one":"good.txt","two":"bad.txt"}},"full_path":{"a":{"one":"good.txt","two":"bad.txt"}},"type":{"a":{"one":"text\/plain","two":"text\/plain"}},"tmp_name":{"a":{"one":"\/tmp\/phpt36h84pq4vk41mIDjGI","two":""}},"error":{"a":{"one":0,"two":8}},"size":{"a":{"one":13,"two":0}}},"plain":{"name":"good.txt","full_path":"good.txt","type":"text\/plain","tmp_name":"\/tmp\/phps0vas0obbssicMjOnGI","error":0,"size":13},"list":{"name":["bad.txt","good.txt"],"full_path":["bad.txt","good.txt"],"type":["text\/plain","text\/plain"],"tmp_name":["","\/tmp\/phpis4mopnceqtb4kLooGI"],"error":[8,0],"size":[0,13]},"empty":{"name":"","full_path":"","type":"","tmp_name":"","error":4,"size":0}},"left":{"one":true,"two":false}}
+ok   only the infected one of a nested form is taken away
+ok   and of a list
+ok   and it is gone from the disk
+== a file longer than clamd takes
+ok   it is refused
+ok   it is accepted when wp-config.php says so
+ok   an infected one still is not
+ok   clamd is off: accepted
+ok   and Site Health says so
+== other languages, names and a network address
+ok   Arabic
+ok   French
+ok   clamd behind an address
+ok   Site Health names the address
+== as an ordinary plugin
+ok   it refuses there too
+ok   and in the form
+== the log
+ok   no notice of PHP in any of it
+ok   what was refused is written down
+ok   a name cannot forge a line
+ok   other plugins are told
+      9  HOOK ["bad.txt",true,"Test.Eicar.UNOFFICIAL",false]
+      9  ClamAV Upload Check: infected "bad.txt": Test.Eicar.UNOFFICIAL
+      1  HOOK ["x.txt",true,"Test.Eicar.UNOFFICIAL",false]
+      1  HOOK ["x%0AFAKE LINE.txt",true,"Test.Eicar.UNOFFICIAL",false]
+      1  HOOK ["raw.txt",true,"Test.Eicar.UNOFFICIAL",false]
+      1  HOOK ["good.txt",false,"clamd does not answer at tcp:\/\/127.0.0.1:3310",true]
+      1  HOOK ["good.txt",false,"clamd does not answer at tcp:\/\/127.0.0.1:3310",false]
+      1  HOOK ["big.txt",false,"INSTREAM size limit exceeded. ERROR",true]
+      1  HOOK ["big.txt",false,"INSTREAM size limit exceeded. ERROR",false]
+      1  ClamAV Upload Check: refused unchecked "good.txt": clamd does not answer at tcp://127.0.0.1:3310
+      1  ClamAV Upload Check: refused unchecked "big.txt": INSTREAM size limit exceeded. ERROR
+      1  ClamAV Upload Check: let through unchecked "good.txt": clamd does not answer at tcp://127.0.0.1:3310
+ALL GOOD on PHP 8.5
+WordPress 7.2, PHP 7.4.33, ClamAV 1.5.5
+base64: Broken pipe
+== clamd is off
+ok   Site Health says that clamd does not answer
+ok   and what that means
+ok   a file is refused while nobody can check it
+== clamd is on
+ok   Site Health is good
+{"label":"ClamAV checks what is uploaded","status":"good","badge":{"label":"Security","color":"blue"},"description":"<p>clamd answers at unix:///run/clamav/clamd.ctl: PONG</p>","test":"clamd_upload_check"}
+VERSION says: COMMAND UNAVAILABLE
+ok   a clean text is accepted
+ok   a clean picture is accepted
+ok   an infected file is refused, REST with a form
+ok   an infected file is refused, REST with a raw body
+ok   a clean raw body is accepted
+ok   an infected file is refused, XML-RPC
+ok   a clean one is accepted, XML-RPC
+== a contact form
+ok   Contact Form 7 sends a clean attachment
+ok   Contact Form 7 refuses an infected one
+{"contact_form_id":10,"status":"validation_failed","message":"One or more fields have an error. Please check and try again.","invalid_fields":[{"field":"cv","message":"There was an error uploading the file.","idref":null,"error_id":"wpcf7-f10-o1-ve-cv"}],"posted_data_hash":"","into":"#wpcf7-f10-o1"}
+
+== fields inside fields
+{"files":{"deep":{"name":{"a":{"one":"good.txt","two":"bad.txt"}},"type":{"a":{"one":"text\/plain","two":"text\/plain"}},"tmp_name":{"a":{"one":"\/tmp\/phpaNOEIF","two":""}},"error":{"a":{"one":0,"two":8}},"size":{"a":{"one":13,"two":0}}},"plain":{"name":"good.txt","type":"text\/plain","tmp_name":"\/tmp\/phpgIfPoi","error":0,"size":13},"list":{"name":["bad.txt","good.txt"],"type":["text\/plain","text\/plain"],"tmp_name":["","\/tmp\/phpcDOGEG"],"error":[8,0],"size":[0,13]},"empty":{"name":"","type":"","tmp_name":"","error":4,"size":0}},"left":{"one":true,"two":false}}
+ok   only the infected one of a nested form is taken away
+ok   and of a list
+ok   and it is gone from the disk
+== a file longer than clamd takes
+ok   it is refused
+ok   it is accepted when wp-config.php says so
+ok   an infected one still is not
+ok   clamd is off: accepted
+ok   and Site Health says so
+== other languages, names and a network address
+ok   Arabic
+ok   French
+ok   clamd behind an address
+ok   Site Health names the address
+== as an ordinary plugin
+ok   it refuses there too
+ok   and in the form
+== the log
+ok   no notice of PHP in any of it
+ok   what was refused is written down
+ok   a name cannot forge a line
+ok   other plugins are told
+      9  HOOK ["bad.txt",true,"Test.Eicar.UNOFFICIAL",false]
+      9  ClamAV Upload Check: infected "bad.txt": Test.Eicar.UNOFFICIAL
+      1  HOOK ["x.txt",true,"Test.Eicar.UNOFFICIAL",false]
+      1  HOOK ["x%0AFAKE LINE.txt",true,"Test.Eicar.UNOFFICIAL",false]
+      1  HOOK ["raw.txt",true,"Test.Eicar.UNOFFICIAL",false]
+      1  HOOK ["good.txt",false,"clamd does not answer at tcp:\/\/127.0.0.1:3310",true]
+      1  HOOK ["good.txt",false,"clamd does not answer at tcp:\/\/127.0.0.1:3310",false]
+      1  HOOK ["big.txt",false,"INSTREAM size limit exceeded. ERROR",true]
+      1  HOOK ["big.txt",false,"INSTREAM size limit exceeded. ERROR",false]
+      1  ClamAV Upload Check: refused unchecked "good.txt": clamd does not answer at tcp://127.0.0.1:3310
+      1  ClamAV Upload Check: refused unchecked "big.txt": INSTREAM size limit exceeded. ERROR
+      1  ClamAV Upload Check: let through unchecked "good.txt": clamd does not answer at tcp://127.0.0.1:3310
+ALL GOOD on PHP 7.4
