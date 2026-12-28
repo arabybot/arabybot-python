@@ -1,0 +1,66 @@
+-rwxr-xr-x 1 runner runner 5329 Dec 28 08:39 arabybot-missed-call
+Asterisk 20.6.0~dfsg+~cs6.13.40431414-2build5
+Unable to install capabilities.
+6
+ok   answered: silence  [100, 180, 200]
+ok   busy  [100, 180, 486]
+ok   nobody picks up  [100, 180, 603]
+ok   the caller gives up  [100, 180, 487]
+ok   same caller again: silence  [100, 180, 487]
+ok   no caller number  [100, 180, 487]
+ok   a queue that answers: silence  [100, 200]
+ok   a queue where nobody answers  [100, 200]
+ok   nobody, then voicemail  [100, 180, 200]
+ok   a name in Arabic for the line  [100, 180, 486]
+ok   the number the caller dialled  [100, 180, 486]
+ok   pressed 1  [100, 180, 200]
+ok   pressed nothing: silence  [100, 180, 200]
+ok   pressed 2: silence  [100, 180, 200]
+ok   quotes in the number  [100, 180, 486]
+ok   nothing was run
+ALL OK
+Ok. Key set to new value.
+Ok. Key set to new value.
+Ok. Key set to new value.
+ok   register 101
+ok   register 102
+ok   register 103
+ok   register 104
+ok   answered: silence  [100, 180, 200]
+ok   busy  [100, 180, 486]
+ok   the caller gives up  [100, 180, 487]
+ok   same caller again: silence  [100, 180, 487]
+ok   nobody picks up  [100, 180, 408]
+ok   no caller number  [100, 180, 486]
+ok   a user without a WhatsApp number: silence  [100, 180, 486]
+ok   quotes in the caller  [100, 180, 486]
+ALL OK
+ok   number 01001234567
+ok   number 1001234567
+ok   number +201001234567
+ok   number 00201001234567
+ok   number +20 100 123 4567
+ok   number 0223456789
+ok   number 101
+ok   number anonymous
+ok   number 
+ok   number +966501234567
+ok   every number allowed
+ok   caller: exit
+ok   caller: what was sent
+ok   caller: the log hides the number
+ok   caller: not twice in an hour
+ok   staff: a landline is reported too
+ok   staff: hidden number, Arabic line
+ok   staff: quotes cannot leave their field
+ok   busy twice: third try
+ok   the same reference each time
+ok   uncertain: not sent again
+ok   refused: exit
+ok   refused: the reason
+ok   revoked key
+ok   no key
+ok   settings are read, not run
+ok   limit for one hour
+ok   two people in the team
+ALL OK
