@@ -1,0 +1,5 @@
+GParted 1.8.0
+configuration --enable-libparted-dmraid
+libparted 3.6
+Not all of the space available to /dev/loop20 appears to be used, you can fix the GPT to use all of the space (an extra 16777216 blocks) or continue with the current setting? 
+Terminated

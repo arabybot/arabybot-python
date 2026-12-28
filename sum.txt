@@ -1,0 +1,59 @@
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+Version: 1.8.0-1
+/usr/share/locale-langpack/ar/LC_MESSAGES/gparted.mo
+=== en before
+loop20              17179869184
+├─loop20p1     2048  7515144192
+└─loop20p2 14680064  1072693248
+loop20       16G                                           
+├─loop20p1    7G                                           /mnt/r
+└─loop20p2 1023M swap ae2ee345-450f-4392-a2ca-e8a5dd16446a [SWAP]
+/dev/loop20p1   6.8G  1.9G  4.6G  29% /mnt/r
+/swapfile        3G
+/dev/loop20p2 1023M
+grown after 6.065017072 s
+done dialog 148 244 700 273
+=== en after
+loop20              17179869184
+├─loop20p1     2048 16106127360
+└─loop20p2 31459328  1071644672
+loop20       16G                                           
+├─loop20p1   15G ext4 b04b84d5-f0b1-4709-9289-c477c07ae565 /mnt/r
+└─loop20p2 1022M swap ae2ee345-450f-4392-a2ca-e8a5dd16446a 
+/dev/loop20p1    15G  1.9G   13G  14% /mnt/r
+/swapfile 3G
+     20 OK
+NAME          TYPE       SIZE USED PRIO
+/swapfile     file         3G   0B   -1
+/dev/loop20p2 partition 1022M   0B   -1
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+system: 33/983040 files (54.5% non-contiguous), 575788/3932160 blocks
+=== ar before
+loop20              17179869184
+├─loop20p1     2048  7515144192
+└─loop20p2 14680064  1072693248
+loop20       16G                                           
+├─loop20p1    7G ext4 6d488660-68a0-4218-9683-88e6d7314223 /mnt/r
+└─loop20p2 1023M                                           [SWAP]
+/dev/loop20p1   6.8G  1.9G  4.6G  29% /mnt/r
+/swapfile        3G
+/dev/loop20p2 1023M
+grown after 8.083902330 s
+done dialog 148 252 700 259
+=== ar after
+loop20              17179869184
+├─loop20p1     2048 16106127360
+└─loop20p2 31459328  1071644672
+loop20       16G                                           
+├─loop20p1   15G ext4 6d488660-68a0-4218-9683-88e6d7314223 /mnt/r
+└─loop20p2 1022M swap fbcc5410-9c7f-4c59-b2a6-2fbf823f8f84 
+/dev/loop20p1    15G  1.9G   13G  14% /mnt/r
+/swapfile 3G
+     20 OK
+NAME          TYPE       SIZE USED PRIO
+/swapfile     file         3G   0B   -1
+/dev/loop20p2 partition 1022M   0B   -1
+Pass 4: Checking reference counts
+Pass 5: Checking group summary information
+system: 33/983040 files (57.6% non-contiguous), 575788/3932160 blocks
