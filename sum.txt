@@ -1,0 +1,38 @@
+== C sharp
+b7f13f868967: Pull complete
+3dbd850ecee8: Pull complete
+bb3a6672c10a: Pull complete
+1eff008c0f27: Pull complete
+760fc1166764: Pull complete
+4e3c5ad78183: Pull complete
+d43dbee8fa15: Pull complete
+Digest: sha256:1b955f179b02df4f0eb5fadedaa898cbe44d620a64aab52eec72c8e91d1355b5
+Status: Downloaded newer image for mcr.microsoft.com/dotnet/sdk:8.0
+C# dir 0: lines 20000 different 0
+C# dir 1: lines 20000 different 0
+C# dir 2: lines 20000 different 0
+== web engines
+
+found 0 vulnerabilities
+Chrome Headless Shell 161.0.8219.4 (playwright chromium-headless-shell v1260) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1260
+Phaser 3.90.0
+PixiJS 8.24.0
+== LOVE
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+LOVE 11
+== raylib
+INFO: Initializing raylib 5.5
+INFO: FONT: Default font loaded successfully (224 glyphs)
+INFO: FONT: [title.fnt] Font loaded successfully (460 glyphs)
+INFO: FONT: Data loaded successfully (32 pixel size | 95 glyphs)
+INFO: FONT: [pixel.fnt] Font loaded successfully (425 glyphs)
+INFO: FONT: Data loaded successfully (32 pixel size | 95 glyphs)
+raylib 5.5 glyphs 460 425
+total 272
+drwxr-xr-x 2 runner runner  4096 Dec 28 11:23 .
+drwxr-xr-x 4 runner runner  4096 Dec 28 11:22 ..
+-rw------- 1 runner runner 61198 Dec 28 11:23 love.png
+-rw-r--r-- 1 runner runner 57938 Dec 28 11:23 phaser.png
+-rw-r--r-- 1 runner runner 58052 Dec 28 11:23 pixi.png
+-rw-r--r-- 1 runner runner 79788 Dec 28 11:23 raylib.png
+-rw-r--r-- 1 runner runner  1149 Dec 28 11:23 sum.txt
