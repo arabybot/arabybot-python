@@ -306,17 +306,31 @@ add_filter(
 );
 
 /**
+ * One of clamd's short commands and its answer. Empty when nobody answers.
+ *
+ * @param string $what PING or VERSION.
+ */
+function command( string $what ): string {
+	$line = connect();
+	if ( ! $line ) {
+		return '';
+	}
+	fwrite( $line, "z$what\0" ); // phpcs:ignore
+	$answer = trim( (string) stream_get_contents( $line ), "\0\n " );
+	fclose( $line ); // phpcs:ignore
+
+	return $answer;
+}
+
+/**
  * The answer for Tools > Site Health.
  */
 function site_health(): array {
-	$line    = connect();
-	$version = '';
-	if ( $line ) {
-		fwrite( $line, "zVERSION\0" ); // phpcs:ignore
-		$version = trim( (string) stream_get_contents( $line ), "\0\n " );
-		fclose( $line ); // phpcs:ignore
+	$works   = 'PONG' === command( 'PING' );
+	$version = $works ? command( 'VERSION' ) : '';
+	if ( 0 !== strpos( $version, 'ClamAV' ) ) {
+		$version = 'PONG'; // newer versions let an administrator, or a distribution, switch the VERSION command off.
 	}
-	$works = 0 === strpos( $version, 'ClamAV' );
 	$loose = defined( 'CLAMD_WHEN_UNSURE' ) && 'allow' === CLAMD_WHEN_UNSURE;
 
 	return array(

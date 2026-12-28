@@ -17,7 +17,7 @@ clamd_on() { sudo systemctl start clamav-daemon.socket clamav-daemon; for _ in $
 clamd_off() { sudo systemctl stop clamav-daemon clamav-daemon.socket; sudo rm -f /run/clamav/clamd.ctl; }
 
 # WordPress
-printf 'FROM php:%s-cli\nRUN docker-php-ext-install mysqli > /dev/null\n' "$PHP" | docker build -q -t "wp-php:$PHP" - > /dev/null
+printf 'FROM php:%s-cli\nRUN (apt-get update -q && apt-get install -yq --no-install-recommends libpng-dev && docker-php-ext-install mysqli gd) > /dev/null 2>&1\n' "$PHP" | docker build -q -t "wp-php:$PHP" - > /dev/null
 in_php() { docker run --rm -i --network host -v "$W:$W" -v /run/clamav:/run/clamav -v /var/run/mysqld:/var/run/mysqld -u "$(id -u):$(id -g)" -e HOME="$W" -w "$W/site" "wp-php:$PHP" "$@"; }
 wp() { in_php php -d memory_limit=512M "$W/wp.phar" "$@"; }
 curl -sSL https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar -o "$W/wp.phar"; curl -sSL https://wordpress.org/latest.tar.gz | tar xz -C "$W"; mv "$W/wordpress" "$W/site"
@@ -28,7 +28,8 @@ wp core install --url=$SITE --title=Test --admin_user=admin --admin_password=adm
 wp rewrite structure '/%postname%/' --quiet
 wp core is-installed || { echo "WordPress was not installed"; exit 1; }
 echo "WordPress $(wp core version), PHP $(in_php php -r 'echo PHP_VERSION;'), $(clamd --version)"
-curl -sSL https://downloads.wordpress.org/plugin/contact-form-7.latest-stable.zip -o "$W/cf7.zip"; unzip -q "$W/cf7.zip" -d "$W/site/wp-content/plugins"; wp plugin activate contact-form-7 --quiet
+CF7=latest-stable; [ "$PHP" = 7.4 ] && CF7=5.9.8 # the last one for PHP 7.4
+curl -sSL https://downloads.wordpress.org/plugin/contact-form-7.$CF7.zip -o "$W/cf7.zip"; unzip -q "$W/cf7.zip" -d "$W/site/wp-content/plugins"; wp plugin activate contact-form-7 --quiet
 mkdir -p "$W/site/wp-content/mu-plugins"; cp "$HERE/clamd-upload-check.php" "$W/site/wp-content/mu-plugins/"
 cat > "$W/site/wp-content/mu-plugins/z-dump.php" <<'P'
 <?php
@@ -41,7 +42,7 @@ for _ in $(seq 40); do curl -s -o /dev/null $SITE/ && break; sleep 0.5; done
 PASS=$(wp user application-password create admin test --porcelain); cd "$W" || exit 1
 printf %s "$EICAR" > bad.txt; echo "a clean text" > good.txt
 (printf 'GIF89a\001\000\001\000\200\000\000\000\000\000\377\377\377!\371\004\001\000\000\000\000,\000\000\000\000\001\000\001\000\000\002\002D\001\000;') > good.gif
-head -c 30000000 /dev/urandom > big.txt
+base64 /dev/urandom | head -c 30000000 > big.txt
 media() { curl -s -u "admin:$PASS" -F "file=@$1" "$SITE/?rest_route=/wp/v2/media${2:-}"; }
 health() { wp eval 'echo wp_json_encode( ArabyHost\ClamdUploadCheck\site_health(), JSON_UNESCAPED_SLASHES );'; }
 
@@ -52,7 +53,7 @@ has "$(health)" 'no file is accepted' "and what that means"
 has "$(media good.txt)" 'could not be checked for viruses' "a file is refused while nobody can check it"
 echo "== clamd is on"
 clamd_on
-has "$(health)" '"status":"good"' "Site Health is good"; health; echo
+has "$(health)" '"status":"good"' "Site Health is good"; health; echo; wp eval 'echo "VERSION says: ", ArabyHost\ClamdUploadCheck\command( "VERSION" ), "\n";'
 has "$(media good.txt)" '"source_url"' "a clean text is accepted"
 has "$(media good.gif)" '"source_url"' "a clean picture is accepted"
 has "$(media bad.txt)" 'the virus scanner found something in it' "an infected file is refused, REST with a form"
@@ -79,6 +80,7 @@ has "$(media big.txt)" '"source_url"' "it is accepted when wp-config.php says so
 has "$(media bad.txt)" 'the virus scanner found something in it' "an infected one still is not"
 clamd_off; has "$(media good.txt)" '"source_url"' "clamd is off: accepted"; has "$(health)" 'accepted without a check' "and Site Health says so"; clamd_on
 echo "== other languages, names and a network address"
+mkdir -p "$W/site/wp-content/languages"; for l in ar fr_FR; do echo '<?php return array( "messages" => array() );' > "$W/site/wp-content/languages/$l.l10n.php"; done # enough for WordPress to offer the language
 wp option update WPLANG ar --quiet
 has "$(wp eval 'echo ArabyHost\ClamdUploadCheck\sentence( "infected" );')" 'وجد فاحص الفيروسات' "Arabic"
 wp option update WPLANG fr_FR --quiet; has "$(wp eval 'echo ArabyHost\ClamdUploadCheck\sentence( "unsure" );')" 'Réessayez plus tard' "French"; wp option update WPLANG "" --quiet
