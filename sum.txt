@@ -1,0 +1,24 @@
+/usr/bin/zip
+        0  2026-12-28 00:58   vim-arabic/doc/
+     9240  2026-12-28 00:57   vim-arabic/doc/usr_01.arx
+    13970  2026-12-28 00:57   vim-arabic/doc/arabic.arx
+    12709  2026-12-28 00:57   vim-arabic/doc/help.arx
+     1199  2026-12-28 00:58   vim-arabic/doc/tags-ar
+    28192  2026-12-28 00:57   vim-arabic/doc/usr_02.arx
+        0  2026-12-28 00:57   vim-arabic/tutor/
+    39700  2026-12-28 00:57   vim-arabic/tutor/tutor1.ar
+      310  2026-12-28 00:57   vim-arabic/vimrc-arabic.vim
+     1393  2026-12-28 00:57   vim-arabic/README.txt
+---------                     -------
+   106713                     11 files
+arabic.arx
+help.arx
+tags-ar
+usr_01.arx
+usr_02.arx
+links 223 arabic targets 36
+konsole 4:25.12.3-0ubuntu1
+libvte-2.91-0:amd64 0.84.0-2
+libvte-2.91-common 0.84.0-2
+mlterm 3.9.4-3
+vim-gtk3 2:9.1.2141-1ubuntu4.12
