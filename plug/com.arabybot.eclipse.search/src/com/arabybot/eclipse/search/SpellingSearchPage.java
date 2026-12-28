@@ -41,6 +41,9 @@ public final class SpellingSearchPage extends DialogPage implements ISearchPage 
 
     private static final int REMEMBERED = 12;
 
+    /** {@code ISearchPageContainer.OPENED_EDITORS_SCOPE}. Older versions of Eclipse have neither the name nor the choice. */
+    private static final int OPENED_EDITORS_SCOPE = 4;
+
     private ISearchPageContainer container;
     private Combo text;
     private Combo files;
@@ -145,7 +148,7 @@ public final class SpellingSearchPage extends DialogPage implements ISearchPage 
                 return in(projects, names);
             case ISearchPageContainer.SELECTION_SCOPE:
                 return in(selected(), names);
-            case ISearchPageContainer.OPENED_EDITORS_SCOPE:
+            case OPENED_EDITORS_SCOPE:
                 return in(open(), names);
             case ISearchPageContainer.WORKING_SET_SCOPE:
                 IWorkingSet[] sets = container.getSelectedWorkingSets();
