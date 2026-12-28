@@ -1,0 +1,47 @@
+14.5-RELEASE
+14.5-RELEASE
+...........
+----------------------------------------------------------------------
+Ran 11 tests in 13.148s
+
+OK
+== beside periodic itself
+
+Backing up pkg database:
+
+Domains and certificates that end soon:
+  freebsd.org                      domain ends on 2028-09-18, in 630 days
+  arabyhost.com                    domain ends on 2027-11-25, in 332 days
+  arabybot.com                     domain ends on 2027-12-07, in 344 days
+  wikipedia.org                    domain ends on 2028-01-13, in 381 days
+  archive.net                      domain ends on 2027-09-06, in 252 days
+  example.info                     no answer from the registry, or the name is not registered
+  google.shop                      domain ends on 2027-09-01, in 247 days
+  web.dev                          domain ends on 2027-10-29, in 305 days
+  gov.sa                           the registry of .sa has no public address to ask
+  denic.de                         the registry of .de has no public address to ask
+  www.freebsd.org                  certificate ends on 2027-02-08, in 42 days
+  arabyhost.com                    certificate ends on 2027-02-23, in 57 days
+
+-- End of /usr/local/etc/periodic/daily output --
+
+Domains and certificates that end soon:
+  freebsd.org                      domain ends on 2028-09-18, in 630 days
+  arabyhost.com                    domain ends on 2027-11-25, in 332 days
+  arabybot.com                     domain ends on 2027-12-07, in 344 days
+  wikipedia.org                    domain ends on 2028-01-13, in 381 days
+  archive.net                      domain ends on 2027-09-06, in 252 days
+  example.info                     no answer from the registry, or the name is not registered
+  google.shop                      domain ends on 2027-09-01, in 247 days
+  web.dev                          domain ends on 2027-10-29, in 305 days
+  gov.sa                           the registry of .sa has no public address to ask
+  denic.de                         the registry of .de has no public address to ask
+  www.freebsd.org                  certificate ends on 2027-02-08, in 42 days
+  arabyhost.com                    certificate ends on 2027-02-23, in 57 days
+code 3
+
+Domains and certificates that end soon:
+  example.info                     no answer from the registry, or the name is not registered
+  gov.sa                           the registry of .sa has no public address to ask
+  denic.de                         the registry of .de has no public address to ask
+code 3
