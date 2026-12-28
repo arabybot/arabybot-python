@@ -1,0 +1,75 @@
+From 616bf69d47f421177c4372ed6d15accb23e58bf3 Mon Sep 17 00:00:00 2001
+From: ArabyBot <support@arabybot.com>
+Date: Mon, 28 Dec 2026 03:11:42 +0000
+Subject: [PATCH 1/4] Correct Algeria 1977, 1980 and 1981
+
+From scans of the Journal officiel.
+* africa (Algeria): In 1977 go back on Oct 7, not Oct 21.
+In 1980 go back at 00:00, not 02:00.
+(Africa/Algiers): Two hours ahead of GMT in summer 1977.
+Switch to +01 on 1981-04-24, not on 1981-05-01.
+---
+ africa | 29 +++++++++++++++++++++++++----
+ 1 file changed, 25 insertions(+), 4 deletions(-)
+
+diff --git a/africa b/africa
+index 2965736a..4f011305 100644
+--- a/africa
++++ b/africa
+@@ -65,6 +65,27 @@
+ # Corrections are welcome.
+ 
+ # Algeria
++
++# From ArabyBot (2026-12-28):
++# The Journal officiel de la République algérienne printed these texts:
++#  * Decree 63-91 (1963-03-19, no. 15, p 283) and order of 1963-03-25
++#    (no. 19, p 316): back 60 minutes in the night of 1963-04-13/14 at 00:00.
++#  * Decree 77-70 (1977-04-19, no. 32, p 460): legal time is GMT plus
++#    60 minutes in winter and GMT plus 120 minutes in summer; in 1977 summer
++#    time starts on Friday 6 May and winter time on Friday 21 October.
++#  * Decree 77-131 (1977-09-24, no. 69, p 793): winter time starts already on
++#    Friday 1977-10-07.
++#  * Orders of 1978-03-20 (no. 14, p 225) and 1978-09-09 (no. 37, p 613):
++#    Fridays 1978-03-24 and 1978-09-22.
++#  * Decree 79-59 (1979-03-10, no. 11, p 176): GMT in winter, GMT plus
++#    60 minutes in summer, changes on Fridays at 00:00.
++#  * Orders of 1979-10-06 (no. 41, p 747), 1980-04-10 (no. 17, p 471),
++#    1980-10-09 (no. 42, p 1096) and 1981-04-06 (no. 15, p 308): Fridays
++#    1979-10-26, 1980-04-25, 1980-10-31 and 1981-04-24, each at 00:00.
++#  * Decree 81-276 (1981-10-17, no. 42, p 1028): GMT plus 60 minutes for good.
++# Scans are at <https://www.joradp.dz/FTP/JO-FRANCAIS/1977/F1977032.pdf> etc.
++# Links to all of them: <https://arabybot.com/reports/arab-clock-changes>.
++#
+ # Rule	NAME	FROM	TO	-	IN	ON	AT	SAVE	LETTER/S
+ Rule	Algeria	1916	only	-	Jun	14	23:00s	1:00	S
+ Rule	Algeria	1916	1919	-	Oct	Sun>=1	23:00s	0	-
+@@ -83,11 +104,11 @@ Rule	Algeria	1945	only	-	Sep	16	 1:00	0	-
+ Rule	Algeria	1971	only	-	Apr	25	23:00s	1:00	S
+ Rule	Algeria	1971	only	-	Sep	26	23:00s	0	-
+ Rule	Algeria	1977	only	-	May	 6	 0:00	1:00	S
+-Rule	Algeria	1977	only	-	Oct	21	 0:00	0	-
++Rule	Algeria	1977	only	-	Oct	 7	 0:00	0	-
+ Rule	Algeria	1978	only	-	Mar	24	 1:00	1:00	S
+ Rule	Algeria	1978	only	-	Sep	22	 3:00	0	-
+ Rule	Algeria	1980	only	-	Apr	25	 0:00	1:00	S
+-Rule	Algeria	1980	only	-	Oct	31	 2:00	0	-
++Rule	Algeria	1980	only	-	Oct	31	 0:00	0	-
+ # See Europe/Paris for PMT-related transitions.
+ # Zone	NAME		STDOFF	RULES	FORMAT	[UNTIL]
+ Zone	Africa/Algiers	0:12:12 -	LMT	1891 Mar 16
+@@ -96,9 +117,9 @@ Zone	Africa/Algiers	0:12:12 -	LMT	1891 Mar 16
+ 			1:00	Algeria	CE%sT	1946 Oct  7
+ 			0:00	-	WET	1956 Jan 29
+ 			1:00	-	CET	1963 Apr 14
+-			0:00	Algeria	WE%sT	1977 Oct 21
++			0:00	Algeria	WE%sT	1977 May  6
+ 			1:00	Algeria	CE%sT	1979 Oct 26
+-			0:00	Algeria	WE%sT	1981 May
++			0:00	Algeria	WE%sT	1981 Apr 24
+ 			1:00	-	CET
+ 
+ # Cape Verde / Cabo Verde
+-- 
+2.56.0
+

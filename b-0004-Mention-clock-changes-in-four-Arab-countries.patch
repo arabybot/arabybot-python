@@ -1,0 +1,31 @@
+From 17f42cf65710b13ff33a45d8a33462f1c3bab734 Mon Sep 17 00:00:00 2001
+From: ArabyBot <support@arabybot.com>
+Date: Mon, 28 Dec 2026 03:11:42 +0000
+Subject: [PATCH 4/4] Mention clock changes in four Arab countries
+
+* tz-link.html: Add an entry for Algeria, Lebanon, Morocco and Syria.
+---
+ tz-link.html | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/tz-link.html b/tz-link.html
+index a8118d75..06a07337 100644
+--- a/tz-link.html
++++ b/tz-link.html
+@@ -849,6 +849,13 @@ Zone Concepts</a> discusses terminological issues behind time zones.</li>
+ 
+ <h2 id="national">National histories of legal time</h2>
+ <dl>
++<dt>Algeria, Lebanon, Morocco, and Syria</dt>
++<dd>ArabyBot, a chatbot company, lists <a
++href="https://arabybot.com/reports/arab-clock-changes?lang=en">clock changes
++ordered in the official gazettes from 1913 through 1989</a> (also in <a
++href="https://arabybot.com/reports/arab-clock-changes" hreflang="ar">Arabic</a>
++and <a href="https://arabybot.com/reports/arab-clock-changes?lang=fr"
++hreflang="fr">French</a>), with links to scans of the gazettes.</dd>
+ <dt>Australia</dt>
+ <dd>The Bureau of Meteorology publishes a list of <a
+ href="http://www.bom.gov.au/climate/averages/tables/dst_times.shtml">Implementation
+-- 
+2.56.0
+

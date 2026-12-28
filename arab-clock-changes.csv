@@ -1,0 +1,41 @@
+place,time_zone,local_date,local_time_before,utc_offset_after,act,act_number,act_date,gazette,issue,issue_date,page,source,tz_database_2026f,tz_database_says
+Algeria,Africa/Algiers,1963-04-14,00:00,+00:00,order,,1963-03-25,Journal officiel,19,1963-04-05,316,https://www.joradp.dz/FTP/JO-FRANCAIS/1963/F1963019.pdf,same,
+Algeria,Africa/Algiers,1977-05-06,00:00,+02:00,decree,77-70,1977-04-19,Journal officiel,32,1977-04-20,460,https://www.joradp.dz/FTP/JO-FRANCAIS/1977/F1977032.pdf,differs,+01:00
+Algeria,Africa/Algiers,1977-10-07,00:00,+01:00,decree,77-131,1977-09-24,Journal officiel,69,1977-09-25,793,https://www.joradp.dz/FTP/JO-FRANCAIS/1977/F1977069.pdf,differs,no change on this day
+Algeria,Africa/Algiers,1978-03-24,,+02:00,order,,1978-03-20,Journal officiel,14,1978-04-04,225,https://www.joradp.dz/FTP/JO-FRANCAIS/1978/F1978014.pdf,same,
+Algeria,Africa/Algiers,1978-09-22,,+01:00,order,,1978-09-09,Journal officiel,37,1978-09-12,613,https://www.joradp.dz/FTP/JO-FRANCAIS/1978/F1978037.pdf,same,
+Algeria,Africa/Algiers,1979-10-26,00:00,+00:00,order,,1979-10-06,Journal officiel,41,1979-10-09,747,https://www.joradp.dz/FTP/JO-FRANCAIS/1979/F1979041.pdf,same,
+Algeria,Africa/Algiers,1980-04-25,00:00,+01:00,order,,1980-04-10,Journal officiel,17,1980-04-22,471,https://www.joradp.dz/FTP/JO-FRANCAIS/1980/F1980017.pdf,same,
+Algeria,Africa/Algiers,1980-10-31,00:00,+00:00,order,,1980-10-09,Journal officiel,42,1980-10-14,1096,https://www.joradp.dz/FTP/JO-FRANCAIS/1980/F1980042.pdf,differs,02:00
+Algeria,Africa/Algiers,1981-04-24,00:00,+01:00,order,,1981-04-06,Journal officiel,15,1981-04-14,308,https://www.joradp.dz/FTP/JO-FRANCAIS/1981/F1981015.pdf,differs,1981-05-01
+Algeria,Africa/Algiers,1981-10-17,,+01:00,decree,81-276,1981-10-17,Journal officiel,42,1981-10-20,1028,https://www.joradp.dz/FTP/JO-FRANCAIS/1981/F1981042.pdf,same,
+Morocco,Africa/Casablanca,1913-10-26,,+00:00,dahir,,1913-10-26,Bulletin officiel,55,1913-11-14,487,http://www.sgg.gov.ma/BO/bo_fr/1913/bo_55_fr.pdf,same,
+Morocco,Africa/Casablanca,1918-05-16,00:00,+01:00,dahir,,1918-05-10,Bulletin officiel,290,1918-05-13,489,http://www.sgg.gov.ma/BO/bo_fr/1918/bo_290_fr.pdf,missing,
+Morocco,Africa/Casablanca,1918-07-15,00:00,+00:00,dahir,,1918-07-08,Bulletin officiel,299,1918-07-15,673,http://www.sgg.gov.ma/BO/bo_fr/1918/bo_299_fr.pdf,missing,
+Morocco,Africa/Casablanca,1939-09-12,00:00,+01:00,dahir,,1939-09-09,Bulletin officiel,1402 bis,1939-09-10,1425,http://www.sgg.gov.ma/BO/bo_fr/1939/bo_1402-bis_fr.pdf,same,
+Morocco,Africa/Casablanca,1939-11-19,00:00,+00:00,dahir,,1939-11-11,Bulletin officiel,1412,1939-11-17,1712,http://www.sgg.gov.ma/BO/bo_fr/1939/bo_1412_fr.pdf,same,
+Morocco,Africa/Casablanca,1940-02-25,02:00,+01:00,dahir,,1940-02-16,Bulletin officiel,1426,1940-02-23,213,http://www.sgg.gov.ma/BO/bo_fr/1940/bo_1426_fr.pdf,differs,00:00
+Morocco,Africa/Casablanca,1946-09-30,01:00,+00:00,dahir,,1946-09-20,Bulletin officiel,1770,1946-09-27,873,http://www.sgg.gov.ma/BO/bo_fr/1946/bo_1770_fr.pdf,differs,1945-11-18
+Morocco,Africa/Casablanca,1950-06-11,02:00,+01:00,dahir,,1950-06-07,Bulletin officiel,1963,1950-06-09,751,http://www.sgg.gov.ma/BO/bo_fr/1950/bo_1963_fr.pdf,differs,00:00
+Morocco,Africa/Casablanca,1950-10-29,01:00,+00:00,dahir,,1950-10-03,Bulletin officiel,1981,1950-10-13,1300,http://www.sgg.gov.ma/BO/bo_fr/1950/bo_1981_fr.pdf,differs,00:00
+Morocco,Africa/Casablanca,1967-06-03,12:00,+01:00,royal decree,455-67,1967-06-02,Bulletin officiel,2854,1967-07-12,773,http://www.sgg.gov.ma/BO/bo_fr/1967/bo_2854_fr.pdf,same,
+Morocco,Africa/Casablanca,1967-10-01,00:00,+00:00,royal decree,726-67,1967-09-30,Bulletin officiel,2868,1967-10-18,1237,http://www.sgg.gov.ma/BO/bo_fr/1967/bo_2868_fr.pdf,same,
+Morocco,Africa/Casablanca,1974-06-24,00:00,+01:00,decree,2-74-459,1974-06-18,Bulletin officiel,3216,1974-06-19,995,http://www.sgg.gov.ma/BO/bo_fr/1974/bo_3216_fr.pdf,same,
+Morocco,Africa/Casablanca,1974-09-01,00:00,+00:00,decree,2-74-595,1974-08-31,Bulletin officiel,3228,1974-09-11,1250,http://www.sgg.gov.ma/BO/bo_fr/1974/bo_3228_fr.pdf,same,
+Morocco,Africa/Casablanca,1976-05-01,00:00,+01:00,decree,2-76-188,1976-04-12,Bulletin officiel,3311,1976-04-14,476,http://www.sgg.gov.ma/BO/bo_fr/1976/bo_3311_fr.pdf,same,
+Morocco,Africa/Casablanca,1976-08-01,00:00,+00:00,decree,2-76-437,1976-07-28,Bulletin officiel,3330,1976-08-25,962,http://www.sgg.gov.ma/BO/bo_fr/1976/bo_3330_fr.pdf,same,
+Morocco,Africa/Casablanca,1978-06-01,00:00,+01:00,decree,2-78-252,1978-05-26,Bulletin officiel,3422,1978-05-31,594,http://www.sgg.gov.ma/BO/bo_fr/1978/bo_3422_fr.pdf,same,
+Morocco,Africa/Casablanca,1978-08-04,00:00,+00:00,decree,2-78-385,1978-08-01,Bulletin officiel,3431,1978-08-02,819,http://www.sgg.gov.ma/BO/bo_fr/1978/bo_3431_fr.pdf,same,
+Morocco,Africa/Casablanca,1979-05-01,00:00,+01:00,decree,2-79-184,1979-04-25,Bulletin officiel,3469,1979-04-25,259,http://www.sgg.gov.ma/BO/bo_fr/1979/bo_3469_fr.pdf,missing,
+Morocco,Africa/Casablanca,1979-09-24,00:00,+00:00,decree,2-79-545,1979-09-21,Bulletin officiel,3492,1979-10-03,742,http://www.sgg.gov.ma/BO/bo_fr/1979/bo_3492_fr.pdf,missing,
+Morocco,Africa/Casablanca,1984-03-16,00:00,+01:00,decree,2-84-215,1984-03-15,Bulletin officiel,3725,1984-03-21,116,http://www.sgg.gov.ma/BO/bo_fr/1984/bo_3725_fr.pdf,same,
+Morocco,Africa/Casablanca,1985-10-06,00:00,+00:00,decree,2-85-735,1985-10-01,Bulletin officiel,3805,1985-10-02,369,http://www.sgg.gov.ma/BO/bo_fr/1985/bo_3805_fr.pdf,differs,1986-01-01
+Morocco,Africa/Casablanca,1986-06-15,00:00,+01:00,decree,2-86-365,1986-06-02,Bulletin officiel,3840,1986-06-04,187,http://www.sgg.gov.ma/BO/bo_fr/1986/bo_3840_fr.pdf,missing,
+Morocco,Africa/Casablanca,1986-09-16,00:00,+00:00,decree,2-86-574,1986-09-12,Bulletin officiel,3855,1986-09-17,294,http://www.sgg.gov.ma/BO/bo_fr/1986/bo_3855_fr.pdf,missing,
+Morocco,Africa/Casablanca,1989-06-04,00:00,+01:00,decree,2-89-262,1989-05-09,Bulletin officiel,3994,1989-05-17,150,http://www.sgg.gov.ma/BO/bo_fr/1989/bo_3994_fr.pdf,missing,
+Morocco,Africa/Casablanca,1989-07-01,00:00,+00:00,decree,2-89-357,1989-06-14,Bulletin officiel,3999,1989-06-21,167,http://www.sgg.gov.ma/BO/bo_fr/1989/bo_3999_fr.pdf,missing,
+Lebanon and Syria,Asia/Beirut Asia/Damascus,1940-03-31,23:00,+03:00,order,49,1940-03-11,Journal officiel (Beirut),3770,1940-04-03,6330,https://legiliban.ul.edu.lb/Law.aspx?lawId=187973&language=ar,missing,
+Lebanon and Syria,Asia/Beirut Asia/Damascus,1940-10-01,01:00,+02:00,order,49,1940-03-11,Journal officiel (Beirut),3770,1940-04-03,6330,https://legiliban.ul.edu.lb/Law.aspx?lawId=187973&language=ar,missing,
+Lebanon and Syria,Asia/Beirut Asia/Damascus,1940-12-14,23:00,+03:00,order,326,1940-12-09,Journal officiel (Beirut),3849,1941-01-04,7714,https://legiliban.ul.edu.lb/Law.aspx?lawId=188676&language=ar,missing,
+Lebanon and Syria,Asia/Beirut Asia/Damascus,1942-11-01,01:01,+02:00,order,531,1942-10-31,Journal officiel (Beirut),4053,1942-12-19,10678,https://legiliban.ul.edu.lb/Law.aspx?lawId=191080&language=ar,missing,
+Lebanon and Syria,Asia/Beirut Asia/Damascus,1943-03-31,23:00,+03:00,order,531,1942-10-31,Journal officiel (Beirut),4053,1942-12-19,10678,https://legiliban.ul.edu.lb/Law.aspx?lawId=191080&language=ar,missing,
