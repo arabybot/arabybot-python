@@ -54,6 +54,11 @@ class ArchiveTest {
     }
 
     @Test
+    void sizes() {
+        assertEquals("0 B, 1023 B, 1.0 KB, 2.5 MB", Selection.size(0) + ", " + Selection.size(1023) + ", " + Selection.size(1024) + ", " + Selection.size(2621440));
+    }
+
+    @Test
     void whatIsLeftOut() {
         assertEquals("node_modules, a/node_modules, x.log, b/x.log, docs/draft, .git, name+(1)",
                 left("node_modules, *.log, docs/draft, .git, name+(?), ", "node_modules", "a/node_modules", "node_modules2", "x.log", "b/x.log",

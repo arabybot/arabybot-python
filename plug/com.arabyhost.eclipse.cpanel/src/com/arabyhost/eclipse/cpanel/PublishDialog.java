@@ -1,6 +1,5 @@
 package com.arabyhost.eclipse.cpanel;
 
-import com.arabyhost.cpanel.Account;
 import org.eclipse.core.resources.IContainer;
 import org.eclipse.core.resources.IProject;
 import org.eclipse.core.runtime.CoreException;
@@ -145,7 +144,7 @@ final class PublishDialog extends TitleAreaDialog {
     private void count() {
         try {
             Selection selection = Selection.of(folder, leaveOut.getText());
-            size.setText(Texts.get("size", selection.files.size(), Account.human(selection.bytes)));
+            size.setText(Texts.get("size", selection.files.size(), Selection.size(selection.bytes)));
         } catch (CoreException e) {
             size.setText(e.getStatus().getMessage());
         }

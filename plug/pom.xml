@@ -11,8 +11,10 @@
   <properties>
     <tycho.version>5.0.4</tycho.version>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <!-- The oldest Eclipse the plug-in is made for. Another one: mvn verify -Declipse.release=2026-12 -->
+    <!-- The oldest Eclipse the plug-in is made for. The newest needs Java 25:
+         mvn verify -Declipse.release=2026-12 -Declipse.java=JavaSE-25 -->
     <eclipse.release>2022-12</eclipse.release>
+    <eclipse.java>JavaSE-17</eclipse.java>
   </properties>
 
   <modules>
@@ -43,6 +45,7 @@
         <artifactId>target-platform-configuration</artifactId>
         <version>${tycho.version}</version>
         <configuration>
+          <executionEnvironment>${eclipse.java}</executionEnvironment>
           <environments>
             <environment>
               <os>linux</os>

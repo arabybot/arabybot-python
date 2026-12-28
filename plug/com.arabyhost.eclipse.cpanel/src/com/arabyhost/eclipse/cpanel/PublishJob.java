@@ -50,7 +50,7 @@ final class PublishJob extends Job {
             }
             archive = File.createTempFile("cpanel-deploy-", ".tar.gz");
             pack(selection, archive, steps.split(20));
-            log.accept(Texts.get("packed", selection.files.size(), Account.human(selection.bytes), Account.human(archive.length())));
+            log.accept(Texts.get("packed", selection.files.size(), Selection.size(selection.bytes), Selection.size(archive.length())));
             if (steps.isCanceled()) {
                 return Status.CANCEL_STATUS;
             }

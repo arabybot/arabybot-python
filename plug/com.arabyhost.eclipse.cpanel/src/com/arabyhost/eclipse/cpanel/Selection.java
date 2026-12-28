@@ -1,5 +1,6 @@
 package com.arabyhost.eclipse.cpanel;
 
+import com.arabyhost.cpanel.Account;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.TreeMap;
@@ -52,6 +53,11 @@ final class Selection {
             }
         }
         return true;
+    }
+
+    /** A size for the dialog and the log. */
+    static String size(long bytes) {
+        return bytes < 1024 ? bytes + " B" : Account.human(bytes);
     }
 
     /**

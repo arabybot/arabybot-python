@@ -93,7 +93,7 @@ class PublishTest {
 
     @Test
     void publishesAFolder() throws Exception {
-        publish(project.getFolder("site"), "dialog", dialog -> {
+        publish(project.getFolder("site"), null, dialog -> {
             type(dialog, HOST, cpanel.name());
             type(dialog, USERNAME, "demo");
             type(dialog, TOKEN, StandIn.TOKEN);
@@ -109,9 +109,6 @@ class PublishTest {
         assertTrue(log.contains("Left out, it usually holds passwords: .env"), log);
         assertTrue(log.contains("Packed 3 files, "), log);
         assertTrue(log.contains("Published to public_html/shop on " + cpanel.name()), log);
-        wait(800);
-        shoot("published");
-
         // The settings are in the project, the token is not.
         project.refreshLocal(IResource.DEPTH_INFINITE, null);
         String settings = read(project.getFile(".settings/com.arabyhost.eclipse.cpanel.prefs"));
@@ -172,6 +169,24 @@ class PublishTest {
             type(dialog, TARGET, "../other");
             assertFalse(button(dialog, "Publish").isEnabled());
             type(dialog, TARGET, "public_html");
+        });
+    }
+
+    /** Makes the picture of the readme. */
+    @Test
+    void picture() throws Exception {
+        Shell window = PlatformUI.getWorkbench().getActiveWorkbenchWindow().getShell();
+        window.setBounds(0, 0, 1280, 800);
+        ConsolePlugin.getDefault().getConsoleManager().removeConsoles(ConsolePlugin.getDefault().getConsoleManager().getConsoles());
+        for (String page : new String[] {"about", "contact", "products", "orders"}) {
+            write("site/" + page + ".html", ("<p>" + page + "</p>\n").repeat(900));
+        }
+        cancel(project.getFolder("site"), "dialog", dialog -> {
+            type(dialog, HOST, "server.example.com");
+            type(dialog, USERNAME, "demo");
+            type(dialog, TOKEN, StandIn.TOKEN);
+            type(dialog, LEAVE_OUT, "node_modules, *.map");
+            dialog.setLocation(340, 130);
         });
     }
 

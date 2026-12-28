@@ -47,10 +47,10 @@ The dialog speaks English, Arabic and French, after the language of Eclipse.
 ## Build and test
 
 ```bash
-mvn verify                                  # Eclipse 2022-12
-mvn verify -Declipse.release=2026-12
+mvn verify                                                          # Eclipse 2022-12, with Java 21
+mvn verify -Declipse.release=2026-12 -Declipse.java=JavaSE-25       # with Java 25
 ```
 
-Java 21 and Maven 3.9 build it. The tests start a real Eclipse, fill in the dialog and publish to a stand-in for cPanel's API, so on a server run them under `xvfb-run`. The API calls are the ones of [cPanel Deploy](https://github.com/arabyhost/cpanel-deploy), which was tried on a live cPanel account. The update site is then in `com.arabyhost.eclipse.cpanel.site/target/repository`.
+Maven 3.9 builds it. The tests start a real Eclipse, fill in the dialog and publish to a stand-in for cPanel's API, so on a server run them under `xvfb-run`. The API calls are the ones of [cPanel Deploy](https://github.com/arabyhost/cpanel-deploy), which was tried on a live cPanel account. The update site is then in `com.arabyhost.eclipse.cpanel.site/target/repository`.
 
 MIT licence. Made by [ArabyHost](https://arabyhost.com/en/), web hosting and domains for Egypt and the Arab world. cPanel is a trademark of cPanel, L.L.C., and Eclipse one of the Eclipse Foundation; this plug-in is not affiliated with either.
