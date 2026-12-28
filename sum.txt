@@ -1,0 +1,178 @@
+== script on rockylinux:8
+30622c00975a: Download complete
+2daa106ed658: Pull complete
+Digest: sha256:bb506c7fb739275cb4af329f8ff21c558af43b4398bf1bb3d93ae417dac92732
+Status: Downloaded newer image for rockylinux:8
+ok   number 01001234567
+ok   number 1001234567
+ok   number +201001234567
+ok   number 00201001234567
+ok   number +20 100 123 4567
+ok   number 0223456789
+ok   number 101
+ok   number anonymous
+ok   number 
+ok   number +966501234567
+ok   every number allowed
+ok   caller: exit
+ok   caller: what was sent
+ok   caller: the log hides the number
+ok   caller: not twice in an hour
+ok   staff: a landline is reported too
+ok   staff: hidden number, Arabic line
+ok   staff: quotes cannot leave their field
+ok   busy twice: third try
+ok   the same reference each time
+ok   uncertain: not sent again
+ok   refused: exit
+ok   refused: the reason
+ok   revoked key
+ok   no key
+ok   settings are read, not run
+ok   limit for one hour
+ok   two people in the team
+ALL OK
+== script on alpine:3
+3110d30f97bb: Download complete
+da0a1c98e295: Pull complete
+Digest: sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
+Status: Downloaded newer image for alpine:3
+ok   number 01001234567
+ok   number 1001234567
+ok   number +201001234567
+ok   number 00201001234567
+ok   number +20 100 123 4567
+ok   number 0223456789
+ok   number 101
+ok   number anonymous
+ok   number 
+ok   number +966501234567
+ok   every number allowed
+ok   caller: exit
+ok   caller: what was sent
+ok   caller: the log hides the number
+ok   caller: not twice in an hour
+ok   staff: a landline is reported too
+ok   staff: hidden number, Arabic line
+ok   staff: quotes cannot leave their field
+ok   busy twice: third try
+ok   the same reference each time
+ok   uncertain: not sent again
+ok   refused: exit
+ok   refused: the reason
+ok   revoked key
+ok   no key
+ok   settings are read, not run
+ok   limit for one hour
+ok   two people in the team
+ALL OK
+== kamailio on debian:13
+kamailio: /usr/lib/x86_64-linux-gnu/kamailio/modules/textops.so
+kamailio: /usr/lib/x86_64-linux-gnu/kamailio/modules/textopsx.so
+Aliases: 
+             udp: localhost:5060
+             *: 127.0.0.1:*
+
+Listening on 
+             udp: 127.0.0.1:5060
+Aliases: 
+             udp: localhost:5060
+             *: 127.0.0.1:*
+
+error: 500 - Not enough parameters (htable name, key name and value)
+error: 500 - Not enough parameters (htable name, key name and value)
+error: 500 - Not enough parameters (htable name, key name and value)
+ok   register 101
+ok   register 102
+ok   register 103
+ok   register 104
+ok   answered: silence  [100, 180, 200]
+FAIL busy  [100, 180, 486]: got [('0', 'missed_call_staff', ['01001230002', '102'], True)] wanted [('201001234567', 'missed_call_staff', ['01001230002', '102'], True)]
+FAIL the caller gives up  [100, 180, 487]: got [] wanted [('201001234567', 'missed_call_staff', ['+201001230003', '103'], True)]
+ok   same caller again: silence  [100, 180, 487]
+FAIL nobody picks up  [100, 180, 408]: got [] wanted [('201001234567', 'missed_call_staff', ['0223456789', '103'], True)]
+FAIL no caller number  [100, 180, 486]: got [] wanted [('201001234567', 'missed_call_staff', ['hidden number', '102'], True)]
+ok   a user without a WhatsApp number: silence  [100, 180, 486]
+FAIL quotes in the caller  [100, 180, 486]: got [] wanted [('201001234567', 'missed_call_staff', ['010022', '102'], True)]
+SOME FAILED: busy  [100, 180, 486]; the caller gives up  [100, 180, 487]; nobody picks up  [100, 180, 408]; no caller number  [100, 180, 486]; quotes in the caller  [100, 180, 486]
+[0;39;49m[0;31;49m10(4435) ERROR: {1 1 INVITE 39ad9ae5436c42dfb66e2010a3e81451} <core> [core/rvalue.c:2357]: rval_expr_eval(): rval expression evaluation failed (37,15-37,31): could not evaluate right side to int
+[0;39;49m[0;31;49m10(4435) ERROR: {1 1 INVITE 39ad9ae5436c42dfb66e2010a3e81451} <core> [core/rvalue.c:2335]: rval_expr_eval(): rval expression evaluation failed (37,15-37,31)
+[0;39;49m[0;31;49m10(4435) ERROR: {1 1 INVITE 39ad9ae5436c42dfb66e2010a3e81451} <core> [core/lvalue.c:393]: lval_assign(): rval expression evaluation failed (37,15-37,44)
+[0;39;49m[0;31;49m 5(4430) ERROR: {1 1 INVITE 36c84cc4310b40108d75c078be1c3322} <core> [core/rvalue.c:2357]: rval_expr_eval(): rval expression evaluation failed (37,15-37,31): could not evaluate right side to int
+[0;39;49m[0;31;49m 5(4430) ERROR: {1 1 INVITE 36c84cc4310b40108d75c078be1c3322} <core> [core/rvalue.c:2335]: rval_expr_eval(): rval expression evaluation failed (37,15-37,31)
+[0;39;49m[0;31;49m 5(4430) ERROR: {1 1 INVITE 36c84cc4310b40108d75c078be1c3322} <core> [core/lvalue.c:393]: lval_assign(): rval expression evaluation failed (37,15-37,44)
+[0;39;49m[0;31;49m 1(4426) ERROR: {1 1 INVITE 98956063d27445a08143d2591d5248d0} <core> [core/rvalue.c:2357]: rval_expr_eval(): rval expression evaluation failed (37,15-37,31): could not evaluate right side to int
+[0;39;49m[0;31;49m 1(4426) ERROR: {1 1 INVITE 98956063d27445a08143d2591d5248d0} <core> [core/rvalue.c:2335]: rval_expr_eval(): rval expression evaluation failed (37,15-37,31)
+[0;39;49m[0;31;49m 1(4426) ERROR: {1 1 INVITE 98956063d27445a08143d2591d5248d0} <core> [core/lvalue.c:393]: lval_assign(): rval expression evaluation failed (37,15-37,44)
+[0;39;49m[0;31;49m 5(4430) ERROR: {1 1 INVITE 43051a816bde491b982fa7f8efa8a17f} <core> [core/rvalue.c:2357]: rval_expr_eval(): rval expression evaluation failed (37,15-37,31): could not evaluate right side to int
+[0;39;49m[0;31;49m 5(4430) ERROR: {1 1 INVITE 43051a816bde491b982fa7f8efa8a17f} <core> [core/rvalue.c:2335]: rval_expr_eval(): rval expression evaluation failed (37,15-37,31)
+[0;39;49m[0;31;49m 5(4430) ERROR: {1 1 INVITE 43051a816bde491b982fa7f8efa8a17f} <core> [core/lvalue.c:393]: lval_assign(): rval expression evaluation failed (37,15-37,44)
+== kamailio on debian:sid
+kamailio: /usr/lib/x86_64-linux-gnu/kamailio/modules/textops.so
+kamailio: /usr/lib/x86_64-linux-gnu/kamailio/modules/textopsx.so
+Aliases: 
+             udp: localhost:5060
+             *: 127.0.0.1:*
+
+Listening on 
+             udp: 127.0.0.1:5060
+Aliases: 
+             udp: localhost:5060
+             *: 127.0.0.1:*
+
+error: 500 - Not enough parameters (htable name, key name and value)
+error: 500 - Not enough parameters (htable name, key name and value)
+error: 500 - Not enough parameters (htable name, key name and value)
+ok   register 101
+ok   register 102
+ok   register 103
+ok   register 104
+ok   answered: silence  [100, 180, 200]
+FAIL busy  [100, 180, 486]: got [('0', 'missed_call_staff', ['01001230002', '102'], True)] wanted [('201001234567', 'missed_call_staff', ['01001230002', '102'], True)]
+FAIL the caller gives up  [100, 180, 487]: got [] wanted [('201001234567', 'missed_call_staff', ['+201001230003', '103'], True)]
+ok   same caller again: silence  [100, 180, 487]
+FAIL nobody picks up  [100, 180, 408]: got [] wanted [('201001234567', 'missed_call_staff', ['0223456789', '103'], True)]
+FAIL no caller number  [100, 180, 486]: got [] wanted [('201001234567', 'missed_call_staff', ['hidden number', '102'], True)]
+ok   a user without a WhatsApp number: silence  [100, 180, 486]
+FAIL quotes in the caller  [100, 180, 486]: got [] wanted [('201001234567', 'missed_call_staff', ['010022', '102'], True)]
+SOME FAILED: busy  [100, 180, 486]; the caller gives up  [100, 180, 487]; nobody picks up  [100, 180, 408]; no caller number  [100, 180, 486]; quotes in the caller  [100, 180, 486]
+[0;39;49m[0;31;49m10(3159) ERROR: {1 1 INVITE e79b29af92cc4d9685116751120c9c4f} <core> [core/rvalue.c:2423]: rval_expr_eval(): rval expression evaluation failed (37,15-37,31): could not evaluate right side to int
+[0;39;49m[0;31;49m10(3159) ERROR: {1 1 INVITE e79b29af92cc4d9685116751120c9c4f} <core> [core/rvalue.c:2401]: rval_expr_eval(): rval expression evaluation failed (37,15-37,31)
+[0;39;49m[0;31;49m10(3159) ERROR: {1 1 INVITE e79b29af92cc4d9685116751120c9c4f} <core> [core/lvalue.c:393]: lval_assign(): rval expression evaluation failed (37,15-37,44)
+[0;39;49m[0;31;49m 4(3153) ERROR: {1 1 INVITE dc37300a7fac44d5a640b28e9fdc4b94} <core> [core/rvalue.c:2423]: rval_expr_eval(): rval expression evaluation failed (37,15-37,31): could not evaluate right side to int
+[0;39;49m[0;31;49m 4(3153) ERROR: {1 1 INVITE dc37300a7fac44d5a640b28e9fdc4b94} <core> [core/rvalue.c:2401]: rval_expr_eval(): rval expression evaluation failed (37,15-37,31)
+[0;39;49m[0;31;49m 4(3153) ERROR: {1 1 INVITE dc37300a7fac44d5a640b28e9fdc4b94} <core> [core/lvalue.c:393]: lval_assign(): rval expression evaluation failed (37,15-37,44)
+[0;39;49m[0;31;49m 1(3150) ERROR: {1 1 INVITE d07fa17ac8dd4e71b08375fa4e9ad628} <core> [core/rvalue.c:2423]: rval_expr_eval(): rval expression evaluation failed (37,15-37,31): could not evaluate right side to int
+[0;39;49m[0;31;49m 1(3150) ERROR: {1 1 INVITE d07fa17ac8dd4e71b08375fa4e9ad628} <core> [core/rvalue.c:2401]: rval_expr_eval(): rval expression evaluation failed (37,15-37,31)
+[0;39;49m[0;31;49m 1(3150) ERROR: {1 1 INVITE d07fa17ac8dd4e71b08375fa4e9ad628} <core> [core/lvalue.c:393]: lval_assign(): rval expression evaluation failed (37,15-37,44)
+[0;39;49m[0;31;49m 4(3153) ERROR: {1 1 INVITE 8340170fc98d43faaf6aafc3208774df} <core> [core/rvalue.c:2423]: rval_expr_eval(): rval expression evaluation failed (37,15-37,31): could not evaluate right side to int
+[0;39;49m[0;31;49m 4(3153) ERROR: {1 1 INVITE 8340170fc98d43faaf6aafc3208774df} <core> [core/rvalue.c:2401]: rval_expr_eval(): rval expression evaluation failed (37,15-37,31)
+[0;39;49m[0;31;49m 4(3153) ERROR: {1 1 INVITE 8340170fc98d43faaf6aafc3208774df} <core> [core/lvalue.c:393]: lval_assign(): rval expression evaluation failed (37,15-37,44)
+== asterisk on debian:sid
+Asterisk 24.0.0+dfsg+~cs6.17.60671434-2
+Unable to install capabilities.
+6
+ok   answered: silence  [100, 180, 200]
+ok   busy  [100, 180, 486]
+ok   nobody picks up  [100, 180, 603]
+ok   the caller gives up  [100, 180, 487]
+ok   same caller again: silence  [100, 180, 487]
+ok   no caller number  [100, 180, 487]
+ok   a queue that answers: silence  [100, 200]
+ok   a queue where nobody answers  [100, 200]
+ok   nobody, then voicemail  [100, 180, 200]
+ok   a name in Arabic for the line  [100, 180, 486]
+ok   the number the caller dialled  [100, 180, 486]
+ok   pressed 1  [100, 180, 200]
+ok   pressed nothing: silence  [100, 180, 200]
+ok   pressed 2: silence  [100, 180, 200]
+ok   quotes in the number  [100, 180, 486]
+ok   nothing was run
+ALL OK
+[ Context 'arabybot-hangup' created by 'pbx_config' ]
+  's' =>            1. GotoIf($["${DIALSTATUS}" = "ANSWER"]?done) [extensions_arabybot.conf:15]
+                    2. GotoIf($["${BRIDGEPEER}${MEMBERINTERFACE}" != ""]?done) [extensions_arabybot.conf:16]
+                    3. System(/usr/local/bin/arabybot-missed-call staff '${ARABYBOT_FROM}' '${FILTER(a-zA-Z0-9\x20\x80-\xff_.+-,${ARABYBOT_LINE})}' &) [extensions_arabybot.conf:17]
+     [done]         4. Return()                                   [extensions_arabybot.conf:18]
+
+-= 1 extension (4 priorities) in 1 context. =-
