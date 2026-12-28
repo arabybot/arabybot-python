@@ -1,0 +1,326 @@
+#!/usr/bin/python3
+# Copyright (c) 2026 ArabyBot (https://arabybot.com). MIT licence.
+"""Tells you on WhatsApp when ClamAV finds something, through ArabyBot and the official WhatsApp Business API.
+
+Without a command it is the program behind clamd's VirusEvent. Guide: https://arabybot.com/integrations/clamav?lang=en
+"""
+
+import argparse
+import collections
+import fcntl
+import hashlib
+import http.client
+import json
+import os
+import re
+import socket
+import stat
+import sys
+import syslog
+import time
+import urllib.error
+import urllib.request
+
+VERSION = "1.0.0"
+API = "https://app.arabybot.com/api/v1"
+WAITS = (2, 5, 30, 120, 600)  # seconds before each new try, when ArabyBot or the network does not answer
+MOST = 5000  # finds that wait at most; a full scan of an infected disk must not fill it
+
+WORDS = {
+    "en": {"file": "1 file", "files": "%d files", "more": "%s, and %d more", "nameless": "a file that a program handed over (no path)",
+           "try": "This is a test. Nothing was found."},
+    "ar": {"file": "ملف واحد", "files": "عدد الملفات %d", "more": "%s، وملفات أخرى عددها %d", "nameless": "ملف سلّمه برنامج للفحص (بلا مسار)",
+           "try": "هذه تجربة. لم يُعثر على شيء."},
+    "fr": {"file": "1 fichier", "files": "%d fichiers", "more": "%s, et %d de plus", "nameless": "un fichier transmis par un programme (sans chemin)",
+           "try": "Ceci est un test. Rien n’a été trouvé."},
+}
+
+
+class Refused(Exception):
+    """Another try would end the same way."""
+
+
+class NotNow(Exception):
+    """Another try may work."""
+
+
+class NoRedirects(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *_args):
+        return None  # the send key goes to ArabyBot and nowhere else
+
+
+opener = urllib.request.build_opener(NoRedirects)
+
+
+def cut(text, longest):
+    return text if len(text) <= longest else text[: longest - 1].rstrip() + "\u2026"
+
+
+def clean(text):
+    """A file's name is chosen by whoever wrote the file: no line breaks, no hidden direction marks, no broken letters."""
+    text = text.encode("utf-8", "surrogateescape").decode("utf-8", "replace")
+    text = re.sub("[\x00-\x1f\x7f-\x9f\u200b-\u200f\u2028-\u202f\u2060-\u206f\ufeff]", " ", text)
+
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def place(path, words):
+    if re.match(r"^(in)?stream(\(|$)", path):
+        return words["nameless"]
+    folder, slash, name = clean(path).rpartition("/")
+    if len(name) > 120:
+        name = name[:80] + "\u2026" + name[-30:]
+    # WhatsApp turns "pay.example" into a link. The joiner after each dot of the name keeps a stranger's file from bringing one.
+    return ("\u2026" + folder[-160:] if len(folder) > 161 else folder) + slash + name.replace(".", ".\u2060")
+
+
+def read_key(path):
+    try:
+        with open(path, encoding="utf-8") as file:
+            key = file.read().strip()
+            mode = os.fstat(file.fileno()).st_mode
+    except (OSError, UnicodeDecodeError) as error:
+        raise Refused("the key file %s cannot be read: %s" % (path, getattr(error, "strerror", None) or error))
+    if mode & stat.S_IROTH:
+        raise Refused("every user of this server can read the key file %s. Run: chmod 640 %s" % (path, path))
+    if not re.match(r"^abk_\S+$", key):
+        raise Refused("the key file %s must hold one send key and nothing else. It starts with abk_" % path)
+
+    return key
+
+
+def phones(texts):
+    found = []
+    for text in ",".join(texts).split(","):
+        digits = re.sub(r"\D", "", text)
+        digits = digits[2:] if digits.startswith("00") else digits
+        if text.strip() and len(digits) < 8:
+            raise Refused("%s is not a phone number with its country code, such as 201001234567" % text.strip())
+        if digits and digits not in found:
+            found.append(digits)
+    if not found:
+        raise Refused("no phone. Add --to with the country code, such as --to 201001234567")
+
+    return found
+
+
+def variables(options, finds):
+    """The three variables of the template: the server, what was found, and where."""
+    words = WORDS.get(options.language[:2], WORDS["en"])
+    names = collections.Counter(clean(find["virus"]) or "?" for find in finds)
+    what = ", ".join(name if len(names) == 1 else "%s (%d)" % (name, count) for name, count in names.most_common(3))
+    if len(finds) > 1:
+        what = "%s: %s" % (words["files"] % len(finds), what + ("\u2026" if len(names) > 3 else ""))
+    paths = list(collections.OrderedDict.fromkeys(place(find["file"], words) for find in finds))
+    where = paths[0] if len(finds) == 1 else words["more"] % (paths[0], len(finds) - 1)
+
+    return [cut(clean(options.name) or "server", 60), cut(what, 300), cut(where, 500)]
+
+
+def message(options, phone, values, told):
+    # The same find always has the same reference, and ArabyBot sends a reference once however often it is asked.
+    data = {"to": phone, "reference": "clamav-" + hashlib.sha256((phone + "\n" + told).encode("utf-8", "replace")).hexdigest()[:32]}
+    if options.sender:
+        data["from"] = re.sub(r"\D", "", options.sender)
+    if options.template:
+        data.update(template=options.template, language=options.language, variables=values)
+    else:
+        data["text"] = "\n".join(["ClamAV, %s" % values[0], values[1], values[2]])
+
+    return data
+
+
+def post(options, key, data):
+    url = options.api.rstrip("/") + "/messages/" + ("template" if "template" in data else "text")
+    headers = {"Authorization": "Bearer " + key, "Content-Type": "application/json", "User-Agent": "arabybot-clamav/" + VERSION}
+    try:
+        with opener.open(urllib.request.Request(url, json.dumps(data).encode(), headers), timeout=15) as answer:
+            # 202: WhatsApp did not confirm in time. The message may have arrived, so it must not go again.
+            return "sent" if answer.status == 200 else "handed over, not confirmed yet"
+    except urllib.error.HTTPError as error:
+        try:
+            answer = json.loads(error.read().decode())
+            reason = "%s: %s" % (answer["error_code"], answer["message_en"])
+        except (ValueError, KeyError, TypeError, OSError):
+            reason = "HTTP %d" % error.code
+        raise (NotNow if error.code == 429 or error.code >= 500 else Refused)(reason)
+    except (OSError, http.client.HTTPException) as error:
+        raise NotNow("no answer from ArabyBot (%s)" % getattr(error, "reason", error))
+
+
+def send(options, finds, waits=WAITS):
+    """One message to every phone. Returns what to write in the log; raises only when nobody could be told."""
+    key, to = read_key(options.key_file), phones(options.to)
+    values, told = variables(options, finds), json.dumps(finds, sort_keys=True)
+    lines, failed = [], None
+    for phone in to:
+        shown = "%s...%s" % (phone[:4], phone[-3:])
+        for wait in waits + (None,):
+            try:
+                lines.append("%d found, %s to %s" % (len(finds), post(options, key, message(options, phone, values, told)), shown))
+                break
+            except (Refused, NotNow) as error:
+                if isinstance(error, NotNow) and wait is not None:
+                    time.sleep(wait * options.haste)
+                    continue
+                failed = error
+                lines.append("not told to %s. ArabyBot: %s" % (shown, error))
+                break
+    if failed and all(line.startswith("not told") for line in lines):
+        raise type(failed)("; ".join(lines))
+
+    return lines
+
+
+def note(text, problem=False):
+    """clamd starts this program with nowhere to write, so what happened goes to the system's log."""
+    print(text, file=sys.stderr if problem else sys.stdout)
+    syslog.openlog("clamav-whatsapp", 0, syslog.LOG_DAEMON)
+    syslog.syslog(syslog.LOG_ERR if problem else syslog.LOG_INFO, text)
+
+
+class Waiting:
+    """The finds nobody was told about yet, one JSON line each."""
+
+    def __init__(self, folder):
+        self.path = os.path.join(folder, "waiting")
+        self.told = os.path.join(folder, "told")
+        self.sender = os.path.join(folder, "sender")
+
+    def change(self, work):
+        with open(self.path, "a+", encoding="utf-8") as file:
+            fcntl.flock(file, fcntl.LOCK_EX)
+            file.seek(0)
+            lines = file.read().splitlines()
+            result = work(lines)
+            if result is not None:
+                file.seek(0)
+                file.truncate()
+                file.write("".join(line + "\n" for line in result))
+            return lines
+
+    def add(self, find):
+        self.change(lambda lines: lines + [json.dumps(find, sort_keys=True)] if len(lines) < MOST else None)
+
+    def read(self):
+        return self.change(lambda lines: None)
+
+    def drop(self, count):
+        self.change(lambda lines: lines[count:])
+        with open(self.told, "w", encoding="utf-8"):
+            pass
+
+    def since(self):
+        try:
+            return max(0.0, time.time() - os.stat(self.told).st_mtime)
+        except OSError:
+            return float("inf")
+
+
+def deliver(options, waiting):
+    """Only one of these runs at a time. It gathers what comes together, so a hundred infected files are one message."""
+    with open(waiting.sender, "w", encoding="utf-8") as lock:
+        while True:
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except OSError:
+                return  # the one that runs will take the new find along
+            while waiting.read():
+                time.sleep(max(options.gather, options.every - waiting.since()))
+                lines = waiting.read()
+                try:
+                    for line in send(options, [json.loads(line) for line in lines]):
+                        note(line, line.startswith("not told"))
+                except (Refused, NotNow) as error:
+                    note("%s. The finds are kept in %s and go with the next one." % (error, waiting.path), True)
+                    return
+                waiting.drop(len(lines))
+            fcntl.flock(lock, fcntl.LOCK_UN)
+            if not waiting.read():  # one may have come between the last look and the unlocking
+                return
+
+
+def event(options):
+    """clamd waits until this program ends, and a scan waits with it. So: write the find down, let a copy of us send it."""
+    find = {"file": os.environ.get("CLAM_VIRUSEVENT_FILENAME", ""), "virus": os.environ.get("CLAM_VIRUSEVENT_VIRUSNAME", "")}
+    if not find["virus"]:
+        raise Refused("clamd starts this program by itself and names the find in CLAM_VIRUSEVENT_VIRUSNAME. By hand use: clamav-whatsapp test")
+    find["file"] = find["file"].encode("utf-8", "surrogateescape").decode("utf-8", "replace")
+    find["at"] = int(time.time())
+    waiting = Waiting(options.folder)
+    try:
+        waiting.add(find)
+    except OSError as error:
+        raise Refused("%s cannot be written by the user clamd runs as: %s" % (options.folder, error.strerror))
+    if os.fork():
+        return
+    os.setsid()
+    nowhere = os.open(os.devnull, os.O_RDWR)
+    for number in (0, 1, 2):
+        os.dup2(nowhere, number)
+    os.closerange(3, 256)
+    code = 1
+    try:
+        deliver(options, waiting)
+        code = 0
+    except Exception as error:  # nobody sees a traceback here
+        syslog.syslog(syslog.LOG_ERR, "stopped: %s: %s" % (type(error).__name__, error))
+    finally:
+        os._exit(code)
+
+
+def report(options):
+    """Reads what clamscan or clamdscan printed, from a nightly job for example."""
+    finds = []
+    for line in os.fdopen(0, encoding="utf-8", errors="surrogateescape"):
+        found = re.match(r"^(.*): (\S.*) FOUND$", line.rstrip("\r\n"))
+        if found:
+            finds.append({"file": found.group(1).encode("utf-8", "surrogateescape").decode("utf-8", "replace"), "virus": found.group(2)})
+    if not finds:
+        print("Nothing was found, so nobody was told.")
+        return
+    for line in send(options, finds):
+        note(line, line.startswith("not told"))
+
+
+def test(options):
+    words = WORDS.get(options.language[:2], WORDS["en"])
+    for line in send(options, [{"file": words["try"], "virus": "clamav-whatsapp %s" % VERSION, "at": int(time.time())}], ()):
+        print(line)
+
+
+def read_options(arguments):
+    parser = argparse.ArgumentParser(description="Tells you on WhatsApp when ClamAV finds something, through ArabyBot.",
+                                     epilog="Guide: https://arabybot.com/integrations/clamav?lang=en")
+    add = parser.add_argument
+    add("command", nargs="?", default="event", choices=("event", "report", "test"),
+        help="event: started by clamd (the default). report: reads the output of clamscan. test: sends one message now")
+    add("--key-file", default="/etc/clamav-whatsapp.key", metavar="FILE", help="holds your ArabyBot send key (default: %(default)s)")
+    add("--to", action="append", default=[], metavar="PHONE", help="with the country code; several with commas between them")
+    add("--template", default="", metavar="NAME", help="a template Meta approved, with three variables. Without it a plain text goes out")
+    add("--language", default="en", metavar="CODE", help="the template's language (default: en)")
+    add("--from", dest="sender", default="", metavar="PHONE", help="the number to send from, when your account has several")
+    add("--name", default=socket.gethostname(), help="the server's name in the message (default: its host name)")
+    add("--gather", type=float, default=15, metavar="SECONDS", help="how long to wait for more finds before a message goes (default: 15)")
+    add("--every", type=float, default=600, metavar="SECONDS", help="at most one message in this time (default: 600)")
+    add("--folder", default="/var/spool/clamav-whatsapp", help="where finds wait (default: %(default)s)")
+    add("--api", default=API, help=argparse.SUPPRESS)
+    add("--haste", type=float, default=1, help=argparse.SUPPRESS)
+    add("--version", action="version", version="clamav-whatsapp " + VERSION)
+
+    return parser.parse_args(arguments)
+
+
+def main(arguments):
+    options = read_options(arguments)
+    try:
+        {"event": event, "report": report, "test": test}[options.command](options)
+    except (Refused, NotNow) as error:
+        note(str(error), True)
+        return 2
+
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

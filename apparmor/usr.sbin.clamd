@@ -1,0 +1,19 @@
+# Ubuntu and Debian keep clamd in an AppArmor profile that forbids it to start any program, so VirusEvent does nothing there.
+# These lines go to the end of /etc/apparmor.d/local/usr.sbin.clamd. They let clamd start clamav-whatsapp and nothing else,
+# and give that program less than clamd has: its key, its folder and the network.
+/{,usr/}bin/{sh,dash,bash} Cx -> virusevent,
+
+profile virusevent {
+  #include <abstractions/base>
+  #include <abstractions/nameservice>
+  #include <abstractions/openssl>
+  #include <abstractions/python>
+  #include <abstractions/ssl_certs>
+
+  /{,usr/}bin/{sh,dash,bash} mr,
+  /usr/bin/python3* ix,
+  /usr/local/bin/clamav-whatsapp rix,
+  /etc/clamav-whatsapp.key r,
+  /var/spool/clamav-whatsapp/ r,
+  /var/spool/clamav-whatsapp/* rwk,
+}
