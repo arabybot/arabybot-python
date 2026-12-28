@@ -1,0 +1,24 @@
+14.5-RELEASE
+14.5-RELEASE
+14.5-RELEASE
+...........s
+----------------------------------------------------------------------
+Ran 12 tests in 1.879s
+
+OK (skipped=1)
+== beside periodic itself, with a real look at this machine
+python312-3.12.16_1
+audit 1
+FreeBSD-14.5
+base 1
+Filesystem      512-blocks    Used     Avail Capacity  Mounted on
+/dev/gpt/rootfs  416389968 6084056 376994720     2%    /
+devfs                    2       0         2     0%    /dev
+/dev/gpt/efiesp      65528    1297     64231     2%    /boot/efi
+
+Backing up pkg database:
+WhatsApp: 2010...567 was not told: curl: (7) Failed to connect to 127.0.0.1:9 after 0 ms: Could not connect to server  000 
+
+-- End of /usr/local/etc/periodic/daily output --
+/usr/local/etc/periodic/security/405.pkg-base-audit:218:		echo 'pkg-audit is enabled but pkg is not used'
+/usr/local/etc/periodic/security/410.pkg-audit:211:		echo 'pkg-audit is enabled but pkg is not used'
