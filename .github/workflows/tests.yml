@@ -1,0 +1,25 @@
+name: Reachability
+on:
+  push:
+    branches: [infra-bsdah15]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: vmactions/freebsd-vm@v1
+        with:
+          release: "15.2-zfs"
+          usesh: true
+          copyback: true
+          prepare: pkg install -y curl python3
+          run: |
+            sh b.sh > sum.txt 2>&1 || echo "left with an error" >> sum.txt
+      - name: Report
+        run: |
+          mkdir -p ../out && cp sum.txt ../out/ && cd ../out && echo "$GITHUB_SHA" > sha; git init -q -b infra-bsdah15-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-bsdah15-report
