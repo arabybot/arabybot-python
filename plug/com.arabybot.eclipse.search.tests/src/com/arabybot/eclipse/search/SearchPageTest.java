@@ -16,8 +16,11 @@ import org.eclipse.core.resources.IFile;
 import org.eclipse.core.resources.IFolder;
 import org.eclipse.core.resources.IProject;
 import org.eclipse.core.resources.ResourcesPlugin;
+import org.eclipse.core.runtime.NullProgressMonitor;
 import org.eclipse.core.runtime.Path;
 import org.eclipse.jface.text.TextSelection;
+import org.eclipse.search.internal.ui.text.FileSearchResult;
+import org.eclipse.search.internal.ui.text.ReplaceRefactoring;
 import org.eclipse.search.ui.ISearchQuery;
 import org.eclipse.search.ui.NewSearchUI;
 import org.eclipse.search.ui.text.AbstractTextSearchResult;
@@ -41,6 +44,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 /** Uses the page the way a person does: opens the dialog from the menu's command, types, ticks and presses Search. */
+@SuppressWarnings("restriction")
 class SearchPageTest {
 
     private static IProject shop;
@@ -148,6 +152,28 @@ class SearchPageTest {
             }
             expand(tree, item.getItems());
         }
+    }
+
+    /** What "Replace All..." in the menu of the results does. */
+    @Test
+    void replacesWhatWasFound() throws Exception {
+        write("web/note.txt", StandardCharsets.UTF_8, "الطلب ثم الطَّلَب ثم \\u0627\\u0644\\u0637\\u0644\\u0628\n");
+        assertEquals("{note.txt=3}", search(null, dialog -> {
+            type(dialog, 0, "الطلب");
+            type(dialog, 1, "note.txt");
+        }).toString());
+        ReplaceRefactoring replace = new ReplaceRefactoring((FileSearchResult) NewSearchUI.getQueries()[0].getSearchResult(), null);
+        replace.setReplaceString("الشحنة");
+        assertTrue(replace.checkAllConditions(new NullProgressMonitor()).isOK());
+        replace.createChange(new NullProgressMonitor()).perform(new NullProgressMonitor());
+        IFile note = shop.getFile("web/note.txt");
+        note.refreshLocal(0, null);
+        assertEquals("الشحنة ثم الشحنة ثم الشحنة\n", new String(note.getContents().readAllBytes(), StandardCharsets.UTF_8));
+        note.delete(true, null);
+        search(null, dialog -> {
+            type(dialog, 0, "الطلب");
+            type(dialog, 1, "*");
+        });
     }
 
     @Test
