@@ -1,0 +1,100 @@
+apache-libcloud    3.9.1
+dns-zone-check     1.1.0
+dnspython          2.9.2
+Traceback (most recent call last):
+  File "/home/runner/work/arabybot-python/arabybot-python/v/lib/python3.14/site-packages/libcloud/common/base.py", line 216, in parse_body
+    body = json.loads(self.body)
+  File "/usr/lib/python3.14/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/runner/work/arabybot-python/arabybot-python/test.py", line 16, in <module>
+    try: z=d.list_zones()[0]
+           ~~~~~~~~~~~~^^
+  File "/home/runner/work/arabybot-python/arabybot-python/v/lib/python3.14/site-packages/libcloud/dns/drivers/digitalocean.py", line 51, in list_zones
+    data = self._paginated_request("/v2/domains", "domains")
+  File "/home/runner/work/arabybot-python/arabybot-python/v/lib/python3.14/site-packages/libcloud/common/digitalocean.py", line 204, in _paginated_request
+    data = self.connection.request(url)
+  File "/home/runner/work/arabybot-python/arabybot-python/v/lib/python3.14/site-packages/libcloud/common/base.py", line 646, in request
+    return request_to_be_executed(
+        url=url, method=method, raw=raw, stream=stream, headers=headers, data=data
+    )
+  File "/home/runner/work/arabybot-python/arabybot-python/v/lib/python3.14/site-packages/libcloud/common/base.py", line 708, in _retryable_request
+    response = responseCls(**kwargs)
+  File "/home/runner/work/arabybot-python/arabybot-python/v/lib/python3.14/site-packages/libcloud/common/base.py", line 157, in __init__
+    code=self.status, message=self.parse_error(), headers=self.headers
+                              ~~~~~~~~~~~~~~~~^^
+  File "/home/runner/work/arabybot-python/arabybot-python/v/lib/python3.14/site-packages/libcloud/common/digitalocean.py", line 64, in parse_error
+    body = self.parse_body()
+  File "/home/runner/work/arabybot-python/arabybot-python/v/lib/python3.14/site-packages/libcloud/common/base.py", line 218, in parse_body
+    raise MalformedResponseError(
+        "Failed to parse JSON", body=self.body, driver=self.connection.driver
+    )
+libcloud.common.types.MalformedResponseError: <MalformedResponseException in <libcloud.dns.drivers.digitalocean.DigitalOceanDNSDriver object at 0x7fd5a39f16a0> 'Failed to parse JSON'>: '<html>\r\n<head><title>403 Forbidden</title></head>\r\n<body>\r\n<center><h1>403 Forbidden</h1></center>\r\n<hr><center>cloudflare</center>\r\n</body>\r\n</html>'
+20 mx2.example.net.
+pdnsutil 5.0.2
+libcloud 3.9.1 python 3.14.4
+===== cloudflare built-in export
+EXC TypeError '<' not supported between instances of 'str' and 'int'
+===== cloudflare dns_backup
+--- example.com before
++++ example.com now
+@@ -0,0 +1,15 @@
++*.dev.example.com.	300	IN	CNAME	example.com.
++_dmarc.example.com.	3600	IN	TXT	"v=DMARC1;p=reject;rua=mailto:d@example.com"
++_sip._tcp.example.com.	3600	IN	SRV	10 5 5060 sip.example.com.
++example.com.	300	IN	A	192.0.2.10
++example.com.	300	IN	AAAA	2001:db8::10
++example.com.	3600	IN	CAA	0 issue "letsencrypt.org"
++example.com.	3600	IN	MX	10 mx1.example.net.
++example.com.	3600	IN	MX	20 mx2.example.net.
++example.com.	3600	IN	TXT	"v=spf1 include:_spf.example.net ~all"
++note.example.com.	3600	IN	TXT	"He said \"hi\" \\ \217\133\216\177\216\173\216\168\216\167"
++quoted.example.com.	3600	IN	TXT	"already in quotes; yes"
++sel._domainkey.example.com.	3600	IN	TXT	"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AQx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Q" "x7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7IDAQAB"
++shop.example.com.	300	IN	CNAME	stores.example.net.
++sub.example.com.	3600	IN	NS	ns1.example.org.
++www.example.com.	300	IN	A	192.0.2.10
+[cloudflare-ours] named-checkzone exit 0: zone example.com/IN: _sip._tcp.example.com/SRV 'sip.example.com' has no address records (A or AAAA)
+zone example.com/IN: loaded serial 1
+OK
+[cloudflare-ours] dns-zone-check exit 1: ../out/cloudflare-ours.zone:4:6: warning: One name server is not enough: when it is down, the domain is down.
+../out/cloudflare-ours.zone:7:46: warning: sip.example.com is not in this zone.
+../out/cloudflare-ours.zone:16:41: error: The key in “p” is not complete. Copy it again, from its first to its last character.
+second run prints '' ['example.com.zone']
+OK  ('example.com', 'MX') ['10 mx1.example.net.', '20 mx2.example.net.']
+OK  ('_dmarc.example.com', 'TXT') ['"v=DMARC1;p=reject;rua=mailto:d@example.com"']
+OK  ('_sip._tcp.example.com', 'SRV') ['10 5 5060 sip.example.com.']
+OK  ('shop.example.com', 'CNAME') ['stores.example.net.']
+OK  ('example.com', 'CAA') ['0 issue "letsencrypt.org"']
+OK  ('quoted.example.com', 'TXT') ['"already in quotes; yes"']
+OK  ('sub.example.com', 'NS') ['ns1.example.org.']
+OK  ('*.dev.example.com', 'CNAME') ['example.com.']
+DKIM True 386
+note True He said "hi" \ مرحبا
+===== PowerDNS, a real server
+<Zone: domain=example.org., ttl=None, provider=PowerDNS ...>
+   _dmarc.example.org. TXT "v=DMARC1;p=reject" 300
+   example.org. MX 20 mx2.example.net. 300
+   example.org. SOA a.misconfigured.dns.server.invalid. hostmaster.example.org. 2026122805 10800 3600 604800 3600 3600
+   example.org. NS ns1.example.org. 3600
+   example.org. NS ns2.example.org. 3600
+   example.org. A 192.0.2.7 300
+built-in export: EXC ValueError You can only generate BIND out for master zones
+--- example.org before
++++ example.org now
+@@ -0,0 +1,5 @@
++_dmarc.example.org.	300	IN	TXT	"v=DMARC1;p=reject"
++example.org.	300	IN	A	192.0.2.7
++example.org.	300	IN	MX	20 mx2.example.net.
++example.org.	3600	IN	NS	ns1.example.org.
++example.org.	3600	IN	NS	ns2.example.org.
