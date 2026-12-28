@@ -1,0 +1,25 @@
+name: Test
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        include:
+          - { eclipse: '2022-12', java: 21, environment: JavaSE-17 }
+          - { eclipse: '2026-12', java: 25, environment: JavaSE-25 }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+          cache: maven
+      - run: sudo apt-get -qq update && sudo apt-get -qq install -y xvfb openbox imagemagick
+      - run: xvfb-run -a -s "-screen 0 1280x800x24" bash -c 'openbox & mvn -B -ntp verify -Declipse.release=${{ matrix.eclipse }} -Declipse.java=${{ matrix.environment }}'
