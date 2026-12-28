@@ -1,0 +1,29 @@
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+-rw-r--r-- 1 runner runner 176740 Dec 28 11:40 NotoKufiArabic.ttf
+-rw-r--r-- 1 runner runner 175792 Dec 28 11:40 NotoNaskhArabic.ttf
+-rw-r--r-- 1 runner runner 244072 Dec 28 11:40 NotoSansArabic.ttf
+found 0 vulnerabilities
+Chrome Headless Shell 161.0.8219.4 (playwright chromium-headless-shell v1260) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1260
+[
+ [
+  "NotoNaskhArabic.ttf",
+  911,
+  911,
+  "",
+  "lost: "
+ ],
+ [
+  "NotoSansArabic.ttf",
+  1006,
+  1004,
+  "",
+  "lost: "
+ ],
+ [
+  "NotoKufiArabic.ttf",
+  1154,
+  1154,
+  "",
+  "lost: "
+ ]
+]
