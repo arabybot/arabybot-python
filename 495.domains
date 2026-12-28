@@ -3,6 +3,10 @@
 # periodic(8) runs it every night from /usr/local/etc/periodic/daily. It uses the base system only: fetch, openssl and awk.
 # Copyright (c) 2026 ArabyHost (https://arabyhost.com). MIT licence. Guide: https://arabyhost.com/en/guides/freebsd-domain-expiry/
 
+PATH=/sbin:/bin:/usr/sbin:/usr/bin
+export PATH
+umask 022
+
 if [ -r /etc/defaults/periodic.conf ]; then
     . /etc/defaults/periodic.conf
     source_periodic_confs
@@ -17,13 +21,13 @@ fi
 : "${daily_domains_state:=/var/db/domains-periodic}"
 : "${daily_domains_registries:=https://data.iana.org/rdap/dns.json}"
 
-PATH=/sbin:/bin:/usr/sbin:/usr/bin
-export PATH
-umask 022
 now=$(date +%s)
-noon=$(date -j -u -f '%Y-%m-%d %H:%M:%S' "$(date -u +%Y-%m-%d) 12:00:00" +%s)
 soon=0
 failed=0
+
+# at_noon <2027-01-31>: seconds since 1970, so that two days can be compared without their hours
+at_noon() { date -j -u -f '%Y-%m-%d %H:%M:%S' "$1 12:00:00" +%s; }
+noon=$(at_noon "$(date -u +%Y-%m-%d)")
 
 line() { printf '  %-32s %s\n' "$1" "$2"; }
 
@@ -47,7 +51,7 @@ registries() {
 # told <name> <end, seconds since 1970> <limit> <what>
 told() {
     when=$(date -u -r "$2" +%Y-%m-%d)
-    days=$((($2 - noon) / 86400))
+    days=$((($(at_noon "$when") - noon) / 86400))
     if [ "$2" -lt "$now" ] && [ "$when" != "$(date -u +%Y-%m-%d)" ]; then
         line "$1" "$4 ended on $when"; soon=1
     elif [ "$when" = "$(date -u +%Y-%m-%d)" ]; then
@@ -74,7 +78,7 @@ domain() {
     if [ -z "$end" ]; then
         line "$1" "its registry does not publish the date"; failed=1; return
     fi
-    end=$(date -j -u -f '%Y-%m-%d %H:%M:%S' "$end 12:00:00" +%s) || { failed=1; return; }
+    end=$(at_noon "$end") || { failed=1; return; }
     told "$1" "$end" "$daily_domains_days" domain
 }
 
