@@ -1,0 +1,114 @@
+caddy running
+caferouter running
+homerouter running
+printer running
+website running
+dashboard running
+server running
+router ready, outside is eth1
+router ready, outside is eth1
+instance {'setup_required': True}
+setup answers ['email', 'personal_access_token', 'user_id']
+groups ['All']
+659aa14c70c7 e884d852b1f3 1bd30206624c
+Connected
+Connected
+Connected
+home-pc is 100.121.79.69
+
+== A: both behind a router, nothing opened
+by address: files at home
+by name: files at home
+Status: Connected ; Connection type: Relayed ; ICE candidate endpoints (Local/Remote): -/- ; Latency: 0s
+PING 100.121.79.69 (100.121.79.69): 56 data bytes
+64 bytes from 100.121.79.69: seq=0 ttl=64 time=1.256 ms
+64 bytes from 100.121.79.69: seq=1 ttl=64 time=1.320 ms
+64 bytes from 100.121.79.69: seq=2 ttl=64 time=1.298 ms
+64 bytes from 100.121.79.69: seq=3 ttl=64 time=1.241 ms
+64 bytes from 100.121.79.69: seq=4 ttl=64 time=1.269 ms
+
+--- 100.121.79.69 ping statistics ---
+5 packets transmitted, 5 packets received, 0% packet loss
+round-trip min/avg/max = 1.241/1.276/1.320 ms
+
+== B: how long is the gap when the cafe starts to block UDP
+
+answers 90 of 90, missing numbers []
+round-trip min/avg/max = 1.021/1.293/2.979 ms
+Status: Connected ; Connection type: Relayed ; ICE candidate endpoints (Local/Remote): -/- ; Latency: 0s
+page: files at home
+
+a minute after UDP is allowed again: Status: Connected ; Connection type: Relayed ; ICE candidate endpoints (Local/Remote): -/- ; Latency: 0s
+
+== C: only packets that look like WireGuard are dropped; NetBird started anew
+
+Disconnected
+Connected
+first page after 1.1 s: files at home
+Status: Connecting ; Connection type: - ; ICE candidate endpoints (Local/Remote): -/- ; Latency: 0s
+later: Status: Connected ; Connection type: Relayed ; ICE candidate endpoints (Local/Remote): -/- ; Latency: 0s | files at home
+Chain FORWARD (policy ACCEPT 1038 packets, 168K bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    7   476 DROP       udp  --  *      *       0.0.0.0/0            0.0.0.0/0            u32 "0x0>>0x16&0x3c@0x8=0x1000000:0x4000000"
+  660  133K ACCEPT     all  --  eth1   *       0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+    0     0 DROP       all  --  eth1   *       0.0.0.0/0            0.0.0.0/0
+
+
+== D: a printer without NetBird, reached through home-pc
+before: wget: download timed out
+{"address": "192.168.1.50/32", "description": "", "enabled": true, "groups": [{"id": "dcp1ni6enm6g00dq7qhg", "name": "Printer", "peers_count": 0, "resources_count": 1}], "id": "dcp1ni6enm6g00dq7qj0", "name": "printer", "type": "host"}
+{"enabled": true, "id": "dcp1ni6enm6g00dq7qkg", "masquerade": true, "metric": 9999, "peer": "dcp1lp6enm6g00dq7nr0", "peer_groups": null}
+{"description": "", "enabled": true, "id": "dcp1ni6enm6g00dq7qm0", "name": "Team to printer", "rules": [{"action": "accept", "bidirectional": false, "description": "", "destinations": [{"id": "dcp1ni6enm6g00dq7qhg", "name": "Printer", "peers_count": 0, "resources_count": 1}], "enabled": true, "id": 
+Available Networks:
+
+  - ID: printer
+    Network: 192.168.1.50/32
+    Status: Selected
+after: printer page
+
+== E: the website that lets only one address into its admin pages
+from the cafe / home page of the site
+from the cafe /wp-login.html wget: server returned error: HTTP/1.1 403 Forbidden
+from the cafe /wp-admin/ wget: server returned error: HTTP/1.1 403 Forbidden
+{"description": "Office exit", "domains": null, "enabled": true, "groups": ["dcp1lneenm6g00dq7nkg"], "id": "dcp1nkuenm6g00dq7qt0", "keep_route": false, "masquerade": true, "metric": 9999, "network": "0.0.0.0/0", "network_id": "office-exit", "network_type": "IPv4", "peer": "dcp1lp6enm6g00dq7oe0", "sk
+Available Networks:
+
+  - ID: office-exit
+    Network: 0.0.0.0/0, ::/0
+    Status: Not Selected
+
+  - ID: printer
+    Network: 192.168.1.50/32
+    Status: Selected
+Networks selected successfully.
+through the exit node / home page of the site
+through the exit node /wp-login.html login page
+through the exit node /wp-admin/ admin page
+Networks deselected successfully.
+switched off again wget: server returned error: HTTP/1.1 403 Forbidden
+AH00558: httpd: Could not reliably determine the server's fully qualified domain name, using 198.51.100.40. Set the 'ServerName' directive globally to suppress this message
+AH00558: httpd: Could not reliably determine the server's fully qualified domain name, using 198.51.100.40. Set the 'ServerName' directive globally to suppress this message
+[Mon Dec 28 08:16:16.918753 2026] [mpm_event:notice] [pid 1:tid 1] AH00489: Apache/2.4.72 (Unix) configured -- resuming normal operations
+[Mon Dec 28 08:16:16.919826 2026] [core:notice] [pid 1:tid 1] AH00094: Command line: 'httpd -D FOREGROUND'
+198.51.100.22 - - [28/Dec/2026:08:20:35 +0000] "GET / HTTP/1.1" 200 22
+198.51.100.22 200 /index.html
+[Mon Dec 28 08:20:35.150954 2026] [authz_core:error] [pid 8:tid 17] [client 198.51.100.22:55418] AH01630: client denied by server configuration: /usr/local/apache2/htdocs/wp-login.html
+198.51.100.22 - - [28/Dec/2026:08:20:35 +0000] "GET /wp-login.html HTTP/1.1" 403 239
+198.51.100.22 403 /wp-login.html
+[Mon Dec 28 08:20:35.204420 2026] [authz_core:error] [pid 9:tid 13] [client 198.51.100.22:55432] AH01630: client denied by server configuration: /usr/local/apache2/htdocs/wp-admin/
+198.51.100.22 - - [28/Dec/2026:08:20:35 +0000] "GET /wp-admin/ HTTP/1.1" 403 239
+198.51.100.22 403 /wp-admin/
+198.51.100.30 - - [28/Dec/2026:08:20:53 +0000] "GET / HTTP/1.1" 200 22
+198.51.100.30 200 /index.html
+198.51.100.30 - - [28/Dec/2026:08:20:53 +0000] "GET /wp-login.html HTTP/1.1" 200 11
+198.51.100.30 200 /wp-login.html
+198.51.100.30 - - [28/Dec/2026:08:20:53 +0000] "GET /wp-admin/ HTTP/1.1" 200 11
+198.51.100.30 200 /wp-admin/index.html
+[Mon Dec 28 08:20:58.906719 2026] [authz_core:error] [pid 11:tid 49] [client 198.51.100.22:53654] AH01630: client denied by server configuration: /usr/local/apache2/htdocs/wp-admin/
+198.51.100.22 - - [28/Dec/2026:08:20:58 +0000] "GET /wp-admin/ HTTP/1.1" 403 239
+198.51.100.22 403 /wp-admin/
+
+== F: what the dashboard API calls exit nodes today
+/api/exit-nodes []
+/api/routes [{"description": "Office exit", "domains": null, "enabled": true, "groups": ["dcp1lneenm6g00dq7nkg"], "id": "dcp1nkuenm6g00dq7qt0", "keep_route": false, "masquerade": true, "metric": 9999, "network": "0.0.0.0/0", "network_id": "office-exit", "network_type": "IPv4", "peer": "dcp1lp6enm6g00dq7oe0", "s
+[{"description": "This is a default rule that allows connections between all the resources", "enabled": true, "id": "dcp1lneenm6g00dq7nig", "name": "Default", "rules": [{"action": "accept", "bidirectional": true, "description": "This is a default rule that allows connections between all the resources", "destinations": [{"id": "dcp1lneenm6g00dq7ni0", "name": "All", "peers_count": 3, "resources_count": 0}], "enabled": true, "id": "dcp1lneenm6g00dq7nig", "name": "Default", "protocol": "all", "sources": [{"id": "dcp1lneenm6g00dq7ni0", "name": "All", "peers_count": 3, "resources_count": 0}]}], "source_posture_checks": null}, {"description": "", "enabled": true, "id": "dcp1ni6enm6g00dq7qm0", "name": "Team to printer", "rules": [{"action": "accept", "bidirectional": false, "description": "", "destinations": [{"id": "dcp1ni6enm6g00dq7qhg", "name": "Printer", "peers_count": 0, "resources_count": 1}], "enabled": true, "id": "dcp1ni6enm6g00dq7qm0", "name": "Team to printer", "ports": ["80"], "protocol": "tcp", "sources": [{"id": "dcp1lneenm6g00dq7nkg", "name": "Team", "peers_count": 2, "resources_count": 0}]}], "source_posture_checks": null}]
