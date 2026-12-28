@@ -1,0 +1,54 @@
+JAVA_HOME_11_X64=/usr/lib/jvm/temurin-11-jdk-amd64
+JAVA_HOME_25_X64=/usr/lib/jvm/temurin-25-jdk-amd64
+JAVA_HOME=/usr/lib/jvm/temurin-25-jdk-amd64
+JAVA_HOME_21_X64=/usr/lib/jvm/temurin-21-jdk-amd64
+JAVA_HOME_17_X64=/usr/lib/jvm/temurin-17-jdk-amd64
+Gradle 8.14.3
+Launcher JVM:  17.0.21.1 (Eclipse Adoptium 17.0.21.1+2)
+Daemon JVM:    /usr/lib/jvm/temurin-17-jdk-amd64 (no JDK specified, using current Java home)
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :compileJava
+> Task :pluginDescriptors
+> Task :processResources
+> Task :classes
+> Task :jar
+> Task :javadoc
+> Task :javadocJar
+> Task :sourcesJar
+> Task :assemble
+> Task :compileFunctionalTestJava
+> Task :processFunctionalTestResources NO-SOURCE
+> Task :functionalTestClasses
+> Task :pluginUnderTestMetadata
+
+> Task :functionalTest
+
+CpanelDeployTest > saysWhatWentWrong(String) > [1] 7.6.4 PASSED
+
+CpanelDeployTest > saysWhatWentWrong(String) > [2] 8.14.3 PASSED
+
+CpanelDeployTest > saysWhatWentWrong(String) > [3] 9.2.1 PASSED
+
+CpanelDeployTest > publishesEverythingTwiceWithTheConfigurationCache(String) > [1] 7.6.4 PASSED
+
+CpanelDeployTest > publishesEverythingTwiceWithTheConfigurationCache(String) > [2] 8.14.3 PASSED
+
+CpanelDeployTest > publishesEverythingTwiceWithTheConfigurationCache(String) > [3] 9.2.1 PASSED
+
+> Task :compileTestJava NO-SOURCE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test NO-SOURCE
+> Task :validatePlugins
+> Task :check
+> Task :build
+
+BUILD SUCCESSFUL in 56s
+11 actionable tasks: 11 executed
+total 144
+drwxr-xr-x  2 runner runner   4096 Dec 28 08:10 .
+drwxr-xr-x 12 runner runner   4096 Dec 28 08:10 ..
+-rw-r--r--  1 runner runner 104363 Dec 28 08:10 cpanel-deploy-gradle-plugin-1.0.0-javadoc.jar
+-rw-r--r--  1 runner runner  10660 Dec 28 08:10 cpanel-deploy-gradle-plugin-1.0.0-sources.jar
+-rw-r--r--  1 runner runner  20134 Dec 28 08:10 cpanel-deploy-gradle-plugin-1.0.0.jar
