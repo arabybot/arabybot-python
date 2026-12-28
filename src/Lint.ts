@@ -58,11 +58,11 @@ const COUNT: { [name: string]: [number, number] } = {
     acceptpathinfo: [1, 1], adddefaultcharset: [1, 1], addcharset: [2, MANY], addencoding: [2, MANY], addhandler: [2, MANY], addlanguage: [2, MANY],
     addoutputfilter: [2, MANY], addoutputfilterbytype: [2, MANY], addtype: [2, MANY], authname: [1, 1], authtype: [1, 1], authuserfile: [1, 1], authgroupfile: [1, 1],
     directoryindex: [0, MANY], directoryslash: [1, MANY], errordocument: [2, 2], expiresactive: [1, MANY], expiresbytype: [2, 2], expiresdefault: [1, 1],
-    fallbackresource: [1, 2], fileetag: [0, MANY], forcetype: [1, 1], limitrequestbody: [1, 1], options: [0, MANY], php_flag: [2, 2], php_value: [2, 2],
-    redirect: [1, 3], redirectmatch: [1, 3], redirectpermanent: [2, 2], redirecttemp: [2, 2], removehandler: [1, MANY], removetype: [1, MANY], removeencoding: [1, MANY],
+    fallbackresource: [1, 1], fileetag: [0, MANY], forcetype: [1, 1], limitrequestbody: [1, 1], options: [0, MANY], php_flag: [2, 2], php_value: [2, 2],
+    redirect: [1, 3], redirectmatch: [2, 3], redirectpermanent: [2, 2], redirecttemp: [2, 2], removehandler: [1, MANY], removetype: [1, MANY], removeencoding: [1, MANY],
     rewritebase: [1, 1], rewriteengine: [1, MANY], satisfy: [1, 1], serversignature: [1, 1], sethandler: [1, 2], setoutputfilter: [1, 1], setenv: [1, 2],
     setenvif: [3, MANY], setenvifnocase: [3, MANY], browsermatch: [2, MANY], browsermatchnocase: [2, MANY], setenvifexpr: [2, MANY], unsetenv: [1, MANY], passenv: [1, MANY],
-    indexignore: [1, MANY], indexoptions: [1, MANY], indexorderdefault: [2, 2], headername: [1, 1], readmename: [1, 1], defaultlanguage: [1, 1],
+    indexignore: [1, MANY], indexoptions: [1, MANY], adddescription: [2, MANY], rewriteoptions: [1, MANY], indexorderdefault: [2, 2], headername: [1, 1], readmename: [1, 1], defaultlanguage: [1, 1],
     sslrequiressl: [0, 0], indexignorereset: [1, 1], allow: [2, MANY], deny: [2, MANY], order: [1, 1], require: [1, MANY],
     files: [1, 2], filesmatch: [1, 1], if: [1, 1], elseif: [1, 1], else: [0, 0], ifmodule: [1, 1], ifdefine: [1, 1], iffile: [1, 1], ifversion: [1, 2], limit: [1, MANY], limitexcept: [1, MANY],
     requireall: [0, 0], requireany: [0, 0], requirenone: [0, 0],
@@ -74,18 +74,22 @@ const VALUES: { [name: string]: RegExp } = {
 const ETAG = /^[+-]?(all|none|inode|mtime|size|digest)$/i;
 const CODES = /^(1(0[0-3])|2(0[0-8]|26)|3(0[0-8])|4(0\d|1\d|2[1-689]|31|51)|5(0[0-8]|1[01]))$/;
 const OPTIONS = /^(all|none|indexes|includes|includesnoexec|followsymlinks|symlinksifownermatch|execcgi|multiviews)$/i;
-const PROVIDERS = /^(all|env|method|expr|local|ip|host|forward-dns|user|group|valid-user|valid-group|file-owner|file-group|ldap-[a-z-]+|dbm-[a-z-]+|dbd-[a-z-]+|ssl|ssl-verify-client)$/i;
+const PROVIDERS = /^(all|env|method|expr|local|ip|host|forward-dns|user|group|valid-user|valid-group|file-owner|file-group|ldap-[a-z-]+|dbm-[a-z-]+|dbd-[a-z-]+|ssl|ssl-verify-client)$/;
 const FLAGS = /^(b|backrefescaping|bctls|bne|backrefnoplus|bnp|c|chain|co|cookie|dpi|discardpath|e|env|end|f|forbidden|g|gone|h|handler|l|last|n|next|nc|nocase|ne|noescape|ns|nosubreq|p|proxy|pt|passthrough|qsa|qsappend|qsd|qsdiscard|qsl|qslast|r|redirect|s|skip|t|type|unsafeallow3f|unsafeprefixstat|unsafeprefixstatus|unc)$/i;
 const CONDITION_FLAGS = /^(nc|nocase|or|ornext|nv|novary)$/i;
 const HEADER_ACTIONS: { [action: string]: [number, number] } = {
     set: [2, 3], setifempty: [2, 3], append: [2, 3], add: [2, 3], merge: [2, 3], unset: [1, 2], echo: [1, 2], edit: [3, 4], "edit*": [3, 4], note: [2, 3],
 };
+const REWRITE_OPTIONS = /^(inherit(before|down|downbefore)?|ignoreinherit|allownoslash|allowanyuri|mergebase|ignorecontextinfo|legacyprefixdocroot|legacycookiedomain|unsafeprefixstat|unsafeallow3f|longurloptimization|maxredirects=\d+)$/i;
+const INDEX_OPTIONS = /^([+-]?(none|fancyindexing|foldersfirst|htmltable|iconsarelinks|ignorecase|ignoreclient|scanhtmltitles|showforbidden|suppress(columnsorting|description|htmlpreamble|icon|lastmodified|rules|size)|trackmodified|versionsort|xhtml|useolddateformat|addaltclass|iconheight|iconwidth|namewidth|descriptionwidth)|\+?(iconheight|iconwidth)=\d+|\+?(namewidth|descriptionwidth)=(\d+|\*)|(charset|type)=.+)$/i;
+const FILTERS = /^(deflate|inflate|includes(noexec)?|brotli_compress|substitute|rate_limit|reflector|sed|buffer|xml2enc|proxy-html|content_length|charset|php|chunk)$/i;
 const CURLY = /[\u201c\u201d\u201e\u2018\u2019\u00ab\u00bb]/;
 
 export class Lint {
     public findings: Finding[] = [];
     public entries: Entry[] = [];
     private open: { token: Token, name: string, args: Arg[] }[] = [];
+    private afterIf: boolean[] = [];        // for each depth: does an <Else> have its <If> here?
     private engine?: Token;
     private firstRule?: Token;
     private conditions = 0;
@@ -97,6 +101,8 @@ export class Lint {
     private visitors = "";      // the search engines a condition of the next rule looks for
 
     private Say(level: Level, code: string, at: Token, ...words: string[]) {
+        // a part for another version of Apache, or for a server started with a certain switch: this one skips it
+        if (level == "error" && this.open.some(s => /^if(version|define)$/i.test(s.name))) level = "warning";
         this.findings.push({level, code, line: at.line, words});
     }
 
@@ -113,16 +119,20 @@ export class Lint {
 
     public Open(t: Token, name: string, args: Arg[]) {
         this.entries.push({line: t.line, name: "<" + name, args: args.map(a => a.text), depth: this.open.length, section: true});
+        if (/^else(if)?$/i.test(name) && !this.afterIf[this.open.length]) this.Say("error", "elseAlone", t, "<" + name + ">");
         this.open.push({token: t, name, args});
+        this.afterIf[this.open.length] = false;
         const known = names.get(name.toLowerCase());
         if (!known || !known.section) return this.Unknown(t, "<" + name, true);
         if (!known.here) return this.Say("error", "notHere", t, "<" + known.name + ">");
-        // the last word of the line has to end in >
+        // the last word of the line has to end in >, and Apache does not look at what comes after it
+        const comment = args[args.length - 1];
+        if (comment && comment.kind == "comment" && args.length > 1 && args[args.length - 2].text.endsWith(">")) {
+            this.Say("note", "comment", t, comment.text);
+            args.pop();
+        }
         const last = args[args.length - 1];
         if (!last || last.kind == "comment" || !last.text.endsWith(">") || last.kind == "quoted") {
-            if (last && last.kind == "comment" && args.length > 1 && args[args.length - 2].text.endsWith(">")) {
-                return this.Say("error", "comment", t, last.text);
-            }
             return this.Say("error", "noBracket", t, "<" + known.name);
         }
         last.text = last.text.slice(0, -1);
@@ -134,12 +144,10 @@ export class Lint {
     }
 
     public Close(t: Token, args: Arg[]) {
-        this.open.pop();
-        const last = args[args.length - 1];
-        if (!last) this.Say("error", "noBracket", t, t.val);
-        else if (args[0].text != ">" ? !last.text.endsWith(">") : args.length > 1) {
-            this.Say("error", "afterTag", t, t.val + ">", args.slice(1).map(a => a.text).join(" "));
-        }
+        const {name} = this.open.pop()!;
+        this.afterIf[this.open.length] = /^(else)?if$/i.test(name);
+        if (!args.length || !args[0].text.startsWith(">") && args.every(a => !a.text.includes(">"))) this.Say("error", "noBracket", t, t.val);
+        else if (args.length > 1 || args[0].text != ">" || args[0].token.col != t.col + t.val.length) this.Say("error", "afterTag", t, t.val + ">");
     }
 
     public Unclosed() {
@@ -206,7 +214,7 @@ export class Lint {
             if (d < distance) [best, distance] = [(section ? "<" : "") + known.name, d];
         }
         const inside = this.open.slice(0, section ? -1 : undefined).some(s => /^ifmodule$/i.test(s.name));
-        this.Say(inside && !best ? "warning" : "error", best ? "typo" : "unknown", t, name, best);
+        this.Say(inside && !best && name != "<" ? "warning" : "error", best ? "typo" : "unknown", t, name, best);
     }
 
     private Count(t: Token, shown: string, key: string, args: Arg[]): boolean {
@@ -247,14 +255,18 @@ export class Lint {
             this.Say("error", spaced ? "flagSpace" : "flagBrackets", t, spaced ? text + " " + more!.text : text);
             return undefined;
         }
-        const flags = text.slice(1, -1).split(",").map(f => f.trim()).filter(Boolean);
+        const flags = text.slice(1, -1).split(",").map(f => f.trim());
         for (const flag of flags) {
             const [name, value] = flag.split("=");
+            if (!name) {
+                this.Say("error", "flagEmpty", t, text);
+                return undefined;
+            }
             if (!allowed.test(name)) {
                 this.Say("error", "flag", t, name);
                 return undefined;
             }
-            if (/^(r|redirect)$/i.test(name) && value !== undefined && !/^(permanent|temp|seeother|[1-5]\d\d)$/.test(value)) {
+            if (/^(r|redirect)$/i.test(name) && value && !/^(permanent|temp|seeother|[1-5]\d\d)$/.test(value)) {
                 this.Say("error", "status", t, value);
                 return undefined;
             }
@@ -316,6 +328,13 @@ export class Lint {
             const value = rest.slice(count[0] - 1).map(a => a.text).join(" ");
             return this.Say("error", "needsQuotes", t, name + " " + action, String(count[0] + 1), "\"" + value + "\"");
         }
+        if (/^edit/.test(action)) this.Pattern(rest[1]);
+        else if (rest[1] && action != "echo" && !/^expr=/i.test(rest[1].text)) {
+            // %t, %D, %{NAME}e and a few more stand for something, a plain % is written %%
+            for (const [all, , letter] of rest[1].text.matchAll(/%(\{[^}]*\})?([^])?/g)) {
+                if (letter !== undefined && !/[%tDlibes]/.test(letter)) return this.Say("error", "percent", t, rest[1].text, all);
+            }
+        }
         if (extra && /^expr=/i.test(last.text)) this.Expression(new Arg("quoted", last.text.slice(5), last.token));
     }
 
@@ -329,11 +348,25 @@ export class Lint {
                 if (/^[\u2010-\u2015\u2212]/.test(word)) return this.Say("error", "dash", t, arg.text, "-" + word.slice(1));
                 if (!OPTIONS.test(word)) return this.Say("error", "option", t, arg.text);
             }
+            const whole = args.find(a => /^[+-](all|none)$/i.test(a.text));
+            if (whole) return this.Say("error", "optionWhole", t, whole.text);
             if (signs && signs < args.length) return this.Say("error", "optionSigns", t, args.map(a => a.text).join(" "));
             if (args.some(a => /^\+?indexes$/i.test(a.text))) this.Say("note", "listing", t);
         },
         rewriteengine(t, args) {
             if (/^on$/i.test(args[0].text)) this.engine = t;
+        },
+        rewriteoptions(t, args) {
+            const bad = args.find(a => !REWRITE_OPTIONS.test(a.text));
+            if (bad) this.Say("error", "value", t, "RewriteOptions", bad.text);
+        },
+        indexoptions(t, args) {
+            const bad = args.find(a => !INDEX_OPTIONS.test(a.text));
+            if (bad) this.Say("error", "value", t, "IndexOptions", bad.text);
+        },
+        addoutputfilterbytype(t, args) {
+            const bad = args[0].text.split(";").find(name => !FILTERS.test(name));
+            if (bad) this.Say("error", "value", t, "AddOutputFilterByType", bad);
         },
         rewritebase(t, args) {
             if (args[0].text[0] != "/") this.Say("error", "baseSlash", t, args[0].text);
@@ -353,15 +386,19 @@ export class Lint {
                 if (!around || /^requireany$/i.test(around.name)) return this.Say("error", "requireNot", t);
                 if (!list.length) return this.Say("error", "tooFew", t, "Require", "2");
             }
-            const provider = list[0].text.toLowerCase();
+            const provider = list[0].text;
             if (!PROVIDERS.test(provider)) return this.Say("error", "provider", t, list[0].text);
-            if (provider == "all" && !(list[1] && /^(granted|denied)$/i.test(list[1].text))) return this.Say("error", "requireAll", t);
+            if (provider == "all" && !(list.length == 2 && /^(granted|denied)$/i.test(list[1].text))) return this.Say("error", "requireAll", t);
             if (provider == "ip") {
                 if (list.length < 2) return this.Say("error", "tooFew", t, "Require ip", "2");
                 const bad = list.slice(1).find(a => !IsAddress(a.text));
                 if (bad) return this.Say("error", "address", t, bad.text);
             }
-            if (provider == "expr") return this.Expression(new Arg("quoted", list.slice(1).map(a => a.text).join(" "), t));
+            if (provider == "expr") {
+                // here the line is taken as it stands, and one pair of quotes around all of it is allowed
+                const text = list.length == 2 ? list[1].text : list.slice(1).map(a => a.token.val).join(" ");
+                return this.Expression(new Arg("quoted", text, t));
+            }
             if (/^(user|group|valid-user)$/.test(provider)) this.needsLogin = this.needsLogin || t;
         },
         authtype() {
@@ -452,6 +489,9 @@ export class Lint {
 function AllowOrDeny(this: Lint, t: Token, args: Arg[]) {
     this.Old(t);
     if (!/^from$/i.test(args[0].text)) this.Error("from", t, t.val, args[0].text);
+    for (const {text} of args.slice(1)) {
+        if (/^\d[\d.]*(\/.*)?$/.test(text) && !IsAddress(text)) return this.Error("address", t, text);
+    }
 }
 
 function Redirect(this: Lint, t: Token, args: Arg[], match: boolean, fixed = false) {
