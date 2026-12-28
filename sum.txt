@@ -1,0 +1,180 @@
+1 bash sudo apt install bacula-director bacula-director-sqlite3 bacula-sd bacula-consol
+2 bash sudo apt install bacula-fd
+3 bash sudo install -d -o bacula -g tape -m 750 /srv/bacula
+4 bash sudo sed -i '/Use a fully qualified name/s/localhost/backup.example.com/' /etc/b
+5 bash sudo sed -i 's/web1.example.com-dir/backup.example.com-dir/; s/^\( *FDAddress\).
+6 bash #!/bin/sh
+7 - Client {
+8 bash echo '@/etc/bacula/conf.d/web1.conf' | sudo tee -a /etc/bacula/bacula-dir.conf
+9 - run job=web1 level=Full yes
+10 - restore client=web1-fd fileset=web1-files restoreclient=web1-fd where=/restore s
+11 bash sudo diff -r /var/www /restore/var/www
+12 - restore client=web1-fd restoreclient=web1-fd where=/ file="/var/www/site/index.h
+13 bash cd /etc/bacula
+14 -   PKI Signatures = yes
+15 bash sudo mkdir -p /restore
+sha256:ddae487b22f96f8830b8f84b7952374806bcd0a20a78e7ad4e6224e33ea0d3b9
+running
+backup.example.com
+inactive
+ERROR 2002 (HY000): Can't connect to local server through socket '/run/mysqld/mysqld.sock' (2)
+--- block 01 on backup
+0 added, 0 removed; done.
+Running hooks in /etc/ca-certificates/update.d...
+done.
+--- block 02 on web1
+invoke-rc.d: policy-rc.d denied execution of start.
+Created symlink '/etc/systemd/system/multi-user.target.wants/bacula-fd.service' → '/usr/lib/systemd/system/bacula-fd.service'.
+/usr/sbin/policy-rc.d returned 101, not running 'start bacula-fd.service'
+inactive
+inactive
+inactive
+/etc/bacula/bacula-dir.conf:46:#   By default, this job will back up to disk in /nonexistent/path/to/file/archive/dir
+/etc/bacula/bacula-dir.conf:99:  Where = /nonexistent/path/to/file/archive/dir/bacula-restores
+/etc/bacula/bacula-dir.conf:133:    File = /nonexistent/path/to/file/archive/dir
+/etc/bacula/bacula-sd.conf:70:  Archive Device = /nonexistent/path/to/file/archive/dir
+/etc/bacula/bacula-sd.conf:82:  Archive Device = /nonexistent/path/to/file/archive/dir
+/etc/bacula/bacula-sd.conf:104:  Archive Device = /nonexistent/path/to/file/archive/dir
+/etc/bacula/bacula-sd.conf:116:  Archive Device = /nonexistent/path/to/file/archive/dir
+201-# Do not use "localhost" here
+202:  Address = localhost                # N.B. Use a fully qualified name here
+203-  SDPort = 9103
+--
+215-# Do not use "localhost" here
+216:  Address = localhost                # N.B. Use a fully qualified name here
+217-  SDPort = 9103
+--
+228-#  Do not use "localhost" here
+229:#  Address = localhost               # N.B. Use a fully qualified name here
+230-#  SDPort = 9103
+--- block 03 on backup
+--- block 04 on backup
+202:  Address = backup.example.com                # N.B. Use a fully qualified name here
+216:  Address = backup.example.com                # N.B. Use a fully qualified name here
+229:#  Address = backup.example.com               # N.B. Use a fully qualified name here
+5:#   on the "Archive Device" directive in the Device
+23:  SDAddress = 0.0.0.0
+70:  Archive Device = /srv/bacula
+82:  Archive Device = /srv/bacula
+104:  Archive Device = /srv/bacula
+116:  Archive Device = /srv/bacula
+142:#  Archive Device = /dev/nst0
+153:#  #        corresponds to the Archive Device
+173:#  Archive Device = /dev/nst1
+191:#  Archive Device = /dev/nst0
+212:#  Archive Device = /dev/nst0
+226:#  #        corresponds to the Archive Device
+242:#  Archive Device = /dev/nst0
+256:#  #        corresponds to the Archive Device
+273:#  Archive Device = /dev/rmt/1mnb
+287:#  #        corresponds to the Archive Device
+305:#  Archive Device = /dev/nsa1
+319:#  #        corresponds to the Archive Device
+--- before step 3
+--- block 05 on web1
+  Password = "***"
+--- block 08 on backup
+@/etc/bacula/conf.d/web1.conf
+active
+active
+--- block 09 console
+28-Dec 18:36 backup.example.com-dir JobId 1: Connected to Storage "File1" at backup.example.com:9103 with TLS
+28-Dec 18:36 backup.example.com-dir JobId 1: Connected to Client "web1-fd" at web1.example.com:9102 with TLS
+28-Dec 18:36 web1.example.com-fd JobId 1: Connected to Storage at backup.example.com:9103 with TLS
+28-Dec 18:36 web1.example.com-fd JobId 1: ClientRunBeforeJob: mariadb-dump: Got error: 2002: "Can't connect to local server through socket '/run/mysqld/mysqld.sock' (2)" when trying to connect
+28-Dec 18:36 web1.example.com-fd JobId 1: Error: Runscript: ClientRunBeforeJob returned non-zero status=2. ERR=Child exited with code 2
+28-Dec 18:36 backup.example.com-dir JobId 1: Fatal error: [DE0031] Bad response to ClientRunBeforeJob command: wanted 2000 OK RunBefore
+28-Dec 18:36 backup.example.com-dir JobId 1: Fatal error: Client "web1-fd" RunScript failed.
+28-Dec 18:36 backup.example.com-dir JobId 1: Error: Bacula backup.example.com-dir 15.0.3 (25Mar25):
+  FD Files Written:       0
+  Encryption:             no
+  Non-fatal FD errors:    2
+  SD Errors:              0
+  FD termination status:  Error
+  Termination:            *** Backup Error ***
+--- block 10 console
+--- block 11 on web1
+diff: /restore/var/www: No such file or directory
+diff: /restore/var/www: No such file or directory
+ls: cannot access '/restore/var/backups/db': No such file or directory
+grep: /restore/var/backups/db/all.sql: No such file or directory
+--- block 12 console
+spoiled
+www-data 644
+--- block 13 on web1
+.+..........+.....+......+.......+.....+...+....+...............+...........+....+..++++++++++++++++++++++++++++++++++++++++++*......+.....++++++++++++++++++++++++++++++++++++++++++*...................+...+..+.............+......+......+...+.....+...+...+..........+......+.....+...+.............+....................+...+.+......+...+........................+.....+...+.......+..................+..+......+.......+........+....+.....+...+.......+......+............+..............+..........+......+........+.+......+.........+......+..+.+.....+.+...+..................+...............+.....+....+...........+....+........+.+..+.........+.........+.+........+...............+.......+...+..+...................+.........+++++
+....+.........................+......+......+.....+.......+..+.+..+.+............+...+......+...+.....+......++++++++++++++++++++++++++++++++++++++++++*...+.+......+...+...........+.+..+...+....+..................+..+.+........+....+......+.........+..++++++++++++++++++++++++++++++++++++++++++*.+........+...+....+........+...+......+.+..+............+.............+......+..+.............+..............+......+.+.....+......+....+...+........+..........+.........+...+.....+.............+...+.........+..+.+...+...........+......+.......+..+.........+.+.....+....+..............+..................+...+.........+.......+...+...+..+......+.......+..+......+.+......+..+...+..................+......+.+...+...........+......+...+.........+..........+..+....+......+........+...+....+....................+....+..+.......+............+........+......+.......+..+.......+...+...+........+.......+...+...........+++++
+-----
+...+...+....+.....++++++++++++++++++++++++++++++++++++++++++*.....+.....+...+......+.+..++++++++++++++++++++++++++++++++++++++++++*....+...+..+......+.+......+........+.......+..+...+.......+........+...+++++
+...........+...+..+......+.........+.+..+...+.+.....+..........+.....................+...+.........+..+....+.....+.+...+......++++++++++++++++++++++++++++++++++++++++++*.........+...+..+.......+........+...+....+........+.......+..+...+.+..............+............+...+................+...........+...+...+.......+.....++++++++++++++++++++++++++++++++++++++++++*....+.+.....+.........+....+..+...+....+........+.........................+.....+....+........+.+..............+.......+..............+.+...+...........+.........+.......+........+...+...+..........+...........+..........+........+............+.+..+......+....+........+...+................+.........+............+...+.....+.+.....+.+..+.+...........+.............+.....+...+..........+.....+............+.+..+++++
+-----
+total 36
+-rw-r----- 1 root bacula 1117 Dec 28 18:36 bacula-fd.conf
+-rw------- 1 root root    500 Dec 28 18:36 common_default_passwords
+-rw-r--r-- 1 root root   1452 Dec 28 18:36 master.cert
+-rw------- 1 root root   2484 Dec 28 18:36 master.key
+-rw------- 1 root root   3936 Dec 28 18:36 master.pem
+drwxr-xr-x 2 root root   4096 Dec 28 18:36 scripts
+-rw-r--r-- 1 root root   1456 Dec 28 18:36 web1.cert
+-rw------- 1 root root   2484 Dec 28 18:36 web1.key
+-rw------- 1 root root   3940 Dec 28 18:36 web1.pem
+active
+28-Dec 18:36 backup.example.com-dir JobId 2: Connected to Storage "File1" at backup.example.com:9103 with TLS
+28-Dec 18:36 backup.example.com-dir JobId 2: Connected to Client "web1-fd" at web1.example.com:9102 with TLS
+28-Dec 18:36 web1.example.com-fd JobId 2: Connected to Storage at backup.example.com:9103 with TLS
+28-Dec 18:36 web1.example.com-fd JobId 2: ClientRunBeforeJob: mariadb-dump: Got error: 2002: "Can't connect to local server through socket '/run/mysqld/mysqld.sock' (2)" when trying to connect
+28-Dec 18:36 web1.example.com-fd JobId 2: Error: Runscript: ClientRunBeforeJob returned non-zero status=2. ERR=Child exited with code 2
+28-Dec 18:36 backup.example.com-dir JobId 2: Fatal error: [DE0031] Bad response to ClientRunBeforeJob command: wanted 2000 OK RunBefore
+28-Dec 18:36 backup.example.com-dir JobId 2: Fatal error: Client "web1-fd" RunScript failed.
+28-Dec 18:36 backup.example.com-dir JobId 2: Error: Bacula backup.example.com-dir 15.0.3 (25Mar25):
+  FD Files Written:       0
+  Encryption:             yes
+  Non-fatal FD errors:    2
+  SD Errors:              0
+  FD termination status:  Error
+  Termination:            *** Backup Error ***
+total 0
+grep: *: No such file or directory
+diff: /r2/var/www: No such file or directory
+--- block 15 (needs the key? volumes hold one plain and one encrypted full)
+--- block 15 on backup
+bextract: ERROR TERMINATION at parse_bsr.c:118
+Cannot open bootstrap file /var/lib/bacula/web1.bsr: No such file or directory
+28-Dec 18:36 bextract: ERROR TERMINATION at parse_bsr.c:118
+Cannot open bootstrap file /var/lib/bacula/web1.bsr: No such file or directory
+/restore:
+total 0
+--- pool full: raise Maximum Volumes, restart, update
+| PoolId | Name | NumVols | MaxVols | UseOnce | UseCatalog | AcceptAnyVolume | VolRetention | CacheRetention | VolUseDuration | MaxVolJobs | MaxVolFiles | MaxVolBytes | MaxPoolBytes | AutoPrune | Recycle | ActionOnPurge | PoolType | LabelType | LabelFormat | Enabled | ScratchPoolId | RecyclePoolId | NextPoolId | MigrationHighBytes | MigrationLowBytes | MigrationTime |
+Pool DB record updated from resource.
+New Volume status is: Used
+     1  Full           0         0   Error    28-Dec-26 18:36 web1
+     2  Full           0         0   Error    28-Dec-26 18:36 web1
+     3  Full           0         0   Error    28-Dec-26 18:36 web1
+| 4      | web1 | 1       | 5       | 0       | 1          | 0               | 7776000      | 0              | 604800         | 1          | 0           | 10737418240 | 0            | 1         | 1       | 0             | Backup   | 0         | web1-       | 1       | 0             | 0             | 0          | 0                  | 0                 | 0             |
++--------+------+---------+---------+---------+------------+-----------------+--------------+----------------+----------------+------------+-------------+-------------+--------------+-----------+---------+---------------+----------+-----------+-------------+---------+---------------+---------------+------------+--------------------+-------------------+---------------+
+Pool DB record updated from resource.
+quit
+     3  Full           0         0   Error    28-Dec-26 18:36 web1
+28-Dec 18:36 web1.example.com-fd JobId 3: ClientRunBeforeJob: mariadb-dump: Got error: 2002: "Can't connect to local server through socket '/run/mysqld/mysqld.sock' (2)" when trying to connect
+28-Dec 18:36 web1.example.com-fd JobId 3: Error: Runscript: ClientRunBeforeJob returned non-zero status=2. ERR=Child exited with code 2
+28-Dec 18:36 backup.example.com-dir JobId 3: Fatal error: [DE0031] Bad response to ClientRunBeforeJob command: wanted 2000 OK RunBefore
+28-Dec 18:36 backup.example.com-dir JobId 3: Fatal error: Client "web1-fd" RunScript failed.
+28-Dec 18:36 backup.example.com-dir JobId 3: Error: Bacula backup.example.com-dir 15.0.3 (25Mar25):
+  Non-fatal FD errors:    2
+  SD Errors:              0
+  FD termination status:  Error
+  Termination:            *** Backup Error ***
+total 0
+1|web1|F|f
+2|web1|F|f
+3|web1|F|f
+Default|100|0
+File|100|0
+Scratch|0|0
+web1|5|1
+--- after a director restart only
+Dec 28 18:36:31 backup.example.com bacula-dir[5877]: ERR=Child exited with code 1
+Dec 28 18:36:31 backup.example.com bacula-dir[5877]: 28-Dec 18:36  Message delivery ERROR: Mail program terminated in error.
+                                                     CMD=/usr/sbin/bsmtp -h localhost -f "(Bacula) <root>" -s "Bacula: Backup Fatal Error of web1-fd Full" root
+                                                     ERR=Child exited with code 1
