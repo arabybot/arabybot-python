@@ -1,0 +1,19 @@
+===== https://arabybot.com/eclipse/
+com.arabybot.eclipse.search=1.0.0.202612281009
+com.arabybot.eclipse.search.feature.feature.group=1.0.0.202612281009
+com.arabybot.eclipse.search.feature.feature.jar=1.0.0.202612281009
+!ENTRY org.eclipse.equinox.p2.director 0 0 2026-12-28 10:27:06.498
+!MESSAGE Overall install request is satisfiable
+!SUBENTRY 1 org.eclipse.equinox.p2.director 0 0 2026-12-28 10:27:06.498
+!MESSAGE Add request for Arabic Search 1.0.0.202612281009 (com.arabybot.eclipse.search.feature.feature.group 1.0.0.202612281009) is satisfiable
+Operation completed in 3151 ms.
+--- into a new Eclipse 2026-12
+!MESSAGE Add request for Eclipse Platform 4.38.0.I20251201-0920 (org.eclipse.platform.ide 4.38.0.I20251201-0920) is satisfiable
+!SUBENTRY 1 org.eclipse.equinox.p2.director 0 0 2026-12-28 10:27:31.673
+!MESSAGE Add request for Arabic Search 1.0.0.202612281009 (com.arabybot.eclipse.search.feature.feature.group 1.0.0.202612281009) is satisfiable
+Operation completed in 43476 ms.
+There were errors. See log file: /home/runner/work/arabybot-python/arabybot-python/eclipse/configuration/1798453632619.log
+com.arabybot.eclipse.search_1.0.0.202612281009.jar
+org.eclipse.platform_4.38.0.v20251201-0920
+com.arabybot.eclipse.search_1.0.0.202612281009.jar
+com.arabybot.eclipse.search.feature.feature.group/1.0.0.202612281009
