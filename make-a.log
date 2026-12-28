@@ -1,0 +1,99 @@
+{ (type git) >/dev/null 2>&1 && \
+	  V=$(git describe --match '[0-9][0-9][0-9][0-9][a-z]*' --abbrev=7 --dirty) || \
+	  if test 'unknown' = unknown && read -r V <version; then \
+	    V=${V%-dirty}-dirty; \
+	  else \
+	    V='unknown'; \
+	  fi; } && \
+	printf '%s\n' "$V" >version.out
+mv version.out version
+read -r VERSION <version && sed \
+	  -e "s'#!/bin/bash'#!"'/bin/bash'\' \
+	  -e s\''\(AWK\)=[^}]*'\''\1=\'\''awk\'\'\' \
+	  -e s\''\(PKGVERSION\)=.*'\''\1=\'\''(tzcode) \'\'\' \
+	  -e s\''\(REPORT_BUGS_TO\)=.*'\''\1=\'\''tz@iana.org\'\'\' \
+	  -e s\''\(TZDIR\)=[^}]*'\''\1=\'\''/tmp/ia/usr/share/zoneinfo\'\'\' \
+	  -e s\''\(TZVERSION\)=.*'\''\1=\'"'$VERSION\\''" \
+	  <tzselect.ksh >tzselect.out
+chmod +x tzselect.out
+mv tzselect.out tzselect
+printf '%s\n' >tzdir.h.out \
+	  '#ifndef TZDEFAULT' \
+	  '# define TZDEFAULT "/tmp/ia/etc/localtime" /* default zone */' \
+	  '#endif' \
+	  '#ifndef TZDIR' \
+	  '# define TZDIR "/tmp/ia/usr/share/zoneinfo" /* TZif directory */' \
+	  '#endif'
+mv tzdir.h.out tzdir.h
+read -r VERSION <version && printf '%s\n' \
+	  'static char const PKGVERSION[]="(tzcode) ";' \
+	  "static char const TZVERSION[]=\"$VERSION\";" \
+	  'static char const REPORT_BUGS_TO[]="tz@iana.org";' \
+	  >version.h.out
+mv version.h.out version.h
+c99 -O1   -c -o zic.o zic.c
+c99 -o zic -O1  zic.o 
+c99 -O1   -c -o zdump.o zdump.c
+c99 -O1   -c -o localtime.o localtime.c
+c99 -O1   -c -o strftime.o strftime.c
+c99 -o zdump -O1  zdump.o localtime.o strftime.o 
+c99 -O1   -c -o asctime.o asctime.c
+c99 -O1   -c -o difftime.o difftime.c
+rm -f libtz.a
+ar -rvU libtz.a localtime.o asctime.o difftime.o strftime.o
+ar: creating libtz.a
+a - localtime.o
+a - asctime.o
+a - difftime.o
+a - strftime.o
+: libtz.a
+awk -v EXPIRES_LINE=0 \
+	  -f leapseconds.awk leap-seconds.list >leapseconds.out
+mv leapseconds.out leapseconds
+awk \
+	  -v DATAFORM=main \
+	  -v PACKRATDATA='' \
+	  -v PACKRATLIST='' \
+	  -f ziguard.awk \
+	  africa antarctica asia australasia  europe northamerica southamerica etcetera factory backward  >main.zi.out
+mv main.zi.out main.zi
+read -r version <version && \
+	  LC_ALL=C awk \
+	    -v dataform='main' \
+	    -v deps='ziguard.awk africa antarctica asia australasia  europe northamerica southamerica etcetera factory backward   zishrink.awk' \
+	    -v redo='posix_only' \
+	    -v version="$version" \
+	    -f zishrink.awk \
+	    main.zi >tzdata.zi.out
+mv tzdata.zi.out tzdata.zi
+awk \
+	  -v DATAFORM=vanguard \
+	  -v PACKRATDATA='' \
+	  -v PACKRATLIST='' \
+	  -f ziguard.awk \
+	  africa antarctica asia australasia  europe northamerica southamerica etcetera factory backward  >vanguard.zi.out
+mv vanguard.zi.out vanguard.zi
+awk \
+	  -v DATAFORM=rearguard \
+	  -v PACKRATDATA='' \
+	  -v PACKRATLIST='' \
+	  -f ziguard.awk \
+	  africa antarctica asia australasia  europe northamerica southamerica etcetera factory backward  >rearguard.zi.out
+mv rearguard.zi.out rearguard.zi
+./zic  -d '/tmp/ia/usr/share/zoneinfo' tzdata.zi
+mkdir -p '/tmp/ia/usr/bin' \
+		'/tmp/ia/usr/bin' '/tmp/ia/usr/sbin' \
+		'/tmp/ia/usr/lib' \
+		'/tmp/ia/usr/share/man/man3' '/tmp/ia/usr/share/man/man5' \
+		'/tmp/ia/usr/share/man/man8'
+./zic  -d '/tmp/ia/usr/share/zoneinfo' -l Factory \
+		-t '/tmp/ia/etc/localtime'
+cp -f iso3166.tab leapseconds tzdata.zi zone.tab zone1970.tab zonenow.tab '/tmp/ia/usr/share/zoneinfo/.'
+cp tzselect '/tmp/ia/usr/bin/.'
+cp zdump '/tmp/ia/usr/bin/.'
+cp zic '/tmp/ia/usr/sbin/.'
+cp libtz.a '/tmp/ia/usr/lib/.'
+: '/tmp/ia/usr/lib/libtz.a'
+cp -f newctime.3 newtzset.3 '/tmp/ia/usr/share/man/man3/.'
+cp -f tzfile.5 '/tmp/ia/usr/share/man/man5/.'
+cp -f tzselect.8 zdump.8 zic.8 '/tmp/ia/usr/share/man/man8/.'

@@ -1,0 +1,529 @@
+{ ! (: --version) >/dev/null 2>&1 || \
+	    : -sS --url https://validator.w3.org/nu/ -F out=gnu \
+	          -F file=@theory.html; } >theory.ck.out && \
+	  test ! -s theory.ck.out || { cat theory.ck.out; exit 1; }
+mv theory.ck.out theory.ck
+{ ! (: --version) >/dev/null 2>&1 || \
+	    : -sS --url https://validator.w3.org/nu/ -F out=gnu \
+	          -F file=@tz-art.html; } >tz-art.ck.out && \
+	  test ! -s tz-art.ck.out || { cat tz-art.ck.out; exit 1; }
+mv tz-art.ck.out tz-art.ck
+{ ! (: --version) >/dev/null 2>&1 || \
+	    : -sS --url https://validator.w3.org/nu/ -F out=gnu \
+	          -F file=@tz-how-to.html; } >tz-how-to.ck.out && \
+	  test ! -s tz-how-to.ck.out || { cat tz-how-to.ck.out; exit 1; }
+mv tz-how-to.ck.out tz-how-to.ck
+{ ! (: --version) >/dev/null 2>&1 || \
+	    : -sS --url https://validator.w3.org/nu/ -F out=gnu \
+	          -F file=@tz-link.html; } >tz-link.ck.out && \
+	  test ! -s tz-link.ck.out || { cat tz-link.ck.out; exit 1; }
+mv tz-link.ck.out tz-link.ck
+rm -fr zishrink-posix.ckd t-zishrink-posix.ckd shrunk-zishrink-posix.ckd
+mkdir zishrink-posix.ckd t-zishrink-posix.ckd shrunk-zishrink-posix.ckd
+case zishrink-posix.ck in \
+	  *right*) leap='-L leapseconds';; \
+	  *) leap=;; \
+	esac && \
+	  ./zic  $leap -d zishrink-posix.ckd main.zi && \
+	  ./zic  $leap -d shrunk-zishrink-posix.ckd tzdata.zi && \
+	  case main, in \
+	    main,) \
+	      ./zic  $leap -d t-zishrink-posix.ckd africa antarctica asia australasia  europe northamerica southamerica etcetera factory backward && \
+	      awk '/^Rule/' africa antarctica asia australasia  europe northamerica southamerica etcetera factory backward | \
+		./zic  $leap -d t-zishrink-posix.ckd -  && \
+	      diff -r zishrink-posix.ckd t-zishrink-posix.ckd;; \
+	  esac
+diff -r zishrink-posix.ckd shrunk-zishrink-posix.ckd
+rm -fr zishrink-posix.ckd t-zishrink-posix.ckd shrunk-zishrink-posix.ckd
+touch zishrink-posix.ck
+rm -fr zishrink-right.ckd t-zishrink-right.ckd shrunk-zishrink-right.ckd
+mkdir zishrink-right.ckd t-zishrink-right.ckd shrunk-zishrink-right.ckd
+case zishrink-right.ck in \
+	  *right*) leap='-L leapseconds';; \
+	  *) leap=;; \
+	esac && \
+	  ./zic  $leap -d zishrink-right.ckd main.zi && \
+	  ./zic  $leap -d shrunk-zishrink-right.ckd tzdata.zi && \
+	  case main, in \
+	    main,) \
+	      ./zic  $leap -d t-zishrink-right.ckd africa antarctica asia australasia  europe northamerica southamerica etcetera factory backward && \
+	      awk '/^Rule/' africa antarctica asia australasia  europe northamerica southamerica etcetera factory backward | \
+		./zic  $leap -d t-zishrink-right.ckd -  && \
+	      diff -r zishrink-right.ckd t-zishrink-right.ckd;; \
+	  esac
+diff -r zishrink-right.ckd shrunk-zishrink-right.ckd
+rm -fr zishrink-right.ckd t-zishrink-right.ckd shrunk-zishrink-right.ckd
+touch zishrink-right.ck
+LC_ALL=C sh workman.sh -Tutf8 newctime.3 >newctime.3.txt.out
+mv newctime.3.txt.out newctime.3.txt
+LC_ALL=C sh workman.sh -Tutf8 newstrftime.3 >newstrftime.3.txt.out
+mv newstrftime.3.txt.out newstrftime.3.txt
+LC_ALL=C sh workman.sh -Tutf8 newtzset.3 >newtzset.3.txt.out
+mv newtzset.3.txt.out newtzset.3.txt
+LC_ALL=C sh workman.sh -Tutf8 time2posix.3 >time2posix.3.txt.out
+mv time2posix.3.txt.out time2posix.3.txt
+LC_ALL=C sh workman.sh -Tutf8 tzfile.5 >tzfile.5.txt.out
+mv tzfile.5.txt.out tzfile.5.txt
+LC_ALL=C sh workman.sh -Tutf8 tzselect.8 >tzselect.8.txt.out
+mv tzselect.8.txt.out tzselect.8.txt
+LC_ALL=C sh workman.sh -Tutf8 zic.8 >zic.8.txt.out
+troff:zic.8:386: warning: unbalanced 'el' request
+mv zic.8.txt.out zic.8.txt
+LC_ALL=C sh workman.sh -Tutf8 zdump.8 >zdump.8.txt.out
+mv zdump.8.txt.out zdump.8.txt
+LC_ALL=C sh workman.sh -Tutf8 date.1 >date.1.txt.out
+mv date.1.txt.out date.1.txt
+touch to2050.tzs
+{ test ! 'en_US.utf8'  || ! printf 'A\304\200B\n'  | LC_ALL='en_US.utf8' grep -q '^A[[:alpha:]]B$' >/dev/null 2>&1  || { export LC_ALL='en_US.utf8'; false; }; } || { \
+	sharp='#' && \
+	! grep -Env '^''[]''	'' !\"'$sharp'$%&'\''()*+,./0123456789:;<=>?@''ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\^_`''abcdefghijklmnopqrstuvwxyz{|}~''-]''*$' newctime.3 newstrftime.3 newtzset.3 time2posix.3  tzfile.5 tzselect.8 zic.8 zdump.8 date.1 \
+		checklinks.awk checknow.awk checktab.awk leapseconds.awk  ziguard.awk zishrink.awk tzfile.h private.h localtime.c asctime.c difftime.c strftime.c zic.c zdump.c date.c  tzselect.ksh workman.sh \
+		LICENSE \
+		version tzdata.zi && \
+	! grep -Env '^''[]''	'' !\"'$sharp'$%&'\''()*+,./0123456789:;<=>?@''ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\^_`''abcdefghijklmnopqrstuvwxyz{|}~''-]''*$''|^UNUSUAL_OK_''[][:alpha:]§«°±»½¾¿×–‘’“”•→−≤★⟨⟩⯪''	'' !\"'$sharp'$%&'\''()*+,./0123456789:;<=>?@''ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\^_`''abcdefghijklmnopqrstuvwxyz{|}~''-]''*$' \
+		Makefile && \
+	! grep -Env '^''[]''	'' !\"'$sharp'$%&'\''()*+,./0123456789:;<=>?@''ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\^_`''abcdefghijklmnopqrstuvwxyz{|}~''-]''*('$sharp'[][:alpha:]§«°±»½¾¿×–‘’“”•→−≤★⟨⟩⯪''	'' !\"'$sharp'$%&'\''()*+,./0123456789:;<=>?@''ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\^_`''abcdefghijklmnopqrstuvwxyz{|}~''-]''*)?$' africa antarctica asia australasia  europe northamerica southamerica etcetera factory backward backzone \
+		leapseconds zone.tab && \
+	! grep -Env '^''[][:alpha:]§«°±»½¾¿×–‘’“”•→−≤★⟨⟩⯪''	'' !\"'$sharp'$%&'\''()*+,./0123456789:;<=>?@''ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\^_`''abcdefghijklmnopqrstuvwxyz{|}~''-]''*$' calendars CONTRIBUTING LICENSE Makefile  NEWS README SECURITY theory.html version africa antarctica asia australasia  europe northamerica southamerica etcetera factory backward backzone iso3166.tab leap-seconds.list  leapseconds zone.tab zone1970.tab zonenow.tab checklinks.awk checknow.awk checktab.awk leapseconds.awk  ziguard.awk zishrink.awk newctime.3 newstrftime.3 newtzset.3 time2posix.3  tzfile.5 tzselect.8 zic.8 zdump.8 date.1 newctime.3.txt newstrftime.3.txt newtzset.3.txt  time2posix.3.txt  tzfile.5.txt tzselect.8.txt zic.8.txt zdump.8.txt  date.1.txt tz-art.html tz-how-to.html tz-link.html tzfile.h private.h localtime.c asctime.c difftime.c strftime.c zic.c zdump.c date.c  tzselect.ksh workman.sh tzdata.zi to2050.tzs; \
+}
+touch character-set.ck
+{ test ! 'en_US.utf8'  || ! printf 'A\304\200B\n'  | LC_ALL='en_US.utf8' grep -q '^A[[:alpha:]]B$' >/dev/null 2>&1  || { export LC_ALL='en_US.utf8'; false; }; } || { \
+	patfmt=' \t|[\f\r\v]' && pat=$(printf "$patfmt\\n") && \
+	! grep -En "$pat|[[:space:]]\$" \
+	    calendars CONTRIBUTING LICENSE Makefile NEWS README SECURITY theory.html version africa antarctica asia australasia europe northamerica southamerica etcetera factory backward backzone iso3166.tab  leapseconds zone.tab zone1970.tab zonenow.tab checklinks.awk checknow.awk checktab.awk leapseconds.awk ziguard.awk zishrink.awk newctime.3 newstrftime.3 newtzset.3 time2posix.3 tzfile.5 tzselect.8 zic.8 zdump.8 date.1 newctime.3.txt newstrftime.3.txt newtzset.3.txt time2posix.3.txt tzfile.5.txt tzselect.8.txt zic.8.txt zdump.8.txt date.1.txt tz-art.html tz-how-to.html tz-link.html tzfile.h private.h localtime.c asctime.c difftime.c strftime.c zic.c zdump.c date.c tzselect.ksh workman.sh tzdata.zi to2050.tzs; \
+}
+touch white-space.ck
+awk \
+	  -v DATAFORM=main \
+	  -f checklinks.awk tzdata.zi
+touch links.ck
+test '' || \
+	  cat africa antarctica asia australasia  europe northamerica southamerica etcetera factory backward  | diff -u - main.zi
+touch mainguard.ck
+:;! grep -En '^(Zone|Link[[:space:]]+[^[:space:]]+)[[:space:]]+[^[:space:]]*[^/[:space:]]{15}' \
+		africa antarctica asia australasia  europe northamerica southamerica etcetera factory backward backzone
+touch name-lengths.ck
+grep '^Release [0-9][0-9][0-9][0-9]' NEWS | LC_ALL=C sort -cru
+sed -n '/ -0000$/!s/^Release [^ ]*//p' NEWS|LC_ALL=C sort -cru
+touch news.ck
+:;! grep -En '^(Zone[[:space:]]+[^[:space:]]+)?[[:space:]]+[-+]?[0-9:.]+[[:space:]]+(-|[-+]?[0-9:.]+[sd]?)[[:space:]]+[^[:space:]]*/' africa antarctica asia australasia  europe northamerica southamerica etcetera factory backward
+touch slashed-abbrs.ck
+awk '/^Link/ {printf "%.5d %s\n", g, $3} !/./ {g++}' \
+	  backward | LC_ALL=C sort -cu
+awk '/^Zone.*\// {print $2}' backzone | LC_ALL=C sort -cu
+touch sorted.ck
+for tab in zone.tab zone1970.tab zonenow.tab; do \
+	  test "$tab" = zone.tab && links='backward' || links=''; \
+	  awk -f checktab.awk -v zone_table=$tab africa antarctica asia australasia  europe northamerica southamerica etcetera $links \
+	    || exit; \
+	done
+touch tables.ck
+awk -v DATAFORM=rearguard -f ziguard.awk vanguard.zi | \
+	  diff -u rearguard.zi -
+awk -v DATAFORM=vanguard -f ziguard.awk rearguard.zi | \
+	  diff -u vanguard.zi -
+touch ziguard.ck
+rm -fr tzs2050.dir
+mkdir tzs2050.dir
+./zic -d tzs2050.dir tzdata.zi
+awk '/^L/{print "Link\t" $2 "\t" $3}' \
+	   tzdata.zi | LC_ALL=C sort >to2050new.tzs.out
+x=$(awk '/^Z/{print "tzs2050.dir/" $2 ".zd"}' tzdata.zi | LC_ALL=C sort -t . -k 2,2) && \
+	set x $x && \
+	shift && \
+	ZDS=$* && \
+	make TZS_CUTOFF_FLAG="-c 2050" \
+	  ZDS="$ZDS" $ZDS && \
+	sed 's,^TZ=".*\.dir/,TZ=",' $ZDS >>to2050new.tzs.out
+make[1]: Entering directory '/tmp/b'
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Africa/Abidjan" >tzs2050.dir/Africa/Abidjan.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Africa/Algiers" >tzs2050.dir/Africa/Algiers.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Africa/Bissau" >tzs2050.dir/Africa/Bissau.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Africa/Cairo" >tzs2050.dir/Africa/Cairo.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Africa/Casablanca" >tzs2050.dir/Africa/Casablanca.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Africa/Ceuta" >tzs2050.dir/Africa/Ceuta.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Africa/El_Aaiun" >tzs2050.dir/Africa/El_Aaiun.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Africa/Johannesburg" >tzs2050.dir/Africa/Johannesburg.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Africa/Juba" >tzs2050.dir/Africa/Juba.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Africa/Khartoum" >tzs2050.dir/Africa/Khartoum.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Africa/Lagos" >tzs2050.dir/Africa/Lagos.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Africa/Maputo" >tzs2050.dir/Africa/Maputo.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Africa/Monrovia" >tzs2050.dir/Africa/Monrovia.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Africa/Nairobi" >tzs2050.dir/Africa/Nairobi.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Africa/Ndjamena" >tzs2050.dir/Africa/Ndjamena.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Africa/Sao_Tome" >tzs2050.dir/Africa/Sao_Tome.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Africa/Tripoli" >tzs2050.dir/Africa/Tripoli.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Africa/Tunis" >tzs2050.dir/Africa/Tunis.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Africa/Windhoek" >tzs2050.dir/Africa/Windhoek.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Adak" >tzs2050.dir/America/Adak.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Anchorage" >tzs2050.dir/America/Anchorage.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Araguaina" >tzs2050.dir/America/Araguaina.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Argentina/Buenos_Aires" >tzs2050.dir/America/Argentina/Buenos_Aires.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Argentina/Catamarca" >tzs2050.dir/America/Argentina/Catamarca.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Argentina/Cordoba" >tzs2050.dir/America/Argentina/Cordoba.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Argentina/Jujuy" >tzs2050.dir/America/Argentina/Jujuy.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Argentina/La_Rioja" >tzs2050.dir/America/Argentina/La_Rioja.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Argentina/Mendoza" >tzs2050.dir/America/Argentina/Mendoza.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Argentina/Rio_Gallegos" >tzs2050.dir/America/Argentina/Rio_Gallegos.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Argentina/Salta" >tzs2050.dir/America/Argentina/Salta.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Argentina/San_Juan" >tzs2050.dir/America/Argentina/San_Juan.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Argentina/San_Luis" >tzs2050.dir/America/Argentina/San_Luis.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Argentina/Tucuman" >tzs2050.dir/America/Argentina/Tucuman.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Argentina/Ushuaia" >tzs2050.dir/America/Argentina/Ushuaia.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Asuncion" >tzs2050.dir/America/Asuncion.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Bahia" >tzs2050.dir/America/Bahia.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Bahia_Banderas" >tzs2050.dir/America/Bahia_Banderas.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Barbados" >tzs2050.dir/America/Barbados.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Belem" >tzs2050.dir/America/Belem.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Belize" >tzs2050.dir/America/Belize.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Boa_Vista" >tzs2050.dir/America/Boa_Vista.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Bogota" >tzs2050.dir/America/Bogota.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Boise" >tzs2050.dir/America/Boise.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Cambridge_Bay" >tzs2050.dir/America/Cambridge_Bay.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Campo_Grande" >tzs2050.dir/America/Campo_Grande.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Cancun" >tzs2050.dir/America/Cancun.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Caracas" >tzs2050.dir/America/Caracas.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Cayenne" >tzs2050.dir/America/Cayenne.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Chicago" >tzs2050.dir/America/Chicago.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Chihuahua" >tzs2050.dir/America/Chihuahua.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Ciudad_Juarez" >tzs2050.dir/America/Ciudad_Juarez.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Costa_Rica" >tzs2050.dir/America/Costa_Rica.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Coyhaique" >tzs2050.dir/America/Coyhaique.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Cuiaba" >tzs2050.dir/America/Cuiaba.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Danmarkshavn" >tzs2050.dir/America/Danmarkshavn.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Dawson" >tzs2050.dir/America/Dawson.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Dawson_Creek" >tzs2050.dir/America/Dawson_Creek.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Denver" >tzs2050.dir/America/Denver.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Detroit" >tzs2050.dir/America/Detroit.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Edmonton" >tzs2050.dir/America/Edmonton.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Eirunepe" >tzs2050.dir/America/Eirunepe.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/El_Salvador" >tzs2050.dir/America/El_Salvador.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Fort_Nelson" >tzs2050.dir/America/Fort_Nelson.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Fortaleza" >tzs2050.dir/America/Fortaleza.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Glace_Bay" >tzs2050.dir/America/Glace_Bay.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Goose_Bay" >tzs2050.dir/America/Goose_Bay.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Grand_Turk" >tzs2050.dir/America/Grand_Turk.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Guatemala" >tzs2050.dir/America/Guatemala.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Guayaquil" >tzs2050.dir/America/Guayaquil.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Guyana" >tzs2050.dir/America/Guyana.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Halifax" >tzs2050.dir/America/Halifax.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Havana" >tzs2050.dir/America/Havana.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Hermosillo" >tzs2050.dir/America/Hermosillo.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Indiana/Indianapolis" >tzs2050.dir/America/Indiana/Indianapolis.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Indiana/Knox" >tzs2050.dir/America/Indiana/Knox.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Indiana/Marengo" >tzs2050.dir/America/Indiana/Marengo.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Indiana/Petersburg" >tzs2050.dir/America/Indiana/Petersburg.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Indiana/Tell_City" >tzs2050.dir/America/Indiana/Tell_City.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Indiana/Vevay" >tzs2050.dir/America/Indiana/Vevay.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Indiana/Vincennes" >tzs2050.dir/America/Indiana/Vincennes.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Indiana/Winamac" >tzs2050.dir/America/Indiana/Winamac.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Inuvik" >tzs2050.dir/America/Inuvik.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Iqaluit" >tzs2050.dir/America/Iqaluit.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Jamaica" >tzs2050.dir/America/Jamaica.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Juneau" >tzs2050.dir/America/Juneau.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Kentucky/Louisville" >tzs2050.dir/America/Kentucky/Louisville.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Kentucky/Monticello" >tzs2050.dir/America/Kentucky/Monticello.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/La_Paz" >tzs2050.dir/America/La_Paz.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Lima" >tzs2050.dir/America/Lima.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Los_Angeles" >tzs2050.dir/America/Los_Angeles.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Maceio" >tzs2050.dir/America/Maceio.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Managua" >tzs2050.dir/America/Managua.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Manaus" >tzs2050.dir/America/Manaus.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Martinique" >tzs2050.dir/America/Martinique.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Matamoros" >tzs2050.dir/America/Matamoros.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Mazatlan" >tzs2050.dir/America/Mazatlan.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Menominee" >tzs2050.dir/America/Menominee.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Merida" >tzs2050.dir/America/Merida.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Metlakatla" >tzs2050.dir/America/Metlakatla.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Mexico_City" >tzs2050.dir/America/Mexico_City.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Miquelon" >tzs2050.dir/America/Miquelon.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Moncton" >tzs2050.dir/America/Moncton.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Monterrey" >tzs2050.dir/America/Monterrey.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Montevideo" >tzs2050.dir/America/Montevideo.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/New_York" >tzs2050.dir/America/New_York.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Nome" >tzs2050.dir/America/Nome.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Noronha" >tzs2050.dir/America/Noronha.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/North_Dakota/Beulah" >tzs2050.dir/America/North_Dakota/Beulah.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/North_Dakota/Center" >tzs2050.dir/America/North_Dakota/Center.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/North_Dakota/New_Salem" >tzs2050.dir/America/North_Dakota/New_Salem.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Nuuk" >tzs2050.dir/America/Nuuk.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Ojinaga" >tzs2050.dir/America/Ojinaga.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Panama" >tzs2050.dir/America/Panama.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Paramaribo" >tzs2050.dir/America/Paramaribo.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Phoenix" >tzs2050.dir/America/Phoenix.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Port-au-Prince" >tzs2050.dir/America/Port-au-Prince.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Porto_Velho" >tzs2050.dir/America/Porto_Velho.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Puerto_Rico" >tzs2050.dir/America/Puerto_Rico.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Punta_Arenas" >tzs2050.dir/America/Punta_Arenas.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Rankin_Inlet" >tzs2050.dir/America/Rankin_Inlet.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Recife" >tzs2050.dir/America/Recife.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Regina" >tzs2050.dir/America/Regina.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Resolute" >tzs2050.dir/America/Resolute.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Rio_Branco" >tzs2050.dir/America/Rio_Branco.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Santarem" >tzs2050.dir/America/Santarem.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Santiago" >tzs2050.dir/America/Santiago.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Santo_Domingo" >tzs2050.dir/America/Santo_Domingo.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Sao_Paulo" >tzs2050.dir/America/Sao_Paulo.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Scoresbysund" >tzs2050.dir/America/Scoresbysund.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Sitka" >tzs2050.dir/America/Sitka.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/St_Johns" >tzs2050.dir/America/St_Johns.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Swift_Current" >tzs2050.dir/America/Swift_Current.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Tegucigalpa" >tzs2050.dir/America/Tegucigalpa.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Thule" >tzs2050.dir/America/Thule.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Tijuana" >tzs2050.dir/America/Tijuana.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Toronto" >tzs2050.dir/America/Toronto.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Vancouver" >tzs2050.dir/America/Vancouver.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Whitehorse" >tzs2050.dir/America/Whitehorse.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Winnipeg" >tzs2050.dir/America/Winnipeg.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/America/Yakutat" >tzs2050.dir/America/Yakutat.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Antarctica/Casey" >tzs2050.dir/Antarctica/Casey.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Antarctica/Davis" >tzs2050.dir/Antarctica/Davis.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Antarctica/Macquarie" >tzs2050.dir/Antarctica/Macquarie.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Antarctica/Mawson" >tzs2050.dir/Antarctica/Mawson.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Antarctica/Palmer" >tzs2050.dir/Antarctica/Palmer.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Antarctica/Rothera" >tzs2050.dir/Antarctica/Rothera.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Antarctica/Troll" >tzs2050.dir/Antarctica/Troll.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Antarctica/Vostok" >tzs2050.dir/Antarctica/Vostok.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Almaty" >tzs2050.dir/Asia/Almaty.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Amman" >tzs2050.dir/Asia/Amman.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Anadyr" >tzs2050.dir/Asia/Anadyr.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Aqtau" >tzs2050.dir/Asia/Aqtau.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Aqtobe" >tzs2050.dir/Asia/Aqtobe.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Ashgabat" >tzs2050.dir/Asia/Ashgabat.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Atyrau" >tzs2050.dir/Asia/Atyrau.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Baghdad" >tzs2050.dir/Asia/Baghdad.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Baku" >tzs2050.dir/Asia/Baku.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Bangkok" >tzs2050.dir/Asia/Bangkok.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Barnaul" >tzs2050.dir/Asia/Barnaul.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Beirut" >tzs2050.dir/Asia/Beirut.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Bishkek" >tzs2050.dir/Asia/Bishkek.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Chita" >tzs2050.dir/Asia/Chita.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Colombo" >tzs2050.dir/Asia/Colombo.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Damascus" >tzs2050.dir/Asia/Damascus.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Dhaka" >tzs2050.dir/Asia/Dhaka.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Dili" >tzs2050.dir/Asia/Dili.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Dubai" >tzs2050.dir/Asia/Dubai.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Dushanbe" >tzs2050.dir/Asia/Dushanbe.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Famagusta" >tzs2050.dir/Asia/Famagusta.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Gaza" >tzs2050.dir/Asia/Gaza.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Hebron" >tzs2050.dir/Asia/Hebron.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Ho_Chi_Minh" >tzs2050.dir/Asia/Ho_Chi_Minh.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Hong_Kong" >tzs2050.dir/Asia/Hong_Kong.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Hovd" >tzs2050.dir/Asia/Hovd.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Irkutsk" >tzs2050.dir/Asia/Irkutsk.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Jakarta" >tzs2050.dir/Asia/Jakarta.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Jayapura" >tzs2050.dir/Asia/Jayapura.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Jerusalem" >tzs2050.dir/Asia/Jerusalem.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Kabul" >tzs2050.dir/Asia/Kabul.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Kamchatka" >tzs2050.dir/Asia/Kamchatka.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Karachi" >tzs2050.dir/Asia/Karachi.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Kathmandu" >tzs2050.dir/Asia/Kathmandu.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Khandyga" >tzs2050.dir/Asia/Khandyga.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Kolkata" >tzs2050.dir/Asia/Kolkata.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Krasnoyarsk" >tzs2050.dir/Asia/Krasnoyarsk.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Kuching" >tzs2050.dir/Asia/Kuching.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Macau" >tzs2050.dir/Asia/Macau.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Magadan" >tzs2050.dir/Asia/Magadan.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Makassar" >tzs2050.dir/Asia/Makassar.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Manila" >tzs2050.dir/Asia/Manila.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Nicosia" >tzs2050.dir/Asia/Nicosia.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Novokuznetsk" >tzs2050.dir/Asia/Novokuznetsk.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Novosibirsk" >tzs2050.dir/Asia/Novosibirsk.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Omsk" >tzs2050.dir/Asia/Omsk.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Oral" >tzs2050.dir/Asia/Oral.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Pontianak" >tzs2050.dir/Asia/Pontianak.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Pyongyang" >tzs2050.dir/Asia/Pyongyang.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Qatar" >tzs2050.dir/Asia/Qatar.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Qostanay" >tzs2050.dir/Asia/Qostanay.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Qyzylorda" >tzs2050.dir/Asia/Qyzylorda.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Riyadh" >tzs2050.dir/Asia/Riyadh.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Sakhalin" >tzs2050.dir/Asia/Sakhalin.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Samarkand" >tzs2050.dir/Asia/Samarkand.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Seoul" >tzs2050.dir/Asia/Seoul.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Shanghai" >tzs2050.dir/Asia/Shanghai.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Singapore" >tzs2050.dir/Asia/Singapore.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Srednekolymsk" >tzs2050.dir/Asia/Srednekolymsk.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Taipei" >tzs2050.dir/Asia/Taipei.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Tashkent" >tzs2050.dir/Asia/Tashkent.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Tbilisi" >tzs2050.dir/Asia/Tbilisi.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Tehran" >tzs2050.dir/Asia/Tehran.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Thimphu" >tzs2050.dir/Asia/Thimphu.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Tokyo" >tzs2050.dir/Asia/Tokyo.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Tomsk" >tzs2050.dir/Asia/Tomsk.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Ulaanbaatar" >tzs2050.dir/Asia/Ulaanbaatar.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Urumqi" >tzs2050.dir/Asia/Urumqi.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Ust-Nera" >tzs2050.dir/Asia/Ust-Nera.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Vladivostok" >tzs2050.dir/Asia/Vladivostok.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Yakutsk" >tzs2050.dir/Asia/Yakutsk.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Yangon" >tzs2050.dir/Asia/Yangon.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Yekaterinburg" >tzs2050.dir/Asia/Yekaterinburg.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Asia/Yerevan" >tzs2050.dir/Asia/Yerevan.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Atlantic/Azores" >tzs2050.dir/Atlantic/Azores.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Atlantic/Bermuda" >tzs2050.dir/Atlantic/Bermuda.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Atlantic/Canary" >tzs2050.dir/Atlantic/Canary.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Atlantic/Cape_Verde" >tzs2050.dir/Atlantic/Cape_Verde.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Atlantic/Faroe" >tzs2050.dir/Atlantic/Faroe.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Atlantic/Madeira" >tzs2050.dir/Atlantic/Madeira.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Atlantic/South_Georgia" >tzs2050.dir/Atlantic/South_Georgia.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Atlantic/Stanley" >tzs2050.dir/Atlantic/Stanley.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Australia/Adelaide" >tzs2050.dir/Australia/Adelaide.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Australia/Brisbane" >tzs2050.dir/Australia/Brisbane.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Australia/Broken_Hill" >tzs2050.dir/Australia/Broken_Hill.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Australia/Darwin" >tzs2050.dir/Australia/Darwin.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Australia/Eucla" >tzs2050.dir/Australia/Eucla.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Australia/Hobart" >tzs2050.dir/Australia/Hobart.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Australia/Lindeman" >tzs2050.dir/Australia/Lindeman.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Australia/Lord_Howe" >tzs2050.dir/Australia/Lord_Howe.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Australia/Melbourne" >tzs2050.dir/Australia/Melbourne.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Australia/Perth" >tzs2050.dir/Australia/Perth.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Australia/Sydney" >tzs2050.dir/Australia/Sydney.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/CST6CDT" >tzs2050.dir/CST6CDT.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/EST5EDT" >tzs2050.dir/EST5EDT.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Etc/GMT" >tzs2050.dir/Etc/GMT.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Etc/GMT+1" >tzs2050.dir/Etc/GMT+1.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Etc/GMT+10" >tzs2050.dir/Etc/GMT+10.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Etc/GMT+11" >tzs2050.dir/Etc/GMT+11.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Etc/GMT+12" >tzs2050.dir/Etc/GMT+12.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Etc/GMT+2" >tzs2050.dir/Etc/GMT+2.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Etc/GMT+3" >tzs2050.dir/Etc/GMT+3.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Etc/GMT+4" >tzs2050.dir/Etc/GMT+4.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Etc/GMT+5" >tzs2050.dir/Etc/GMT+5.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Etc/GMT+6" >tzs2050.dir/Etc/GMT+6.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Etc/GMT+7" >tzs2050.dir/Etc/GMT+7.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Etc/GMT+8" >tzs2050.dir/Etc/GMT+8.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Etc/GMT+9" >tzs2050.dir/Etc/GMT+9.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Etc/GMT-1" >tzs2050.dir/Etc/GMT-1.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Etc/GMT-10" >tzs2050.dir/Etc/GMT-10.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Etc/GMT-11" >tzs2050.dir/Etc/GMT-11.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Etc/GMT-12" >tzs2050.dir/Etc/GMT-12.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Etc/GMT-13" >tzs2050.dir/Etc/GMT-13.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Etc/GMT-14" >tzs2050.dir/Etc/GMT-14.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Etc/GMT-2" >tzs2050.dir/Etc/GMT-2.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Etc/GMT-3" >tzs2050.dir/Etc/GMT-3.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Etc/GMT-4" >tzs2050.dir/Etc/GMT-4.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Etc/GMT-5" >tzs2050.dir/Etc/GMT-5.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Etc/GMT-6" >tzs2050.dir/Etc/GMT-6.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Etc/GMT-7" >tzs2050.dir/Etc/GMT-7.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Etc/GMT-8" >tzs2050.dir/Etc/GMT-8.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Etc/GMT-9" >tzs2050.dir/Etc/GMT-9.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Etc/UTC" >tzs2050.dir/Etc/UTC.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Europe/Andorra" >tzs2050.dir/Europe/Andorra.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Europe/Astrakhan" >tzs2050.dir/Europe/Astrakhan.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Europe/Athens" >tzs2050.dir/Europe/Athens.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Europe/Belgrade" >tzs2050.dir/Europe/Belgrade.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Europe/Berlin" >tzs2050.dir/Europe/Berlin.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Europe/Brussels" >tzs2050.dir/Europe/Brussels.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Europe/Bucharest" >tzs2050.dir/Europe/Bucharest.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Europe/Budapest" >tzs2050.dir/Europe/Budapest.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Europe/Chisinau" >tzs2050.dir/Europe/Chisinau.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Europe/Dublin" >tzs2050.dir/Europe/Dublin.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Europe/Gibraltar" >tzs2050.dir/Europe/Gibraltar.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Europe/Helsinki" >tzs2050.dir/Europe/Helsinki.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Europe/Istanbul" >tzs2050.dir/Europe/Istanbul.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Europe/Kaliningrad" >tzs2050.dir/Europe/Kaliningrad.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Europe/Kirov" >tzs2050.dir/Europe/Kirov.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Europe/Kyiv" >tzs2050.dir/Europe/Kyiv.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Europe/Lisbon" >tzs2050.dir/Europe/Lisbon.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Europe/London" >tzs2050.dir/Europe/London.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Europe/Madrid" >tzs2050.dir/Europe/Madrid.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Europe/Malta" >tzs2050.dir/Europe/Malta.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Europe/Minsk" >tzs2050.dir/Europe/Minsk.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Europe/Moscow" >tzs2050.dir/Europe/Moscow.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Europe/Paris" >tzs2050.dir/Europe/Paris.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Europe/Prague" >tzs2050.dir/Europe/Prague.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Europe/Riga" >tzs2050.dir/Europe/Riga.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Europe/Rome" >tzs2050.dir/Europe/Rome.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Europe/Samara" >tzs2050.dir/Europe/Samara.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Europe/Saratov" >tzs2050.dir/Europe/Saratov.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Europe/Simferopol" >tzs2050.dir/Europe/Simferopol.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Europe/Sofia" >tzs2050.dir/Europe/Sofia.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Europe/Tallinn" >tzs2050.dir/Europe/Tallinn.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Europe/Tirane" >tzs2050.dir/Europe/Tirane.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Europe/Ulyanovsk" >tzs2050.dir/Europe/Ulyanovsk.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Europe/Vienna" >tzs2050.dir/Europe/Vienna.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Europe/Vilnius" >tzs2050.dir/Europe/Vilnius.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Europe/Volgograd" >tzs2050.dir/Europe/Volgograd.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Europe/Warsaw" >tzs2050.dir/Europe/Warsaw.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Europe/Zurich" >tzs2050.dir/Europe/Zurich.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Factory" >tzs2050.dir/Factory.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Indian/Chagos" >tzs2050.dir/Indian/Chagos.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Indian/Maldives" >tzs2050.dir/Indian/Maldives.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Indian/Mauritius" >tzs2050.dir/Indian/Mauritius.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/MST7MDT" >tzs2050.dir/MST7MDT.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/PST8PDT" >tzs2050.dir/PST8PDT.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Pacific/Apia" >tzs2050.dir/Pacific/Apia.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Pacific/Auckland" >tzs2050.dir/Pacific/Auckland.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Pacific/Bougainville" >tzs2050.dir/Pacific/Bougainville.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Pacific/Chatham" >tzs2050.dir/Pacific/Chatham.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Pacific/Easter" >tzs2050.dir/Pacific/Easter.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Pacific/Efate" >tzs2050.dir/Pacific/Efate.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Pacific/Fakaofo" >tzs2050.dir/Pacific/Fakaofo.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Pacific/Fiji" >tzs2050.dir/Pacific/Fiji.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Pacific/Galapagos" >tzs2050.dir/Pacific/Galapagos.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Pacific/Gambier" >tzs2050.dir/Pacific/Gambier.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Pacific/Guadalcanal" >tzs2050.dir/Pacific/Guadalcanal.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Pacific/Guam" >tzs2050.dir/Pacific/Guam.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Pacific/Honolulu" >tzs2050.dir/Pacific/Honolulu.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Pacific/Kanton" >tzs2050.dir/Pacific/Kanton.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Pacific/Kiritimati" >tzs2050.dir/Pacific/Kiritimati.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Pacific/Kosrae" >tzs2050.dir/Pacific/Kosrae.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Pacific/Kwajalein" >tzs2050.dir/Pacific/Kwajalein.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Pacific/Marquesas" >tzs2050.dir/Pacific/Marquesas.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Pacific/Nauru" >tzs2050.dir/Pacific/Nauru.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Pacific/Niue" >tzs2050.dir/Pacific/Niue.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Pacific/Norfolk" >tzs2050.dir/Pacific/Norfolk.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Pacific/Noumea" >tzs2050.dir/Pacific/Noumea.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Pacific/Pago_Pago" >tzs2050.dir/Pacific/Pago_Pago.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Pacific/Palau" >tzs2050.dir/Pacific/Palau.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Pacific/Pitcairn" >tzs2050.dir/Pacific/Pitcairn.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Pacific/Port_Moresby" >tzs2050.dir/Pacific/Port_Moresby.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Pacific/Rarotonga" >tzs2050.dir/Pacific/Rarotonga.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Pacific/Tahiti" >tzs2050.dir/Pacific/Tahiti.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Pacific/Tarawa" >tzs2050.dir/Pacific/Tarawa.zd
+./zdump -i -c 2050 "$PWD/tzs2050.dir/Pacific/Tongatapu" >tzs2050.dir/Pacific/Tongatapu.zd
+make[1]: Leaving directory '/tmp/b'
+rm -fr tzs2050.dir
+mv to2050new.tzs.out to2050new.tzs
+if test -s to2050.tzs; then \
+	  if diff -u -F'^TZ=' - - <>/dev/null >&0 2>&1; then  DIFF_TZS='diff -u -F^TZ=';  else  DIFF_TZS='diff -u';  fi && $DIFF_TZS to2050.tzs to2050new.tzs; \
+	else \
+	  cp to2050new.tzs to2050.tzs; \
+	fi
+touch tzs.ck
+awk \
+	  -v DATAFORM=main \
+	  -v backcheck=backward \
+	  -f checklinks.awk africa antarctica asia australasia  europe northamerica southamerica etcetera factory backward
+touch back.ck
+c99 -O1   -c -o date.o date.c
+c99 -o date -O1  date.o localtime.o strftime.o 
+rm -fr now.ckd
+mkdir now.ckd
+./zic -d now.ckd tzdata.zi
+now=$(./date +%s) && \
+	  future=$((28 * 366 * 24 * 60 * 60 + $now)) && \
+	  ./zdump -i -t $now,$future \
+	     $(find "$PWD/now.ckd"/????*/ -type f -o -type l) \
+	     >now.ckd/zdump-now.tab && \
+	  ./zdump -i -t 0,$future \
+	     $(find "$PWD/now.ckd" -name Etc -prune -o \( -type f -o -type l \) ! -name '*.tab' -print) \
+	     >now.ckd/zdump-1970.tab && \
+	awk \
+	  -v now=$now \
+	  -v now_out=now.ck.out \
+	  -v zdump_table=now.ckd/zdump-now.tab \
+	  -f checknow.awk zonenow.tab
+awk \
+	  'BEGIN { \
+	     SysVzone["EST5EDT"] = 1; SysVzone["CST6CDT"] = 1; \
+	     SysVzone["MST7MDT"] = 1; SysVzone["PST8PDT"] = 1; \
+	     print "-\t-\tUTC" \
+	   } \
+	   $1 == "Zone" && !SysVzone[$2] {print "-\t-\t" $2}' \
+	  africa antarctica asia australasia  europe northamerica southamerica backward factory | \
+	 awk \
+	   -v zdump_table=now.ckd/zdump-1970.tab \
+	   -f checknow.awk
+rm -fr now.ckd
+touch now.ck.out
+mv now.ck.out now.ck
