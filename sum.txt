@@ -1,0 +1,25 @@
+===== https://arabybot.com/eclipse/
+com.arabybot.eclipse.search=1.0.0.202612281041
+com.arabybot.eclipse.search.feature.feature.group=1.0.0.202612281041
+com.arabybot.eclipse.search.feature.feature.jar=1.0.0.202612281041
+!ENTRY org.eclipse.equinox.p2.director 0 0 2026-12-28 10:55:50.314
+!MESSAGE Overall install request is satisfiable
+!SUBENTRY 1 org.eclipse.equinox.p2.director 0 0 2026-12-28 10:55:50.314
+!MESSAGE Add request for Arabic Search 1.0.0.202612281041 (com.arabybot.eclipse.search.feature.feature.group 1.0.0.202612281041) is satisfiable
+Operation completed in 4460 ms.
+--- into a new Eclipse 2026-12
+!MESSAGE Add request for Arabic Search 1.0.0.202612281041 (com.arabybot.eclipse.search.feature.feature.group 1.0.0.202612281041) is satisfiable
+!SUBENTRY 1 org.eclipse.equinox.p2.director 0 0 2026-12-28 10:56:15.218
+!MESSAGE Add request for Eclipse Platform 4.42.0.I20261125-2300 (org.eclipse.platform.ide 4.42.0.I20261125-2300) is satisfiable
+Operation completed in 62742 ms.
+There were errors. See log file: /home/runner/work/arabybot-python/arabybot-python/eclipse/configuration/1798455354590.log
+      7 !MESSAGE Unable to read repository at file:/home/runner/work/arabybot-python/arabybot-python/new-com.arabybot.eclipse.search.feature.feature.group/p2/org.eclipse.equinox.p2.repository/cache/20
+      6 !MESSAGE Provisioning exception
+      2 !MESSAGE Overall install request is satisfiable
+      2 !MESSAGE Add request for Arabic Search 1.0.0.202612281041 (com.arabybot.eclipse.search.feature.feature.group 1.0.0.202612281041) is satisfiable
+      1 !MESSAGE Unable to read repository at https://download.eclipse.org/releases/2026-12/.
+      1 !MESSAGE Add request for Eclipse Platform 4.42.0.I20261125-2300 (org.eclipse.platform.ide 4.42.0.I20261125-2300) is satisfiable
+com.arabybot.eclipse.search_1.0.0.202612281041.jar
+org.eclipse.platform_4.42.0.v20261125-2300
+com.arabybot.eclipse.search_1.0.0.202612281041.jar
+com.arabybot.eclipse.search.feature.feature.group/1.0.0.202612281041
