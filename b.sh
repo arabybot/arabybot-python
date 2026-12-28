@@ -1,12 +1,6 @@
-openssl version
-fetch -q -o /tmp/dns.json https://data.iana.org/rdap/dns.json
-for t in shop info tech; do
-  s=$(tr -d ' \n' < /tmp/dns.json | sed 's/\]\]/\
-/g' | grep "\"$t\"" | grep -o 'https:[^"]*' | head -1); h=$(echo "$s" | sed 's,https://,,; s,/.*,,'); p=$(echo "$s" | sed 's,https://[^/]*,,')
-  echo "=== $t $s"
-  fetch -v -T 15 -o /dev/null "${s%/}/domain/google.$t" 2>&1 | tail -n 3
-  for g in default X25519:P-256:P-384; do
-    o=; [ $g = default ] || o="-groups $g"
-    echo "-- openssl $g"; printf 'GET %sdomain/google.%s HTTP/1.1\r\nHost: %s\r\nAccept: */*\r\nConnection: close\r\n\r\n' "$p" "$t" "$h" | timeout 15 openssl s_client -quiet $o -connect "$h:443" -servername "$h" -verify 9 -verify_return_error -verify_hostname "$h" 2>&1 | grep -v "^verify\|^depth" | cut -c1-160 | head -n 6
-  done
-done
+U='https://rdap.gmoregistry.net/rdap/domain/google.shop'
+for i in 1 2 3; do
+for a in 'fetch libfetch/2.0' 'freebsd-domain-expiry/1.0.0 (+https://arabyhost.com)' 'freebsd-domain-expiry/1.0.0' 'Mozilla/5.0 (compatible; freebsd-domain-expiry/1.0.0; +https://arabyhost.com)'; do
+  echo "== $a"; fetch -T 15 -o /tmp/x --user-agent="$a" "$U" 2>&1 | tail -n 1 | cut -c1-150; grep -c expiration /tmp/x; rm -f /tmp/x
+done; done
+fetch -v -T 15 -o - --user-agent='freebsd-domain-expiry/1.0.0 (+https://arabyhost.com)' "$U" 2>&1 | cut -c1-200 | tail -n 6
