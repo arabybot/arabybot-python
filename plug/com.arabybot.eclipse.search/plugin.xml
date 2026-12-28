@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+   <extension point="org.eclipse.search.searchPages">
+      <page
+            id="com.arabybot.eclipse.search.page"
+            label="%page"
+            class="com.arabybot.eclipse.search.SpellingSearchPage"
+            icon="icons/search.png"
+            sizeHint="460,220"
+            showScopeSection="true"
+            canSearchEnclosingProjects="true"
+            tabPosition="2"
+            canSearchOpenedEditors="true"/>
+   </extension>
+   <extension point="org.eclipse.ui.commands">
+      <command
+            id="com.arabybot.eclipse.search.open"
+            name="%command"
+            description="%description"
+            categoryId="org.eclipse.search.ui.category.search"
+            defaultHandler="com.arabybot.eclipse.search.OpenSearch"/>
+   </extension>
+   <extension point="org.eclipse.ui.commandImages">
+      <image commandId="com.arabybot.eclipse.search.open" icon="icons/search.png"/>
+   </extension>
+   <extension point="org.eclipse.ui.menus">
+      <menuContribution allPopups="false" locationURI="menu:org.eclipse.search.menu?after=dialogGroup">
+         <command commandId="com.arabybot.eclipse.search.open" label="%menu"/>
+      </menuContribution>
+   </extension>
+</plugin>
