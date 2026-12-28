@@ -1,0 +1,4 @@
+[28-Dec-2026 11:25:21 Africa/Cairo] PHP Fatal error:  Uncaught Error: end(): Argument #1 ($array) could not be passed by reference in /home/arabybot/arabybot-npm/contact-form-whatsapp/tests/run.php:161
+Stack trace:
+#0 {main}
+  thrown in /home/arabybot/arabybot-npm/contact-form-whatsapp/tests/run.php on line 161
