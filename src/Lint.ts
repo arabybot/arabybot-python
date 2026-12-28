@@ -125,6 +125,8 @@ export class Lint {
         const known = names.get(name.toLowerCase());
         if (!known || !known.section) return this.Unknown(t, "<" + name, true);
         if (!known.here) return this.Say("error", "notHere", t, "<" + known.name + ">");
+        // <IfModule x>Header set A b</IfModule>: to Apache all of this is the name of a module
+        if (args.some(a => a.kind == "word" && a.text.includes("</"))) return this.Say("error", "sameLine", t, "<" + known.name + ">");
         // Apache looks for the last > of the line and does not read what comes after it
         let end = args.length - 1;
         while (end >= 0 && (args[end].kind != "word" || !args[end].text.endsWith(">"))) end--;

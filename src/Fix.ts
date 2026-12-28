@@ -32,6 +32,13 @@ export function Fix(text: string, finding: Finding): string | undefined {
             return put(line.replace(/\[[^\]]*\](?=[^\]]*$)/, flags => flags.replace(/\s+/g, "")));
         case "noBracket":
             return put(line.replace(/\s*$/, ">"));
+        case "sameLine": {
+            const parts = /^(\s*)(<[^>]*>)\s*(.*?)\s*(<\/[^>]*>)\s*$/.exec(line);
+            if (!parts) return undefined;
+            const [, indent, open, inside, close] = parts;
+            lines.splice(i, 1, indent + open, ...(inside ? [indent + "    " + inside] : []), indent + close);
+            return lines.join(end);
+        }
         case "comment": {
             // Apache has no comments at the end of a line, so it moves to a line of its own
             const at = line.indexOf(first);
@@ -46,9 +53,19 @@ export function Fix(text: string, finding: Finding): string | undefined {
             lines.splice(at, 0, (/^\s*/.exec(line) || [""])[0] + "RewriteEngine On");
             return lines.join(end);
         }
-        case "unclosed":
-            while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
-            return lines.concat(second, "").join(end);
+        case "unclosed": {
+            // it ends where its own block of lines does: at the first empty line, or with the file
+            let last = i + 1, depth = 0;
+            for (; last < lines.length && (lines[last].trim() || depth > 0); last++) {
+                if (/^\s*<\/\w/.test(lines[last])) depth--;
+                else if (/^\s*<\w/.test(lines[last])) depth++;
+                if (depth < 0) break;
+            }
+            if (depth > 0) last = lines.length;
+            while (last > i + 1 && !lines[last - 1].trim()) last--;
+            lines.splice(last, 0, (/^\s*/.exec(line) || [""])[0] + second);
+            return lines.join(end);
+        }
     }
     return undefined;
 }
