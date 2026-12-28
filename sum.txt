@@ -1,0 +1,32 @@
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+Version: 1.8.0-1
+/usr/share/locale-langpack/ar/LC_MESSAGES/gparted.mo
+--- after enlarging
+NAME        SIZE FSTYPE MOUNTPOINT
+loop20       16G        
+├─loop20p1    7G ext4   /mnt/r
+└─loop20p2 1023M swap   
+/dev/loop20p1   6.8G  1.9G  4.6G  29% /mnt/r
+16:29:36
+$ growpart with swap behind
+NOCHANGE: partition 1 is size 14678016. it cannot be grown
+exit 1
+$ parted print
+Warning: Not all of the space available to /dev/loop20 appears to be used, you
+can fix the GPT to use all of the space (an extra 16777216 blocks) or continue
+with the current setting? 
+                                                                          Model: Loopback device (loopback)
+Disk /dev/loop20: 17.2GB
+Sector size (logical/physical): 512B/512B
+Partition Table: gpt
+Disk Flags: 
+
+Number  Start   End     Size    File system     Name  Flags
+ 1      1049kB  7516MB  7515MB  ext4            root
+ 2      7516MB  8589MB  1073MB  linux-swap(v1)  swap  swap
+
+Resize/Move /dev/loop20p2
+Window 4198205
+  Position: 222,226 (screen: 0)
+  Geometry: 552x290
+dialog 222 226 552 290
