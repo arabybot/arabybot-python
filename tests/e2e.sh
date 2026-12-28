@@ -20,14 +20,15 @@ clamd_off() { sudo systemctl stop clamav-daemon clamav-daemon.socket; sudo rm -f
 printf 'FROM php:%s-cli\nRUN docker-php-ext-install mysqli > /dev/null\n' "$PHP" | docker build -q -t "wp-php:$PHP" - > /dev/null
 in_php() { docker run --rm -i --network host -v "$W:$W" -v /run/clamav:/run/clamav -v /var/run/mysqld:/var/run/mysqld -u "$(id -u):$(id -g)" -e HOME="$W" -w "$W/site" "wp-php:$PHP" "$@"; }
 wp() { in_php php -d memory_limit=512M "$W/wp.phar" "$@"; }
-curl -sSL https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar -o "$W/wp.phar"; mkdir "$W/site"
+curl -sSL https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar -o "$W/wp.phar"; curl -sSL https://wordpress.org/latest.tar.gz | tar xz -C "$W"; mv "$W/wordpress" "$W/site"
 sudo systemctl start mysql; mysql -uroot -proot -e 'DROP DATABASE IF EXISTS wp; CREATE DATABASE wp;' 2>/dev/null
-wp core download --quiet; wp config create --dbname=wp --dbuser=root --dbpass=root --dbhost=127.0.0.1 --quiet
+wp config create --dbname=wp --dbuser=root --dbpass=root --dbhost=127.0.0.1 --quiet
 wp config set WP_DEBUG true --raw --quiet; wp config set WP_DEBUG_LOG "$W/debug.log" --quiet; wp config set WP_DEBUG_DISPLAY false --raw --quiet; wp config set WP_ENVIRONMENT_TYPE local --quiet
 wp core install --url=$SITE --title=Test --admin_user=admin --admin_password=admin --admin_email=a@example.com --skip-email --quiet
 wp rewrite structure '/%postname%/' --quiet
+wp core is-installed || { echo "WordPress was not installed"; exit 1; }
 echo "WordPress $(wp core version), PHP $(in_php php -r 'echo PHP_VERSION;'), $(clamd --version)"
-wp plugin install contact-form-7 --activate --quiet
+curl -sSL https://downloads.wordpress.org/plugin/contact-form-7.latest-stable.zip -o "$W/cf7.zip"; unzip -q "$W/cf7.zip" -d "$W/site/wp-content/plugins"; wp plugin activate contact-form-7 --quiet
 mkdir -p "$W/site/wp-content/mu-plugins"; cp "$HERE/clamd-upload-check.php" "$W/site/wp-content/mu-plugins/"
 cat > "$W/site/wp-content/mu-plugins/z-dump.php" <<'P'
 <?php
@@ -78,9 +79,9 @@ has "$(media big.txt)" '"source_url"' "it is accepted when wp-config.php says so
 has "$(media bad.txt)" 'the virus scanner found something in it' "an infected one still is not"
 clamd_off; has "$(media good.txt)" '"source_url"' "clamd is off: accepted"; has "$(health)" 'accepted without a check' "and Site Health says so"; clamd_on
 echo "== other languages, names and a network address"
-wp language core install ar fr_FR --quiet; wp site switch-language ar --quiet
+wp option update WPLANG ar --quiet
 has "$(wp eval 'echo ArabyHost\ClamdUploadCheck\sentence( "infected" );')" 'وجد فاحص الفيروسات' "Arabic"
-wp site switch-language fr_FR --quiet; has "$(wp eval 'echo ArabyHost\ClamdUploadCheck\sentence( "unsure" );')" 'Réessayez plus tard' "French"; wp site switch-language en_US --quiet
+wp option update WPLANG fr_FR --quiet; has "$(wp eval 'echo ArabyHost\ClamdUploadCheck\sentence( "unsure" );')" 'Réessayez plus tard' "French"; wp option update WPLANG "" --quiet
 printf %s "$EICAR" > "$(printf 'x\nFAKE LINE.txt')"; media "$(printf 'x\nFAKE LINE.txt')" > /dev/null
 python3 -c "
 import socket,threading
