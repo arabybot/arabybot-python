@@ -1,0 +1,112 @@
+ii  nut-client                              2.8.4+really-2                      
+ii  nut-server                              2.8.4+really-2                      
+grep: /etc/nut/upsmon.conf: Permission denied
+uid=105(nut) gid=113(nut) groups=113(nut)
+drwxrwx--- 3 nut  nut   60 Dec 28 11:02 /run/nut
+drwxrwx--- 2 root nut 4096 Oct 17  2025 /var/lib/nut
+..................
+----------------------------------------------------------------------
+Ran 18 tests in 15.548s
+
+OK
+Network UPS Tools upsmon 2.8.4 release
+
+== the UPS now says OL 100
+$ runuser -u nut -- nut-whatsapp test
+test: sent to 2010...567
+messages: [["Cairo office: a test", "Nothing happened. This is what a message looks like."]]
+$ systemctl mask --now nut-monitor nut-server nut-driver-enumerator.path nut-driver-enumerator.service nut-driver@office
+Created symlink '/etc/systemd/system/nut-monitor.service' → '/dev/null'.
+Created symlink '/etc/systemd/system/nut-server.service' → '/dev/null'.
+Created symlink '/etc/systemd/system/nut-driver-enumerator.path' → '/dev/null'.
+Created symlink '/etc/systemd/system/nut-driver-enumerator.service' → '/dev/null'.
+Created symlink '/etc/systemd/system/nut-driver@office.service' → '/dev/null'.
+$ upsdrvctl start
+Network UPS Tools upsdrvctl - UPS driver controller 2.8.4 release
+Network UPS Tools 2.8.4 release - Device simulation and repeater driver 0.22
+Listening on socket /run/nut/dummy-ups-office
+WARNING: upsdrvctl was called directly on a system with systemd support.
+    Please consider using 'upsdrvsvcctl' instead, to avoid conflicts with
+    nut-driver service instances prepared by 'nut-driver-enumerator'!
+$ upsd
+Network UPS Tools upsd 2.8.4 release
+listening on 127.0.0.1 port 3493
+Connected to UPS [office]: dummy-ups-office
+Found 1 UPS defined in ups.conf
+$ upsc office@localhost
+Init SSL without certificate database
+battery.charge: 100
+battery.runtime: 2280
+device.mfr: Dummy
+device.model: Office
+device.type: ups
+driver.debug: 0
+driver.flag.allow_killpower: 0
+driver.name: dummy-ups
+driver.parameter.mode: dummy-once
+driver.parameter.pollinterval: 2
+driver.parameter.port: office.dev
+driver.parameter.synchronous: auto
+driver.state: quiet
+driver.version: 2.8.4
+driver.version.internal: 0.22
+ups.mfr: Dummy
+ups.model: Office
+ups.status: OL
+$ upsmon
+Network UPS Tools upsmon 2.8.4 release
+UPS: office@localhost (primary) (power value 1)
+Using power down flag file /etc/killpower
+messages: [["Cairo office: a test", "Nothing happened. This is what a message looks like."]]
+== the UPS now says OB DISCHRG 92
+== the UPS now says OL CHRG 91
+messages: [["Cairo office: a test", "Nothing happened. This is what a message looks like."]]
+== the UPS now says OB DISCHRG 90
+messages: [["Cairo office: a test", "Nothing happened. This is what a message looks like."], ["Cairo office: power cut", "Since 11:03. Battery 90%. Time left: 38 min."]]
+== the UPS now says OL CHRG 71
+messages: [["Cairo office: a test", "Nothing happened. This is what a message looks like."], ["Cairo office: power cut", "Since 11:03. Battery 90%. Time left: 38 min."], ["Cairo office: the power is back", "It was out from 11:03 to 11:03, 1 min. Battery 71%."]]
+== the UPS now says OB RB DISCHRG 60
+messages: [["Cairo office: a test", "Nothing happened. This is what a message looks like."], ["Cairo office: power cut", "Since 11:03. Battery 90%. Time left: 38 min."], ["Cairo office: the power is back", "It was out from 11:03 to 11:03, 1 min. Battery 71%."], ["Cairo office: the UPS needs a new battery", "It reports that the old one no longer holds."], ["Cairo office: power cut", "Since 11:03. Battery 60%. Time left: 38 min."]]
+== the UPS now says OB LB DISCHRG 9
+messages: [["Cairo office: a test", "Nothing happened. This is what a message looks like."], ["Cairo office: power cut", "Since 11:03. Battery 90%. Time left: 38 min."], ["Cairo office: the power is back", "It was out from 11:03 to 11:03, 1 min. Battery 71%."], ["Cairo office: the UPS needs a new battery", "It reports that the old one no longer holds."], ["Cairo office: power cut", "Since 11:03. Battery 60%. Time left: 38 min."], ["Cairo office: the battery is low", "Battery 9%. Time left: 1 min. The server will shut down soon."], ["Cairo office: the server is shutting down", "NUT is closing it in good order."]]
+memory: {"out": {"office@localhost": 1798455838.0338655}, "battery": {"office@localhost": 1798455838.0339022}, "down": {"server": 1798455848.096408}}
+== the UPS now says OL CHRG 30
+$ runuser -u nut -- nut-whatsapp boot
+back: sent to 2010...567
+messages: [["Cairo office: a test", "Nothing happened. This is what a message looks like."], ["Cairo office: power cut", "Since 11:03. Battery 90%. Time left: 38 min."], ["Cairo office: the power is back", "It was out from 11:03 to 11:03, 1 min. Battery 71%."], ["Cairo office: the UPS needs a new battery", "It reports that the old one no longer holds."], ["Cairo office: power cut", "Since 11:03. Battery 60%. Time left: 38 min."], ["Cairo office: the battery is low", "Battery 9%. Time left: 1 min. The server will shut down soon."], ["Cairo office: the server is shutting down", "NUT is closing it in good order."], ["Cairo office: the power is back", "It was out from 11:03 to 11:04, 1 min. Battery 30%."]]
+ALL GOOD
+Dec 28 11:03:11 runnervmee2he nut-whatsapp[3006]: every user of this server can read /tmp/tmp4sgq2tme/whatsapp.conf, and it holds your send key. Run: chmod 640 /tmp/tmp4sgq2tme/whatsapp.conf
+Dec 28 11:03:11 runnervmee2he nut-whatsapp[3007]: /tmp/tmp4sgq2tme/whatsapp.conf: key must be your send key from ArabyBot. It starts with abk_
+Dec 28 11:03:11 runnervmee2he nut-whatsapp[3008]: no phone. Write at least one in the setting to, with its country code, such as 201001234567
+Dec 28 11:03:11 runnervmee2he nut-whatsapp[3009]: 123 is not a phone number with its country code, such as 201001234567
+Dec 28 11:03:11 runnervmee2he nut-whatsapp[3010]: /tmp/tmp4sgq2tme/whatsapp.conf: wait is a number of seconds
+Dec 28 11:03:11 runnervmee2he nut-whatsapp[3011]: /tmp/tmp4sgq2tme/whatsapp.conf: there is no setting called phone
+Dec 28 11:03:11 runnervmee2he nut-whatsapp[3012]: /tmp/tmp4sgq2tme/whatsapp.conf: there is no setting called phone
+Dec 28 11:03:11 runnervmee2he nut-whatsapp[3013]: low: sent to 2010...567
+Dec 28 11:03:11 runnervmee2he nut-whatsapp[3017]: down: sent to 2010...567
+Dec 28 11:03:11 runnervmee2he nut-whatsapp[3019]: down: not told to 2010...567. HTTP 503
+Dec 28 11:03:12 runnervmee2he nut-whatsapp[3020]: test: not told to 2010...567. ArabyBot: template_not_found: No approved template has this name.
+Dec 28 11:03:12 runnervmee2he nut-whatsapp[3020]: the test did not reach everybody
+Dec 28 11:03:12 runnervmee2he nut-whatsapp[3042]: test: sent to 2010...567
+Dec 28 11:03:50 runnervmee2he nut-whatsapp[3494]: out: sent to 2010...567
+Dec 28 11:03:54 runnervmee2he nut-whatsapp[3501]: back: sent to 2010...567
+Dec 28 11:03:58 runnervmee2he nut-whatsapp[3510]: battery: sent to 2010...567
+Dec 28 11:04:04 runnervmee2he nut-whatsapp[3511]: out: sent to 2010...567
+Dec 28 11:04:08 runnervmee2he nut-whatsapp[3526]: low: sent to 2010...567
+Dec 28 11:04:08 runnervmee2he nut-whatsapp[3533]: down: sent to 2010...567
+Dec 28 11:04:15 runnervmee2he nut-whatsapp[3556]: back: sent to 2010...567
+Dec 28 11:03:19 runnervmee2he upsmon[3476]: Startup successful
+Dec 28 11:03:19 runnervmee2he upsmon[3477]: upsnotify: notify about state NOTIFY_STATE_READY_WITH_PID with libsystemd: was requested, but not running as a service unit now, will not spam more about it
+Dec 28 11:03:19 runnervmee2he upsmon[3477]: upsnotify: failed to notify about state NOTIFY_STATE_READY_WITH_PID: no notification tech defined, will not spam more about it
+Dec 28 11:03:19 runnervmee2he upsmon[3477]: upsmon: initialized OS integration for sleep inhibitor
+Dec 28 11:03:19 runnervmee2he upsmon[3477]: upsmon: initialized OS integration for sleep/wake monitoring
+Dec 28 11:03:19 runnervmee2he upsmon[3477]: upsnotify: logged the systemd watchdog situation once, will not spam more about it
+Dec 28 11:03:29 runnervmee2he upsmon[3477]: UPS office@localhost on battery
+Dec 28 11:03:33 runnervmee2he upsmon[3477]: UPS office@localhost on line power
+Dec 28 11:03:43 runnervmee2he upsmon[3477]: UPS office@localhost on battery
+Dec 28 11:03:53 runnervmee2he upsmon[3477]: UPS office@localhost on line power
+Dec 28 11:03:57 runnervmee2he upsmon[3477]: UPS office@localhost on battery
+Dec 28 11:03:57 runnervmee2he upsmon[3477]: UPS office@localhost battery needs to be replaced
+Dec 28 11:04:07 runnervmee2he upsmon[3477]: UPS office@localhost battery is low
+Dec 28 11:04:07 runnervmee2he upsmon[3477]: Executing automatic power-fail shutdown
+Dec 28 11:04:08 runnervmee2he upsmon[3477]: Auto logout and shutdown proceeding
