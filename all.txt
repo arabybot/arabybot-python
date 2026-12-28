@@ -1,0 +1,1072 @@
+######## 3
+Unable to find image 'firebirdsql/firebird:3' locally
+3: Pulling from firebirdsql/firebird
+40748add9f4f: Pulling fs layer
+d6ccf89312a0: Pulling fs layer
+ab721825a7ff: Pulling fs layer
+fcc2390a8725: Pulling fs layer
+be481e4ed647: Pulling fs layer
+39e287f033dd: Pulling fs layer
+cc4e51e272da: Pulling fs layer
+cc4e51e272da: Download complete
+ab721825a7ff: Download complete
+40748add9f4f: Download complete
+39e287f033dd: Download complete
+d6ccf89312a0: Download complete
+fcc2390a8725: Download complete
+be481e4ed647: Download complete
+44136fa355b3: Already exists
+4fbd678005e0: Download complete
+40748add9f4f: Pull complete
+cc4e51e272da: Pull complete
+ab721825a7ff: Pull complete
+39e287f033dd: Pull complete
+d6ccf89312a0: Pull complete
+fcc2390a8725: Pull complete
+be481e4ed647: Pull complete
+Digest: sha256:f49d28b1f91ec896c49a60f8311ab498d326bfdd7106181ae2e40d8738953b9e
+Status: Downloaded newer image for firebirdsql/firebird:3
+3 2 weeks ago
+==== 3 pairs
+ISQL Version: LI-V3.0.14.33856 Firebird 3.0
+Server version:
+Firebird/Linux/AMD/Intel/x64 (access method), version "LI-V3.0.14.33856 Firebird 3.0"
+Firebird/Linux/AMD/Intel/x64 (remote server), version "LI-V3.0.14.33856 Firebird 3.0/tcp (7525dbbcfe42)/P15:C"
+Firebird/Linux/AMD/Intel/x64 (remote interface), version "LI-V3.0.14.33856 Firebird 3.0/tcp (7525dbbcfe42)/P15:C"
+on disk structure version 12.0
+
+RDB$GET_CONTEXT                                                                                                                                                                                                                                                 
+=============================================================================== 
+3.0.14                                                                                                                                                                                                                                                          
+
+
+COLL                            CS                                 ATTR 
+=============================== =============================== ======= 
+ISO8859_6                       ISO8859_6                             1 
+UCS_BASIC                       UTF8                                  1 
+UNICODE                         UTF8                                  1 
+UNICODE_CI                      UTF8                                  3 
+UNICODE_CI_AI                   UTF8                                  7 
+UTF8                            UTF8                                  1 
+WIN1256                         WIN1256                               1 
+
+
+          ID A                                        B                                                BIN_          UNI           CI         CIAI         ARAI         CONT       CONTAI       LIKEAI      STARTAI 
+============ ======================================== ======================================== ============ ============ ============ ============ ============ ============ ============ ============ ============ 
+           1 أحمد                                     احمد                                                0            0            0            0            1            0            1            1            1 
+           2 إيمان                                    ايمان                                               0            0            0            0            1            0            1            1            1 
+           3 آمال                                     امال                                                0            0            0            0            0            0            1            1            1 
+           4 على                                      علي                                                 0            0            0            0            1            0            0            0            0 
+           5 هبة                                      هبه                                                 0            0            0            0            0            0            0            0            0 
+           6 مُحَمَّد                                 محمد                                                0            0            0            1            1            0            1            1            1 
+           7 محـــمد                                  محمد                                                0            1            1            1            1            0            0            0            0 
+           8 سؤال                                     سوال                                                0            0            0            0            0            0            1            1            1 
+           9 فائز                                     فايز                                                0            0            0            0            0            0            1            1            1 
+          10 ٠١٠                                      010                                                 0            1            1            1            1            0            0            0            0 
+          11 شئ                                       شيء                                                 0            0            0            0            0            0            0            0            0 
+
+==== 3 win
+
+          ID A                                        B                                                BIN_         W_AI       W_LIKE       W_CONT 
+============ ======================================== ======================================== ============ ============ ============ ============ 
+           1 أحمد                                     احمد                                                0            0            1            1 
+           2 إيمان                                    ايمان                                               0            0            1            1 
+           3 آمال                                     امال                                                0            0            1            1 
+           4 على                                      علي                                                 0            0            0            0 
+           5 هبة                                      هبه                                                 0            0            0            0 
+           6 مُحَمَّد                                 محمد                                                0            1            1            1 
+           7 محـــمد                                  محمد                                                0            1            0            0 
+           8 سؤال                                     سوال                                                0            0            1            1 
+           9 فائز                                     فايز                                                0            0            1            1 
+          11 شئ                                       شيء                                                 0            0            0            0 
+
+
+      UTF8_BINARY 
+================= 
+              0:1 
+==============================================================================
+UTF8_BINARY:  
+آدم أحمد إبراهيم اسلام بدر تامر جورج هاني هبة وليد يحيى يحيي يوسف پيتر چيهان
+==============================================================================
+
+
+          UNICODE 
+================= 
+              0:3 
+==============================================================================
+UNICODE:  
+آدم أحمد إبراهيم اسلام بدر پيتر تامر جورج چيهان هاني هبة وليد يحيى يحيي يوسف
+==============================================================================
+
+
+            CI_AI 
+================= 
+              0:5 
+==============================================================================
+CI_AI:  
+آدم أحمد إبراهيم اسلام بدر پيتر تامر جورج چيهان هاني هبة وليد يحيى يحيي يوسف
+==============================================================================
+
+
+            AR_AI 
+================= 
+              0:7 
+==============================================================================
+AR_AI:  
+آدم إبراهيم أحمد اسلام بدر پيتر تامر جورج چيهان هاني هبة وليد يحيى يحيي يوسف
+==============================================================================
+
+
+       WIN_BINARY 
+================= 
+              0:c 
+==============================================================================
+WIN_BINARY:  
+پيتر چيهان آدم أحمد إبراهيم اسلام بدر تامر جورج هاني هبة وليد يحيى يحيي يوسف
+==============================================================================
+
+==== 3 fn
+
+          ID A                                        B                                        KA                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         FN         FNAI 
+============ ======================================== ======================================== =============================================================================== ============ ============ 
+           1 أحمد                                     احمد                                     احمد                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        1            1 
+           2 إيمان                                    ايمان                                    ايمان                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       1            1 
+           3 آمال                                     امال                                     امال                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        1            1 
+           4 على                                      علي                                      علي                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         1            1 
+           5 هبة                                      هبه                                      هبه                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         1            1 
+           6 مُحَمَّد                                 محمد                                     مُحَمَّد                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    0            1 
+           7 محـــمد                                  محمد                                     محـــمد                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     0            1 
+           8 سؤال                                     سوال                                     سوال                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        1            1 
+           9 فائز                                     فايز                                     فايز                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        1            1 
+          10 ٠١٠                                      010                                      ٠١٠                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         0            1 
+          11 شئ                                       شيء                                      شي                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          0            0 
+
+
+PLAN (CUSTOMERS NATURAL)
+Current memory = 20665264
+Delta memory = 12112
+Max memory = 20757376
+Elapsed time = 0.028 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 207248
+
+PLAN (CUSTOMERS NATURAL)
+Current memory = 20665984
+Delta memory = 720
+Max memory = 20757376
+Elapsed time = 0.057 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 207248
+
+PLAN (CUSTOMERS NATURAL)
+
+          ID NAME                                                                                                 
+============ =============================================================================== 
+      200001 أحمد فؤاد                                                                                            
+      200002 احمد فواد                                                                                            
+      200003 أَحمد فُؤاد                                                                                          
+
+Current memory = 20709232
+Delta memory = 43248
+Max memory = 20757376
+Elapsed time = 1.312 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 207248
+
+PLAN (CUSTOMERS INDEX (CUSTOMERS_AR))
+
+          ID NAME                                                                                                 
+============ =============================================================================== 
+      200001 أحمد فؤاد                                                                                            
+      200002 احمد فواد                                                                                            
+      200003 أَحمد فُؤاد                                                                                          
+
+Current memory = 20749888
+Delta memory = 63584
+Max memory = 88885568
+Elapsed time = 0.001 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 4
+Writes = 0
+Fetches = 22
+
+PLAN (CUSTOMERS INDEX (CUSTOMERS_AR))
+
+          ID NAME                                                                                                 
+============ =============================================================================== 
+      200001 أحمد فؤاد                                                                                            
+      200002 احمد فواد                                                                                            
+      200003 أَحمد فُؤاد                                                                                          
+
+Current memory = 20750352
+Delta memory = 464
+Max memory = 88885568
+Elapsed time = 0.000 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 13
+
+PLAN (CUSTOMERS NATURAL)
+
+                COUNT 
+===================== 
+                    3 
+
+Current memory = 20749616
+Delta memory = -736
+Max memory = 88885568
+Elapsed time = 0.847 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 1809
+Writes = 0
+Fetches = 207248
+
+PLAN (CUSTOMERS INDEX (CUSTOMERS_KEY))
+
+          ID NAME                                                                                                 
+============ =============================================================================== 
+      200001 أحمد فؤاد                                                                                            
+      200002 احمد فواد                                                                                            
+      200003 أَحمد فُؤاد                                                                                          
+
+Current memory = 20773728
+Delta memory = 54176
+Max memory = 88916624
+Elapsed time = 0.001 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 4
+Writes = 0
+Fetches = 21
+
+PLAN (CUSTOMERS INDEX (CUSTOMERS_KEY))
+
+          ID NAME                                                                                                 
+============ =============================================================================== 
+      200001 أحمد فؤاد                                                                                            
+      200002 احمد فواد                                                                                            
+      200003 أَحمد فُؤاد                                                                                          
+
+Current memory = 20774208
+Delta memory = 480
+Max memory = 88916624
+Elapsed time = 0.000 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 14
+######## 4
+Unable to find image 'firebirdsql/firebird:4' locally
+4: Pulling from firebirdsql/firebird
+db55cbfc2dc5: Pulling fs layer
+aa9154a944af: Pulling fs layer
+6bc79e9ef970: Pulling fs layer
+e8c551b48fa6: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Already exists
+db55cbfc2dc5: Download complete
+aa9154a944af: Download complete
+6bc79e9ef970: Download complete
+44136fa355b3: Already exists
+e8c551b48fa6: Download complete
+cfd2f7edcb45: Download complete
+4f4fb700ef54: Pull complete
+db55cbfc2dc5: Pull complete
+aa9154a944af: Pull complete
+6bc79e9ef970: Pull complete
+e8c551b48fa6: Pull complete
+Digest: sha256:ebe100e9335c88753b898c2eb21d5cce16b46aa89a4f49d3e2178bad768398c1
+Status: Downloaded newer image for firebirdsql/firebird:4
+4 2 weeks ago
+==== 4 pairs
+ISQL Version: LI-V4.0.7.3271 Firebird 4.0
+Server version:
+Firebird/Linux/AMD/Intel/x64 (access method), version "LI-V4.0.7.3271 Firebird 4.0"
+Firebird/Linux/AMD/Intel/x64 (remote server), version "LI-V4.0.7.3271 Firebird 4.0/tcp (a7d9491d4e08)/P17:C"
+Firebird/Linux/AMD/Intel/x64 (remote interface), version "LI-V4.0.7.3271 Firebird 4.0/tcp (a7d9491d4e08)/P17:C"
+on disk structure version 13.0
+
+RDB$GET_CONTEXT                                                                                                                                                                                                                                                 
+=============================================================================================================================================================================================================================================================== 
+4.0.7                                                                                                                                                                                                                                                           
+
+
+COLL                                                            CS                                                                 ATTR 
+=============================================================== =============================================================== ======= 
+ISO8859_6                                                       ISO8859_6                                                             1 
+UCS_BASIC                                                       UTF8                                                                  1 
+UNICODE                                                         UTF8                                                                  1 
+UNICODE_CI                                                      UTF8                                                                  3 
+UNICODE_CI_AI                                                   UTF8                                                                  7 
+UTF8                                                            UTF8                                                                  1 
+WIN1256                                                         WIN1256                                                               1 
+
+
+          ID A                                        B                                                BIN_          UNI           CI         CIAI         ARAI         CONT       CONTAI       LIKEAI      STARTAI 
+============ ======================================== ======================================== ============ ============ ============ ============ ============ ============ ============ ============ ============ 
+           1 أحمد                                     احمد                                                0            0            0            0            1            0            1            1            1 
+           2 إيمان                                    ايمان                                               0            0            0            0            1            0            1            1            1 
+           3 آمال                                     امال                                                0            0            0            0            0            0            1            1            1 
+           4 على                                      علي                                                 0            0            0            0            1            0            0            0            0 
+           5 هبة                                      هبه                                                 0            0            0            0            0            0            0            0            0 
+           6 مُحَمَّد                                 محمد                                                0            0            0            1            1            0            1            1            1 
+           7 محـــمد                                  محمد                                                0            1            1            1            1            0            0            0            0 
+           8 سؤال                                     سوال                                                0            0            0            0            0            0            1            1            1 
+           9 فائز                                     فايز                                                0            0            0            0            0            0            1            1            1 
+          10 ٠١٠                                      010                                                 0            1            1            1            1            0            0            0            0 
+          11 شئ                                       شيء                                                 0            0            0            0            0            0            0            0            0 
+
+==== 4 win
+
+          ID A                                        B                                                BIN_         W_AI       W_LIKE       W_CONT 
+============ ======================================== ======================================== ============ ============ ============ ============ 
+           1 أحمد                                     احمد                                                0            0            1            1 
+           2 إيمان                                    ايمان                                               0            0            1            1 
+           3 آمال                                     امال                                                0            0            1            1 
+           4 على                                      علي                                                 0            0            0            0 
+           5 هبة                                      هبه                                                 0            0            0            0 
+           6 مُحَمَّد                                 محمد                                                0            1            1            1 
+           7 محـــمد                                  محمد                                                0            1            0            0 
+           8 سؤال                                     سوال                                                0            0            1            1 
+           9 فائز                                     فايز                                                0            0            1            1 
+          11 شئ                                       شيء                                                 0            0            0            0 
+
+
+      UTF8_BINARY 
+================= 
+              0:1 
+==============================================================================
+UTF8_BINARY:  
+آدم أحمد إبراهيم اسلام بدر تامر جورج هاني هبة وليد يحيى يحيي يوسف پيتر چيهان
+==============================================================================
+
+
+          UNICODE 
+================= 
+              0:3 
+==============================================================================
+UNICODE:  
+آدم أحمد إبراهيم اسلام بدر پيتر تامر جورج چيهان هاني هبة وليد يحيى يحيي يوسف
+==============================================================================
+
+
+            CI_AI 
+================= 
+              0:5 
+==============================================================================
+CI_AI:  
+آدم أحمد إبراهيم اسلام بدر پيتر تامر جورج چيهان هاني هبة وليد يحيى يحيي يوسف
+==============================================================================
+
+
+            AR_AI 
+================= 
+              0:7 
+==============================================================================
+AR_AI:  
+آدم إبراهيم أحمد اسلام بدر پيتر تامر جورج چيهان هاني هبة وليد يحيى يحيي يوسف
+==============================================================================
+
+
+       WIN_BINARY 
+================= 
+              0:c 
+==============================================================================
+WIN_BINARY:  
+پيتر چيهان آدم أحمد إبراهيم اسلام بدر تامر جورج هاني هبة وليد يحيى يحيي يوسف
+==============================================================================
+
+==== 4 fn
+
+          ID A                                        B                                        KA                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         FN         FNAI 
+============ ======================================== ======================================== ================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================ ============ ============ 
+           1 أحمد                                     احمد                                     احمد                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        1            1 
+           2 إيمان                                    ايمان                                    ايمان                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       1            1 
+           3 آمال                                     امال                                     امال                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        1            1 
+           4 على                                      علي                                      علي                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         1            1 
+           5 هبة                                      هبه                                      هبه                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         1            1 
+           6 مُحَمَّد                                 محمد                                     مُحَمَّد                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    0            1 
+           7 محـــمد                                  محمد                                     محـــمد                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     0            1 
+           8 سؤال                                     سوال                                     سوال                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        1            1 
+           9 فائز                                     فايز                                     فايز                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        1            1 
+          10 ٠١٠                                      010                                      ٠١٠                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         0            1 
+          11 شئ                                       شيء                                      شي                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          0            0 
+
+
+PLAN (CUSTOMERS NATURAL)
+Current memory = 20824000
+Delta memory = 10016
+Max memory = 20922416
+Elapsed time = 0.027 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 708
+Writes = 0
+Fetches = 207816
+
+PLAN (CUSTOMERS NATURAL)
+Current memory = 20824768
+Delta memory = 768
+Max memory = 20922416
+Elapsed time = 0.059 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 207816
+
+PLAN (CUSTOMERS NATURAL)
+
+          ID NAME                                                                                                 
+============ ==================================================================================================== 
+      200001 أحمد فؤاد                                                                                            
+      200002 احمد فواد                                                                                            
+      200003 أَحمد فُؤاد                                                                                          
+
+Current memory = 20867664
+Delta memory = 42896
+Max memory = 20922416
+Elapsed time = 1.245 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 207816
+
+PLAN (CUSTOMERS INDEX (CUSTOMERS_AR))
+
+          ID NAME                                                                                                 
+============ ==================================================================================================== 
+      200001 أحمد فؤاد                                                                                            
+      200002 احمد فواد                                                                                            
+      200003 أَحمد فُؤاد                                                                                          
+
+Current memory = 20920304
+Delta memory = 60992
+Max memory = 89054608
+Elapsed time = 0.001 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 4
+Writes = 0
+Fetches = 22
+
+PLAN (CUSTOMERS INDEX (CUSTOMERS_AR))
+
+          ID NAME                                                                                                 
+============ ==================================================================================================== 
+      200001 أحمد فؤاد                                                                                            
+      200002 احمد فواد                                                                                            
+      200003 أَحمد فُؤاد                                                                                          
+
+Current memory = 20920768
+Delta memory = 464
+Max memory = 89054608
+Elapsed time = 0.000 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 13
+
+PLAN (CUSTOMERS NATURAL)
+
+                COUNT 
+===================== 
+                    3 
+
+Current memory = 20920608
+Delta memory = -160
+Max memory = 89054608
+Elapsed time = 0.832 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 1951
+Writes = 0
+Fetches = 207816
+
+PLAN (CUSTOMERS INDEX (CUSTOMERS_KEY))
+
+          ID NAME                                                                                                 
+============ ==================================================================================================== 
+      200001 أحمد فؤاد                                                                                            
+      200002 احمد فواد                                                                                            
+      200003 أَحمد فُؤاد                                                                                          
+
+Current memory = 20946704
+Delta memory = 50704
+Max memory = 89089680
+Elapsed time = 0.001 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 4
+Writes = 0
+Fetches = 21
+
+PLAN (CUSTOMERS INDEX (CUSTOMERS_KEY))
+
+          ID NAME                                                                                                 
+============ ==================================================================================================== 
+      200001 أحمد فؤاد                                                                                            
+      200002 احمد فواد                                                                                            
+      200003 أَحمد فُؤاد                                                                                          
+
+Current memory = 20947184
+Delta memory = 480
+Max memory = 89089680
+Elapsed time = 0.000 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 14
+######## 5
+Unable to find image 'firebirdsql/firebird:5' locally
+5: Pulling from firebirdsql/firebird
+f3e0a1e73b1f: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+b351bb4e7997: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+f4ac927c6d39: Pulling fs layer
+d38ade4d7949: Pulling fs layer
+4f4fb700ef54: Already exists
+f3e0a1e73b1f: Download complete
+b351bb4e7997: Download complete
+f4ac927c6d39: Download complete
+d38ade4d7949: Download complete
+44136fa355b3: Already exists
+6fe7c62184de: Download complete
+4f4fb700ef54: Pull complete
+f3e0a1e73b1f: Pull complete
+b351bb4e7997: Pull complete
+f4ac927c6d39: Pull complete
+d38ade4d7949: Pull complete
+Digest: sha256:f3544a24d9dfec32ae58ad29445bf772c8bbc33a6583f62c444bd7bb4b5793cf
+Status: Downloaded newer image for firebirdsql/firebird:5
+5 2 weeks ago
+==== 5 pairs
+ISQL Version: LI-V5.0.4.1812 Firebird 5.0
+Server version:
+Firebird/Linux/AMD/Intel/x64 (access method), version "LI-V5.0.4.1812 Firebird 5.0"
+Firebird/Linux/AMD/Intel/x64 (remote server), version "LI-V5.0.4.1812 Firebird 5.0/tcp (4a660e338abf)/P19:C"
+Firebird/Linux/AMD/Intel/x64 (remote interface), version "LI-V5.0.4.1812 Firebird 5.0/tcp (4a660e338abf)/P19:C"
+on disk structure version 13.1
+
+RDB$GET_CONTEXT                                                                                                                                                                                                                                                 
+=============================================================================================================================================================================================================================================================== 
+5.0.4                                                                                                                                                                                                                                                           
+
+
+COLL                                                            CS                                                                 ATTR 
+=============================================================== =============================================================== ======= 
+ISO8859_6                                                       ISO8859_6                                                             1 
+UCS_BASIC                                                       UTF8                                                                  1 
+UNICODE                                                         UTF8                                                                  1 
+UNICODE_CI                                                      UTF8                                                                  3 
+UNICODE_CI_AI                                                   UTF8                                                                  7 
+UTF8                                                            UTF8                                                                  1 
+WIN1256                                                         WIN1256                                                               1 
+
+
+          ID A                                        B                                                BIN_          UNI           CI         CIAI         ARAI         CONT       CONTAI       LIKEAI      STARTAI 
+============ ======================================== ======================================== ============ ============ ============ ============ ============ ============ ============ ============ ============ 
+           1 أحمد                                     احمد                                                0            0            0            0            1            0            1            1            1 
+           2 إيمان                                    ايمان                                               0            0            0            0            1            0            1            1            1 
+           3 آمال                                     امال                                                0            0            0            0            0            0            1            1            1 
+           4 على                                      علي                                                 0            0            0            0            1            0            0            0            0 
+           5 هبة                                      هبه                                                 0            0            0            0            0            0            0            0            0 
+           6 مُحَمَّد                                 محمد                                                0            0            0            1            1            0            1            1            1 
+           7 محـــمد                                  محمد                                                0            1            1            1            1            0            0            0            0 
+           8 سؤال                                     سوال                                                0            0            0            0            0            0            1            1            1 
+           9 فائز                                     فايز                                                0            0            0            0            0            0            1            1            1 
+          10 ٠١٠                                      010                                                 0            1            1            1            1            0            0            0            0 
+          11 شئ                                       شيء                                                 0            0            0            0            0            0            0            0            0 
+
+==== 5 win
+
+          ID A                                        B                                                BIN_         W_AI       W_LIKE       W_CONT 
+============ ======================================== ======================================== ============ ============ ============ ============ 
+           1 أحمد                                     احمد                                                0            0            1            1 
+           2 إيمان                                    ايمان                                               0            0            1            1 
+           3 آمال                                     امال                                                0            0            1            1 
+           4 على                                      علي                                                 0            0            0            0 
+           5 هبة                                      هبه                                                 0            0            0            0 
+           6 مُحَمَّد                                 محمد                                                0            1            1            1 
+           7 محـــمد                                  محمد                                                0            1            0            0 
+           8 سؤال                                     سوال                                                0            0            1            1 
+           9 فائز                                     فايز                                                0            0            1            1 
+          11 شئ                                       شيء                                                 0            0            0            0 
+
+
+      UTF8_BINARY 
+================= 
+              0:1 
+==============================================================================
+UTF8_BINARY:  
+آدم أحمد إبراهيم اسلام بدر تامر جورج هاني هبة وليد يحيى يحيي يوسف پيتر چيهان
+==============================================================================
+
+
+          UNICODE 
+================= 
+              0:3 
+==============================================================================
+UNICODE:  
+آدم أحمد إبراهيم اسلام بدر پيتر تامر جورج چيهان هاني هبة وليد يحيى يحيي يوسف
+==============================================================================
+
+
+            CI_AI 
+================= 
+              0:5 
+==============================================================================
+CI_AI:  
+آدم أحمد إبراهيم اسلام بدر پيتر تامر جورج چيهان هاني هبة وليد يحيى يحيي يوسف
+==============================================================================
+
+
+            AR_AI 
+================= 
+              0:7 
+==============================================================================
+AR_AI:  
+آدم إبراهيم أحمد اسلام بدر پيتر تامر جورج چيهان هاني هبة وليد يحيى يحيي يوسف
+==============================================================================
+
+
+       WIN_BINARY 
+================= 
+              0:c 
+==============================================================================
+WIN_BINARY:  
+پيتر چيهان آدم أحمد إبراهيم اسلام بدر تامر جورج هاني هبة وليد يحيى يحيي يوسف
+==============================================================================
+
+==== 5 fn
+
+          ID A                                        B                                        KA                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         FN         FNAI 
+============ ======================================== ======================================== ================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================ ============ ============ 
+           1 أحمد                                     احمد                                     احمد                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        1            1 
+           2 إيمان                                    ايمان                                    ايمان                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       1            1 
+           3 آمال                                     امال                                     امال                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        1            1 
+           4 على                                      علي                                      علي                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         1            1 
+           5 هبة                                      هبه                                      هبه                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         1            1 
+           6 مُحَمَّد                                 محمد                                     مُحَمَّد                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    0            1 
+           7 محـــمد                                  محمد                                     محـــمد                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     0            1 
+           8 سؤال                                     سوال                                     سوال                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        1            1 
+           9 فائز                                     فايز                                     فايز                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        1            1 
+          10 ٠١٠                                      010                                      ٠١٠                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         0            1 
+          11 شئ                                       شيء                                      شي                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          0            0 
+
+
+PLAN (CUSTOMERS NATURAL)
+Current memory = 20695184
+Delta memory = 9696
+Max memory = 20748672
+Elapsed time = 0.021 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 207496
+
+PLAN (CUSTOMERS NATURAL)
+Current memory = 20708224
+Delta memory = 13040
+Max memory = 20748672
+Elapsed time = 0.047 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 207496
+
+PLAN (CUSTOMERS NATURAL)
+
+          ID NAME                                                                                                 
+============ ==================================================================================================== 
+      200001 أحمد فؤاد                                                                                            
+      200002 احمد فواد                                                                                            
+      200003 أَحمد فُؤاد                                                                                          
+
+Current memory = 20764128
+Delta memory = 55904
+Max memory = 20764288
+Elapsed time = 1.323 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 207496
+
+PLAN (CUSTOMERS INDEX (CUSTOMERS_AR))
+
+          ID NAME                                                                                                 
+============ ==================================================================================================== 
+      200001 أحمد فؤاد                                                                                            
+      200002 احمد فواد                                                                                            
+      200003 أَحمد فُؤاد                                                                                          
+
+Current memory = 20756080
+Delta memory = 62080
+Max memory = 88891600
+Elapsed time = 0.001 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 5
+Writes = 0
+Fetches = 22
+
+PLAN (CUSTOMERS INDEX (CUSTOMERS_AR))
+
+          ID NAME                                                                                                 
+============ ==================================================================================================== 
+      200001 أحمد فؤاد                                                                                            
+      200002 احمد فواد                                                                                            
+      200003 أَحمد فُؤاد                                                                                          
+
+Current memory = 20805872
+Delta memory = 49792
+Max memory = 88891600
+Elapsed time = 0.000 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 13
+
+PLAN (CUSTOMERS NATURAL)
+
+                COUNT 
+===================== 
+                    3 
+
+Current memory = 20856368
+Delta memory = 50496
+Max memory = 88891600
+Elapsed time = 0.916 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 1871
+Writes = 0
+Fetches = 207496
+
+PLAN (CUSTOMERS INDEX (CUSTOMERS_AR))
+
+          ID NAME                                                                                                 
+============ ==================================================================================================== 
+      200001 أحمد فؤاد                                                                                            
+      200002 احمد فواد                                                                                            
+      200003 أَحمد فُؤاد                                                                                          
+
+Current memory = 20783632
+Delta memory = 50208
+Max memory = 88929504
+Elapsed time = 0.001 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 7
+Writes = 0
+Fetches = 21
+
+PLAN (CUSTOMERS INDEX (CUSTOMERS_AR))
+
+          ID NAME                                                                                                 
+============ ==================================================================================================== 
+      200001 أحمد فؤاد                                                                                            
+      200002 احمد فواد                                                                                            
+      200003 أَحمد فُؤاد                                                                                          
+
+Current memory = 20833744
+Delta memory = 50112
+Max memory = 88929504
+Elapsed time = 0.001 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 14
+######## 6-snapshot
+Unable to find image 'firebirdsql/firebird:6-snapshot' locally
+6-snapshot: Pulling from firebirdsql/firebird
+fae09ad8e367: Pulling fs layer
+95e67d9a68c4: Pulling fs layer
+6a64695ef415: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+ab48191129b1: Pulling fs layer
+5e98c3dcd073: Pulling fs layer
+4f4fb700ef54: Already exists
+ab48191129b1: Download complete
+5e98c3dcd073: Download complete
+44136fa355b3: Already exists
+fae09ad8e367: Download complete
+95e67d9a68c4: Download complete
+43622ea304ad: Download complete
+6a64695ef415: Download complete
+95e67d9a68c4: Pull complete
+4f4fb700ef54: Pull complete
+ab48191129b1: Pull complete
+5e98c3dcd073: Pull complete
+fae09ad8e367: Pull complete
+6a64695ef415: Pull complete
+Digest: sha256:7f62d8a9b8989a3ca50ddfb186ed2b8bf7f1378d47e8ebd272fad1f736580fc0
+Status: Downloaded newer image for firebirdsql/firebird:6-snapshot
+6-snapshot 37 hours ago
+==== 6-snapshot pairs
+ISQL Version: LI-T6.0.0.2625 Firebird 6.0 370a178
+Server version:
+Firebird/Linux/AMD/Intel/x64 (access method), version "LI-T6.0.0.2625 Firebird 6.0 370a178"
+Firebird/Linux/AMD/Intel/x64 (remote server), version "LI-T6.0.0.2625 Firebird 6.0 370a178/tcp (df485701c235)/P20:Cd"
+Firebird/Linux/AMD/Intel/x64 (remote interface), version "LI-T6.0.0.2625 Firebird 6.0 370a178/tcp (df485701c235)/P20:Cd"
+on disk structure version 14.0
+
+RDB$GET_CONTEXT                                                                                                                                                                                                                                                 
+=============================================================================================================================================================================================================================================================== 
+6.0.0                                                                                                                                                                                                                                                           
+
+
+COLL                                                            CS                                                                 ATTR 
+=============================================================== =============================================================== ======= 
+ISO8859_6                                                       ISO8859_6                                                             1 
+UCS_BASIC                                                       UTF8                                                                  1 
+UNICODE                                                         UTF8                                                                  1 
+UNICODE_CI                                                      UTF8                                                                  3 
+UNICODE_CI_AI                                                   UTF8                                                                  7 
+UTF8                                                            UTF8                                                                  1 
+WIN1256                                                         WIN1256                                                               1 
+
+
+          ID A                                        B                                                BIN_          UNI           CI         CIAI         ARAI         CONT       CONTAI       LIKEAI      STARTAI 
+============ ======================================== ======================================== ============ ============ ============ ============ ============ ============ ============ ============ ============ 
+           1 أحمد                                     احمد                                                0            0            0            0            1            0            1            1            1 
+           2 إيمان                                    ايمان                                               0            0            0            0            1            0            1            1            1 
+           3 آمال                                     امال                                                0            0            0            0            0            0            1            1            1 
+           4 على                                      علي                                                 0            0            0            0            1            0            0            0            0 
+           5 هبة                                      هبه                                                 0            0            0            0            0            0            0            0            0 
+           6 مُحَمَّد                                 محمد                                                0            0            0            1            1            0            1            1            1 
+           7 محـــمد                                  محمد                                                0            1            1            1            1            0            0            0            0 
+           8 سؤال                                     سوال                                                0            0            0            0            0            0            1            1            1 
+           9 فائز                                     فايز                                                0            0            0            0            0            0            1            1            1 
+          10 ٠١٠                                      010                                                 0            1            1            1            1            0            0            0            0 
+          11 شئ                                       شيء                                                 0            0            0            0            0            0            0            0            0 
+
+==== 6-snapshot win
+
+          ID A                                        B                                                BIN_         W_AI       W_LIKE       W_CONT 
+============ ======================================== ======================================== ============ ============ ============ ============ 
+           1 أحمد                                     احمد                                                0            0            1            1 
+           2 إيمان                                    ايمان                                               0            0            1            1 
+           3 آمال                                     امال                                                0            0            1            1 
+           4 على                                      علي                                                 0            0            0            0 
+           5 هبة                                      هبه                                                 0            0            0            0 
+           6 مُحَمَّد                                 محمد                                                0            1            1            1 
+           7 محـــمد                                  محمد                                                0            1            0            0 
+           8 سؤال                                     سوال                                                0            0            1            1 
+           9 فائز                                     فايز                                                0            0            1            1 
+          11 شئ                                       شيء                                                 0            0            0            0 
+
+
+      UTF8_BINARY 
+================= 
+              0:1 
+==============================================================================
+UTF8_BINARY:  
+آدم أحمد إبراهيم اسلام بدر تامر جورج هاني هبة وليد يحيى يحيي يوسف پيتر چيهان
+==============================================================================
+
+
+          UNICODE 
+================= 
+              0:3 
+==============================================================================
+UNICODE:  
+آدم أحمد إبراهيم اسلام بدر پيتر تامر جورج چيهان هاني هبة وليد يحيى يحيي يوسف
+==============================================================================
+
+
+            CI_AI 
+================= 
+              0:5 
+==============================================================================
+CI_AI:  
+آدم أحمد إبراهيم اسلام بدر پيتر تامر جورج چيهان هاني هبة وليد يحيى يحيي يوسف
+==============================================================================
+
+
+            AR_AI 
+================= 
+              0:7 
+==============================================================================
+AR_AI:  
+آدم إبراهيم أحمد اسلام بدر پيتر تامر جورج چيهان هاني هبة وليد يحيى يحيي يوسف
+==============================================================================
+
+
+       WIN_BINARY 
+================= 
+              0:c 
+==============================================================================
+WIN_BINARY:  
+پيتر چيهان آدم أحمد إبراهيم اسلام بدر تامر جورج هاني هبة وليد يحيى يحيي يوسف
+==============================================================================
+
+==== 6-snapshot fn
+
+          ID A                                        B                                        KA                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         FN         FNAI 
+============ ======================================== ======================================== ================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================================ ============ ============ 
+           1 أحمد                                     احمد                                     احمد                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        1            1 
+           2 إيمان                                    ايمان                                    ايمان                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       1            1 
+           3 آمال                                     امال                                     امال                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        1            1 
+           4 على                                      علي                                      علي                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         1            1 
+           5 هبة                                      هبه                                      هبه                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         1            1 
+           6 مُحَمَّد                                 محمد                                     مُحَمَّد                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    0            1 
+           7 محـــمد                                  محمد                                     محـــمد                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     0            1 
+           8 سؤال                                     سوال                                     سوال                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        1            1 
+           9 فائز                                     فايز                                     فايز                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        1            1 
+          10 ٠١٠                                      010                                      ٠١٠                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         0            1 
+          11 شئ                                       شيء                                      شي                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          0            0 
+
+
+PLAN ("PUBLIC"."CUSTOMERS" NATURAL)
+Current memory = 22830736
+Delta memory = 27504
+Max memory = 22839600
+Elapsed time = 0.024 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 207507
+
+PLAN ("PUBLIC"."CUSTOMERS" NATURAL)
+Current memory = 22862560
+Delta memory = 31824
+Max memory = 22872976
+Elapsed time = 0.090 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 5
+Writes = 0
+Fetches = 207512
+
+PLAN ("PUBLIC"."CUSTOMERS" NATURAL)
+
+          ID NAME                                                                                                 
+============ ==================================================================================================== 
+      200001 أحمد فؤاد                                                                                            
+      200002 احمد فواد                                                                                            
+      200003 أَحمد فُؤاد                                                                                          
+
+Current memory = 22938416
+Delta memory = 75856
+Max memory = 22938576
+Elapsed time = 0.795 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 4
+Writes = 0
+Fetches = 207519
+
+PLAN ("PUBLIC"."CUSTOMERS" INDEX ("PUBLIC"."CUSTOMERS_AR"))
+
+          ID NAME                                                                                                 
+============ ==================================================================================================== 
+      200001 أحمد فؤاد                                                                                            
+      200002 احمد فواد                                                                                            
+      200003 أَحمد فُؤاد                                                                                          
+
+Current memory = 22910976
+Delta memory = 111856
+Max memory = 91240528
+Elapsed time = 0.001 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 21
+Writes = 0
+Fetches = 57
+
+PLAN ("PUBLIC"."CUSTOMERS" INDEX ("PUBLIC"."CUSTOMERS_AR"))
+
+          ID NAME                                                                                                 
+============ ==================================================================================================== 
+      200001 أحمد فؤاد                                                                                            
+      200002 احمد فواد                                                                                            
+      200003 أَحمد فُؤاد                                                                                          
+
+Current memory = 22980800
+Delta memory = 69824
+Max memory = 91240528
+Elapsed time = 0.001 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 29
+
+PLAN ("PUBLIC"."CUSTOMERS" NATURAL)
+
+                COUNT 
+===================== 
+                    3 
+
+Current memory = 23050544
+Delta memory = 69744
+Max memory = 91240528
+Elapsed time = 0.976 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 1871
+Writes = 0
+Fetches = 207516
+
+PLAN ("PUBLIC"."CUSTOMERS" INDEX ("PUBLIC"."CUSTOMERS_AR"))
+
+          ID NAME                                                                                                 
+============ ==================================================================================================== 
+      200001 أحمد فؤاد                                                                                            
+      200002 احمد فواد                                                                                            
+      200003 أَحمد فُؤاد                                                                                          
+
+Current memory = 23115312
+Delta memory = 73984
+Max memory = 91255440
+Elapsed time = 0.001 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 16
+Writes = 0
+Fetches = 45
+
+PLAN ("PUBLIC"."CUSTOMERS" INDEX ("PUBLIC"."CUSTOMERS_AR"))
+
+          ID NAME                                                                                                 
+============ ==================================================================================================== 
+      200001 أحمد فؤاد                                                                                            
+      200002 احمد فواد                                                                                            
+      200003 أَحمد فُؤاد                                                                                          
+
+Current memory = 23185632
+Delta memory = 70320
+Max memory = 91255440
+Elapsed time = 0.000 sec
+Cpu = 0.000 sec
+Buffers = 2048
+Reads = 0
+Writes = 0
+Fetches = 21
