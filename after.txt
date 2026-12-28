@@ -1,0 +1,130 @@
+== after maria customers
+1	Damaged, Arabic	ok	سارة
+2	Damaged, French	ok	José
+3	Damaged, Czech	ok	Příliš žluťoučký kůň
+4	Damaged, Russian	ok	Привет, мир
+5	Damaged, Greek	ok	Καλημέρα
+6	Damaged, Chinese	ok	你好，世界
+7	Damaged twice	ok	مرحبا
+8	Damaged, long	ok	هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل 
+9	Good, Arabic	ok	سارة
+10	Good, French	ok	Café résumé
+11	Good, sign	ok	Ø 40 mm
+12	Good, English	ok	Sara
+13	Good, capitals	ok	« CAFÉ »
+14	Half and half	ok	سارة Ø³Ø§Ø±Ø©
+15	Lost	ok	????
+16	Empty	ok	
+17	Serialized	ok	a:1:{s:4:"name";s:16:"Ø³Ø§Ø±Ø©";}
+18	Two lines	ok	سطر أول سطر ثان
+19	Hard space	ok	10 000 €
+20	Invoice	ok	فاتورة رقم ١٥ لِحُسام
+21	Quote's	ok	L'été d'"Ève"
+== after mysql customers
+1	Damaged, Arabic	ok	سارة
+2	Damaged, French	ok	José
+3	Damaged, Czech	ok	Příliš žluťoučký kůň
+4	Damaged, Russian	ok	Привет, мир
+5	Damaged, Greek	ok	Καλημέρα
+6	Damaged, Chinese	ok	你好，世界
+7	Damaged twice	ok	مرحبا
+8	Damaged, long	ok	هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل 
+9	Good, Arabic	ok	سارة
+10	Good, French	ok	Café résumé
+11	Good, sign	ok	Ø 40 mm
+12	Good, English	ok	Sara
+13	Good, capitals	ok	« CAFÉ »
+14	Half and half	ok	سارة Ø³Ø§Ø±Ø©
+15	Lost	ok	????
+16	Empty	ok	
+17	Serialized	ok	a:1:{s:4:"name";s:16:"Ø³Ø§Ø±Ø©";}
+18	Two lines	ok	سطر أول سطر ثان
+19	Hard space	ok	10 000 €
+20	Invoice	ok	فاتورة رقم ١٥ لِحُسام
+21	Quote's	ok	L'été d'"Ève"
+== after pg customers
+1|Damaged, Arabic|ok|سارة
+2|Damaged, French|ok|José
+3|Damaged, Czech|ok|Příliš žluťoučký kůň
+4|Damaged, Russian|ok|Привет, мир
+5|Damaged, Greek|ok|Καλημέρα
+6|Damaged, Chinese|ok|你好，世界
+7|Damaged twice|ok|مرحبا
+8|Damaged, long|ok|هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل 
+9|Good, Arabic|ok|سارة
+10|Good, French|ok|Café résumé
+11|Good, sign|ok|Ø 40 mm
+12|Good, English|ok|Sara
+13|Good, capitals|ok|« CAFÉ »
+14|Half and half|ok|سارة سارة
+15|Lost|ok|????
+16|Empty|ok|
+17|Serialized|ok|a:1:{s:4:"name";s:16:"Ø³Ø§Ø±Ø©";}
+18|Two lines|ok|سطر أول
+سطر ثان
+19|Hard space|ok|10 000 €
+20|Invoice|ok|فاتورة رقم ١٥ لِحُسام
+21|Quote's|ok|L'été d'"Ève"
+== after sqlite customers
+1|Damaged, Arabic|ok|سارة
+2|Damaged, French|ok|José
+3|Damaged, Czech|ok|Příliš žluťoučký kůň
+4|Damaged, Russian|ok|Привет, мир
+5|Damaged, Greek|ok|Καλημέρα
+6|Damaged, Chinese|ok|你好，世界
+7|Damaged twice|ok|مرحبا
+8|Damaged, long|ok|هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل هذا نص طويل 
+9|Good, Arabic|ok|سارة
+10|Good, French|ok|Café résumé
+11|Good, sign|ok|Ø 40 mm
+12|Good, English|ok|Sara
+13|Good, capitals|ok|« CAFÉ »
+14|Half and half|ok|سارة سارة
+15|Lost|ok|????
+16|Empty|ok|
+17|Serialized|ok|a:1:{s:4:"name";s:16:"Ø³Ø§Ø±Ø©";}
+18|Two lines|ok|سطر أول
+سطر ثان
+19|Hard space|ok|10 000 €
+20|Invoice|ok|فاتورة رقم ١٥ لِحُسام
+21|Quote's|ok|L'été d'"Ève"
+== after maria other
+1	Windows-1256	ok	السلام عليكم يا سيدتي
+2	Windows-1250	ok	Dobrý den, přátelé
+3	Windows-1251	ok	Добрый день
+4	Good	ok	Dobrý den
+== after mysql other
+1	Windows-1256	ok	السلام عليكم يا سيدتي
+2	Windows-1250	ok	Dobrý den, přátelé
+3	Windows-1251	ok	Добрый день
+4	Good	ok	Dobrý den
+== after pg other
+1|Windows-1256|ok|السلام عليكم يا سيدتي
+2|Windows-1250|ok|Dobrý den, přátelé
+3|Windows-1251|ok|Добрый день
+4|Good|ok|Dobrý den
+== after sqlite other
+1|Windows-1256|ok|السلام عليكم يا سيدتي
+2|Windows-1250|ok|Dobrý den, přátelé
+3|Windows-1251|ok|Добрый день
+4|Good|ok|Dobrý den
+== after maria posts
+1	Old Arabic	DIFFERENT	ÇáÓáÇã Úáíßã
+2	Old Arabic	DIFFERENT	ãäÊÏì ÇáßÊÈ
+3	Good, Arabic	ok	سارة
+4	Good, French	ok	déjà vu
+== after mysql posts
+1	Old Arabic	DIFFERENT	ÇáÓáÇã Úáíßã
+2	Old Arabic	DIFFERENT	ãäÊÏì ÇáßÊÈ
+3	Good, Arabic	ok	سارة
+4	Good, French	ok	déjà vu
+== after pg posts
+1|Old Arabic|DIFFERENT|ÇáÓáÇã Úáíßã
+2|Old Arabic|DIFFERENT|ãäÊÏì ÇáßÊÈ
+3|Good, Arabic|ok|سارة
+4|Good, French|ok|déjà vu
+== after sqlite posts
+1|Old Arabic|DIFFERENT|ÇáÓáÇã Úáíßã
+2|Old Arabic|DIFFERENT|ãäÊÏì ÇáßÊÈ
+3|Good, Arabic|ok|سارة
+4|Good, French|ok|déjà vu

@@ -1,0 +1,130 @@
+== before maria customers
+1	Damaged, Arabic	DIFFERENT	Ø³Ø§Ø±Ø©
+2	Damaged, French	DIFFERENT	JosÃ©
+3	Damaged, Czech	DIFFERENT	PÅ™Ã­liÅ¡ Å¾luÅ¥ouÄkÃ½ kÅ¯Åˆ
+4	Damaged, Russian	DIFFERENT	ÐŸÑ€Ð¸Ð²ÐµÑ‚, Ð¼Ð¸Ñ€
+5	Damaged, Greek	DIFFERENT	ÎšÎ±Î»Î·Î¼Î­ÏÎ±
+6	Damaged, Chinese	DIFFERENT	ä½ å¥½ï¼Œä¸–ç•Œ
+7	Damaged twice	DIFFERENT	Ã™â€¦Ã˜Â±Ã˜Â­Ã˜Â¨Ã˜Â§
+8	Damaged, long	DIFFERENT	Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠ
+9	Good, Arabic	ok	سارة
+10	Good, French	ok	Café résumé
+11	Good, sign	ok	Ø 40 mm
+12	Good, English	ok	Sara
+13	Good, capitals	ok	« CAFÉ »
+14	Half and half	ok	سارة Ø³Ø§Ø±Ø©
+15	Lost	ok	????
+16	Empty	ok	
+17	Serialized	ok	a:1:{s:4:"name";s:16:"Ø³Ø§Ø±Ø©";}
+18	Two lines	DIFFERENT	Ø³Ø·Ø± Ø£ÙˆÙ„ Ø³Ø·Ø± Ø«Ø§Ù†
+19	Hard space	DIFFERENT	10Â 000Â â‚¬
+20	Invoice	DIFFERENT	ÙØ§ØªÙˆØ±Ø© Ø±Ù‚Ù… Ù¡Ù¥ Ù„ÙØ­ÙØ³Ø§Ù…
+21	Quote's	DIFFERENT	L'Ã©tÃ© d'"Ãˆve"
+== before mysql customers
+1	Damaged, Arabic	DIFFERENT	Ø³Ø§Ø±Ø©
+2	Damaged, French	DIFFERENT	JosÃ©
+3	Damaged, Czech	DIFFERENT	PÅ™Ã­liÅ¡ Å¾luÅ¥ouÄkÃ½ kÅ¯Åˆ
+4	Damaged, Russian	DIFFERENT	ÐŸÑ€Ð¸Ð²ÐµÑ‚, Ð¼Ð¸Ñ€
+5	Damaged, Greek	DIFFERENT	ÎšÎ±Î»Î·Î¼Î­ÏÎ±
+6	Damaged, Chinese	DIFFERENT	ä½ å¥½ï¼Œä¸–ç•Œ
+7	Damaged twice	DIFFERENT	Ã™â€¦Ã˜Â±Ã˜Â­Ã˜Â¨Ã˜Â§
+8	Damaged, long	DIFFERENT	Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠ
+9	Good, Arabic	ok	سارة
+10	Good, French	ok	Café résumé
+11	Good, sign	ok	Ø 40 mm
+12	Good, English	ok	Sara
+13	Good, capitals	ok	« CAFÉ »
+14	Half and half	ok	سارة Ø³Ø§Ø±Ø©
+15	Lost	ok	????
+16	Empty	ok	
+17	Serialized	ok	a:1:{s:4:"name";s:16:"Ø³Ø§Ø±Ø©";}
+18	Two lines	DIFFERENT	Ø³Ø·Ø± Ø£ÙˆÙ„ Ø³Ø·Ø± Ø«Ø§Ù†
+19	Hard space	DIFFERENT	10Â 000Â â‚¬
+20	Invoice	DIFFERENT	ÙØ§ØªÙˆØ±Ø© Ø±Ù‚Ù… Ù¡Ù¥ Ù„ÙØ­ÙØ³Ø§Ù…
+21	Quote's	DIFFERENT	L'Ã©tÃ© d'"Ãˆve"
+== before pg customers
+1|Damaged, Arabic|DIFFERENT|Ø³Ø§Ø±Ø©
+2|Damaged, French|DIFFERENT|JosÃ©
+3|Damaged, Czech|DIFFERENT|PÅ™Ã­liÅ¡ Å¾luÅ¥ouÄkÃ½ kÅ¯Åˆ
+4|Damaged, Russian|DIFFERENT|ÐŸÑ€Ð¸Ð²ÐµÑ‚, Ð¼Ð¸Ñ€
+5|Damaged, Greek|DIFFERENT|ÎšÎ±Î»Î·Î¼Î­ÏÎ±
+6|Damaged, Chinese|DIFFERENT|ä½ å¥½ï¼Œä¸–ç•Œ
+7|Damaged twice|DIFFERENT|Ã™â€¦Ã˜Â±Ã˜Â­Ã˜Â¨Ã˜Â§
+8|Damaged, long|DIFFERENT|Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ 
+9|Good, Arabic|ok|سارة
+10|Good, French|ok|Café résumé
+11|Good, sign|ok|Ø 40 mm
+12|Good, English|ok|Sara
+13|Good, capitals|ok|« CAFÉ »
+14|Half and half|DIFFERENT|سارة Ø³Ø§Ø±Ø©
+15|Lost|ok|????
+16|Empty|ok|
+17|Serialized|ok|a:1:{s:4:"name";s:16:"Ø³Ø§Ø±Ø©";}
+18|Two lines|DIFFERENT|Ø³Ø·Ø± Ø£ÙˆÙ„
+Ø³Ø·Ø± Ø«Ø§Ù†
+19|Hard space|DIFFERENT|10Â 000Â â‚¬
+20|Invoice|DIFFERENT|ÙØ§ØªÙˆØ±Ø© Ø±Ù‚Ù… Ù¡Ù¥ Ù„ÙØ­ÙØ³Ø§Ù…
+21|Quote's|DIFFERENT|L'Ã©tÃ© d'"Ãˆve"
+== before sqlite customers
+1|Damaged, Arabic|DIFFERENT|Ø³Ø§Ø±Ø©
+2|Damaged, French|DIFFERENT|JosÃ©
+3|Damaged, Czech|DIFFERENT|PÅ™Ã­liÅ¡ Å¾luÅ¥ouÄkÃ½ kÅ¯Åˆ
+4|Damaged, Russian|DIFFERENT|ÐŸÑ€Ð¸Ð²ÐµÑ‚, Ð¼Ð¸Ñ€
+5|Damaged, Greek|DIFFERENT|ÎšÎ±Î»Î·Î¼Î­ÏÎ±
+6|Damaged, Chinese|DIFFERENT|ä½ å¥½ï¼Œä¸–ç•Œ
+7|Damaged twice|DIFFERENT|Ã™â€¦Ã˜Â±Ã˜Â­Ã˜Â¨Ã˜Â§
+8|Damaged, long|DIFFERENT|Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ Ù‡Ø°Ø§ Ù†Øµ Ø·ÙˆÙŠÙ„ 
+9|Good, Arabic|ok|سارة
+10|Good, French|ok|Café résumé
+11|Good, sign|ok|Ø 40 mm
+12|Good, English|ok|Sara
+13|Good, capitals|ok|« CAFÉ »
+14|Half and half|DIFFERENT|سارة Ø³Ø§Ø±Ø©
+15|Lost|ok|????
+16|Empty|ok|
+17|Serialized|ok|a:1:{s:4:"name";s:16:"Ø³Ø§Ø±Ø©";}
+18|Two lines|DIFFERENT|Ø³Ø·Ø± Ø£ÙˆÙ„
+Ø³Ø·Ø± Ø«Ø§Ù†
+19|Hard space|DIFFERENT|10Â 000Â â‚¬
+20|Invoice|DIFFERENT|ÙØ§ØªÙˆØ±Ø© Ø±Ù‚Ù… Ù¡Ù¥ Ù„ÙØ­ÙØ³Ø§Ù…
+21|Quote's|DIFFERENT|L'Ã©tÃ© d'"Ãˆve"
+== before maria other
+1	Windows-1256	DIFFERENT	ط§ظ„ط³ظ„ط§ظ… ط¹ظ„ظٹظƒظ… ظٹط§ ط³ظٹط¯طھظٹ
+2	Windows-1250	DIFFERENT	DobrĂ˝ den, pĹ™ĂˇtelĂ©
+3	Windows-1251	DIFFERENT	Р”РѕР±СЂС‹Р№ РґРµРЅСЊ
+4	Good	ok	Dobrý den
+== before mysql other
+1	Windows-1256	DIFFERENT	ط§ظ„ط³ظ„ط§ظ… ط¹ظ„ظٹظƒظ… ظٹط§ ط³ظٹط¯طھظٹ
+2	Windows-1250	DIFFERENT	DobrĂ˝ den, pĹ™ĂˇtelĂ©
+3	Windows-1251	DIFFERENT	Р”РѕР±СЂС‹Р№ РґРµРЅСЊ
+4	Good	ok	Dobrý den
+== before pg other
+1|Windows-1256|DIFFERENT|ط§ظ„ط³ظ„ط§ظ… ط¹ظ„ظٹظƒظ… ظٹط§ ط³ظٹط¯طھظٹ
+2|Windows-1250|DIFFERENT|DobrĂ˝ den, pĹ™ĂˇtelĂ©
+3|Windows-1251|DIFFERENT|Р”РѕР±СЂС‹Р№ РґРµРЅСЊ
+4|Good|ok|Dobrý den
+== before sqlite other
+1|Windows-1256|DIFFERENT|ط§ظ„ط³ظ„ط§ظ… ط¹ظ„ظٹظƒظ… ظٹط§ ط³ظٹط¯طھظٹ
+2|Windows-1250|DIFFERENT|DobrĂ˝ den, pĹ™ĂˇtelĂ©
+3|Windows-1251|DIFFERENT|Р”РѕР±СЂС‹Р№ РґРµРЅСЊ
+4|Good|ok|Dobrý den
+== before maria posts
+1	Old Arabic	DIFFERENT	ÇáÓáÇã Úáíßã
+2	Old Arabic	DIFFERENT	ãäÊÏì ÇáßÊÈ
+3	Good, Arabic	ok	سارة
+4	Good, French	ok	déjà vu
+== before mysql posts
+1	Old Arabic	DIFFERENT	ÇáÓáÇã Úáíßã
+2	Old Arabic	DIFFERENT	ãäÊÏì ÇáßÊÈ
+3	Good, Arabic	ok	سارة
+4	Good, French	ok	déjà vu
+== before pg posts
+1|Old Arabic|DIFFERENT|ÇáÓáÇã Úáíßã
+2|Old Arabic|DIFFERENT|ãäÊÏì ÇáßÊÈ
+3|Good, Arabic|ok|سارة
+4|Good, French|ok|déjà vu
+== before sqlite posts
+1|Old Arabic|DIFFERENT|ÇáÓáÇã Úáíßã
+2|Old Arabic|DIFFERENT|ãäÊÏì ÇáßÊÈ
+3|Good, Arabic|ok|سارة
+4|Good, French|ok|déjà vu
