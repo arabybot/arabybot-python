@@ -1,0 +1,164 @@
+JAVA_HOME_11_X64=/usr/lib/jvm/temurin-11-jdk-amd64
+JAVA_HOME_25_X64=/usr/lib/jvm/temurin-25-jdk-amd64
+JAVA_HOME=/usr/lib/jvm/temurin-25-jdk-amd64
+JAVA_HOME_21_X64=/usr/lib/jvm/temurin-21-jdk-amd64
+JAVA_HOME_17_X64=/usr/lib/jvm/temurin-17-jdk-amd64
+Gradle 8.14.3
+Launcher JVM:  17.0.21.1 (Eclipse Adoptium 17.0.21.1+2)
+Daemon JVM:    /usr/lib/jvm/temurin-17-jdk-amd64 (no JDK specified, using current Java home)
+/home/runner/work/arabybot-python/arabybot-python/gradle/src/main/java/com/arabyhost/gradle/CpanelDeploy.java:33: warning: no @return
+    public abstract Property<String> getUsername();
+                                     ^
+/home/runner/work/arabybot-python/arabybot-python/gradle/src/main/java/com/arabyhost/gradle/CpanelDeploy.java:37: warning: no @return
+    public abstract Property<String> getTarget();
+                                     ^
+/home/runner/work/arabybot-python/arabybot-python/gradle/src/main/java/com/arabyhost/gradle/CpanelDeploy.java:41: warning: no @return
+    public abstract Property<String> getToken();
+                                     ^
+/home/runner/work/arabybot-python/arabybot-python/gradle/src/main/java/com/arabyhost/gradle/CpanelExtension.java:15: warning: no @param for deployments
+    public CpanelExtension(NamedDomainObjectContainer<Deployment> deployments) {
+           ^
+/home/runner/work/arabybot-python/arabybot-python/gradle/src/main/java/com/arabyhost/gradle/CpanelExtension.java:20: warning: no @return
+    public abstract Property<String> getHost();
+                                     ^
+/home/runner/work/arabybot-python/arabybot-python/gradle/src/main/java/com/arabyhost/gradle/CpanelExtension.java:23: warning: no @return
+    public abstract Property<String> getUsername();
+                                     ^
+/home/runner/work/arabybot-python/arabybot-python/gradle/src/main/java/com/arabyhost/gradle/CpanelExtension.java:29: warning: no @return
+    public abstract Property<String> getToken();
+                                     ^
+/home/runner/work/arabybot-python/arabybot-python/gradle/src/main/java/com/arabyhost/gradle/CpanelExtension.java:32: warning: no @return
+    public NamedDomainObjectContainer<Deployment> getDeployments() {
+                                                  ^
+/home/runner/work/arabybot-python/arabybot-python/gradle/src/main/java/com/arabyhost/gradle/CpanelExtension.java:37: warning: no @param for action
+    public void deployments(Action<? super NamedDomainObjectContainer<Deployment>> action) {
+                ^
+/home/runner/work/arabybot-python/arabybot-python/gradle/src/main/java/com/arabyhost/gradle/Deployment.java:17: warning: no @param for name
+    public Deployment(String name, CopySpec files) {
+           ^
+/home/runner/work/arabybot-python/arabybot-python/gradle/src/main/java/com/arabyhost/gradle/Deployment.java:17: warning: no @param for files
+    public Deployment(String name, CopySpec files) {
+           ^
+/home/runner/work/arabybot-python/arabybot-python/gradle/src/main/java/com/arabyhost/gradle/Deployment.java:28: warning: no @return
+    public abstract Property<String> getTarget();
+                                     ^
+/home/runner/work/arabybot-python/arabybot-python/gradle/src/main/java/com/arabyhost/gradle/Deployment.java:35: warning: no @param for paths
+    public void from(Object... paths) {
+                ^
+/home/runner/work/arabybot-python/arabybot-python/gradle/src/main/java/com/arabyhost/gradle/Deployment.java:40: warning: no @param for path
+    public void from(Object path, Action<? super CopySpec> rules) {
+                ^
+/home/runner/work/arabybot-python/arabybot-python/gradle/src/main/java/com/arabyhost/gradle/Deployment.java:40: warning: no @param for rules
+    public void from(Object path, Action<? super CopySpec> rules) {
+                ^
+/home/runner/work/arabybot-python/arabybot-python/gradle/src/main/java/com/arabyhost/gradle/Deployment.java:45: warning: no @param for patterns
+    public void exclude(String... patterns) {
+                ^
+/home/runner/work/arabybot-python/arabybot-python/gradle/src/main/java/com/arabyhost/gradle/Deployment.java:50: warning: no @param for patterns
+    public void include(String... patterns) {
+                ^
+27 warnings
+
+> Task :javadocJar
+> Task :sourcesJar
+> Task :assemble
+> Task :compileFunctionalTestJava
+> Task :processFunctionalTestResources NO-SOURCE
+> Task :functionalTestClasses
+> Task :pluginUnderTestMetadata
+
+> Task :functionalTest
+
+CpanelDeployTest > saysWhatWentWrong(String) > [1] 7.6.4 FAILED
+    org.opentest4j.AssertionFailedError: 
+    FAILURE: Build failed with an exception.
+
+    * Where:
+    Build file '/tmp/junit-17833979893722523645/project/build.gradle' line: 1
+
+    * What went wrong:
+    An exception occurred applying plugin request [id: 'com.arabyhost.cpanel-deploy']
+    > Failed to apply plugin 'com.arabyhost.cpanel-deploy'.
+       > Could not create plugin of type 'CpanelDeployPlugin'.
+          > Could not generate a decorated class for type CpanelDeployPlugin.
+             > org/gradle/api/file/ConfigurableFilePermissions
+
+    * Try:
+    > Run with --stacktrace option to get the stack trace.
+    > Run with --info or --debug option to get more log output.
+    > Run with --scan to get full insights.
+
+    * Get more help at https://help.gradle.org
+
+    BUILD FAILED in 3s
+     ==> expected: <true> but was: <false>
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+        at app//org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+        at app//org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+        at app//org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+        at app//com.arabyhost.gradle.CpanelDeployTest.assertFails(CpanelDeployTest.java:121)
+        at app//com.arabyhost.gradle.CpanelDeployTest.saysWhatWentWrong(CpanelDeployTest.java:107)
+
+CpanelDeployTest > saysWhatWentWrong(String) > [2] 8.14.3 PASSED
+
+CpanelDeployTest > saysWhatWentWrong(String) > [3] 9.2.1 PASSED
+
+CpanelDeployTest > publishesEverythingTwiceWithTheConfigurationCache(String) > [1] 7.6.4 FAILED
+    org.gradle.testkit.runner.UnexpectedBuildFailure: Unexpected build execution failure in /tmp/junit-12047475506086897348/project with arguments [deployToCpanel, --configuration-cache, -PcpanelToken=TESTTOKEN1234567890, --warning-mode=fail]
+
+    Output:
+    Configuration cache is an incubating feature.
+    Calculating task graph as no configuration cache is available for tasks: deployToCpanel
+
+    FAILURE: Build failed with an exception.
+
+    * Where:
+    Build file '/tmp/junit-12047475506086897348/project/build.gradle' line: 1
+
+    * What went wrong:
+    An exception occurred applying plugin request [id: 'com.arabyhost.cpanel-deploy']
+    > Failed to apply plugin 'com.arabyhost.cpanel-deploy'.
+       > Could not create plugin of type 'CpanelDeployPlugin'.
+          > Could not generate a decorated class for type CpanelDeployPlugin.
+             > org/gradle/api/file/ConfigurableFilePermissions
+
+    * Try:
+    > Run with --stacktrace option to get the stack trace.
+    > Run with --info or --debug option to get more log output.
+    > Run with --scan to get full insights.
+
+    * Get more help at https://help.gradle.org
+
+    BUILD FAILED in 245ms
+    Configuration cache entry stored.
+        at app//org.gradle.testkit.runner.internal.DefaultGradleRunner.lambda$build$2(DefaultGradleRunner.java:274)
+        at app//org.gradle.testkit.runner.internal.DefaultGradleRunner.run(DefaultGradleRunner.java:367)
+        at app//org.gradle.testkit.runner.internal.DefaultGradleRunner.build(DefaultGradleRunner.java:272)
+        at app//com.arabyhost.gradle.CpanelDeployTest.publishesEverythingTwiceWithTheConfigurationCache(CpanelDeployTest.java:81)
+
+CpanelDeployTest > publishesEverythingTwiceWithTheConfigurationCache(String) > [2] 8.14.3 PASSED
+
+CpanelDeployTest > publishesEverythingTwiceWithTheConfigurationCache(String) > [3] 9.2.1 PASSED
+
+6 tests completed, 2 failed
+
+> Task :functionalTest FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':functionalTest'.
+> There were failing tests. See the report at: file:///home/runner/work/arabybot-python/arabybot-python/gradle/build/reports/tests/functionalTest/index.html
+
+* Try:
+> Run with --scan to get full insights.
+
+BUILD FAILED in 1m 7s
+10 actionable tasks: 10 executed
+total 144
+drwxr-xr-x  2 runner runner   4096 Dec 28 08:07 .
+drwxr-xr-x 12 runner runner   4096 Dec 28 08:07 ..
+-rw-r--r--  1 runner runner 104363 Dec 28 08:07 cpanel-deploy-gradle-plugin-1.0.0-javadoc.jar
+-rw-r--r--  1 runner runner  10308 Dec 28 08:07 cpanel-deploy-gradle-plugin-1.0.0-sources.jar
+-rw-r--r--  1 runner runner  19503 Dec 28 08:07 cpanel-deploy-gradle-plugin-1.0.0.jar
