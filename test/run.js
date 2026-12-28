@@ -22,7 +22,7 @@ const cases = {
     "٣ آلاف": 3000, "3 مليون ونصف": 3500000, "1.5 مليون": 1500000, "1,250 جنيه": 1250, "٢٥ ألف": 25000, "١٫٥ مليون": 1500000,
     // money
     "فقط خمسة وعشرون ألفًا ومئتان وخمسون جنيهًا لا غير": 25250, "خمسون جنيهًا وخمسة وعشرون قرشًا": 50.25, "خمسة جنيه ونص": 5.5, "جنيه": 1, "جنيه ونص": 1.5, "جنيه وربع": 1.25, "جنيهان": 2, "ريال واحد": 1,
-    "ألفا جنيه": 2000, "ألفًا ومئة": 1100, "مليونا جنيه": 2000000, "مئتا ريال": 200, "عشرة دنانير كويتية": "unknown:كويتية>كويتي", "عشرة دنانير ومئتان وخمسون فلسًا": 10.25, "ثلاثة دراهم وخمسون فلسًا": 3.5,
+    "ألفا جنيه": 2000, "ألفًا ومئة": 1100, "مليونا جنيه": 2000000, "مئتا ريال": 200, "عشرة دنانير كويتية": 10, "مئة وأحد عشر": 111, "مئة واحد عشر": 111, "مية وحداشر": 111, "خمسة ريالات قطرية وعشرة دراهم": 5.1, "ثلاثة ريالات وبيستان": 3.002, "وأحد عشر": "place:وأحد", "مئة وأحمر": "unknown:وأحمر", "عشرة دنانير ومئتان وخمسون فلسًا": 10.25, "ثلاثة دراهم وخمسون فلسًا": 3.5,
     "مئة جنيه مصري وقرشان": 100.02, "ألف ريال سعودي وخمس هللات": 1000.05, "بخمسة وعشرين جنيه": 25, "خمسة آلاف دولار أمريكي فقط لا غير": 5000,
     // what must be refused, and where
     "": "empty", "خمسة وعشرون و": "unfinished", "خمسة و خمسة": "placeTwice:خمسة", "عشرون وثلاثون": "placeTwice:وثلاثون", "ألف ومئة ألف": "scaleTwice:ألف", "خمسة ألفان": "dual:ألفان",
@@ -38,6 +38,6 @@ for (let i = 0; i < 2000; i++) back(i, Say(i, 1));
 let x = 7; const rnd = () => (x = (x * 1103515245 + 12345) % 2147483648) / 2147483648;
 for (let i = 0; i < 60000; i++) { const v = Math.floor(Math.pow(10, 5 + rnd() * 9.9)); back(v, Say(v)); }
 for (const p of [1e3, 1e6, 1e9, 1e12]) for (let i = 1; i < 1000; i++) back(i * p, Say(i * p));
-for (const code in CURRENCIES) for (let i = 0; i < 4000; i++) { const per = CURRENCIES[code].per, v = Math.floor(rnd() * 3e6 * (i % 7 ? 1 : 1e4)), s = i % 3 ? Math.floor(rnd() * per) : 0, d = String(per).length - 1, t = v + (s ? "." + String(s).padStart(d, "0") : ""); if (code == "QAR" && s) continue; back(parseFloat(t), SayAmount(t, code)); }
+for (const code in CURRENCIES) for (let i = 0; i < 4000; i++) { const per = CURRENCIES[code].per, v = Math.floor(rnd() * 3e6 * (i % 7 ? 1 : 1e4)), s = i % 3 ? Math.floor(rnd() * per) : 0, d = String(per).length - 1, t = v + (s ? "." + String(s).padStart(d, "0") : ""); back(parseFloat(t), SayAmount(t, code)); }
 console.log("cases good", good, "bad", bad, "| out and back", n, "wrong", wrong);
 for (const [a, b] of [["25250", "EGP"], ["2000", "EGP"], ["1200.50", "SAR"], ["111", "EGP"], ["3.005", "KWD"], ["1", "USD"], ["0.18", "SAR"], ["200000", "AED"], ["15000", "EGP"], ["1002", "EGP"], ["0.11", "SAR"], ["12", "SAR"], ["1000000", "EGP"], ["0.08","SAR"],["0.28","SAR"]]) console.log(a, b, SayAmount(a, b));

@@ -23,6 +23,11 @@ export function Prepare(original: string): { text: string, at: number[] } {
         if (code >= 0x660 && code <= 0x669) out = String(code - 0x660);
         else if (code >= 0x6f0 && code <= 0x6f9) out = String(code - 0x6f0);
         else if (code == 10 || code == 13 || code == 9) out = " ";
+        // وأحد عشر is "and" + "one": without the hamza it would be the word واحد
+        if (ch == "أ" && text.endsWith("و") && /(^|\s)و$/.test(text)) {
+            text += " ";
+            at.push(i);
+        }
         text += out;
         at.push(i);
     }
@@ -68,12 +73,11 @@ export function Read(original: string): Reading {
 function Place(original: string, text: string, at: number[], pos: number, code: string): Reading {
     if (pos >= text.length || !text.slice(pos).trim()) return {ok: false, problem: "unfinished", from: original.length, to: original.length};
     let a = pos, b = pos;
-    while (a > 0 && text[a - 1] != " ") a--;
-    while (b < text.length && text[b] != " ") b++;
+    while (a > 0 && (text[a - 1] != " " || at[a - 1] == at[a])) a--;
+    while (b < text.length && (text[b] != " " || at[b] == at[b + 1])) b++;
     const place = {ok: false, from: at[a], to: at[b], word: original.slice(at[a], at[b])};
-    if (code) return {...place, problem: code};
     const folded = text.slice(a, b);
-    if (Known(folded)) return {...place, problem: "place"};
+    if (Known(folded)) return {...place, problem: code || "place"};
     const near = Nearest(folded);
     return {...place, problem: "unknown", suggestion: near};
 }

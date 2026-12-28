@@ -175,9 +175,9 @@ export class Sum {
 
 const SMALL: { [unit: string]: { [small: string]: number } } = {
     pound: {piastre: 100, millime: 1000},
-    riyal: {halala: 100, baisa: 1000},
+    riyal: {halala: 100, baisa: 1000, dirham: 100},
     dirham: {fils: 100, centime: 100},
-    dinar: {fils: 1000, millime: 1000, piastre: 100, centime: 100},
+    dinar: {fils: 1000, millime: 1000, dirham: 1000, piastre: 100, centime: 100},
     lira: {piastre: 100},
     dollar: {cent: 100},
     euro: {cent: 100},

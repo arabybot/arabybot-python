@@ -32,6 +32,14 @@ COMPILER Amount
         return next != "ميه" && next != "مايه";
     }
 
+    // مئة وأحد عشر, a hundred and eleven: spelled without the hamza, "and one" is the word "one"
+    private IsAndEleven(): boolean {
+        if (this.la.val != "واحد") return false;
+        this.scanner.ResetPeek();
+        let next = this.scanner.Peek().val;
+        return next == "عشر" || next == "عشره";
+    }
+
     // Without vowel signs ألفًا (a thousand) and ألفا (two thousand, right before
     // the thing counted) are the same letters: "خمسة عشر ألفًا" but "ألفا جنيه".
     private OneOrTwo(): number {
@@ -62,11 +70,16 @@ Amount
     | OneCurrency Rest
     | TwoCurrency Rest
     )
-    [ "فقط" ] [ "لا" "غير" ] [ "فقط" ].
+    { "فقط" | "لا" "غير" }.
 
 /*------------------------------- the number ---------------------------*/
 Number
-=   Term { "و" Term }
+=   ( Term | "صفر"                  (. this.sum.Zero(this.t); .)
+    )
+    { "و" Term
+    | IF (this.IsAndEleven()) "واحد" (. this.sum.NewTerm(); .)
+      Ten1                          (. this.sum.Add(this.t, 11); .)
+    }
     [ "الا"                         (. this.sum.Minus(this.t); .)
       ( IF (this.IsFraction()) Fraction
       | Simple
@@ -81,7 +94,6 @@ Term                                (. this.sum.NewTerm(); .)
 =   IF (this.IsFraction()) Fraction
 |   Simple { Scale }
 |   Scale { Scale }
-|   "صفر"                           (. this.sum.Zero(this.t); .)
 |   number                          (. this.sum.Digits(this.t); .)
     { Scale }.
 
@@ -182,7 +194,7 @@ Scale
 Rest
 =   [ "و"
       ( IF (this.IsFraction())
-        ( "نصف" | "نص"              (. this.money.part = 0.5; .)
+        ( ( "نصف" | "نص" )          (. this.money.part = 0.5; .)
         | "ربع"                     (. this.money.part = 0.25; .)
         )
       |                             (. this.money.main = this.sum; this.sum = new Sum(); .)
@@ -217,53 +229,61 @@ TwoCurrency
     )                                               (. this.sum.Add(this.t, 2); .)
     [ TwoNation ].
 
+/* one form for a masculine word, one for eleven to ninety-nine, one for the plural */
 Nation
-=   ( "مصري" | "مصريا"                              (. this.money.Country(this.t, "EG"); .)
-    | "سعودي" | "سعوديا"                            (. this.money.Country(this.t, "SA"); .)
-    | "قطري" | "قطريا"                              (. this.money.Country(this.t, "QA"); .)
-    | "عماني" | "عمانيا"                            (. this.money.Country(this.t, "OM"); .)
-    | "يمني" | "يمنيا"                              (. this.money.Country(this.t, "YE"); .)
-    | "اماراتي" | "اماراتيا"                        (. this.money.Country(this.t, "AE"); .)
-    | "مغربي" | "مغربيا"                            (. this.money.Country(this.t, "MA"); .)
-    | "كويتي" | "كويتيا"                            (. this.money.Country(this.t, "KW"); .)
-    | "بحريني" | "بحرينيا"                          (. this.money.Country(this.t, "BH"); .)
-    | "اردني" | "اردنيا"                            (. this.money.Country(this.t, "JO"); .)
-    | "عراقي" | "عراقيا"                            (. this.money.Country(this.t, "IQ"); .)
-    | "تونسي" | "تونسيا"                            (. this.money.Country(this.t, "TN"); .)
-    | "ليبي" | "ليبيا"                              (. this.money.Country(this.t, "LY"); .)
-    | "جزاءري" | "جزاءريا" | "جزايري" | "جزايريا"   (. this.money.Country(this.t, "DZ"); .)
-    | "سوداني" | "سودانيا"                          (. this.money.Country(this.t, "SD"); .)
-    | "سوري" | "سوريه"                              (. this.money.Country(this.t, "SY"); .)
-    | "لبناني" | "لبنانيه"                          (. this.money.Country(this.t, "LB"); .)
-    | "تركي" | "تركيه"                              (. this.money.Country(this.t, "TR"); .)
-    | "امريكي" | "امريكيا"                          (. this.money.Country(this.t, "US"); .)
-    ).
+=   ( "مصري" | "مصريا" | "مصريه" )                (. this.money.Country(this.t, "EG"); .)
+|   ( "سعودي" | "سعوديا" | "سعوديه" )             (. this.money.Country(this.t, "SA"); .)
+|   ( "قطري" | "قطريا" | "قطريه" )                (. this.money.Country(this.t, "QA"); .)
+|   ( "عماني" | "عمانيا" | "عمانيه" )             (. this.money.Country(this.t, "OM"); .)
+|   ( "يمني" | "يمنيا" | "يمنيه" )                (. this.money.Country(this.t, "YE"); .)
+|   ( "اماراتي" | "اماراتيا" | "اماراتيه" )       (. this.money.Country(this.t, "AE"); .)
+|   ( "مغربي" | "مغربيا" | "مغربيه" )             (. this.money.Country(this.t, "MA"); .)
+|   ( "كويتي" | "كويتيا" | "كويتيه" )             (. this.money.Country(this.t, "KW"); .)
+|   ( "بحريني" | "بحرينيا" | "بحرينيه" )          (. this.money.Country(this.t, "BH"); .)
+|   ( "اردني" | "اردنيا" | "اردنيه" )             (. this.money.Country(this.t, "JO"); .)
+|   ( "عراقي" | "عراقيا" | "عراقيه" )             (. this.money.Country(this.t, "IQ"); .)
+|   ( "تونسي" | "تونسيا" | "تونسيه" )             (. this.money.Country(this.t, "TN"); .)
+|   ( "ليبي" | "ليبيا" | "ليبيه" )                (. this.money.Country(this.t, "LY"); .)
+|   ( "جزايري" | "جزايريا" | "جزايريه" )          (. this.money.Country(this.t, "DZ"); .)
+|   ( "سوداني" | "سودانيا" | "سودانيه" )          (. this.money.Country(this.t, "SD"); .)
+|   ( "سوري" | "سوريا" | "سوريه" )                (. this.money.Country(this.t, "SY"); .)
+|   ( "لبناني" | "لبنانيا" | "لبنانيه" )          (. this.money.Country(this.t, "LB"); .)
+|   ( "تركي" | "تركيا" | "تركيه" )                (. this.money.Country(this.t, "TR"); .)
+|   ( "امريكي" | "امريكيا" | "امريكيه" )          (. this.money.Country(this.t, "US"); .)
+.
 
 TwoNation
-=   ( "مصريان" | "مصريين"                           (. this.money.Country(this.t, "EG"); .)
-    | "سعوديان" | "سعوديين"                         (. this.money.Country(this.t, "SA"); .)
-    | "اماراتيان" | "اماراتيين"                     (. this.money.Country(this.t, "AE"); .)
-    | "كويتيان" | "كويتيين"                         (. this.money.Country(this.t, "KW"); .)
-    | "امريكيان" | "امريكيين"                       (. this.money.Country(this.t, "US"); .)
-    ).
+=   ( "مصريان" | "مصريين" )                       (. this.money.Country(this.t, "EG"); .)
+|   ( "سعوديان" | "سعوديين" )                     (. this.money.Country(this.t, "SA"); .)
+|   ( "قطريان" | "قطريين" )                       (. this.money.Country(this.t, "QA"); .)
+|   ( "عمانيان" | "عمانيين" )                     (. this.money.Country(this.t, "OM"); .)
+|   ( "اماراتيان" | "اماراتيين" )                 (. this.money.Country(this.t, "AE"); .)
+|   ( "كويتيان" | "كويتيين" )                     (. this.money.Country(this.t, "KW"); .)
+|   ( "بحرينيان" | "بحرينيين" )                   (. this.money.Country(this.t, "BH"); .)
+|   ( "اردنيان" | "اردنيين" )                     (. this.money.Country(this.t, "JO"); .)
+|   ( "امريكيان" | "امريكيين" )                   (. this.money.Country(this.t, "US"); .)
+.
 
 SmallUnit
-=   ( "قرش" | "قرشا" | "قروش"                       (. this.money.Small(this.t, "piastre"); .)
-    | "هلله" | "هللات"                              (. this.money.Small(this.t, "halala"); .)
-    | "فلس" | "فلسا" | "فلوس"                       (. this.money.Small(this.t, "fils"); .)
-    | "سنت" | "سنتا" | "سنتات"                      (. this.money.Small(this.t, "cent"); .)
-    | "مليم" | "مليما" | "مليمات"                   (. this.money.Small(this.t, "millime"); .)
-    | "سنتيم" | "سنتيما" | "سنتيمات"                (. this.money.Small(this.t, "centime"); .)
-    | "بيسه" | "بيسات"                              (. this.money.Small(this.t, "baisa"); .)
-    ).
+=   ( "قرش" | "قرشا" | "قروش" )                   (. this.money.Small(this.t, "piastre"); .)
+|   ( "هلله" | "هللات" )                          (. this.money.Small(this.t, "halala"); .)
+|   ( "فلس" | "فلسا" | "فلوس" )                   (. this.money.Small(this.t, "fils"); .)
+|   ( "سنت" | "سنتا" | "سنتات" )                  (. this.money.Small(this.t, "cent"); .)
+|   ( "مليم" | "مليما" | "مليمات" )               (. this.money.Small(this.t, "millime"); .)
+|   ( "سنتيم" | "سنتيما" | "سنتيمات" )            (. this.money.Small(this.t, "centime"); .)
+|   ( "بيسه" | "بيسات" )                          (. this.money.Small(this.t, "baisa"); .)
+|   ( "درهم" | "درهما" | "دراهم" )                (. this.money.Small(this.t, "dirham"); .)
+.
 
 TwoSmall
-=   ( "قرشان" | "قرشين"                             (. this.money.Small(this.t, "piastre"); .)
-    | "هللتان" | "هللتين"                           (. this.money.Small(this.t, "halala"); .)
-    | "فلسان" | "فلسين"                             (. this.money.Small(this.t, "fils"); .)
-    | "سنتان" | "سنتين"                             (. this.money.Small(this.t, "cent"); .)
-    | "مليمان" | "مليمين"                           (. this.money.Small(this.t, "millime"); .)
-    )                                               (. this.sum.Add(this.t, 2); .)
+=   (   ( "قرشان" | "قرشين" )                     (. this.money.Small(this.t, "piastre"); .)
+    |   ( "هللتان" | "هللتين" )                   (. this.money.Small(this.t, "halala"); .)
+    |   ( "فلسان" | "فلسين" )                     (. this.money.Small(this.t, "fils"); .)
+    |   ( "سنتان" | "سنتين" )                     (. this.money.Small(this.t, "cent"); .)
+    |   ( "مليمان" | "مليمين" )                   (. this.money.Small(this.t, "millime"); .)
+    |   ( "بيستان" | "بيستين" )                   (. this.money.Small(this.t, "baisa"); .)
+    |   ( "درهمان" | "درهمين" )                   (. this.money.Small(this.t, "dirham"); .)
+    )                                             (. this.sum.Add(this.t, 2); .)
 .
 
 END Amount.
