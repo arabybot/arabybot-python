@@ -1,0 +1,56 @@
+== MySQL
+mysql  Ver 8.4.13-0ubuntu0.26.04.1 for Linux on x86_64 ((Ubuntu))
+real	0m1.651s
+co	st	ci	nostate
+249	3827	65150	216
+name_ar	name_fr	st	latitude
+القاهرة	Le Caire	القاهرة	30.0630
+الدار البيضاء	NULL	الدار البيضاء سطات	33.5880
+Table	Non_unique	Key_name	Seq_in_index	Column_name	Collation
+cities	0	PRIMARY	1	id	A
+cities	1	country_code	1	country_code	A
+cities	1	state_code	1	state_code	A
+real	0m0.108s
+co	st	ci	nostate
+22	354	2561	1
+name_ar	name_fr	st	latitude
+القاهرة	Le Caire	القاهرة	30.0630
+الدار البيضاء	NULL	الدار البيضاء سطات	33.5880
+Table	Non_unique	Key_name	Seq_in_index	Column_name	Collation
+cities	0	PRIMARY	1	id	A
+cities	1	country_code	1	country_code	A
+cities	1	state_code	1	state_code	A
+Tables_in_short
+shop1_cities
+shop1_countries
+shop1_states
+id	country_code	state_code	name
+30490	YE	YE-HD	al-Shihr
+30543	YE	YE-BA	Al Ghaylah
+name
+Sana'a
+Sara'eyn
+'Alī Ābād-e Katūl
+wrong
+1
+== MariaDB 10.6 and 11
+version()	count(*)	x
+10.6.28-MariaDB-ubu2204	65150	القاهرة
+version()	count(*)	x
+11.4.14-MariaDB-ubu2404	65150	القاهرة
+== PostgreSQL
+psql (PostgreSQL) 18.7 (Ubuntu 18.7-1.pgdg26.04+5)
+249|3827|65150|القاهرة
+22|354|2561|القاهرة
+== SQLite
+3.46.1 2024-08-13 09:16:08 c9c2ab54ba1f5f46360f1b4f35d849cd3f080e6fc2b6c60e91b16c63f69aalt1 (64-bit)
+249|3827|65150|القاهرة
+22|354|2561|القاهرة
+== JSON, CSV, PHP
+249 3827 65150
+65150 {'country_code': 'AF', 'country': 'Afghanistan', 'country_ar': 'أفغانستان', 'country_fr': 'Afghanistan', 'state_code': 'AF.13', 'state': 'Kabul', 'state_ar': '', 'state_fr': '', 'city_id': '1138958', 'city': 'Kabul', 'city_ar': '', 'city_fr': '', 'latitude': '34.5281', 'longitude': '69.1723'}
+No syntax errors detected in world.woo
+22 354 2561
+2561 {'country_code': 'DZ', 'country': 'Algeria', 'country_ar': 'الجزائر', 'country_fr': 'Algérie', 'state_code': 'DZ-16', 'state': 'Algiers', 'state_ar': 'الجزائر', 'state_fr': 'Alger', 'city_id': '2507480', 'city': 'Algiers', 'city_ar': 'الجزائر العاصمة', 'city_fr': 'Alger', 'latitude': '36.732', 'longitude': '3.087'}
+No syntax errors detected in arab.woo
+22 1 الرياض
