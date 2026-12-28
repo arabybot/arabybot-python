@@ -1,0 +1,15 @@
+arabic.arx
+help.arx
+tags-ar
+usr_01.arx
+usr_02.arx
+38 /home/runner/.vim/doc/tags-ar
+!_TAG_FILE_ENCODING	utf-8	//
+01.1	usr_01.arx	/*01.1*
+01.2	usr_01.arx	/*01.2*
+links 224 arabic targets 36
+konsole 4:25.12.3-0ubuntu1
+libvte-2.91-0:amd64 0.84.0-2
+libvte-2.91-common 0.84.0-2
+mlterm 3.9.4-3
+vim-gtk3 2:9.1.2141-1ubuntu4.12
