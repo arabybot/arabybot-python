@@ -1,0 +1,116 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.Read = exports.Prepare = void 0;
+// The way in: folds the spelling, runs the parser, and turns the first problem into a code a page can word.
+const Scanner_1 = require("./Scanner");
+const Parser_1 = require("./Parser");
+const Sum_1 = require("./Sum");
+const Vocabulary_1 = require("./Vocabulary");
+const FOLD = {
+    "أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ى": "ي", "ئ": "ي", "ؤ": "و", "ة": "ه",
+    "گ": "ك", "ک": "ك", "ی": "ي", "٫": ".", "٬": ",", "،": " ", "\u00a0": " ",
+};
+/** The folded text, and for each of its characters the place it had in the original. */
+function Prepare(original) {
+    let text = "";
+    const at = [];
+    for (let i = 0; i < original.length; i++) {
+        const ch = original[i], code = ch.charCodeAt(0);
+        // vowel signs, the small alef, the stretching line and invisible direction marks
+        if (code >= 0x64b && code <= 0x65f || code == 0x670 || code == 0x640
+            || code >= 0x200b && code <= 0x200f || code >= 0x202a && code <= 0x202e
+            || code >= 0x2066 && code <= 0x2069)
+            continue;
+        let out = FOLD[ch] ?? ch;
+        if (code >= 0x660 && code <= 0x669)
+            out = String(code - 0x660);
+        else if (code >= 0x6f0 && code <= 0x6f9)
+            out = String(code - 0x6f0);
+        else if (code == 10 || code == 13 || code == 9)
+            out = " ";
+        // وأحد, وإحدى: "and" + "one". Without the hamza it would be the word واحد
+        if ((ch == "أ" || ch == "إ") && text.endsWith("و") && /(^|\s)و$/.test(text)) {
+            text += " ";
+            at.push(i);
+        }
+        text += out;
+        at.push(i);
+    }
+    at.push(original.length);
+    return { text, at };
+}
+exports.Prepare = Prepare;
+function Read(original) {
+    const { text, at } = Prepare(original);
+    if (!text.trim())
+        return { ok: false, problem: "empty" };
+    const parser = new Parser_1.Parser(new Scanner_1.Scanner(text));
+    let trouble, value = 0;
+    try {
+        parser.Parse();
+        if (!parser.errors.count)
+            value = parser.money.Value(parser.sum);
+    }
+    catch (e) {
+        if (!(e instanceof Sum_1.Trouble))
+            throw e;
+        trouble = e;
+    }
+    // a syntax error comes before anything the parser did after it
+    if (parser.errors.count)
+        return Place(original, text, at, parser.errors.list[0].col - 1, "");
+    if (trouble) {
+        const pos = trouble.token ? trouble.token.pos : text.search(/\S/);
+        return { ...Place(original, text, at, pos, trouble.code), detail: trouble.word || undefined };
+    }
+    return { ok: true, value, unit: parser.money.unit || undefined, code: parser.money.code || undefined };
+}
+exports.Read = Read;
+/** Finds the whole word at a place of the folded text. */
+function Place(original, text, at, pos, code) {
+    if (pos >= text.length || !text.slice(pos).trim())
+        return { ok: false, problem: "unfinished", from: original.length, to: original.length };
+    let a = pos, b = pos;
+    while (a > 0 && (text[a - 1] != " " || at[a - 1] == at[a]))
+        a--;
+    while (b < text.length && (text[b] != " " || at[b] == at[b + 1]))
+        b++;
+    const place = { ok: false, from: at[a], to: at[b], word: original.slice(at[a], at[b]) };
+    const folded = text.slice(a, b);
+    if (Known(folded))
+        return { ...place, problem: code || "place" };
+    const near = Nearest(folded);
+    return { ...place, problem: "unknown", suggestion: near };
+}
+/** Can the scanner cut this word into words it knows? */
+function Known(word) {
+    const scanner = new Scanner_1.Scanner(word);
+    for (;;) {
+        const t = scanner.Scan();
+        if (t.kind == 0)
+            return true;
+        if (t.kind == Parser_1.Parser.maxT)
+            return false;
+    }
+}
+function Nearest(word) {
+    const and = word[0] == "و" && word.length > 3 ? "و" : "", bare = word.slice(and.length);
+    let best, distance = bare.length > 5 ? 3 : bare.length > 3 ? 2 : 1;
+    for (const known of Vocabulary_1.VOCABULARY) {
+        const d = Distance(bare, known.folded);
+        if (d < distance)
+            [best, distance] = [known.written, d];
+    }
+    return best && and + best;
+}
+function Distance(a, b) {
+    let row = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+        const next = [i];
+        for (let j = 1; j <= b.length; j++) {
+            next[j] = Math.min(row[j] + 1, next[j - 1] + 1, row[j - 1] + (a[i - 1] == b[j - 1] ? 0 : 1));
+        }
+        row = next;
+    }
+    return row[b.length];
+}

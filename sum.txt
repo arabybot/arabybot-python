@@ -1,0 +1,61 @@
++ cd /home/runner/work/arabybot-python/arabybot-python
++ W=/home/runner/work/arabybot-python/arabybot-python
++ git clone -q https://github.com/CrazyChaoz/coco-r-js /tmp/coco
++ cd /tmp/coco
++ git checkout -q 4957cffc1dc8c92293c67f8da61f200fc826b287
++ sed -i s/Int8Array/Uint8Array/g Scanner.ts
++ npm install --silent --no-audit --no-fund
++ tail -2
++ npx tsc -v
+Version 4.9.5
++ npx tsc
++ head -5
+DFA.ts(35,8): error TS1259: Module '"/tmp/coco/node_modules/bitset/dist/bitset"' can only be default-imported using the 'esModuleInterop' flag
+ParserGen.ts(37,8): error TS1259: Module '"/tmp/coco/node_modules/bitset/dist/bitset"' can only be default-imported using the 'esModuleInterop' flag
+Tab.ts(33,8): error TS1259: Module '"/tmp/coco/node_modules/bitset/dist/bitset"' can only be default-imported using the 'esModuleInterop' flag
+node_modules/@types/node/globals.d.ts(72,13): error TS2403: Subsequent variable declarations must have the same type.  Variable 'AbortSignal' must be of type '{ new (): AbortSignal; prototype: AbortSignal; abort(reason?: any): AbortSignal; timeout(milliseconds: number): AbortSignal; }', but here has type '{ new (): AbortSignal; prototype: AbortSignal; }'.
+node_modules/bitset/dist/bitset.d.ts(1,91): error TS2691: An import path cannot end with a '.d.mts' extension. Consider importing './bitset' instead.
++ cd /home/runner/work/arabybot-python/arabybot-python
++ set +x
+== Coco/R for TypeScript
+Coco/R (Apr 20, 2022)
+checking
+  Rest deletable
+parser
+ + scanner
+ generated
+0 errors detected
+total 248
+drwxr-xr-x 2 runner runner   4096 Dec 28 03:19 .
+drwxr-xr-x 7 runner runner   4096 Dec 28 03:19 ..
+-rw-r--r-- 1 runner runner  17228 Dec 28 03:19 Amount.atg
+-rw-r--r-- 1 runner runner 101015 Dec 28 03:19 Parser.ts
+-rw-r--r-- 1 runner runner   6399 Dec 28 03:19 Say.ts
+-rw-r--r-- 1 runner runner  83052 Dec 28 03:19 Scanner.ts
+-rw-r--r-- 1 runner runner   8355 Dec 28 03:19 Sum.ts
+-rw-r--r-- 1 runner runner   7689 Dec 28 03:19 Vocabulary.ts
+-rw-r--r-- 1 runner runner   4948 Dec 28 03:19 Words.ts
+== compile
+== tests
+cases good 123 bad 0 | out and back 201996 wrong 0
+25250 EGP فقط خمسة وعشرون ألفًا ومئتان وخمسون جنيهًا مصريًا لا غير
+2000 EGP فقط ألفا جنيه مصري لا غير
+1200.50 SAR فقط ألف ومئتا ريال سعودي وخمسون هللة لا غير
+111 EGP فقط مئة وأحد عشر جنيهًا مصريًا لا غير
+3.005 KWD فقط ثلاثة دنانير كويتية وخمسة فلوس لا غير
+1 USD فقط دولار أمريكي واحد لا غير
+0.18 SAR فقط ثماني عشرة هللة لا غير
+200000 AED فقط مئتا ألف درهم إماراتي لا غير
+15000 EGP فقط خمسة عشر ألف جنيه مصري لا غير
+1002 EGP فقط ألف واثنان جنيه مصري لا غير
+0.11 SAR فقط إحدى عشرة هللة لا غير
+12 SAR فقط اثنا عشر ريالًا سعوديًا لا غير
+1000000 EGP فقط مليون جنيه مصري لا غير
+0.08 SAR فقط ثماني هللات لا غير
+0.28 SAR فقط ثمانٍ وعشرون هللة لا غير
+== the grammar with the original Coco/R for Java
+Coco/R (Nov 23, 2023)
+checking
+  Rest deletable
+parser + scanner generated
+0 errors detected
