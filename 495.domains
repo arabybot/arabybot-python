@@ -1,0 +1,141 @@
+#!/bin/sh
+# Domains and certificates in FreeBSD's daily report: which of them end soon.
+# periodic(8) runs it every night from /usr/local/etc/periodic/daily. It uses the base system only: fetch, openssl and awk.
+# Copyright (c) 2026 ArabyHost (https://arabyhost.com). MIT licence. Guide: https://arabyhost.com/en/guides/freebsd-domain-expiry/
+
+PATH=/sbin:/bin:/usr/sbin:/usr/bin
+export PATH
+umask 022
+
+if [ -r /etc/defaults/periodic.conf ]; then
+    . /etc/defaults/periodic.conf
+    source_periodic_confs
+fi
+
+: "${daily_domains_enable:=NO}"
+: "${daily_domains_list:=}"             # example.com example.org
+: "${daily_domains_certificates:=}"     # www.example.com mail.example.com:465
+: "${daily_domains_days:=30}"           # a domain is worth a line from this many days before its end
+: "${daily_domains_certificate_days:=14}"
+: "${daily_domains_verbose:=NO}"        # YES: a line for every name, each night
+: "${daily_domains_state:=/var/db/domains-periodic}"
+: "${daily_domains_registries:=https://data.iana.org/rdap/dns.json}"
+
+now=$(date +%s)
+soon=0
+failed=0
+
+# at_noon <2027-01-31>: seconds since 1970, so that two days can be compared without their hours
+at_noon() { date -j -u -f '%Y-%m-%d %H:%M:%S' "$1 12:00:00" +%s; }
+noon=$(at_noon "$(date -u +%Y-%m-%d)")
+
+line() { printf '  %-32s %s\n' "$1" "$2"; }
+
+# get <address>: the answer on standard output
+get() { fetch -q -T 20 -o - --user-agent='freebsd-domain-expiry/1.0.0 (+https://arabyhost.com)' "$1" 2> /dev/null; }
+
+# whole <address>: the same, with the request in one piece. fetch(1) sends it line by line, and the registry of .com and .net hangs up on that.
+whole() {
+    rest=${1#https://}; host=${rest%%/*}; port=443
+    case $host in *:*) port=${host##*:} ;; esac
+    printf 'GET /%s HTTP/1.0\r\nHost: %s\r\nAccept: */*\r\nUser-Agent: freebsd-domain-expiry/1.0.0 (+https://arabyhost.com)\r\nConnection: close\r\n\r\n' "${rest#*/}" "$host" |
+        timeout 25 openssl s_client -quiet -connect "${host%%:*}:$port" -servername "${host%%:*}" -verify 9 -verify_return_error \
+            -verify_hostname "${host%%:*}" 2> /dev/null | awk 'NR == 1 && $2 != 200 { exit } { print }'
+}
+
+# iana.org's list of the registries' own servers, kept for a week
+registries() {
+    file="$daily_domains_state/registries"
+    if [ ! -s "$file" ] || [ -n "$(find "$file" -mtime +7)" ]; then
+        # one line for each group of endings: "com" "net" https://...
+        get "$daily_domains_registries" | tr -d ' \n' | sed 's/\]\]/\
+/g' | awk -F'],[[]' 'NF > 1 {
+            names = $(NF - 1); sub(/.*[[]/, "", names); gsub(/,/, " ", names)
+            if (match($NF, /https:[^"]*/)) print names, substr($NF, RSTART, RLENGTH) }' > "$file.new"
+        if [ -s "$file.new" ]; then mv "$file.new" "$file"; else rm -f "$file.new"; fi
+    fi
+    cat "$file" 2> /dev/null
+}
+
+# told <name> <end, seconds since 1970> <limit> <what>
+told() {
+    when=$(date -u -r "$2" +%Y-%m-%d)
+    days=$((($(at_noon "$when") - noon) / 86400))
+    if [ "$2" -lt "$now" ] && [ "$when" != "$(date -u +%Y-%m-%d)" ]; then
+        line "$1" "$4 ended on $when"; soon=1
+    elif [ "$when" = "$(date -u +%Y-%m-%d)" ]; then
+        line "$1" "$4 ends today"; soon=1
+    elif [ "$days" -le "$3" ]; then
+        line "$1" "$4 ends in $days days, on $when"; soon=1
+    else
+        case $daily_domains_verbose in [Yy][Ee][Ss]) line "$1" "$4 ends on $when, in $days days" ;; esac
+    fi
+}
+
+domain() {
+    top=${1##*.}
+    server=$(registries | awk -v t="\"$top\"" '{ for (i = 1; i < NF; i++) if ($i == t) { print $NF; exit } }')
+    if [ -z "$server" ]; then
+        line "$1" "the registry of .$top has no public address to ask"; failed=1; return
+    fi
+    answer=$(get "${server%/}/domain/$1")
+    [ -n "$answer" ] || answer=$(whole "${server%/}/domain/$1")
+    if [ -z "$answer" ]; then
+        line "$1" "no answer from the registry, or the name is not registered"; failed=1; return
+    fi
+    end=$(printf '%s' "$answer" | tr -d '\n' | sed 's/"eventAction"[ ]*:[ ]*"registrar expiration"/x/g' | tr '{}' '\n\n' |
+        grep -E '"eventAction"[ ]*:[ ]*"expiration"' | sed -n 's/.*"eventDate"[ ]*:[ ]*"\([0-9-]*\).*/\1/p' | head -1)
+    if [ -z "$end" ]; then
+        line "$1" "its registry does not publish the date"; failed=1; return
+    fi
+    end=$(at_noon "$end") || { failed=1; return; }
+    told "$1" "$end" "$daily_domains_days" domain
+}
+
+certificate() {
+    host=${1%%:*}; port=443
+    [ "$host" = "$1" ] || port=${1##*:}
+    mail=
+    case $port in 25 | 587) mail='-starttls smtp' ;; 143) mail='-starttls imap' ;; 110) mail='-starttls pop3' ;; esac
+    # shellcheck disable=SC2086
+    end=$(echo | timeout 25 openssl s_client -connect "$host:$port" -servername "$host" $mail 2> /dev/null |
+        openssl x509 -noout -enddate 2> /dev/null | sed -n 's/^notAfter=//p')
+    if [ -z "$end" ]; then
+        line "$1" "no certificate: the server did not answer"; failed=1; return
+    fi
+    end=$(date -j -u -f '%b %e %T %Y %Z' "$end" +%s) || { failed=1; return; }
+    told "$1" "$end" "$daily_domains_certificate_days" certificate
+}
+
+case "$daily_domains_enable:$1" in
+    [Yy][Ee][Ss]:*) ;;
+    *:now) daily_domains_verbose=YES ;;
+    *) exit 0 ;;
+esac
+if [ -z "$daily_domains_list$daily_domains_certificates" ]; then
+    echo
+    echo 'Domains: write their names as daily_domains_list in /etc/periodic.conf'
+    exit 2
+fi
+mkdir -p "$daily_domains_state" || exit 2
+
+echo
+echo 'Domains and certificates that end soon:'
+for name in $(echo "$daily_domains_list" | tr 'A-Z,' 'a-z '); do
+    case $name in
+        *[!a-z0-9.-]* | .* | -* | *..* | *.) line "$name" 'is not the name of a domain'; failed=1 ;;
+        *.*) domain "$name" ;;
+        *) line "$name" 'is not the name of a domain'; failed=1 ;;
+    esac
+done
+for name in $(echo "$daily_domains_certificates" | tr 'A-Z,' 'a-z '); do
+    case $name in
+        *[!a-z0-9.:-]* | -* | .*) line "$name" 'is not the name of a server'; failed=1 ;;
+        *) certificate "$name" ;;
+    esac
+done
+
+# periodic(8): 0 nothing to say, 1 worth reading, 3 something went wrong
+[ $soon = 0 ] || exit 1
+[ $failed = 0 ] || exit 3
+exit 0
