@@ -1,0 +1,39 @@
++ sudo truncate -s 4G /mnt/m.img
++ sudo parted -s /mnt/m.img mklabel msdos mkpart primary ext4 1MiB 3GiB mkpart extended 3GiB 100% mkpart logical linux-swap 3073MiB 100%
++ sudo losetup -P /dev/loop21 /mnt/m.img
++ sudo mkfs.ext4 -q /dev/loop21p1
++ sudo mkdir -p /mnt/q
++ sudo mount /dev/loop21p1 /mnt/q
++ sudo truncate -s 8G /mnt/m.img
++ sudo losetup -c /dev/loop21
++ lsblk /dev/loop21
+NAME       MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+loop21       7:21   0    8G  0 loop 
+├─loop21p1 259:2    0    3G  0 part /mnt/q
+├─loop21p2 259:3    0    1K  0 part 
+└─loop21p5 259:4    0 1023M  0 part 
++ sudo growpart /dev/loop21 1
+NOCHANGE: partition 1 is size 6289408. it cannot be grown
++ sudo parted /dev/loop21 rm 5
+Information: You may need to update /etc/fstab.
+
+                                                                          + sudo growpart /dev/loop21 1
+NOCHANGE: partition 1 is size 6289408. it cannot be grown
++ sudo parted /dev/loop21 rm 2
+Information: You may need to update /etc/fstab.
+
+                                                                          + sudo growpart /dev/loop21 1
+CHANGED: partition=1 start=2048 old: size=6289408 end=6291455 new: size=16775135 end=16777182
++ sudo resize2fs /dev/loop21p1
+resize2fs 1.47.2 (1-Jan-2025)
+Filesystem at /dev/loop21p1 is mounted on /mnt/q; on-line resizing required
+old_desc_blocks = 1, new_desc_blocks = 1
+The filesystem on /dev/loop21p1 is now 2096891 (4k) blocks long.
+
++ lsblk /dev/loop21
+NAME       MAJ:MIN RM SIZE RO TYPE MOUNTPOINTS
+loop21       7:21   0   8G  0 loop 
+└─loop21p1 259:2    0   8G  0 part /mnt/q
++ df -h /mnt/q
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/loop21p1   7.8G  788K  7.5G   1% /mnt/q

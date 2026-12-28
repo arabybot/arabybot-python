@@ -1,0 +1,445 @@
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+qemu-img: The new size must be a multiple of 512
+qemu-img: The new size must be a multiple of 512
+qemu-img: The new size must be a multiple of 512
+Warning: Not all of the space available to /dev/nbd0 appears to be used, you can fix the GPT to use all of the space (an extra 2014 blocks) or continue with the current setting? 
+grep: serial.log: Permission denied
+grep: serial.log: Permission denied
+grep: serial.log: Permission denied
+grep: serial.log: Permission denied
+grep: serial.log: Permission denied
+grep: serial.log: Permission denied
+=== alma9
+The operation has completed successfully.
+Disk /dev/nbd2: 20971520 sectors, 10.0 GiB
+Sector size (logical/physical): 512/512 bytes
+Disk identifier (GUID): EC0C475F-66EA-4B5D-84E3-53C9B261C98B
+Partition table holds up to 128 entries
+Main partition table begins at sector 2 and ends at sector 33
+First usable sector is 34, last usable sector is 20971486
+Partitions will be aligned on 2048-sector boundaries
+Total free space is 2014 sectors (1007.0 KiB)
+
+Number  Start (sector)    End (sector)  Size       Code  Name
+   1            2048            4095   1024.0 KiB  EF02  biosboot
+   2            4096          413695   200.0 MiB   EF00  EFI System Partition
+   3          413696         2510847   1024.0 MiB  8300  boot
+   4         2510848        20969471   8.8 GiB     8300  root
+   5        20969472        20971486   1007.5 KiB  8200  swap
+Setting up swapspace version 1, size = 1000 KiB (1024000 bytes)
+no label, UUID=a0675292-f81d-4afb-9bb2-0015cba4b7df
+--- installed like by hand: swap behind the system
+/dev/vda4      xfs   8.8G  987M  7.8G  12% /
+NAME      SIZE TYPE FSTYPE MOUNTPOINT
+vda        10G disk        
+├─vda1      1M part        
+├─vda2    200M part vfat   /boot/efi
+├─vda3      1G part xfs    /boot
+├─vda4    8.8G part xfs    /
+└─vda5 1007.5K part swap   [SWAP]
+NAME      TYPE       SIZE USED PRIO
+/dev/vda5 partition 1000K   0B   -2
+Startup finished in 1.188s (kernel) + 2.732s (initrd) + 3.847s (userspace) = 7.768s 
+--- disk 24G, after a start with cloud-init running
+/dev/vda4      xfs   8.8G  987M  7.8G  12% /
+NAME      SIZE TYPE FSTYPE MOUNTPOINT
+vda        24G disk        
+├─vda1      1M part        
+├─vda2    200M part vfat   /boot/efi
+├─vda3      1G part xfs    /boot
+├─vda4    8.8G part xfs    /
+└─vda5 1007.5K part swap   [SWAP]
+NAME      TYPE       SIZE USED PRIO
+/dev/vda5 partition 1000K   0B   -2
+Startup finished in 1.209s (kernel) + 2.243s (initrd) + 3.023s (userspace) = 6.476s 
+root is 4, swap is 5
+--- the commands of the guide
++ growpart /dev/vda 4
+NOCHANGE: partition 4 is size 18458624. it cannot be grown
++ swapoff /dev/vda5
++ parted ---pretend-input-tty /dev/vda rm 5
+Warning: Not all of the space available to /dev/vda appears to be used, you can fix the GPT to use all of the space (an extra 29360128 blocks) or continue with the current setting? 
+                                                                                                                                                    Fix/Ignore? Fix
+                                                                          Partition number? Error: Expecting a partition number.
+                                                                          + sed -i.old '/\sswap\s/d' /etc/fstab
++ growpart /dev/vda 4
+NOCHANGE: partition 4 is size 18458624. it cannot be grown
++ case $(findmnt -no FSTYPE /) in
+++ findmnt -no FSTYPE /
++ xfs_growfs /
++ tail -1
+realtime =none                   extsz=4096   blocks=0, rtextents=0
++ dd if=/dev/zero of=/swapfile bs=1M count=1024
+1024+0 records in
+1024+0 records out
+1073741824 bytes (1.1 GB, 1.0 GiB) copied, 1.35195 s, 794 MB/s
++ chmod 600 /swapfile
++ mkswap /swapfile
+Setting up swapspace version 1, size = 1024 MiB (1073737728 bytes)
+no label, UUID=e8a80f56-442f-4979-a9d3-b0b3bf5f190b
++ swapon /swapfile
++ tee -a /etc/fstab
+/swapfile none swap sw 0 0
++ echo '/swapfile none swap sw 0 0'
++ set +x
+
+UUID=6844f509-e991-4c66-8f9b-35ad7e2cb4be /                       xfs     defaults        0 0
+UUID=96d247ca-98e8-4071-861d-ad32c5d25e39 /boot                   xfs     defaults        0 0
+UUID=C1C0-D492          /boot/efi               vfat    defaults,uid=0,gid=0,umask=077,shortname=winnt 0 2
+/swapfile none swap sw 0 0
+Model: Virtio Block Device (virtblk)
+Disk /dev/vda: 25.8GB
+Sector size (logical/physical): 512B/512B
+Partition Table: gpt
+Disk Flags: 
+
+Number  Start   End     Size    File system     Name                  Flags
+ 1      1049kB  2097kB  1049kB                  biosboot              bios_grub
+ 2      2097kB  212MB   210MB   fat16           EFI System Partition  boot, esp
+ 3      212MB   1286MB  1074MB  xfs             boot
+ 4      1286MB  10.7GB  9451MB  xfs             root
+ 5      10.7GB  10.7GB  1032kB  linux-swap(v1)  swap                  swap
+
+Enforcing
+-rw-------. 1 root root unconfined_u:object_r:swapfile_t:s0 1073741824 Dec 28 17:09 /swapfile
+/dev/vda4      xfs   8.8G  2.0G  6.8G  23% /
+NAME      SIZE TYPE FSTYPE MOUNTPOINT
+vda        24G disk        
+├─vda1      1M part        
+├─vda2    200M part vfat   /boot/efi
+├─vda3      1G part xfs    /boot
+├─vda4    8.8G part xfs    /
+└─vda5 1007.5K part swap   
+NAME      TYPE  SIZE USED PRIO
+/swapfile file 1024M   0B   -2
+Startup finished in 1.209s (kernel) + 2.243s (initrd) + 3.023s (userspace) = 6.476s 
+--- after a restart
+/dev/vda4      xfs   8.8G  2.0G  6.8G  23% /
+NAME      SIZE TYPE FSTYPE MOUNTPOINT
+vda        24G disk        
+├─vda1      1M part        
+├─vda2    200M part vfat   /boot/efi
+├─vda3      1G part xfs    /boot
+├─vda4    8.8G part xfs    /
+└─vda5 1007.5K part swap   
+NAME      TYPE  SIZE USED PRIO
+/swapfile file 1024M   0B   -2
+Startup finished in 1.207s (kernel) + 2.508s (initrd) + 2.908s (userspace) = 6.623s 
+1: OK
+2: OK
+3: OK
+--- after RESUME=none and another restart
+/dev/vda4      xfs   8.8G  2.0G  6.8G  23% /
+NAME      SIZE TYPE FSTYPE MOUNTPOINT
+vda        24G disk        
+├─vda1      1M part        
+├─vda2    200M part vfat   /boot/efi
+├─vda3      1G part xfs    /boot
+├─vda4    8.8G part xfs    /
+└─vda5 1007.5K part swap   
+NAME      TYPE  SIZE USED PRIO
+/swapfile file 1024M   0B   -2
+Startup finished in 1.119s (kernel) + 2.131s (initrd) + 2.834s (userspace) = 6.086s 
+--- done
+=== debian12
+The operation has completed successfully.
+Disk /dev/nbd0: 6291456 sectors, 3.0 GiB
+Sector size (logical/physical): 512/512 bytes
+Disk identifier (GUID): 24BB978C-67CF-4169-8067-B56BD97028DF
+Partition table holds up to 128 entries
+Main partition table begins at sector 2 and ends at sector 33
+First usable sector is 2048, last usable sector is 6289408
+Partitions will be aligned on 2048-sector boundaries
+Total free space is 0 sectors (0 bytes)
+
+Number  Start (sector)    End (sector)  Size       Code  Name
+   1          262144         6289407   2.9 GiB     8304  
+   2         6289408         6289408   512 bytes   8200  swap
+  14            2048            8191   3.0 MiB     EF02  
+  15            8192          262143   124.0 MiB   EF00  
+mkswap: error: swap area needs to be at least 40 KiB
+update-initramfs: Generating /boot/initrd.img-6.1.0-59-amd64
+blkid: -t needs NAME=value pair
+Try 'blkid --help' for more information.
+W: initramfs-tools configuration sets RESUME=UUID=
+W: but no matching swap device is available.
+--- installed like by hand: swap behind the system
+/dev/vda1      ext4  2.8G  1.1G  1.6G  42% /
+NAME     SIZE TYPE FSTYPE MOUNTPOINT
+vda        3G disk        
+├─vda1   2.9G part ext4   /
+├─vda2   512B part        
+├─vda14    3M part        
+└─vda15  124M part vfat   /boot/efi
+Startup finished in 33.899s (kernel) + 1min 30.908s (userspace) = 2min 4.808s 
+--- disk 24G, after a start with cloud-init running
+/dev/vda1      ext4  2.8G  1.1G  1.6G  42% /
+NAME     SIZE TYPE FSTYPE MOUNTPOINT
+vda       24G disk        
+├─vda1   2.9G part ext4   /
+├─vda2   512B part        
+├─vda14    3M part        
+└─vda15  124M part vfat   /boot/efi
+Startup finished in 33.814s (kernel) + 1min 31.092s (userspace) = 2min 4.906s 
+root is 1, swap is 2
+--- the commands of the guide
+Processing triggers for man-db (2.11.2-2) ...
+parted was missing
++ growpart /dev/vda 1
+NOCHANGE: partition 1 is size 6027264. it cannot be grown
++ swapoff /dev/vda2
+swapoff: /dev/vda2: swapoff failed: Invalid argument
++ parted ---pretend-input-tty /dev/vda rm 2
+Error: The backup GPT table is not at the end of the disk, as it should be.  Fix, by moving the backup to the end (and removing the old backup)?
+                                                                                                                                                    Fix/Ignore? Fix
+Warning: Not all of the space available to /dev/vda appears to be used, you can fix the GPT to use all of the space (an extra 44042206 blocks) or continue with the current setting? 
+                                                                                                                                                    Fix/Ignore?                                                                           Partition number? Error: Expecting a partition number.
+                                                                          + sed -i.old '/\sswap\s/d' /etc/fstab
++ growpart /dev/vda 1
+NOCHANGE: partition 1 is size 6027264. it cannot be grown
++ case $(findmnt -no FSTYPE /) in
+++ findmnt -no FSTYPE /
++ resize2fs /dev/vda1
+resize2fs 1.47.0 (5-Feb-2023)
+The filesystem is already 753408 (4k) blocks long.  Nothing to do!
+
++ dd if=/dev/zero of=/swapfile bs=1M count=1024
+1024+0 records in
+1024+0 records out
+1073741824 bytes (1.1 GB, 1.0 GiB) copied, 2.22969 s, 482 MB/s
++ chmod 600 /swapfile
++ mkswap /swapfile
+Setting up swapspace version 1, size = 1024 MiB (1073737728 bytes)
+no label, UUID=7154a4c9-8d74-4f74-8dee-7d899bf84383
++ swapon /swapfile
++ echo '/swapfile none swap sw 0 0'
++ tee -a /etc/fstab
+/swapfile none swap sw 0 0
++ set +x
+PARTUUID=858d961a-5068-4bea-a082-330b2b977b2c / ext4 rw,discard,errors=remount-ro,x-systemd.growfs 0 1
+PARTUUID=08107589-80fc-4678-a34c-5c1749e7839f /boot/efi vfat defaults 0 0
+/swapfile none swap sw 0 0
+Warning: Not all of the space available to /dev/vda appears to be used, you can
+fix the GPT to use all of the space (an extra 44042206 blocks) or continue with
+the current setting? 
+                                                                          Model: Virtio Block Device (virtblk)
+Disk /dev/vda: 25.8GB
+Sector size (logical/physical): 512B/512B
+Partition Table: gpt
+Disk Flags: 
+
+Number  Start   End     Size    File system  Name  Flags
+14      1049kB  4194kB  3146kB                     bios_grub
+15      4194kB  134MB   130MB   fat16              boot, esp
+ 1      134MB   3220MB  3086MB  ext4
+ 2      3220MB  3220MB  512B                 swap  swap
+
+-rw------- 1 root root ? 1073741824 Dec 28 17:13 /swapfile
+/dev/vda1      ext4  2.8G  2.4G  292M  90% /
+NAME     SIZE TYPE FSTYPE MOUNTPOINT
+vda       24G disk        
+├─vda1   2.9G part ext4   /
+├─vda2   512B part        
+├─vda14    3M part        
+└─vda15  124M part vfat   /boot/efi
+NAME      TYPE  SIZE USED PRIO
+/swapfile file 1024M   0B   -2
+Startup finished in 33.814s (kernel) + 1min 31.092s (userspace) = 2min 4.906s 
+--- after a restart
+/dev/vda1      ext4  2.8G  2.4G  291M  90% /
+NAME     SIZE TYPE FSTYPE MOUNTPOINT
+vda       24G disk        
+├─vda1   2.9G part ext4   /
+├─vda2   512B part        
+├─vda14    3M part        
+└─vda15  124M part vfat   /boot/efi
+NAME      TYPE  SIZE USED PRIO
+/swapfile file 1024M   0B   -2
+Startup finished in 33.826s (kernel) + 4.185s (userspace) = 38.012s 
+1: OK
+2: OK
+3: OK
+update-initramfs: Generating /boot/initrd.img-6.1.0-59-amd64
+--- after RESUME=none and another restart
+/dev/vda1      ext4  2.8G  2.4G  291M  90% /
+NAME     SIZE TYPE FSTYPE MOUNTPOINT
+vda       24G disk        
+├─vda1   2.9G part ext4   /
+├─vda2   512B part        
+├─vda14    3M part        
+└─vda15  124M part vfat   /boot/efi
+NAME      TYPE  SIZE USED PRIO
+/swapfile file 1024M   0B   -2
+Startup finished in 2.566s (kernel) + 4.332s (userspace) = 6.899s 
+--- done
+=== mbr
++ sudo truncate -s 4G /mnt/m.img
++ sudo parted -s /mnt/m.img mklabel msdos mkpart primary ext4 1MiB 3GiB mkpart extended 3GiB 100% mkpart logical linux-swap 3073MiB 100%
++ sudo losetup -P /dev/loop21 /mnt/m.img
++ sudo mkfs.ext4 -q /dev/loop21p1
++ sudo mkdir -p /mnt/q
++ sudo mount /dev/loop21p1 /mnt/q
++ sudo truncate -s 8G /mnt/m.img
++ sudo losetup -c /dev/loop21
++ lsblk /dev/loop21
+NAME       MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+loop21       7:21   0    8G  0 loop 
+├─loop21p1 259:2    0    3G  0 part /mnt/q
+├─loop21p2 259:3    0    1K  0 part 
+└─loop21p5 259:4    0 1023M  0 part 
++ sudo growpart /dev/loop21 1
+NOCHANGE: partition 1 is size 6289408. it cannot be grown
++ sudo parted /dev/loop21 rm 5
+Information: You may need to update /etc/fstab.
+
+                                                                          + sudo growpart /dev/loop21 1
+NOCHANGE: partition 1 is size 6289408. it cannot be grown
++ sudo parted /dev/loop21 rm 2
+Information: You may need to update /etc/fstab.
+
+                                                                          + sudo growpart /dev/loop21 1
+CHANGED: partition=1 start=2048 old: size=6289408 end=6291455 new: size=16775135 end=16777182
++ sudo resize2fs /dev/loop21p1
+resize2fs 1.47.2 (1-Jan-2025)
+Filesystem at /dev/loop21p1 is mounted on /mnt/q; on-line resizing required
+old_desc_blocks = 1, new_desc_blocks = 1
+The filesystem on /dev/loop21p1 is now 2096891 (4k) blocks long.
+
++ lsblk /dev/loop21
+NAME       MAJ:MIN RM SIZE RO TYPE MOUNTPOINTS
+loop21       7:21   0   8G  0 loop 
+└─loop21p1 259:2    0   8G  0 part /mnt/q
++ df -h /mnt/q
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/loop21p1   7.8G  788K  7.5G   1% /mnt/q
+=== ubuntu2404
+Warning: The kernel is still using the old partition table.
+The new table will be used at the next reboot or after you
+run partprobe(8) or kpartx(8)
+The operation has completed successfully.
+Disk /dev/nbd1: 7340032 sectors, 3.5 GiB
+Sector size (logical/physical): 512/512 bytes
+Disk identifier (GUID): 39F833E9-9CCD-4948-989A-E367435D47E6
+Partition table holds up to 128 entries
+Main partition table begins at sector 2 and ends at sector 33
+First usable sector is 34, last usable sector is 7339998
+Partitions will be aligned on 1-sector boundaries
+Total free space is 2014 sectors (1007.0 KiB)
+
+Number  Start (sector)    End (sector)  Size       Code  Name
+   1         2099200         7339998   2.5 GiB     8300  
+   2         2097153         2099199   1023.5 KiB  8200  swap
+  14            2048           10239   4.0 MiB     EF02  
+  15           10240          227327   106.0 MiB   EF00  
+  16          227328         2097152   913.0 MiB   EA00  
+Setting up swapspace version 1, size = 1016 KiB (1040384 bytes)
+no label, UUID=e072f446-83a3-4253-bbd4-57aad66f385e
+update-initramfs: Generating /boot/initrd.img-6.8.0-155-generic
+--- installed like by hand: swap behind the system
+/dev/vda1      ext4  2.4G  1.8G  649M  73% /
+NAME       SIZE TYPE FSTYPE MOUNTPOINT
+vda        3.5G disk        
+├─vda1     2.5G part ext4   /
+├─vda2  1023.5K part swap   [SWAP]
+├─vda14      4M part        
+├─vda15    106M part vfat   /boot/efi
+└─vda16    913M part ext4   /boot
+NAME      TYPE       SIZE USED PRIO
+/dev/vda2 partition 1016K   0B   -2
+Startup finished in 3.544s (kernel) + 4.952s (userspace) = 8.497s 
+--- disk 24G, after a start with cloud-init running
+/dev/vda1      ext4   23G  1.8G   21G   8% /
+NAME       SIZE TYPE FSTYPE MOUNTPOINT
+vda         24G disk        
+├─vda1      23G part ext4   /
+├─vda2  1023.5K part swap   [SWAP]
+├─vda14      4M part        
+├─vda15    106M part vfat   /boot/efi
+└─vda16    913M part ext4   /boot
+NAME      TYPE       SIZE USED PRIO
+/dev/vda2 partition 1016K   0B   -2
+Startup finished in 3.191s (kernel) + 5.902s (userspace) = 9.094s 
+root is 1, swap is 2
+--- the commands of the guide
++ growpart /dev/vda 1
+NOCHANGE: partition 1 is size 48232415. it cannot be grown
++ swapoff /dev/vda2
++ parted ---pretend-input-tty /dev/vda rm 2
+Information: You may need to update /etc/fstab.
+
+                                                                          + sed -i.old '/\sswap\s/d' /etc/fstab
++ growpart /dev/vda 1
+NOCHANGE: partition 1 is size 48232415. it cannot be grown
++ case $(findmnt -no FSTYPE /) in
+++ findmnt -no FSTYPE /
++ resize2fs /dev/vda1
+resize2fs 1.47.0 (5-Feb-2023)
+The filesystem is already 6029051 (4k) blocks long.  Nothing to do!
+
++ dd if=/dev/zero of=/swapfile bs=1M count=1024
+1024+0 records in
+1024+0 records out
+1073741824 bytes (1.1 GB, 1.0 GiB) copied, 1.50121 s, 715 MB/s
++ chmod 600 /swapfile
++ mkswap /swapfile
+Setting up swapspace version 1, size = 1024 MiB (1073737728 bytes)
+no label, UUID=04ec1e1b-05cb-43c2-a189-453dc7e9d97d
++ swapon /swapfile
++ tee -a /etc/fstab
++ echo '/swapfile none swap sw 0 0'
+/swapfile none swap sw 0 0
++ set +x
+LABEL=cloudimg-rootfs	/	 ext4	discard,commit=30,errors=remount-ro	0 1
+LABEL=BOOT	/boot	ext4	defaults	0 2
+LABEL=UEFI	/boot/efi	vfat	umask=0077	0 1
+/swapfile none swap sw 0 0
+Model: Virtio Block Device (virtblk)
+Disk /dev/vda: 25.8GB
+Sector size (logical/physical): 512B/512B
+Partition Table: gpt
+Disk Flags: 
+
+Number  Start   End     Size    File system  Name  Flags
+14      1049kB  5243kB  4194kB                     bios_grub
+15      5243kB  116MB   111MB   fat32              boot, esp
+16      116MB   1074MB  957MB   ext4               bls_boot
+ 1      1075MB  25.8GB  24.7GB  ext4
+
+-rw------- 1 root root ? 1073741824 Dec 28 17:09 /swapfile
+/dev/vda1      ext4   23G  2.8G   20G  13% /
+NAME     SIZE TYPE FSTYPE MOUNTPOINT
+vda       24G disk        
+├─vda1    23G part ext4   /
+├─vda14    4M part        
+├─vda15  106M part vfat   /boot/efi
+└─vda16  913M part ext4   /boot
+NAME      TYPE  SIZE USED PRIO
+/swapfile file 1024M   0B   -2
+Startup finished in 3.191s (kernel) + 5.902s (userspace) = 9.094s 
+--- after a restart
+/dev/vda1      ext4   23G  2.8G   20G  13% /
+NAME     SIZE TYPE FSTYPE MOUNTPOINT
+vda       24G disk        
+├─vda1    23G part ext4   /
+├─vda14    4M part        
+├─vda15  106M part vfat   /boot/efi
+└─vda16  913M part ext4   /boot
+NAME      TYPE  SIZE USED PRIO
+/swapfile file 1024M   0B   -2
+Startup finished in 36.763s (kernel) + 4.674s (userspace) = 41.438s 
+1: OK
+2: OK
+3: OK
+update-initramfs: Generating /boot/initrd.img-6.8.0-155-generic
+--- after RESUME=none and another restart
+/dev/vda1      ext4   23G  2.8G   20G  13% /
+NAME     SIZE TYPE FSTYPE MOUNTPOINT
+vda       24G disk        
+├─vda1    23G part ext4   /
+├─vda14    4M part        
+├─vda15  106M part vfat   /boot/efi
+└─vda16  913M part ext4   /boot
+NAME      TYPE  SIZE USED PRIO
+/swapfile file 1024M   0B   -2
+Startup finished in 3.052s (kernel) + 5.130s (userspace) = 8.183s 
+--- done
