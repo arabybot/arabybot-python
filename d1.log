@@ -1,0 +1,81 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< com.example:arabic-search >----------------------
+[INFO] Building arabic-search 1.0.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.5.0:resources (default-resources) @ arabic-search ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 5 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.16.0:compile (default-compile) @ arabic-search ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 3 source files with javac [debug parameters release 17] to target/classes
+[INFO] 
+[INFO] --- resources:3.5.0:testResources (default-testResources) @ arabic-search ---
+[INFO] skip non existing resourceDirectory /tmp/w/v2/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.16.0:testCompile (default-testCompile) @ arabic-search ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 17] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.6.1:test (default-test) @ arabic-search ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.example.arabicsearch.DataSqlTest
+05:59:08.002 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.arabicsearch.DataSqlTest]: DataSqlTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+05:59:08.093 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.arabicsearch.App for test class com.example.arabicsearch.DataSqlTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.2.1)
+
+2026-12-28T05:59:08.472Z  INFO 3366 --- [           main] com.example.arabicsearch.DataSqlTest     : Starting DataSqlTest using Java 17.0.21.1 with PID 3366 (started by runner in /tmp/w/v2)
+2026-12-28T05:59:08.474Z  INFO 3366 --- [           main] com.example.arabicsearch.DataSqlTest     : No active profile set, falling back to 1 default profile: "default"
+2026-12-28T05:59:08.856Z  INFO 3366 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-28T05:59:08.901Z  INFO 3366 --- [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 35 ms. Found 1 JPA repository interface.
+2026-12-28T05:59:09.189Z  INFO 3366 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-28T05:59:09.352Z  INFO 3366 --- [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:b870e448-9244-4859-a30b-b655a46947cf user=SA
+2026-12-28T05:59:09.354Z  INFO 3366 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-28T05:59:09.459Z  INFO 3366 --- [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-28T05:59:09.497Z  INFO 3366 --- [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.18.Final
+2026-12-28T05:59:09.854Z  INFO 3366 --- [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-28T05:59:09.930Z  INFO 3366 --- [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:b870e448-9244-4859-a30b-b655a46947cf]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.5.252
+	Default catalog/schema: B870E448-9244-4859-A30B-B655A46947CF/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-28T05:59:10.583Z  INFO 3366 --- [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-28T05:59:10.589Z  INFO 3366 --- [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-28T05:59:10.719Z  INFO 3366 --- [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-28T05:59:11.277Z  INFO 3366 --- [           main] com.example.arabicsearch.DataSqlTest     : Started DataSqlTest in 3.06 seconds (process running for 4.156)
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+DATA.SQL charset windows-1252 right=false length 8
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.886 s -- in com.example.arabicsearch.DataSqlTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.863 s
+[INFO] Finished at: 2026-12-28T05:59:11Z
+[INFO] ------------------------------------------------------------------------

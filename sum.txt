@@ -1,0 +1,29 @@
+### h2
+2026-12-28T05:58:44.648Z  INFO 2937 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:h2:mem:62695ca9-d7d4-42ac-a123-7b4547ecab3d (H2 2.5)
+2026-12-28T05:58:44.788Z  INFO 2937 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "1 - customers"
+2026-12-28T05:58:44.804Z  INFO 2937 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "PUBLIC" to version "2 - one spelling"
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.419 s -- in com.example.arabicsearch.ArabicSearchTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+exit 0
+### pg14
+2026-12-28T05:58:53.128Z  INFO 3073 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:5414/postgres (PostgreSQL 14.25)
+2026-12-28T05:58:53.248Z  INFO 3073 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - customers"
+2026-12-28T05:58:53.271Z  INFO 3073 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - one spelling"
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.536 s -- in com.example.arabicsearch.ArabicSearchTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+exit 0
+### pg18
+2026-12-28T05:59:00.830Z  INFO 3217 --- [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:postgresql://localhost:5418/postgres (PostgreSQL 18.7)
+2026-12-28T05:59:00.953Z  INFO 3217 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "1 - customers"
+2026-12-28T05:59:00.972Z  INFO 3217 --- [           main] o.f.core.internal.command.DbMigrate      : Migrating schema "public" to version "2 - one spelling"
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.695 s -- in com.example.arabicsearch.ArabicSearchTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+exit 0
+### d1
+DATA.SQL charset windows-1252 right=false length 8
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.886 s -- in com.example.arabicsearch.DataSqlTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+### d2
+DATA.SQL charset windows-1252 right=true length 4
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.854 s -- in com.example.arabicsearch.DataSqlTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
