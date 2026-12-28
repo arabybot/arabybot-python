@@ -1,0 +1,206 @@
+60 made
+Unable to find image 'mariadb:11.4' locally
+11.4: Pulling from library/mariadb
+761d7affc000: Pulling fs layer
+973cd1c1109b: Pulling fs layer
+be8a7e450335: Pulling fs layer
+2c01ac0d3e37: Pulling fs layer
+6004fad32bba: Pulling fs layer
+01a266c5e83b: Pulling fs layer
+64970272dd7f: Pulling fs layer
+2c9a382274cb: Pulling fs layer
+2c01ac0d3e37: Download complete
+2c9a382274cb: Download complete
+6004fad32bba: Download complete
+01a266c5e83b: Download complete
+64970272dd7f: Download complete
+761d7affc000: Download complete
+973cd1c1109b: Download complete
+b0c8279afd9c: Download complete
+5fcdf1e7dbfd: Download complete
+be8a7e450335: Download complete
+6004fad32bba: Pull complete
+973cd1c1109b: Pull complete
+01a266c5e83b: Pull complete
+64970272dd7f: Pull complete
+761d7affc000: Pull complete
+2c01ac0d3e37: Pull complete
+2c9a382274cb: Pull complete
+be8a7e450335: Pull complete
+Digest: sha256:a106fece95d9c406df814614fb6c7922df0687a04b38810c794223e12758eca0
+Status: Downloaded newer image for mariadb:11.4
+=== wordpress:5.9-php7.4
+Success: WordPress installed successfully.
+WordPress 5.9.3 PHP 7.4.29
+  wp: right password accepted 0 of 12, one letter more accepted 0
+  phpass: right password accepted 12 of 12, one letter more accepted 0
+  bcrypt: right password accepted 11 of 12, one letter more accepted 3
+  phpbb: right password accepted 11 of 12, one letter more accepted 0
+  md5: right password accepted 12 of 12, one letter more accepted 0
+  its own hash starts with $P$BwaT0
+  wp      sign-in REFUSED, stored afterwards as the same
+  phpass  sign-in works, stored afterwards as the same
+  bcrypt  sign-in works, stored afterwards as the same
+  phpbb   sign-in works, stored afterwards as the same
+  md5     sign-in works, stored afterwards as $P$Bfhtj
+  column user_pass: varchar(255)
+=== wordpress:6.4-php8.2
+Success: WordPress installed successfully.
+WordPress 6.4.3 PHP 8.2.17
+  wp: right password accepted 0 of 12, one letter more accepted 0
+  phpass: right password accepted 12 of 12, one letter more accepted 0
+  bcrypt: right password accepted 11 of 12, one letter more accepted 3
+  phpbb: right password accepted 11 of 12, one letter more accepted 0
+  md5: right password accepted 12 of 12, one letter more accepted 0
+  its own hash starts with $P$BAmci
+  wp      sign-in REFUSED, stored afterwards as the same
+  phpass  sign-in works, stored afterwards as the same
+  bcrypt  sign-in works, stored afterwards as the same
+  phpbb   sign-in works, stored afterwards as the same
+  md5     sign-in works, stored afterwards as $P$B9Tgy
+  column user_pass: varchar(255)
+=== wordpress:6.7-php8.3
+Success: WordPress installed successfully.
+WordPress 6.7.2 PHP 8.3.20
+  wp: right password accepted 0 of 12, one letter more accepted 0
+  phpass: right password accepted 12 of 12, one letter more accepted 0
+  bcrypt: right password accepted 11 of 12, one letter more accepted 3
+  phpbb: right password accepted 11 of 12, one letter more accepted 0
+  md5: right password accepted 12 of 12, one letter more accepted 0
+  its own hash starts with $P$BtM/2
+  wp      sign-in REFUSED, stored afterwards as the same
+  phpass  sign-in works, stored afterwards as the same
+  bcrypt  sign-in works, stored afterwards as the same
+  phpbb   sign-in works, stored afterwards as the same
+  md5     sign-in works, stored afterwards as $P$BEJ/1
+  column user_pass: varchar(255)
+=== wordpress:6.8-php8.3
+Success: WordPress installed successfully.
+WordPress 6.8.3 PHP 8.3.28
+  wp: right password accepted 12 of 12, one letter more accepted 0
+  phpass: right password accepted 12 of 12, one letter more accepted 0
+  bcrypt: right password accepted 11 of 12, one letter more accepted 3
+  phpbb: right password accepted 0 of 12, one letter more accepted 0
+  md5: right password accepted 12 of 12, one letter more accepted 0
+  its own hash starts with $wp$2y$1
+  wp      sign-in works, stored afterwards as the same
+  phpass  sign-in works, stored afterwards as $wp$2y$1
+  bcrypt  sign-in works, stored afterwards as $wp$2y$1
+  phpbb   sign-in REFUSED, stored afterwards as the same
+  md5     sign-in works, stored afterwards as $wp$2y$1
+  column user_pass: varchar(255)
+=== wordpress:6.9-php8.4
+Success: WordPress installed successfully.
+WordPress 6.9.4 PHP 8.4.21
+  wp: right password accepted 12 of 12, one letter more accepted 0
+  phpass: right password accepted 12 of 12, one letter more accepted 0
+  bcrypt: right password accepted 11 of 12, one letter more accepted 3
+  phpbb: right password accepted 0 of 12, one letter more accepted 0
+  md5: right password accepted 12 of 12, one letter more accepted 0
+  its own hash starts with $wp$2y$1
+  wp      sign-in works, stored afterwards as $wp$2y$1
+  phpass  sign-in works, stored afterwards as $wp$2y$1
+  bcrypt  sign-in works, stored afterwards as $wp$2y$1
+  phpbb   sign-in REFUSED, stored afterwards as the same
+  md5     sign-in works, stored afterwards as $wp$2y$1
+  column user_pass: varchar(255)
+=== wordpress:latest
+Unable to find image 'wordpress:latest' locally
+latest: Pulling from library/wordpress
+034ed71cfa90: Pulling fs layer
+eebf671e0be0: Pulling fs layer
+f889ccf5f546: Pulling fs layer
+c0283b3cb57c: Pulling fs layer
+1dd7bc401bae: Pulling fs layer
+cddc00c97ed2: Pulling fs layer
+97f73f3c16f8: Pulling fs layer
+374d1f1ef851: Pulling fs layer
+8ee4fb6efed3: Pulling fs layer
+a9c65b90e42f: Pulling fs layer
+f37939a8c4ab: Pulling fs layer
+d219c93576f8: Pulling fs layer
+320e1ffe098f: Pulling fs layer
+b3d7dcc6a79a: Pulling fs layer
+95e67d9a68c4: Pulling fs layer
+28dbb1d608c8: Pulling fs layer
+05e5401de8a8: Pulling fs layer
+546185a387da: Pulling fs layer
+51b982dcdee4: Pulling fs layer
+43cdf1ea7971: Pulling fs layer
+5359d3a1a03a: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+12c41abcdd34: Pulling fs layer
+24473e05c9eb: Pulling fs layer
+4f4fb700ef54: Already exists
+f889ccf5f546: Download complete
+c0283b3cb57c: Download complete
+eebf671e0be0: Download complete
+374d1f1ef851: Download complete
+1dd7bc401bae: Download complete
+97f73f3c16f8: Download complete
+b3d7dcc6a79a: Download complete
+034ed71cfa90: Download complete
+24473e05c9eb: Download complete
+546185a387da: Download complete
+28dbb1d608c8: Download complete
+12c41abcdd34: Download complete
+d219c93576f8: Download complete
+320e1ffe098f: Download complete
+05e5401de8a8: Download complete
+05a262a429b6: Download complete
+43cdf1ea7971: Download complete
+5359d3a1a03a: Download complete
+51b982dcdee4: Download complete
+8fb83e0c9104: Download complete
+cddc00c97ed2: Download complete
+95e67d9a68c4: Download complete
+a9c65b90e42f: Download complete
+f37939a8c4ab: Download complete
+8ee4fb6efed3: Download complete
+95e67d9a68c4: Pull complete
+034ed71cfa90: Pull complete
+546185a387da: Pull complete
+8ee4fb6efed3: Pull complete
+c0283b3cb57c: Pull complete
+eebf671e0be0: Pull complete
+43cdf1ea7971: Pull complete
+51b982dcdee4: Pull complete
+f889ccf5f546: Pull complete
+5359d3a1a03a: Pull complete
+4f4fb700ef54: Pull complete
+1dd7bc401bae: Pull complete
+97f73f3c16f8: Pull complete
+28dbb1d608c8: Pull complete
+12c41abcdd34: Pull complete
+a9c65b90e42f: Pull complete
+374d1f1ef851: Pull complete
+b3d7dcc6a79a: Pull complete
+24473e05c9eb: Pull complete
+cddc00c97ed2: Pull complete
+d219c93576f8: Pull complete
+320e1ffe098f: Pull complete
+f37939a8c4ab: Pull complete
+05e5401de8a8: Pull complete
+Digest: sha256:02ef7e6591ddaf2d34d17412c4b2119a49097a125739e59ff4cac4c7866e47e8
+Status: Downloaded newer image for wordpress:latest
+be6c7e2bb5df1b257c17631f2ac33775a28e30b1f1406e72d90e8844c62791de
+Success: WordPress installed successfully.
+WordPress 7.2 PHP 8.3.38
+  wp: right password accepted 12 of 12, one letter more accepted 0
+  phpass: right password accepted 12 of 12, one letter more accepted 0
+  bcrypt: right password accepted 11 of 12, one letter more accepted 3
+  phpbb: right password accepted 0 of 12, one letter more accepted 0
+  md5: right password accepted 12 of 12, one letter more accepted 0
+  its own hash starts with $wp$2y$1
+  wp      sign-in works, stored afterwards as the same
+  phpass  sign-in works, stored afterwards as $wp$2y$1
+  bcrypt  sign-in works, stored afterwards as $wp$2y$1
+  phpbb   sign-in REFUSED, stored afterwards as the same
+  md5     sign-in works, stored afterwards as $wp$2y$1
+  column user_pass: varchar(255)
+wp-5.9.3.json checked 24 ok 0 bad
+wp-6.4.3.json checked 24 ok 0 bad
+wp-6.7.2.json checked 24 ok 0 bad
+wp-6.8.3.json checked 24 ok 0 bad
+wp-6.9.4.json checked 24 ok 0 bad
+wp-7.2.json checked 24 ok 0 bad
