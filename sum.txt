@@ -1,0 +1,25 @@
+7.4: d3e4898bfd25: Pull complete
+7.4: 30f377be4678: Pull complete
+7.4: Digest: sha256:620a6b9f4d4feef2210026172570465e9d0c1de79766418d3affd09190a7fda5
+7.4: Status: Downloaded newer image for php:7.4-cli
+7.4: ALL OK on PHP 7.4.33
+8.0: cc24491dbfd3: Pull complete
+8.0: 7f68d274ab3d: Pull complete
+8.0: Digest: sha256:0569e384b9064c04dec55dc6e41be41b494a878dfbb6577a7d76bd50cfd5bc00
+8.0: Status: Downloaded newer image for php:8.0-cli
+8.0: ALL OK on PHP 8.0.30
+8.1: 37f0a21ed350: Pull complete
+8.1: daa233a13a4e: Pull complete
+8.1: Digest: sha256:76e563191d1ade120313a8736df24154d21da5155c0756f147c0b01bd19d9087
+8.1: Status: Downloaded newer image for php:8.1-cli
+8.1: ALL OK on PHP 8.1.34
+8.5: 27469aa75965: Pull complete
+8.5: Digest: sha256:71fd4f9b2dfdc0d9398a8f5ee2318c71d94cbc5c21c4bb5f74e1d5e38732a807
+8.5: Status: Downloaded newer image for php:8.5-cli
+8.5: WRONG without a key only the hidden field decides: [0,["new","held"]] instead of [0,["held","new"]]
+8.5: 1 WRONG on PHP 8.5.14
+8.5: 27469aa75965: Pull complete
+8.5: Digest: sha256:71fd4f9b2dfdc0d9398a8f5ee2318c71d94cbc5c21c4bb5f74e1d5e38732a807
+8.5: Status: Downloaded newer image for php:8.5-cli
+8.5: WRONG without a key only the hidden field decides: [0,["new","held"]] instead of [0,["held","new"]]
+8.5: 1 WRONG on PHP 8.5.14
