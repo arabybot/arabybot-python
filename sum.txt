@@ -1,0 +1,229 @@
+=== ubuntu
+ii  clamav-daemon  1.5.5+dfsg-0ubuntu0.26.04.1 amd64        anti-virus utility for Unix - scanner daemon
+----------------------------------------------------------------------
+Ran 16 tests in 27.501s
+
+OK
+clamd runs as clamav | settings /etc/clamav/clamd.conf | systemd True
+$ systemctl daemon-reload
+$ systemctl restart clamav-daemon.socket clamav-daemon
+$ clamdscan -c /etc/clamav/clamd.conf --ping 1
+$ clamdscan -c /etc/clamav/clamd.conf --ping 1
+$ clamdscan -c /etc/clamav/clamd.conf --no-summary /tmp/e2e/before.txt
+/tmp/e2e/before.txt: Test.Eicar.UNOFFICIAL FOUND
+ 0.0 s
+without the AppArmor lines: []
+$ apparmor_parser -r /etc/apparmor.d/usr.sbin.clamd
+
+$ systemctl daemon-reload
+$ systemctl restart clamav-daemon.socket clamav-daemon
+$ clamdscan -c /etc/clamav/clamd.conf --ping 1
+$ clamdscan -c /etc/clamav/clamd.conf --ping 1
+
+== one file
+$ clamdscan -c /etc/clamav/clamd.conf --no-summary /tmp/e2e/a.txt
+/tmp/e2e/a.txt: Test.Eicar.UNOFFICIAL FOUND
+ 0.1 s
+messages: [{"to": "201001234567", "reference": "clamav-57fc128cc16b7eebcec34ffc456f94d2", "template": "clamav_find", "language": "en", "variables": ["web1", "Test.Eicar.UNOFFICIAL", "/tmp/e2e/a.⁠txt"]}]
+
+== a name that tries to run a command
+$ clamdscan -c /etc/clamav/clamd.conf --no-summary /tmp/e2e/$(touch hacked) `touch hacked`; touch hacked
+/tmp/e2e/$(touch hacked) `touch hacked`; touch hacked: Test.Eicar.UNOFFICIAL FOUND
+ 0.1 s
+messages: [{"to": "201001234567", "reference": "clamav-57fc128cc16b7eebcec34ffc456f94d2", "template": "clamav_find", "language": "en", "variables": ["web1", "Test.Eicar.UNOFFICIAL", "/tmp/e2e/a.⁠txt"]}, {"to": "201001234567", "reference": "clamav-3fa4278ef6dfdd83a70743fe9df86097", "template": "clamav_find", "language": "en", "variables": ["web1", "Test.Eicar.UNOFFICIAL", "/tmp/e2e/$(touch hacked) `touch hacked`; touch hacked"]}]
+
+== a folder of 60 infected files
+$ clamdscan -c /etc/clamav/clamd.conf --no-summary /tmp/e2e/many
+/tmp/e2e/many/52.txt: Test.Eicar.UNOFFICIAL FOUND
+/tmp/e2e/many/53.txt: Test.Eicar.UNOFFICIAL FOUND
+/tmp/e2e/many/54.txt: Test.Eicar.UNOFFICIAL FOUND
+/tmp/e2e/many/55.txt: Test.Eicar.UNOFFICIAL FOUND
+/tmp/e2e/many/56.txt: Test.Eicar.UNOFFICIAL FOUND
+/tmp/e2e/many/57.txt: Test.Eicar.UNOFFICIAL FOUND
+/tmp/e2e/many/58.txt: Test.Eicar.UNOFFICIAL FOUND
+/tmp/e2e/many/59.txt: Test.Eicar.UNOFFICIAL FOUND
+ 4.6 s
+[{"to": "201001234567", "reference": "clamav-08f426540005fe5a033d74816461c463", "template": "clamav_find", "language": "en", "variables": ["web1", "40 files: Test.Eicar.UNOFFICIAL", "/tmp/e2e/many/00.⁠txt, and 39 more"]}, {"to": "201001234567", "reference": "clamav-9ced3e4cbe0b4c2c7671b18f549c29bc", "template": "clamav_find", "language": "en", "variables": ["web1", "20 files: Test.Eicar.UNOFFICIAL", "/tmp/e2e/many/40.⁠txt, and 19 more"]}]
+
+== a file sent through the socket
+$ clamdscan -c /etc/clamav/clamd.conf --no-summary --stream /tmp/e2e/streamed.txt
+/tmp/e2e/streamed.txt: Test.Eicar.UNOFFICIAL FOUND
+ 0.1 s
+messages: [{"to": "201001234567", "reference": "clamav-57fc128cc16b7eebcec34ffc456f94d2", "template": "clamav_find", "language": "en", "variables": ["web1", "Test.Eicar.UNOFFICIAL", "/tmp/e2e/a.⁠txt"]}, {"to": "201001234567", "reference": "clamav-3fa4278ef6dfdd83a70743fe9df86097", "template": "clamav_find", "language": "en", "variables": ["web1", "Test.Eicar.UNOFFICIAL", "/tmp/e2e/$(touch hacked) `touch hacked`; touch hacked"]}, {"to": "201001234567", "reference": "clamav-08f426540005fe5a033d74816461c463", "template": "clamav_find", "language": "en", "variables": ["web1", "40 files: Test.Eicar.UNOFFICIAL", "/tmp/e2e/many/00.⁠txt, and 39 more"]}, {"to": "201001234567", "reference": "clamav-9ced3e4cbe0b4c2c7671b18f549c29bc", "template": "clamav_find", "language": "en", "variables": ["web1", "20 files: Test.Eicar.UNOFFICIAL", "/tmp/e2e/many/40.⁠txt, and 19 more"]}, {"to": "201001234567", "r
+['web1', 'Test.Eicar.UNOFFICIAL', 'a file that a program handed over (no path)']
+
+== the nightly report and the test message, as clamav
+$ clamscan --no-summary -d /var/lib/clamav/e2e.ndb /tmp/e2e/a.txt
+$ runuser -u clamav -- /usr/local/bin/clamav-whatsapp report --to 201001234567 --template clamav_find --api http://127.0.0.1:8099/v1
+1 found, sent to 2010...567
+
+$ runuser -u clamav -- /usr/local/bin/clamav-whatsapp test --to 201001234567 --template clamav_find --api http://127.0.0.1:8099/v1
+1 found, sent to 2010...567
+
+$ sh -c journalctl -k --no-pager | grep -i apparmor | grep -i DENIED | grep -E 'clam' | tail -20
+Dec 28 02:20:05 runnervmee2he kernel: audit: type=1400 audit(1798424405.854:198): apparmor="DENIED" operation="exec" class="file" profile="/usr/sbin/clamd" name="/usr/bin/dash" pid=5056 comm="clamd" requested_mask="x" denied_mask="x" fsuid=105 ouid=0
+Dec 28 02:20:12 runnervmee2he kernel: audit: type=1400 audit(1798424412.968:201): apparmor="DENIED" operation="file_inherit" class="file" profile="/usr/sbin/clamd" name="/run/clamav/clamd.ctl" pid=5696 comm="sh" requested_mask="r" denied_mask="r" fsuid=105 ouid=105
+Dec 28 02:20:20 runnervmee2he kernel: audit: type=1400 audit(1798424420.062:202): apparmor="DENIED" operation="file_inherit" class="file" profile="/usr/sbin/clamd" name="/run/clamav/clamd.ctl" pid=5702 comm="sh" requested_mask="r" denied_mask="r" fsuid=105 ouid=105
+Dec 28 02:20:27 runnervmee2he kernel: audit: type=1400 audit(1798424427.154:203): apparmor="DENIED" operation="file_inherit" class="file" profile="/usr/sbin/clamd" name="/run/clamav/clamd.ctl" pid=5709 comm="sh" requested_mask="r" denied_mask="r" fsuid=105 ouid=105
+Dec 28 02:20:27 runnervmee2he kernel: audit: type=1400 audit(1798424427.233:204): apparmor="DENIED" operation="file_inherit" class="file" profile="/usr/sbin/clamd" name="/run/clamav/clamd.ctl" pid=5712 comm="sh" requested_mask="r" denied_mask="r" fsuid=105 ouid=105
+Dec 28 02:20:27 runnervmee2he kernel: audit: type=1400 audit(1798424427.311:205): apparmor="DENIED" operation="file_inherit" class="file" profile="/usr/sbin/clamd" name="/run/clamav/clamd.ctl" pid=5715 comm="sh" requested_mask="r" denied_mask="r" fsuid=105 ouid=105
+Dec 28 02:20:27 runnervmee2he kernel: audit: type=1400 audit(1798424427.387:206): apparmor="DENIED" operation="file_inherit" class="file" profile="/usr/sbin/clamd" name="/run/clamav/clamd.ctl" pid=5718 comm="sh" requested_mask="r" denied_mask="r" fsuid=105 ouid=105
+Dec 28 02:20:27 runnervmee2he kernel: audit: type=1400 audit(1798424427.465:207): apparmor="DENIED" operation="file_inherit" class="file" profile="/usr/sbin/clamd" name="/run/clamav/clamd.ctl" pid=5721 comm="sh" requested_mask="r" denied_mask="r" fsuid=105 ouid=105
+Dec 28 02:20:27 runnervmee2he kernel: audit: type=1400 audit(1798424427.542:208): apparmor="DENIED" operation="file_inherit" class="file" profile="/usr/sbin/clamd" name="/run/clamav/clamd.ctl" pid=5724 comm="sh" requested_mask="r" denied_mask="r" fsuid=105 ouid=105
+Dec 28 02:20:27 runnervmee2he kernel: audit: type=1400 audit(1798424427.619:209): apparmor="DENIED" operation="file_inherit" class="file" profile="/usr/sbin/clamd" name="/run/clamav/clamd.ctl" pid=5727 comm="sh" requested_mask="r" denied_mask="r" fsuid=105 ouid=105
+Dec 28 02:20:27 runnervmee2he kernel: audit: type=1400 audit(1798424427.695:210): apparmor="DENIED" operation="file_inherit" class="file" profile="/usr/sbin/clamd" name="/run/clamav/clamd.ctl" pid=5730 comm="sh" requested_mask="r" denied_mask="r" fsuid=105 ouid=105
+Dec 28 02:20:27 runnervmee2he kernel: audit: type=1400 audit(1798424427.770:211): apparmor="DENIED" operation="file_inherit" class="file" profile="/usr/sbin/clamd" name="/run/clamav/clamd.ctl" pid=5733 comm="sh" requested_mask="r" denied_mask="r" fsuid=105 ouid=105
+Dec 28 02:20:27 runnervmee2he kernel: audit: type=1400 audit(1798424427.845:212): apparmor="DENIED" operation="file_inherit" class="file" profile="/usr/sbin/clamd" name="/run/clamav/clamd.ctl" pid=5736 comm="sh" requested_mask="r" denied_mask="r" fsuid=105 ouid=105
+Dec 28 02:20:37 runnervmee2he kernel: audit: type=1400 audit(1798424437.769:263): apparmor="DENIED" operation="file_inherit" class="file" profile="/usr/sbin/clamd" name="/run/clamav/clamd.ctl" pid=5893 comm="sh" requested_mask="r" denied_mask="r" fsuid=105 ouid=105
+
+ALL GOOD
+Dec 28 02:20:00 runnervmee2he clamav-whatsapp[4368]: 2 found, sent to 2010...567
+Dec 28 02:20:00 runnervmee2he clamav-whatsapp[4369]: 2 found, sent to 2010...567
+Dec 28 02:20:00 runnervmee2he clamav-whatsapp[4370]: 2 found, sent to 2010...567
+Dec 28 02:20:00 runnervmee2he clamav-whatsapp[4375]: 1 found, sent to 2010...567
+Dec 28 02:20:03 runnervmee2he clamav-whatsapp[4378]: 1 found, sent to 2010...567
+Dec 28 02:20:04 runnervmee2he clamav-whatsapp[4403]: 12 found, sent to 2010...567
+Dec 28 02:20:16 runnervmee2he clamav-whatsapp[5698]: 1 found, sent to 2010...567
+Dec 28 02:20:23 runnervmee2he clamav-whatsapp[5704]: 1 found, sent to 2010...567
+Dec 28 02:20:30 runnervmee2he clamav-whatsapp[5711]: 40 found, sent to 2010...567
+Dec 28 02:20:33 runnervmee2he clamav-whatsapp[5831]: 20 found, sent to 2010...567
+Dec 28 02:20:40 runnervmee2he clamav-whatsapp[5895]: 1 found, sent to 2010...567
+Dec 28 02:20:41 runnervmee2he clamav-whatsapp[5900]: 1 found, sent to 2010...567
+=== debian:13-slim
+$ clamd -c /etc/clamav/clamd.conf
+
+$ clamdscan -c /etc/clamav/clamd.conf --ping 1
+
+== one file
+$ clamdscan -c /etc/clamav/clamd.conf --no-summary /tmp/e2e/a.txt
+/tmp/e2e/a.txt: Test.Eicar.UNOFFICIAL FOUND
+ 0.1 s
+messages: [{"to": "201001234567", "reference": "clamav-ff70a2ab51008586e54ea90650940850", "template": "clamav_find", "language": "en", "variables": ["web1", "Test.Eicar.UNOFFICIAL", "/tmp/e2e/a.⁠txt"]}]
+
+== a name that tries to run a command
+$ clamdscan -c /etc/clamav/clamd.conf --no-summary /tmp/e2e/$(touch hacked) `touch hacked`; touch hacked
+/tmp/e2e/$(touch hacked) `touch hacked`; touch hacked: Test.Eicar.UNOFFICIAL FOUND
+ 0.1 s
+messages: [{"to": "201001234567", "reference": "clamav-ff70a2ab51008586e54ea90650940850", "template": "clamav_find", "language": "en", "variables": ["web1", "Test.Eicar.UNOFFICIAL", "/tmp/e2e/a.⁠txt"]}, {"to": "201001234567", "reference": "clamav-170bffb7688f437f19d094a35880e76f", "template": "clamav_find", "language": "en", "variables": ["web1", "Test.Eicar.UNOFFICIAL", "/tmp/e2e/$(touch hacked) `touch hacked`; touch hacked"]}]
+
+== a folder of 60 infected files
+$ clamdscan -c /etc/clamav/clamd.conf --no-summary /tmp/e2e/many
+/tmp/e2e/many/52.txt: Test.Eicar.UNOFFICIAL FOUND
+/tmp/e2e/many/53.txt: Test.Eicar.UNOFFICIAL FOUND
+/tmp/e2e/many/54.txt: Test.Eicar.UNOFFICIAL FOUND
+/tmp/e2e/many/55.txt: Test.Eicar.UNOFFICIAL FOUND
+/tmp/e2e/many/56.txt: Test.Eicar.UNOFFICIAL FOUND
+/tmp/e2e/many/57.txt: Test.Eicar.UNOFFICIAL FOUND
+/tmp/e2e/many/58.txt: Test.Eicar.UNOFFICIAL FOUND
+/tmp/e2e/many/59.txt: Test.Eicar.UNOFFICIAL FOUND
+ 3.8 s
+[{"to": "201001234567", "reference": "clamav-63cd131b250a1f0032010e42ae0ca5d5", "template": "clamav_find", "language": "en", "variables": ["web1", "47 files: Test.Eicar.UNOFFICIAL", "/tmp/e2e/many/00.⁠txt, and 46 more"]}, {"to": "201001234567", "reference": "clamav-b2b30fc75c901bd983e789f1461cd6c6", "template": "clamav_find", "language": "en", "variables": ["web1", "13 files: Test.Eicar.UNOFFICIAL", "/tmp/e2e/many/47.⁠txt, and 12 more"]}]
+
+== a file sent through the socket
+$ clamdscan -c /etc/clamav/clamd.conf --no-summary --stream /tmp/e2e/streamed.txt
+/tmp/e2e/streamed.txt: Test.Eicar.UNOFFICIAL FOUND
+ 0.1 s
+messages: [{"to": "201001234567", "reference": "clamav-ff70a2ab51008586e54ea90650940850", "template": "clamav_find", "language": "en", "variables": ["web1", "Test.Eicar.UNOFFICIAL", "/tmp/e2e/a.⁠txt"]}, {"to": "201001234567", "reference": "clamav-170bffb7688f437f19d094a35880e76f", "template": "clamav_find", "language": "en", "variables": ["web1", "Test.Eicar.UNOFFICIAL", "/tmp/e2e/$(touch hacked) `touch hacked`; touch hacked"]}, {"to": "201001234567", "reference": "clamav-63cd131b250a1f0032010e4
+['web1', 'Test.Eicar.UNOFFICIAL', 'a file that a program handed over (no path)']
+
+== the nightly report and the test message, as clamav
+$ clamscan --no-summary -d /var/lib/clamav/e2e.ndb /tmp/e2e/a.txt
+$ runuser -u clamav -- /usr/local/bin/clamav-whatsapp report --to 201001234567 --template clamav_find --api http://127.0.0.1:8099/v1
+1 found, sent to 2010...567
+
+$ runuser -u clamav -- /usr/local/bin/clamav-whatsapp test --to 201001234567 --template clamav_find --api http://127.0.0.1:8099/v1
+1 found, sent to 2010...567
+
+ALL GOOD
+=== debian:12-slim
+$ clamd -c /etc/clamav/clamd.conf
+
+$ clamdscan -c /etc/clamav/clamd.conf --ping 1
+
+== one file
+$ clamdscan -c /etc/clamav/clamd.conf --no-summary /tmp/e2e/a.txt
+/tmp/e2e/a.txt: Test.Eicar.UNOFFICIAL FOUND
+ 0.1 s
+messages: [{"to": "201001234567", "reference": "clamav-7eae562a7a40c90274daa4e25212c479", "template": "clamav_find", "language": "en", "variables": ["web1", "Test.Eicar.UNOFFICIAL", "/tmp/e2e/a.⁠txt"]}]
+
+== a name that tries to run a command
+$ clamdscan -c /etc/clamav/clamd.conf --no-summary /tmp/e2e/$(touch hacked) `touch hacked`; touch hacked
+/tmp/e2e/$(touch hacked) `touch hacked`; touch hacked: Test.Eicar.UNOFFICIAL FOUND
+ 0.1 s
+messages: [{"to": "201001234567", "reference": "clamav-7eae562a7a40c90274daa4e25212c479", "template": "clamav_find", "language": "en", "variables": ["web1", "Test.Eicar.UNOFFICIAL", "/tmp/e2e/a.⁠txt"]}, {"to": "201001234567", "reference": "clamav-cc432dc9ff1cfeb4b5acd3527860ba6c", "template": "clamav_find", "language": "en", "variables": ["web1", "Test.Eicar.UNOFFICIAL", "/tmp/e2e/$(touch hacked) `touch hacked`; touch hacked"]}]
+
+== a folder of 60 infected files
+$ clamdscan -c /etc/clamav/clamd.conf --no-summary /tmp/e2e/many
+/tmp/e2e/many/52.txt: Test.Eicar.UNOFFICIAL FOUND
+/tmp/e2e/many/53.txt: Test.Eicar.UNOFFICIAL FOUND
+/tmp/e2e/many/54.txt: Test.Eicar.UNOFFICIAL FOUND
+/tmp/e2e/many/55.txt: Test.Eicar.UNOFFICIAL FOUND
+/tmp/e2e/many/56.txt: Test.Eicar.UNOFFICIAL FOUND
+/tmp/e2e/many/57.txt: Test.Eicar.UNOFFICIAL FOUND
+/tmp/e2e/many/58.txt: Test.Eicar.UNOFFICIAL FOUND
+/tmp/e2e/many/59.txt: Test.Eicar.UNOFFICIAL FOUND
+ 3.2 s
+[{"to": "201001234567", "reference": "clamav-0c0866ce881460d1930846ed3b0e2c51", "template": "clamav_find", "language": "en", "variables": ["web1", "57 files: Test.Eicar.UNOFFICIAL", "/tmp/e2e/many/00.⁠txt, and 56 more"]}, {"to": "201001234567", "reference": "clamav-06f170403ab0f0d1c0d96bf8aac9aa16", "template": "clamav_find", "language": "en", "variables": ["web1", "3 files: Test.Eicar.UNOFFICIAL", "/tmp/e2e/many/57.⁠txt, and 2 more"]}]
+
+== a file sent through the socket
+$ clamdscan -c /etc/clamav/clamd.conf --no-summary --stream /tmp/e2e/streamed.txt
+/tmp/e2e/streamed.txt: Test.Eicar.UNOFFICIAL FOUND
+ 0.1 s
+messages: [{"to": "201001234567", "reference": "clamav-7eae562a7a40c90274daa4e25212c479", "template": "clamav_find", "language": "en", "variables": ["web1", "Test.Eicar.UNOFFICIAL", "/tmp/e2e/a.⁠txt"]}, {"to": "201001234567", "reference": "clamav-cc432dc9ff1cfeb4b5acd3527860ba6c", "template": "clamav_find", "language": "en", "variables": ["web1", "Test.Eicar.UNOFFICIAL", "/tmp/e2e/$(touch hacked) `touch hacked`; touch hacked"]}, {"to": "201001234567", "reference": "clamav-0c0866ce881460d1930846e
+['web1', 'Test.Eicar.UNOFFICIAL', 'a file that a program handed over (no path)']
+
+== the nightly report and the test message, as clamav
+$ clamscan --no-summary -d /var/lib/clamav/e2e.ndb /tmp/e2e/a.txt
+$ runuser -u clamav -- /usr/local/bin/clamav-whatsapp report --to 201001234567 --template clamav_find --api http://127.0.0.1:8099/v1
+1 found, sent to 2010...567
+
+$ runuser -u clamav -- /usr/local/bin/clamav-whatsapp test --to 201001234567 --template clamav_find --api http://127.0.0.1:8099/v1
+1 found, sent to 2010...567
+
+ALL GOOD
+=== rockylinux:9
+$ clamd -c /etc/clamd.d/scan.conf
+
+$ clamdscan -c /etc/clamd.d/scan.conf --ping 1
+
+== one file
+$ clamdscan -c /etc/clamd.d/scan.conf --no-summary /tmp/e2e/a.txt
+/tmp/e2e/a.txt: Test.Eicar.UNOFFICIAL FOUND
+ 0.1 s
+messages: [{"to": "201001234567", "reference": "clamav-e349f85e8201936b1432c761a3c937ce", "template": "clamav_find", "language": "en", "variables": ["web1", "Test.Eicar.UNOFFICIAL", "/tmp/e2e/a.⁠txt"]}]
+
+== a name that tries to run a command
+$ clamdscan -c /etc/clamd.d/scan.conf --no-summary /tmp/e2e/$(touch hacked) `touch hacked`; touch hacked
+/tmp/e2e/$(touch hacked) `touch hacked`; touch hacked: Test.Eicar.UNOFFICIAL FOUND
+ 0.1 s
+messages: [{"to": "201001234567", "reference": "clamav-e349f85e8201936b1432c761a3c937ce", "template": "clamav_find", "language": "en", "variables": ["web1", "Test.Eicar.UNOFFICIAL", "/tmp/e2e/a.⁠txt"]}, {"to": "201001234567", "reference": "clamav-fc309134722c0f6c0bbd11697662a257", "template": "clamav_find", "language": "en", "variables": ["web1", "Test.Eicar.UNOFFICIAL", "/tmp/e2e/$(touch hacked) `touch hacked`; touch hacked"]}]
+
+== a folder of 60 infected files
+$ clamdscan -c /etc/clamd.d/scan.conf --no-summary /tmp/e2e/many
+/tmp/e2e/many/52.txt: Test.Eicar.UNOFFICIAL FOUND
+/tmp/e2e/many/53.txt: Test.Eicar.UNOFFICIAL FOUND
+/tmp/e2e/many/54.txt: Test.Eicar.UNOFFICIAL FOUND
+/tmp/e2e/many/55.txt: Test.Eicar.UNOFFICIAL FOUND
+/tmp/e2e/many/56.txt: Test.Eicar.UNOFFICIAL FOUND
+/tmp/e2e/many/57.txt: Test.Eicar.UNOFFICIAL FOUND
+/tmp/e2e/many/58.txt: Test.Eicar.UNOFFICIAL FOUND
+/tmp/e2e/many/59.txt: Test.Eicar.UNOFFICIAL FOUND
+ 3.3 s
+[{"to": "201001234567", "reference": "clamav-806a8d7c9f119d0492d4a0b837910d29", "template": "clamav_find", "language": "en", "variables": ["web1", "56 files: Test.Eicar.UNOFFICIAL", "/tmp/e2e/many/00.⁠txt, and 55 more"]}, {"to": "201001234567", "reference": "clamav-7a003c56de811072396b3bfe0c61765a", "template": "clamav_find", "language": "en", "variables": ["web1", "4 files: Test.Eicar.UNOFFICIAL", "/tmp/e2e/many/56.⁠txt, and 3 more"]}]
+
+== a file sent through the socket
+$ clamdscan -c /etc/clamd.d/scan.conf --no-summary --stream /tmp/e2e/streamed.txt
+/tmp/e2e/streamed.txt: Test.Eicar.UNOFFICIAL FOUND
+ 0.1 s
+messages: [{"to": "201001234567", "reference": "clamav-e349f85e8201936b1432c761a3c937ce", "template": "clamav_find", "language": "en", "variables": ["web1", "Test.Eicar.UNOFFICIAL", "/tmp/e2e/a.⁠txt"]}, {"to": "201001234567", "reference": "clamav-fc309134722c0f6c0bbd11697662a257", "template": "clamav_find", "language": "en", "variables": ["web1", "Test.Eicar.UNOFFICIAL", "/tmp/e2e/$(touch hacked) `touch hacked`; touch hacked"]}, {"to": "201001234567", "reference": "clamav-806a8d7c9f119d0492d4a0b
+['web1', 'Test.Eicar.UNOFFICIAL', 'a file that a program handed over (no path)']
+
+== the nightly report and the test message, as clamscan
+$ clamscan --no-summary -d /var/lib/clamav/e2e.ndb /tmp/e2e/a.txt
+$ runuser -u clamscan -- /usr/local/bin/clamav-whatsapp report --to 201001234567 --template clamav_find --api http://127.0.0.1:8099/v1
+1 found, sent to 2010...567
+
+$ runuser -u clamscan -- /usr/local/bin/clamav-whatsapp test --to 201001234567 --template clamav_find --api http://127.0.0.1:8099/v1
+1 found, sent to 2010...567
+
+ALL GOOD
