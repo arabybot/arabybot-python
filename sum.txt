@@ -1,0 +1,314 @@
+install exit 0
+bacula-bscan 15.0.3-3;bacula-common 15.0.3-3;bacula-common-sqlite3 15.0.3-3;bacula-console 15.0.3-3;bacula-director 15.0.3-3;bacula-director-sqlite3 15.0.3-3;bacula-fd 15.0.3-3;bacula-sd 15.0.3-3;
+==== DIR as installed
+Director {                            # define myself
+  Name = backup.example.com-dir
+  DIRport = 9101                # where we listen for UA connections
+  QueryFile = "/etc/bacula/scripts/query.sql"
+  WorkingDirectory = "/var/lib/bacula"
+  PidDirectory = "/run/bacula"
+  Maximum Concurrent Jobs = 20
+  Password = "***"         # Console password
+  Messages = Daemon
+  DirAddress = 127.0.0.1
+}
+JobDefs {
+  Name = "DefaultJob"
+  Type = Backup
+  Level = Incremental
+  Client = backup.example.com-fd
+  FileSet = "Full Set"
+  Schedule = "WeeklyCycle"
+  Storage = File1
+  Messages = Standard
+  Pool = File
+  SpoolAttributes = yes
+  Priority = 10
+  Write Bootstrap = "/var/lib/bacula/%c.bsr"
+}
+Job {
+  Name = "BackupClient1"
+  JobDefs = "DefaultJob"
+}
+Job {
+  Name = "BackupCatalog"
+  JobDefs = "DefaultJob"
+  Level = Full
+  FileSet="Catalog"
+  Schedule = "WeeklyCycleAfterBackup"
+  RunBeforeJob = "/etc/bacula/scripts/make_catalog_backup.pl MyCatalog"
+  RunAfterJob  = "/etc/bacula/scripts/delete_catalog_backup"
+  Write Bootstrap = "/var/lib/bacula/%n.bsr"
+  Priority = 11                   # run after main backup
+}
+Job {
+  Name = "RestoreFiles"
+  Type = Restore
+  Client=backup.example.com-fd
+  Storage = File1
+  FileSet="Full Set"
+  Pool = File
+  Messages = Standard
+  Where = /nonexistent/path/to/file/archive/dir/bacula-restores
+}
+FileSet {
+  Name = "Full Set"
+  Include {
+    Options {
+      signature = MD5
+    }
+    File = /usr/sbin
+  }
+  Exclude {
+    File = /var/lib/bacula
+    File = /nonexistent/path/to/file/archive/dir
+    File = /proc
+    File = /tmp
+    File = /sys
+    File = /.journal
+    File = /.fsck
+  }
+}
+Schedule {
+  Name = "WeeklyCycle"
+  Run = Full 1st sun at 23:05
+  Run = Differential 2nd-5th sun at 23:05
+  Run = Incremental mon-sat at 23:05
+}
+Schedule {
+  Name = "WeeklyCycleAfterBackup"
+  Run = Full sun-sat at 23:10
+}
+FileSet {
+  Name = "Catalog"
+  Include {
+    Options {
+      signature = MD5
+    }
+    File = "/var/lib/bacula/bacula.sql"
+  }
+}
+Client {
+  Name = backup.example.com-fd
+  Address = localhost
+  FDPort = 9102
+  Catalog = MyCatalog
+  Password = "***"          # password for FileDaemon
+  File Retention = 60 days            # 60 days
+  Job Retention = 6 months            # six months
+  AutoPrune = yes                     # Prune expired Jobs/Files
+}
+Autochanger {
+  Name = File1
+  Address = localhost                # N.B. Use a fully qualified name here
+  SDPort = 9103
+  Password = "***"
+  Device = FileChgr1
+  Media Type = File1
+  Maximum Concurrent Jobs = 10        # run up to 10 jobs a the same time
+  Autochanger = File1                 # point to ourself
+}
+Autochanger {
+  Name = File2
+  Address = localhost                # N.B. Use a fully qualified name here
+  SDPort = 9103
+  Password = "***"
+  Device = FileChgr2
+  Media Type = File2
+  Autochanger = File2                 # point to ourself
+  Maximum Concurrent Jobs = 10        # run up to 10 jobs a the same time
+}
+Catalog {
+  Name = MyCatalog
+  dbname = "bacula"; dbuser = ""; dbpassword = "***"
+}
+Messages {
+  Name = Standard
+  mailcommand = "/usr/sbin/bsmtp -h localhost -f \"\(Bacula\) \<%r\>\" -s \"Bacula: %t %e of %c %l\" %r"
+  operatorcommand = "/usr/sbin/bsmtp -h localhost -f \"\(Bacula\) \<%r\>\" -s \"Bacula: Intervention needed for %j\" %r"
+  mail = root = all, !skipped
+  operator = root = mount
+  console = all, !skipped, !saved
+  append = "/var/log/bacula/bacula.log" = all, !skipped
+  catalog = all
+}
+Messages {
+  Name = Daemon
+  mailcommand = "/usr/sbin/bsmtp -h localhost -f \"\(Bacula\) \<%r\>\" -s \"Bacula daemon message\" %r"
+  mail = root = all, !skipped
+  console = all, !skipped, !saved
+  append = "/var/log/bacula/bacula.log" = all, !skipped
+}
+Pool {
+  Name = Default
+  Pool Type = Backup
+  Recycle = yes                       # Bacula can automatically recycle Volumes
+  AutoPrune = yes                     # Prune expired volumes
+  Volume Retention = 365 days         # one year
+  Maximum Volume Bytes = 50G          # Limit Volume size to something reasonable
+  Maximum Volumes = 100               # Limit number of Volumes in Pool
+}
+Pool {
+  Name = File
+  Pool Type = Backup
+  Recycle = yes                       # Bacula can automatically recycle Volumes
+  AutoPrune = yes                     # Prune expired volumes
+  Volume Retention = 365 days         # one year
+  Maximum Volume Bytes = 50G          # Limit Volume size to something reasonable
+  Maximum Volumes = 100               # Limit number of Volumes in Pool
+  Label Format = "Vol-"               # Auto label
+}
+Pool {
+  Name = Scratch
+  Pool Type = Backup
+}
+Console {
+  Name = backup.example.com-mon
+  Password = "***"
+  CommandACL = status, .status
+}
+bacula-director.service bacula-fd.service bacula-sd.service /etc/bacula: bacula-dir.conf bacula-fd.conf bacula-sd.conf bconsole.conf common_default_passwords scripts 
+client install exit 0
+db ok
+=== wire up
+dir config ok
+Starting Bacula Storage daemon...: bacula-sd.
+Starting Bacula File daemon...: bacula-fd.
+Starting Bacula Director...: bacula-dir.
+   5630 ?        Ss     0:00 bash -c export LC_ALL=C.UTF-8; for s in bacula-sd bacula-fd bacula-director; do service $s 
+   5643 ?        Ssl    0:00 /usr/sbin/bacula-sd -u bacula -g tape -c /etc/bacula/bacula-sd.conf
+   5655 ?        Ssl    0:00 /usr/sbin/bacula-fd -u root -g root -c /etc/bacula/bacula-fd.conf
+   5666 ?        Ssl    0:00 /usr/sbin/bacula-dir -u bacula -g bacula -c /etc/bacula/bacula-dir.conf
+=== trap 1: client as installed (127.0.0.1)
+Starting Bacula File daemon...: bacula-fd.
+status client=web1-fd
+[DE0029] Unable to connect to Client: web1-fd on web1.example.com:9102. ERR=Connection refused
+=== trap 2: address open, other password
+Stopping Bacula File daemon...: bacula-fd failed!
+status client=web1-fd
+[DE0029] Unable to connect to Client: web1-fd on web1.example.com:9102. ERR=Connection refused
+=== client right
+OCI runtime exec failed: exec failed: unable to start container process: exec: "python3": executable file not found in $PATH
+fd ok
+Stopping Bacula File daemon...: bacula-fd.
+Starting Bacula File daemon...: bacula-fd.
+ Heap: heap=679,936 smbytes=198,719 max_bytes=198,720 bufs=105 max_bufs=105
+ Sizes: boffset_t=8 size_t=8 debug=0 trace=0 mode=0,0 bwlimit=0kB/s
+ Crypto: fips=N/A crypto=OpenSSL 3.5.0 8 Apr 2025
+ Plugin: bpipe(2) 
+
+Running Jobs:
+Director connected using TLS at: 28-Dec-26 18:10
+No Jobs running.
+====
+
+Terminated Jobs:
+====
+=== trap 3: storage as installed
+Connecting to Director localhost:9101
+1000 OK: 10002 backup.example.com-dir Version: 15.0.3 (25 March 2025)
+Enter a period to cancel a command.
+run job=web1 level=Full yes
+Using Catalog "MyCatalog"
+Job queued. JobId=1
+messages
+28-Dec 18:10 backup.example.com-dir JobId 1: Start Backup JobId 1, Job=web1.2026-12-28_18.10.35_06
+28-Dec 18:10 backup.example.com-dir JobId 1: Connected to Storage "File1" at localhost:9103 with TLS
+28-Dec 18:10 backup.example.com-dir JobId 1: Storage daemon "File1" didn't accept Device "FileChgr1" because: 3924 Device "FileChgr1" not in SD Device resources or no matching Media Type or is disabled.
+28-Dec 18:10 backup.example.com-dir JobId 1: Fatal error: Failed to start job on the storage: File1
+status dir
+backup.example.com-dir Version: 15.0.3 (25 March 2025) x86_64-pc-linux-gnu debian trixie/sid
+Daemon started 28-Dec-26 18:09, conf reloaded 28-Dec-2026 18:09:22
+ Jobs: run=0, running=1 max=20 mode=0,0
+ Crypto: fips=N/A crypto=OpenSSL 3.5.0 8 Apr 2025
+ Heap: heap=1,122,304 smbytes=434,603 max_bytes=458,307 bufs=532 max_bufs=562
+ Res: njobs=5 nclients=2 nstores=2 npools=4 ncats=1 nfsets=3 nscheds=3
+
+Scheduled Jobs (3/50):
+Level          Type     Pri  Scheduled          Job Name           Volume
+===================================================================================
+Incremental    Backup    10  28-Dec-26 23:05    BackupClient1      *unknown*
+Full           Backup    11  28-Dec-26 23:10    BackupCatalog      *unknown*
+Incremental    Backup    10  29-Dec-26 02:05    web1               *unknown*
+====
+
+Running Jobs:
+Console connected using TLS at 28-Dec-26 18:10
+ JobId  Type Level     Files     Bytes  Name              Status
+======================================================================
+     1  Back Full          0         0  web1              has a fatal error
+====
+No Terminated Jobs.
+====
+cancel all yes
+3904 Job web1.2026-12-28_18.10.35_06 not found.
+JobId 1, Job web1.2026-12-28_18.10.35_06 marked to be canceled.
+quit
+=== storage right
+25:  DirAddress = 127.0.0.1
+173:  Address = localhost
+188:#  Address = localhost2
+202:  Address = localhost                # N.B. Use a fully qualified name here
+216:  Address = localhost                # N.B. Use a fully qualified name here
+229:#  Address = localhost               # N.B. Use a fully qualified name here
+25:  DirAddress = 127.0.0.1
+173:  Address = backup.example.com
+188:#  Address = localhost2
+202:  Address = backup.example.com                # N.B. Use a fully qualified name here
+216:  Address = backup.example.com                # N.B. Use a fully qualified name here
+229:#  Address = localhost               # N.B. Use a fully qualified name here
+Stopping Bacula Storage daemon...: bacula-sdrun job=web1 level=Full yes
+Using Catalog "MyCatalog"
+Job queued. JobId=2
+You have messages.
+/var/www/site/old/archive/تقرير 2019.txt | mtime 2019-03-01 00:00:00.000000000 +0000 | ctime 2026-12-28 18:09:22.566799781 +0000
+/var/www/site:
+total 12
+-rw-r--r-- 1 www-data www-data    9 Dec 28 18:14 index.html
+drwxr-xr-x 3 www-data www-data 4096 Dec 28 18:14 old
+drwxr-xr-x 2 www-data www-data 4096 Dec 28 18:14 uploads
+
+/var/www/site/old:
+total 4
+drwxr-xr-x 2 root root 4096 Dec 28 18:09 archive
+
+/var/www/site/old/archive:
+total 4
+-rw-r--r-- 1 root root 16 Mar  1  2019 تقرير 2019.txt
+
+/var/www/site/uploads:
+total 2940
+lrwxrwxrwx 1 www-data www-data      13 Dec 28 18:09 link.html -> ../index.html
+-rw-r--r-- 1 www-data www-data 3000000 Dec 28 18:09 photo.jpg
+-rw-r----- 1 www-data www-data      10 Dec 28 18:09 بعد التغيير.txt
+-rw-r--r-- 1 www-data www-data      22 Dec 28 18:09 فاتورة يناير.txt
+[CE0019] Unable to connect to Director daemon on localhost:9101. ERR=Connection refused
+=== restore both
+[CE0019] Unable to connect to Director daemon on localhost:9101. ERR=Connection refused
+[CE0019] Unable to connect to Director daemon on localhost:9101. ERR=Connection refused
+web1 jobs 
+[CE0019] Unable to connect to Director daemon on localhost:9101. ERR=Connection refused
+diff: /restore/web1/var/www: No such file or directory
+bash: line 1: cd: /restore/web1/var/www: No such file or directory
+diff: /tmp/b: No such file or directory
+web1-noacc jobs 
+[CE0019] Unable to connect to Director daemon on localhost:9101. ERR=Connection refused
+diff: /restore/web1-noacc/var/www: No such file or directory
+bash: line 1: cd: /restore/web1-noacc/var/www: No such file or directory
+diff: /tmp/b: No such file or directory
+=== database
+ls: cannot access '/restore/web1/var/backups/db': No such file or directory
+bash: line 1: /restore/web1/var/backups/db/shop.sql: No such file or directory
+--------------
+select * from shop.t
+--------------
+
+ERROR 1146 (42S02) at line 1: Table 'shop.t' doesn't exist
+=== volumes
+total 0
+[CE0019] Unable to connect to Director daemon on localhost:9101. ERR=Connection refused
+=== before script fails
+[CE0019] Unable to connect to Director daemon on localhost:9101. ERR=Connection refused
+=== restore on the other machine
+find: ‘/restore/other/var/www’: No such file or directory
+ls: cannot access '/restore/other/var/www/site': No such file or directory
