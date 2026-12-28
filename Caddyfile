@@ -1,0 +1,12 @@
+{
+	auto_https disable_redirects
+}
+
+netbird.example.org {
+	tls internal
+	@grpc header Content-Type application/grpc*
+	reverse_proxy @grpc h2c://127.0.0.1:80
+	@backend path /relay* /ws-proxy/* /api/* /oauth2/*
+	reverse_proxy @backend 127.0.0.1:80
+	reverse_proxy /* 198.51.100.11:80
+}
