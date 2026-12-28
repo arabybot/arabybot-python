@@ -1,0 +1,73 @@
+caddy running
+caferouter running
+homerouter running
+printer running
+website running
+dashboard running
+server running
+router ready, outside is eth0
+router ready, outside is eth1
+instance {'setup_required': True}
+setup answers ['email', 'personal_access_token', 'user_id']
+groups ['All']
+9cee2b283b9d c8815d480bd8 a0a8b4ccd039
+Connected
+Connected
+Connected
+home-pc is 100.101.132.181
+
+== A: both behind a router, nothing opened
+by address: files at home
+by name: files at home
+Status: Connected ; Connection type: Relayed ; ICE candidate endpoints (Local/Remote): -/- ; Latency: 0s
+PING 100.101.132.181 (100.101.132.181): 56 data bytes
+64 bytes from 100.101.132.181: seq=0 ttl=64 time=1.167 ms
+64 bytes from 100.101.132.181: seq=1 ttl=64 time=1.088 ms
+64 bytes from 100.101.132.181: seq=2 ttl=64 time=0.961 ms
+64 bytes from 100.101.132.181: seq=3 ttl=64 time=0.973 ms
+64 bytes from 100.101.132.181: seq=4 ttl=64 time=1.002 ms
+
+--- 100.101.132.181 ping statistics ---
+5 packets transmitted, 5 packets received, 0% packet loss
+round-trip min/avg/max = 0.961/1.038/1.167 ms
+
+== E1: only the traffic to the website goes through the VPS (a domain resource)
+vps resolves: Server:		100.101.85.230 Address:	100.101.85.230:53  Non-authoritative answer:  Non-authoritative answer: Name:	shop.example.org Address: 198.51.100.40
+{"address": "shop.example.org", "description": "", "enabled": true, "groups": [{"id": "dcp1po558ks000cmrnng", "name": "Website admin", "peers_count": 0, "resources_count": 1}], "id": "dcp1po558ks000cmrnp0", "name": "shop", "type": "domain"}
+{"enabled": true, "id": "dcp1po558ks000cmrnqg", "masquerade": true, "metric": 9999, "peer": "dcp1pit58ks000cmrn90", "peer_groups": null}
+{"description": "", "enabled": true, "id": "dcp1po558ks000cmrns0", "name": "Team to website", "rules": [{"action": "accept", "bidirectional": false, "description": "", "destinations": [{"id": "dcp1po558ks000cmrnng", "name": "Website admin", "peers_count": 0, "resources_count": 1}], "enabled": true, 
+Available Networks:
+
+  - ID: shop
+    Domains: shop.example.org
+    Status: Selected
+    Resolved IPs: -
+by name through the vps / home page of the site
+by name through the vps /wp-login.html login page
+by name through the vps /wp-admin/ admin page
+by address, not through the vps /wp-admin/ admin page
+another website (the netbird server) sees 198.51.100.11 via 10.20.0.1 dev eth0 src 10.20.0.10 uid 0 
+    cache
+Available Networks:
+
+  - ID: shop
+    Domains: shop.example.org
+    Status: Selected
+    Resolved IPs:
+      [shop.example.org.]: 198.51.100.40
+
+== E2: with an exit node made the new way
+[]
+{"message": "peer id is required", "code": 422}
+AH00558: httpd: Could not reliably determine the server's fully qualified domain name, using 198.51.100.40. Set the 'ServerName' directive globally to suppress this message
+AH00558: httpd: Could not reliably determine the server's fully qualified domain name, using 198.51.100.40. Set the 'ServerName' directive globally to suppress this message
+[Mon Dec 28 08:24:22.974494 2026] [mpm_event:notice] [pid 1:tid 1] AH00489: Apache/2.4.72 (Unix) configured -- resuming normal operations
+[Mon Dec 28 08:24:22.975178 2026] [core:notice] [pid 1:tid 1] AH00094: Command line: 'httpd -D FOREGROUND'
+198.51.100.30 - - [28/Dec/2026:08:25:16 +0000] "GET / HTTP/1.1" 200 22
+198.51.100.30 200 /index.html
+198.51.100.30 - - [28/Dec/2026:08:25:16 +0000] "GET /wp-login.html HTTP/1.1" 200 11
+198.51.100.30 200 /wp-login.html
+198.51.100.30 - - [28/Dec/2026:08:25:16 +0000] "GET /wp-admin/ HTTP/1.1" 200 11
+198.51.100.30 200 /wp-admin/index.html
+198.51.100.30 - - [28/Dec/2026:08:25:16 +0000] "GET /wp-admin/ HTTP/1.1" 200 11
+198.51.100.30 200 /wp-admin/index.html
