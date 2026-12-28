@@ -1,0 +1,23 @@
+import sys; sys.path.insert(0, '/t')
+from sip import *; from check import *
+phones(answer=5071, busy=5072, ring=5073)
+T = '201001234567'; S = 'missed_call_staff'
+def one(what, frm, to, want, **k):
+    n = len(got()); seen = call(frm, to, 5080, **k); is_('%s  %s' % (what, seen), new(n), want)
+one('answered: silence', '<sip:01001230001@x>', '101', [])
+one('busy', '<sip:01001230002@x>', '102', [(T, S, ['+201001230002', 'Sales'], True)])
+one('nobody picks up', '<sip:0223456789@x>', '103', [(T, S, ['0223456789', 'Sales'], True)])
+one('the caller gives up', '<sip:+201001230003@x>', '103', [(T, S, ['+201001230003', 'Sales'], True)], cancel=1.5)
+one('same caller again: silence', '<sip:+201001230003@x>', '103', [], cancel=1.5)
+one('no caller number', '"Anonymous" <sip:anonymous@anonymous.invalid>', '103', [(T, S, ['hidden number', 'Sales'], True)], cancel=1.5)
+one('a queue that answers: silence', '<sip:01001230004@x>', '104', [])
+one('a queue where nobody answers', '<sip:01001230005@x>', '105', [(T, S, ['+201001230005', 'Support'], True)])
+one('nobody, then voicemail', '<sip:01001230006@x>', '106', [(T, S, ['+201001230006', 'Sales'], True)])
+one('a name in Arabic for the line', '<sip:01001230007@x>', '109', [(T, S, ['+201001230007', 'المبيعات'], True)])
+one('the number the caller dialled', '<sip:01001230017@x>', '110', [(T, S, ['+201001230017', '0225551234'], True)])
+one('pressed 1', '<sip:01001230008@x>', '107', [('201001230008', 'missed_call', ['Al Nour Clinic'], True)], press='1', hold=3)
+one('pressed nothing: silence', '<sip:01001230009@x>', '107', [], hold=9)
+one('pressed 2: silence', '<sip:01001230010@x>', '107', [], press='2', hold=3)
+one('quotes in the number', "<sip:01001230011'%3Btouch%20%2Ftmp%2Fran%3B'@x>", '102', [(T, S, ['+201001230011', 'Sales'], True)])
+import os; is_('nothing was run', os.path.exists('/tmp/ran'), False)
+end()

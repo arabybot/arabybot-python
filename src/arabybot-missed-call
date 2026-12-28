@@ -1,0 +1,107 @@
+#!/bin/sh
+# arabybot-missed-call: a WhatsApp message about a missed call, through ArabyBot.
+#
+#   arabybot-missed-call caller NUMBER          to the person who called and agreed to be written to
+#   arabybot-missed-call staff  NUMBER [LINE]   to your team: who called, and which line
+#   arabybot-missed-call check  NUMBER          sends nothing, shows what the number becomes
+#
+# Settings: /etc/arabybot-missed-call.conf . Version 1.0.0, MIT licence, https://arabybot.com/integrations/asterisk
+set -u
+CONF=${ARABYBOT_CONF:-/etc/arabybot-missed-call.conf}
+API=https://app.arabybot.com/api/v1/messages/template
+KEY='' COUNTRY='' LOCAL_DIGITS='' MOBILE='' STAFF='' LANGUAGE=en BUSINESS=''
+TEMPLATE_CALLER=missed_call TEMPLATE_STAFF=missed_call_staff
+QUIET=3600 MAX_PER_HOUR=60 STATE=/var/lib/arabybot-missed-call
+
+say() { logger -t arabybot-missed-call -- "$*" 2>/dev/null || :; echo "$*" >&2; }
+stop() { say "$2"; exit "$1"; }
+short() { printf '...%s' "$(printf %s "$1" | tail -c 4)"; }
+
+[ -r "$CONF" ] || stop 2 "cannot read $CONF"
+# The file holds NAME=value lines. It is read, not run.
+while IFS= read -r line || [ -n "$line" ]; do
+  case $line in ''|'#'*) continue;; esac
+  name=${line%%=*} value=${line#*=}
+  case $value in \"*\") value=${value#\"} value=${value%\"};; esac
+  case $name in
+    KEY|COUNTRY|LOCAL_DIGITS|MOBILE|STAFF|LANGUAGE|BUSINESS|TEMPLATE_CALLER|TEMPLATE_STAFF|QUIET|MAX_PER_HOUR|STATE) eval "$name=\$value";;
+    *) say "unknown setting in $CONF: $(printf %s "$name" | tr -cd 'A-Za-z_' | cut -c1-30)";;
+  esac
+done < "$CONF"
+
+# A number as the exchange shows it becomes a full international number, or nothing.
+full() {
+  n=$(printf %s "$1" | tr -cd '0-9+')
+  case $n in
+    +*) n=${n#+};;
+    00*) n=${n#00};;
+    0*) n=$COUNTRY${n#0};;
+    *) [ -n "$LOCAL_DIGITS" ] && [ ${#n} -eq "$LOCAL_DIGITS" ] && n=$COUNTRY$n;;
+  esac
+  case $n in *[!0-9]*|'') return 1;; esac
+  [ ${#n} -ge 10 ] && [ ${#n} -le 15 ] || return 1
+  if [ -n "$MOBILE" ]; then
+    for p in $MOBILE; do case $n in "$p"*) printf %s "$n"; return 0;; esac; done
+    return 1
+  fi
+  printf %s "$n"
+}
+text() { printf %s "$1" | tr -d '\000-\037\177"\\' | cut -c1-120; }
+
+# At most one message of a kind to a phone in QUIET seconds.
+fresh() {
+  [ "$QUIET" -gt 0 ] 2>/dev/null || return 0
+  mkdir -p "$STATE" 2>/dev/null; f=$STATE/$1; now=$(date +%s); old=$(cat "$f" 2>/dev/null || echo 0)
+  [ $((now - old)) -ge "$QUIET" ] || return 1
+  echo "$now" > "$f" 2>/dev/null || say "cannot write in $STATE, repeated messages are possible"
+}
+
+# A caller's number can be forged, so there is a limit for all messages together.
+room() {
+  mkdir -p "$STATE" 2>/dev/null; f=$STATE/hour-$(date +%Y%m%d%H); had=$(cat "$f" 2>/dev/null || echo 0)
+  [ "$had" -lt "$MAX_PER_HOUR" ] || return 1
+  echo $((had + 1)) > "$f" 2>/dev/null || :
+}
+
+send() { # to, template, first value, second value or nothing
+  room || { say "nothing sent: $MAX_PER_HOUR messages went out this hour (MAX_PER_HOUR)"; return 1; }
+  ref=missed-$(date +%s)-$$-$(printf %s "$1" | tail -c 4)
+  vars="\"$(text "$3")\""; [ -z "$4" ] || vars="$vars,\"$(text "$4")\""
+  body="{\"to\":\"$1\",\"template\":\"$(text "$2")\",\"language\":\"$(text "$LANGUAGE")\",\"variables\":[$vars],\"reference\":\"$ref\"}"
+  for wait in 2 5 0; do
+    # The key goes through standard input, so it never shows in the list of processes.
+    out=$(printf 'header = "Authorization: Bearer %s"\n' "$KEY" | curl -sS -K - -m 20 --proto '=https' -H 'Content-Type: application/json' --data-raw "$body" -w '\n%{http_code}' "$API" 2>&1)
+    code=$(printf %s "$out" | tail -n 1)
+    case $code in
+      200) say "sent to $(short "$1")"; return 0;;
+      202) say "not sure whether it arrived at $(short "$1"), not sent again"; return 0;;
+      429|5??|000) [ "$wait" = 0 ] || sleep "$wait";;
+      *) break;;
+    esac
+  done
+  why=$(printf %s "$out" | sed -n 's/.*"message_en" *: *"\([^"]*\)".*/\1/p' | head -n 1 | cut -c1-200)
+  [ -n "$why" ] || why=$(printf %s "$out" | sed -n 's/.*"error_code" *: *"\([^"]*\)".*/\1/p' | head -n 1 | cut -c1-80)
+  say "refused for $(short "$1"): $code ${why:-no answer from ArabyBot}"; return 1
+}
+
+mode=${1:-} number=${2:-} line=${3:-}
+case $mode in caller|staff|check) ;; *) stop 2 "usage: arabybot-missed-call caller|staff|check NUMBER [LINE]";; esac
+case $COUNTRY in ''|*[!0-9]*) stop 2 "COUNTRY is missing in $CONF, for example 20 for Egypt";; esac
+to=$(full "$number") || to=
+if [ "$mode" = check ]; then echo "${to:-no message: this is not a mobile number we can write to}"; exit 0; fi
+case $KEY in abk_*) ;; *) stop 2 "KEY is missing in $CONF. It starts with abk_";; esac
+
+if [ "$mode" = caller ]; then
+  [ -n "$to" ] || stop 0 "nothing sent: the caller has no mobile number we can write to"
+  fresh "caller-$to" || stop 0 "nothing sent: $(short "$to") got a message a short time ago"
+  send "$to" "$TEMPLATE_CALLER" "${BUSINESS:-us}" ''
+else
+  [ -n "$STAFF" ] || stop 2 "STAFF is missing in $CONF"
+  shown=$(printf %s "$number" | tr -cd '0-9+'); [ -n "$to" ] && shown=+$to
+  bad=0
+  for phone in $STAFF; do
+    fresh "staff-$phone-$(printf %s "${shown:-hidden}" | tr -d +)" || { say "nothing sent: this call was reported a short time ago"; continue; }
+    send "$phone" "$TEMPLATE_STAFF" "${shown:-hidden number}" "${line:-main line}, $(date +%H:%M)" || bad=1
+  done
+  exit $bad
+fi
