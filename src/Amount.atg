@@ -32,14 +32,6 @@ COMPILER Amount
         return next != "ميه" && next != "مايه";
     }
 
-    // مئة وأحد عشر, a hundred and eleven: spelled without the hamza, "and one" is the word "one"
-    private IsAndEleven(): boolean {
-        if (this.la.val != "واحد") return false;
-        this.scanner.ResetPeek();
-        let next = this.scanner.Peek().val;
-        return next == "عشر" || next == "عشره";
-    }
-
     // Without vowel signs ألفًا (a thousand) and ألفا (two thousand, right before
     // the thing counted) are the same letters: "خمسة عشر ألفًا" but "ألفا جنيه".
     private OneOrTwo(): number {
@@ -77,7 +69,8 @@ Number
 =   ( Term | "صفر"                  (. this.sum.Zero(this.t); .)
     )
     { "و" Term
-    | IF (this.IsAndEleven()) "واحد" (. this.sum.NewTerm(); .)
+    | "واحد"                        /* مئة وأحد عشر without its hamza */
+                                    (. this.sum.NewTerm(); .)
       Ten1                          (. this.sum.Add(this.t, 11); .)
     }
     [ "الا"                         (. this.sum.Minus(this.t); .)

@@ -23,8 +23,8 @@ export function Prepare(original: string): { text: string, at: number[] } {
         if (code >= 0x660 && code <= 0x669) out = String(code - 0x660);
         else if (code >= 0x6f0 && code <= 0x6f9) out = String(code - 0x6f0);
         else if (code == 10 || code == 13 || code == 9) out = " ";
-        // وأحد عشر is "and" + "one": without the hamza it would be the word واحد
-        if (ch == "أ" && text.endsWith("و") && /(^|\s)و$/.test(text)) {
+        // وأحد, وإحدى: "and" + "one". Without the hamza it would be the word واحد
+        if ((ch == "أ" || ch == "إ") && text.endsWith("و") && /(^|\s)و$/.test(text)) {
             text += " ";
             at.push(i);
         }
