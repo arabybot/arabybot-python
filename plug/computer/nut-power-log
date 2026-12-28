@@ -1,0 +1,59 @@
+#!/bin/sh
+# Reports the state of a UPS to a Power Log page, once each time it runs. cron starts it every minute.
+# A change that cannot be sent, because the cut took the internet away as well, is kept and goes with a later report.
+# Copyright (c) 2026 ArabyHost (https://arabyhost.com). MIT licence.
+# Guide: https://arabyhost.com/en/guides/power-outage-log-nut/
+set -u
+umask 077
+
+settings=${1:-/etc/nut/power-log.conf}
+if [ ! -r "$settings" ]; then
+    echo "nut-power-log: $settings cannot be read" >&2
+    exit 2
+fi
+FOLDER=
+# shellcheck source=/dev/null
+. "$settings"
+folder=${FOLDER:-/var/lib/nut/power-log}
+mkdir -p "$folder" || exit 2
+case ${URL:-} in
+    https://* | http://127.0.0.1*) ;;
+    *) echo "nut-power-log: URL in $settings must start with https://" >&2; exit 2 ;;
+esac
+
+now=$(date +%s)
+status=$(upsc "${UPS:-}" ups.status 2>/dev/null) || status=
+value() { upsc "$UPS" "$1" 2>/dev/null; }
+
+case " $status " in
+    *' OB '*) state=OB ;;
+    *' OL '*) state=OL ;;
+    *) state= ;; # the driver does not answer: a report still goes, without a change
+esac
+before=$(cat "$folder/state" 2>/dev/null)
+if [ -n "$state" ] && [ "$state" != "$before" ]; then
+    if [ -n "$before" ] || [ "$state" = OB ]; then
+        echo "$now $state" >> "$folder/changes"
+    fi
+    echo "$state" > "$folder/state"
+fi
+
+touch "$folder/changes"
+tail -n 500 "$folder/changes" > "$folder/going"
+# The secret goes to curl through a pipe, so no other user sees it in the list of processes.
+if answer=$(printf 'header = "X-Power-Key: %s"\n' "${SECRET:-}" | curl --config - --silent --show-error --max-time 25 \
+    --write-out '\n%{http_code}' \
+    --data-urlencode "status=$status" --data-urlencode "charge=$(value battery.charge)" \
+    --data-urlencode "runtime=$(value battery.runtime)" --data-urlencode "load=$(value ups.load)" \
+    --data-urlencode "now=$now" --data-urlencode "changes@$folder/going" "$URL" 2>&1); then
+    case $answer in
+        ok*200)
+            sent=$(wc -l < "$folder/going")
+            tail -n "+$((sent + 1))" "$folder/changes" > "$folder/rest"
+            if [ "$(wc -l < "$folder/changes")" -gt 500 ]; then : > "$folder/rest"; fi
+            mv "$folder/rest" "$folder/changes"
+            exit 0 ;;
+    esac
+fi
+echo "nut-power-log: the page did not take the report: $(echo "$answer" | tr '\n' ' ' | cut -c1-300)" >&2
+exit 1
