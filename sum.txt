@@ -1,0 +1,59 @@
+1.9.16 checksum ok
+1.10.18 checksum ok
+JAVA_HOME_11_X64=/usr/lib/jvm/temurin-11-jdk-amd64
+JAVA_HOME_25_X64=/usr/lib/jvm/temurin-25-jdk-amd64
+JAVA_HOME=/usr/lib/jvm/temurin-25-jdk-amd64
+JAVA_HOME_21_X64=/usr/lib/jvm/temurin-21-jdk-amd64
+JAVA_HOME_17_X64=/usr/lib/jvm/temurin-17-jdk-amd64
+openjdk version "1.8.0_514"
+Buildfile: /home/runner/work/arabybot-python/arabybot-python/build.xml
+
+jar:
+    [mkdir] Created dir: /home/runner/work/arabybot-python/arabybot-python/build/classes
+    [javac] Compiling 3 source files to /home/runner/work/arabybot-python/arabybot-python/build/classes
+     [copy] Copying 1 file to /home/runner/work/arabybot-python/arabybot-python/build/classes
+      [jar] Building jar: /home/runner/work/arabybot-python/arabybot-python/build/ant-cpanel.jar
+
+BUILD SUCCESSFUL
+Total time: 0 seconds
+Archive:  build/ant-cpanel.jar
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+        0  2026-12-28 07:54   META-INF/
+      231  2026-12-28 07:54   META-INF/MANIFEST.MF
+        0  2026-12-28 07:54   com/
+        0  2026-12-28 07:54   com/arabyhost/
+        0  2026-12-28 07:54   com/arabyhost/ant/
+      279  2026-12-28 07:54   com/arabyhost/ant/Account$Body.class
+    11097  2026-12-28 07:54   com/arabyhost/ant/Account.class
+      509  2026-12-28 07:54   com/arabyhost/ant/DeployTask$NotDone.class
+    15340  2026-12-28 07:54   com/arabyhost/ant/DeployTask.class
+     3633  2026-12-28 07:54   com/arabyhost/ant/Json.class
+      126  2026-12-28 07:54   com/arabyhost/ant/antlib.xml
+     1066  2026-12-28 07:53   META-INF/LICENSE
+---------                     -------
+    32281                     12 files
+=== 1 ant 1.9.16 java /usr/lib/jvm/temurin-25-jdk-amd64
+Ran 19 tests in 42.238s
+OK
+[ant] [cp:deploy] Packed 60 files, 4.2 MB, 3.9 MB to upload | [cp:deploy] Deployed to public_html/docs on localhost:39897
+[gradle] [ant:cpanel] Packed 60 files, 4.2 MB, 3.9 MB to upload | [ant:cpanel] Deployed to public_html/docs on localhost:39897
+[maven] [INFO]    [cpanel] Packed 59 files, 352.5 KB, 98.6 KB to upload | [INFO]    [cpanel] Deployed to public_html/docs on localhost:39897
+=== 2 ant 1.9.16 java /usr/lib/jvm/temurin-25-jdk-amd64
+Ran 19 tests in 19.998s
+OK
+[ant] [cp:deploy] Packed 60 files, 4.2 MB, 3.9 MB to upload | [cp:deploy] Deployed to public_html/docs on localhost:39123
+[gradle] [ant:cpanel] Packed 60 files, 4.2 MB, 3.9 MB to upload | [ant:cpanel] Deployed to public_html/docs on localhost:39123
+[maven] [INFO]    [cpanel] Packed 59 files, 352.5 KB, 98.6 KB to upload | [INFO]    [cpanel] Deployed to public_html/docs on localhost:39123
+=== 3 ant 1.9.16 java /usr/lib/jvm/temurin-25-jdk-amd64
+Ran 19 tests in 34.160s
+OK
+[ant] [cp:deploy] Packed 60 files, 4.2 MB, 3.9 MB to upload | [cp:deploy] Deployed to public_html/docs on localhost:34291
+[gradle] [ant:cpanel] Packed 60 files, 4.2 MB, 3.9 MB to upload | [ant:cpanel] Deployed to public_html/docs on localhost:34291
+[maven] [INFO]    [cpanel] Packed 59 files, 352.5 KB, 98.6 KB to upload | [INFO]    [cpanel] Deployed to public_html/docs on localhost:34291
+=== 4 ant 1.9.16 java /usr/lib/jvm/temurin-25-jdk-amd64
+Ran 19 tests in 19.813s
+OK
+[ant] [cp:deploy] Packed 60 files, 4.2 MB, 3.9 MB to upload | [cp:deploy] Deployed to public_html/docs on localhost:38891
+[gradle] [ant:cpanel] Packed 60 files, 4.2 MB, 3.9 MB to upload | [ant:cpanel] Deployed to public_html/docs on localhost:38891
+[maven] [INFO]    [cpanel] Packed 59 files, 352.5 KB, 98.6 KB to upload | [INFO]    [cpanel] Deployed to public_html/docs on localhost:38891
