@@ -1,0 +1,47 @@
+> Task :classes
+> Task :jar
+
+BUILD SUCCESSFUL in 34s
+4 actionable tasks: 4 executed
+address found: yes
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Task :login
+
+To add your publishing API keys to /home/runner/.gradle/gradle.properties, open the following URL in your browser:
+
+    <address>
+
+
+pushed 0
+login ended 0
+
+    <address>
+
+
+Your publishing API keys have been written to: /home/runner/.gradle/gradle.properties
+
+BUILD SUCCESSFUL in 1m 19s
+1 actionable task: 1 executed
+2
+publish ended 0
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :compileJava UP-TO-DATE
+> Task :pluginDescriptors UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :jar UP-TO-DATE
+> Task :javadoc
+> Task :javadocJar
+> Task :sourcesJar
+> Task :assemble
+> Task :generateMetadataFileForPluginMavenPublication
+> Task :generatePomFileForPluginMavenPublication
+
+> Task :publishPlugins
+Your new plugin com.arabybot.whatsapp has been submitted for approval by Gradle engineers. The request should be processed within the next few days, at which point you will be contacted via email.
+
+BUILD SUCCESSFUL in 11s
+10 actionable tasks: 6 executed, 4 up-to-date
