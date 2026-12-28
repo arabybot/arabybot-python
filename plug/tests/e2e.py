@@ -84,7 +84,9 @@ settings = run("runuser", "-u", "nut", "--", "nut-whatsapp", "test")
 assert settings.returncode == 0
 wait(1)
 
-run("systemctl", "stop", "nut-monitor", "nut-server")
+# systemd would start a second driver for the same UPS as soon as ups.conf changes, and the two would push each other out
+UNITS = ["nut-monitor", "nut-server", "nut-driver-enumerator.path", "nut-driver-enumerator.service", "nut-driver@office"]
+run("systemctl", "mask", "--now", *UNITS)
 run("upsdrvctl", "start")
 run("upsd")
 time.sleep(3)
