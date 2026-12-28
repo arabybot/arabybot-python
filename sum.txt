@@ -1,0 +1,30 @@
+artifacts.software-univention.de/nubus/images/keycloak:26.8.3-nubus1
+docker.io/library/postgres:16
+mvn 0
+keycloak
+The WhatsApp step is in the container. Keycloak starts again and needs about a minute.
+== with the file
+bound whatsapp-2fa
+UPDATE 2
+LOGIN other -> signed in
+LOGIN member -> 200 g title text Accept example.org English English German (Deutsch) Add your WhatsApp number From now on you get a code on WhatsApp when you sign in. WhatsApp number With the country code, for example +20 100 123 4567 Send me a code 
+== new container without the file
+LOGIN other -> 400  Sign in to example.org title text Accept example.org English English German (Deutsch) We are sorry... Unexpected error when handling authentication request to identity provider. Back to Login 
+LOGIN member -> 400  Sign in to example.org title text Accept example.org English English German (Deutsch) We are sorry... Unexpected error when handling authentication request to identity provider. Back to Login 
+admin REST in master works: True
+2026-12-28 10:31:40,243 WARN  [org.keycloak.services] (executor-thread-1) KC-SERVICES0013: Failed authentication: java.lang.RuntimeException: Unable to find factory for AuthenticatorFactory: arabybot-whatsapp-otp did you forget to declare it in a META-INF/serv
+2026-12-28 10:31:40,249 WARN  [org.keycloak.events] (executor-thread-1) type="LOGIN_ERROR", realmId="8a1dae05-ef66-4799-a243-1375eea37a68", realmName="ucs", clientId="app", userId="null", ipAddress="172.18.0.1", error="invalid_user_credentials", auth_method="o
+2026-12-28 10:31:40,387 WARN  [org.keycloak.services] (executor-thread-1) KC-SERVICES0013: Failed authentication: java.lang.RuntimeException: Unable to find factory for AuthenticatorFactory: arabybot-whatsapp-otp did you forget to declare it in a META-INF/serv
+2026-12-28 10:31:40,388 WARN  [org.keycloak.events] (executor-thread-1) type="LOGIN_ERROR", realmId="8a1dae05-ef66-4799-a243-1375eea37a68", realmName="ucs", clientId="app", userId="null", ipAddress="172.18.0.1", error="invalid_user_credentials", auth_method="o
+== way out: bind browser again
+bound browser
+LOGIN other -> signed in
+LOGIN member -> signed in
+bound whatsapp-2fa
+LOGIN other -> 400  Sign in to example.org title text Accept example.org English English German (Deutsch) We are sorry... Unexpected error when handling authentication request to identity provider. Back to Login 
+LOGIN member -> 400  Sign in to example.org title text Accept example.org English English German (Deutsch) We are sorry... Unexpected error when handling authentication request to identity provider. Back to Login 
+== the script again
+keycloak
+The WhatsApp step is in the container. Keycloak starts again and needs about a minute.
+LOGIN other -> signed in
+LOGIN member -> 200 g title text Accept example.org English English German (Deutsch) Add your WhatsApp number From now on you get a code on WhatsApp when you sign in. WhatsApp number With the country code, for example +20 100 123 4567 Send me a code 
