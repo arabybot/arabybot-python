@@ -1,0 +1,3 @@
+<FilesMatch "^wp-login\.(php|html)$">
+    Require ip 198.51.100.30
+</FilesMatch>

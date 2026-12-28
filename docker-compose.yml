@@ -1,0 +1,46 @@
+networks:
+  inet: {ipam: {config: [{subnet: 198.51.100.0/24}]}}
+  home: {internal: true, ipam: {config: [{subnet: 192.168.1.0/24, gateway: 192.168.1.254}]}}
+  cafe: {internal: true, ipam: {config: [{subnet: 10.20.0.0/24, gateway: 10.20.0.254}]}}
+services:
+  dashboard:
+    image: netbirdio/dashboard:latest
+    container_name: netbird-dashboard
+    networks: {inet: {ipv4_address: 198.51.100.11}}
+    env_file: [./dashboard.env]
+  server:
+    image: netbirdio/netbird-server:latest
+    container_name: netbird-server
+    networks: {inet: {ipv4_address: 198.51.100.10}}
+    environment: ["NB_SETUP_PAT_ENABLED=true"]
+    volumes: ["./config.yaml:/etc/netbird/config.yaml", "nbdata:/var/lib/netbird"]
+    command: ["--config", "/etc/netbird/config.yaml"]
+  caddy:
+    image: caddy:2
+    network_mode: "service:server"
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile", "caddydata:/data"]
+  homerouter:
+    image: alpine:3
+    cap_add: [NET_ADMIN]
+    sysctls: {net.ipv4.ip_forward: 1}
+    volumes: ["./router.sh:/router.sh:ro"]
+    networks: {inet: {ipv4_address: 198.51.100.21}, home: {ipv4_address: 192.168.1.1}}
+    command: ["sh", "/router.sh", "192.168.1.0/24"]
+  caferouter:
+    image: alpine:3
+    cap_add: [NET_ADMIN]
+    sysctls: {net.ipv4.ip_forward: 1}
+    volumes: ["./router.sh:/router.sh:ro"]
+    networks: {inet: {ipv4_address: 198.51.100.22}, cafe: {ipv4_address: 10.20.0.1}}
+    command: ["sh", "/router.sh", "10.20.0.0/24"]
+  printer:
+    image: python:3-alpine
+    networks: {home: {ipv4_address: 192.168.1.50}}
+    volumes: ["./printer:/w:ro"]
+    command: ["python", "-m", "http.server", "80", "-d", "/w"]
+  website:
+    image: httpd:2.4
+    networks: {inet: {ipv4_address: 198.51.100.40}}
+    volumes: ["./site:/usr/local/apache2/htdocs:ro", "./httpd-extra.conf:/usr/local/apache2/conf/extra/x.conf:ro"]
+    command: ["sh", "-c", "echo 'Include conf/extra/x.conf' >> conf/httpd.conf; exec httpd-foreground"]
+volumes: {nbdata: {}, caddydata: {}}
