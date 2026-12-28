@@ -1,0 +1,13 @@
+Dec 28 07:32:29 Loading '/usr/lib/x86_64-linux-gnu/pdns/libgsqlite3backend.so'
+Dec 28 07:32:29 This is a standalone pdns
+Dec 28 07:32:29 Listening on controlsocket in '/home/runner/work/arabybot-python/arabybot-python/p/pdns.controlsocket'
+Dec 28 07:32:29 UDP server bound to 127.0.0.1:5300
+Dec 28 07:32:29 TCP server bound to 127.0.0.1:5300
+Dec 28 07:32:29 PowerDNS Authoritative Server 5.0.2 (C) PowerDNS.COM BV
+Dec 28 07:32:29 Using 64-bits mode. Built using gcc 15.2.0.
+Dec 28 07:32:29 PowerDNS comes with ABSOLUTELY NO WARRANTY. This is free software, and you are welcome to redistribute it according to the terms of the GPL version 2.
+Dec 28 07:32:29 [webserver] Listening for HTTP requests on 127.0.0.1:8081
+Dec 28 07:32:30 Not validating response for security status update, this is a non-release version
+Dec 28 07:32:30 Creating backend connection for TCP
+Dec 28 07:32:30 About to create 3 backend threads for UDP
+Dec 28 07:32:30 Done launching threads, ready to distribute questions

@@ -1,0 +1,12 @@
+apache-libcloud    3.9.1
+dns-zone-check     1.1.0
+dnspython          2.9.2
+libcloud 3.9.1 python 3.14.4
+Traceback (most recent call last):
+  File "/home/runner/work/arabybot-python/arabybot-python/test.py", line 14, in <module>
+    cf=get_driver(Provider.CLOUDFLARE)('token',host='127.0.0.1',port=8099,secure=False); do=get_driver(Provider.DIGITAL_OCEAN)('token',host='127.0.0.1',port=8099,secure=False)
+                                                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/arabybot-python/arabybot-python/v/lib/python3.14/site-packages/libcloud/common/digitalocean.py", line 133, in __new__
+    return super().__new__(cls, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+TypeError: object.__new__() takes exactly one argument (the type to instantiate)
