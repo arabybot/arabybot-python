@@ -1,0 +1,19 @@
+$ORIGIN example.com.
+$TTL 3600
+@ IN SOA ns1.example.net. h.example.net. 1 3600 600 604800 300
+@ IN NS ns1.example.net.
+*.dev.example.com.	300	IN	CNAME	example.com. ; cf_tags=cf-proxied:false
+_dmarc.example.com.	3600	IN	TXT	"v=DMARC1;p=reject;rua=mailto:d@example.com"
+_sip._tcp.example.com.	3600	IN	SRV	10 5 5060 sip.example.com.
+example.com.	300	IN	A	192.0.2.10 ; cf_tags=cf-proxied:true
+example.com.	300	IN	AAAA	2001:db8::10 ; cf_tags=cf-proxied:false
+example.com.	3600	IN	CAA	0 issue "letsencrypt.org"
+example.com.	3600	IN	MX	10 mx1.example.net.
+example.com.	3600	IN	MX	20 mx2.example.net.
+example.com.	3600	IN	TXT	"v=spf1 include:_spf.example.net ~all"
+note.example.com.	3600	IN	TXT	"He said \"hi\" \\ \217\133\216\177\216\173\216\168\216\167"
+quoted.example.com.	3600	IN	TXT	"already in quotes; yes"
+sel._domainkey.example.com.	3600	IN	TXT	"v=DKIM1; k=rsa; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AQx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Q" "x7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7Qx7IDAQAB"
+shop.example.com.	300	IN	CNAME	stores.example.net. ; cf_tags=cf-proxied:false
+sub.example.com.	3600	IN	NS	ns1.example.org.
+www.example.com.	300	IN	A	192.0.2.10 ; cf_tags=cf-proxied:false
