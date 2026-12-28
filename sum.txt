@@ -1,0 +1,176 @@
+e4994903 2026-12-27 11:44:11 -0800 zic now removes temp files when interrupted
+a - strftime.o
+Applying: Egypt had no DST in 1976-1981 and 1985-1987
+Applying: Mention history of summer time in Egypt
+Applying: Correct Algeria 1977, 1980 and 1981
+Applying: Correct Morocco 1918 through 1989
+Applying: Lebanon and Syria had DST in 1940-1943
+Applying: Mention clock changes in four Arab countries
+130 /home/runner/work/arabybot-python/out/dump.diff
+== before
+DIFF Africa/Algiers 1977-05-06 00:00 +02:00 ('05-06 00:00', 0.0, 1.0)
+DIFF Africa/Algiers 1977-10-07 00:00 +01:00 None
+DIFF Africa/Algiers 1980-10-31 00:00 +00:00 ('10-31 02:00', 1.0, 0.0)
+DIFF Africa/Algiers 1981-04-24 00:00 +01:00 None
+DIFF Africa/Casablanca 1918-05-16 00:00 +01:00 None
+DIFF Africa/Casablanca 1918-07-15 00:00 +00:00 None
+DIFF Africa/Casablanca 1940-02-25 02:00 +01:00 ('02-25 00:00', 0.0, 1.0)
+DIFF Africa/Casablanca 1946-09-30 01:00 +00:00 None
+DIFF Africa/Casablanca 1950-06-11 02:00 +01:00 ('06-11 00:00', 0.0, 1.0)
+DIFF Africa/Casablanca 1950-10-29 01:00 +00:00 ('10-29 00:00', 1.0, 0.0)
+DIFF Africa/Casablanca 1979-05-01 00:00 +01:00 None
+DIFF Africa/Casablanca 1979-09-24 00:00 +00:00 None
+DIFF Africa/Casablanca 1985-10-06 00:00 +00:00 None
+DIFF Africa/Casablanca 1986-06-15 00:00 +01:00 None
+DIFF Africa/Casablanca 1986-09-16 00:00 +00:00 None
+DIFF Africa/Casablanca 1989-06-04 00:00 +01:00 None
+DIFF Africa/Casablanca 1989-07-01 00:00 +00:00 None
+DIFF Asia/Beirut 1940-03-31 23:00 +03:00 None
+DIFF Asia/Damascus 1940-03-31 23:00 +03:00 None
+DIFF Asia/Beirut 1940-10-01 01:00 +02:00 None
+DIFF Asia/Damascus 1940-10-01 01:00 +02:00 None
+DIFF Asia/Beirut 1940-12-14 23:00 +03:00 None
+DIFF Asia/Damascus 1940-12-14 23:00 +03:00 None
+DIFF Asia/Beirut 1942-11-01 01:01 +02:00 None
+DIFF Asia/Damascus 1942-11-01 01:01 +02:00 None
+DIFF Asia/Beirut 1943-03-31 23:00 +03:00 None
+DIFF Asia/Damascus 1943-03-31 23:00 +03:00 None
+differences 27
+== after
+differences 0
+make check: 0
+	   -v zdump_table=now.ckd/zdump-1970.tab \
+	   -f checknow.awk
+rm -fr now.ckd
+touch now.ck.out
+mv now.ck.out now.ck
+--- /home/runner/work/arabybot-python/out/old.dump	2026-12-28 03:12:20.956065024 +0000
++++ /home/runner/work/arabybot-python/out/new.dump	2026-12-28 03:12:20.977065178 +0000
+@@ -1,5 +1,5 @@
+ 
+-TZ="/tmp/old/usr/share/zoneinfo/Africa/Algiers"
++TZ="/tmp/new/usr/share/zoneinfo/Africa/Algiers"
+ -	-	+000921	PMT
+ 1911-03-10	23:50:39	+00	WET
+ 1916-06-15	00	+01	WEST	1
+@@ -26,24 +26,26 @@
+ 1963-04-13	23	+00	WET
+ 1971-04-26	00	+01	WEST	1
+ 1971-09-26	23	+00	WET
+-1977-05-06	01	+01	WEST	1
+-1977-10-21	00	+01	CET
++1977-05-06	02	+02	CEST	1
++1977-10-06	23	+01	CET
+ 1978-03-24	02	+02	CEST	1
+ 1978-09-22	02	+01	CET
+ 1979-10-25	23	+00	WET
+ 1980-04-25	01	+01	WEST	1
+-1980-10-31	01	+00	WET
+-1981-05-01	01	+01	CET
++1980-10-30	23	+00	WET
++1981-04-24	01	+01	CET
+ 
+-TZ="/tmp/old/usr/share/zoneinfo/Africa/Casablanca"
++TZ="/tmp/new/usr/share/zoneinfo/Africa/Casablanca"
+ -	-	-003020	LMT
+ 1913-10-26	00:30:20	+00
++1918-05-16	01	+01		1
++1918-07-14	23	+00
+ 1939-09-12	01	+01		1
+ 1939-11-18	23	+00
+-1940-02-25	01	+01		1
+-1945-11-17	23	+00
+-1950-06-11	01	+01		1
+-1950-10-28	23	+00
++1940-02-25	03	+01		1
++1946-09-30	00	+00
++1950-06-11	03	+01		1
++1950-10-29	00	+00
+ 1967-06-03	13	+01		1
+ 1967-09-30	23	+00
+ 1974-06-24	01	+01		1
+@@ -54,8 +56,14 @@
+ 1977-09-27	23	+00
+ 1978-06-01	01	+01		1
+ 1978-08-03	23	+00
+-1984-03-16	01	+01
+-1985-12-31	23	+00
++1979-05-01	01	+01		1
++1979-09-23	23	+00
++1984-03-16	01	+01		1
++1985-10-05	23	+00
++1986-06-15	01	+01		1
++1986-09-15	23	+00
++1989-06-04	01	+01		1
++1989-06-30	23	+00
+ 2008-06-01	01	+01		1
+ 2008-08-31	23	+00
+ 2009-06-01	01	+01		1
+@@ -110,7 +118,7 @@
+ 2026-03-22	03	+01
+ 2026-09-20	01	+00
+ 
+-TZ="/tmp/old/usr/share/zoneinfo/Africa/El_Aaiun"
++TZ="/tmp/new/usr/share/zoneinfo/Africa/El_Aaiun"
+ -	-	-005248	LMT
+ 1933-12-31	23:52:48	-01
+ 1976-04-14	01	+00
+@@ -120,6 +128,14 @@
+ 1977-09-27	23	+00
+ 1978-06-01	01	+01		1
+ 1978-08-03	23	+00
++1979-05-01	01	+01		1
++1979-09-23	23	+00
++1984-03-16	01	+01		1
++1985-10-05	23	+00
++1986-06-15	01	+01		1
++1986-09-15	23	+00
++1989-06-04	01	+01		1
++1989-06-30	23	+00
+ 2008-06-01	01	+01		1
+ 2008-08-31	23	+00
+ 2009-06-01	01	+01		1
+@@ -174,7 +190,7 @@
+ 2026-03-22	03	+01
+ 2026-09-20	01	+00
+ 
+-TZ="/tmp/old/usr/share/zoneinfo/Asia/Beirut"
++TZ="/tmp/new/usr/share/zoneinfo/Asia/Beirut"
+ -	-	+02	EET
+ 1920-03-28	01	+03	EEST	1
+ 1920-10-24	23	+02	EET
+@@ -184,6 +200,12 @@
+ 1922-10-07	23	+02	EET
+ 1923-04-22	01	+03	EEST	1
+ 1923-09-15	23	+02	EET
++1940-04-01	00	+03	EEST	1
++1940-10-01	00	+02	EET
++1940-12-15	00	+03	EEST	1
++1942-11-01	00:01	+02	EET
++1943-04-01	00	+03	EEST	1
++1943-11-01	00	+02	EET
+ 1957-05-01	01	+03	EEST	1
+ 1957-09-30	23	+02	EET
+ 1958-05-01	01	+03	EEST	1
+@@ -301,7 +323,7 @@
+ 2029-03-25	01	+03	EEST	1
+ 2029-10-27	23	+02	EET
+ 
+-TZ="/tmp/old/usr/share/zoneinfo/Asia/Damascus"
++TZ="/tmp/new/usr/share/zoneinfo/Asia/Damascus"
+ -	-	+022512	LMT
+ 1919-12-31	23:34:48	+02	EET
+ 1920-04-18	03	+03	EEST	1
+@@ -312,6 +334,12 @@
+ 1922-10-01	01	+02	EET
+ 1923-04-15	03	+03	EEST	1
+ 1923-10-07	01	+02	EET
++1940-04-01	00	+03	EEST	1
++1940-10-01	00	+02	EET
++1940-12-15	00	+03	EEST	1
++1942-11-01	00:01	+02	EET
++1943-04-01	00	+03	EEST	1
++1943-11-01	00	+02	EET
+ 1962-04-29	03	+03	EEST	1
+ 1962-10-01	01	+02	EET
+ 1963-05-01	03	+03	EEST	1
