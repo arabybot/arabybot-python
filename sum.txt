@@ -1,0 +1,48 @@
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+Version: 1.8.0-1
+/usr/share/locale-langpack/ar/LC_MESSAGES/gparted.mo
+--- after enlarging
+NAME        SIZE FSTYPE MOUNTPOINT
+loop20       16G        
+├─loop20p1    7G ext4   /mnt/r
+└─loop20p2 1023M swap   
+/dev/loop20p1   6.8G  1.9G  4.6G  29% /mnt/r
+$ growpart with swap behind
+NOCHANGE: partition 1 is size 14678016. it cannot be grown
+exit 1
+$ parted print
+Warning: Not all of the space available to /dev/loop20 appears to be used, you
+can fix the GPT to use all of the space (an extra 16777216 blocks) or continue
+with the current setting? 
+                                                                          Model: Loopback device (loopback)
+Disk /dev/loop20: 17.2GB
+Sector size (logical/physical): 512B/512B
+Partition Table: gpt
+Disk Flags: 
+
+Number  Start   End     Size    File system     Name  Flags
+ 1      1049kB  7516MB  7515MB  ext4            root
+ 2      7516MB  8589MB  1073MB  linux-swap(v1)  swap  swap
+
+
+GParted
+Libparted Warning
+Openbox
+Window 4194309
+  Position: 113,100 (screen: 0)
+  Geometry: 775x500
+There are no windows in the stack
+Invalid window '%1'
+Invalid argument count, got 3, expected 2
+Usage: windowsize [--sync] [--usehints] [window=%1] width height
+If no window is given, %1 is used. See WINDOW STACK in xdotool(1)
+--usehints  - Use window sizing hints (like font size in terminals)
+--sync      - only exit once the window has resized
+There are no windows in the stack
+Invalid window '%1'
+Usage: windowmove [options] [window=%1] x y
+--sync      - only exit once the window has moved
+--relative  - make movements relative to the current window position
+If you use literal 'x' or 'y' for the x coordinates, then the current
+coordinate will be used. This is useful for moving the window along
+only one axis.

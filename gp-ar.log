@@ -1,0 +1,3 @@
+GParted 1.8.0
+configuration --enable-libparted-dmraid
+libparted 3.6
