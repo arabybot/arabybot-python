@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<site>
+   <description name="Arabic Search for Eclipse" url="https://arabybot.com/integrations/eclipse?lang=en">Finds Arabic text whatever its spelling, also in escapes.</description>
+   <feature id="com.arabybot.eclipse.search.feature">
+      <category name="arabic"/>
+   </feature>
+   <category-def name="arabic" label="Arabic Search">
+      <description>Finds Arabic text whatever its spelling, also in escapes.</description>
+   </category-def>
+</site>
