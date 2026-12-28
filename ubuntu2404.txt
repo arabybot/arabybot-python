@@ -1,0 +1,148 @@
+The operation has completed successfully.
+Disk /dev/nbd1: 9439232 sectors, 4.5 GiB
+Sector size (logical/physical): 512/512 bytes
+Disk identifier (GUID): 39F833E9-9CCD-4948-989A-E367435D47E6
+Partition table holds up to 128 entries
+Main partition table begins at sector 2 and ends at sector 33
+First usable sector is 34, last usable sector is 9439198
+Partitions will be aligned on 2048-sector boundaries
+Total free space is 4094 sectors (2.0 MiB)
+
+Number  Start (sector)    End (sector)  Size       Code  Name
+   1         2099200         7339998   2.5 GiB     8300  
+   2         7340032         9439198   1025.0 MiB  8200  swap
+  14            2048           10239   4.0 MiB     EF02  
+  15           10240          227327   106.0 MiB   EF00  
+  16          227328         2097152   913.0 MiB   EA00  
+Setting up swapspace version 1, size = 1 GiB (1074765824 bytes)
+no label, UUID=8389f846-9682-4dcb-9510-e5643bdfea5f
+cloud-guest-utils: /usr/bin/growpart
+update-initramfs: Generating /boot/initrd.img-6.8.0-155-generic
+--- installed like by hand: swap behind the system
+/dev/vda1      ext4  2.4G  1.8G  649M  73% /
+NAME     SIZE TYPE FSTYPE MOUNTPOINT
+vda      4.5G disk        
+├─vda1   2.5G part ext4   /
+├─vda2     1G part swap   [SWAP]
+├─vda14    4M part        
+├─vda15  106M part vfat   /boot/efi
+└─vda16  913M part ext4   /boot
+NAME      TYPE      SIZE USED PRIO
+/dev/vda2 partition   1G   0B   -2
+Startup finished in 3.755s (kernel) + 6.371s (userspace) = 10.126s 
+--- disk 24G, after a start with cloud-init running
+/dev/vda1      ext4  2.4G  1.8G  647M  73% /
+NAME     SIZE TYPE FSTYPE MOUNTPOINT
+vda       24G disk        
+├─vda1   2.5G part ext4   /
+├─vda2     1G part swap   [SWAP]
+├─vda14    4M part        
+├─vda15  106M part vfat   /boot/efi
+└─vda16  913M part ext4   /boot
+NAME      TYPE      SIZE USED PRIO
+/dev/vda2 partition   1G   0B   -2
+Startup finished in 3.409s (kernel) + 5.938s (userspace) = 9.348s 
+root is 1, swap is 2
+--- the commands of the guide
++ growpart /dev/vda 1
+NOCHANGE: partition 1 could only be grown by 33 [fudge=2048]
++ swapoff /dev/vda2
++ parted ---pretend-input-tty /dev/vda print
+                                                                                                                                                    Fix/Ignore? Fix
+Warning: Not all of the space available to /dev/vda appears to be used, you can fix the GPT to use all of the space (an extra 40892416 blocks) or continue with the current setting? 
+Model: Virtio Block Device (virtblk)
+Disk /dev/vda: 25.8GB
+Sector size (logical/physical): 512B/512B
+Partition Table: gpt
+Disk Flags: 
+
+Number  Start   End     Size    File system     Name  Flags
+14      1049kB  5243kB  4194kB                        bios_grub
+15      5243kB  116MB   111MB   fat32                 boot, esp
+16      116MB   1074MB  957MB   ext4                  bls_boot
+ 1      1075MB  3758MB  2683MB  ext4
+ 2      3758MB  4833MB  1075MB  linux-swap(v1)  swap  swap
+
++ parted /dev/vda rm 2
+Information: You may need to update /etc/fstab.
+
+                                                                          + sed -i.old '/\sswap\s/d' /etc/fstab
++ growpart /dev/vda 1
+CHANGED: partition=1 start=2099200 old: size=5240799 end=7339998 new: size=48232415 end=50331614
++ case $(findmnt -no FSTYPE /) in
+++ findmnt -no FSTYPE /
++ resize2fs /dev/vda1
+resize2fs 1.47.0 (5-Feb-2023)
+Filesystem at /dev/vda1 is mounted on /; on-line resizing required
+old_desc_blocks = 1, new_desc_blocks = 3
+The filesystem on /dev/vda1 is now 6029051 (4k) blocks long.
+
++ dd if=/dev/zero of=/swapfile bs=1M count=1024
+1024+0 records in
+1024+0 records out
+1073741824 bytes (1.1 GB, 1.0 GiB) copied, 0.637381 s, 1.7 GB/s
++ chmod 600 /swapfile
++ mkswap /swapfile
+Setting up swapspace version 1, size = 1024 MiB (1073737728 bytes)
+no label, UUID=3e59db03-f407-4a65-acdb-ec784c9d34f4
++ swapon /swapfile
++ echo '/swapfile none swap sw 0 0'
++ tee -a /etc/fstab
+/swapfile none swap sw 0 0
++ set +x
+LABEL=cloudimg-rootfs	/	 ext4	discard,commit=30,errors=remount-ro	0 1
+LABEL=BOOT	/boot	ext4	defaults	0 2
+LABEL=UEFI	/boot/efi	vfat	umask=0077	0 1
+/swapfile none swap sw 0 0
+Model: Virtio Block Device (virtblk)
+Disk /dev/vda: 25.8GB
+Sector size (logical/physical): 512B/512B
+Partition Table: gpt
+Disk Flags: 
+
+Number  Start   End     Size    File system  Name  Flags
+14      1049kB  5243kB  4194kB                     bios_grub
+15      5243kB  116MB   111MB   fat32              boot, esp
+16      116MB   1074MB  957MB   ext4               bls_boot
+ 1      1075MB  25.8GB  24.7GB  ext4
+
+-rw------- 1 root root ? 1073741824 Dec 28 17:18 /swapfile
+/dev/vda1      ext4   23G  2.8G   20G  13% /
+NAME     SIZE TYPE FSTYPE MOUNTPOINT
+vda       24G disk        
+├─vda1    23G part ext4   /
+├─vda14    4M part        
+├─vda15  106M part vfat   /boot/efi
+└─vda16  913M part ext4   /boot
+NAME      TYPE  SIZE USED PRIO
+/swapfile file 1024M   0B   -2
+Startup finished in 3.409s (kernel) + 5.938s (userspace) = 9.348s 
+--- after a restart
+/dev/vda1      ext4   23G  2.8G   20G  13% /
+NAME     SIZE TYPE FSTYPE MOUNTPOINT
+vda       24G disk        
+├─vda1    23G part ext4   /
+├─vda14    4M part        
+├─vda15  106M part vfat   /boot/efi
+└─vda16  913M part ext4   /boot
+NAME      TYPE  SIZE USED PRIO
+/swapfile file 1024M   0B   -2
+Startup finished in 36.761s (kernel) + 5.333s (userspace) = 42.095s 
+1: OK
+2: OK
+3: OK
+Begin: Waiting for suspend/resume device ... Begin: Running /scripts/local-block ... [   34.581118] I/O error, dev fd0, sector 0 op 0x0:(READ) flags 0x0 phys_seg 1 prio class 2
+Gave up waiting for suspend/resume device
+update-initramfs: Generating /boot/initrd.img-6.8.0-155-generic
+--- after RESUME=none and another restart
+/dev/vda1      ext4   23G  2.8G   20G  13% /
+NAME     SIZE TYPE FSTYPE MOUNTPOINT
+vda       24G disk        
+├─vda1    23G part ext4   /
+├─vda14    4M part        
+├─vda15  106M part vfat   /boot/efi
+└─vda16  913M part ext4   /boot
+NAME      TYPE  SIZE USED PRIO
+/swapfile file 1024M   0B   -2
+Startup finished in 3.129s (kernel) + 5.606s (userspace) = 8.736s 
+--- done
