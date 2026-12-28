@@ -1,0 +1,36 @@
+PHP 8.5.4 (cli) (built: Dec  6 2026 23:31:12) (NTS)
+shellcheck: nothing
+$ systemctl mask --now nut-monitor nut-server nut-driver-enumerator.path nut-driver-enumerator.service nut-driver@office -> 0 Created symlink '/etc/systemd/system/nut-monitor.service' → '/dev/null'.
+Created symlink '/etc/systemd/system/nut-server.service' → '/dev/null'.
+Created symlink '/etc/systemd/system/nut-driver-enumerator.path' → '/dev/null'.
+Created symlink '/etc/systemd/system/nut-driver-enumerator.service' → '/dev/null'.
+Created symlink '/etc/systemd/system/nut-driver@office.service' → '/dev/null'.
+$ upsdrvctl start -> 0 Network UPS Tools upsdrvctl - UPS driver controller 2.8.4 release
+Network UPS Tools 2.8.4 release - Device simulation and repeater driver 0.22
+Listening on socket /run/nut/dummy-ups-office
+WARNING: upsdrvctl was called directly on a system with systemd support.
+    Please consider using 'upsdrvsvcctl' instead, to avoid conflicts with
+    nut-driver service instances prepared by 'nut-driver-enumerator'!
+$ upsd -> 0 Network UPS Tools upsd 2.8.4 release
+listening on 127.0.0.1 port 3493
+Connected to UPS [office]: dummy-ups-office
+Found 1 UPS defined in ups.conf
+$ runuser -u nut -- nut-power-log -> 1 nut-power-log: the page did not take the report: Write a secret of 16 characters or more in config.php.  503
+$ runuser -u nut -- nut-power-log -> 1 nut-power-log: the page did not take the report: The secret is not the one in config.php.  403
+== the power is on
+$ runuser -u nut -- nut-power-log -> 0 
+== the power goes
+$ runuser -u nut -- nut-power-log -> 0 
+== it is back
+$ runuser -u nut -- nut-power-log -> 0 
+$ runuser -u nut -- nut-power-log -> 0 
+== a cut that takes the internet away as well
+$ runuser -u nut -- nut-power-log -> 1 nut-power-log: the page did not take the report: curl: (7) Failed to connect to 127.0.0.1 port 8098 after 0 ms: Could not connect to server  000
+$ runuser -u nut -- nut-power-log -> 1 nut-power-log: the page did not take the report: curl: (7) Failed to connect to 127.0.0.1 port 8098 after 0 ms: Could not connect to server  000
+$ runuser -u nut -- nut-power-log -> 0 
+== the computer falls silent
+$ runuser -u nut -- nut-power-log -> 0 
+== what a stranger gets
+== a page for those who have the key
+$ runuser -u nut -- nut-power-log -> 0 
+ALL GOOD b'0\n'
