@@ -1,10 +1,15 @@
 // Puts every file of the corpus in front of a real Apache and compares the two answers.
 const fs = require("fs"), http = require("http"), path = require("path");
-const {Check} = require("../js/Check");
+const {Check} = require("../js/Check"), {Fix} = require("../js/Fix");
 const root = "/var/www/html/t", log = "/var/log/apache2/error.log";
 const cases = require("./corpus.js").map(text => ({name: JSON.stringify(text).slice(0, 110), text}));
 for (const f of fs.existsSync("real") ? fs.readdirSync("real") : []) cases.push({name: "real/" + f, text: fs.readFileSync("real/" + f, "utf8"), real: true});
 const get = url => new Promise(done => http.get(url, r => { r.resume(); r.on("end", () => done(r.statusCode)); }).on("error", () => done(0)));
+// and the same files after each repair
+for (const {text} of cases.slice()) for (const finding of Check(text).findings) {
+    const fixed = Fix(text, finding);
+    if (fixed !== undefined) cases.push({name: "after the repair of " + finding.code + " " + JSON.stringify(fixed).slice(0, 90), text: fixed});
+}
 (async () => {
     let same = 0, different = 0;
     for (const [i, c] of cases.entries()) {

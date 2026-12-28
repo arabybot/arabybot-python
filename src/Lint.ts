@@ -125,11 +125,12 @@ export class Lint {
         const known = names.get(name.toLowerCase());
         if (!known || !known.section) return this.Unknown(t, "<" + name, true);
         if (!known.here) return this.Say("error", "notHere", t, "<" + known.name + ">");
-        // the last word of the line has to end in >, and Apache does not look at what comes after it
-        const comment = args[args.length - 1];
-        if (comment && comment.kind == "comment" && args.length > 1 && args[args.length - 2].text.endsWith(">")) {
-            this.Say("note", "comment", t, comment.text);
-            args.pop();
+        // Apache looks for the last > of the line and does not read what comes after it
+        let end = args.length - 1;
+        while (end >= 0 && (args[end].kind != "word" || !args[end].text.endsWith(">"))) end--;
+        if (end >= 0 && end < args.length - 1 && !args.slice(end + 1).some(a => a.text.includes(">"))) {
+            this.Say("note", args[end + 1].kind == "comment" ? "comment" : "afterBracket", t, args.slice(end + 1).map(a => a.text).join(" "));
+            args.length = end + 1;
         }
         const last = args[args.length - 1];
         if (!last || last.kind == "comment" || !last.text.endsWith(">") || last.kind == "quoted") {
