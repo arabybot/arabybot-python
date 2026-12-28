@@ -1,0 +1,435 @@
+      <version>2.3.230</version>
+      <version>2.3.232</version>
+      <version>2.4.240</version>
+      <version>2.5.250</version>
+      <version>2.5.252</version>
+      <version>2.6.260</version>
+java 25.0.5.1 icu4j: false default charset UTF-8
+h2 2.6.260 (2026-12-18)
+== default
+أحمد · احمد  =:0 LIKE:0 ILIKE:0 REV=:0
+إيمان · ايمان  =:0 LIKE:0 ILIKE:0 REV=:0
+آمال · امال  =:0 LIKE:0 ILIKE:0 REV=:0
+على · علي  =:0 LIKE:0 ILIKE:0 REV=:0
+هبة · هبه  =:0 LIKE:0 ILIKE:0 REV=:0
+مُحَمَّد · محمد  =:0 LIKE:0 ILIKE:0 REV=:0
+محـــمد · محمد  =:0 LIKE:0 ILIKE:0 REV=:0
+سؤال · سوال  =:0 LIKE:0 ILIKE:0 REV=:0
+فائز · فايز  =:0 LIKE:0 ILIKE:0 REV=:0
+٠١٠ · 010  =:0 LIKE:0 ILIKE:0 REV=:0
+شئ · شيء  =:0 LIKE:0 ILIKE:0 REV=:0
+یاسر · ياسر  =:0 LIKE:0 ILIKE:0 REV=:0
+حسن · حسين  =:0 LIKE:0 ILIKE:0 REV=:0
+عمر · عمرو  =:0 LIKE:0 ILIKE:0 REV=:0
+على · علا  =:0 LIKE:0 ILIKE:0 REV=:0
+Ahmed · ahmed  =:0 LIKE:0 ILIKE:1 REV=:0
+== VARCHAR_IGNORECASE
+أحمد · احمد  =:0 LIKE:0 ILIKE:0 REV=:0
+إيمان · ايمان  =:0 LIKE:0 ILIKE:0 REV=:0
+آمال · امال  =:0 LIKE:0 ILIKE:0 REV=:0
+على · علي  =:0 LIKE:0 ILIKE:0 REV=:0
+هبة · هبه  =:0 LIKE:0 ILIKE:0 REV=:0
+مُحَمَّد · محمد  =:0 LIKE:0 ILIKE:0 REV=:0
+محـــمد · محمد  =:0 LIKE:0 ILIKE:0 REV=:0
+سؤال · سوال  =:0 LIKE:0 ILIKE:0 REV=:0
+فائز · فايز  =:0 LIKE:0 ILIKE:0 REV=:0
+٠١٠ · 010  =:0 LIKE:0 ILIKE:0 REV=:0
+شئ · شيء  =:0 LIKE:0 ILIKE:0 REV=:0
+یاسر · ياسر  =:0 LIKE:0 ILIKE:0 REV=:0
+حسن · حسين  =:0 LIKE:0 ILIKE:0 REV=:0
+عمر · عمرو  =:0 LIKE:0 ILIKE:0 REV=:0
+على · علا  =:0 LIKE:0 ILIKE:0 REV=:0
+Ahmed · ahmed  =:1 LIKE:1 ILIKE:1 REV=:1
+order default: آدم | أحمد | إبراهيم | اسماء | باسم | سعاد | منى | هند | وليد | يوسف | پيتر | چيهان | گلنار | 
+== MODE=MySQL
+أحمد · احمد  =:0 LIKE:0 ILIKE:0 REV=:0
+إيمان · ايمان  =:0 LIKE:0 ILIKE:0 REV=:0
+آمال · امال  =:0 LIKE:0 ILIKE:0 REV=:0
+على · علي  =:0 LIKE:0 ILIKE:0 REV=:0
+هبة · هبه  =:0 LIKE:0 ILIKE:0 REV=:0
+مُحَمَّد · محمد  =:0 LIKE:0 ILIKE:0 REV=:0
+محـــمد · محمد  =:0 LIKE:0 ILIKE:0 REV=:0
+سؤال · سوال  =:0 LIKE:0 ILIKE:0 REV=:0
+فائز · فايز  =:0 LIKE:0 ILIKE:0 REV=:0
+٠١٠ · 010  =:0 LIKE:0 ILIKE:0 REV=:0
+شئ · شيء  =:0 LIKE:0 ILIKE:0 REV=:0
+یاسر · ياسر  =:0 LIKE:0 ILIKE:0 REV=:0
+حسن · حسين  =:0 LIKE:0 ILIKE:0 REV=:0
+عمر · عمرو  =:0 LIKE:0 ILIKE:0 REV=:0
+على · علا  =:0 LIKE:0 ILIKE:0 REV=:0
+Ahmed · ahmed  =:0 LIKE:0 ILIKE:1 REV=:0
+== MODE=MariaDB
+أحمد · احمد  =:0 LIKE:0 ILIKE:0 REV=:0
+إيمان · ايمان  =:0 LIKE:0 ILIKE:0 REV=:0
+آمال · امال  =:0 LIKE:0 ILIKE:0 REV=:0
+على · علي  =:0 LIKE:0 ILIKE:0 REV=:0
+هبة · هبه  =:0 LIKE:0 ILIKE:0 REV=:0
+مُحَمَّد · محمد  =:0 LIKE:0 ILIKE:0 REV=:0
+محـــمد · محمد  =:0 LIKE:0 ILIKE:0 REV=:0
+سؤال · سوال  =:0 LIKE:0 ILIKE:0 REV=:0
+فائز · فايز  =:0 LIKE:0 ILIKE:0 REV=:0
+٠١٠ · 010  =:0 LIKE:0 ILIKE:0 REV=:0
+شئ · شيء  =:0 LIKE:0 ILIKE:0 REV=:0
+یاسر · ياسر  =:0 LIKE:0 ILIKE:0 REV=:0
+حسن · حسين  =:0 LIKE:0 ILIKE:0 REV=:0
+عمر · عمرو  =:0 LIKE:0 ILIKE:0 REV=:0
+على · علا  =:0 LIKE:0 ILIKE:0 REV=:0
+Ahmed · ahmed  =:0 LIKE:0 ILIKE:1 REV=:0
+== MODE=PostgreSQL
+أحمد · احمد  =:0 LIKE:0 ILIKE:0 REV=:0
+إيمان · ايمان  =:0 LIKE:0 ILIKE:0 REV=:0
+آمال · امال  =:0 LIKE:0 ILIKE:0 REV=:0
+على · علي  =:0 LIKE:0 ILIKE:0 REV=:0
+هبة · هبه  =:0 LIKE:0 ILIKE:0 REV=:0
+مُحَمَّد · محمد  =:0 LIKE:0 ILIKE:0 REV=:0
+محـــمد · محمد  =:0 LIKE:0 ILIKE:0 REV=:0
+سؤال · سوال  =:0 LIKE:0 ILIKE:0 REV=:0
+فائز · فايز  =:0 LIKE:0 ILIKE:0 REV=:0
+٠١٠ · 010  =:0 LIKE:0 ILIKE:0 REV=:0
+شئ · شيء  =:0 LIKE:0 ILIKE:0 REV=:0
+یاسر · ياسر  =:0 LIKE:0 ILIKE:0 REV=:0
+حسن · حسين  =:0 LIKE:0 ILIKE:0 REV=:0
+عمر · عمرو  =:0 LIKE:0 ILIKE:0 REV=:0
+على · علا  =:0 LIKE:0 ILIKE:0 REV=:0
+Ahmed · ahmed  =:0 LIKE:0 ILIKE:1 REV=:0
+== MODE=Oracle
+أحمد · احمد  =:0 LIKE:0 ILIKE:0 REV=:0
+إيمان · ايمان  =:0 LIKE:0 ILIKE:0 REV=:0
+آمال · امال  =:0 LIKE:0 ILIKE:0 REV=:0
+على · علي  =:0 LIKE:0 ILIKE:0 REV=:0
+هبة · هبه  =:0 LIKE:0 ILIKE:0 REV=:0
+مُحَمَّد · محمد  =:0 LIKE:0 ILIKE:0 REV=:0
+محـــمد · محمد  =:0 LIKE:0 ILIKE:0 REV=:0
+سؤال · سوال  =:0 LIKE:0 ILIKE:0 REV=:0
+فائز · فايز  =:0 LIKE:0 ILIKE:0 REV=:0
+٠١٠ · 010  =:0 LIKE:0 ILIKE:0 REV=:0
+شئ · شيء  =:0 LIKE:0 ILIKE:0 REV=:0
+یاسر · ياسر  =:0 LIKE:0 ILIKE:0 REV=:0
+حسن · حسين  =:0 LIKE:0 ILIKE:0 REV=:0
+عمر · عمرو  =:0 LIKE:0 ILIKE:0 REV=:0
+على · علا  =:0 LIKE:0 ILIKE:0 REV=:0
+Ahmed · ahmed  =:0 LIKE:0 ILIKE:1 REV=:0
+== MODE=MSSQLServer
+أحمد · احمد  =:0 LIKE:0 ILIKE:0 REV=:0
+إيمان · ايمان  =:0 LIKE:0 ILIKE:0 REV=:0
+آمال · امال  =:0 LIKE:0 ILIKE:0 REV=:0
+على · علي  =:0 LIKE:0 ILIKE:0 REV=:0
+هبة · هبه  =:0 LIKE:0 ILIKE:0 REV=:0
+مُحَمَّد · محمد  =:0 LIKE:0 ILIKE:0 REV=:0
+محـــمد · محمد  =:0 LIKE:0 ILIKE:0 REV=:0
+سؤال · سوال  =:0 LIKE:0 ILIKE:0 REV=:0
+فائز · فايز  =:0 LIKE:0 ILIKE:0 REV=:0
+٠١٠ · 010  =:0 LIKE:0 ILIKE:0 REV=:0
+شئ · شيء  =:0 LIKE:0 ILIKE:0 REV=:0
+یاسر · ياسر  =:0 LIKE:0 ILIKE:0 REV=:0
+حسن · حسين  =:0 LIKE:0 ILIKE:0 REV=:0
+عمر · عمرو  =:0 LIKE:0 ILIKE:0 REV=:0
+على · علا  =:0 LIKE:0 ILIKE:0 REV=:0
+Ahmed · ahmed  =:0 LIKE:0 ILIKE:1 REV=:0
+== SET COLLATION ar STRENGTH PRIMARY
+أحمد · احمد  =:0 LIKE:0 ILIKE:0 REV=:0
+إيمان · ايمان  =:0 LIKE:0 ILIKE:0 REV=:0
+آمال · امال  =:0 LIKE:0 ILIKE:0 REV=:0
+على · علي  =:1 LIKE:1 ILIKE:1 REV=:1
+هبة · هبه  =:0 LIKE:0 ILIKE:0 REV=:0
+مُحَمَّد · محمد  =:0 LIKE:0 ILIKE:0 REV=:0
+محـــمد · محمد  =:1 LIKE:0 ILIKE:0 REV=:1
+سؤال · سوال  =:0 LIKE:0 ILIKE:0 REV=:0
+فائز · فايز  =:0 LIKE:0 ILIKE:0 REV=:0
+٠١٠ · 010  =:0 LIKE:0 ILIKE:0 REV=:0
+شئ · شيء  =:0 LIKE:0 ILIKE:0 REV=:0
+یاسر · ياسر  =:0 LIKE:0 ILIKE:0 REV=:0
+حسن · حسين  =:0 LIKE:0 ILIKE:0 REV=:0
+عمر · عمرو  =:0 LIKE:0 ILIKE:0 REV=:0
+على · علا  =:0 LIKE:0 ILIKE:0 REV=:0
+Ahmed · ahmed  =:1 LIKE:1 ILIKE:1 REV=:1
+order ar STRENGTH PRIMARY: إبراهيم | أحمد | آدم | اسماء | باسم | پيتر | چيهان | سعاد | گلنار | منى | هند | وليد | يوسف | 
+== SET COLLATION ar STRENGTH SECONDARY
+أحمد · احمد  =:0 LIKE:0 ILIKE:0 REV=:0
+إيمان · ايمان  =:0 LIKE:0 ILIKE:0 REV=:0
+آمال · امال  =:0 LIKE:0 ILIKE:0 REV=:0
+على · علي  =:0 LIKE:0 ILIKE:0 REV=:0
+هبة · هبه  =:0 LIKE:0 ILIKE:0 REV=:0
+مُحَمَّد · محمد  =:0 LIKE:0 ILIKE:0 REV=:0
+محـــمد · محمد  =:0 LIKE:0 ILIKE:0 REV=:0
+سؤال · سوال  =:0 LIKE:0 ILIKE:0 REV=:0
+فائز · فايز  =:0 LIKE:0 ILIKE:0 REV=:0
+٠١٠ · 010  =:0 LIKE:0 ILIKE:0 REV=:0
+شئ · شيء  =:0 LIKE:0 ILIKE:0 REV=:0
+یاسر · ياسر  =:0 LIKE:0 ILIKE:0 REV=:0
+حسن · حسين  =:0 LIKE:0 ILIKE:0 REV=:0
+عمر · عمرو  =:0 LIKE:0 ILIKE:0 REV=:0
+على · علا  =:0 LIKE:0 ILIKE:0 REV=:0
+Ahmed · ahmed  =:1 LIKE:1 ILIKE:1 REV=:1
+order ar STRENGTH SECONDARY: إبراهيم | أحمد | آدم | اسماء | باسم | پيتر | چيهان | سعاد | گلنار | منى | هند | وليد | يوسف | 
+jdbc:h2:mem:u1;COLLATION=ar STRENGTH PRIMARY -> على=علي 1
+jdbc:h2:mem:u2;INIT=SET COLLATION ar STRENGTH PRIMARY -> على=علي 1
+collation after a table: JdbcSQLSyntaxErrorException: Collation cannot be changed because there is a data table: "PUBLIC.X"; SQL statement:
+key.sql ran
+key أحمد · احمد = 1 prefix 1 inside 1
+key إيمان · ايمان = 1 prefix 1 inside 1
+key آمال · امال = 1 prefix 1 inside 1
+key على · علي = 1 prefix 1 inside 1
+key هبة · هبه = 1 prefix 1 inside 1
+key مُحَمَّد · محمد = 1 prefix 1 inside 1
+key محـــمد · محمد = 1 prefix 1 inside 1
+key سؤال · سوال = 1 prefix 1 inside 1
+key فائز · فايز = 1 prefix 1 inside 1
+key ٠١٠ · 010 = 1 prefix 1 inside 1
+key شئ · شيء = 0 prefix 0 inside 0
+key یاسر · ياسر = 1 prefix 1 inside 1
+key حسن · حسين = 0 prefix 0 inside 0
+key عمر · عمرو = 0 prefix 1 inside 0
+key على · علا = 0 prefix 0 inside 0
+key Ahmed · ahmed = 0 prefix 0 inside 0
+alias.sql ran
+alias أحمد · احمد 1
+alias إيمان · ايمان 1
+alias آمال · امال 1
+alias على · علي 1
+alias هبة · هبه 1
+alias مُحَمَّد · محمد 1
+alias محـــمد · محمد 1
+alias سؤال · سوال 1
+alias فائز · فايز 1
+alias ٠١٠ · 010 1
+alias شئ · شيء 0
+alias یاسر · ياسر 1
+alias حسن · حسين 0
+alias عمر · عمرو 0
+alias على · علا 0
+alias Ahmed · ahmed 0
+alias equals expression: true اااايييوهك0123456789 محمد محمد Ahmed ، ؟ ٪ پچژگ ۰۱۲ شيء
+null -> null
+0.61 ms  SELECT * FROM customers WHERE name_key = one_spelling('احمد فؤاد')
+     -> أحمد فؤاد | احمد فواد | أَحمد فُؤاد | 
+     plan FROM "PUBLIC"."CUSTOMERS" /* PUBLIC.CUSTOMERS_NAME_KEY: NAME_KEY = U&'\0627\062d\0645\062f \0641\0648\0627\062f' */ /* scanCount: 4 */ WHERE "NAME_KEY" = U&'\0627\062d\0645\062f \0641\0648\0627\062f'
+0.12 ms  SELECT * FROM customers WHERE name_key LIKE one_spelling('احمد') || '%'
+     -> أحمد فؤاد | احمد فواد | أَحمد فُؤاد | 
+     plan FROM "PUBLIC"."CUSTOMERS" /* PUBLIC.CUSTOMERS_NAME_KEY: NAME_KEY >= U&'\0627\062d\0645\062f' AND NAME_KEY < U&'\0627\062d\0645\0630' */ /* scanCount: 4 */ WHERE "NAME_KEY" LIKE U&'\0627\062d\0645\062f%'
+0.07 ms  SELECT * FROM customers WHERE one_spelling(name) = one_spelling('احمد فؤاد')
+     -> أحمد فؤاد | احمد فواد | أَحمد فُؤاد | 
+     plan FROM "PUBLIC"."CUSTOMERS" /* PUBLIC.CUSTOMERS.tableScan */ /* scanCount: 200005 */ WHERE "PUBLIC"."ONE_SPELLING"("NAME") = U&'\0627\062d\0645\062f \0641\0648\0627\062f'
+13.31 ms  SELECT * FROM customers WHERE name_key LIKE '%' || one_spelling('فؤاد') || '%'
+     -> أحمد فؤاد | احمد فواد | أَحمد فُؤاد | 
+     plan FROM "PUBLIC"."CUSTOMERS" /* PUBLIC.CUSTOMERS.tableScan */ /* scanCount: 200005 */ WHERE "NAME_KEY" LIKE U&'%\0641\0648\0627\062f%'
+0.01 ms  SELECT * FROM customers WHERE name = 'احمد فؤاد'
+     -> 
+     plan FROM "PUBLIC"."CUSTOMERS" /* PUBLIC.CUSTOMERS.tableScan */ /* scanCount: 200005 */ WHERE "NAME" = U&'\0627\062d\0645\062f \0641\0624\0627\062f'
+unique: JdbcSQLIntegrityConstraintViolationException: Unique index or primary key violation: "PUBLIC.CONSTRAINT_5 UNIQUE ON PUBLIC.U(K NULLS FIRST) VALUES ( /* 1 */ U&'\\0627\\062d\\0645\\062f' )"; SQL statement:
+ft body القاهرة 1
+ft body القاهره 0
+ft body الاحد 0
+ft body الأحد 1
+ft body شحن 0
+ft body_key القاهرة 1
+ft body_key القاهره 1
+ft body_key الاحد 1
+ft body_key الأحد 1
+ft body_key شحن 0
+after reopening: 1
+RUNSCRIPT without charset, UTF-8 file: true
+RUNSCRIPT windows-1256 file with CHARSET: true
+######## h23
+2c2
+< h2 2.6.260 (2026-12-18)
+---
+> h2 2.3.232 (2024-08-11)
+198c198
+< 0.61 ms  SELECT * FROM customers WHERE name_key = one_spelling('احمد فؤاد')
+---
+> 0.46 ms  SELECT * FROM customers WHERE name_key = one_spelling('احمد فؤاد')
+204c204
+< 0.07 ms  SELECT * FROM customers WHERE one_spelling(name) = one_spelling('احمد فؤاد')
+---
+> 0.08 ms  SELECT * FROM customers WHERE one_spelling(name) = one_spelling('احمد فؤاد')
+207c207
+< 13.31 ms  SELECT * FROM customers WHERE name_key LIKE '%' || one_spelling('فؤاد') || '%'
+---
+> 14.75 ms  SELECT * FROM customers WHERE name_key LIKE '%' || one_spelling('فؤاد') || '%'
+213c213
+< unique: JdbcSQLIntegrityConstraintViolationException: Unique index or primary key violation: "PUBLIC.CONSTRAINT_5 UNIQUE ON PUBLIC.U(K NULLS FIRST) VALUES ( /* 1 */ U&'\\0627\\062d\\0645\\062f' )"; SQL statement:
+---
+> unique: JdbcSQLIntegrityConstraintViolationException: Unique index or primary key violation: "PUBLIC.CONSTRAINT_INDEX_5 ON PUBLIC.U(K NULLS FIRST) VALUES ( /* 1 */ U&'\\0627\\062d\\0645\\062f' )"; SQL statement:
+######## h22
+2c2
+< h2 2.6.260 (2026-12-18)
+---
+> h2 2.2.224 (2023-09-17)
+198c198
+< 0.61 ms  SELECT * FROM customers WHERE name_key = one_spelling('احمد فؤاد')
+---
+> 0.17 ms  SELECT * FROM customers WHERE name_key = one_spelling('احمد فؤاد')
+201c201
+< 0.12 ms  SELECT * FROM customers WHERE name_key LIKE one_spelling('احمد') || '%'
+---
+> 0.17 ms  SELECT * FROM customers WHERE name_key LIKE one_spelling('احمد') || '%'
+204c204
+< 0.07 ms  SELECT * FROM customers WHERE one_spelling(name) = one_spelling('احمد فؤاد')
+---
+> 0.09 ms  SELECT * FROM customers WHERE one_spelling(name) = one_spelling('احمد فؤاد')
+207c207
+< 13.31 ms  SELECT * FROM customers WHERE name_key LIKE '%' || one_spelling('فؤاد') || '%'
+---
+> 16.92 ms  SELECT * FROM customers WHERE name_key LIKE '%' || one_spelling('فؤاد') || '%'
+213c213
+< unique: JdbcSQLIntegrityConstraintViolationException: Unique index or primary key violation: "PUBLIC.CONSTRAINT_5 UNIQUE ON PUBLIC.U(K NULLS FIRST) VALUES ( /* 1 */ U&'\\0627\\062d\\0645\\062f' )"; SQL statement:
+---
+> unique: JdbcSQLIntegrityConstraintViolationException: Unique index or primary key violation: "PUBLIC.CONSTRAINT_INDEX_5 ON PUBLIC.U(K NULLS FIRST) VALUES ( /* 1 */ U&'\\0627\\062d\\0645\\062f' )"; SQL statement:
+######## h14
+2c2
+< h2 2.6.260 (2026-12-18)
+---
+> h2 1.4.200 (2019-10-14)
+55,71c55
+< == MODE=MariaDB
+< أحمد · احمد  =:0 LIKE:0 ILIKE:0 REV=:0
+< إيمان · ايمان  =:0 LIKE:0 ILIKE:0 REV=:0
+< آمال · امال  =:0 LIKE:0 ILIKE:0 REV=:0
+< على · علي  =:0 LIKE:0 ILIKE:0 REV=:0
+< هبة · هبه  =:0 LIKE:0 ILIKE:0 REV=:0
+< مُحَمَّد · محمد  =:0 LIKE:0 ILIKE:0 REV=:0
+< محـــمد · محمد  =:0 LIKE:0 ILIKE:0 REV=:0
+< سؤال · سوال  =:0 LIKE:0 ILIKE:0 REV=:0
+< فائز · فايز  =:0 LIKE:0 ILIKE:0 REV=:0
+< ٠١٠ · 010  =:0 LIKE:0 ILIKE:0 REV=:0
+< شئ · شيء  =:0 LIKE:0 ILIKE:0 REV=:0
+< یاسر · ياسر  =:0 LIKE:0 ILIKE:0 REV=:0
+< حسن · حسين  =:0 LIKE:0 ILIKE:0 REV=:0
+< عمر · عمرو  =:0 LIKE:0 ILIKE:0 REV=:0
+< على · علا  =:0 LIKE:0 ILIKE:0 REV=:0
+< Ahmed · ahmed  =:0 LIKE:0 ILIKE:1 REV=:0
+---
+> ERR MariaDB JdbcSQLNonTransientConnectionException: Unknown mode "MariaDB" [90088-200]
+162,224c146,147
+< key.sql ran
+< key أحمد · احمد = 1 prefix 1 inside 1
+< key إيمان · ايمان = 1 prefix 1 inside 1
+< key آمال · امال = 1 prefix 1 inside 1
+< key على · علي = 1 prefix 1 inside 1
+< key هبة · هبه = 1 prefix 1 inside 1
+< key مُحَمَّد · محمد = 1 prefix 1 inside 1
+< key محـــمد · محمد = 1 prefix 1 inside 1
+< key سؤال · سوال = 1 prefix 1 inside 1
+< key فائز · فايز = 1 prefix 1 inside 1
+< key ٠١٠ · 010 = 1 prefix 1 inside 1
+< key شئ · شيء = 0 prefix 0 inside 0
+< key یاسر · ياسر = 1 prefix 1 inside 1
+< key حسن · حسين = 0 prefix 0 inside 0
+< key عمر · عمرو = 0 prefix 1 inside 0
+< key على · علا = 0 prefix 0 inside 0
+< key Ahmed · ahmed = 0 prefix 0 inside 0
+< alias.sql ran
+< alias أحمد · احمد 1
+< alias إيمان · ايمان 1
+< alias آمال · امال 1
+< alias على · علي 1
+< alias هبة · هبه 1
+< alias مُحَمَّد · محمد 1
+< alias محـــمد · محمد 1
+< alias سؤال · سوال 1
+< alias فائز · فايز 1
+< alias ٠١٠ · 010 1
+< alias شئ · شيء 0
+< alias یاسر · ياسر 1
+< alias حسن · حسين 0
+< alias عمر · عمرو 0
+< alias على · علا 0
+< alias Ahmed · ahmed 0
+< alias equals expression: true اااايييوهك0123456789 محمد محمد Ahmed ، ؟ ٪ پچژگ ۰۱۲ شيء
+< null -> null
+< 0.61 ms  SELECT * FROM customers WHERE name_key = one_spelling('احمد فؤاد')
+<      -> أحمد فؤاد | احمد فواد | أَحمد فُؤاد | 
+<      plan FROM "PUBLIC"."CUSTOMERS" /* PUBLIC.CUSTOMERS_NAME_KEY: NAME_KEY = U&'\0627\062d\0645\062f \0641\0648\0627\062f' */ /* scanCount: 4 */ WHERE "NAME_KEY" = U&'\0627\062d\0645\062f \0641\0648\0627\062f'
+< 0.12 ms  SELECT * FROM customers WHERE name_key LIKE one_spelling('احمد') || '%'
+<      -> أحمد فؤاد | احمد فواد | أَحمد فُؤاد | 
+<      plan FROM "PUBLIC"."CUSTOMERS" /* PUBLIC.CUSTOMERS_NAME_KEY: NAME_KEY >= U&'\0627\062d\0645\062f' AND NAME_KEY < U&'\0627\062d\0645\0630' */ /* scanCount: 4 */ WHERE "NAME_KEY" LIKE U&'\0627\062d\0645\062f%'
+< 0.07 ms  SELECT * FROM customers WHERE one_spelling(name) = one_spelling('احمد فؤاد')
+<      -> أحمد فؤاد | احمد فواد | أَحمد فُؤاد | 
+<      plan FROM "PUBLIC"."CUSTOMERS" /* PUBLIC.CUSTOMERS.tableScan */ /* scanCount: 200005 */ WHERE "PUBLIC"."ONE_SPELLING"("NAME") = U&'\0627\062d\0645\062f \0641\0648\0627\062f'
+< 13.31 ms  SELECT * FROM customers WHERE name_key LIKE '%' || one_spelling('فؤاد') || '%'
+<      -> أحمد فؤاد | احمد فواد | أَحمد فُؤاد | 
+<      plan FROM "PUBLIC"."CUSTOMERS" /* PUBLIC.CUSTOMERS.tableScan */ /* scanCount: 200005 */ WHERE "NAME_KEY" LIKE U&'%\0641\0648\0627\062f%'
+< 0.01 ms  SELECT * FROM customers WHERE name = 'احمد فؤاد'
+<      -> 
+<      plan FROM "PUBLIC"."CUSTOMERS" /* PUBLIC.CUSTOMERS.tableScan */ /* scanCount: 200005 */ WHERE "NAME" = U&'\0627\062d\0645\062f \0641\0624\0627\062f'
+< unique: JdbcSQLIntegrityConstraintViolationException: Unique index or primary key violation: "PUBLIC.CONSTRAINT_5 UNIQUE ON PUBLIC.U(K NULLS FIRST) VALUES ( /* 1 */ U&'\\0627\\062d\\0645\\062f' )"; SQL statement:
+< ft body القاهرة 1
+< ft body القاهره 0
+< ft body الاحد 0
+< ft body الأحد 1
+< ft body شحن 0
+< ft body_key القاهرة 1
+< ft body_key القاهره 1
+< ft body_key الاحد 1
+< ft body_key الأحد 1
+< ft body_key شحن 0
+< after reopening: 1
+---
+> ERR key JdbcSQLSyntaxErrorException: Syntax error in SQL statement "                                                        
+> ERR reopen JdbcSQLSyntaxErrorException: Syntax error in SQL statement "CREATE TABLE Z(NAME VARCHAR(40), K VARCHAR(40) GENERATED ALWAYS AS ([*]ONE_SPELLING(NAME)))"; expected "IDENTITY"; SQL statement:
+######## h26icu
+1c1
+< java 25.0.5.1 icu4j: false default charset UTF-8
+---
+> java 25.0.5.1 icu4j: true default charset UTF-8
+124,125c124,125
+< أحمد · احمد  =:0 LIKE:0 ILIKE:0 REV=:0
+< إيمان · ايمان  =:0 LIKE:0 ILIKE:0 REV=:0
+---
+> أحمد · احمد  =:1 LIKE:1 ILIKE:1 REV=:1
+> إيمان · ايمان  =:1 LIKE:1 ILIKE:1 REV=:1
+129c129
+< مُحَمَّد · محمد  =:0 LIKE:0 ILIKE:0 REV=:0
+---
+> مُحَمَّد · محمد  =:1 LIKE:0 ILIKE:0 REV=:1
+133c133
+< ٠١٠ · 010  =:0 LIKE:0 ILIKE:0 REV=:0
+---
+> ٠١٠ · 010  =:1 LIKE:1 ILIKE:1 REV=:1
+135c135
+< یاسر · ياسر  =:0 LIKE:0 ILIKE:0 REV=:0
+---
+> یاسر · ياسر  =:1 LIKE:1 ILIKE:1 REV=:1
+140c140
+< order ar STRENGTH PRIMARY: إبراهيم | أحمد | آدم | اسماء | باسم | پيتر | چيهان | سعاد | گلنار | منى | هند | وليد | يوسف | 
+---
+> order ar STRENGTH PRIMARY: آدم | إبراهيم | أحمد | اسماء | باسم | پيتر | چيهان | سعاد | گلنار | منى | هند | وليد | يوسف | 
+147,148c147,148
+< مُحَمَّد · محمد  =:0 LIKE:0 ILIKE:0 REV=:0
+< محـــمد · محمد  =:0 LIKE:0 ILIKE:0 REV=:0
+---
+> مُحَمَّد · محمد  =:1 LIKE:0 ILIKE:0 REV=:1
+> محـــمد · محمد  =:1 LIKE:0 ILIKE:0 REV=:1
+151c151
+< ٠١٠ · 010  =:0 LIKE:0 ILIKE:0 REV=:0
+---
+> ٠١٠ · 010  =:1 LIKE:1 ILIKE:1 REV=:1
+158c158
+< order ar STRENGTH SECONDARY: إبراهيم | أحمد | آدم | اسماء | باسم | پيتر | چيهان | سعاد | گلنار | منى | هند | وليد | يوسف | 
+---
+> order ar STRENGTH SECONDARY: آدم | إبراهيم | أحمد | اسماء | باسم | پيتر | چيهان | سعاد | گلنار | منى | هند | وليد | يوسف | 
+198c198
+< 0.61 ms  SELECT * FROM customers WHERE name_key = one_spelling('احمد فؤاد')
+---
+> 0.50 ms  SELECT * FROM customers WHERE name_key = one_spelling('احمد فؤاد')
+201c201
+< 0.12 ms  SELECT * FROM customers WHERE name_key LIKE one_spelling('احمد') || '%'
+---
+> 0.20 ms  SELECT * FROM customers WHERE name_key LIKE one_spelling('احمد') || '%'
+204c204
+< 0.07 ms  SELECT * FROM customers WHERE one_spelling(name) = one_spelling('احمد فؤاد')
+---
+> 0.08 ms  SELECT * FROM customers WHERE one_spelling(name) = one_spelling('احمد فؤاد')
+207c207
+< 13.31 ms  SELECT * FROM customers WHERE name_key LIKE '%' || one_spelling('فؤاد') || '%'
+---
+> 16.62 ms  SELECT * FROM customers WHERE name_key LIKE '%' || one_spelling('فؤاد') || '%'
+210c210
+< 0.01 ms  SELECT * FROM customers WHERE name = 'احمد فؤاد'
+---
+> 0.02 ms  SELECT * FROM customers WHERE name = 'احمد فؤاد'
+#### cp1256
+java 25.0.5.1 icu4j: false default charset UTF-8
+RUNSCRIPT without charset, UTF-8 file: true
+RUNSCRIPT windows-1256 file with CHARSET: true

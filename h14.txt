@@ -1,0 +1,149 @@
+java 25.0.5.1 icu4j: false default charset UTF-8
+h2 1.4.200 (2019-10-14)
+== default
+أحمد · احمد  =:0 LIKE:0 ILIKE:0 REV=:0
+إيمان · ايمان  =:0 LIKE:0 ILIKE:0 REV=:0
+آمال · امال  =:0 LIKE:0 ILIKE:0 REV=:0
+على · علي  =:0 LIKE:0 ILIKE:0 REV=:0
+هبة · هبه  =:0 LIKE:0 ILIKE:0 REV=:0
+مُحَمَّد · محمد  =:0 LIKE:0 ILIKE:0 REV=:0
+محـــمد · محمد  =:0 LIKE:0 ILIKE:0 REV=:0
+سؤال · سوال  =:0 LIKE:0 ILIKE:0 REV=:0
+فائز · فايز  =:0 LIKE:0 ILIKE:0 REV=:0
+٠١٠ · 010  =:0 LIKE:0 ILIKE:0 REV=:0
+شئ · شيء  =:0 LIKE:0 ILIKE:0 REV=:0
+یاسر · ياسر  =:0 LIKE:0 ILIKE:0 REV=:0
+حسن · حسين  =:0 LIKE:0 ILIKE:0 REV=:0
+عمر · عمرو  =:0 LIKE:0 ILIKE:0 REV=:0
+على · علا  =:0 LIKE:0 ILIKE:0 REV=:0
+Ahmed · ahmed  =:0 LIKE:0 ILIKE:1 REV=:0
+== VARCHAR_IGNORECASE
+أحمد · احمد  =:0 LIKE:0 ILIKE:0 REV=:0
+إيمان · ايمان  =:0 LIKE:0 ILIKE:0 REV=:0
+آمال · امال  =:0 LIKE:0 ILIKE:0 REV=:0
+على · علي  =:0 LIKE:0 ILIKE:0 REV=:0
+هبة · هبه  =:0 LIKE:0 ILIKE:0 REV=:0
+مُحَمَّد · محمد  =:0 LIKE:0 ILIKE:0 REV=:0
+محـــمد · محمد  =:0 LIKE:0 ILIKE:0 REV=:0
+سؤال · سوال  =:0 LIKE:0 ILIKE:0 REV=:0
+فائز · فايز  =:0 LIKE:0 ILIKE:0 REV=:0
+٠١٠ · 010  =:0 LIKE:0 ILIKE:0 REV=:0
+شئ · شيء  =:0 LIKE:0 ILIKE:0 REV=:0
+یاسر · ياسر  =:0 LIKE:0 ILIKE:0 REV=:0
+حسن · حسين  =:0 LIKE:0 ILIKE:0 REV=:0
+عمر · عمرو  =:0 LIKE:0 ILIKE:0 REV=:0
+على · علا  =:0 LIKE:0 ILIKE:0 REV=:0
+Ahmed · ahmed  =:1 LIKE:1 ILIKE:1 REV=:1
+order default: آدم | أحمد | إبراهيم | اسماء | باسم | سعاد | منى | هند | وليد | يوسف | پيتر | چيهان | گلنار | 
+== MODE=MySQL
+أحمد · احمد  =:0 LIKE:0 ILIKE:0 REV=:0
+إيمان · ايمان  =:0 LIKE:0 ILIKE:0 REV=:0
+آمال · امال  =:0 LIKE:0 ILIKE:0 REV=:0
+على · علي  =:0 LIKE:0 ILIKE:0 REV=:0
+هبة · هبه  =:0 LIKE:0 ILIKE:0 REV=:0
+مُحَمَّد · محمد  =:0 LIKE:0 ILIKE:0 REV=:0
+محـــمد · محمد  =:0 LIKE:0 ILIKE:0 REV=:0
+سؤال · سوال  =:0 LIKE:0 ILIKE:0 REV=:0
+فائز · فايز  =:0 LIKE:0 ILIKE:0 REV=:0
+٠١٠ · 010  =:0 LIKE:0 ILIKE:0 REV=:0
+شئ · شيء  =:0 LIKE:0 ILIKE:0 REV=:0
+یاسر · ياسر  =:0 LIKE:0 ILIKE:0 REV=:0
+حسن · حسين  =:0 LIKE:0 ILIKE:0 REV=:0
+عمر · عمرو  =:0 LIKE:0 ILIKE:0 REV=:0
+على · علا  =:0 LIKE:0 ILIKE:0 REV=:0
+Ahmed · ahmed  =:0 LIKE:0 ILIKE:1 REV=:0
+ERR MariaDB JdbcSQLNonTransientConnectionException: Unknown mode "MariaDB" [90088-200]
+== MODE=PostgreSQL
+أحمد · احمد  =:0 LIKE:0 ILIKE:0 REV=:0
+إيمان · ايمان  =:0 LIKE:0 ILIKE:0 REV=:0
+آمال · امال  =:0 LIKE:0 ILIKE:0 REV=:0
+على · علي  =:0 LIKE:0 ILIKE:0 REV=:0
+هبة · هبه  =:0 LIKE:0 ILIKE:0 REV=:0
+مُحَمَّد · محمد  =:0 LIKE:0 ILIKE:0 REV=:0
+محـــمد · محمد  =:0 LIKE:0 ILIKE:0 REV=:0
+سؤال · سوال  =:0 LIKE:0 ILIKE:0 REV=:0
+فائز · فايز  =:0 LIKE:0 ILIKE:0 REV=:0
+٠١٠ · 010  =:0 LIKE:0 ILIKE:0 REV=:0
+شئ · شيء  =:0 LIKE:0 ILIKE:0 REV=:0
+یاسر · ياسر  =:0 LIKE:0 ILIKE:0 REV=:0
+حسن · حسين  =:0 LIKE:0 ILIKE:0 REV=:0
+عمر · عمرو  =:0 LIKE:0 ILIKE:0 REV=:0
+على · علا  =:0 LIKE:0 ILIKE:0 REV=:0
+Ahmed · ahmed  =:0 LIKE:0 ILIKE:1 REV=:0
+== MODE=Oracle
+أحمد · احمد  =:0 LIKE:0 ILIKE:0 REV=:0
+إيمان · ايمان  =:0 LIKE:0 ILIKE:0 REV=:0
+آمال · امال  =:0 LIKE:0 ILIKE:0 REV=:0
+على · علي  =:0 LIKE:0 ILIKE:0 REV=:0
+هبة · هبه  =:0 LIKE:0 ILIKE:0 REV=:0
+مُحَمَّد · محمد  =:0 LIKE:0 ILIKE:0 REV=:0
+محـــمد · محمد  =:0 LIKE:0 ILIKE:0 REV=:0
+سؤال · سوال  =:0 LIKE:0 ILIKE:0 REV=:0
+فائز · فايز  =:0 LIKE:0 ILIKE:0 REV=:0
+٠١٠ · 010  =:0 LIKE:0 ILIKE:0 REV=:0
+شئ · شيء  =:0 LIKE:0 ILIKE:0 REV=:0
+یاسر · ياسر  =:0 LIKE:0 ILIKE:0 REV=:0
+حسن · حسين  =:0 LIKE:0 ILIKE:0 REV=:0
+عمر · عمرو  =:0 LIKE:0 ILIKE:0 REV=:0
+على · علا  =:0 LIKE:0 ILIKE:0 REV=:0
+Ahmed · ahmed  =:0 LIKE:0 ILIKE:1 REV=:0
+== MODE=MSSQLServer
+أحمد · احمد  =:0 LIKE:0 ILIKE:0 REV=:0
+إيمان · ايمان  =:0 LIKE:0 ILIKE:0 REV=:0
+آمال · امال  =:0 LIKE:0 ILIKE:0 REV=:0
+على · علي  =:0 LIKE:0 ILIKE:0 REV=:0
+هبة · هبه  =:0 LIKE:0 ILIKE:0 REV=:0
+مُحَمَّد · محمد  =:0 LIKE:0 ILIKE:0 REV=:0
+محـــمد · محمد  =:0 LIKE:0 ILIKE:0 REV=:0
+سؤال · سوال  =:0 LIKE:0 ILIKE:0 REV=:0
+فائز · فايز  =:0 LIKE:0 ILIKE:0 REV=:0
+٠١٠ · 010  =:0 LIKE:0 ILIKE:0 REV=:0
+شئ · شيء  =:0 LIKE:0 ILIKE:0 REV=:0
+یاسر · ياسر  =:0 LIKE:0 ILIKE:0 REV=:0
+حسن · حسين  =:0 LIKE:0 ILIKE:0 REV=:0
+عمر · عمرو  =:0 LIKE:0 ILIKE:0 REV=:0
+على · علا  =:0 LIKE:0 ILIKE:0 REV=:0
+Ahmed · ahmed  =:0 LIKE:0 ILIKE:1 REV=:0
+== SET COLLATION ar STRENGTH PRIMARY
+أحمد · احمد  =:0 LIKE:0 ILIKE:0 REV=:0
+إيمان · ايمان  =:0 LIKE:0 ILIKE:0 REV=:0
+آمال · امال  =:0 LIKE:0 ILIKE:0 REV=:0
+على · علي  =:1 LIKE:1 ILIKE:1 REV=:1
+هبة · هبه  =:0 LIKE:0 ILIKE:0 REV=:0
+مُحَمَّد · محمد  =:0 LIKE:0 ILIKE:0 REV=:0
+محـــمد · محمد  =:1 LIKE:0 ILIKE:0 REV=:1
+سؤال · سوال  =:0 LIKE:0 ILIKE:0 REV=:0
+فائز · فايز  =:0 LIKE:0 ILIKE:0 REV=:0
+٠١٠ · 010  =:0 LIKE:0 ILIKE:0 REV=:0
+شئ · شيء  =:0 LIKE:0 ILIKE:0 REV=:0
+یاسر · ياسر  =:0 LIKE:0 ILIKE:0 REV=:0
+حسن · حسين  =:0 LIKE:0 ILIKE:0 REV=:0
+عمر · عمرو  =:0 LIKE:0 ILIKE:0 REV=:0
+على · علا  =:0 LIKE:0 ILIKE:0 REV=:0
+Ahmed · ahmed  =:1 LIKE:1 ILIKE:1 REV=:1
+order ar STRENGTH PRIMARY: إبراهيم | أحمد | آدم | اسماء | باسم | پيتر | چيهان | سعاد | گلنار | منى | هند | وليد | يوسف | 
+== SET COLLATION ar STRENGTH SECONDARY
+أحمد · احمد  =:0 LIKE:0 ILIKE:0 REV=:0
+إيمان · ايمان  =:0 LIKE:0 ILIKE:0 REV=:0
+آمال · امال  =:0 LIKE:0 ILIKE:0 REV=:0
+على · علي  =:0 LIKE:0 ILIKE:0 REV=:0
+هبة · هبه  =:0 LIKE:0 ILIKE:0 REV=:0
+مُحَمَّد · محمد  =:0 LIKE:0 ILIKE:0 REV=:0
+محـــمد · محمد  =:0 LIKE:0 ILIKE:0 REV=:0
+سؤال · سوال  =:0 LIKE:0 ILIKE:0 REV=:0
+فائز · فايز  =:0 LIKE:0 ILIKE:0 REV=:0
+٠١٠ · 010  =:0 LIKE:0 ILIKE:0 REV=:0
+شئ · شيء  =:0 LIKE:0 ILIKE:0 REV=:0
+یاسر · ياسر  =:0 LIKE:0 ILIKE:0 REV=:0
+حسن · حسين  =:0 LIKE:0 ILIKE:0 REV=:0
+عمر · عمرو  =:0 LIKE:0 ILIKE:0 REV=:0
+على · علا  =:0 LIKE:0 ILIKE:0 REV=:0
+Ahmed · ahmed  =:1 LIKE:1 ILIKE:1 REV=:1
+order ar STRENGTH SECONDARY: إبراهيم | أحمد | آدم | اسماء | باسم | پيتر | چيهان | سعاد | گلنار | منى | هند | وليد | يوسف | 
+jdbc:h2:mem:u1;COLLATION=ar STRENGTH PRIMARY -> على=علي 1
+jdbc:h2:mem:u2;INIT=SET COLLATION ar STRENGTH PRIMARY -> على=علي 1
+collation after a table: JdbcSQLSyntaxErrorException: Collation cannot be changed because there is a data table: "PUBLIC.X"; SQL statement:
+ERR key JdbcSQLSyntaxErrorException: Syntax error in SQL statement "                                                        
+ERR reopen JdbcSQLSyntaxErrorException: Syntax error in SQL statement "CREATE TABLE Z(NAME VARCHAR(40), K VARCHAR(40) GENERATED ALWAYS AS ([*]ONE_SPELLING(NAME)))"; expected "IDENTITY"; SQL statement:
+RUNSCRIPT without charset, UTF-8 file: true
+RUNSCRIPT windows-1256 file with CHARSET: true
