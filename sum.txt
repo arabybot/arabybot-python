@@ -1,0 +1,49 @@
+== min
+min.xml validates
+== sayings
+sayings.xml validates
+== date
+date.xml validates
+== bad
+/home/runner/work/arabybot-python/arabybot-python/bad.xml:44:21: error: element "verse" not allowed anywhere; expected the element end-tag, text or element "abbr", "add", "addName", "addSpan", "addres
+bad.xml:44: element verse: Relax-NG validity error : Did not expect element verse there
+bad.xml fails to validate
+Copyright (c) 2016, Hugh Cayless and Raffaele Viglianti.
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+200 1033533 amiri
+Amiri-Bold.ttf
+Amiri-BoldItalic.ttf
+Amiri-Italic.ttf
+Amiri-Regular.ttf
+AmiriQuran.ttf
+AmiriQuranColored.ttf
+Documentation-Arabic.html
+NEWS-Arabic.md
+NEWS.md
+OFL.txt
+README-Arabic.md
+README.md
+65733 
+-rw-r--r-- 1 runner runner  16344 Dec 28 00:25 CETEI.js
+-rw-r--r-- 1 runner runner 109996 Dec 28 00:25 amiri.woff2
+-rw-r--r-- 1 runner runner 242418 Dec 28 00:25 page.jpg
+Copyright 2010-2022 The Amiri Project Authors (https://github.com/aliftype/amiri).
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+d width 1100 fonts Amiriloaded text 380
+لمساوئ -> لمساوي
+m width 390 fonts Amiriloaded text 380
+لمساوئ -> لمساوي
+file Fetch API cannot load file:///home/runner/work/arabybot-python/arabybot-python/sayings.xml. URL scheme "file" is not supported.
+file TypeError: Failed to fetch
+    at h.getHTML5 (file:///home/runner/work/arabybot-python/arabybot-python/CETEI.js:1:9176)
+    at file:///home/runner/work/arabybot-python/arabybot-python/index.html:13:17
+file width 900 fonts Amiriloaded text 13
+status  1   0  XML is not valid. Found 1 errors Layout: us XML LF UTF-8 Spaces: 2 Ln 1, Col 1
+sayings.xml
+1
+tag not allowed here — "verse" (http://www.tei-c.org/ns/1.0)
+[Ln 44, Col 14]
