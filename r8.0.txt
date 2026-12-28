@@ -1,0 +1,81 @@
+-- the key
+ok    a wrong key is refused
+ok    nothing was saved
+ok    no answer from Akismet does not save a key
+ok    a good key is saved
+ok    verify-key got the key and the site, form-encoded
+ok    the settings file is private
+-- a real message
+ok    the visitor sees a thank-you page
+ok    Akismet was asked once
+ok    type, author, mail
+ok    content with its line break
+ok    address, browser, page of the form
+ok    typed fields go as contact_form_field_
+ok    a choice from a list is not sent
+ok    the hidden field is named, and empty
+ok    the key is not looked at again
+ok    one WhatsApp message
+ok    template, number, words
+ok    the text on one line
+ok    kept as new, clean, sent
+ok    the file is private
+ok    a field name with spaces, written as Akismet asks
+-- fields that are missing
+ok    no way to answer: refused
+ok    without a mail address the field is left out
+ok    a wrong mail address is refused
+ok    Arabic digits in a phone number are fine
+ok    an empty message is refused
+ok    a list instead of a text does no harm
+ok    GET goes back to the form
+ok    JSON for a form that sends with JavaScript
+ok    JSON names the wrong field
+ok    line breaks in a name are gone
+-- spam
+ok    the visitor sees the same page
+ok    held, and nobody was disturbed
+ok    blatant spam is not even kept
+ok    a filled hidden field reaches Akismet
+-- Akismet does not answer
+ok    no verdict is neither spam nor clean
+ok    the message still arrives
+ok    asked again later, not sent twice
+-- Akismet wants to look twice
+ok    delivered, and noted for later
+ok    the same request with recheck_reason
+ok    now held
+-- the messages page
+ok    a password is asked for
+ok    a wrong password
+ok    no token, no entry
+ok    the right password
+ok    the held message is there, as text
+ok    without the token nothing happens
+ok    "Not spam": submit-ham gets the first request, unchanged
+ok    and the message is delivered now
+ok    "This is spam": submit-spam gets the first request, unchanged
+ok    pressing twice reports once
+ok    Akismet away: moved, and the page says so
+ok    the second press reports it
+ok    a made-up number is harmless
+ok    what Akismet called spam has no button to report it as spam
+ok    config.php is still there
+ok    a wrong key in the page changes nothing
+ok    delete
+ok    a new password signs everybody out
+ok    after five wrong passwords even the right one waits
+-- limits and WhatsApp faults
+ok    busy: asked again with the same reference
+ok    "not known" is not sent again
+ok    over the hourly limit the message waits on the page
+ok    the third message of one visitor in an hour
+ok    own thank-you page
+ok    Arabic answers
+ok    Arabic names of the fields
+ok    without a key only the hidden field decides
+ok    old messages are deleted
+ok    the visitor behind a proxy
+ok    a wrong setting: the visitor gets an apology, not the reason
+ok    no PHP warnings
+ALL OK on PHP 8.0.30
