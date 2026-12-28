@@ -1,0 +1,3 @@
+import {chromium} from 'playwright'; const b=await chromium.launch();
+for(const port of [8081]){ const p=await(await b.newContext({viewport:{width:1000,height:700}})).newPage(); await p.goto(`http://127.0.0.1:${port}/?server=maria&username=root&db=shop`); await p.locator('input[name="auth[password]"]').fill('test'); await p.locator('input[value=Login]').click(); await p.waitForLoadState(); await p.goto(`http://127.0.0.1:${port}/?server=maria&username=root&db=shop&select=clients`); console.log('docker',port,await p.title(),JSON.stringify(await p.evaluate(()=>[...document.querySelectorAll('.garbled')].map(x=>x.textContent)))); }
+await b.close();
