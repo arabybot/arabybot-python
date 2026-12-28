@@ -16,4 +16,11 @@ profile virusevent {
   /etc/clamav-whatsapp.key r,
   /var/spool/clamav-whatsapp/ r,
   /var/spool/clamav-whatsapp/* rwk,
+  /usr/local/bin/ r,
+  @{PROC}/[0-9]*/stat r,
+
+  # what clamd leaves open for its children, refused without a line in the log each time
+  deny /{,var/}run/clamav/clamd.ctl rw,
+  deny /var/log/clamav/** rw,
+  deny /tmp/** rw,
 }
