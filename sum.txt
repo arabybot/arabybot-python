@@ -1,0 +1,38 @@
+200 1098331 rng
+<?xml version="1.0" encoding="UTF-8"?>
+TEI Edition: P5 Version 4.12.0. Last updated on 28th July 2026, revision 113e933e2 
+TEI Edition Location: https://www.tei-c.org/Vault/P5/4.12.0/ 
+== sayings
+jing 0
+sayings.xml validates
+== date
+jing 0
+date.xml validates
+== bad
+/home/runner/work/arabybot-python/arabybot-python/bad.xml:44:21: error: element "verse" not allowed anywhere; expected the element end-tag, text or element "abbr", "add", "addName", "addSpan", "address", "affiliation", "alt", "altGrp", "am", "anchor", "app", "att", "bibl", "biblFull", "biblStruct", "binaryObject", "bloc", "c", "caesura", "camera", "caption", "castList", "catchwords", "cb", "certainty", "choice", "cit", "cl", "classSpec", "climate", "code", "constraintSpec", "corr", "country", "damage", "damageSpan", "dataSpec", "date", "del", "delSpan", "depth", "desc", "dim", "dimensions", "distinct", "district", "eg", "elementSpec", "ellipsis", "email", "emph", "eventName", "ex", "expan", "fLib", "figure", "floatingText", "foreign", "forename", "formula", "fs", "fvLib", "fw", "g", "gap", "gb", "genName", "geo", "geogFeat", "geogName", "gi", "gloss", "graphic", "handShift", "height", "heraldry", "hi", "ident", "idno", "incident", "index", "interp", "interpGrp", "join", "joinGrp", "kinesic", "label", "lang", "lb", "link", "linkGrp", "list", "listApp", "listBibl", "listEvent", "listNym", "listObject", "listOrg", "listPerson", "listPlace", "listRef", "listRelation", "listTranspose", "listWit", "location", "locus", "locusGrp", "m", "macroSpec", "material", "measure", "measureGrp", "media", "mentioned", "metamark", "milestone", "mod", "moduleSpec", "move", "msDesc", "name", "nameLink", "notatedMusic", "note", "noteGrp", "ns:egXML", "num", "oRef", "objectName", "objectType", "offset", "orgName", "orig", "origDate", "origPlace", "outputRendition", "pRef", "pause", "pb", "pc", "persName", "persPronouns", "phr", "placeName", "population", "precision", "ptr", "q", "quote", "redo", "ref", "reg", "region", "respons", "restore", "retrace", "rhyme", "roleName", "rs", "ruby", "s", "said", "secFol", "secl", "seg", "settlement", "shift", "sic", "signatures", "soCalled", "sound", "space", "span", "spanGrp", "specDesc", "specGrp", "specGrpRef", "specList", "stage", "stamp", "state", "subst", "substJoin", "supplied", "surname", "surplus", "table", "tag", "tech", "term", "terrain", "time", "timeline", "title", "trait", "unclear", "undo", "unit", "val", "view", "vocal", "w", "watermark", "width", "witDetail" or "writing" (with xmlns:ns="http://www.tei-c.org/ns/Examples")
+jing 1
+bad.xml:44: element verse: Relax-NG validity error : Did not expect element verse there
+bad.xml fails to validate
+200 16344 cetei
+var CETEI=function(){"use strict";var e={namespaces:{tei:"http://www.tei-c.org/ns/1.0",teieg:"http://www.tei-c.org/ns/Examples",rng:"http://relaxng.org/ns/structure/1.0"},tei:{eg:["<pre>","</pre>"],ptr:['<a href="$rw@target">$@target</a>'],ref:[["[target]",['<a href="$rw@target">',"</a>"]]],graphic:
+page.jpg JPEG 900x1230 900x1230+0+0 8-bit sRGB 280155B 0.000u 0:00.000
+-rw-r--r-- 1 runner runner  16344 Dec 28 00:18 CETEI.js
+-rw-r--r-- 1 runner runner 280155 Dec 28 00:18 page.jpg
+d 1200 | الحكمةُ ضالّةُ المؤمن
+هر که چیزی نفیس گم شودش
+بسته دارد به جستنش همت
+جان آنکس که مؤمن پاکست
+هم بدان سان طلب کند حکمت
+الشَّرُّ جامعٌ لِمَساوي العُيوب
+تا توانی مگرد گرد بدی
+که ترا هست طینت طاهر
+کز بدی ف | rtl | fa
+m 916 | الحكمةُ ضالّةُ المؤمن
+هر که چیزی نفیس گم شودش
+بسته دارد به جستنش همت
+جان آنکس که مؤمن پاکست
+هم بدان سان طلب کند حکمت
+الشَّرُّ جامعٌ لِمَساوي العُيوب
+تا توانی مگرد گرد بدی
+که ترا هست طینت طاهر
+کز بدی ف | rtl | fa
