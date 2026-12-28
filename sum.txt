@@ -1,0 +1,78 @@
+JAVA_HOME_11_X64=/usr/lib/jvm/temurin-11-jdk-amd64
+JAVA_HOME_25_X64=/usr/lib/jvm/temurin-25-jdk-amd64
+JAVA_HOME=/usr/lib/jvm/temurin-25-jdk-amd64
+JAVA_HOME_21_X64=/usr/lib/jvm/temurin-21-jdk-amd64
+JAVA_HOME_17_X64=/usr/lib/jvm/temurin-17-jdk-amd64
+Gradle 8.14.3
+Launcher JVM:  17.0.21.1 (Eclipse Adoptium 17.0.21.1+2)
+Daemon JVM:    /usr/lib/jvm/temurin-17-jdk-amd64 (no JDK specified, using current Java home)
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :compileJava
+> Task :pluginDescriptors
+> Task :processResources
+> Task :classes
+> Task :jar
+> Task :javadoc
+> Task :javadocJar
+> Task :sourcesJar
+> Task :assemble
+> Task :compileFunctionalTestJava
+> Task :processFunctionalTestResources NO-SOURCE
+> Task :functionalTestClasses
+> Task :pluginUnderTestMetadata
+
+> Task :functionalTest
+
+WhatsAppPluginTest > aMistakeInTheCodeIsToldToo(String) > [1] 8.1.1 PASSED
+
+WhatsAppPluginTest > aMistakeInTheCodeIsToldToo(String) > [2] 8.14.3 PASSED
+
+WhatsAppPluginTest > aMistakeInTheCodeIsToldToo(String) > [3] 9.2.1 PASSED
+
+WhatsAppPluginTest > withoutAKeyALaptopStaysSilent(String) > [1] 8.1.1 PASSED
+
+WhatsAppPluginTest > withoutAKeyALaptopStaysSilent(String) > [2] 8.14.3 PASSED
+
+WhatsAppPluginTest > withoutAKeyALaptopStaysSilent(String) > [3] 9.2.1 PASSED
+
+WhatsAppPluginTest > aGoodBuildIsSilentUnlessAsked(String) > [1] 8.1.1 PASSED
+
+WhatsAppPluginTest > aGoodBuildIsSilentUnlessAsked(String) > [2] 8.14.3 PASSED
+
+WhatsAppPluginTest > aGoodBuildIsSilentUnlessAsked(String) > [3] 9.2.1 PASSED
+
+WhatsAppPluginTest > aRefusedMessageIsExplained(String) > [1] 8.1.1 PASSED
+
+WhatsAppPluginTest > aRefusedMessageIsExplained(String) > [2] 8.14.3 PASSED
+
+WhatsAppPluginTest > aRefusedMessageIsExplained(String) > [3] 9.2.1 PASSED
+
+WhatsAppPluginTest > aFailedBuildWritesOnceToEachPhone(String) > [1] 8.1.1 PASSED
+
+WhatsAppPluginTest > aFailedBuildWritesOnceToEachPhone(String) > [2] 8.14.3 PASSED
+
+WhatsAppPluginTest > aFailedBuildWritesOnceToEachPhone(String) > [3] 9.2.1 PASSED
+
+WhatsAppPluginTest > aTaskSendsATemplateOrAText(String) > [1] 8.1.1 PASSED
+
+WhatsAppPluginTest > aTaskSendsATemplateOrAText(String) > [2] 8.14.3 PASSED
+
+WhatsAppPluginTest > aTaskSendsATemplateOrAText(String) > [3] 9.2.1 PASSED
+
+> Task :compileTestJava NO-SOURCE
+> Task :processTestResources NO-SOURCE
+> Task :testClasses UP-TO-DATE
+> Task :test NO-SOURCE
+> Task :validatePlugins
+> Task :check
+> Task :build
+
+BUILD SUCCESSFUL in 1m 23s
+11 actionable tasks: 11 executed
+total 128
+drwxr-xr-x  2 runner runner  4096 Dec 28 08:13 .
+drwxr-xr-x 12 runner runner  4096 Dec 28 08:13 ..
+-rw-r--r--  1 runner runner 95137 Dec 28 08:13 whatsapp-gradle-plugin-1.0.0-javadoc.jar
+-rw-r--r--  1 runner runner  7978 Dec 28 08:13 whatsapp-gradle-plugin-1.0.0-sources.jar
+-rw-r--r--  1 runner runner 15514 Dec 28 08:13 whatsapp-gradle-plugin-1.0.0.jar
