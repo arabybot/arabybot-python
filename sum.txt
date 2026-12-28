@@ -1,0 +1,357 @@
+install exit 0
+bacula-bscan 15.0.3-3;bacula-common 15.0.3-3;bacula-common-sqlite3 15.0.3-3;bacula-console 15.0.3-3;bacula-director 15.0.3-3;bacula-director-sqlite3 15.0.3-3;bacula-fd 15.0.3-3;bacula-sd 15.0.3-3;
+client install exit 0
+db ok
+dir config ok
+sd config ok
+fd config ok
+sd up
+fd up
+dir up
+=== trap 2: address open, other password
+client up
+[DE0065] Director unable to authenticate with File Daemon at "web1.example.com:9102". Possible causes:
+Passwords or names not the same or
+Maximum Concurrent Jobs exceeded on the FD or
+FD networking messed up (restart daemon).
+For help, please see: http://www.bacula.org/rel-manual/en/problems/Bacula_Frequently_Asked_Que.html
+fd ok
+client up
+=== first full
+run job=web1 level=Full yes
+Using Catalog "MyCatalog"
+Job queued. JobId=1
+28-Dec 18:19 backup.example.com-dir JobId 1: Start Backup JobId 1, Job=web1.2026-12-28_18.19.49_04
+28-Dec 18:19 backup.example.com-dir JobId 1: Connected to Storage "File1" at backup.example.com:9103 with TLS
+28-Dec 18:19 backup.example.com-dir JobId 1: Created new Volume="web1-0001", Pool="web1", MediaType="File1" in catalog.
+28-Dec 18:19 backup.example.com-dir JobId 1: Using Device "FileChgr1-Dev1" to write.
+28-Dec 18:19 backup.example.com-dir JobId 1: Connected to Client "web1-fd" at web1.example.com:9102 with TLS
+28-Dec 18:19 web1-fd JobId 1: Connected to Storage at backup.example.com:9103 with TLS
+28-Dec 18:19 web1-fd JobId 1: shell command: run ClientRunBeforeJob "/usr/local/sbin/db-dump.sh"
+28-Dec 18:19 backup.example.com-sd JobId 1: Labeled new Volume "web1-0001" on File device "FileChgr1-Dev1" (/srv/bacula).
+28-Dec 18:19 backup.example.com-sd JobId 1: Wrote label to prelabeled Volume "web1-0001" on File device "FileChgr1-Dev1" (/srv/bacula)
+28-Dec 18:19 backup.example.com-sd JobId 1: Elapsed time=00:00:01, Transfer rate=3.160 M Bytes/second
+28-Dec 18:19 backup.example.com-sd JobId 1: Sending spooled attrs to the Director. Despooling 52,664 bytes ...
+28-Dec 18:19 backup.example.com-dir JobId 1: Bacula backup.example.com-dir 15.0.3 (25Mar25):
+  Build OS:               x86_64-pc-linux-gnu debian trixie/sid
+  JobId:                  1
+  Job:                    web1.2026-12-28_18.19.49_04
+  Backup Level:           Full
+  Client:                 "web1-fd" 15.0.3 (25Mar25) x86_64-pc-linux-gnu,debian,trixie/sid
+  FileSet:                "web1-files" 2026-12-28 18:19:33
+  Pool:                   "web1" (From Job resource)
+  Catalog:                "MyCatalog" (From Client resource)
+  Storage:                "File1" (From Job resource)
+  Scheduled time:         28-Dec-2026 18:19:49
+  Start time:             28-Dec-2026 18:19:52
+  End time:               28-Dec-2026 18:19:52
+  Elapsed time:           1 sec
+  Priority:               10
+  FD Files Written:       267
+  SD Files Written:       267
+  FD Bytes Written:       3,130,298 (3.130 MB)
+  SD Bytes Written:       3,160,336 (3.160 MB)
+  Rate:                   3130.3 KB/s
+  Software Compression:   2.4% 1.0:1
+  Comm Line Compression:  None
+  Snapshot/VSS:           no
+  Encryption:             no
+  Accurate:               yes
+  Volume name(s):         web1-0001
+  Volume Session Id:      1
+  Volume Session Time:    1798481970
+  Last Volume Bytes:      3,170,455 (3.170 MB)
+  Non-fatal FD errors:    0
+  SD Errors:              0
+  FD termination status:  OK
+  SD termination status:  OK
+  Termination:            Backup OK
+
+28-Dec 18:19 backup.example.com-dir JobId 1: Begin pruning Jobs older than 6 months .
+28-Dec 18:19 backup.example.com-dir JobId 1: No Jobs found to prune.
+28-Dec 18:19 backup.example.com-dir JobId 1: Begin pruning Files.
+28-Dec 18:19 backup.example.com-dir JobId 1: No Files found to prune.
+28-Dec 18:19 backup.example.com-dir JobId 1: End auto prune.
+
+  FD Files Written:       267
+  SD Files Written:       267
+  Termination:            Backup OK
+  FD Files Written:       9
+  SD Files Written:       9
+  Termination:            Backup OK
+/var/www/site/old/archive/تقرير 2019.txt | mtime 2019-03-01 00:00:00.000000000 +0000 | ctime 2026-12-28 18:19:30.680466278 +0000
+28-Dec 18:20 backup.example.com-dir JobId 4: Connected to Storage "File1" at backup.example.com:9103 with TLS
+28-Dec 18:20 backup.example.com-dir JobId 4: Connected to Client "web1-fd" at web1.example.com:9102 with TLS
+28-Dec 18:20 web1-fd JobId 4: Connected to Storage at backup.example.com:9103 with TLS
+28-Dec 18:20 backup.example.com-dir JobId 4: Sending Accurate information to the FD.
+  Backup Level:           Incremental, since=2026-12-28 18:19:52
+  FD Files Written:       10
+  SD Files Written:       10
+  SD Bytes Written:       2,000 (2.000 KB)
+  Encryption:             no
+  Accurate:               yes
+  Non-fatal FD errors:    0
+  SD Errors:              0
+  Termination:            Backup OK
+  Backup Level:           Incremental, since=2026-12-28 18:19:55
+  FD Files Written:       7
+  SD Files Written:       7
+  SD Bytes Written:       1,666 (1.666 KB)
+  Non-fatal FD errors:    0
+  SD Errors:              0
+  Termination:            Backup OK
+list jobs
+Automatically selected Catalog: MyCatalog
+Using Catalog "MyCatalog"
++-------+------------+---------------------+------+-------+----------+----------+-----------+
+| JobId | Name       | StartTime           | Type | Level | JobFiles | JobBytes | JobStatus |
++-------+------------+---------------------+------+-------+----------+----------+-----------+
+| 1     | web1       | 2026-12-28 18:19:52 | B    | F     | 267      | 3130298  | T         |
+| 2     | web1-noacc | 2026-12-28 18:19:55 | B    | F     | 267      | 3130298  | T         |
+| 3     | plain      | 2026-12-28 18:19:58 | B    | F     | 9        | 3000068  | T         |
+| 4     | web1       | 2026-12-28 18:20:06 | B    | I     | 10       | 967      | T         |
+| 5     | web1-noacc | 2026-12-28 18:20:09 | B    | I     | 7        | 943      | T         |
++-------+------------+---------------------+------+-------+----------+----------+-----------+
+=== web1 jobs 1,4
+  Files Restored:         268
+  FD Errors:              0
+  Termination:            Restore OK
+web1: same content
+web1: same modes, owners, dates
+=== web1-noacc jobs 2,5
+  Files Restored:         269
+  FD Errors:              0
+  Termination:            Restore OK
+Only in /var/www/site/old/archive: تقرير 2019.txt
+Only in /restore/web1-noacc/var/www/site/uploads: before.txt
+Only in /restore/web1-noacc/var/www/site/uploads: deleted.txt
+6d5
+< ./site/old/archive/تقرير 2019.txt 644 root:root 2019-03-01
+7a7,8
+> ./site/uploads/before.txt 640 www-data:www-data 2026-12-28
+> ./site/uploads/deleted.txt 644 www-data:www-data 2026-12-28
+=== restore current, no job numbers
+28-Dec 18:20 web1-fd JobId 8: Connected to Storage at backup.example.com:9103 with TLS
+28-Dec 18:20 backup.example.com-sd JobId 8: Ready to read from volume "web1-0001" on File device "FileChgr1-Dev2" (/srv/bacula).
+28-Dec 18:20 backup.example.com-sd JobId 8: Forward spacing Volume "web1-0001" to addr=3170455
+28-Dec 18:20 backup.example.com-sd JobId 8: End of Volume "web1-0001" at addr=6345481 on device "FileChgr1-Dev2" (/srv/bacula).
+28-Dec 18:20 backup.example.com-sd JobId 8: Elapsed time=00:00:01, Transfer rate=3.160 M Bytes/second
+28-Dec 18:20 backup.example.com-dir JobId 8: Bacula backup.example.com-dir 15.0.3 (25Mar25):
+  Build OS:               x86_64-pc-linux-gnu debian trixie/sid
+  JobId:                  8
+  Job:                    RestoreFiles.2026-12-28_18.20.18_19
+  Restore Client:         "web1-fd" 15.0.3 (25Mar25) x86_64-pc-linux-gnu,debian,trixie/sid
+  Where:                  /restore/cur
+  Replace:                Always
+  Start time:             28-Dec-2026 18:20:20
+  End time:               28-Dec-2026 18:20:20
+  Elapsed time:           1 sec
+  Files Expected:         268
+  Files Restored:         268
+  Bytes Restored:         3,236,679 (3.236 MB)
+  Rate:                   3236.7 KB/s
+  FD Errors:              0
+  FD termination status:  OK
+  SD termination status:  OK
+  Termination:            Restore OK
+
+28-Dec 18:20 backup.example.com-dir JobId 8: Begin pruning Jobs older than 6 months .
+28-Dec 18:20 backup.example.com-dir JobId 8: No Jobs found to prune.
+28-Dec 18:20 backup.example.com-dir JobId 8: Begin pruning Files.
+28-Dec 18:20 backup.example.com-dir JobId 8: No Files found to prune.
+28-Dec 18:20 backup.example.com-dir JobId 8: End auto prune.
+
+=== one arabic file
+  Job:                    RestoreFiles.2026-12-28_18.20.22_21
+  Restore Client:         "web1-fd" 15.0.3 (25Mar25) x86_64-pc-linux-gnu,debian,trixie/sid
+  Where:                  /
+  Replace:                Always
+  Start time:             28-Dec-2026 18:20:24
+  End time:               28-Dec-2026 18:20:24
+  Elapsed time:           1 sec
+  Files Expected:         1
+  Files Restored:         1
+  Bytes Restored:         22 (22 B)
+  Rate:                   0.0 KB/s
+  FD Errors:              0
+  FD termination status:  OK
+  SD termination status:  OK
+  Termination:            Restore OK
+
+28-Dec 18:20 backup.example.com-dir JobId 9: Begin pruning Jobs older than 6 months .
+28-Dec 18:20 backup.example.com-dir JobId 9: No Jobs found to prune.
+28-Dec 18:20 backup.example.com-dir JobId 9: Begin pruning Files.
+28-Dec 18:20 backup.example.com-dir JobId 9: No Files found to prune.
+28-Dec 18:20 backup.example.com-dir JobId 9: End auto prune.
+
+فاتورة رقم 7
+=== database
+total 4
+-rw------- 1 root root 2296 Dec 28 18:20 shop.sql
+id	name
+1	قميص أزرق
+2	حذاء
+=== volumes
+total 9136
+-rw-r----- 1 bacula tape 3004506 Dec 28 18:19 plain-0002
+-rw-r----- 1 bacula tape 6345481 Dec 28 18:20 web1-0001
+list volumes pool=web1
+Automatically selected Catalog: MyCatalog
+Using Catalog "MyCatalog"
++---------+------------+-----------+---------+----------+----------+--------------+---------+------+-----------+-----------+---------+----------+---------------------+-----------+
+| MediaId | VolumeName | VolStatus | Enabled | VolBytes | VolFiles | VolRetention | Recycle | Slot | InChanger | MediaType | VolType | VolParts | LastWritten         | ExpiresIn |
++---------+------------+-----------+---------+----------+----------+--------------+---------+------+-----------+-----------+---------+----------+---------------------+-----------+
+| 1       | web1-0001  | Append    | 1       | 6345481  | 0        | 7776000      | 1       | 0    | 0         | File1     | 1       | 0        | 2026-12-28 18:20:10 | 7775985   |
++---------+------------+-----------+---------+----------+----------+--------------+---------+------+-----------+-----------+---------+----------+---------------------+-----------+
+=== before script fails
+run job=web1 level=Incremental yes
+Using Catalog "MyCatalog"
+Job queued. JobId=10
+28-Dec 18:20 backup.example.com-dir JobId 10: Start Backup JobId 10, Job=web1.2026-12-28_18.20.26_24
+28-Dec 18:20 backup.example.com-dir JobId 10: Connected to Storage "File1" at backup.example.com:9103 with TLS
+28-Dec 18:20 backup.example.com-dir JobId 10: Using Device "FileChgr1-Dev2" to write.
+28-Dec 18:20 backup.example.com-dir JobId 10: Connected to Client "web1-fd" at web1.example.com:9102 with TLS
+28-Dec 18:20 web1-fd JobId 10: Connected to Storage at backup.example.com:9103 with TLS
+28-Dec 18:20 web1-fd JobId 10: shell command: run ClientRunBeforeJob "/usr/local/sbin/db-dump.sh"
+28-Dec 18:20 web1-fd JobId 10: Error: Runscript: ClientRunBeforeJob returned non-zero status=200. ERR=Permission denied
+28-Dec 18:20 backup.example.com-dir JobId 10: Fatal error: [DE0031] Bad response to ClientRunBeforeJob command: wanted 2000 OK RunBefore
+, got 2905 Bad RunBeforeJob command.
+=== catalog job
+  FD Files Written:       1
+  SD Files Written:       1
+  Volume name(s):         Vol-0003
+  Non-fatal FD errors:    0
+  SD Errors:              0
+  Termination:            Backup OK
+=== encryption
+cat: web1-fd.key: No such file or directory
+cat: web1-fd.cert: No such file or directory
+cat: master.key: No such file or directory
+cat: master.cert: No such file or directory
+web1-fd: message.c:1839-0 openssl.c:108 Unable to read certificate from file: ERR=error:0480006C:PEM routines::no start line
+web1-fd: Fatal Error at filed.c:506 because:
+Failed to load public certificate for File daemon "web1-fd" in bacula-fd.conf.
+28-Dec 18:20 web1-fd: Fatal Error at filed.c:506 because:
+Failed to load public certificate for File daemon "web1-fd" in bacula-fd.conf.
+web1-fd: message.c:1839-0 openssl.c:108 Unable to read private key from file: ERR=error:1E08010C:DECODER routines::unsupported
+web1-fd: Fatal Error at filed.c:512 because:
+Failed to load private key for File daemon "web1-fd" in bacula-fd.conf.
+28-Dec 18:20 web1-fd: Fatal Error at filed.c:512 because:
+Failed to load private key for File daemon "web1-fd" in bacula-fd.conf.
+web1-fd: message.c:1839-0 openssl.c:108 Unable to open certificate file: ERR=error:80000002:system library::No such file or directory
+web1-fd: message.c:1839-0 openssl.c:108 Unable to open certificate file: ERR=error:10000080:BIO routines::no such file
+web1-fd: Fatal Error at filed.c:589 because:
+Failed to load master key certificate from file /etc/bacula/master.cert for File daemon "web1-fd" in bacula-fd.conf.
+28-Dec 18:20 web1-fd: Fatal Error at filed.c:589 because:
+Failed to load master key certificate from file /etc/bacula/master.cert for File daemon "web1-fd" in bacula-fd.conf.
+web1-fd: ERROR in filed.c:229 Please correct configuration file: bacula-fd.conf
+28-Dec 18:20 web1-fd: ERROR in filed.c:229 Please correct configuration file: bacula-fd.conf
+web1-fd: smartall.c:418-0 Orphaned buffer: web1-fd 24 bytes at 55c225ad1518 from crypto.c:363
+client up
+Vol-0003
+plain-0002
+web1-0001
+plain-0002 content 1 name 2
+grep: enc-*: No such file or directory
+grep: enc-*: No such file or directory
+enc-* content  name 
+-- on its own machine
+cat: /restore/enc/var/www/site/index.html: No such file or directory
+-- on another machine, no key
+restore client=web1-fd restoreclient=backup.example.com-fd where=/restore/enc1 jobid=12 all done yes
+Using Catalog "MyCatalog"
+
+Building directory tree for JobId(s) 12 ...  No files found to read. No bootstrap file written.
+No files selected to be restored.
+ls: cannot access '/restore/enc1/var/www/site': No such file or directory
+head: cannot open '/restore/enc1/var/www/site/index.html' for reading: No such file or directory
+0000000
+-- on another machine, master key
+backup.example.com-fd: message.c:1839-0 openssl.c:108 Unable to read certificate from file: ERR=error:0480006C:PEM routines::no start line
+backup.example.com-fd: Fatal Error at filed.c:506 because:
+Failed to load public certificate for File daemon "backup.example.com-fd" in /etc/bacula/bacula-fd.conf.
+28-Dec 18:23 backup.example.com-fd: Fatal Error at filed.c:506 because:
+Failed to load public certificate for File daemon "backup.example.com-fd" in /etc/bacula/bacula-fd.conf.
+backup.example.com-fd: message.c:1839-0 openssl.c:108 Unable to read private key from file: ERR=error:1E08010C:DECODER routines::unsupported
+backup.example.com-fd: Fatal Error at filed.c:512 because:
+Failed to load private key for File daemon "backup.example.com-fd" in /etc/bacula/bacula-fd.conf.
+28-Dec 18:23 backup.example.com-fd: Fatal Error at filed.c:512 because:
+Failed to load private key for File daemon "backup.example.com-fd" in /etc/bacula/bacula-fd.conf.
+backup.example.com-fd: ERROR in filed.c:229 Please correct configuration file: /etc/bacula/bacula-fd.conf
+28-Dec 18:23 backup.example.com-fd: ERROR in filed.c:229 Please correct configuration file: /etc/bacula/bacula-fd.conf
+fd up
+cat: /restore/enc2/var/www/site/index.html: No such file or directory
+=== pool full
+backup.example.com-dir Version: 15.0.3 (25 March 2025) x86_64-pc-linux-gnu debian trixie/sid
+Daemon started 28-Dec-26 18:19, conf reloaded 28-Dec-2026 18:19:33
+ Jobs: run=12, running=2 max=20 mode=0,0
+ Crypto: fips=N/A crypto=OpenSSL 3.5.0 8 Apr 2025
+ Heap: heap=1,052,672 smbytes=611,333 max_bytes=1,803,674 bufs=668 max_bufs=743
+ Res: njobs=8 nclients=2 nstores=2 npools=7 ncats=1 nfsets=4 nscheds=3
+
+Scheduled Jobs (3/50):
+Level          Type     Pri  Scheduled          Job Name           Volume
+===================================================================================
+Incremental    Backup    10  28-Dec-26 23:05    BackupClient1      Vol-0003
+Full           Backup    11  28-Dec-26 23:10    BackupCatalog      Vol-0003
+Incremental    Backup    10  29-Dec-26 02:05    web1               web1-0001
+====
+
+Running Jobs:
+Console connected using TLS at 28-Dec-26 18:23
+Console connected using TLS at 28-Dec-26 18:24
+ JobId  Type Level     Files     Bytes  Name              Status
+======================================================================
+    13  Back Full          0         0  tiny              is waiting on Client web1-fd
+    14  Back Full          0         0  tiny              is waiting on max Client jobs
+====
+
+Terminated Jobs:
+ JobId  Level     Files      Bytes   Status   Finished        Name 
+====================================================================
+     3  Full           9    3.000 M  OK       28-Dec-26 18:19 plain
+     4  Incr          10       967   OK       28-Dec-26 18:20 web1
+     5  Incr           7       943   OK       28-Dec-26 18:20 web1-noacc
+     6  Restore      268    3.236 M  OK       28-Dec-26 18:20 RestoreFiles
+     7  Restore      269    3.236 M  OK       28-Dec-26 18:20 RestoreFiles
+     8  Restore      268    3.236 M  OK       28-Dec-26 18:20 RestoreFiles
+     9  Restore        1        22   OK       28-Dec-26 18:20 RestoreFiles
+    10  Incr           0         0   Error    28-Dec-26 18:20 web1
+    11  Full           1    142.5 K  OK       28-Dec-26 18:20 BackupCatalog
+    12  Full           0         0   Error    28-Dec-26 18:23 enc
+
+====
+cancel all yes
+=== no catalogue
+-rw-r----- 1 bacula bacula 180 Dec 28 18:20 /var/lib/bacula/BackupCatalog.bsr
+-rw-r----- 1 bacula bacula   0 Dec 28 18:21 /var/lib/bacula/backup.example.com-dir.restore.5.bsr
+-rw-r----- 1 bacula bacula   0 Dec 28 18:22 /var/lib/bacula/backup.example.com-dir.restore.6.bsr
+-rw-r----- 1 bacula bacula   0 Dec 28 18:23 /var/lib/bacula/backup.example.com-dir.restore.7.bsr
+-rw-r----- 1 bacula bacula 385 Dec 28 18:20 /var/lib/bacula/web1.bsr
+Volume="web1-0001"
+VolSessionId=1
+VolSessionTime=1798481970
+Volume="web1-0001"
+VolSessionId=4
+VolSessionTime=1798481970
+bextract JobId 0: -rw-r--r--   1 root     root                     16 2019-03-01 00:00:00  /restore/nocat/var/www/site/old/archive/تقرير 2019.txt
+bextract JobId 0: drwxr-xr-x   2 root     root                   4096 2026-12-28 18:19:30  *none*
+bextract JobId 0: drwxr-xr-x   3 www-data www-data               4096 2026-12-28 18:20:02  *none*
+bextract JobId 0: -rw-------   1 root     root                   2296 2026-12-28 18:20:06  /restore/nocat/var/backups/db/shop.sql
+bextract JobId 0: drwx------   2 root     root                   4096 2026-12-28 18:20:06  *none*
+28-Dec 18:25 bextract JobId 0: /var/www/site/uploads/deleted.txt was deleted.
+28-Dec 18:25 bextract JobId 0: /var/www/site/uploads/before.txt was deleted.
+275 files restored.
+/restore/nocat/var/www
+/restore/nocat/var/www/site
+/restore/nocat/var/www/site/index.html
+/restore/nocat/var/www/site/uploads
+/restore/nocat/var/www/site/uploads/photo.jpg
+/restore/nocat/var/www/site/uploads/deleted.txt
+/restore/nocat/var/www/site/uploads/link.html
+/restore/nocat/var/www/site/uploads/بعد التغيير.txt
+/restore/nocat/var/www/site/uploads/فاتورة يناير.txt
+/restore/nocat/var/www/site/uploads/before.txt
+/restore/nocat/var/www/site/old
+/restore/nocat/var/www/site/old/archive
+v2 index
