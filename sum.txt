@@ -1,0 +1,52 @@
+14.5-RELEASE
++ mkdir -p /usr/local/etc/periodic/daily
++ cd /usr/local/etc/periodic/daily
++ fetch https://arabyhost.com/freebsd/495.domains
+495.domains                                           6255  B   54 MBps    00s
++ sha256 -c 0ec8ca2774500f39f2d7c6115fd23d899d64e2337b9ff09f979b537f77a4d32c 495.domains
+SHA256 (495.domains) = 0ec8ca2774500f39f2d7c6115fd23d899d64e2337b9ff09f979b537f77a4d32c
++ echo 'code 0'
+code 0
++ sha256 -c 1ec8ca2774500f39f2d7c6115fd23d899d64e2337b9ff09f979b537f77a4d32c 495.domains
+SHA256 (495.domains) = 0ec8ca2774500f39f2d7c6115fd23d899d64e2337b9ff09f979b537f77a4d32c [ Failed ]
++ echo 'code 2'
+code 2
++ chmod 755 495.domains
++ cat
++ /usr/local/etc/periodic/daily/495.domains now
+
+Domains and certificates that end soon:
+  none
++ echo 'code 0'
+code 0
++ /usr/local/etc/periodic/daily/495.domains
+
+Domains and certificates that end soon:
+  none
++ echo 'code 0'
+code 0
++ grep -n root /etc/mail/aliases
++ head -5
+15:# Pretty much everything else in this file points to "root", so
+16:# you would do well in either reading root's mailbox or forwarding
+17:# root's email from here.
+19:# root:	me@my.domain
+23:postmaster: root
++ ls -l /etc/aliases /etc/dma /etc/periodic.conf
+lrwxr-xr-x  1 root wheel  12 Sep  4 13:49 /etc/aliases -> mail/aliases
+-rw-r--r--  1 root wheel 159 Dec 28 11:45 /etc/periodic.conf
+
+/etc/dma:
+total 8
+-rw-r-----  1 root mail  186 Sep  4 13:49 auth.conf
+-rw-r-----  1 root mail 2150 Sep  4 13:49 dma.conf
++ which newaliases
+/usr/bin/newaliases
++ newaliases
++ echo 'newaliases 0'
+newaliases 0
++ grep daily /etc/crontab
+# Perform daily/weekly/monthly maintenance.
+1	3	*	*	*	root	periodic daily
++ wc -l 495.domains
+     146 495.domains
