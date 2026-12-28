@@ -1,0 +1,107 @@
+/*------------------------------------------------------------------------
+The language of .htaccess files (Apache httpd 2.4), for Coco/R (TypeScript).
+
+The file is read line by line, so the end of a line is a token like any
+other. Lines that end in a backslash were joined before (see Check.ts).
+The parser only says what is written where. What the server thinks of it is
+in Lint.ts, which gets one call for each directive and section.
+
+(c) 2026 ArabyHost, https://arabyhost.com - MIT licence
+------------------------------------------------------------------------*/
+import {Lint, Arg} from "./Lint";
+
+COMPILER Htaccess
+
+    public lint: Lint;
+
+    private Name(): string {              // <IfModule -> IfModule, </IfModule -> IfModule
+        return this.t.val.replace(/^<\/?/, "");
+    }
+
+    private ClosesThis(): boolean {
+        return this.lint.Closes(this.la.val.slice(2));
+    }
+
+    // The section goes on until its own closing tag, or that of a section around
+    // it: then this one was never closed. A closing tag of neither is just a line.
+    private GoesOn(): boolean {
+        if (this.la.kind == Parser._EOF) return false;
+        return this.la.kind != Parser._sectionEnd || !this.lint.IsOpen(this.la.val.slice(2));
+    }
+
+/*----------------------------------------------------------------------*/
+CHARACTERS
+    lf      = '\n'.
+    blank   = ' ' + '\t' + '\r' + '\f' + '\v'.
+    any     = ANY - lf.
+    letter  = 'a'..'z' + 'A'..'Z'.
+    digit   = '0'..'9'.
+    name    = letter + digit + '_' + '~'.
+    plain   = any - blank.
+    first   = plain - '"' - '\'' - '<' - '#'.
+    inside2 = any - '"' - '\\'.
+    inside1 = any - '\'' - '\\'.
+    less    = plain - letter - '/'.
+
+TOKENS
+    eol        = lf.
+    word       = first { plain }.
+    string2    = '"' { inside2 | '\\' any } '"'.
+    string1    = '\'' { inside1 | '\\' any } '\''.
+    open2      = '"' { inside2 | '\\' any }.             /* the closing quote is missing */
+    open1      = '\'' { inside1 | '\\' any }.
+    section    = '<' letter { name }.
+    sectionEnd = '<' '/' letter { name }.
+    lessThan   = '<' less { plain }.                     /* RewriteCond %{TIME_HOUR} <12 */
+    comment    = '#' { any }.
+
+IGNORE '\t' + '\r' + '\f' + '\v'
+
+/*----------------------------------------------------------------------*/
+PRODUCTIONS
+
+Htaccess = { Line }                 (. this.lint.End(); .)
+.
+
+Line                                (. let rest: Arg[]; .)
+=   eol
+|   comment eol
+|   Directive eol
+|   Section
+|   sectionEnd                      (. this.lint.Stray(this.t, this.Name()); .)
+    Arguments<out rest> eol
+.
+
+Directive                           (. let args: Arg[]; .)
+=   ( word | string2 | string1 | open2 | open1 | lessThan )
+                                    (. const t = this.t; .)
+    Arguments<out args>             (. this.lint.Directive(t, args); .)
+.
+
+Section                             (. let args: Arg[]; .)
+=   section                         (. const t = this.t, name = this.Name(); .)
+    Arguments<out args>             (. this.lint.Open(t, name, args); .)
+    eol
+    { IF (this.GoesOn()) Line }
+    (   IF (this.ClosesThis())
+        sectionEnd                  (. const end = this.t; .)
+        Arguments<out args>         (. this.lint.Close(end, args); .)
+        eol
+    |                               (. this.lint.Unclosed(); .)
+    ).
+
+Arguments<out Arg[] args>           (. args = []; let arg: Arg; .)
+=   { Argument<out arg>             (. args.push(arg); .)
+    }.
+
+Argument<out Arg arg>               (. arg = new Arg("word", "", this.la); .)
+=   word                            (. arg = new Arg("word", this.t.val, this.t); .)
+|   string2                         (. arg = new Arg("quoted", this.t.val.slice(1, -1).replace(/\\(["\\])/g, "$1"), this.t); .)
+|   string1                         (. arg = new Arg("quoted", this.t.val.slice(1, -1).replace(/\\(['\\])/g, "$1"), this.t); .)
+|   ( open2 | open1 )               (. arg = new Arg("open", this.t.val.slice(1), this.t); .)
+|   ( lessThan | section | sectionEnd )
+                                    (. arg = new Arg("word", this.t.val, this.t); .)
+|   comment                         (. arg = new Arg("comment", this.t.val, this.t); .)
+.
+
+END Htaccess.

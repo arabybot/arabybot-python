@@ -1,0 +1,86 @@
+/*------------------------------------------------------------------------
+Apache's expressions, as in <If "%{HTTP_HOST} == 'example.com'">
+https://httpd.apache.org/docs/2.4/expr.html
+
+(c) 2026 ArabyHost, https://arabyhost.com - MIT licence
+------------------------------------------------------------------------*/
+COMPILER Expression
+
+    // what the page shows: the variables and functions an expression looks at
+    public variables: string[] = [];
+    public functions: string[] = [];
+
+/*----------------------------------------------------------------------*/
+CHARACTERS
+    letter  = 'a'..'z' + 'A'..'Z'.
+    digit   = '0'..'9'.
+    noBrace = ANY - '}' - '\n'.
+    in2     = ANY - '"' - '\\' - '\n'.
+    in1     = ANY - '\'' - '\\' - '\n'.
+    inSlash = ANY - '/' - '\\' - '\n'.
+    inHash  = ANY - '#' - '\\' - '\n'.
+    inBar   = ANY - '|' - '\\' - '\n'.
+    inBang  = ANY - '!' - '\\' - '\n'.
+    inAt    = ANY - '@' - '\\' - '\n'.
+    inComma = ANY - ',' - '\\' - '\n'.
+    escaped = ANY - '\n'.
+
+TOKENS
+    variable = '%' '{' noBrace { noBrace } '}'.
+    backref  = '$' digit.
+    number   = digit { digit }.
+    string2  = '"' { in2 | '\\' escaped } '"'.
+    string1  = '\'' { in1 | '\\' escaped } '\''.
+    regex    = '/' { inSlash | '\\' escaped } '/' { letter }
+             | 'm' '/' { inSlash | '\\' escaped } '/' { letter }
+             | 'm' '#' { inHash | '\\' escaped } '#' { letter }
+             | 'm' '|' { inBar | '\\' escaped } '|' { letter }
+             | 'm' '!' { inBang | '\\' escaped } '!' { letter }
+             | 'm' '@' { inAt | '\\' escaped } '@' { letter }
+             | 'm' ',' { inComma | '\\' escaped } ',' { letter }.
+    test     = '-' letter.                                /* -f, -d, -n, -z ... */
+    operator = '-' letter ( letter | digit | '_' ) { letter | digit | '_' }.  /* -eq, -ipmatch ... */
+    name     = letter { letter | digit | '_' }.
+
+IGNORE '\t' + '\r'
+
+/*----------------------------------------------------------------------*/
+PRODUCTIONS
+
+Expression = And { "||" And }.
+
+And = Not { "&&" Not }.
+
+Not = { '!' } Primary.
+
+Primary
+=   "true" | "false"
+|   '(' Expression ')'
+|   test Word
+|   Word Comparison
+.
+
+Comparison
+=   ( "==" | '=' | "!=" | '<' | "<=" | '>' | ">=" ) Word
+|   ( "eq" | "ne" | "lt" | "le" | "gt" | "ge" ) Word
+|   operator Word
+|   ( "=~" | "!~" ) regex
+|   "in" ( '{' Word { ',' Word } '}' | Function )
+.
+
+/* "a" . %{REMOTE_ADDR} */
+Word = Part { '.' Part }.
+
+Part
+=   number
+|   string2 | string1
+|   variable                        (. this.variables.push(this.t.val.slice(2, -1)); .)
+|   backref
+|   Function
+.
+
+Function
+=   name                            (. this.functions.push(this.t.val); .)
+    '(' Word { ',' Word } ')'.
+
+END Expression.
