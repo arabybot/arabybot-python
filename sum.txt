@@ -1,0 +1,44 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+NO Llama 3.2 unsloth/Llama-3.2-1B 'tokenizers.Tokenizer' object has no attribute 'get_vocab_size'
+NO Gemma 3 unsloth/gemma-3-1b-it 'tokenizers.Tokenizer' object has no attribute 'get_vocab_size'
+NO Qwen3 Qwen/Qwen3-8B 'tokenizers.Tokenizer' object has no attribute 'get_vocab_size'
+NO DeepSeek V3 deepseek-ai/DeepSeek-V3 'tokenizers.Tokenizer' object has no attribute 'get_vocab_size'
+NO Mistral Nemo unsloth/Mistral-Nemo-Instruct-2407 'tokenizers.Tokenizer' object has no attribute 'get_vocab_size'
+NO gpt-oss openai/gpt-oss-20b 'tokenizers.Tokenizer' object has no attribute 'get_vocab_size'
+NO Phi-4 microsoft/phi-4 'tokenizers.Tokenizer' object has no attribute 'get_vocab_size'
+NO Falcon3 tiiuae/Falcon3-7B-Base 'tokenizers.Tokenizer' object has no attribute 'get_vocab_size'
+NO ALLaM ALLaM-AI/ALLaM-7B-Instruct-preview 404 Client Error. (Request ID: Root=1-6b31e227-2008f5365749d93279c2d756;2488626b-d009-4817-9186-1c7a8f37d8af)
+
+NO Jais 2 inceptionai/Jais-2-8B-Chat 401 Client Error. (Request ID: Root=1-6b31e227-55bde572718651c10a970ffe;3a91fd59-fced-425e-9512-67ac47372962)
+
+NO Aya Expanse CohereLabs/aya-expanse-8b 401 Client Error. (Request ID: Root=1-6b31e227-48a179a65e462e1f28962a64;9c077b72-4995-4ade-b12a-21b630340d69)
+
+NO Falcon-H1 tiiuae/Falcon-H1-1.5B-Base 'tokenizers.Tokenizer' object has no attribute 'get_vocab_size'
+NO Kimi K2 moonshotai/Kimi-K2-Instruct 404 Client Error. (Request ID: Root=1-6b31e227-398d9675658f22922fc23bf3;b6dd616b-818b-4af4-ba56-b81cae3f5923)
+
+NO XLM-R FacebookAI/xlm-roberta-base 'tokenizers.Tokenizer' object has no attribute 'get_vocab_size'
+NO mBERT google-bert/bert-base-multilingual-cased 'tokenizers.Tokenizer' object has no attribute 'get_vocab_size'
+NO AraBERT aubmindlab/bert-base-arabertv02 'tokenizers.Tokenizer' object has no attribute 'get_vocab_size'
+== UDHR
+no arb HTTP Error 404: Not Found
+no eng HTTP Error 404: Not Found
+no fra HTTP Error 404: Not Found
+no spa HTTP Error 404: Not Found
+no deu HTTP Error 404: Not Found
+no tur HTTP Error 404: Not Found
+no rus HTTP Error 404: Not Found
+no cmn_hans HTTP Error 404: Not Found
+no hin HTTP Error 404: Not Found
+no urd HTTP Error 404: Not Found
+no pes_1 HTTP Error 404: Not Found
+no heb HTTP Error 404: Not Found
+no swh HTTP Error 404: Not Found
+no ind HTTP Error 404: Not Found
+no jpn HTTP Error 404: Not Found
+no kor HTTP Error 404: Not Found
+lang chars words bytes gpt2 cl100k_base o200k_base Llama3.2 Gemma3 Qwen3 DeepSeekV3 MistralNemo gpt-oss Phi-4 Falcon3 Falcon-H1 XLM-R mBERT AraBERT
+Traceback (most recent call last):
+  File "/home/runner/work/arabybot-python/arabybot-python/m.py", line 23, in <module>
+    e=res['eng']; print('ratio to English');
+      ~~~^^^^^^^
+KeyError: 'eng'
