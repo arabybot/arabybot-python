@@ -1,0 +1,168 @@
+#!/bin/sh
+# FreeBSD's daily check on WhatsApp: a message when something on this server needs you, and silence when nothing does.
+# periodic(8) runs it every night from /usr/local/etc/periodic/daily. Try it by hand: /usr/local/etc/periodic/daily/990.whatsapp test
+# Copyright (c) 2026 ArabyBot (https://arabybot.com). MIT licence. Guide: https://arabybot.com/integrations/freebsd?lang=en
+
+if [ -r /etc/defaults/periodic.conf ]; then
+    . /etc/defaults/periodic.conf
+    source_periodic_confs
+fi
+
+: "${daily_whatsapp_enable:=NO}"
+: "${daily_whatsapp_to:=}"                                       # phones with their country code
+: "${daily_whatsapp_template:=server_alert}"
+: "${daily_whatsapp_language:=en}"                               # en, ar or fr
+: "${daily_whatsapp_from:=}"
+: "${daily_whatsapp_name:=$(hostname -s)}"
+: "${daily_whatsapp_full:=90}"                                   # a file system is full from this percentage on
+: "${daily_whatsapp_checks:=packages base restart zfs disks}"
+: "${daily_whatsapp_again:=7}"                                   # days before the same finding is told again
+: "${daily_whatsapp_keyfile:=/usr/local/etc/arabybot.key}"
+: "${daily_whatsapp_state:=/var/db/whatsapp-periodic}"
+: "${daily_whatsapp_api:=https://app.arabybot.com/api/v1}"
+
+PATH=/sbin:/bin:/usr/sbin:/usr/bin:/usr/local/sbin:/usr/local/bin
+export PATH
+umask 077
+
+# say <word> [value]...: the sentences, in the language of the template
+say() {
+    word=$1; shift
+    case "$daily_whatsapp_language:$word" in
+        ar*:title) f='%s: يحتاج السيرفر إلى مراجعة' ;;
+        ar*:packages) f='حزم فيها ثغرات معروفة (%s): %s' ;;
+        ar*:base) f='تصحيح أمني ينتظر النظام نفسه: %s' ;;
+        ar*:restart) f='نواة أحدث مثبتة (%s) وتعمل بعد إعادة التشغيل' ;;
+        ar*:zfs) f='مشكلة في أقراص ZFS: %s' ;;
+        ar*:disks) f='مساحة شبه ممتلئة: %s' ;;
+        ar*:test) f='تجربة. لم يحدث شيء.' ;;
+        fr*:title) f='%s : le serveur a besoin de vous' ;;
+        fr*:packages) f='paquets avec des failles connues (%s) : %s' ;;
+        fr*:base) f='un correctif de sécurité attend le système : %s' ;;
+        fr*:restart) f='un noyau plus récent (%s) attend un redémarrage' ;;
+        fr*:zfs) f='problème ZFS : %s' ;;
+        fr*:disks) f='espace presque plein : %s' ;;
+        fr*:test) f='un essai. Il ne s’est rien passé.' ;;
+        *:title) f='%s: the server needs you' ;;
+        *:packages) f='packages with known holes (%s): %s' ;;
+        *:base) f='a security fix waits for the system itself: %s' ;;
+        *:restart) f='a newer kernel (%s) waits for a restart' ;;
+        *:zfs) f='ZFS problem: %s' ;;
+        *:disks) f='nearly full: %s' ;;
+        *:test) f='a test. Nothing happened.' ;;
+    esac
+    # shellcheck disable=SC2059
+    printf "$f" "$@"
+}
+
+# the first eight lines of the input in one, and how many more there are
+row() { awk 'NF { if (++n <= 8) t = t (n > 1 ? ", " : "") $0 } END { printf "%s", t; if (n > 8) printf " +%d", n - 8 }'; }
+
+# pkg's name for the base system: 15.0-RELEASE-p3 is FreeBSD-15.0_3 in the list of known holes
+base() { echo "$1" | sed -n 's/^\([0-9.]*\)-RELEASE-p\([0-9]*\)$/\1_\2/p; s/^\([0-9.]*\)-RELEASE$/\1/p'; }
+
+find_packages() {
+    command -v pkg > /dev/null && pkg -N > /dev/null 2>&1 || return 0
+    # pkg audit leaves with 1 when it found something, and with another number when it could not look
+    found=$(pkg audit -Fq 2> /dev/null)
+    [ -z "$found" ] || say packages "$(echo "$found" | sort -u | awk 'NF' | wc -l | tr -d ' ')" "$(echo "$found" | sort -u | row)"
+}
+find_base() {
+    command -v pkg > /dev/null && pkg -N > /dev/null 2>&1 || return 0
+    kernel=$(base "$(freebsd-version -k)"); user=$(base "$(freebsd-version -u)")
+    for name in ${kernel:+FreeBSD-kernel-$kernel} ${user:+FreeBSD-$user}; do
+        [ -z "$(pkg audit -q "$name" 2> /dev/null)" ] || { say base "$(freebsd-version -u)"; return; }
+    done
+}
+find_restart() {
+    installed=$(freebsd-version -k 2> /dev/null)
+    [ -z "$installed" ] || [ "$installed" = "$(uname -r)" ] || say restart "$installed"
+}
+find_zfs() {
+    command -v zpool > /dev/null && kldstat -q -m zfs || return 0
+    sick=$(zpool list -H -o name,health 2> /dev/null | awk '$2 != "ONLINE" { print $1 " " $2 }' | row)
+    [ -z "$sick" ] || say zfs "$sick"
+}
+find_disks() {
+    full=$(df -lP -t ufs,zfs,msdosfs 2> /dev/null | awk -v from="$daily_whatsapp_full" \
+        'NR > 1 { used = $5; sub("%", "", used); if (used + 0 >= from + 0) { m = $6; for (i = 7; i <= NF; i++) m = m " " $i; print m " " used "%" } }' | row)
+    [ -z "$full" ] || say disks "$full"
+}
+
+# a text as a JSON string
+json() { printf '%s' "$1" | tr '\n\t\r' '   ' | tr -d '\000-\037' | sed 's/\\/\\\\/g; s/"/\\"/g; s/   */ /g; s/^/"/; s/$/"/'; }
+
+# send <title> <details>: to every phone; 1 when somebody did not get it
+send() {
+    code=0
+    for phone in $(echo "$daily_whatsapp_to" | tr ',' ' '); do
+        phone=$(echo "$phone" | tr -cd '0-9')
+        shown=$(echo "$phone" | sed 's/^\(....\).*\(...\)$/\1...\2/')
+        body="{\"to\":\"$phone\",\"template\":$(json "$daily_whatsapp_template"),\"language\":$(json "$daily_whatsapp_language")"
+        [ -z "$daily_whatsapp_from" ] || body="$body,\"from\":\"$(echo "$daily_whatsapp_from" | tr -cd '0-9')\""
+        body="$body,\"variables\":[$(json "$1"),$(json "$2")]}"
+        # the key goes to curl through a pipe, so that ps never shows it
+        answer=$(printf 'header = "Authorization: Bearer %s"\n' "$(cat "$daily_whatsapp_keyfile")" | curl --config - --silent --show-error \
+            --max-time 30 --retry 4 --retry-connrefused --header 'Content-Type: application/json' --user-agent 'arabybot-freebsd/1.0.0' \
+            --data "$body" --write-out '\n%{http_code}' "$daily_whatsapp_api/messages/template" 2>&1)
+        case $answer in
+            *200 | *202) echo "WhatsApp: told $shown" ;;
+            *) echo "WhatsApp: $shown was not told: $(echo "$answer" | tr '\n' ' ' | cut -c1-300)"; code=1 ;;
+        esac
+    done
+    return $code
+}
+
+case "$daily_whatsapp_enable:$1" in
+    [Yy][Ee][Ss]:* | *:test) ;;
+    *) exit 0 ;;
+esac
+
+wrong=
+[ -n "$(echo "$daily_whatsapp_to" | tr -cd '0-9')" ] || wrong='daily_whatsapp_to in /etc/periodic.conf has no phone'
+command -v curl > /dev/null || wrong='curl is missing: pkg install curl'
+if [ ! -s "$daily_whatsapp_keyfile" ]; then
+    wrong="write your send key from ArabyBot into $daily_whatsapp_keyfile"
+elif [ -n "$(find "$daily_whatsapp_keyfile" -perm +044)" ]; then
+    wrong="other users can read your send key: chmod 600 $daily_whatsapp_keyfile"
+fi
+if [ -n "$wrong" ]; then
+    echo "WhatsApp: $wrong"
+    exit 2
+fi
+
+if [ "$1" = test ]; then
+    send "$(say title "$daily_whatsapp_name")" "$(say test)"
+    exit $?
+fi
+
+mkdir -p "$daily_whatsapp_state" || exit 2
+told="$daily_whatsapp_state/told"
+touch "$told"
+now=$(date +%s)
+details=
+: > "$told.new"
+for check in $daily_whatsapp_checks; do
+    case $check in packages | base | restart | zfs | disks) ;; *) echo "WhatsApp: there is no check called $check"; exit 2 ;; esac
+    text=$("find_$check")
+    [ -n "$text" ] || continue
+    # The percentage of a full disk moves every day; that alone is not news.
+    mark="$check $(echo "$text" | sed 's/[0-9]*%//g' | md5 -q)"
+    before=$(awk -v m="$mark" '$1 " " $2 == m { print $3 }' "$told")
+    if [ -n "$before" ] && [ $((now - before)) -lt $((daily_whatsapp_again * 86400 - 3600)) ]; then
+        echo "$mark $before" >> "$told.new"
+        continue
+    fi
+    echo "$mark $now" >> "$told.new"
+    details="$details${details:+. }$text"
+done
+if [ -n "$details" ]; then
+    if ! send "$(say title "$daily_whatsapp_name")" "$(echo "$details" | cut -c1-480)"; then
+        rm -f "$told.new" # the next night tries again
+        exit 3
+    fi
+    mv "$told.new" "$told"
+    exit 1
+fi
+mv "$told.new" "$told"
+exit 0
