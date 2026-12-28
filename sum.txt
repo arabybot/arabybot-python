@@ -1,0 +1,277 @@
+== script on ubuntu:24.04
+Unable to find image 'ubuntu:24.04' locally
+24.04: Pulling from library/ubuntu
+973cd1c1109b: Pulling fs layer
+973cd1c1109b: Download complete
+88657e69aee8: Download complete
+973cd1c1109b: Pull complete
+Digest: sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
+Status: Downloaded newer image for ubuntu:24.04
+ok   number 01001234567
+ok   number 1001234567
+ok   number +201001234567
+ok   number 00201001234567
+ok   number +20 100 123 4567
+ok   number 0223456789
+ok   number 101
+ok   number anonymous
+ok   number 
+ok   number +966501234567
+ok   every number allowed
+ok   caller: exit
+ok   caller: what was sent
+ok   caller: the log hides the number
+ok   caller: not twice in an hour
+ok   staff: a landline is reported too
+ok   staff: hidden number, Arabic line
+ok   staff: quotes cannot leave their field
+ok   busy twice: third try
+ok   the same reference each time
+ok   uncertain: not sent again
+ok   refused: exit
+ok   refused: the reason
+ok   revoked key
+ok   no key
+ok   settings are read, not run
+ok   limit for one hour
+ok   two people in the team
+ALL OK
+== script on rockylinux:8
+ok   number 1001234567
+ok   number +201001234567
+ok   number 00201001234567
+ok   number +20 100 123 4567
+ok   number 0223456789
+ok   number 101
+ok   number anonymous
+ok   number 
+ok   number +966501234567
+ok   every number allowed
+FAIL caller: exit: got [1] wanted [0]
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "<string>", line 1, in <module>
+KeyError: 'to'
+FAIL caller: what was sent: got [] wanted [('201001230001', 'missed_call', 'en', ['Al Nour Clinic'], True, 'application/json', '/api/v1/messages/template')]
+FAIL caller: the log hides the number: got [refused for ...0001: 000 no answer from ArabyBot] wanted [sent to ...0001]
+ok   caller: not twice in an hour
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "<string>", line 1, in <module>
+KeyError: 'to'
+FAIL staff: a landline is reported too: got [] wanted [('201001234567', 'missed_call_staff', '0223456789', 'Sales, ')]
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "<string>", line 1, in <module>
+KeyError: 'variables'
+FAIL staff: hidden number, Arabic line: got [] wanted [('hidden number', 'المبيعات,')]
+FAIL staff: quotes cannot leave their field: got [False] wanted [True]
+FAIL busy twice: third try: got [0] wanted [3]
+FAIL the same reference each time: got [0] wanted [1]
+FAIL uncertain: not sent again: got [0 refused for ...0202: 000 no answer from ArabyBot] wanted [1 not sure whether it arrived at ...0202, not sent again]
+ok   refused: exit
+FAIL refused: the reason: got [refused for ...0409: 000 no answer from ArabyBot] wanted [refused for ...0409: 409 The template is in review.]
+FAIL revoked key: got [refused for ...0010: 000 no answer from ArabyBot] wanted [refused for ...0010: 401 This key was revoked.]
+ok   no key
+ok   settings are read, not run
+FAIL limit for one hour: got [0 nothing sent: 2 messages went out this hour (MAX_PER_HOUR)] wanted [2 nothing sent: 2 messages went out this hour (MAX_PER_HOUR)]
+FAIL two people in the team: got [0] wanted [2]
+SOME FAILED
+== script on alpine:3
+Unable to find image 'alpine:3' locally
+3: Pulling from library/alpine
+da0a1c98e295: Pulling fs layer
+da0a1c98e295: Download complete
+3110d30f97bb: Download complete
+19992df94a42: Download complete
+da0a1c98e295: Pull complete
+Digest: sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
+Status: Downloaded newer image for alpine:3
+ok   number 01001234567
+ok   number 1001234567
+ok   number +201001234567
+ok   number 00201001234567
+ok   number +20 100 123 4567
+ok   number 0223456789
+ok   number 101
+ok   number anonymous
+ok   number 
+ok   number +966501234567
+ok   every number allowed
+ok   caller: exit
+ok   caller: what was sent
+ok   caller: the log hides the number
+ok   caller: not twice in an hour
+ok   staff: a landline is reported too
+ok   staff: hidden number, Arabic line
+ok   staff: quotes cannot leave their field
+ok   busy twice: third try
+ok   the same reference each time
+ok   uncertain: not sent again
+ok   refused: exit
+ok   refused: the reason
+ok   revoked key
+ok   no key
+FAIL settings are read, not run: got [0] wanted [1]
+ok   limit for one hour
+ok   two people in the team
+SOME FAILED
+== asterisk on debian:11
+Unable to find image 'debian:11' locally
+11: Pulling from library/debian
+94b0efe6d4f7: Pulling fs layer
+94b0efe6d4f7: Download complete
+539fdffe17e9: Download complete
+94b0efe6d4f7: Pull complete
+Digest: sha256:6f519a81440354a85eb592c5f32109ab80605f6b892455983a6f618bf87fabe9
+Status: Downloaded newer image for debian:11
+E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/c/curl/curl_7.74.0-1.3%2bdeb11u16_amd64.deb  404  Not Found [IP: 146.75.42.132 80]
+E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/g/glib2.0/libglib2.0-data_2.66.8-1%2bdeb11u8_all.deb  404  Not Found [IP: 146.75.42.132 80]
+E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/libp/libpng1.6/libpng16-16_1.6.37-3%2bdeb11u4_amd64.deb  404  Not Found [IP: 146.75.42.132 80]
+E: Failed to fetch http://deb.debian.org/debian-security/pool/updates/main/libs/libsndfile/libsndfile1_1.0.31-2%2bdeb11u2_amd64.deb  404  Not Found [IP: 146.75.42.132 80]
+E: Unable to fetch some archives, maybe run apt-get update or try with --fix-missing?
+cp: cannot stat 'ca.crt': No such file or directory
+chown: invalid group: 'root:asterisk'
+install: invalid user 'asterisk'
+cp: cannot create regular file '/etc/asterisk/': Not a directory
+cp: target '/etc/asterisk/' is not a directory
+chmod: cannot access '/etc/asterisk/*.conf': No such file or directory
+dirname: missing operand
+Try 'dirname --help' for more information.
+dirname: missing operand
+Try 'dirname --help' for more information.
+cp: missing destination file operand after '/custom/arabybot-press-1.gsm'
+Try 'cp --help' for more information.
+/t/ast.sh: 8: asterisk: not found
+/t/ast.sh: 8: asterisk: not found
+/t/ast.sh: 8: asterisk: not found
+/t/ast.sh: 8: asterisk: not found
+0
+/t/ast.sh: 9: python3: not found
+/t/ast.sh: 9: asterisk: not found
+== asterisk on ubuntu:22.04
+Unable to find image 'ubuntu:22.04' locally
+22.04: Pulling from library/ubuntu
+c9d5474fbbdf: Pulling fs layer
+c9d5474fbbdf: Download complete
+41c38a337f2a: Download complete
+c9d5474fbbdf: Pull complete
+Digest: sha256:f8094bc50f643efc04935a4bc01e4050c7e117cfaefc6653c8215aa876f7762f
+Status: Downloaded newer image for ubuntu:22.04
+Asterisk 18.10.0~dfsg+~cs6.10.40431411-2
+Unable to install capabilities.
+6
+ok   answered: silence  [100, 180, 200]
+ok   busy  [100, 180, 486]
+ok   nobody picks up  [100, 180, 603]
+ok   the caller gives up  [100, 180, 487]
+ok   same caller again: silence  [100, 180, 487]
+ok   no caller number  [100, 180, 487]
+ok   a queue that answers: silence  [100, 200]
+ok   a queue where nobody answers  [100, 200]
+ok   nobody, then voicemail  [100, 180, 200]
+ok   a name in Arabic for the line  [100, 180, 486]
+ok   the number the caller dialled  [100, 180, 486]
+ok   pressed 1  [100, 180, 200]
+ok   pressed nothing: silence  [100, 180, 200]
+ok   pressed 2: silence  [100, 180, 200]
+ok   quotes in the number  [100, 180, 486]
+ok   nothing was run
+ALL OK
+[ Context 'arabybot-hangup' created by 'pbx_config' ]
+  's' =>            1. GotoIf($["${DIALSTATUS}" = "ANSWER"]?done) [extensions_arabybot.conf:15]
+                    2. GotoIf($["${BRIDGEPEER}${MEMBERINTERFACE}" != ""]?done) [extensions_arabybot.conf:16]
+                    3. System(/usr/local/bin/arabybot-missed-call staff '${ARABYBOT_FROM}' '${FILTER(a-zA-Z0-9\x20\x80-\xff_.+-,${ARABYBOT_LINE})}' &) [extensions_arabybot.conf:17]
+     [done]         4. Return()                                   [extensions_arabybot.conf:18]
+
+-= 1 extension (4 priorities) in 1 context. =-
+[Dec 28 08:46:53] WARNING[4773] loader.c: Module 'app_macro' has been loaded but was deprecated in Asterisk version 16 and will be removed in Asterisk version 21. Its replacement is 'app_stack (GoSub)'.
+== asterisk on ubuntu:24.04
+Asterisk 20.6.0~dfsg+~cs6.13.40431414-2build5
+Unable to install capabilities.
+6
+ok   answered: silence  [100, 180, 200]
+ok   busy  [100, 180, 486]
+ok   nobody picks up  [100, 180, 603]
+ok   the caller gives up  [100, 180, 487]
+ok   same caller again: silence  [100, 180, 487]
+ok   no caller number  [100, 180, 487]
+ok   a queue that answers: silence  [100, 200]
+ok   a queue where nobody answers  [100, 200]
+ok   nobody, then voicemail  [100, 180, 200]
+ok   a name in Arabic for the line  [100, 180, 486]
+ok   the number the caller dialled  [100, 180, 486]
+ok   pressed 1  [100, 180, 200]
+ok   pressed nothing: silence  [100, 180, 200]
+ok   pressed 2: silence  [100, 180, 200]
+ok   quotes in the number  [100, 180, 486]
+ok   nothing was run
+ALL OK
+[ Context 'arabybot-hangup' created by 'pbx_config' ]
+  's' =>            1. GotoIf($["${DIALSTATUS}" = "ANSWER"]?done) [extensions_arabybot.conf:15]
+                    2. GotoIf($["${BRIDGEPEER}${MEMBERINTERFACE}" != ""]?done) [extensions_arabybot.conf:16]
+                    3. System(/usr/local/bin/arabybot-missed-call staff '${ARABYBOT_FROM}' '${FILTER(a-zA-Z0-9\x20\x80-\xff_.+-,${ARABYBOT_LINE})}' &) [extensions_arabybot.conf:17]
+     [done]         4. Return()                                   [extensions_arabybot.conf:18]
+
+-= 1 extension (4 priorities) in 1 context. =-
+[Dec 28 08:48:35] WARNING[4214] loader.c: Module 'app_macro' has been loaded but was deprecated in Asterisk version 16 and will be removed in Asterisk version 21. Its replacement is 'app_stack (GoSub)'.
+== kamailio on debian:12
+Unable to find image 'debian:12' locally
+12: Pulling from library/debian
+7a0f09ed50fc: Pulling fs layer
+7a0f09ed50fc: Download complete
+f585701d295d: Download complete
+7a0f09ed50fc: Pull complete
+Digest: sha256:b67460dbc208490b4a9bc304fbf64bdbba683ac535343686e2fe5639eeffd9e6
+Status: Downloaded newer image for debian:12
+version: kamailio 5.6.3 (x86_64/linux) 
+dpkg-query: no path found matching pattern *http_async_client.so*
+kamailio: /usr/lib/x86_64-linux-gnu/kamailio/modules/htable.so
+kamailio: /usr/lib/x86_64-linux-gnu/kamailio/modules/textops.so
+kamailio: /usr/lib/x86_64-linux-gnu/kamailio/modules/textopsx.so
+ 0(4422) ERROR: <core> [core/pvapi.c:1127]: pv_parse_spec2(): wrong char [a/97] in [$http_req(all)] at [10 (5)]
+ 0(4422) CRITICAL: <core> [core/cfg.y:3787]: yyerror_at(): parse error in config file /etc/kamailio/arabybot-missed-call.cfg, line 41, column 2-15: Can't get from cache: $http_req(all)
+ERROR: bad config file (4 errors) (parsing code: 1)
+ 0(4422) INFO: <core> [core/sctp_core.c:53]: sctp_core_destroy(): SCTP API not initialized
+ERROR: connect_unix_sock: connect(/var/run/kamailio//kamailio_ctl): No such file or directory [2]
+ERROR: connect_unix_sock: connect(/var/run/kamailio//kamailio_ctl): No such file or directory [2]
+ERROR: connect_unix_sock: connect(/var/run/kamailio//kamailio_ctl): No such file or directory [2]
+Traceback (most recent call last):
+  File "/t/kam.py", line 5, in <module>
+    for u, p in (('101', 5071), ('102', 5072), ('103', 5073), ('104', 5072)): is_('register ' + u, register(u, p), 'SIP/2.0 200 OK')
+                                                                                                   ^^^^^^^^^^^^^^
+  File "/t/sip.py", line 55, in register
+    r = s.recvfrom(65535)[0].decode().split('\r\n')[0]; s.close(); return r
+        ^^^^^^^^^^^^^^^^^
+TimeoutError: timed out
+[0;31;49m 0(4424) ERROR: <core> [core/sr_module.c:510]: ksr_locate_module(): could not find module <http_async_client> in </usr/lib/x86_64-linux-gnu/kamailio/modules>
+[0;39;49m[0;33;49m 0(4424) CRITICAL: <core> [core/cfg.y:3787]: yyerror_at(): parse error in config file /etc/kamailio/arabybot-missed-call.cfg, line 13, column 12-33: failed to load module
+[0;39;49m[0;31;49m 0(4424) ERROR: <core> [core/modparam.c:187]: set_mod_param_regex(): No module matching <http_async_client> found
+[0;39;49m[0;33;49m 0(4424) CRITICAL: <core> [core/cfg.y:3790]: yyerror_at(): parse error in config file /etc/kamailio/arabybot-missed-call.cfg, line 16, column 43: Can't set module parameter
+[0;39;49m[0;31;49m 0(4424) ERROR: <core> [core/modparam.c:187]: set_mod_param_regex(): No module matching <http_async_client> found
+[0;39;49m[0;33;49m 0(4424) CRITICAL: <core> [core/cfg.y:3790]: yyerror_at(): parse error in config file /etc/kamailio/arabybot-missed-call.cfg, line 17, column 57: Can't set module parameter
+[0;39;49m[0;31;49m 0(4424) ERROR: <core> [core/pvapi.c:924]: pv_parse_spec2(): error searching pvar "http_req"
+[0;39;49m[0;31;49m 0(4424) ERROR: <core> [core/pvapi.c:1127]: pv_parse_spec2(): wrong char [a/97] in [$http_req(all)] at [10 (5)]
+[0;39;49m[0;33;49m 0(4424) CRITICAL: <core> [core/cfg.y:3787]: yyerror_at(): parse error in config file /etc/kamailio/arabybot-missed-call.cfg, line 41, column 2-15: Can't get from cache: $http_req(all)
+[0;39;49mERROR: bad config file (4 errors) (parsing code: 1)
+== kamailio on ubuntu:24.04
+version: kamailio 5.7.4 (x86_64/linux) 
+dpkg-query: no path found matching pattern *http_async_client.so*
+kamailio: /usr/lib/x86_64-linux-gnu/kamailio/modules/htable.so
+kamailio: /usr/lib/x86_64-linux-gnu/kamailio/modules/textops.so
+kamailio: /usr/lib/x86_64-linux-gnu/kamailio/modules/textopsx.so
+ 0(2909) ERROR: <core> [core/sr_module.c:518]: ksr_locate_module(): could not find module <http_async_client> in </usr/lib/x86_64-linux-gnu/kamailio/modules>
+ 0(2909) CRITICAL: <core> [core/cfg.y:3915]: yyerror_at(): parse error in config file /etc/kamailio/arabybot-missed-call.cfg, line 13, column 12-33: failed to load module
+ERROR: connect_unix_sock: connect(/var/run/kamailio//kamailio_ctl): No such file or directory [2]
+ERROR: connect_unix_sock: connect(/var/run/kamailio//kamailio_ctl): No such file or directory [2]
+ERROR: connect_unix_sock: connect(/var/run/kamailio//kamailio_ctl): No such file or directory [2]
+Traceback (most recent call last):
+  File "/t/kam.py", line 5, in <module>
+    for u, p in (('101', 5071), ('102', 5072), ('103', 5073), ('104', 5072)): is_('register ' + u, register(u, p), 'SIP/2.0 200 OK')
+                                                                                                   ^^^^^^^^^^^^^^
+  File "/t/sip.py", line 55, in register
+    r = s.recvfrom(65535)[0].decode().split('\r\n')[0]; s.close(); return r
+        ^^^^^^^^^^^^^^^^^
+TimeoutError: timed out
+[0;31;49m 0(2911) ERROR: <core> [core/sr_module.c:518]: ksr_locate_module(): could not find module <http_async_client> in </usr/lib/x86_64-linux-gnu/kamailio/modules>
+[0;39;49m[0;33;49m 0(2911) CRITICAL: <core> [core/cfg.y:3915]: yyerror_at(): parse error in config file /etc/kamailio/arabybot-missed-call.cfg, line 13, column 12-33: failed to load module
