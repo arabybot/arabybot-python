@@ -1,0 +1,25 @@
+===== https://arabyhost.com/eclipse/
+com.arabyhost.eclipse.cpanel=1.0.0.202612281017
+com.arabyhost.eclipse.cpanel.feature.feature.group=1.0.0.202612281017
+com.arabyhost.eclipse.cpanel.feature.feature.jar=1.0.0.202612281017
+!ENTRY org.eclipse.equinox.p2.director 0 0 2026-12-28 11:17:33.563
+!MESSAGE Overall install request is satisfiable
+!SUBENTRY 1 org.eclipse.equinox.p2.director 0 0 2026-12-28 11:17:33.563
+!MESSAGE Add request for cPanel Deploy 1.0.0.202612281017 (com.arabyhost.eclipse.cpanel.feature.feature.group 1.0.0.202612281017) is satisfiable
+Operation completed in 4012 ms.
+--- into a new Eclipse 2026-12
+!MESSAGE Add request for cPanel Deploy 1.0.0.202612281017 (com.arabyhost.eclipse.cpanel.feature.feature.group 1.0.0.202612281017) is satisfiable
+!SUBENTRY 1 org.eclipse.equinox.p2.director 0 0 2026-12-28 11:17:57.899
+!MESSAGE Add request for Eclipse Platform 4.42.0.I20261125-2300 (org.eclipse.platform.ide 4.42.0.I20261125-2300) is satisfiable
+Operation completed in 261052 ms.
+There were errors. See log file: /home/runner/work/arabybot-python/arabybot-python/eclipse/configuration/1798456659199.log
+      7 !MESSAGE Unable to read repository at file:/home/runner/work/arabybot-python/arabybot-python/new-com.arabyhost.eclipse.cpanel.feature.feature.group/p2/org.eclipse.equinox.p2.repository/cache/2
+      6 !MESSAGE Provisioning exception
+      2 !MESSAGE Overall install request is satisfiable
+      2 !MESSAGE Add request for cPanel Deploy 1.0.0.202612281017 (com.arabyhost.eclipse.cpanel.feature.feature.group 1.0.0.202612281017) is satisfiable
+      1 !MESSAGE Unable to read repository at https://download.eclipse.org/releases/2026-12/.
+      1 !MESSAGE Add request for Eclipse Platform 4.42.0.I20261125-2300 (org.eclipse.platform.ide 4.42.0.I20261125-2300) is satisfiable
+com.arabyhost.eclipse.cpanel_1.0.0.202612281017.jar
+org.eclipse.platform_4.42.0.v20261125-2300
+com.arabyhost.eclipse.cpanel_1.0.0.202612281017.jar
+com.arabyhost.eclipse.cpanel.feature.feature.group/1.0.0.202612281017
