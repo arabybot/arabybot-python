@@ -1,0 +1,159 @@
+openjdk version "25.0.5.1" 2026-11-17 LTS
+curl: (23) client returned ERROR on write of 16375 bytes
+no ScheherazadeNew-Regular.ttf
+curl: (23) client returned ERROR on write of 806 bytes
+no licence scheherazadenew
+curl: (23) client returned ERROR on write of 16375 bytes
+no Lateef-Regular.ttf
+curl: (23) client returned ERROR on write of 1369 bytes
+no licence lateef
+curl: (23) client returned ERROR on write of 16375 bytes
+no Harmattan-Regular.ttf
+curl: (23) client returned ERROR on write of 1369 bytes
+no licence harmattan
+curl: (23) client returned ERROR on write of 808 bytes
+no ArefRuqaa-Regular.ttf
+curl: (23) client returned ERROR on write of 1369 bytes
+no licence arefruqaa
+curl: (23) client returned ERROR on write of 807 bytes
+no Almarai-Regular.ttf
+curl: (23) client returned ERROR on write of 805 bytes
+no licence almarai
+curl: (23) client returned ERROR on write of 807 bytes
+no ReadexPro.ttf
+curl: (23) client returned ERROR on write of 1369 bytes
+no licence readexpro
+curl: (23) client returned ERROR on write of 1369 bytes
+no ElMessiri.ttf
+curl: (23) client returned ERROR on write of 1369 bytes
+no licence elmessiri
+curl: (23) client returned ERROR on write of 811 bytes
+no MarkaziText.ttf
+curl: (23) client returned ERROR on write of 806 bytes
+no licence markazitext
+ls: cannot access 'pkg/fonts': No such file or directory
+      1 	... 4 more
+      3 	... 49 more
+      2 	... 6 more
+      4 	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:109)
+      4 	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:139)
+      4 	at java.base/java.io.FileInputStream.open(FileInputStream.java:185)
+      4 	at java.base/java.io.FileInputStream.open0(Native Method)
+      4 	at java.base/java.net.URL.openStream(URL.java:1263)
+      4 	at java.base/java.security.AccessController.doPrivileged(AccessController.java:74)
+      4 	at java.base/sun.net.www.protocol.file.FileURLConnection.connect(FileURLConnection.java:86)
+      4 	at java.base/sun.net.www.protocol.file.FileURLConnection.getInputStream(FileURLConnection.java:183)
+      4 	at java.xml/com.sun.org.apache.xalan.internal.xsltc.trax.TransformerImpl.transform(TransformerImpl.java:395)
+Note: /home/runner/work/arabybot-python/arabybot-python/GlyphTable.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+SEVERE: Failed to read font file fonts/ScheherazadeNew-Regular.ttf /home/runner/work/arabybot-python/arabybot-python/pkg/fonts/ScheherazadeNew-Regular.ttf (No such file or directory)
+java.io.FileNotFoundException: /home/runner/work/arabybot-python/arabybot-python/pkg/fonts/ScheherazadeNew-Regular.ttf (No such file or directory)
+SEVERE: javax.xml.transform.TransformerException: Failed to read font file fonts/ScheherazadeNew-Regular.ttf /home/runner/work/arabybot-python/arabybot-python/pkg/fonts/ScheherazadeNew-Regular.ttf (No such file or directory)
+I/O Error: Couldn't open file 'pkg/fop-2.12.pdf': No such file or directory.
+convert: unable to open image '/tmp/fop-2.12-?.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+convert: no images defined `/home/runner/work/arabybot-python/arabybot-python/../out/fop-2.12.png' @ error/deprecate.c/ConvertImageCommand/3366.
+I/O Error: Couldn't open file 'pkg/fop-2.12.pdf': No such file or directory.
+identify: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+convert: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+convert: no images defined `/tmp/a.png' @ error/deprecate.c/ConvertImageCommand/3366.
+identify: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+fop-2.12 page 1 
+I/O Error: Couldn't open file 'pkg/fop-2.12.pdf': No such file or directory.
+identify: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+convert: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+convert: no images defined `/tmp/a.png' @ error/deprecate.c/ConvertImageCommand/3366.
+identify: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+fop-2.12 page 2 
+I/O Error: Couldn't open file 'pkg/fop-2.12.pdf': No such file or directory.
+identify: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+convert: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+convert: no images defined `/tmp/a.png' @ error/deprecate.c/ConvertImageCommand/3366.
+identify: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+fop-2.12 page 3 
+I/O Error: Couldn't open file 'pkg/fop-2.12.pdf': No such file or directory.
+identify: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+convert: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+convert: no images defined `/tmp/a.png' @ error/deprecate.c/ConvertImageCommand/3366.
+identify: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+fop-2.12 page 4 
+I/O Error: Couldn't open file 'pkg/fop-2.12.pdf': No such file or directory.
+identify: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+convert: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+convert: no images defined `/tmp/a.png' @ error/deprecate.c/ConvertImageCommand/3366.
+identify: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+fop-2.12 page 5 
+I/O Error: Couldn't open file 'pkg/fop-2.12.pdf': No such file or directory.
+identify: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+convert: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+convert: no images defined `/tmp/a.png' @ error/deprecate.c/ConvertImageCommand/3366.
+identify: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+fop-2.12 page 6 
+I/O Error: Couldn't open file 'pkg/fop-2.12.pdf': No such file or directory.
+identify: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+convert: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+convert: no images defined `/tmp/a.png' @ error/deprecate.c/ConvertImageCommand/3366.
+identify: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+fop-2.12 page 7 
+I/O Error: Couldn't open file 'pkg/fop-2.12.pdf': No such file or directory.
+identify: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+convert: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+convert: no images defined `/tmp/a.png' @ error/deprecate.c/ConvertImageCommand/3366.
+identify: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+fop-2.12 page 8 
+I/O Error: Couldn't open file 'pkg/fop-2.12-with-patch.pdf': No such file or directory.
+convert: unable to open image '/tmp/fop-2.12-with-patch-?.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+convert: no images defined `/home/runner/work/arabybot-python/arabybot-python/../out/fop-2.12-with-patch.png' @ error/deprecate.c/ConvertImageCommand/3366.
+I/O Error: Couldn't open file 'pkg/fop-2.12-with-patch.pdf': No such file or directory.
+identify: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+convert: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+convert: no images defined `/tmp/a.png' @ error/deprecate.c/ConvertImageCommand/3366.
+identify: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+fop-2.12-with-patch page 1 
+I/O Error: Couldn't open file 'pkg/fop-2.12-with-patch.pdf': No such file or directory.
+identify: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+convert: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+convert: no images defined `/tmp/a.png' @ error/deprecate.c/ConvertImageCommand/3366.
+identify: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+fop-2.12-with-patch page 2 
+I/O Error: Couldn't open file 'pkg/fop-2.12-with-patch.pdf': No such file or directory.
+identify: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+convert: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+convert: no images defined `/tmp/a.png' @ error/deprecate.c/ConvertImageCommand/3366.
+identify: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+fop-2.12-with-patch page 3 
+I/O Error: Couldn't open file 'pkg/fop-2.12-with-patch.pdf': No such file or directory.
+identify: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+convert: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+convert: no images defined `/tmp/a.png' @ error/deprecate.c/ConvertImageCommand/3366.
+identify: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+fop-2.12-with-patch page 4 
+I/O Error: Couldn't open file 'pkg/fop-2.12-with-patch.pdf': No such file or directory.
+identify: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+convert: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+convert: no images defined `/tmp/a.png' @ error/deprecate.c/ConvertImageCommand/3366.
+identify: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+fop-2.12-with-patch page 5 
+I/O Error: Couldn't open file 'pkg/fop-2.12-with-patch.pdf': No such file or directory.
+identify: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+convert: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+convert: no images defined `/tmp/a.png' @ error/deprecate.c/ConvertImageCommand/3366.
+identify: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+fop-2.12-with-patch page 6 
+I/O Error: Couldn't open file 'pkg/fop-2.12-with-patch.pdf': No such file or directory.
+identify: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+convert: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+convert: no images defined `/tmp/a.png' @ error/deprecate.c/ConvertImageCommand/3366.
+identify: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+fop-2.12-with-patch page 7 
+I/O Error: Couldn't open file 'pkg/fop-2.12-with-patch.pdf': No such file or directory.
+identify: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+convert: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+convert: no images defined `/tmp/a.png' @ error/deprecate.c/ConvertImageCommand/3366.
+identify: unable to open image '/tmp/z.png': No such file or directory @ error/blob.c/OpenBlob/3710.
+fop-2.12-with-patch page 8 
+total 28
+drwxr-xr-x 2 runner runner  4096 Dec 28 14:16 .
+drwxr-xr-x 5 runner runner  4096 Dec 28 14:16 ..
+-rw-r--r-- 1 runner runner  1072 Dec 28 14:16 default-language-system.patch
+-rw-r--r-- 1 runner runner  1277 Dec 28 14:16 fop.xconf
+-rw-r--r-- 1 runner runner 10604 Dec 28 14:16 test.fo

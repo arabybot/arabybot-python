@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- One page per font. First three lines: no language property. Last three lines: the same text with language="ar". Both halves should look the same. -->
+<fo:root xmlns:fo="http://www.w3.org/1999/XSL/Format">
+  <fo:layout-master-set>
+    <fo:simple-page-master master-name="p" page-width="210mm" page-height="150mm" margin="12mm"><fo:region-body/></fo:simple-page-master>
+  </fo:layout-master-set>
+  <fo:page-sequence master-reference="p">
+    <fo:flow flow-name="xsl-region-body">
+      <fo:block font-family="Helvetica" font-size="10pt" space-after="3mm">Scheherazade New (ScheherazadeNew-Regular.ttf)</fo:block>
+      <fo:block font-family="Helvetica" font-size="8pt" color="#555555">without language</fo:block>
+      <fo:block-container writing-mode="rl-tb" font-family="Scheherazade New" font-size="24pt">
+        <fo:block>مرحبًا بكم في تجربة الخط العربي</fo:block>
+        <fo:block>لا لأ لإ لآ الله بلا السلام</fo:block>
+        <fo:block>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</fo:block>
+      </fo:block-container>
+      <fo:block font-family="Helvetica" font-size="8pt" color="#555555" space-before="5mm">language="ar"</fo:block>
+      <fo:block-container writing-mode="rl-tb" font-family="Scheherazade New" font-size="24pt">
+        <fo:block language="ar">مرحبًا بكم في تجربة الخط العربي</fo:block>
+        <fo:block language="ar">لا لأ لإ لآ الله بلا السلام</fo:block>
+        <fo:block language="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</fo:block>
+      </fo:block-container>
+    </fo:flow>
+  </fo:page-sequence>
+  <fo:page-sequence master-reference="p">
+    <fo:flow flow-name="xsl-region-body">
+      <fo:block font-family="Helvetica" font-size="10pt" space-after="3mm">Lateef (Lateef-Regular.ttf)</fo:block>
+      <fo:block font-family="Helvetica" font-size="8pt" color="#555555">without language</fo:block>
+      <fo:block-container writing-mode="rl-tb" font-family="Lateef" font-size="24pt">
+        <fo:block>مرحبًا بكم في تجربة الخط العربي</fo:block>
+        <fo:block>لا لأ لإ لآ الله بلا السلام</fo:block>
+        <fo:block>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</fo:block>
+      </fo:block-container>
+      <fo:block font-family="Helvetica" font-size="8pt" color="#555555" space-before="5mm">language="ar"</fo:block>
+      <fo:block-container writing-mode="rl-tb" font-family="Lateef" font-size="24pt">
+        <fo:block language="ar">مرحبًا بكم في تجربة الخط العربي</fo:block>
+        <fo:block language="ar">لا لأ لإ لآ الله بلا السلام</fo:block>
+        <fo:block language="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</fo:block>
+      </fo:block-container>
+    </fo:flow>
+  </fo:page-sequence>
+  <fo:page-sequence master-reference="p">
+    <fo:flow flow-name="xsl-region-body">
+      <fo:block font-family="Helvetica" font-size="10pt" space-after="3mm">Harmattan (Harmattan-Regular.ttf)</fo:block>
+      <fo:block font-family="Helvetica" font-size="8pt" color="#555555">without language</fo:block>
+      <fo:block-container writing-mode="rl-tb" font-family="Harmattan" font-size="24pt">
+        <fo:block>مرحبًا بكم في تجربة الخط العربي</fo:block>
+        <fo:block>لا لأ لإ لآ الله بلا السلام</fo:block>
+        <fo:block>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</fo:block>
+      </fo:block-container>
+      <fo:block font-family="Helvetica" font-size="8pt" color="#555555" space-before="5mm">language="ar"</fo:block>
+      <fo:block-container writing-mode="rl-tb" font-family="Harmattan" font-size="24pt">
+        <fo:block language="ar">مرحبًا بكم في تجربة الخط العربي</fo:block>
+        <fo:block language="ar">لا لأ لإ لآ الله بلا السلام</fo:block>
+        <fo:block language="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</fo:block>
+      </fo:block-container>
+    </fo:flow>
+  </fo:page-sequence>
+  <fo:page-sequence master-reference="p">
+    <fo:flow flow-name="xsl-region-body">
+      <fo:block font-family="Helvetica" font-size="10pt" space-after="3mm">Aref Ruqaa (ArefRuqaa-Regular.ttf)</fo:block>
+      <fo:block font-family="Helvetica" font-size="8pt" color="#555555">without language</fo:block>
+      <fo:block-container writing-mode="rl-tb" font-family="Aref Ruqaa" font-size="24pt">
+        <fo:block>مرحبًا بكم في تجربة الخط العربي</fo:block>
+        <fo:block>لا لأ لإ لآ الله بلا السلام</fo:block>
+        <fo:block>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</fo:block>
+      </fo:block-container>
+      <fo:block font-family="Helvetica" font-size="8pt" color="#555555" space-before="5mm">language="ar"</fo:block>
+      <fo:block-container writing-mode="rl-tb" font-family="Aref Ruqaa" font-size="24pt">
+        <fo:block language="ar">مرحبًا بكم في تجربة الخط العربي</fo:block>
+        <fo:block language="ar">لا لأ لإ لآ الله بلا السلام</fo:block>
+        <fo:block language="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</fo:block>
+      </fo:block-container>
+    </fo:flow>
+  </fo:page-sequence>
+  <fo:page-sequence master-reference="p">
+    <fo:flow flow-name="xsl-region-body">
+      <fo:block font-family="Helvetica" font-size="10pt" space-after="3mm">Almarai (Almarai-Regular.ttf)</fo:block>
+      <fo:block font-family="Helvetica" font-size="8pt" color="#555555">without language</fo:block>
+      <fo:block-container writing-mode="rl-tb" font-family="Almarai" font-size="24pt">
+        <fo:block>مرحبًا بكم في تجربة الخط العربي</fo:block>
+        <fo:block>لا لأ لإ لآ الله بلا السلام</fo:block>
+        <fo:block>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</fo:block>
+      </fo:block-container>
+      <fo:block font-family="Helvetica" font-size="8pt" color="#555555" space-before="5mm">language="ar"</fo:block>
+      <fo:block-container writing-mode="rl-tb" font-family="Almarai" font-size="24pt">
+        <fo:block language="ar">مرحبًا بكم في تجربة الخط العربي</fo:block>
+        <fo:block language="ar">لا لأ لإ لآ الله بلا السلام</fo:block>
+        <fo:block language="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</fo:block>
+      </fo:block-container>
+    </fo:flow>
+  </fo:page-sequence>
+  <fo:page-sequence master-reference="p">
+    <fo:flow flow-name="xsl-region-body">
+      <fo:block font-family="Helvetica" font-size="10pt" space-after="3mm">Readex Pro (ReadexPro.ttf)</fo:block>
+      <fo:block font-family="Helvetica" font-size="8pt" color="#555555">without language</fo:block>
+      <fo:block-container writing-mode="rl-tb" font-family="Readex Pro" font-size="24pt">
+        <fo:block>مرحبًا بكم في تجربة الخط العربي</fo:block>
+        <fo:block>لا لأ لإ لآ الله بلا السلام</fo:block>
+        <fo:block>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</fo:block>
+      </fo:block-container>
+      <fo:block font-family="Helvetica" font-size="8pt" color="#555555" space-before="5mm">language="ar"</fo:block>
+      <fo:block-container writing-mode="rl-tb" font-family="Readex Pro" font-size="24pt">
+        <fo:block language="ar">مرحبًا بكم في تجربة الخط العربي</fo:block>
+        <fo:block language="ar">لا لأ لإ لآ الله بلا السلام</fo:block>
+        <fo:block language="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</fo:block>
+      </fo:block-container>
+    </fo:flow>
+  </fo:page-sequence>
+  <fo:page-sequence master-reference="p">
+    <fo:flow flow-name="xsl-region-body">
+      <fo:block font-family="Helvetica" font-size="10pt" space-after="3mm">El Messiri (ElMessiri.ttf)</fo:block>
+      <fo:block font-family="Helvetica" font-size="8pt" color="#555555">without language</fo:block>
+      <fo:block-container writing-mode="rl-tb" font-family="El Messiri" font-size="24pt">
+        <fo:block>مرحبًا بكم في تجربة الخط العربي</fo:block>
+        <fo:block>لا لأ لإ لآ الله بلا السلام</fo:block>
+        <fo:block>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</fo:block>
+      </fo:block-container>
+      <fo:block font-family="Helvetica" font-size="8pt" color="#555555" space-before="5mm">language="ar"</fo:block>
+      <fo:block-container writing-mode="rl-tb" font-family="El Messiri" font-size="24pt">
+        <fo:block language="ar">مرحبًا بكم في تجربة الخط العربي</fo:block>
+        <fo:block language="ar">لا لأ لإ لآ الله بلا السلام</fo:block>
+        <fo:block language="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</fo:block>
+      </fo:block-container>
+    </fo:flow>
+  </fo:page-sequence>
+  <fo:page-sequence master-reference="p">
+    <fo:flow flow-name="xsl-region-body">
+      <fo:block font-family="Helvetica" font-size="10pt" space-after="3mm">Markazi Text (MarkaziText.ttf)</fo:block>
+      <fo:block font-family="Helvetica" font-size="8pt" color="#555555">without language</fo:block>
+      <fo:block-container writing-mode="rl-tb" font-family="Markazi Text" font-size="24pt">
+        <fo:block>مرحبًا بكم في تجربة الخط العربي</fo:block>
+        <fo:block>لا لأ لإ لآ الله بلا السلام</fo:block>
+        <fo:block>بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</fo:block>
+      </fo:block-container>
+      <fo:block font-family="Helvetica" font-size="8pt" color="#555555" space-before="5mm">language="ar"</fo:block>
+      <fo:block-container writing-mode="rl-tb" font-family="Markazi Text" font-size="24pt">
+        <fo:block language="ar">مرحبًا بكم في تجربة الخط العربي</fo:block>
+        <fo:block language="ar">لا لأ لإ لآ الله بلا السلام</fo:block>
+        <fo:block language="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</fo:block>
+      </fo:block-container>
+    </fo:flow>
+  </fo:page-sequence>
+</fo:root>

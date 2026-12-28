@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<fop version="1.0">
+  <renderers>
+    <renderer mime="application/pdf">
+      <fonts>
+        <font embed-url="fonts/ScheherazadeNew-Regular.ttf" kerning="yes"><font-triplet name="Scheherazade New" style="normal" weight="normal"/></font>
+        <font embed-url="fonts/Lateef-Regular.ttf" kerning="yes"><font-triplet name="Lateef" style="normal" weight="normal"/></font>
+        <font embed-url="fonts/Harmattan-Regular.ttf" kerning="yes"><font-triplet name="Harmattan" style="normal" weight="normal"/></font>
+        <font embed-url="fonts/ArefRuqaa-Regular.ttf" kerning="yes"><font-triplet name="Aref Ruqaa" style="normal" weight="normal"/></font>
+        <font embed-url="fonts/Almarai-Regular.ttf" kerning="yes"><font-triplet name="Almarai" style="normal" weight="normal"/></font>
+        <font embed-url="fonts/ReadexPro.ttf" kerning="yes"><font-triplet name="Readex Pro" style="normal" weight="normal"/></font>
+        <font embed-url="fonts/ElMessiri.ttf" kerning="yes"><font-triplet name="El Messiri" style="normal" weight="normal"/></font>
+        <font embed-url="fonts/MarkaziText.ttf" kerning="yes"><font-triplet name="Markazi Text" style="normal" weight="normal"/></font>
+      </fonts>
+    </renderer>
+  </renderers>
+</fop>
