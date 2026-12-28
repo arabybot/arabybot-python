@@ -1,0 +1,214 @@
+Openbox-Message: Unable to find a valid menu file "/var/lib/openbox/debian-menu.xml"
+[INFO] Scanning for projects...
+[INFO] Tycho Version:  5.0.4 (c4349ee27dfde2817dfc7121b5f84bfb9eeb0195)
+[INFO] Tycho Mode:     project
+[INFO] Tycho Builder:  maven
+[INFO] Build Threads:  1
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] cPanel Deploy for Eclipse                                          [pom]
+[INFO] com.arabyhost.eclipse.cpanel                            [eclipse-plugin]
+[INFO] com.arabyhost.eclipse.cpanel.feature                   [eclipse-feature]
+[INFO] com.arabyhost.eclipse.cpanel.tests                 [eclipse-test-plugin]
+[INFO] com.arabyhost.eclipse.cpanel.site                   [eclipse-repository]
+[INFO] 
+[INFO] ----------------< com.arabyhost.eclipse:cpanel-deploy >-----------------
+[INFO] Building cPanel Deploy for Eclipse 1.0.0-SNAPSHOT                  [1/5]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ cpanel-deploy ---
+[INFO] 
+[INFO] ---------< com.arabyhost.eclipse:com.arabyhost.eclipse.cpanel >---------
+[INFO] Building com.arabyhost.eclipse.cpanel 1.0.0-SNAPSHOT               [2/5]
+[INFO]   from com.arabyhost.eclipse.cpanel/pom.xml
+[INFO] ---------------------------[ eclipse-plugin ]---------------------------
+[INFO] ### Using TychoRepositoryTransport for remote P2 access ###
+[INFO]     Cache location:         /home/runner/.m2/repository/.cache/tycho
+[INFO]     Transport mode:         online
+[INFO]     Http Transport type:    Java11Client
+[INFO]     Update mode:            cache first
+[INFO]     Minimum cache duration: 60 minutes
+[INFO]       (you can configure this with -Dtycho.p2.transport.min-cache-minutes=<desired minimum cache duration>)
+[INFO] Adding repository https://download.eclipse.org/releases/2022-12
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ com.arabyhost.eclipse.cpanel ---
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:build-qualifier (default-build-qualifier) @ com.arabyhost.eclipse.cpanel ---
+[INFO] The project's OSGi version is 1.0.0.202612281017
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:validate-id (default-validate-id) @ com.arabyhost.eclipse.cpanel ---
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:validate-version (default-validate-version) @ com.arabyhost.eclipse.cpanel ---
+[INFO] 
+[INFO] --- target-platform-configuration:5.0.4:target-platform (default-target-platform) @ com.arabyhost.eclipse.cpanel ---
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:validate-classpath (default-validate-classpath) @ com.arabyhost.eclipse.cpanel ---
+[INFO] Resolving class path of com.arabyhost.eclipse.cpanel
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ com.arabyhost.eclipse.cpanel ---
+[INFO] skip non existing resourceDirectory /home/runner/work/arabybot-python/arabybot-python/plug/com.arabyhost.eclipse.cpanel/src/main/resources
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:compile (default-compile) @ com.arabyhost.eclipse.cpanel ---
+[INFO] Compiling 11 source files to /home/runner/work/arabybot-python/arabybot-python/plug/com.arabyhost.eclipse.cpanel/target/classes using Eclipse Compiler for Java(TM) 3.46.0.v20260528-0407
+[INFO] 
+[INFO] --- tycho-bnd:5.0.4:process (default-process) @ com.arabyhost.eclipse.cpanel ---
+[INFO] 
+[INFO] --- tycho-ds:5.0.4:declarative-services (default-declarative-services) @ com.arabyhost.eclipse.cpanel ---
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ com.arabyhost.eclipse.cpanel ---
+[INFO] skip non existing resourceDirectory /home/runner/work/arabybot-python/arabybot-python/plug/com.arabyhost.eclipse.cpanel/src/test/resources
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:testCompile (default-testCompile) @ com.arabyhost.eclipse.cpanel ---
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:update-consumer-pom (default-update-consumer-pom) @ com.arabyhost.eclipse.cpanel ---
+[INFO] 83 system scoped dependencies were not mapped to maven artifacts
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:package-plugin (default-package-plugin) @ com.arabyhost.eclipse.cpanel ---
+[INFO] Building jar: /home/runner/work/arabybot-python/arabybot-python/plug/com.arabyhost.eclipse.cpanel/target/com.arabyhost.eclipse.cpanel-1.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- tycho-p2-plugin:5.0.4:p2-metadata-default (default-p2-metadata-default) @ com.arabyhost.eclipse.cpanel ---
+[INFO] 
+[INFO] -----< com.arabyhost.eclipse:com.arabyhost.eclipse.cpanel.feature >-----
+[INFO] Building com.arabyhost.eclipse.cpanel.feature 1.0.0-SNAPSHOT       [3/5]
+[INFO]   from com.arabyhost.eclipse.cpanel.feature/pom.xml
+[INFO] --------------------------[ eclipse-feature ]---------------------------
+[INFO] Resolving dependencies of MavenProject: com.arabyhost.eclipse:com.arabyhost.eclipse.cpanel.feature:1.0.0-SNAPSHOT @ /home/runner/work/arabybot-python/arabybot-python/plug/com.arabyhost.eclipse.cpanel.feature/pom.xml
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ com.arabyhost.eclipse.cpanel.feature ---
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:build-qualifier-aggregator (default-build-qualifier-aggregator) @ com.arabyhost.eclipse.cpanel.feature ---
+[INFO] The project's OSGi version is 1.0.0.202612281017
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:validate-id (default-validate-id) @ com.arabyhost.eclipse.cpanel.feature ---
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:validate-version (default-validate-version) @ com.arabyhost.eclipse.cpanel.feature ---
+[INFO] 
+[INFO] --- target-platform-configuration:5.0.4:target-platform (default-target-platform) @ com.arabyhost.eclipse.cpanel.feature ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ com.arabyhost.eclipse.cpanel.feature ---
+[INFO] skip non existing resourceDirectory /home/runner/work/arabybot-python/arabybot-python/plug/com.arabyhost.eclipse.cpanel.feature/src/main/resources
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:update-consumer-pom (default-update-consumer-pom) @ com.arabyhost.eclipse.cpanel.feature ---
+[INFO] 84 system scoped dependencies were not mapped to maven artifacts
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:package-feature (default-package-feature) @ com.arabyhost.eclipse.cpanel.feature ---
+[INFO] Building jar: /home/runner/work/arabybot-python/arabybot-python/plug/com.arabyhost.eclipse.cpanel.feature/target/com.arabyhost.eclipse.cpanel.feature-1.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- tycho-p2-plugin:5.0.4:p2-metadata-default (default-p2-metadata-default) @ com.arabyhost.eclipse.cpanel.feature ---
+[INFO] 
+[INFO] --- tycho-p2-plugin:5.0.4:feature-p2-metadata (default-feature-p2-metadata) @ com.arabyhost.eclipse.cpanel.feature ---
+[INFO] 
+[INFO] ------< com.arabyhost.eclipse:com.arabyhost.eclipse.cpanel.tests >------
+[INFO] Building com.arabyhost.eclipse.cpanel.tests 1.0.0-SNAPSHOT         [4/5]
+[INFO]   from com.arabyhost.eclipse.cpanel.tests/pom.xml
+[INFO] ------------------------[ eclipse-test-plugin ]-------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ com.arabyhost.eclipse.cpanel.tests ---
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:build-qualifier (default-build-qualifier) @ com.arabyhost.eclipse.cpanel.tests ---
+[INFO] The project's OSGi version is 1.0.0.202612281017
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:validate-id (default-validate-id) @ com.arabyhost.eclipse.cpanel.tests ---
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:validate-version (default-validate-version) @ com.arabyhost.eclipse.cpanel.tests ---
+[INFO] 
+[INFO] --- target-platform-configuration:5.0.4:target-platform (default-target-platform) @ com.arabyhost.eclipse.cpanel.tests ---
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:validate-classpath (default-validate-classpath) @ com.arabyhost.eclipse.cpanel.tests ---
+[INFO] Resolving class path of com.arabyhost.eclipse.cpanel.tests
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ com.arabyhost.eclipse.cpanel.tests ---
+[INFO] skip non existing resourceDirectory /home/runner/work/arabybot-python/arabybot-python/plug/com.arabyhost.eclipse.cpanel.tests/src/main/resources
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:compile (default-compile) @ com.arabyhost.eclipse.cpanel.tests ---
+[INFO] Compiling 3 source files to /home/runner/work/arabybot-python/arabybot-python/plug/com.arabyhost.eclipse.cpanel.tests/target/classes using Eclipse Compiler for Java(TM) 3.46.0.v20260528-0407
+[INFO] 
+[INFO] --- tycho-ds:5.0.4:declarative-services (default-declarative-services) @ com.arabyhost.eclipse.cpanel.tests ---
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ com.arabyhost.eclipse.cpanel.tests ---
+[INFO] skip non existing resourceDirectory /home/runner/work/arabybot-python/arabybot-python/plug/com.arabyhost.eclipse.cpanel.tests/src/test/resources
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:update-consumer-pom (default-update-consumer-pom) @ com.arabyhost.eclipse.cpanel.tests ---
+[INFO] 98 system scoped dependencies were not mapped to maven artifacts
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:package-plugin (default-package-plugin) @ com.arabyhost.eclipse.cpanel.tests ---
+[INFO] Building jar: /home/runner/work/arabybot-python/arabybot-python/plug/com.arabyhost.eclipse.cpanel.tests/target/com.arabyhost.eclipse.cpanel.tests-1.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- tycho-p2-plugin:5.0.4:p2-metadata-default (default-p2-metadata-default) @ com.arabyhost.eclipse.cpanel.tests ---
+[INFO] 
+[INFO] --- tycho-surefire:5.0.4:test (default-test) @ com.arabyhost.eclipse.cpanel.tests ---
+[INFO] Selected test framework junit (5.0.0) with provider junit5 [5.0.0,6.0.0)
+[INFO] Executing test runtime with timeout (seconds): 0, logs, if any, will be placed at: /home/runner/work/arabybot-python/arabybot-python/plug/com.arabyhost.eclipse.cpanel.tests/target/work/data/.metadata/.log
+[INFO] Command line: /usr/lib/jvm/temurin-21-jdk-amd64/bin/java -Dosgi.noShutdown=false -Dosgi.os=linux -Dosgi.ws=gtk -Dosgi.arch=x86_64 -Dfile.encoding=UTF-8 -Dshots=/home/runner/work/arabybot-python/arabybot-python/plug/com.arabyhost.eclipse.cpanel.tests/target/shots -Dosgi.clean=true -jar /home/runner/.m2/repository/p2/osgi/bundle/org.eclipse.equinox.launcher/1.6.400.v20210924-0641/org.eclipse.equinox.launcher-1.6.400.v20210924-0641.jar -data /home/runner/work/arabybot-python/arabybot-python/plug/com.arabyhost.eclipse.cpanel.tests/target/work/data -install /home/runner/work/arabybot-python/arabybot-python/plug/com.arabyhost.eclipse.cpanel.tests/target/work -configuration /home/runner/work/arabybot-python/arabybot-python/plug/com.arabyhost.eclipse.cpanel.tests/target/work/configuration -application org.eclipse.tycho.surefire.osgibooter.uitest -testproperties /home/runner/work/arabybot-python/arabybot-python/plug/com.arabyhost.eclipse.cpanel.tests/target/surefire.properties -testApplication org.eclipse.ui.ide.workbench -product org.eclipse.sdk.ide -nosplash -eclipse.keyring /home/runner/work/arabybot-python/arabybot-python/plug/com.arabyhost.eclipse.cpanel.tests/target/keyring -eclipse.password /home/runner/work/arabybot-python/arabybot-python/plug/com.arabyhost.eclipse.cpanel.tests/keyring-password
+Launching application org.eclipse.ui.ide.workbench
+
+(java:3394): dbind-WARNING **: 10:19:45.489: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+Running com.arabyhost.eclipse.cpanel.ArchiveTest
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.047 s -- in com.arabyhost.eclipse.cpanel.ArchiveTest
+com.arabyhost.eclipse.cpanel.ArchiveTest.tarReadsIt -- Time elapsed: 0.023 s
+com.arabyhost.eclipse.cpanel.ArchiveTest.aRecordCountsItself -- Time elapsed: 0.006 s
+com.arabyhost.eclipse.cpanel.ArchiveTest.sizes -- Time elapsed: 0.005 s
+com.arabyhost.eclipse.cpanel.ArchiveTest.whatIsLeftOut -- Time elapsed: 0.002 s
+Running com.arabyhost.eclipse.cpanel.PublishTest
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 20.63 s -- in com.arabyhost.eclipse.cpanel.PublishTest
+com.arabyhost.eclipse.cpanel.PublishTest.aTokenThatIsNotKept -- Time elapsed: 6.483 s
+com.arabyhost.eclipse.cpanel.PublishTest.picture -- Time elapsed: 2.404 s
+com.arabyhost.eclipse.cpanel.PublishTest.aWrongToken -- Time elapsed: 2.251 s
+com.arabyhost.eclipse.cpanel.PublishTest.whatTheDialogSaysBeforeAnythingIsSent -- Time elapsed: 2.171 s
+com.arabyhost.eclipse.cpanel.PublishTest.publishesAFolder -- Time elapsed: 5.115 s
+com.arabyhost.eclipse.cpanel.PublishTest.anEmptyFolder -- Time elapsed: 2.201 s
+
+Results:
+
+Tests run: 10, Failures: 0, Errors: 0, Skipped: 0
+
+[INFO] All tests passed
+[INFO] 
+[INFO] ------< com.arabyhost.eclipse:com.arabyhost.eclipse.cpanel.site >-------
+[INFO] Building com.arabyhost.eclipse.cpanel.site 1.0.0-SNAPSHOT          [5/5]
+[INFO]   from com.arabyhost.eclipse.cpanel.site/pom.xml
+[INFO] -------------------------[ eclipse-repository ]-------------------------
+[INFO] Resolving dependencies of MavenProject: com.arabyhost.eclipse:com.arabyhost.eclipse.cpanel.site:1.0.0-SNAPSHOT @ /home/runner/work/arabybot-python/arabybot-python/plug/com.arabyhost.eclipse.cpanel.site/pom.xml
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ com.arabyhost.eclipse.cpanel.site ---
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:build-qualifier-aggregator (default-build-qualifier-aggregator) @ com.arabyhost.eclipse.cpanel.site ---
+[INFO] The project's OSGi version is 1.0.0.202612281017
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean-1) @ com.arabyhost.eclipse.cpanel.site ---
+[INFO] 
+[INFO] --- target-platform-configuration:5.0.4:target-platform (default-target-platform) @ com.arabyhost.eclipse.cpanel.site ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ com.arabyhost.eclipse.cpanel.site ---
+[INFO] skip non existing resourceDirectory /home/runner/work/arabybot-python/arabybot-python/plug/com.arabyhost.eclipse.cpanel.site/src/main/resources
+[INFO] 
+[INFO] --- tycho-p2-publisher:5.0.4:publish-osgi-ee (default-publish-osgi-ee) @ com.arabyhost.eclipse.cpanel.site ---
+[INFO] Published profile IUs: [a.jre.javase 21.0.0]
+[INFO] 
+[INFO] --- tycho-p2-publisher:5.0.4:publish-products (default-publish-products) @ com.arabyhost.eclipse.cpanel.site ---
+[INFO] 
+[INFO] --- tycho-p2-publisher:5.0.4:publish-categories (default-publish-categories) @ com.arabyhost.eclipse.cpanel.site ---
+[INFO] 
+[INFO] --- tycho-p2-publisher:5.0.4:attach-artifacts (default-attach-artifacts) @ com.arabyhost.eclipse.cpanel.site ---
+[INFO] 
+[INFO] --- tycho-p2-repository:5.0.4:assemble-repository (default-assemble-repository) @ com.arabyhost.eclipse.cpanel.site ---
+[INFO] 
+[INFO] --- tycho-p2-repository:5.0.4:archive-repository (default-archive-repository) @ com.arabyhost.eclipse.cpanel.site ---
+[INFO] Building zip: /home/runner/work/arabybot-python/arabybot-python/plug/com.arabyhost.eclipse.cpanel.site/target/com.arabyhost.eclipse.cpanel.site-1.0.0-SNAPSHOT.zip
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for cPanel Deploy for Eclipse 1.0.0-SNAPSHOT:
+[INFO] 
+[INFO] cPanel Deploy for Eclipse .......................... SUCCESS [  0.218 s]
+[INFO] com.arabyhost.eclipse.cpanel ....................... SUCCESS [ 38.790 s]
+[INFO] com.arabyhost.eclipse.cpanel.feature ............... SUCCESS [  0.648 s]
+[INFO] com.arabyhost.eclipse.cpanel.tests ................. SUCCESS [02:02 min]
+[INFO] com.arabyhost.eclipse.cpanel.site .................. SUCCESS [  0.458 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  02:53 min
+[INFO] Finished at: 2026-12-28T10:20:11Z
+[INFO] ------------------------------------------------------------------------
+X connection to :99 broken (explicit kill or server shutdown).
