@@ -1,0 +1,133 @@
+1.9.16 checksum ok
+1.10.18 checksum ok
+JAVA_HOME_11_X64=/usr/lib/jvm/temurin-11-jdk-amd64
+JAVA_HOME_25_X64=/usr/lib/jvm/temurin-25-jdk-amd64
+JAVA_HOME=/usr/lib/jvm/temurin-25-jdk-amd64
+JAVA_HOME_21_X64=/usr/lib/jvm/temurin-21-jdk-amd64
+JAVA_HOME_17_X64=/usr/lib/jvm/temurin-17-jdk-amd64
+openjdk version "1.8.0_514"
+Buildfile: /home/runner/work/arabybot-python/arabybot-python/build.xml
+
+jar:
+    [mkdir] Created dir: /home/runner/work/arabybot-python/arabybot-python/build/classes
+    [javac] Compiling 3 source files to /home/runner/work/arabybot-python/arabybot-python/build/classes
+     [copy] Copying 1 file to /home/runner/work/arabybot-python/arabybot-python/build/classes
+      [jar] Building jar: /home/runner/work/arabybot-python/arabybot-python/build/ant-cpanel.jar
+
+BUILD SUCCESSFUL
+Total time: 0 seconds
+Archive:  build/ant-cpanel.jar
+  Length      Date    Time    Name
+---------  ---------- -----   ----
+        0  2026-12-28 07:47   META-INF/
+      231  2026-12-28 07:47   META-INF/MANIFEST.MF
+        0  2026-12-28 07:47   com/
+        0  2026-12-28 07:47   com/arabyhost/
+        0  2026-12-28 07:47   com/arabyhost/ant/
+      279  2026-12-28 07:47   com/arabyhost/ant/Account$Body.class
+    11097  2026-12-28 07:47   com/arabyhost/ant/Account.class
+      509  2026-12-28 07:47   com/arabyhost/ant/DeployTask$NotDone.class
+    15340  2026-12-28 07:47   com/arabyhost/ant/DeployTask.class
+     3633  2026-12-28 07:47   com/arabyhost/ant/Json.class
+      126  2026-12-28 07:47   com/arabyhost/ant/antlib.xml
+     1066  2026-12-28 07:47   META-INF/LICENSE
+---------                     -------
+    32281                     12 files
+Gradle 9.9.4
+Apache Maven 3.9.15 (98b2cdbfdb5f1ac8781f537ea9acccaed7922349)
+=== ant 1.9.16 java /usr/lib/jvm/java-8-openjdk-amd64
+test_a_broken_server (__main__.Builds.test_a_broken_server) ... ok
+test_a_build_that_goes_on (__main__.Builds.test_a_build_that_goes_on) ... ok
+test_a_certificate_nobody_signed (__main__.Builds.test_a_certificate_nobody_signed) ... ok
+test_a_deep_target_and_files_of_a_zip (__main__.Builds.test_a_deep_target_and_files_of_a_zip) ... ok
+test_a_full_account (__main__.Builds.test_a_full_account) ... ok
+test_a_host_that_is_an_address (__main__.Builds.test_a_host_that_is_an_address) ... ok
+test_a_proxy (__main__.Builds.test_a_proxy) ... ok
+test_a_refused_upload (__main__.Builds.test_a_refused_upload) ... ok
+test_a_target_outside_the_account (__main__.Builds.test_a_target_outside_the_account) ... ok
+test_a_token_file_with_two_lines (__main__.Builds.test_a_token_file_with_two_lines) ... ok
+test_a_wrong_token (__main__.Builds.test_a_wrong_token) ... ok
+test_another_service (__main__.Builds.test_another_service) ... ok
+test_deploys_and_leaves_the_rest_alone (__main__.Builds.test_deploys_and_leaves_the_rest_alone) ... ok
+test_from_gradle (__main__.Builds.test_from_gradle) ... skipped 'Gradle 9 needs Java 17'
+test_from_maven (__main__.Builds.test_from_maven) ... ok
+test_no_files (__main__.Builds.test_no_files) ... ok
+test_no_host (__main__.Builds.test_no_host) ... ok
+test_the_token_from_the_environment (__main__.Builds.test_the_token_from_the_environment) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 10.578s
+
+OK (skipped=1)
+=== ant 1.9.16 java /usr/lib/jvm/temurin-25-jdk-amd64
+test_a_broken_server (__main__.Builds.test_a_broken_server) ... ok
+test_a_build_that_goes_on (__main__.Builds.test_a_build_that_goes_on) ... ok
+test_a_certificate_nobody_signed (__main__.Builds.test_a_certificate_nobody_signed) ... ok
+test_a_deep_target_and_files_of_a_zip (__main__.Builds.test_a_deep_target_and_files_of_a_zip) ... ok
+test_a_full_account (__main__.Builds.test_a_full_account) ... ok
+test_a_host_that_is_an_address (__main__.Builds.test_a_host_that_is_an_address) ... ok
+test_a_proxy (__main__.Builds.test_a_proxy) ... ok
+test_a_refused_upload (__main__.Builds.test_a_refused_upload) ... ok
+test_a_target_outside_the_account (__main__.Builds.test_a_target_outside_the_account) ... ok
+test_a_token_file_with_two_lines (__main__.Builds.test_a_token_file_with_two_lines) ... ok
+test_a_wrong_token (__main__.Builds.test_a_wrong_token) ... ok
+test_another_service (__main__.Builds.test_another_service) ... ok
+test_deploys_and_leaves_the_rest_alone (__main__.Builds.test_deploys_and_leaves_the_rest_alone) ... ok
+test_from_gradle (__main__.Builds.test_from_gradle) ... ok
+test_from_maven (__main__.Builds.test_from_maven) ... ok
+test_no_files (__main__.Builds.test_no_files) ... ok
+test_no_host (__main__.Builds.test_no_host) ... ok
+test_the_token_from_the_environment (__main__.Builds.test_the_token_from_the_environment) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 25.368s
+
+OK
+=== ant 1.10.18 java /usr/lib/jvm/java-8-openjdk-amd64
+test_a_broken_server (__main__.Builds.test_a_broken_server) ... ok
+test_a_build_that_goes_on (__main__.Builds.test_a_build_that_goes_on) ... ok
+test_a_certificate_nobody_signed (__main__.Builds.test_a_certificate_nobody_signed) ... ok
+test_a_deep_target_and_files_of_a_zip (__main__.Builds.test_a_deep_target_and_files_of_a_zip) ... ok
+test_a_full_account (__main__.Builds.test_a_full_account) ... ok
+test_a_host_that_is_an_address (__main__.Builds.test_a_host_that_is_an_address) ... ok
+test_a_proxy (__main__.Builds.test_a_proxy) ... ok
+test_a_refused_upload (__main__.Builds.test_a_refused_upload) ... ok
+test_a_target_outside_the_account (__main__.Builds.test_a_target_outside_the_account) ... ok
+test_a_token_file_with_two_lines (__main__.Builds.test_a_token_file_with_two_lines) ... ok
+test_a_wrong_token (__main__.Builds.test_a_wrong_token) ... ok
+test_another_service (__main__.Builds.test_another_service) ... ok
+test_deploys_and_leaves_the_rest_alone (__main__.Builds.test_deploys_and_leaves_the_rest_alone) ... ok
+test_from_gradle (__main__.Builds.test_from_gradle) ... skipped 'Gradle 9 needs Java 17'
+test_from_maven (__main__.Builds.test_from_maven) ... ok
+test_no_files (__main__.Builds.test_no_files) ... ok
+test_no_host (__main__.Builds.test_no_host) ... ok
+test_the_token_from_the_environment (__main__.Builds.test_the_token_from_the_environment) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 10.890s
+
+OK (skipped=1)
+=== ant 1.10.18 java /usr/lib/jvm/temurin-25-jdk-amd64
+test_a_broken_server (__main__.Builds.test_a_broken_server) ... ok
+test_a_build_that_goes_on (__main__.Builds.test_a_build_that_goes_on) ... ok
+test_a_certificate_nobody_signed (__main__.Builds.test_a_certificate_nobody_signed) ... ok
+test_a_deep_target_and_files_of_a_zip (__main__.Builds.test_a_deep_target_and_files_of_a_zip) ... ok
+test_a_full_account (__main__.Builds.test_a_full_account) ... ok
+test_a_host_that_is_an_address (__main__.Builds.test_a_host_that_is_an_address) ... ok
+test_a_proxy (__main__.Builds.test_a_proxy) ... ok
+test_a_refused_upload (__main__.Builds.test_a_refused_upload) ... ok
+test_a_target_outside_the_account (__main__.Builds.test_a_target_outside_the_account) ... ok
+test_a_token_file_with_two_lines (__main__.Builds.test_a_token_file_with_two_lines) ... ok
+test_a_wrong_token (__main__.Builds.test_a_wrong_token) ... ok
+test_another_service (__main__.Builds.test_another_service) ... ok
+test_deploys_and_leaves_the_rest_alone (__main__.Builds.test_deploys_and_leaves_the_rest_alone) ... ok
+test_from_gradle (__main__.Builds.test_from_gradle) ... ok
+test_from_maven (__main__.Builds.test_from_maven) ... ok
+test_no_files (__main__.Builds.test_no_files) ... ok
+test_no_host (__main__.Builds.test_no_host) ... ok
+test_the_token_from_the_environment (__main__.Builds.test_the_token_from_the_environment) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 15.646s
+
+OK
