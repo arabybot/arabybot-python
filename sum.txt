@@ -1,0 +1,165 @@
+install exit 0
+bacula-bscan 15.0.3-3;bacula-common 15.0.3-3;bacula-common-sqlite3 15.0.3-3;bacula-console 15.0.3-3;bacula-director 15.0.3-3;bacula-director-sqlite3 15.0.3-3;bacula-fd 15.0.3-3;bacula-sd 15.0.3-3;
+client install exit 0
+db ok
+dir config ok
+sd config ok
+fd config ok
+sd up
+fd up
+dir up
+=== wrong password
+client up
+[DE0065] Director unable to authenticate with File Daemon at "web1.example.com:9102". Possible causes:
+Passwords or names not the same or
+Maximum Concurrent Jobs exceeded on the FD or
+FD networking messed up (restart daemon).
+For help, please see: http://www.bacula.org/rel-manual/en/problems/Bacula_Frequently_Asked_Que.html
+messages
+You have no messages.
+quit
+fd ok
+client up
+=== first full
+  FD Files Written:       271
+  SD Files Written:       271
+  Encryption:             no
+  Termination:            Backup OK
+  FD Files Written:       9
+  SD Files Written:       9
+  Encryption:             no
+  Termination:            Backup OK
+=== dump script that fails (exit 2)
+mariadb-dump: Got error: 1049: "Unknown database 'nosuchdb'" when selecting the database
+exit 2
+28-Dec 18:28 web1-fd JobId 3: shell command: run ClientRunBeforeJob "/usr/local/sbin/db-dump.sh"
+28-Dec 18:28 web1-fd JobId 3: ClientRunBeforeJob: mariadb-dump: Got error: 1049: "Unknown database 'nosuchdb'" when selecting the database
+28-Dec 18:28 web1-fd JobId 3: Error: Runscript: ClientRunBeforeJob returned non-zero status=2. ERR=Child exited with code 2
+28-Dec 18:28 backup.example.com-dir JobId 3: Fatal error: [DE0031] Bad response to ClientRunBeforeJob command: wanted 2000 OK RunBefore
+28-Dec 18:28 backup.example.com-dir JobId 3: Fatal error: Client "web1-fd" RunScript failed.
+28-Dec 18:28 backup.example.com-dir JobId 3: Error: Bacula backup.example.com-dir 15.0.3 (25Mar25):
+  FD Files Written:       0
+  SD Files Written:       0
+  Non-fatal FD errors:    2
+  SD Errors:              0
+  FD termination status:  Error
+  Termination:            *** Backup Error ***
+total 8
+-rw------- 1 root root 2296 Dec 28 18:28 shop.sql
+-rw------- 1 root root  881 Dec 28 18:28 shop.sql.new
+=== encryption
+/usr/bin/openssl
+total 32
+-rw-r----- 1 root bacula 1120 Dec 28 18:28 bacula-fd.conf
+-rw------- 1 root root    500 Dec 28 18:27 common_default_passwords
+-rw------- 1 root root   1452 Dec 28 18:28 master.cert
+-rw------- 1 root root   2484 Dec 28 18:28 master.key
+drwxr-xr-x 2 root root   4096 Dec 28 18:27 scripts
+-rw------- 1 root root   1456 Dec 28 18:28 web1-fd.cert
+-rw------- 1 root root   2484 Dec 28 18:28 web1-fd.key
+-rw------- 1 root root   3940 Dec 28 18:28 web1-fd.pem
+fd ok
+client up
+  FD Files Written:       9
+  SD Files Written:       9
+  Encryption:             yes
+  Non-fatal FD errors:    0
+  SD Errors:              0
+  Termination:            Backup OK
+enc-0003
+plain-0002
+web1-0001
+plain-0002 content 1 name 2
+enc-0003 content 0 name 2
+-- on its own machine
+  Files Restored:         9
+  FD Errors:              0
+  Termination:            Restore OK
+v1 index PLAINMARKER-7731
+same
+-- on another machine, no key
+28-Dec 18:29 backup.example.com-fd JobId 6: Error: No private decryption keys have been defined to decrypt encrypted backup data.
+28-Dec 18:29 backup.example.com-fd JobId 6: Error: No private decryption keys have been defined to decrypt encrypted backup data.
+28-Dec 18:29 backup.example.com-fd JobId 6: Error: No private decryption keys have been defined to decrypt encrypted backup data.
+28-Dec 18:29 backup.example.com-fd JobId 6: Error: No private decryption keys have been defined to decrypt encrypted backup data.
+28-Dec 18:29 backup.example.com-fd JobId 6: Error: No private decryption keys have been defined to decrypt encrypted backup data.
+28-Dec 18:29 backup.example.com-dir JobId 6: Error: Bacula backup.example.com-dir 15.0.3 (25Mar25):
+  Files Restored:         9
+  FD Errors:              5
+total 8
+-rw------- 1 root     root        0 Dec 28 18:29 index.html
+drwxr-xr-x 2 www-data www-data 4096 Jan  5  2024 old
+drwxr-xr-x 2 www-data www-data 4096 Dec 28 18:27 uploads
+0000000
+-- on another machine, master key
+ok
+fd up
+  Files Restored:         9
+  FD Errors:              0
+  Termination:            Restore OK
+v1 index PLAINMARKER-7731
+=== pool full
+  Termination:            Backup OK
+    Storage:      "FileChgr1-Dev1" (/srv/bacula)
+    Pool:         tiny
+    Media type:   File1
+status dir running
+backup.example.com-dir Version: 15.0.3 (25 March 2025) x86_64-pc-linux-gnu debian trixie/sid
+Daemon started 28-Dec-26 18:27, conf reloaded 28-Dec-2026 18:27:51
+ Jobs: run=8, running=1 max=20 mode=0,0
+ Crypto: fips=N/A crypto=OpenSSL 3.5.0 8 Apr 2025
+ Heap: heap=1,052,672 smbytes=494,371 max_bytes=1,663,121 bufs=594 max_bufs=640
+ Res: njobs=8 nclients=2 nstores=2 npools=7 ncats=1 nfsets=4 nscheds=3
+
+Scheduled Jobs (3/50):
+Level          Type     Pri  Scheduled          Job Name           Volume
+===================================================================================
+Incremental    Backup    10  28-Dec-26 23:05    BackupClient1      *unknown*
+Full           Backup    11  28-Dec-26 23:10    BackupCatalog      *unknown*
+Incremental    Backup    10  29-Dec-26 02:05    web1               web1-0001
+====
+
+Running Jobs:
+Console connected using TLS at 28-Dec-26 18:29
+ JobId  Type Level     Files     Bytes  Name              Status
+======================================================================
+     9  Back Full          0         0  tiny              is waiting for an appendable Volume
+====
+
+Terminated Jobs:
+ JobId  Level     Files      Bytes   Status   Finished        Name 
+====================================================================
+     1  Full         271    3.134 M  OK       28-Dec-26 18:28 web1
+     2  Full           9    3.000 M  OK       28-Dec-26 18:28 plain
+     3  Incr           0         0   Error    28-Dec-26 18:28 web1
+     4  Full           9    3.004 M  OK       28-Dec-26 18:28 enc
+     5  Restore        9    3.000 M  OK       28-Dec-26 18:28 RestoreFiles
+     6  Restore        9         0   Error    28-Dec-26 18:29 RestoreFiles
+     7  Restore        9    3.000 M  OK       28-Dec-26 18:29 RestoreFiles
+     8  Full           9    3.004 M  OK       28-Dec-26 18:29 tiny
+
+====
+cancel all yes
+2001 Job "tiny.2026-12-28_18.29.19_22" marked to be canceled.
+3000 JobId=9 Job="tiny.2026-12-28_18.29.19_22" marked to be canceled.
+JobId 9, Job tiny.2026-12-28_18.29.19_22 marked to be canceled.
+You have messages.
+quit
+=== estimate
+  SD Errors:              1
+  FD termination status:  Canceled
+  SD termination status:  Canceled
+  Termination:            Backup Canceled
+
+=== catalogue rebuilt from the volumes
+sqlite3
+/usr/share/bacula-director/create_sqlite3_database
+/usr/share/bacula-director/drop_sqlite3_database
+/usr/share/bacula-director/drop_sqlite3_tables
+/usr/share/bacula-director/grant_sqlite3_privileges
+/usr/share/bacula-director/make_sqlite3_tables
+/usr/share/bacula-director/update_sqlite3_tables
+/usr/share/dbconfig-common/data/bacula-director-sqlite3
+/usr/share/dbconfig-common/data/bacula-director-sqlite3/install
+/usr/share/dbconfig-common/data/bacula-director-sqlite3/install/sqlite3
+/usr/share/dbconfig-common/data/bacula-director-sqlite3/upgrade
