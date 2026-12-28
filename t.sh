@@ -1,0 +1,3 @@
+mkdir -p ../out
+for u in http://www.iptel.org/sems http://www.iptel.org/serweb http://www.sipsak.org http://www.wesip.eu http://www.openimscore.org http://www.rtpproxy.org http://openseradmin.sourceforge.net/ http://www.sipwise.com/wizard http://www.sipwise.com/products/spce/ http://siremis.asipto.com/ http://sourceforge.net/projects/cpled/ http://sip-router.org/ https://github.com/sems-server/sems https://sipsak.org/; do curl -sL -m 25 -A 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/143.0 Safari/537.36' -o x.html -w "%{http_code} %{size_download} $u -> %{url_effective} " "$u"; grep -oiE '<title>[^<]*' x.html | head -1 | cut -c1-90; echo; done
+true
