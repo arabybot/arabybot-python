@@ -1,0 +1,87 @@
+my address is low
+litespeed alone-high/index.html 200
+litespeed alone-high/admin-ajax.php 200
+litespeed alone-low/index.html 200
+litespeed alone-low/admin-ajax.php 200
+litespeed any-high/index.html 403
+litespeed any-high/admin-ajax.php 403
+litespeed any-low/index.html 200
+litespeed any-low/admin-ajax.php 200
+litespeed files-high/index.html 403
+litespeed files-high/admin-ajax.php 200
+litespeed files-low/index.html 200
+litespeed files-low/admin-ajax.php 200
+litespeed first-high/index.html 403
+litespeed first-high/admin-ajax.php 403
+litespeed first-low/index.html 200
+litespeed first-low/admin-ajax.php 200
+litespeed high2/index.html 403
+litespeed high2/admin-ajax.php 200
+litespeed host/index.html 403
+litespeed host/admin-ajax.php 403
+litespeed line-high/index.html 403
+litespeed line-high/admin-ajax.php 403
+litespeed line-low/index.html 200
+litespeed line-low/admin-ajax.php 200
+litespeed low2/index.html 200
+litespeed low2/admin-ajax.php 200
+litespeed many-high/index.html 403
+litespeed many-high/admin-ajax.php 403
+litespeed many-low/index.html 200
+litespeed many-low/admin-ajax.php 200
+litespeed not/index.html 403
+litespeed not/admin-ajax.php 403
+litespeed old-high/index.html 403
+litespeed old-high/admin-ajax.php 403
+litespeed old-low/index.html 200
+litespeed old-low/admin-ajax.php 200
+litespeed rw-1/index.html 403
+litespeed rw-1/admin-ajax.php 403
+docker.io/library/httpd:2.4
+docker.io/curlimages/curl:latest
+78fa896b25addeb4fdab058bba71213b37574871c6cc03499defd19d54ef38dd
+web server at 172.17.0.2
+inet 172.17.0.3
+apache alone-high/index.html 200
+apache alone-high/admin-ajax.php 200
+apache alone-low/index.html 403
+apache alone-low/admin-ajax.php 403
+apache any-high/index.html 200
+apache any-high/admin-ajax.php 200
+apache any-low/index.html 403
+apache any-low/admin-ajax.php 403
+apache files-high/index.html 200
+apache files-high/admin-ajax.php 200
+apache files-low/index.html 403
+apache files-low/admin-ajax.php 200
+apache first-high/index.html 200
+apache first-high/admin-ajax.php 200
+apache first-low/index.html 403
+apache first-low/admin-ajax.php 403
+apache high2/index.html 200
+apache high2/admin-ajax.php 200
+apache host/index.html 403
+apache host/admin-ajax.php 403
+apache line-high/index.html 200
+apache line-high/admin-ajax.php 200
+apache line-low/index.html 403
+apache line-low/admin-ajax.php 403
+apache low2/index.html 403
+apache low2/admin-ajax.php 200
+apache many-high/index.html 200
+apache many-high/admin-ajax.php 200
+apache many-low/index.html 403
+apache many-low/admin-ajax.php 403
+apache not/index.html 500
+apache not/admin-ajax.php 500
+apache old-high/index.html 200
+apache old-high/admin-ajax.php 200
+apache old-low/index.html 403
+apache old-low/admin-ajax.php 403
+apache rw-1/index.html 403
+apache rw-1/admin-ajax.php 403
+Server version: Apache/2.4.72 (Unix)
+[Mon Dec 28 08:22:17.288768 2026] [core:alert] [pid 9:tid 21] [client 172.17.0.3:48010] /usr/local/apache2/htdocs/not/.htaccess: ip address '0.0.0.0/0' appears to be invalid: The specified network mas
+[Mon Dec 28 08:22:17.293798 2026] [core:alert] [pid 9:tid 25] [client 172.17.0.3:48024] /usr/local/apache2/htdocs/not/.htaccess: ip address '0.0.0.0/0' appears to be invalid: The specified network mas
+[Mon Dec 28 08:22:17.309228 2026] [access_compat:error] [pid 10:tid 34] [client 172.17.0.3:48052] AH01797: client denied by server configuration: /usr/local/apache2/htdocs/old-low/index.html
+[Mon Dec 28 08:22:17.314322 2026] [access_compat:error] [pid 12:tid 72] [client 172.17.0.3:48062] AH01797: client denied by server configuration: /usr/local/apache2/htdocs/old-low/admin-ajax.php
