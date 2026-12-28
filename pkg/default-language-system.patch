@@ -1,0 +1,16 @@
+diff --git a/fop-core/src/main/java/org/apache/fop/complexscripts/fonts/GlyphTable.java b/fop-core/src/main/java/org/apache/fop/complexscripts/fonts/GlyphTable.java
+index f9a3d07..beebc9e 100644
+--- a/fop-core/src/main/java/org/apache/fop/complexscripts/fonts/GlyphTable.java
++++ b/fop-core/src/main/java/org/apache/fop/complexscripts/fonts/GlyphTable.java
+@@ -228,7 +228,10 @@ public class GlyphTable {
+             }
+             matchedLookups.put(lsm, lm);
+         }
+-        if (lm.isEmpty() && !OTFScript.isDefault(script) && !OTFScript.isWildCard(script)) {
++        if (lm.isEmpty() && !OTFLanguage.isDefault(language) && !OTFLanguage.isWildCard(language)) {
++            // the font has no language system for this language: use the default one of the same script
++            return matchLookups(script, OTFLanguage.DEFAULT, feature);
++        } else if (lm.isEmpty() && !OTFScript.isDefault(script) && !OTFScript.isWildCard(script)) {
+             return matchLookups(OTFScript.DEFAULT, OTFLanguage.DEFAULT, feature);
+         } else {
+             return lm;

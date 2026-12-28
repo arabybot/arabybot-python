@@ -1,0 +1,52 @@
+openjdk version "25.0.5.1" 2026-11-17 LTS
+total 2164
+drwxr-xr-x 2 runner runner   4096 Dec 28 14:17 .
+drwxr-xr-x 3 runner runner   4096 Dec 28 14:17 ..
+-rw-r--r-- 1 runner runner 152824 Dec 28 14:17 Almarai-Regular.ttf
+-rw-r--r-- 1 runner runner 110696 Dec 28 14:17 ArefRuqaa-Regular.ttf
+-rw-r--r-- 1 runner runner 138664 Dec 28 14:17 ElMessiri.ttf
+-rw-r--r-- 1 runner runner 573500 Dec 28 14:17 Harmattan-Regular.ttf
+-rw-r--r-- 1 runner runner 241092 Dec 28 14:17 Lateef-Regular.ttf
+-rw-r--r-- 1 runner runner 296896 Dec 28 14:17 MarkaziText.ttf
+-rw-r--r-- 1 runner runner   4391 Dec 28 14:17 OFL-almarai.txt
+-rw-r--r-- 1 runner runner   4464 Dec 28 14:17 OFL-arefruqaa.txt
+-rw-r--r-- 1 runner runner   4390 Dec 28 14:17 OFL-elmessiri.txt
+-rw-r--r-- 1 runner runner   4777 Dec 28 14:17 OFL-harmattan.txt
+-rw-r--r-- 1 runner runner   4603 Dec 28 14:17 OFL-lateef.txt
+-rw-r--r-- 1 runner runner   4485 Dec 28 14:17 OFL-markazitext.txt
+-rw-r--r-- 1 runner runner   4444 Dec 28 14:17 OFL-readexpro.txt
+-rw-r--r-- 1 runner runner   4495 Dec 28 14:17 OFL-scheherazadenew.txt
+-rw-r--r-- 1 runner runner 278544 Dec 28 14:17 ReadexPro.ttf
+-rw-r--r-- 1 runner runner 331504 Dec 28 14:17 ScheherazadeNew-Regular.ttf
+      5 Dec 28, 2026 2:17:34 PM org.apache.fop.apps.FOUserAgent processEvent
+      5 Dec 28, 2026 2:17:34 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      3 Dec 28, 2026 2:17:35 PM org.apache.fop.apps.FOUserAgent processEvent
+      2 Dec 28, 2026 2:17:35 PM org.apache.fop.complexscripts.fonts.GlyphClassTable$CoverageSetClassTable <init>
+      7 WARNING: coverage set class table not yet supported
+Note: /home/runner/work/arabybot-python/arabybot-python/GlyphTable.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+fop-2.12 page 1 827x591
+fop-2.12 page 2 827x591
+fop-2.12 page 3 827x591
+fop-2.12 page 4 827x591
+fop-2.12 page 5 827x591
+fop-2.12 page 6 827x591
+fop-2.12 page 7 827x591
+fop-2.12 page 8 827x591
+fop-2.12-with-patch page 1 827x591
+fop-2.12-with-patch page 2 827x591
+fop-2.12-with-patch page 3 827x591
+fop-2.12-with-patch page 4 827x591
+fop-2.12-with-patch page 5 827x591
+fop-2.12-with-patch page 6 827x591
+fop-2.12-with-patch page 7 827x591
+fop-2.12-with-patch page 8 827x591
+total 192
+drwxr-xr-x 3 runner runner  4096 Dec 28 14:17 .
+drwxr-xr-x 5 runner runner  4096 Dec 28 14:17 ..
+-rw-r--r-- 1 runner runner  1072 Dec 28 14:17 default-language-system.patch
+drwxr-xr-x 2 runner runner  4096 Dec 28 14:17 fonts
+-rw-r--r-- 1 runner runner 74439 Dec 28 14:17 fop-2.12-with-patch.pdf
+-rw-r--r-- 1 runner runner 82090 Dec 28 14:17 fop-2.12.pdf
+-rw-r--r-- 1 runner runner  1277 Dec 28 14:17 fop.xconf
+-rw-r--r-- 1 runner runner 10604 Dec 28 14:17 test.fo
