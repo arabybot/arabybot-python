@@ -1,0 +1,5 @@
+ar: creating libtz.a
+a - localtime.o
+a - asctime.o
+a - difftime.o
+a - strftime.o
