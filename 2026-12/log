@@ -1,0 +1,271 @@
+Openbox-Message: Unable to find a valid menu file "/var/lib/openbox/debian-menu.xml"
+[INFO] Scanning for projects...
+[INFO] Tycho Version:  5.0.4 (c4349ee27dfde2817dfc7121b5f84bfb9eeb0195)
+[INFO] Tycho Mode:     project
+[INFO] Tycho Builder:  maven
+[INFO] Build Threads:  1
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] Arabic Search for Eclipse                                          [pom]
+[INFO] com.arabybot.eclipse.search                             [eclipse-plugin]
+[INFO] com.arabybot.eclipse.search.feature                    [eclipse-feature]
+[INFO] com.arabybot.eclipse.search.tests                  [eclipse-test-plugin]
+[INFO] com.arabybot.eclipse.search.site                    [eclipse-repository]
+[INFO] 
+[INFO] -----------------< com.arabybot.eclipse:arabic-search >-----------------
+[INFO] Building Arabic Search for Eclipse 1.0.0-SNAPSHOT                  [1/5]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ arabic-search ---
+[INFO] 
+[INFO] ----------< com.arabybot.eclipse:com.arabybot.eclipse.search >----------
+[INFO] Building com.arabybot.eclipse.search 1.0.0-SNAPSHOT                [2/5]
+[INFO]   from com.arabybot.eclipse.search/pom.xml
+[INFO] ---------------------------[ eclipse-plugin ]---------------------------
+[INFO] ### Using TychoRepositoryTransport for remote P2 access ###
+[INFO]     Cache location:         /home/runner/.m2/repository/.cache/tycho
+[INFO]     Transport mode:         online
+[INFO]     Http Transport type:    Java11Client
+[INFO]     Update mode:            cache first
+[INFO]     Minimum cache duration: 60 minutes
+[INFO]       (you can configure this with -Dtycho.p2.transport.min-cache-minutes=<desired minimum cache duration>)
+[INFO] Adding repository https://download.eclipse.org/releases/2026-12
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ com.arabybot.eclipse.search ---
+[INFO] Deleting /home/runner/work/arabybot-python/arabybot-python/plug/com.arabybot.eclipse.search/target
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:build-qualifier (default-build-qualifier) @ com.arabybot.eclipse.search ---
+[INFO] The project's OSGi version is 1.0.0.202612281047
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:validate-id (default-validate-id) @ com.arabybot.eclipse.search ---
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:validate-version (default-validate-version) @ com.arabybot.eclipse.search ---
+[INFO] 
+[INFO] --- target-platform-configuration:5.0.4:target-platform (default-target-platform) @ com.arabybot.eclipse.search ---
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:validate-classpath (default-validate-classpath) @ com.arabybot.eclipse.search ---
+[INFO] Resolving class path of com.arabybot.eclipse.search
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ com.arabybot.eclipse.search ---
+[INFO] skip non existing resourceDirectory /home/runner/work/arabybot-python/arabybot-python/plug/com.arabybot.eclipse.search/src/main/resources
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:compile (default-compile) @ com.arabybot.eclipse.search ---
+[INFO] Compiling 6 source files to /home/runner/work/arabybot-python/arabybot-python/plug/com.arabybot.eclipse.search/target/classes using Eclipse Compiler for Java(TM) 3.46.0.v20260528-0407
+[INFO] 
+[INFO] --- tycho-bnd:5.0.4:process (default-process) @ com.arabybot.eclipse.search ---
+[INFO] 
+[INFO] --- tycho-ds:5.0.4:declarative-services (default-declarative-services) @ com.arabybot.eclipse.search ---
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ com.arabybot.eclipse.search ---
+[INFO] skip non existing resourceDirectory /home/runner/work/arabybot-python/arabybot-python/plug/com.arabybot.eclipse.search/src/test/resources
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:testCompile (default-testCompile) @ com.arabybot.eclipse.search ---
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:update-consumer-pom (default-update-consumer-pom) @ com.arabybot.eclipse.search ---
+[INFO] 80 system scoped dependencies were not mapped to maven artifacts
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:package-plugin (default-package-plugin) @ com.arabybot.eclipse.search ---
+[INFO] Building jar: /home/runner/work/arabybot-python/arabybot-python/plug/com.arabybot.eclipse.search/target/com.arabybot.eclipse.search-1.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- tycho-p2-plugin:5.0.4:p2-metadata-default (default-p2-metadata-default) @ com.arabybot.eclipse.search ---
+[INFO] 
+[INFO] ------< com.arabybot.eclipse:com.arabybot.eclipse.search.feature >------
+[INFO] Building com.arabybot.eclipse.search.feature 1.0.0-SNAPSHOT        [3/5]
+[INFO]   from com.arabybot.eclipse.search.feature/pom.xml
+[INFO] --------------------------[ eclipse-feature ]---------------------------
+[INFO] Resolving dependencies of MavenProject: com.arabybot.eclipse:com.arabybot.eclipse.search.feature:1.0.0-SNAPSHOT @ /home/runner/work/arabybot-python/arabybot-python/plug/com.arabybot.eclipse.search.feature/pom.xml
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ com.arabybot.eclipse.search.feature ---
+[INFO] Deleting /home/runner/work/arabybot-python/arabybot-python/plug/com.arabybot.eclipse.search.feature/target
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:build-qualifier-aggregator (default-build-qualifier-aggregator) @ com.arabybot.eclipse.search.feature ---
+[INFO] The project's OSGi version is 1.0.0.202612281047
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:validate-id (default-validate-id) @ com.arabybot.eclipse.search.feature ---
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:validate-version (default-validate-version) @ com.arabybot.eclipse.search.feature ---
+[INFO] 
+[INFO] --- target-platform-configuration:5.0.4:target-platform (default-target-platform) @ com.arabybot.eclipse.search.feature ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ com.arabybot.eclipse.search.feature ---
+[INFO] skip non existing resourceDirectory /home/runner/work/arabybot-python/arabybot-python/plug/com.arabybot.eclipse.search.feature/src/main/resources
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:update-consumer-pom (default-update-consumer-pom) @ com.arabybot.eclipse.search.feature ---
+[INFO] 80 system scoped dependencies were not mapped to maven artifacts
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:package-feature (default-package-feature) @ com.arabybot.eclipse.search.feature ---
+[INFO] Building jar: /home/runner/work/arabybot-python/arabybot-python/plug/com.arabybot.eclipse.search.feature/target/com.arabybot.eclipse.search.feature-1.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- tycho-p2-plugin:5.0.4:p2-metadata-default (default-p2-metadata-default) @ com.arabybot.eclipse.search.feature ---
+[INFO] 
+[INFO] --- tycho-p2-plugin:5.0.4:feature-p2-metadata (default-feature-p2-metadata) @ com.arabybot.eclipse.search.feature ---
+[INFO] 
+[INFO] -------< com.arabybot.eclipse:com.arabybot.eclipse.search.tests >-------
+[INFO] Building com.arabybot.eclipse.search.tests 1.0.0-SNAPSHOT          [4/5]
+[INFO]   from com.arabybot.eclipse.search.tests/pom.xml
+[INFO] ------------------------[ eclipse-test-plugin ]-------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ com.arabybot.eclipse.search.tests ---
+[INFO] Deleting /home/runner/work/arabybot-python/arabybot-python/plug/com.arabybot.eclipse.search.tests/target
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:build-qualifier (default-build-qualifier) @ com.arabybot.eclipse.search.tests ---
+[INFO] The project's OSGi version is 1.0.0.202612281047
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:validate-id (default-validate-id) @ com.arabybot.eclipse.search.tests ---
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:validate-version (default-validate-version) @ com.arabybot.eclipse.search.tests ---
+[INFO] 
+[INFO] --- target-platform-configuration:5.0.4:target-platform (default-target-platform) @ com.arabybot.eclipse.search.tests ---
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:validate-classpath (default-validate-classpath) @ com.arabybot.eclipse.search.tests ---
+[INFO] Resolving class path of com.arabybot.eclipse.search.tests
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ com.arabybot.eclipse.search.tests ---
+[INFO] skip non existing resourceDirectory /home/runner/work/arabybot-python/arabybot-python/plug/com.arabybot.eclipse.search.tests/src/main/resources
+[INFO] 
+[INFO] --- tycho-compiler:5.0.4:compile (default-compile) @ com.arabybot.eclipse.search.tests ---
+[INFO] Compiling 2 source files to /home/runner/work/arabybot-python/arabybot-python/plug/com.arabybot.eclipse.search.tests/target/classes using Eclipse Compiler for Java(TM) 3.46.0.v20260528-0407
+[INFO] 
+[INFO] --- tycho-ds:5.0.4:declarative-services (default-declarative-services) @ com.arabybot.eclipse.search.tests ---
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ com.arabybot.eclipse.search.tests ---
+[INFO] skip non existing resourceDirectory /home/runner/work/arabybot-python/arabybot-python/plug/com.arabybot.eclipse.search.tests/src/test/resources
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:update-consumer-pom (default-update-consumer-pom) @ com.arabybot.eclipse.search.tests ---
+[INFO] 85 system scoped dependencies were not mapped to maven artifacts
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:package-plugin (default-package-plugin) @ com.arabybot.eclipse.search.tests ---
+[INFO] Building jar: /home/runner/work/arabybot-python/arabybot-python/plug/com.arabybot.eclipse.search.tests/target/com.arabybot.eclipse.search.tests-1.0.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- tycho-p2-plugin:5.0.4:p2-metadata-default (default-p2-metadata-default) @ com.arabybot.eclipse.search.tests ---
+[INFO] 
+[INFO] --- tycho-surefire:5.0.4:test (default-test) @ com.arabybot.eclipse.search.tests ---
+[INFO] Selected test framework junit (6.0.0) with provider junit6 [6.0.0,7.0.0)
+[INFO] Executing test runtime with timeout (seconds): 0, logs, if any, will be placed at: /home/runner/work/arabybot-python/arabybot-python/plug/com.arabybot.eclipse.search.tests/target/work/data/.metadata/.log
+[INFO] Command line: /usr/lib/jvm/temurin-25-jdk-amd64/bin/java -Dosgi.noShutdown=false -Dosgi.os=linux -Dosgi.ws=gtk -Dosgi.arch=x86_64 -Dfile.encoding=UTF-8 -Dshots=/home/runner/work/arabybot-python/arabybot-python/plug/com.arabybot.eclipse.search.tests/target/shots -Dosgi.clean=true -jar /home/runner/.m2/repository/p2/osgi/bundle/org.eclipse.equinox.launcher/1.8.0.v20260804-1928/org.eclipse.equinox.launcher-1.8.0.v20260804-1928.jar -data /home/runner/work/arabybot-python/arabybot-python/plug/com.arabybot.eclipse.search.tests/target/work/data -install /home/runner/work/arabybot-python/arabybot-python/plug/com.arabybot.eclipse.search.tests/target/work -configuration /home/runner/work/arabybot-python/arabybot-python/plug/com.arabybot.eclipse.search.tests/target/work/configuration -application org.eclipse.tycho.surefire.osgibooter.uitest -testproperties /home/runner/work/arabybot-python/arabybot-python/plug/com.arabybot.eclipse.search.tests/target/surefire.properties -testApplication org.eclipse.ui.ide.workbench -product org.eclipse.sdk.ide -nosplash
+Launching application org.eclipse.ui.ide.workbench
+
+(java:3991): dbind-WARNING **: 10:48:59.670: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files
+Running com.arabybot.eclipse.search.SearchPageTest
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 26.35 s -- in com.arabybot.eclipse.search.SearchPageTest
+com.arabybot.eclipse.search.SearchPageTest.wholeWordsAndFileNames -- Time elapsed: 10.16 s
+com.arabybot.eclipse.search.SearchPageTest.replacesWhatWasFound -- Time elapsed: 3.496 s
+com.arabybot.eclipse.search.SearchPageTest.pictures -- Time elapsed: 7.600 s
+com.arabybot.eclipse.search.SearchPageTest.findsEverySpelling -- Time elapsed: 1.737 s
+com.arabybot.eclipse.search.SearchPageTest.nothingTypedCannotBeSearched -- Time elapsed: 1.515 s
+com.arabybot.eclipse.search.SearchPageTest.startsFromTheSelection -- Time elapsed: 1.825 s
+Running com.arabybot.eclipse.search.SpellingTest
+Tests run: 57, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.106 s -- in com.arabybot.eclipse.search.SpellingTest
+com.arabybot.eclipse.search.SpellingTest.aLongLineIsQuick -- Time elapsed: 2.932 s
+com.arabybot.eclipse.search.SpellingTest.escapes(String, String, String)[1] -- Time elapsed: 0.007 s
+com.arabybot.eclipse.search.SpellingTest.escapes(String, String, String)[2] -- Time elapsed: 0.002 s
+com.arabybot.eclipse.search.SpellingTest.escapes(String, String, String)[3] -- Time elapsed: 0.002 s
+com.arabybot.eclipse.search.SpellingTest.escapes(String, String, String)[4] -- Time elapsed: 0.001 s
+com.arabybot.eclipse.search.SpellingTest.escapes(String, String, String)[5] -- Time elapsed: 0.001 s
+com.arabybot.eclipse.search.SpellingTest.escapes(String, String, String)[6] -- Time elapsed: 0.001 s
+com.arabybot.eclipse.search.SpellingTest.escapes(String, String, String)[7] -- Time elapsed: 0.002 s
+com.arabybot.eclipse.search.SpellingTest.escapes(String, String, String)[8] -- Time elapsed: 0.001 s
+com.arabybot.eclipse.search.SpellingTest.escapes(String, String, String)[9] -- Time elapsed: 0.009 s
+com.arabybot.eclipse.search.SpellingTest.escapes(String, String, String)[10] -- Time elapsed: 0.002 s
+com.arabybot.eclipse.search.SpellingTest.nothingToLookFor -- Time elapsed: 0.001 s
+com.arabybot.eclipse.search.SpellingTest.otherSpellings(String, String, String)[1] -- Time elapsed: 0.001 s
+com.arabybot.eclipse.search.SpellingTest.otherSpellings(String, String, String)[2] -- Time elapsed: 0.001 s
+com.arabybot.eclipse.search.SpellingTest.otherSpellings(String, String, String)[3] -- Time elapsed: 0.001 s
+com.arabybot.eclipse.search.SpellingTest.otherSpellings(String, String, String)[4] -- Time elapsed: 0.002 s
+com.arabybot.eclipse.search.SpellingTest.otherSpellings(String, String, String)[5] -- Time elapsed: 0.001 s
+com.arabybot.eclipse.search.SpellingTest.otherSpellings(String, String, String)[6] -- Time elapsed: 0.001 s
+com.arabybot.eclipse.search.SpellingTest.otherSpellings(String, String, String)[7] -- Time elapsed: 0.002 s
+com.arabybot.eclipse.search.SpellingTest.otherSpellings(String, String, String)[8] -- Time elapsed: 0 s
+com.arabybot.eclipse.search.SpellingTest.otherSpellings(String, String, String)[9] -- Time elapsed: 0.001 s
+com.arabybot.eclipse.search.SpellingTest.otherSpellings(String, String, String)[10] -- Time elapsed: 0 s
+com.arabybot.eclipse.search.SpellingTest.otherSpellings(String, String, String)[11] -- Time elapsed: 0.001 s
+com.arabybot.eclipse.search.SpellingTest.otherSpellings(String, String, String)[12] -- Time elapsed: 0.002 s
+com.arabybot.eclipse.search.SpellingTest.otherSpellings(String, String, String)[13] -- Time elapsed: 0.001 s
+com.arabybot.eclipse.search.SpellingTest.otherSpellings(String, String, String)[14] -- Time elapsed: 0.002 s
+com.arabybot.eclipse.search.SpellingTest.otherSpellings(String, String, String)[15] -- Time elapsed: 0.001 s
+com.arabybot.eclipse.search.SpellingTest.otherSpellings(String, String, String)[16] -- Time elapsed: 0.001 s
+com.arabybot.eclipse.search.SpellingTest.otherSpellings(String, String, String)[17] -- Time elapsed: 0.002 s
+com.arabybot.eclipse.search.SpellingTest.otherSpellings(String, String, String)[18] -- Time elapsed: 0.001 s
+com.arabybot.eclipse.search.SpellingTest.otherSpellings(String, String, String)[19] -- Time elapsed: 0.001 s
+com.arabybot.eclipse.search.SpellingTest.otherSpellings(String, String, String)[20] -- Time elapsed: 0.001 s
+com.arabybot.eclipse.search.SpellingTest.otherSpellings(String, String, String)[21] -- Time elapsed: 0.004 s
+com.arabybot.eclipse.search.SpellingTest.otherSpellings(String, String, String)[22] -- Time elapsed: 0.001 s
+com.arabybot.eclipse.search.SpellingTest.wholeWords(String, String, String)[1] -- Time elapsed: 0.002 s
+com.arabybot.eclipse.search.SpellingTest.wholeWords(String, String, String)[2] -- Time elapsed: 0 s
+com.arabybot.eclipse.search.SpellingTest.wholeWords(String, String, String)[3] -- Time elapsed: 0.001 s
+com.arabybot.eclipse.search.SpellingTest.wholeWords(String, String, String)[4] -- Time elapsed: 0.001 s
+com.arabybot.eclipse.search.SpellingTest.wholeWords(String, String, String)[5] -- Time elapsed: 0.001 s
+com.arabybot.eclipse.search.SpellingTest.wholeWords(String, String, String)[6] -- Time elapsed: 0.001 s
+com.arabybot.eclipse.search.SpellingTest.wholeWords(String, String, String)[7] -- Time elapsed: 0.002 s
+com.arabybot.eclipse.search.SpellingTest.wholeWords(String, String, String)[8] -- Time elapsed: 0.001 s
+com.arabybot.eclipse.search.SpellingTest.wholeWords(String, String, String)[9] -- Time elapsed: 0.001 s
+com.arabybot.eclipse.search.SpellingTest.wholeWords(String, String, String)[10] -- Time elapsed: 0 s
+com.arabybot.eclipse.search.SpellingTest.wholeWords(String, String, String)[11] -- Time elapsed: 0.001 s
+com.arabybot.eclipse.search.SpellingTest.wholeWords(String, String, String)[12] -- Time elapsed: 0.001 s
+com.arabybot.eclipse.search.SpellingTest.wholeWords(String, String, String)[13] -- Time elapsed: 0.001 s
+com.arabybot.eclipse.search.SpellingTest.wholeWords(String, String, String)[14] -- Time elapsed: 0.001 s
+com.arabybot.eclipse.search.SpellingTest.oneSpellingOnly(String, String, String)[1] -- Time elapsed: 0.001 s
+com.arabybot.eclipse.search.SpellingTest.oneSpellingOnly(String, String, String)[2] -- Time elapsed: 0.001 s
+com.arabybot.eclipse.search.SpellingTest.oneSpellingOnly(String, String, String)[3] -- Time elapsed: 0.001 s
+com.arabybot.eclipse.search.SpellingTest.oneSpellingOnly(String, String, String)[4] -- Time elapsed: 0.001 s
+com.arabybot.eclipse.search.SpellingTest.oneSpellingOnly(String, String, String)[5] -- Time elapsed: 0.001 s
+com.arabybot.eclipse.search.SpellingTest.oneSpellingOnly(String, String, String)[6] -- Time elapsed: 0.001 s
+com.arabybot.eclipse.search.SpellingTest.oneSpellingOnly(String, String, String)[7] -- Time elapsed: 0.001 s
+com.arabybot.eclipse.search.SpellingTest.oneSpellingOnly(String, String, String)[8] -- Time elapsed: 0.001 s
+com.arabybot.eclipse.search.SpellingTest.readsEscapes -- Time elapsed: 0.001 s
+
+Results:
+
+Tests run: 63, Failures: 0, Errors: 0, Skipped: 0
+
+[INFO] All tests passed
+[INFO] 
+[INFO] -------< com.arabybot.eclipse:com.arabybot.eclipse.search.site >--------
+[INFO] Building com.arabybot.eclipse.search.site 1.0.0-SNAPSHOT           [5/5]
+[INFO]   from com.arabybot.eclipse.search.site/pom.xml
+[INFO] -------------------------[ eclipse-repository ]-------------------------
+[INFO] Resolving dependencies of MavenProject: com.arabybot.eclipse:com.arabybot.eclipse.search.site:1.0.0-SNAPSHOT @ /home/runner/work/arabybot-python/arabybot-python/plug/com.arabybot.eclipse.search.site/pom.xml
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ com.arabybot.eclipse.search.site ---
+[INFO] Deleting /home/runner/work/arabybot-python/arabybot-python/plug/com.arabybot.eclipse.search.site/target
+[INFO] 
+[INFO] --- tycho-packaging:5.0.4:build-qualifier-aggregator (default-build-qualifier-aggregator) @ com.arabybot.eclipse.search.site ---
+[INFO] The project's OSGi version is 1.0.0.202612281047
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean-1) @ com.arabybot.eclipse.search.site ---
+[INFO] 
+[INFO] --- target-platform-configuration:5.0.4:target-platform (default-target-platform) @ com.arabybot.eclipse.search.site ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ com.arabybot.eclipse.search.site ---
+[INFO] skip non existing resourceDirectory /home/runner/work/arabybot-python/arabybot-python/plug/com.arabybot.eclipse.search.site/src/main/resources
+[INFO] 
+[INFO] --- tycho-p2-publisher:5.0.4:publish-osgi-ee (default-publish-osgi-ee) @ com.arabybot.eclipse.search.site ---
+[INFO] Published profile IUs: [a.jre.javase 25.0.0]
+[INFO] 
+[INFO] --- tycho-p2-publisher:5.0.4:publish-products (default-publish-products) @ com.arabybot.eclipse.search.site ---
+[INFO] 
+[INFO] --- tycho-p2-publisher:5.0.4:publish-categories (default-publish-categories) @ com.arabybot.eclipse.search.site ---
+[INFO] 
+[INFO] --- tycho-p2-publisher:5.0.4:attach-artifacts (default-attach-artifacts) @ com.arabybot.eclipse.search.site ---
+[INFO] 
+[INFO] --- tycho-p2-repository:5.0.4:assemble-repository (default-assemble-repository) @ com.arabybot.eclipse.search.site ---
+[INFO] 
+[INFO] --- tycho-p2-repository:5.0.4:archive-repository (default-archive-repository) @ com.arabybot.eclipse.search.site ---
+[INFO] Building zip: /home/runner/work/arabybot-python/arabybot-python/plug/com.arabybot.eclipse.search.site/target/com.arabybot.eclipse.search.site-1.0.0-SNAPSHOT.zip
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for Arabic Search for Eclipse 1.0.0-SNAPSHOT:
+[INFO] 
+[INFO] Arabic Search for Eclipse .......................... SUCCESS [  0.081 s]
+[INFO] com.arabybot.eclipse.search ........................ SUCCESS [ 25.506 s]
+[INFO] com.arabybot.eclipse.search.feature ................ SUCCESS [  0.183 s]
+[INFO] com.arabybot.eclipse.search.tests .................. SUCCESS [01:21 min]
+[INFO] com.arabybot.eclipse.search.site ................... SUCCESS [  0.813 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:54 min
+[INFO] Finished at: 2026-12-28T10:49:36Z
+[INFO] ------------------------------------------------------------------------
+X connection to :99 broken (explicit kill or server shutdown).

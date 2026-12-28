@@ -1,0 +1,15 @@
+Apache Maven 3.9.15 (98b2cdbfdb5f1ac8781f537ea9acccaed7922349)
+Maven home: /usr/share/apache-maven-3.9.15
+Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-21-jdk-amd64
+===== Eclipse 2022-12
+exit 0
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 25.22 s -- in com.arabybot.eclipse.search.SearchPageTest
+Tests run: 57, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.445 s -- in com.arabybot.eclipse.search.SpellingTest
+Tests run: 63, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+===== Eclipse 2026-12
+exit 0
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 26.35 s -- in com.arabybot.eclipse.search.SearchPageTest
+Tests run: 57, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.106 s -- in com.arabybot.eclipse.search.SpellingTest
+Tests run: 63, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
