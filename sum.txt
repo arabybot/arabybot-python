@@ -1,0 +1,119 @@
+artifacts.software-univention.de/nubus/images/keycloak:26.8.3-nubus1
+real	0m11.643s
+mvn exit 1
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 68.06 s <<< FAILURE! -- in com.arabybot.keycloak.NubusLoginIT
+[ERROR] com.arabybot.keycloak.NubusLoginIT -- Time elapsed: 68.06 s <<< ERROR!
+[ERROR] Errors: 
+[ERROR]   NubusLoginIT.start:73 » ContainerLaunch Container startup failed for image osixia/openldap:1.5.0
+[ERROR] Tests run: 16, Failures: 0, Errors: 1, Skipped: 0
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-failsafe-plugin:3.5.4:verify (default) on project keycloak-whatsapp-otp: 
+[ERROR] 
+[ERROR] See /home/runner/work/arabybot-python/arabybot-python/target/failsafe-reports for the individual test results.
+[ERROR] See dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+-------------------------------------------------------------------------------
+Test set: com.arabybot.keycloak.NubusLoginIT
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 68.06 s <<< FAILURE! -- in com.arabybot.keycloak.NubusLoginIT
+com.arabybot.keycloak.NubusLoginIT -- Time elapsed: 68.06 s <<< ERROR!
+org.testcontainers.containers.ContainerLaunchException: Container startup failed for image osixia/openldap:1.5.0
+	at org.testcontainers.containers.GenericContainer.doStart(GenericContainer.java:346)
+	at org.testcontainers.containers.GenericContainer.start(GenericContainer.java:317)
+	at com.arabybot.keycloak.NubusLoginIT.start(NubusLoginIT.java:73)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+Caused by: org.rnorth.ducttape.RetryCountExceededException: Retry limit hit with exception
+	at org.rnorth.ducttape.unreliables.Unreliables.retryUntilSuccess(Unreliables.java:88)
+	at org.testcontainers.containers.GenericContainer.doStart(GenericContainer.java:331)
+	... 4 more
+Caused by: org.testcontainers.containers.ContainerLaunchException: Could not create/start container
+	at org.testcontainers.containers.GenericContainer.tryStart(GenericContainer.java:551)
+	at org.testcontainers.containers.GenericContainer.lambda$doStart$0(GenericContainer.java:341)
+	at org.rnorth.ducttape.unreliables.Unreliables.retryUntilSuccess(Unreliables.java:81)
+	... 5 more
+Caused by: org.testcontainers.containers.ContainerLaunchException: Timed out waiting for log output matching '.*slapd starting.*'
+	at org.testcontainers.containers.wait.strategy.LogMessageWaitStrategy.waitUntilReady(LogMessageWaitStrategy.java:47)
+	at org.testcontainers.containers.wait.strategy.AbstractWaitStrategy.waitUntilReady(AbstractWaitStrategy.java:52)
+	at org.testcontainers.containers.GenericContainer.waitUntilContainerStarted(GenericContainer.java:904)
+	at org.testcontainers.containers.GenericContainer.tryStart(GenericContainer.java:487)
+	... 7 more
+target/keycloak-whatsapp-otp-1.1.0.jar
+=== the app's own command, with a database, and our script
+Unable to find image 'postgres:16' locally
+16: Pulling from library/postgres
+2189c7097eed: Pulling fs layer
+d80ce70e3038: Pulling fs layer
+fb4ee8d51eaf: Pulling fs layer
+0347c1bf629e: Pulling fs layer
+7180a4f6598d: Pulling fs layer
+dac87e3a267d: Pulling fs layer
+3bf7f1cb790c: Pulling fs layer
+1ad96e3d26bb: Pulling fs layer
+bae90a3284fe: Pulling fs layer
+95e67d9a68c4: Pulling fs layer
+46f3d694b4cd: Pulling fs layer
+c00221385dfd: Pulling fs layer
+457ef333867d: Pulling fs layer
+c00221385dfd: Download complete
+2189c7097eed: Download complete
+d80ce70e3038: Download complete
+bae90a3284fe: Download complete
+1ad96e3d26bb: Download complete
+7180a4f6598d: Download complete
+dac87e3a267d: Download complete
+fb4ee8d51eaf: Download complete
+0347c1bf629e: Download complete
+3bf7f1cb790c: Download complete
+46f3d694b4cd: Download complete
+95e67d9a68c4: Download complete
+5287383d8b49: Download complete
+4e75b22f1d8a: Download complete
+457ef333867d: Download complete
+0347c1bf629e: Pull complete
+95e67d9a68c4: Pull complete
+1ad96e3d26bb: Pull complete
+dac87e3a267d: Pull complete
+3bf7f1cb790c: Pull complete
+d80ce70e3038: Pull complete
+fb4ee8d51eaf: Pull complete
+46f3d694b4cd: Pull complete
+c00221385dfd: Pull complete
+2189c7097eed: Pull complete
+bae90a3284fe: Pull complete
+7180a4f6598d: Pull complete
+457ef333867d: Pull complete
+Digest: sha256:8c56a5f8982cf54400049fdfa1887ac6c3894f9a3c2e1c96646a69a7b9751084
+Status: Downloaded newer image for postgres:16
+answers after 34 s
+
+before: 0
+keycloak
+The WhatsApp step is in the container. Keycloak starts again and needs about a minute.
+answers after 22 s
+
+after the script: 1
+The WhatsApp step is already in the container.
+second run done
+answers after 24 s
+
+new container: 0
+keycloak
+The WhatsApp step is in the container. Keycloak starts again and needs about a minute.
+answers after 24 s
+
+after the script: 1
+2026-12-28 10:13:03,673 WARN  [io.quarkus.arc.deployment.SplitPackageProcessor] (build-5) Detected a split package usage which is considered a bad practice and should be avoided. Following packages were detected in multiple archives: 
+2026-12-28 10:13:03,696 WARN  [org.keycloak.common.Profile] (build-9) Deprecated features identity-brokering-api:v1, twitter-broker:v1 enabled by default. Check the upgrading guide for steps to use later versions if available.
+2026-12-28 10:13:04,293 WARN  [org.keycloak.services] (build-2) KC-SERVICES0047: univention-saml-user-attribute-nameid-mapper-base64 (de.univention.keycloak.UniventionUserAttributeNameIdMapperBase64) is implementing the internal SPI protocol-mapper. 
+2026-12-28 10:13:04,312 WARN  [org.keycloak.services] (build-2) KC-SERVICES0047: freemarker (de.univention.keycloak.UniventionFreeMarkerLoginFormsProviderFactory) is implementing the internal SPI login. This SPI is internal and may change without not
+2026-12-28 10:13:04,759 WARN  [org.keycloak.services] (build-2) KC-SERVICES0047: univention-condition-ipaddress (de.univention.keycloak.UniventionConditionIpAddressFactory) is implementing the internal SPI authenticator. This SPI is internal and may 
+2026-12-28 10:13:04,760 WARN  [org.keycloak.services] (build-2) KC-SERVICES0047: univention-authenticator (de.univention.authenticator.UniventionAuthenticatorFactory) is implementing the internal SPI authenticator. This SPI is internal and may change
+2026-12-28 10:13:04,760 WARN  [org.keycloak.services] (build-2) KC-SERVICES0047: univention-app-authenticator (de.univention.keycloak.UniventionAppAuthenticatorFactory) is implementing the internal SPI authenticator. This SPI is internal and may chan
+2026-12-28 10:13:04,974 WARN  [org.keycloak.services] (build-2) KC-SERVICES0047: UNIVENTION_UPDATE_PASSWORD (de.univention.keycloak.UniventionUpdatePasswordFactory) is implementing the internal SPI required-action. This SPI is internal and may change
+grep: write error: Broken pipe

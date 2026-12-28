@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html class="login-pf" lang="en" dir="ltr">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta name="color-scheme" content="light dark">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Sign in to shop</title>
+        <link rel="icon" href="/resources/2q371/login/keycloak.v2/img/favicon.ico" />
+        <link href="/resources/2q371/common/keycloak/vendor/patternfly-v5/patternfly.min.css" rel="stylesheet" />
+        <link href="/resources/2q371/common/keycloak/vendor/patternfly-v5/patternfly-addons.css" rel="stylesheet" />
+        <link href="/resources/2q371/login/keycloak.v2/css/styles.css" rel="stylesheet" />
+    <script type="importmap">
+        {
+            "imports": {
+                "rfc4648": "/resources/2q371/common/keycloak/vendor/rfc4648/rfc4648.js"
+            }
+        }
+    </script>
+      <script type="module" async blocking="render">
+          const DARK_MODE_CLASS = "pf-v5-theme-dark";
+          const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+          updateDarkMode(mediaQuery.matches);
+          mediaQuery.addEventListener("change", (event) => updateDarkMode(event.matches));
+
+          function updateDarkMode(isEnabled) {
+            const { classList } = document.documentElement;
+
+            if (isEnabled) {
+              classList.add(DARK_MODE_CLASS);
+            } else {
+              classList.remove(DARK_MODE_CLASS);
+            }
+          }
+      </script>
+    <script type="module" src="/resources/2q371/login/keycloak.v2/js/passwordVisibility.js"></script>
+    <script type="module">
+        import { startSessionPolling } from "/resources/2q371/login/keycloak.v2/js/authChecker.js";
+
+        startSessionPolling(
+            "/realms/shop/login-actions/restart?client_id=app&tab_id=ncntI_0YblI&client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6OTk5OS9zaWduZWQtaW4iLCJydCI6ImNvZGUifQ&skip_logout=true"
+        );
+    </script>
+    <script type="module">
+        document.addEventListener("click", (event) => {
+            const link = event.target.closest("a[data-once-link]");
+
+            if (!link) {
+                return;
+            }
+
+            if (link.getAttribute("aria-disabled") === "true") {
+                event.preventDefault();
+                return;
+            }
+
+            const { disabledClass } = link.dataset;
+
+            if (disabledClass) {
+                link.classList.add(...disabledClass.trim().split(/\s+/));
+            }
+
+            link.setAttribute("role", "link");
+            link.setAttribute("aria-disabled", "true");
+        });
+    </script>
+    <script>
+      // Workaround for https://bugzilla.mozilla.org/show_bug.cgi?id=1404468
+      const isFirefox = true;
+    </script>
+</head>
+
+<body id="keycloak-bg" class="" data-page-id="login-arabybot-whatsapp-phone">
+<div class="pf-v5-c-login">
+  <div class="pf-v5-c-login__container">
+    <header id="kc-header" class="pf-v5-c-login__header">
+      <div id="kc-header-wrapper"
+              class="pf-v5-c-brand">shop</div>
+    </header>
+    <main class="pf-v5-c-login__main">
+      <div class="pf-v5-c-login__main-header">
+        <h1 class="pf-v5-c-title pf-m-3xl" id="kc-page-title">        Add your WhatsApp number
+</h1>
+        <div class="pf-v5-c-login__main-header-utilities">
+          <div class="pf-v5-c-form-control">
+            <select
+              aria-label="languages"
+              id="login-select-toggle"
+              onchange="if (this.value) window.location.href=this.value"
+            >
+                <option
+                  value="/realms/shop/login-actions/required-action?client_id=app&amp;tab_id=ncntI_0YblI&amp;client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6OTk5OS9zaWduZWQtaW4iLCJydCI6ImNvZGUifQ&amp;execution=ARABYBOT_WHATSAPP_SETUP&amp;kc_locale=ar"
+                  
+                >
+                  Arabic (العربية)
+                </option>
+                <option
+                  value="/realms/shop/login-actions/required-action?client_id=app&amp;tab_id=ncntI_0YblI&amp;client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6OTk5OS9zaWduZWQtaW4iLCJydCI6ImNvZGUifQ&amp;execution=ARABYBOT_WHATSAPP_SETUP&amp;kc_locale=en"
+                  selected
+                >
+                  English
+                </option>
+                <option
+                  value="/realms/shop/login-actions/required-action?client_id=app&amp;tab_id=ncntI_0YblI&amp;client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6OTk5OS9zaWduZWQtaW4iLCJydCI6ImNvZGUifQ&amp;execution=ARABYBOT_WHATSAPP_SETUP&amp;kc_locale=fr"
+                  
+                >
+                  French (Français)
+                </option>
+                <option
+                  value="/realms/shop/login-actions/required-action?client_id=app&amp;tab_id=ncntI_0YblI&amp;client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6OTk5OS9zaWduZWQtaW4iLCJydCI6ImNvZGUifQ&amp;execution=ARABYBOT_WHATSAPP_SETUP&amp;kc_locale=de"
+                  
+                >
+                  German (Deutsch)
+                </option>
+            </select>
+            <span class="pf-v5-c-form-control__utilities">
+              <span class="pf-v5-c-form-control__toggle-icon">
+                <svg
+                  class="pf-v5-svg"
+                  viewBox="0 0 320 512"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  role="img"
+                  width="1em"
+                  height="1em"
+                >
+                  <path
+                    d="M31.3 192h257.3c17.8 0 26.7 21.5 14.1 34.1L174.1 354.8c-7.8 7.8-20.5 7.8-28.3 0L17.2 226.1C4.6 213.5 13.5 192 31.3 192z"
+                  >
+                  </path>
+                </svg>
+              </span>
+            </span>
+          </div>
+        </div>
+      </div>
+      <div class="pf-v5-c-login__main-body">
+
+
+        <form id="kc-arabybot-phone-form" class="pf-v5-c-form pf-v5-u-w-100" action="http://localhost:32771/realms/shop/login-actions/required-action?session_code=NEaRpZvSbQ_tbRaz1a9It0ycxmjDbXQA7e31eHLYUUo&amp;execution=ARABYBOT_WHATSAPP_SETUP&amp;client_id=app&amp;tab_id=ncntI_0YblI&amp;client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6OTk5OS9zaWduZWQtaW4iLCJydCI6ImNvZGUifQ" method="post">
+            <p>From now on you get a code on WhatsApp when you sign in.</p>
+    <div class="pf-v5-c-form__group">
+        <div class="pf-v5-c-form__group-label pf-v5-u-pb-xs">
+            <label for="phone" class="pf-v5-c-form__label">
+                <span class="pf-v5-c-form__label-text">WhatsApp number</span>
+            </label>
+        </div>
+        <div class="">
+            <span class="pf-v5-c-form-control">
+            <input id="phone" name="phone" type="tel" value="" dir="ltr" autofocus required
+                   inputmode="tel" autocomplete="tel"
+                   
+                   aria-describedby="phone-hint"
+                   aria-invalid="false"/>
+            </span>
+            <small id="phone-hint">With the country code, for example +20 100 123 4567</small>
+        </div>
+    </div>
+            <div class="pf-v5-c-form__group">
+                <div class="">
+    <button id="arabybot-login" name="login" type="submit" value="true"
+            class="pf-v5-c-button pf-v5-c-button pf-m-primary pf-m-block ">Send me a code</button>
+                </div>
+            </div>
+        </form>
+
+
+
+          <div class="pf-v5-c-login__main-footer">
+
+          </div>
+      </div>
+
+        <div class="pf-v5-c-login__main-footer">
+        </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>
