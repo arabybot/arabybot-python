@@ -1,0 +1,3 @@
+import {chromium} from 'playwright'; const b=await chromium.launch();
+for (const [n,w,h] of [['d',1100,760],['m',390,844]]){const p=await b.newPage({viewport:{width:w,height:h}}); p.on('console',m=>console.log(n,m.text())); p.on('pageerror',e=>console.log(n,'ERR',e.message)); await p.goto('http://127.0.0.1:8080/',{waitUntil:'networkidle'}); await p.waitForTimeout(800); await p.screenshot({path:`../out/s/${n}.png`,fullPage:true}); const w1=await p.locator('tei-choice').innerText(); await p.click('button'); console.log(n,await p.evaluate(()=>document.documentElement.scrollWidth),w1,'->',await p.locator('tei-choice').innerText(), await p.evaluate(()=>[...document.querySelectorAll('img')].length+' img '+document.body.innerText.includes('بالتيمور')));}
+await b.close();
