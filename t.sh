@@ -22,5 +22,5 @@ curl -sf -o real/joomla $G/joomla/joomla-cms/HEAD/htaccess.txt; curl -sf -o real
 curl -sf -o real/h5bp $G/h5bp/server-configs-apache/HEAD/dist/.htaccess; curl -sf -o real/magento $G/magento/magento2/HEAD/.htaccess; curl -sf -o real/opencart $G/opencart/opencart/HEAD/upload/.htaccess.txt
 curl -sf -o real/nextcloud $G/nextcloud/server/HEAD/.htaccess; curl -sf -o real/mediawiki $G/wikimedia/mediawiki/HEAD/images/.htaccess; curl -sf -o real/codeigniter $G/codeigniter4/CodeIgniter4/HEAD/public/.htaccess; curl -sf -o real/phpmyadmin $G/phpmyadmin/phpmyadmin/HEAD/resources/.htaccess; curl -sf -o real/grav $G/getgrav/grav/HEAD/.htaccess; curl -sf -o real/yourls $G/thelia/thelia/HEAD/web/.htaccess; curl -sf -o real/typo3 $G/TYPO3/typo3/HEAD/typo3/sysext/install/Resources/Private/FolderStructureTemplateFiles/root-htaccess; curl -sf -o real/october $G/octobercms/october/HEAD/.htaccess; curl -sf -o real/bolt $G/kirby/HEAD/x; curl -sf -o real/kirby $G/getkirby/plainkit/HEAD/.htaccess; curl -sf -o real/dokuwiki $G/dokuwiki/dokuwiki/HEAD/.htaccess.dist; curl -sf -o real/concrete $G/bagisto/bagisto/HEAD/public/.htaccess
 ls real | tr '\n' ' '; sudo setfacl -m u:$USER:r /var/log/apache2/error.log 2>/dev/null; sudo chmod a+r /var/log/apache2/error.log
-node test/apache.js
+timeout 100 node test/apache.js
 exit 0

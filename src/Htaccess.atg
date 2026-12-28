@@ -25,7 +25,7 @@ COMPILER Htaccess
     // The section goes on until its own closing tag, or that of a section around
     // it: then this one was never closed. A closing tag of neither is just a line.
     private GoesOn(): boolean {
-        if (this.la.kind == Parser._EOF) return false;
+        if (this.la.kind == Parser._EOF || this.errors.count > 50) return false;
         return this.la.kind != Parser._sectionEnd || !this.lint.IsOpen(this.la.val.slice(2));
     }
 
@@ -52,7 +52,7 @@ TOKENS
     open1      = '\'' { inside1 | '\\' any }.
     section    = '<' letter { name }.
     sectionEnd = '<' '/' letter { name }.
-    lessThan   = '<' less { plain }.                     /* RewriteCond %{TIME_HOUR} <12 */
+    lessThan   = '<' [ less { plain } ].                 /* RewriteCond %{TIME_HOUR} <12 */
     comment    = '#' { any }.
 
 IGNORE '\t' + '\r' + '\f' + '\v'
