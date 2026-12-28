@@ -221,7 +221,7 @@ TwoCurrency
     |   ( "ليرتان" | "ليرتين" )                     (. this.money.Unit(this.t, "lira"); .)
     |   ( "دولاران" | "دولارين" )                   (. this.money.Unit(this.t, "dollar"); .)
     )                                               (. this.sum.Add(this.t, 2); .)
-    [ TwoNation ].
+    [ TwoNation | Nation ].                         /* ديناران كويتيان, and spoken دينارين كويتي */
 
 /* one form for a masculine word, one for eleven to ninety-nine, one for the plural */
 Nation
