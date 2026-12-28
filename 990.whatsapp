@@ -3,13 +3,17 @@
 # periodic(8) runs it every night from /usr/local/etc/periodic/daily. Try it by hand: /usr/local/etc/periodic/daily/990.whatsapp test
 # Copyright (c) 2026 ArabyBot (https://arabybot.com). MIT licence. Guide: https://arabybot.com/integrations/freebsd?lang=en
 
+PATH=/sbin:/bin:/usr/sbin:/usr/bin:/usr/local/sbin:/usr/local/bin
+export PATH
+umask 077
+
 if [ -r /etc/defaults/periodic.conf ]; then
     . /etc/defaults/periodic.conf
     source_periodic_confs
 fi
 
 : "${daily_whatsapp_enable:=NO}"
-: "${daily_whatsapp_to:=}"                                       # phones with their country code
+: "${daily_whatsapp_to:=}"                                       # phones with their country code, commas between them
 : "${daily_whatsapp_template:=server_alert}"
 : "${daily_whatsapp_language:=en}"                               # en, ar or fr
 : "${daily_whatsapp_from:=}"
@@ -21,9 +25,6 @@ fi
 : "${daily_whatsapp_state:=/var/db/whatsapp-periodic}"
 : "${daily_whatsapp_api:=https://app.arabybot.com/api/v1}"
 
-PATH=/sbin:/bin:/usr/sbin:/usr/bin:/usr/local/sbin:/usr/local/bin
-export PATH
-umask 077
 
 # say <word> [value]...: the sentences, in the language of the template
 say() {
@@ -95,8 +96,7 @@ json() { printf '%s' "$1" | tr '\n\t\r' '   ' | tr -d '\000-\037' | sed 's/\\/\\
 # send <title> <details>: to every phone; 1 when somebody did not get it
 send() {
     code=0
-    for phone in $(echo "$daily_whatsapp_to" | tr ',' ' '); do
-        phone=$(echo "$phone" | tr -cd '0-9')
+    for phone in $(echo "$daily_whatsapp_to" | tr -cd '0-9,' | tr ',' ' '); do
         shown=$(echo "$phone" | sed 's/^\(....\).*\(...\)$/\1...\2/')
         body="{\"to\":\"$phone\",\"template\":$(json "$daily_whatsapp_template"),\"language\":$(json "$daily_whatsapp_language")"
         [ -z "$daily_whatsapp_from" ] || body="$body,\"from\":\"$(echo "$daily_whatsapp_from" | tr -cd '0-9')\""
