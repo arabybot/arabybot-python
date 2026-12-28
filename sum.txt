@@ -1,0 +1,31 @@
+200 228248334
+vs:
+LICENSE
+bin
+extensions
+node
+node_modules
+out
+package.json
+product.json
+resources
+
+vs/bin:
+code-server
+helpers
+remote-cli
+1.151.1
+5333c1dd678257d8b3d71cbd683e0923ad2d3d0d
+x64
+Installing extensions...
+(node:2367) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+Installing extension 'raffazizzi.sxml'...
+Extension 'raffazizzi.sxml' v0.5.1 was successfully installed.
+bad.xml No problems have been detected in the workspace.
+sayings.xml No problems have been detected in the workspace.
+[00:19:46] RequestStore#acceptReply was called without receiving a matching request 44
+[00:19:46] RequestStore#acceptReply was called without receiving a matching request 45
+[00:19:46] RequestStore#acceptReply was called without receiving a matching request 46
+[00:19:46] RequestStore#acceptReply was called without receiving a matching request 47
+[00:19:46] RequestStore#acceptReply was called without receiving a matching request 48
