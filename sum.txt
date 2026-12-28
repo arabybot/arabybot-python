@@ -1,0 +1,163 @@
+JAVA_HOME_11_X64=/usr/lib/jvm/temurin-11-jdk-amd64
+JAVA_HOME_25_X64=/usr/lib/jvm/temurin-25-jdk-amd64
+JAVA_HOME=/usr/lib/jvm/temurin-25-jdk-amd64
+JAVA_HOME_21_X64=/usr/lib/jvm/temurin-21-jdk-amd64
+JAVA_HOME_17_X64=/usr/lib/jvm/temurin-17-jdk-amd64
+Gradle 8.14.3
+Launcher JVM:  17.0.21.1 (Eclipse Adoptium 17.0.21.1+2)
+Daemon JVM:    /usr/lib/jvm/temurin-17-jdk-amd64 (no JDK specified, using current Java home)
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :compileJava
+> Task :pluginDescriptors
+> Task :processResources
+> Task :classes
+> Task :jar
+> Task :javadoc
+> Task :javadocJar
+> Task :sourcesJar
+> Task :assemble
+> Task :compileFunctionalTestJava
+> Task :processFunctionalTestResources NO-SOURCE
+> Task :functionalTestClasses
+> Task :pluginUnderTestMetadata
+
+> Task :functionalTest
+
+WhatsAppPluginTest > aMistakeInTheCodeIsToldToo(String) > [1] 8.1.1 PASSED
+
+WhatsAppPluginTest > aMistakeInTheCodeIsToldToo(String) > [2] 8.14.3 PASSED
+
+WhatsAppPluginTest > aMistakeInTheCodeIsToldToo(String) > [3] 9.2.1 PASSED
+
+WhatsAppPluginTest > withoutAKeyALaptopStaysSilent(String) > [1] 8.1.1 PASSED
+
+WhatsAppPluginTest > withoutAKeyALaptopStaysSilent(String) > [2] 8.14.3 PASSED
+
+WhatsAppPluginTest > withoutAKeyALaptopStaysSilent(String) > [3] 9.2.1 PASSED
+
+WhatsAppPluginTest > aGoodBuildIsSilentUnlessAsked(String) > [1] 8.1.1 PASSED
+
+WhatsAppPluginTest > aGoodBuildIsSilentUnlessAsked(String) > [2] 8.14.3 PASSED
+
+WhatsAppPluginTest > aGoodBuildIsSilentUnlessAsked(String) > [3] 9.2.1 PASSED
+
+WhatsAppPluginTest > aRefusedMessageIsExplained(String) > [1] 8.1.1 FAILED
+    org.gradle.testkit.runner.UnexpectedBuildFailure: Unexpected build execution failure in /tmp/junit-7891900008968321808 with arguments [tell, -ParabybotSendKey=abk_test1234567890, --configuration-cache, --warning-mode=fail]
+
+    Output:
+    Encryption of the configuration cache is enabled.
+    Calculating task graph as no configuration cache is available for tasks: tell
+    > Task :tell FAILED
+    WhatsApp: the result went to 2 phones
+
+    FAILURE: Build failed with an exception.
+
+    * What went wrong:
+    Execution failed for task ':tell'.
+    > class org.codehaus.groovy.runtime.GStringImpl cannot be cast to class java.lang.String (org.codehaus.groovy.runtime.GStringImpl is in unnamed module of loader org.gradle.internal.classloader.VisitableURLClassLoader @7e774085; java.lang.String is in module java.base of loader 'bootstrap')
+
+    * Try:
+    > Run with --stacktrace option to get the stack trace.
+    > Run with --info or --debug option to get more log output.
+    > Run with --scan to get full insights.
+
+    * Get more help at https://help.gradle.org
+
+    BUILD FAILED in 2s
+    1 actionable task: 1 executed
+    Configuration cache entry stored.
+        at app//org.gradle.testkit.runner.internal.DefaultGradleRunner.lambda$build$2(DefaultGradleRunner.java:274)
+        at app//org.gradle.testkit.runner.internal.DefaultGradleRunner.run(DefaultGradleRunner.java:367)
+        at app//org.gradle.testkit.runner.internal.DefaultGradleRunner.build(DefaultGradleRunner.java:272)
+        at app//com.arabybot.gradle.WhatsAppPluginTest.aRefusedMessageIsExplained(WhatsAppPluginTest.java:148)
+
+WhatsAppPluginTest > aRefusedMessageIsExplained(String) > [2] 8.14.3 PASSED
+
+WhatsAppPluginTest > aRefusedMessageIsExplained(String) > [3] 9.2.1 PASSED
+
+WhatsAppPluginTest > aFailedBuildWritesOnceToEachPhone(String) > [1] 8.1.1 FAILED
+    org.opentest4j.AssertionFailedError: /v1/messages/template Bearer abk_test1234567890 {"to":"201001234567","reference":"gradle-83001a49-8a02-4ffa-b9e7-ca63fc00e27f","template":"build_result","language":"en","variables":["BUILD FAILED: shop","Build file '/tmp/junit-4084406847983563380/build.gradle' line: 10 Execution failed for task ':broken'. Tests failed: 3 of \"120\""]} ==> expected: <true> but was: <false>
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+        at app//org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+        at app//org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+        at app//org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+        at app//com.arabybot.gradle.WhatsAppPluginTest.aFailedBuildWritesOnceToEachPhone(WhatsAppPluginTest.java:94)
+
+WhatsAppPluginTest > aFailedBuildWritesOnceToEachPhone(String) > [2] 8.14.3 FAILED
+    org.opentest4j.AssertionFailedError: /v1/messages/template Bearer abk_test1234567890 {"to":"201001234567","reference":"gradle-99eb1564-2945-4a7e-81ca-c4c911afa0cc","template":"build_result","language":"en","variables":["BUILD FAILED: shop","Build file '/tmp/junit-18140452086633310762/build.gradle' line: 10 Execution failed for task ':broken'. Tests failed: 3 of \"120\""]} ==> expected: <true> but was: <false>
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+        at app//org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+        at app//org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+        at app//org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+        at app//com.arabybot.gradle.WhatsAppPluginTest.aFailedBuildWritesOnceToEachPhone(WhatsAppPluginTest.java:94)
+
+WhatsAppPluginTest > aFailedBuildWritesOnceToEachPhone(String) > [3] 9.2.1 FAILED
+    org.opentest4j.AssertionFailedError: /v1/messages/template Bearer abk_test1234567890 {"to":"201001234567","reference":"gradle-0537d44f-a9b4-4c09-a86a-2fd1a56a60c4","template":"build_result","language":"en","variables":["BUILD FAILED: shop","Build file '/tmp/junit-15875250229027632382/build.gradle' line: 10 Execution failed for task ':broken'. Tests failed: 3 of \"120\""]} ==> expected: <true> but was: <false>
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+        at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+        at app//org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+        at app//org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+        at app//org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:214)
+        at app//com.arabybot.gradle.WhatsAppPluginTest.aFailedBuildWritesOnceToEachPhone(WhatsAppPluginTest.java:94)
+
+WhatsAppPluginTest > aTaskSendsATemplateOrAText(String) > [1] 8.1.1 FAILED
+    org.gradle.testkit.runner.UnexpectedBuildFailure: Unexpected build execution failure in /tmp/junit-6887448339276381920 with arguments [tell, say, -ParabybotSendKey=abk_test1234567890, --configuration-cache, --warning-mode=fail]
+
+    Output:
+    Encryption of the configuration cache is enabled.
+    Calculating task graph as no configuration cache is available for tasks: tell say
+    > Task :tell FAILED
+
+    > Task :say
+    WhatsApp message sent to 2 phones
+    WhatsApp: the result went to 2 phones
+
+    FAILURE: Build failed with an exception.
+
+    * What went wrong:
+    Execution failed for task ':tell'.
+    > class org.codehaus.groovy.runtime.GStringImpl cannot be cast to class java.lang.String (org.codehaus.groovy.runtime.GStringImpl is in unnamed module of loader org.gradle.internal.classloader.VisitableURLClassLoader @7e774085; java.lang.String is in module java.base of loader 'bootstrap')
+
+    * Try:
+    > Run with --stacktrace option to get the stack trace.
+    > Run with --info or --debug option to get more log output.
+    > Run with --scan to get full insights.
+
+    * Get more help at https://help.gradle.org
+
+    BUILD FAILED in 286ms
+    2 actionable tasks: 2 executed
+    Configuration cache entry stored.
+        at app//org.gradle.testkit.runner.internal.DefaultGradleRunner.lambda$build$2(DefaultGradleRunner.java:274)
+        at app//org.gradle.testkit.runner.internal.DefaultGradleRunner.run(DefaultGradleRunner.java:367)
+        at app//org.gradle.testkit.runner.internal.DefaultGradleRunner.build(DefaultGradleRunner.java:272)
+        at app//com.arabybot.gradle.WhatsAppPluginTest.aTaskSendsATemplateOrAText(WhatsAppPluginTest.java:133)
+
+WhatsAppPluginTest > aTaskSendsATemplateOrAText(String) > [2] 8.14.3 PASSED
+
+WhatsAppPluginTest > aTaskSendsATemplateOrAText(String) > [3] 9.2.1 PASSED
+
+18 tests completed, 5 failed
+
+> Task :functionalTest FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':functionalTest'.
+> There were failing tests. See the report at: file:///home/runner/work/arabybot-python/arabybot-python/gradle/build/reports/tests/functionalTest/index.html
+
+* Try:
+> Run with --scan to get full insights.
+
+BUILD FAILED in 57s
+10 actionable tasks: 10 executed
+total 128
+drwxr-xr-x  2 runner runner  4096 Dec 28 08:11 .
+drwxr-xr-x 12 runner runner  4096 Dec 28 08:11 ..
+-rw-r--r--  1 runner runner 95137 Dec 28 08:11 whatsapp-gradle-plugin-1.0.0-javadoc.jar
+-rw-r--r--  1 runner runner  7786 Dec 28 08:11 whatsapp-gradle-plugin-1.0.0-sources.jar
+-rw-r--r--  1 runner runner 15288 Dec 28 08:11 whatsapp-gradle-plugin-1.0.0.jar
