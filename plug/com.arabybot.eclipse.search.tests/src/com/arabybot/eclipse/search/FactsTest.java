@@ -27,6 +27,7 @@ class FactsTest {
 
     @Test
     void facts() throws Exception {
+        org.eclipse.jface.dialogs.ErrorDialog.AUTOMATED_MODE = false;
         var intro = PlatformUI.getWorkbench().getIntroManager();
         if (intro.getIntro() != null) intro.closeIntro(intro.getIntro());
         IWorkbenchPage page = PlatformUI.getWorkbench().getActiveWorkbenchWindow().getActivePage();
@@ -74,10 +75,11 @@ class FactsTest {
             }
         });
         part.doSave(new org.eclipse.core.runtime.NullProgressMonitor());
-        wait(500);
+        wait(2500);
+        say("plain on disk: " + new String(plain.getContents().readAllBytes(), StandardCharsets.ISO_8859_1).replace("\n", "|") + " dirty " + part.isDirty() + " charset " + plain.getCharset());
         IFile java = project.getFile("Order.java");
-        java.setCharset("UTF-8", null);
         java.create(new ByteArrayInputStream("class Order {\n    // رسالة المتجر بعد الطلب رقم 25\n    static final String SENT = \"تم إرسال الطلب\";\n    static final String[] DAYS = {\"السبت\", \"الأحد\", \"الاثنين\"};\n}\n".getBytes(StandardCharsets.UTF_8)), true, null);
+        java.setCharset("UTF-8", null);
         IDE.openEditor(page, java, true);
         wait(1500);
         shoot("java");

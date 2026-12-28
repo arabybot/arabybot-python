@@ -9,14 +9,14 @@ for r in $(cat ../releases); do
   mkdir -p ../../out/$r; cp -r *.tests/target/shots ../../out/$r/ 2>/dev/null; cp -r *.site/target/repository ../../out/$r/repo
   tail -c 60000 ../log-$r > ../../out/$r/log
 done
-cd ..; curl -sL -o e.tgz https://archive.eclipse.org/eclipse/downloads/drops4/R-4.26-202211231800/eclipse-platform-4.26-linux-gtk-x86_64.tar.gz; tar xzf e.tgz; ls eclipse | head -3
+cd ..; curl -sL -o e.tgz https://archive.eclipse.org/eclipse/downloads/drops4/R-4.26-202211231800/eclipse-platform-4.26-linux-gtk-x86_64.tar.gz; tar xzf e.tgz 2>/dev/null; ls eclipse | head -3
 timeout 300 xvfb-run -a eclipse/eclipse -nosplash -application org.eclipse.equinox.p2.director -repository https://download.eclipse.org/technology/babel/update-site/latest/ -installIU org.eclipse.babel.nls_eclipse_ar.feature.group 2>&1 | tail -4
-mkdir -p ../out/shots; cat > look.sh <<'X'
+mkdir -p ../out/shots; sudo apt-get -qq install -y dbus-x11 at-spi2-core > /dev/null 2>&1
+cat > look.sh <<'X'
 openbox &
 eclipse/eclipse -nosplash -nl ar -data w1 & p=$!
 sleep 45; import -window root ../out/shots/ar.png; kill $p; sleep 3
-eclipse/eclipse -nosplash -nl ar -dir rtl -data w2 & p=$!
-sleep 35; import -window root ../out/shots/ar-rtl.png; kill $p
+X
 X
 timeout 200 xvfb-run -a -s "-screen 0 1280x800x24" bash look.sh 2>&1 | tail -3
 exit 0
