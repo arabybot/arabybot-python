@@ -1,0 +1,10 @@
+import {chromium} from 'playwright'; const b=await chromium.launch(); const L=(...a)=>console.log(...a);
+const c=await b.newContext({viewport:{width:1000,height:640},deviceScaleFactor:2}); const p=await c.newPage(); let k=0; const S=async n=>p.screenshot({path:`../out/s/ed-${++k}-${n}.png`});
+await p.goto('http://127.0.0.1:8001/?folder='+encodeURIComponent(process.env.W),{waitUntil:'domcontentloaded'}); await p.waitForTimeout(14000);
+await p.getByRole('button',{name:'Manage'}).or(p.getByRole('link',{name:'Manage'})).first().click().catch(e=>L('manage',e.message.slice(0,100))); await p.waitForTimeout(3000);
+await p.getByRole('button',{name:/^Trust$/}).first().click().catch(e=>L('trust',e.message.slice(0,100))); await p.waitForTimeout(3000); await p.keyboard.press('Escape'); await p.waitForTimeout(1500); await p.keyboard.press('Escape'); await p.waitForTimeout(1000);
+await p.keyboard.press('Control+Alt+B'); await p.waitForTimeout(1500);
+await p.locator('.explorer-folders-view').getByText('sayings.xml').first().dblclick(); await p.waitForTimeout(20000); await S('open'); L('status',(await p.locator('.statusbar').innerText()).replace(/\n/g,' ').slice(0,300));
+await p.keyboard.press('Control+G'); await p.waitForTimeout(800); await p.keyboard.type('44'); await p.keyboard.press('Enter'); await p.waitForTimeout(1500);
+await p.keyboard.press('Control+Shift+M'); await p.waitForTimeout(5000); await S('problems'); L((await p.locator('.markers-panel').innerText().catch(()=>'no panel')).slice(0,900));
+await b.close();

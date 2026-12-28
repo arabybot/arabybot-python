@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="ar">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt><title>كتابي الأول</title></titleStmt>
+      <publicationStmt><p>لم ينشر بعد</p></publicationStmt>
+      <sourceDesc><p>نسخة ورقية</p></sourceDesc>
+    </fileDesc>
+    <profileDesc>
+      <calendarDesc><calendar xml:id="hijri"><p>التقويم الهجري</p></calendar></calendarDesc>
+    </profileDesc>
+  </teiHeader>
+  <text><body>
+    <p>كتبه <persName>أحمد بن علي</persName> في <placeName>القاهرة</placeName> <date calendar="#hijri" notBefore="1494-10-11" notAfter="1495-09-29">سنة تسعمئة</date>.</p>
+    <p>كلمة <del>مشطوبة</del> و<add place="margin">كلمة في الهامش</add> و<supplied reason="lost">كلمة</supplied> و<gap reason="damage" quantity="2" unit="words"/>.</p>
+    <lb n="2"/><fw type="catchword">تعقيبة</fw><note place="margin">حاشية</note>
+  </body></text>
+</TEI>
