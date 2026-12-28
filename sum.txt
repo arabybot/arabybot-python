@@ -1,0 +1,14 @@
+help.arx
+tags-ar
+VIM - Vi IMproved 9.1 (2024 Jan 02, compiled Dec 16 2026 01:39:14)
+Included patches: 1-948, 950-2141
+Modified by team+vim@tracker.debian.org
++arabic
++keymap
++multi_lang
++rightleft
+konsole 4:25.12.3-0ubuntu1
+libvte-2.91-0:amd64 0.84.0-2
+libvte-2.91-common 0.84.0-2
+mlterm 3.9.4-3
+vim-gtk3 2:9.1.2141-1ubuntu4.12
