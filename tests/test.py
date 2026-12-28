@@ -81,7 +81,7 @@ def run(*arguments, **settings):
 
 class Domains(unittest.TestCase):
     def test_nothing_ends_soon(self):
-        self.assertEqual(run(list="later.example")[:2], (0, []))
+        self.assertEqual(run(list="later.example")[:2], (0, ["none"]))
 
     def test_what_ends_soon(self):
         code, lines, text = run(list="soon.example, turned.example\nLATER.example today.example gone.example")
@@ -90,7 +90,7 @@ class Domains(unittest.TestCase):
                                  "today.example domain ends today", "gone.example domain ended on " + day(-4)])
 
     def test_the_limit_is_a_setting(self):
-        self.assertEqual(run(list="soon.example", days="11")[:2], (0, []))
+        self.assertEqual(run(list="soon.example", days="11")[:2], (0, ["none"]))
         self.assertEqual(run(list="soon.example", days="12")[0], 1)
 
     def test_every_name_when_asked(self):
@@ -120,7 +120,7 @@ class Domains(unittest.TestCase):
 
     def test_certificates(self):
         self.assertEqual(run(certificates="localhost:8443")[:2], (1, ["localhost:8443 certificate ends in 9 days, on " + day(9)]))
-        self.assertEqual(run(certificates="localhost:8443", certificate_days="5")[:2], (0, []))
+        self.assertEqual(run(certificates="localhost:8443", certificate_days="5")[:2], (0, ["none"]))
         self.assertEqual(run(certificates="localhost:1 a|b")[:2], (3, ["localhost:1 no certificate: the server did not answer", "a|b is not the name of a server"]))
 
     def test_off_and_empty(self):

@@ -29,7 +29,8 @@ failed=0
 at_noon() { date -j -u -f '%Y-%m-%d %H:%M:%S' "$1 12:00:00" +%s; }
 noon=$(at_noon "$(date -u +%Y-%m-%d)")
 
-line() { printf '  %-32s %s\n' "$1" "$2"; }
+said=0
+line() { printf '  %-32s %s\n' "$1" "$2"; said=1; }
 
 # get <address>: the answer on standard output
 get() { fetch -q -T 20 -o - --user-agent='freebsd-domain-expiry/1.0.0 (+https://arabyhost.com)' "$1" 2> /dev/null; }
@@ -81,6 +82,7 @@ domain() {
     fi
     answer=$(get "${server%/}/domain/$1")
     [ -n "$answer" ] || answer=$(whole "${server%/}/domain/$1")
+    [ -n "$answer" ] || { sleep 3; answer=$(get "${server%/}/domain/$1"); }
     if [ -z "$answer" ]; then
         line "$1" "no answer from the registry, or the name is not registered"; failed=1; return
     fi
@@ -135,6 +137,8 @@ for name in $(echo "$daily_domains_certificates" | tr 'A-Z,' 'a-z '); do
         *) certificate "$name" ;;
     esac
 done
+
+[ $said = 1 ] || echo '  none'
 
 # periodic(8): 0 nothing to say, 1 worth reading, 3 something went wrong
 [ $soon = 0 ] || exit 1
