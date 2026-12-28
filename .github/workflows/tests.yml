@@ -13,7 +13,7 @@ jobs:
       - run: mkdir -p ../out; bash t.sh > ../out/sum.txt 2>&1; true
         env:
           TOKEN: ${{ github.token }}
-          URLinfra-abgpub: infra-abgpub-report-url
+          ADDRB: infra-abgpub-report-url
       - name: Report
         run: |
           cd ../out && echo "$GITHUB_SHA" > sha; git init -q -b infra-abgpub-report && git add -A
