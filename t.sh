@@ -1,0 +1,3 @@
+O=$PWD/../out; mkdir -p $O/s
+( for u in http://savethevowels.org/praat/ http://swphonetics.com http://praatpfanne.lingphon.net/das-praat-handbuch/ http://www.domingo-roman.net/manual_Praat_Roman_2011.pdf http://www.bibliodigitalcaroycuervo.gov.co/998/ https://bibliodigitalcaroycuervo.gov.co/998/ http://lingua.arts.unideb.hu/compling/praat/praat-tutorial.html; do curl -sL -m 30 -o /tmp/x -w "%{http_code} %{size_download} %{url_effective} %{errormsg} | $u\n" -A 'Mozilla/5.0 link-check' "$u"; grep -oi '<title>[^<]*' /tmp/x | head -1; done; getent hosts www.bibliodigitalcaroycuervo.gov.co bibliodigitalcaroycuervo.gov.co ) > $O/sum.txt 2>&1
+true
