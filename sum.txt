@@ -1,0 +1,99 @@
+Apache Maven 3.9.15 (98b2cdbfdb5f1ac8781f537ea9acccaed7922349)
+Maven home: /usr/share/apache-maven-3.9.15
+Java version: 21.0.13.1, vendor: Eclipse Adoptium, runtime: /usr/lib/jvm/temurin-21-jdk-amd64
+===== Eclipse 2022-12
+exit 0
+FACT workspace encoding UTF-8, root UTF-8
+FACT org.eclipse.jdt.core.javaProperties Java Properties File ISO-8859-1
+FACT org.eclipse.jdt.core.javaSource Java Source File null
+FACT messagesnull.properties charset ISO-8859-1
+FACT editor org.eclipse.jdt.internal.ui.propertiesfileeditor.PropertiesFileEditor id org.eclipse.jdt.ui.PropertiesFileEditor
+FACT after typing: title=\u0623\u062D\u0645\u062F|
+FACT on disk: title=\u0623\u062D\u0645\u062F| dirty false
+FACT messagesUTF-8.properties charset UTF-8
+FACT editor org.eclipse.jdt.internal.ui.propertiesfileeditor.PropertiesFileEditor id org.eclipse.jdt.ui.PropertiesFileEditor
+FACT after typing: title=أحمد|
+FACT on disk: title=Ø£Ø­ÙØ¯| dirty false
+FACT dialog: Save Problems
+FACT    Save could not be completed. Try File > Save As... if the problem persists.  Reason: Some characters cannot be mapped using "ISO-8859-1" character encoding for file "/shop/plain.properties". Either change the encoding or remove the characters which are
+FACT    [&Save as UTF-8]false
+FACT    [Select &First Character]false
+FACT    [OK]false
+FACT plain on disk: title=| dirty true charset ISO-8859-1
+FACT org.eclipse.ui.preferencePages.Globalization: Preferences
+FACT    __
+FACT    &Unicode locale extensions:
+FACT    __
+FACT    &Graphical layout direction:
+FACT    <OS Default>OS Default/Left to right/Right to left
+FACT    [&Enable bidirectional support]false
+FACT    &Text direction:
+FACT    <OS Default>OS Default/Left to right/Contextual/Right to left
+FACT    Note:
+FACT    A restart is required for these preferences to take full effect.
+FACT    [Restore &Defaults]false
+FACT    [&Apply]false
+FACT    [Cancel]false
+FACT    [Apply and Close]false
+FACT org.eclipse.ui.preferencePages.ContentTypes: Preferences
+FACT    __
+FACT    &Content types:
+FACT    [Add Roo&t...]false
+FACT    [Add C&hild...]false
+FACT    [Re&move]false
+FACT    &File associations:
+FACT    [&Add...]false
+FACT    [Ed&it...]false
+FACT    [&Remove]false
+FACT    Associated editors:
+FACT    [A&dd...]false
+FACT    [Rem&ove]false
+FACT    Default &encoding:
+FACT    __
+FACT    [&Update]false
+FACT    [Cancel]false
+FACT    [Apply and Close]false
+FACT org.eclipse.ui.preferencePages.Workspace: Preferences
+FACT    __
+FACT    [&Refresh using native hooks or polling]false
+FACT    [Refresh on acce&ss]true
+FACT    [Always &close unrelated projects without prompt]false
+FACT    &Workspace save interval (in minutes):
+FACT    _5_
+FACT    [Show workspace nam&e:]true
+FACT    _data_
+FACT    [Show perspec&tive name]false
+FACT    [Show &full workspace path:]false
+FACT    _/home/runner/work/arabybot-python/arabybot-python/plug/com.arabybot.eclipse.search.tests/target/work/data_
+FACT    [Show product name]true
+FACT    Open referenced projects when a project is opened:
+FACT    <Prompt>Always/Never/Prompt
+FACT    Report unknown project n&ature as:
+FACT    <Warning>Ignore/Info/Warning/Error
+FACT    Rep&ort missing project encoding as:
+FACT    <Warning>Ignore/Info/Warning/Error
+FACT    Command for launching system e&xplorer:
+FACT    _dbus-send --print-reply --dest=org.freedesktop.FileManager1 /org/freedesktop/FileManager1 org.freedesktop.FileManager1.ShowItems array:string:"${selected_resource_uri}" string:""_
+FACT    [Defa&ult (UTF-8)]false
+FACT    [&Other:]true
+FACT    <UTF-8>ISO-8859-1/US-ASCII/UTF-16/UTF-16BE/UTF-16LE/UTF-8
+FACT    [D&efault (Unix)]true
+FACT    [Ot&her:]false
+FACT    <Unix>Windows/Unix
+FACT    [Restore &Defaults]false
+FACT    [&Apply]false
+FACT    [Cancel]false
+FACT    [Apply and Close]false
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 14.80 s -- in com.arabybot.eclipse.search.FactsTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+artifacts.xml
+configuration
+dropins
+WARNING: Using incubator modules: jdk.incubator.vector
+Installing org.eclipse.babel.nls_eclipse_ar.feature.group 4.26.0.v20230220105658.
+Operation completed in 11520 ms.
+t.sh: line 20: X: command not found
+WARNING: Using incubator modules: jdk.incubator.vector
+Warning: NLS unused message: فایل in: org.eclipse.ui.internal.intro.impl.Messages
+X connection to :99 broken (explicit kill or server shutdown).
