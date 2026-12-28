@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html class="login-pf" lang="de" dir="ltr">
+
+<head><base href="http://localhost:32774/">
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+
+            <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>Anmeldung bei example.org</title>
+        <link rel="icon" href="/resources/uzqlp/login/UCS/img/favicon.ico" />
+        <link href="/resources/uzqlp/common/keycloak/vendor/patternfly-v4/patternfly.min.css" rel="stylesheet" />
+        <link href="/resources/uzqlp/common/keycloak/vendor/patternfly-v3/css/patternfly.min.css" rel="stylesheet" />
+        <link href="/resources/uzqlp/common/keycloak/vendor/patternfly-v3/css/patternfly-additions.min.css" rel="stylesheet" />
+        <link href="/resources/uzqlp/common/keycloak/lib/pficon/pficon.css" rel="stylesheet" />
+        <link href="/resources/uzqlp/login/UCS/css/login.css" rel="stylesheet" />
+        <link href="/resources/uzqlp/login/UCS/css/styles.css" rel="stylesheet" />
+        <link rel="stylesheet" type="text/css" href="/univention/login/css/custom.css">
+        <link rel="icon" href="/favicon.ico">
+        <link rel="stylesheet" type="text/css" href="/univention/theme.css">
+        <link rel="stylesheet" type="text/css" href="/univention/login/css/custom.css">
+        <script src="/resources/uzqlp/login/UCS/univention.js" type="text/javascript"></script>
+    <script type="importmap">
+        {
+            "imports": {
+                "rfc4648": "/resources/uzqlp/common/keycloak/vendor/rfc4648/rfc4648.js"
+            }
+        }
+    </script>
+    <script src="/resources/uzqlp/login/UCS/js/menu-button-links.js" type="module"></script>
+    <script type="module">
+        import { startSessionPolling } from "/resources/uzqlp/login/UCS/js/authChecker.js";
+
+        startSessionPolling(
+            "/realms/ucs/login-actions/restart?client_id=app&tab_id=J8BrVcyAYIQ&client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6OTk5OS9zaWduZWQtaW4iLCJydCI6ImNvZGUifQ&skip_logout=true"
+        );
+    </script>
+    <script type="module">
+        document.addEventListener("click", (event) => {
+            const link = event.target.closest("a[data-once-link]");
+
+            if (!link) {
+                return;
+            }
+
+            if (link.getAttribute("aria-disabled") === "true") {
+                event.preventDefault();
+                return;
+            }
+
+            const { disabledClass } = link.dataset;
+
+            if (disabledClass) {
+                link.classList.add(...disabledClass.trim().split(/\s+/));
+            }
+
+            link.setAttribute("role", "link");
+            link.setAttribute("aria-disabled", "true");
+        });
+    </script>
+<SCRIPT> if (typeof history.replaceState === 'function') {  history.replaceState({}, "some title", "http://localhost:32774/realms/ucs/login-actions/authenticate?execution=99850a6b-c749-4291-8206-bddc92a1ce15&client_id=app&tab_id=J8BrVcyAYIQ&client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6OTk5OS9zaWduZWQtaW4iLCJydCI6ImNvZGUifQ"); }</SCRIPT><style>:root{--cursor-disabled:not-allowed;--border-radius-interactable:0.25rem;--border-radius-container:0.5rem;--border-radius-notification:var(--border-radius-container);--border-radius-tooltip:0.25rem;--border-radius-circles:50%;--layout-spacing-unit:0.5rem;--layout-spacing-unit-small:calc(var(--layout-spacing-unit) / 2);--layout-height-header:3rem;--layout-height-header-separator:var(--layout-spacing-unit-small);--button-size:36px;--button-icon-size:16px;--button-font-size:var(--font-size-4);--button-border-radius:var(--border-radius-interactable);--button-icon-border-radius:var(--border-radius-circles);--button-bgc-transition:background 250ms;--inputfield-size:2.75rem;--color-accent:#659A0D;--bgc-content-body:#FFFFFF;--bgc-content-header:#EFEFEE;--bgc-content-container:#EFEFEE;--bgc-inputfield-on-container:#D7D7D6;--bgc-inputfield-on-body:var(--bgc-content-container);--bgc-checkbox-hover:rgba(0, 0, 0, 0.06);--bgc-checkbox-focus:rgba(0, 0, 0, 0.12);--bgc-loading-circle:var(--font-color-contrast-middle);--bgc-user-menu-item-hover:rgba(0, 0, 0, 0.1);--bgc-user-menu-item-active:rgba(0, 0, 0, 0.2);--bgc-header-number-circle:#5F5F5C;--bgc-tab-separator:#868681;--bgc-popup:#BDBDBB;--bgc-popup-item-hover:rgba(255, 255, 255, 0.15);--bgc-popup-item-active:rgba(255, 255, 255, 0.3);--bgc-popup-item-selected:rgba(255, 255, 255, 0.3);--bgc-grid-row-hover:rgba(0, 0, 0, 0.04);--bgc-grid-row-selected:var(--bgc-grid-row-hover);--bgc-tree-row-hover:var(--bgc-grid-row-hover);--bgc-tree-row-selected:rgba(0, 0, 0, 0.2);--bgc-apptile-default:#BDBDBB;--bgc-appcenter-app-hover:rgba(0, 0, 0, 0.08);--bgc-appcenter-app-active:rgba(0, 0, 0, 0.12);--bgc-progressbar-empty:#BDBDBB;--bgc-progressbar-progress:var(--bgc-success);--bgc-titlepane-hover:rgba(0, 0, 0, 0.04);--bgc-checkerboard:repeating-conic-gradient(var(--bgc-inputfield-on-container) 0% 25%, transparent 0% 50%) 50% / 20px 20px;--bgc-error:#FF8597;--bgc-warning:#F5B568;--bgc-success:#76B413;--font-size-1:1.5rem;--font-size-2:1.25rem;--font-size-3:1rem;--font-size-4:0.875rem;--font-size-5:0.75rem;--font-size-html:1rem;--font-size-body:var(--font-size-4);--font-lineheight-normal:1.5;--font-lineheight-compact:1.25;--font-lineheight-header:1.3;--font-weight-bold:600;--font-color-contrast-high:#1E1E1D;--font-color-contrast-middle:#4E4E4B;--font-color-contrast-low:#6C6C6C;--font-color-error:#9F3323;--font-color-warning:#976026;--font-color-success:#547321;--button-primary-bgc:#7AB51D;--button-primary-bgc-disabled:#BDBDBB;--button-bgc:#BDBDBB;--button-bgc-disabled:#BDBDBB;--button-text-bgc:transparent;--button-text-bgc-hover:var(--button-bgc-hover);--button-text-bgc-active:var(--button-bgc-active);--button-text-bgc-disabled:transparent;--button-icon-bgc:transparent;--button-icon-bgc-hover:var(--button-bgc-hover);--button-icon-bgc-active:var(--button-bgc-active);--button-icon-bgc-disabled:transparent;--button-icon-highlighted-bgc:var(--bgc-inputfield-on-body);--button-icon-highlighted-bgc-hover:var(--button-bgc-hover);--button-icon-highlighted-bgc-active:var(--button-bgc-active);--button-icon-highlighted-bgc-disabled:transparent;--border-radius-interactable:0.25rem;--border-radius-container:0.5rem;--color-focus:var(--font-color-contrast-high);--popup-border:1px solid #BDBDBB;--box-shadow:0px 3px 6px rgba(0, 0, 0, 0.16);--serveroverview-tile-hover-bgc:#00ACB6;--serveroverview-tile-hover-color:#1E1E1D;--bgc-portal-tab:#d7d7d6;--bgc-portal-tab-active:#BDBDBB;--bgc-portal-tab-hover:#BDBDBB;--bgc-portal-tab-close-button-hover:#d7d7d6;--bgc-portal-scrollbar:#BDBDBB;--color-portal-iframe-border:#BDBDBB;--color-portal-user-icon:#BDBDBB;--select-arrow-portal:url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAA7DAAAOwwHHb6hkAAAAGXRFWHRTb2Z0d2FyZQB3d3cuaW5rc2NhcGUub3Jnm+48GgAAANZJREFUSIntkj1uwkAQRp8XdqMcIOAU2IVbU1GnCHQgcVxXcYE4AhQ0SDYU+blAZA+SaRwFnAU7/b5yfr4njQYcDodnKwbBaA08al3O9/vPr3sBUTQciJgE+D4cji/Nvrqx9wBMREwaRcNBS3gKTOqdP1gFZSkLYAPEInoVhuFzc8b3/ScR8wbEUO2U6i1tWdYT/QQYo1NgDNXO83rTPM/fbT2l+q9Zln38S3BLUhTFqWt4qwCu7hwD27ocA1uty1nbE7QKLBK6hncWXEgSgC7v63A4fjkDjfBXrz31k0cAAAAASUVORK5CYII=')}</style></head>
+
+<body class="" data-page-id="login-arabybot-whatsapp-code">
+<div class="cookie-banner hidden">
+    <div class="modal-wrapper--isVisible modal-wrapper--isVisibleFullscreen">
+        <section class="dialog cookie-banner-modal" role="dialog" aria-modal="true" aria-labelledby="cookie-title" aria-describedby="cookie-text">
+            <header class="dialog__header">
+                <h3>
+                    <span class="cookie-title" id="cookie-title">title</span>
+                </h3>
+            </header>
+            <div class="cookie-banner-text">
+                <div id="cookie-text">text</div>
+            </div>
+            <footer>
+                <button class="cookie-banner-button">
+                    <span>Annehmen</span>
+                </button>
+            </footer>
+        </section>
+        <script>displayCookieBanner("/univention/meta.json", "de");</script>
+    </div>
+</div>
+<div class="login-pf-page">
+    <header id="kc-header" class="login-pf-page-header">
+        <div id="kc-header-wrapper"
+             class="">example.org</div>
+    </header>
+    <main class="card-pf">
+        <header class="login-pf-header">
+                <div class="pf-c-dropdown" id="kc-locale">
+                    <div id="kc-locale-wrapper" class="">
+                        <div id="kc-locale-dropdown" class="menu-button-links ">
+                            <button tabindex="1" id="kc-current-locale-link" aria-label="languages" aria-haspopup="true" aria-expanded="false" aria-controls="language-switch1">Deutsch</button>
+                            <ul role="menu" tabindex="-1" aria-labelledby="kc-current-locale-link" aria-activedescendant="" id="language-switch1" class="pf-c-dropdown__menu pf-m-align-right">
+                                    <li class="" role="none">
+                                        <a role="menuitem" id="language-1" class="pf-c-dropdown__menu-item" href="/realms/ucs/login-actions/authenticate?client_id=app&amp;tab_id=J8BrVcyAYIQ&amp;client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6OTk5OS9zaWduZWQtaW4iLCJydCI6ImNvZGUifQ&amp;execution=99850a6b-c749-4291-8206-bddc92a1ce15&amp;kc_locale=ar">Arabisch (العربية)</a>
+                                    </li>
+                                    <li class="" role="none">
+                                        <a role="menuitem" id="language-2" class="pf-c-dropdown__menu-item" href="/realms/ucs/login-actions/authenticate?client_id=app&amp;tab_id=J8BrVcyAYIQ&amp;client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6OTk5OS9zaWduZWQtaW4iLCJydCI6ImNvZGUifQ&amp;execution=99850a6b-c749-4291-8206-bddc92a1ce15&amp;kc_locale=de">Deutsch</a>
+                                    </li>
+                                    <li class="" role="none">
+                                        <a role="menuitem" id="language-3" class="pf-c-dropdown__menu-item" href="/realms/ucs/login-actions/authenticate?client_id=app&amp;tab_id=J8BrVcyAYIQ&amp;client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6OTk5OS9zaWduZWQtaW4iLCJydCI6ImNvZGUifQ&amp;execution=99850a6b-c749-4291-8206-bddc92a1ce15&amp;kc_locale=en">Englisch (English)</a>
+                                    </li>
+                                    <li class="" role="none">
+                                        <a role="menuitem" id="language-4" class="pf-c-dropdown__menu-item" href="/realms/ucs/login-actions/authenticate?client_id=app&amp;tab_id=J8BrVcyAYIQ&amp;client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6OTk5OS9zaWduZWQtaW4iLCJydCI6ImNvZGUifQ&amp;execution=99850a6b-c749-4291-8206-bddc92a1ce15&amp;kc_locale=fr">Französisch (Français)</a>
+                                    </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div id="kc-username" class="form-group">
+                    <label id="kc-attempted-username">anna</label>
+                    <a id="reset-login" href="/realms/ucs/login-actions/restart?client_id=app&amp;tab_id=J8BrVcyAYIQ&amp;client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6OTk5OS9zaWduZWQtaW4iLCJydCI6ImNvZGUifQ&amp;skip_logout=false" aria-label="Login neu starten">
+                        <div class="kc-login-tooltip">
+                            <i class="pficon pficon-arrow fa"></i>
+                            <span class="kc-tooltip-text">Login neu starten</span>
+                        </div>
+                    </a>
+                </div>
+      </header>
+      <div id="kc-content">
+        <div id="kc-content-wrapper">
+
+
+        <form id="kc-arabybot-code-form" class="form-horizontal" action="http://localhost:32774/realms/ucs/login-actions/authenticate?session_code=uI7DNDoJGb_RppkT1hSTsc1LpTM_SmIPxhYfuHBT9RA&amp;execution=99850a6b-c749-4291-8206-bddc92a1ce15&amp;client_id=app&amp;tab_id=J8BrVcyAYIQ&amp;client_data=eyJydSI6Imh0dHA6Ly9sb2NhbGhvc3Q6OTk5OS9zaWduZWQtaW4iLCJydCI6ImNvZGUifQ" method="post">
+                <p>Wir haben einen Code per WhatsApp gesendet an <bdi dir="ltr">•••• 6789</bdi></p>
+    <div class="form-group">
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+            <label for="code" class="pf-c-form__label pf-c-form__label-text">
+                <span class="">Code</span>
+            </label>
+        </div>
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+            
+            <input id="code" name="code" type="text" value="" dir="ltr" autofocus required
+                   inputmode="numeric" autocomplete="one-time-code"
+                   class="pf-c-form-control"
+                   
+                   aria-invalid="false"/>
+            
+            
+        </div>
+    </div>
+            <div class="form-group">
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+    <button id="arabybot-login" name="login" type="submit" value="true"
+            class="pf-c-button pf-m-primary pf-m-block btn-lg">Weiter</button>
+    <button id="arabybot-resend" name="resend" type="submit" value="true" formnovalidate
+            class="pf-c-button pf-m-link pf-m-block">Neuen Code senden</button>
+                </div>
+            </div>
+        </form>
+
+
+
+
+        </div>
+      </div>
+
+    </main>
+  </div>
+</body>
+</html>

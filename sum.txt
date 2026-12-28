@@ -1,0 +1,61 @@
+artifacts.software-univention.de/nubus/images/keycloak:26.8.3-nubus1
+mvn exit 0
+ROW Cookie | ALTERNATIVE
+ROW Kerberos | DISABLED
+ROW Identity Provider Redirector | ALTERNATIVE
+ROW whatsapp-2fa 2fa-browser Organization | ALTERNATIVE
+ROW   whatsapp-2fa 2fa-browser Browser - Conditional Organization | CONDITIONAL
+ROW     Condition - user configured | REQUIRED
+ROW     Organization Identity-First Login | ALTERNATIVE
+ROW whatsapp-2fa 2fa-browser forms | ALTERNATIVE
+ROW   Username Password Form | REQUIRED
+ROW   whatsapp-2fa 2fa-browser Browser - Conditional 2FA | CONDITIONAL
+ROW     Condition - user configured | DISABLED
+ROW     Condition - credential | REQUIRED | has settings
+ROW     OTP Form | DISABLED
+ROW     WebAuthn Authenticator | DISABLED
+ROW     Recovery Authentication Code Form | DISABLED
+ROW     Condition - user role | REQUIRED | has settings
+ROW     WhatsApp code (ArabyBot) | REQUIRED | has settings
+-------------------------------------------------------------------------------
+Test set: com.arabybot.keycloak.NubusLoginIT
+-------------------------------------------------------------------------------
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 57.49 s -- in com.arabybot.keycloak.NubusLoginIT
+keycloak-arabic.html
+keycloak-code.html
+keycloak-phone.html
+keycloak-wrong.html
+keycloak.v2-arabic.html
+keycloak.v2-code.html
+keycloak.v2-phone.html
+keycloak.v2-wrong.html
+nubus-ar.html
+nubus-en.html
+nubus-false-again.html
+nubus-false-code.html
+nubus-false-phone.html
+nubus-false-wrong.html
+nubus-true-again.html
+nubus-true-code.html
+nubus-true-phone.html
+nubus-true-wrong.html
+shot-ar.html
+shot-ar.png
+shot-en.html
+shot-en.png
+shot-false-again.html
+shot-false-again.png
+shot-false-code.html
+shot-false-code.png
+shot-false-phone.html
+shot-false-phone.png
+shot-false-wrong.html
+shot-false-wrong.png
+shot-true-again.html
+shot-true-again.png
+shot-true-code.html
+shot-true-code.png
+shot-true-phone.html
+shot-true-phone.png
+shot-true-wrong.html
+shot-true-wrong.png
