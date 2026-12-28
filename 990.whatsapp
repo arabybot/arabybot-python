@@ -72,7 +72,7 @@ find_base() {
     command -v pkg > /dev/null && pkg -N > /dev/null 2>&1 || return 0
     kernel=$(base "$(freebsd-version -k)"); user=$(base "$(freebsd-version -u)")
     for name in ${kernel:+FreeBSD-kernel-$kernel} ${user:+FreeBSD-$user}; do
-        [ -z "$(pkg audit -q "$name" 2> /dev/null)" ] || { say base "$(freebsd-version -u)"; return; }
+        [ -z "$(pkg audit -Fq "$name" 2> /dev/null)" ] || { say base "$(freebsd-version -u)"; return; }
     done
 }
 find_restart() {
@@ -107,7 +107,7 @@ send() {
             --data "$body" --write-out '\n%{http_code}' "$daily_whatsapp_api/messages/template" 2>&1)
         case $answer in
             *200 | *202) echo "WhatsApp: told $shown" ;;
-            *) echo "WhatsApp: $shown was not told: $(echo "$answer" | tr '\n' ' ' | cut -c1-300)"; code=1 ;;
+            *) echo "WhatsApp: $shown was not told: $(echo "$answer" | uniq | tr '\n' ' ' | cut -c1-300)"; code=1 ;;
         esac
     done
     return $code
