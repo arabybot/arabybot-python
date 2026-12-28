@@ -1,0 +1,415 @@
+#!/usr/bin/python3
+# Copyright (c) 2026 ArabyBot (https://arabybot.com). MIT licence.
+"""Tells you on WhatsApp when the power goes and when it is back, through NUT (Network UPS Tools), ArabyBot and the
+official WhatsApp Business API. upsmon starts it as its NOTIFYCMD. Guide: https://arabybot.com/integrations/nut?lang=en
+"""
+
+import argparse
+import configparser
+import fcntl
+import hashlib
+import http.client
+import json
+import os
+import re
+import socket
+import stat
+import subprocess
+import sys
+import syslog
+import time
+import urllib.error
+import urllib.request
+
+VERSION = "1.0.0"
+API = "https://app.arabybot.com/api/v1"
+FOLDERS = ("/var/lib/nut", "/var/lib/ups")  # the home of NUT's user on Debian and on Fedora
+# Seconds before each new try. The router often loses its power together with the server, so the tries go on for a while.
+WAITS = (2, 5, 15, 30, 60, 120, 180, 240)
+WEEK = 7 * 24 * 3600
+
+WORDS = {
+    "en": {
+        "out": "power cut", "back": "the power is back", "low": "the battery is low", "down": "the server is shutting down",
+        "lost": "no contact with the UPS", "found": "the UPS answers again", "battery": "the UPS needs a new battery",
+        "other": "a message from the UPS", "test": "a test",
+        "since": "Since %s.", "lasted": "It was out from %s to %s, %s.", "charge": "Battery %s%%.", "left": "Time left: %s.",
+        "soon": "The server will shut down soon.", "order": "NUT is closing it in good order.", "cable": "Look at its cable and its driver.",
+        "worn": "It reports that the old one no longer holds.", "nothing": "Nothing happened. This is what a message looks like.",
+    },
+    "ar": {
+        "out": "انقطعت الكهرباء", "back": "عادت الكهرباء", "low": "شحن البطارية منخفض", "down": "يُغلق السيرفر الآن",
+        "lost": "لا يوجد اتصال بجهاز UPS", "found": "عاد الاتصال بجهاز UPS", "battery": "جهاز UPS يحتاج بطارية جديدة",
+        "other": "رسالة من جهاز UPS", "test": "تجربة",
+        "since": "منذ الساعة %s.", "lasted": "استمر الانقطاع من %s إلى %s، ومدته: %s.", "charge": "شحن البطارية %s%%.", "left": "الوقت المتبقي: %s.",
+        "soon": "سيُغلق السيرفر قريبًا.", "order": "يغلقه برنامج NUT بطريقة سليمة.", "cable": "افحص الكابل وبرنامج التشغيل.",
+        "worn": "يقول الجهاز إن البطارية الحالية لم تعد تحتفظ بالشحن.", "nothing": "لم يحدث شيء. هكذا تبدو الرسالة.",
+    },
+    "fr": {
+        "out": "coupure de courant", "back": "le courant est revenu", "low": "la batterie est faible", "down": "le serveur s’arrête",
+        "lost": "plus de contact avec l’onduleur", "found": "l’onduleur répond de nouveau", "battery": "la batterie de l’onduleur est à changer",
+        "other": "un message de l’onduleur", "test": "un essai",
+        "since": "Depuis %s.", "lasted": "Coupure de %s à %s, %s.", "charge": "Batterie : %s %%.", "left": "Temps restant : %s.",
+        "soon": "Le serveur va bientôt s’arrêter.", "order": "NUT l’arrête proprement.", "cable": "Vérifiez son câble et son pilote.",
+        "worn": "Il signale que l’ancienne ne tient plus la charge.", "nothing": "Il ne s’est rien passé. Voici à quoi ressemble un message.",
+    },
+}
+
+
+class Refused(Exception):
+    """Another try would end the same way."""
+
+
+class NotNow(Exception):
+    """Another try may work."""
+
+
+class NoRedirects(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *_args):
+        return None  # the send key goes to ArabyBot and nowhere else
+
+
+opener = urllib.request.build_opener(NoRedirects)
+
+
+def note(text, problem=False):
+    """upsmon starts this program with nowhere to write, so what happened goes to the system's log."""
+    print(text, file=sys.stderr if problem else sys.stdout, flush=True)
+    syslog.openlog("nut-whatsapp", 0, syslog.LOG_DAEMON)
+    syslog.syslog(syslog.LOG_ERR if problem else syslog.LOG_INFO, text)
+
+
+# ---- the settings
+
+
+class Settings:
+    def __init__(self, path):
+        try:
+            with open(path, encoding="utf-8") as file:
+                text, mode = file.read(), os.fstat(file.fileno()).st_mode
+        except (OSError, UnicodeDecodeError) as error:
+            raise Refused("the settings file %s cannot be read: %s" % (path, getattr(error, "strerror", None) or error))
+        if mode & stat.S_IROTH:
+            raise Refused("every user of this server can read %s, and it holds your send key. Run: chmod 640 %s" % (path, path))
+        parser = configparser.ConfigParser(interpolation=None, inline_comment_prefixes=(" #",))
+        try:
+            parser.read_string("[whatsapp]\n" + text)
+        except configparser.Error as error:
+            raise Refused("%s: %s" % (path, str(error).replace("\n", " ")))
+        given = parser["whatsapp"]
+        known = {"key", "to", "template", "language", "from", "name", "wait", "state", "api"}
+        for name in given:
+            if name not in known:
+                raise Refused("%s: there is no setting called %s" % (path, name))
+        self.key = given.get("key", "")
+        if not re.match(r"^abk_\S+$", self.key):
+            raise Refused("%s: key must be your send key from ArabyBot. It starts with abk_" % path)
+        self.to = phones(given.get("to", ""))
+        self.template = given.get("template", "")
+        self.language = given.get("language", "en")
+        self.sender = re.sub(r"\D", "", given.get("from", ""))
+        self.name = clean(given.get("name", "")) or socket.gethostname()
+        self.api = given.get("api", API).rstrip("/")
+        try:
+            self.wait = float(given.get("wait", "60"))
+        except ValueError:
+            raise Refused("%s: wait is a number of seconds" % path)
+        self.state = given.get("state", "") or next((os.path.join(x, "whatsapp.json") for x in FOLDERS if os.access(x, os.W_OK)), "")
+        if not self.state:
+            raise Refused("none of %s can be written. Name a file in the setting state" % ", ".join(FOLDERS))
+
+
+def phones(text):
+    found = []
+    for part in text.split(","):
+        digits = re.sub(r"\D", "", part)
+        digits = digits[2:] if digits.startswith("00") else digits
+        if part.strip() and len(digits) < 8:
+            raise Refused("%s is not a phone number with its country code, such as 201001234567" % part.strip())
+        if digits and digits not in found:
+            found.append(digits)
+    if not found:
+        raise Refused("no phone. Write at least one in the setting to, with its country code, such as 201001234567")
+
+    return found
+
+
+# ---- what is remembered between two events
+
+
+class Memory:
+    """One small file. It outlives a shutdown, so the first message after it can say how long the power was out."""
+
+    def __init__(self, path):
+        self.path = path
+
+    def change(self, work):
+        try:
+            file = open(self.path, "a+", encoding="utf-8")
+        except OSError as error:
+            raise Refused("%s cannot be written by the user upsmon runs as: %s" % (self.path, error.strerror))
+        with file:
+            fcntl.flock(file, fcntl.LOCK_EX)
+            file.seek(0)
+            try:
+                known = json.loads(file.read() or "{}")
+            except ValueError:
+                known = {}  # the power went while it was written
+            result = work(known)
+            file.seek(0)
+            file.truncate()
+            json.dump(known, file)
+            file.flush()
+            os.fsync(file.fileno())
+
+        return result
+
+    def start(self, what, ups, now):
+        """Writes when something began. When it is written already, nothing changes and the answer is None."""
+        def work(known):
+            if known.get(what, {}).get(ups):
+                return None
+            known.setdefault(what, {})[ups] = now
+            return now
+        return self.change(work)
+
+    def end(self, what, ups):
+        return self.change(lambda known: known.get(what, {}).pop(ups, None))
+
+    def read(self, what):
+        return self.change(lambda known: dict(known.get(what, {})))
+
+    def seldom(self, what, ups, now, seconds):
+        """True once in this many seconds: NUT repeats some of its events."""
+        def work(known):
+            if now - known.get(what, {}).get(ups, 0) < seconds:
+                return False
+            known.setdefault(what, {})[ups] = now
+            return True
+        return self.change(work)
+
+
+# ---- the words
+
+
+def clean(text):
+    text = re.sub("[\x00-\x1f\x7f-\x9f\u200b-\u200f\u2028-\u202f\u2060-\u206f\ufeff]", " ", text)
+
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def words(settings):
+    return WORDS.get(settings.language[:2].lower(), WORDS["en"])
+
+
+def arabic(number, one, two, few, many):
+    if number in (1, 2):
+        return (one, two)[number - 1]
+
+    return "%d %s" % (number, few if 3 <= number % 100 <= 10 else many)
+
+
+def lasting(seconds, language):
+    """1 h 12 min. Below a minute it is one minute: nobody plans with seconds."""
+    hours, minutes = divmod(max(1, round(seconds / 60)), 60)
+    if language[:2].lower() == "ar":
+        parts = [arabic(hours, "ساعة", "ساعتان", "ساعات", "ساعة")] if hours else []
+        parts += [arabic(minutes, "دقيقة", "دقيقتان", "دقائق", "دقيقة")] if minutes else []
+        return " و".join(parts)
+
+    return " ".join(["%d h" % hours] * bool(hours) + ["%d min" % minutes] * bool(minutes))
+
+
+def clock(moment, now):
+    """14:05, and with its date when that is another day."""
+    there, here = time.localtime(moment), time.localtime(now)
+
+    return time.strftime("%H:%M" if there[:3] == here[:3] else "%Y-%m-%d %H:%M", there)
+
+
+def ask(ups):
+    """Charge and time left, as far as this UPS knows them."""
+    found = {}
+    for name in ("battery.charge", "battery.runtime", "ups.status"):
+        try:
+            answer = subprocess.run(["upsc", ups, name], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=5,
+                                    universal_newlines=True)
+        except (OSError, subprocess.TimeoutExpired):
+            break
+        if answer.returncode == 0:
+            found[name] = answer.stdout.strip()
+
+    return found
+
+
+def battery(settings, ups, left=True):
+    say, known, parts = words(settings), ask(ups), []
+    try:
+        parts.append(say["charge"] % round(float(known["battery.charge"])))
+    except (KeyError, ValueError):
+        pass
+    try:
+        if left and float(known["battery.runtime"]) > 0:
+            parts.append(say["left"] % lasting(float(known["battery.runtime"]), settings.language))
+    except (KeyError, ValueError):
+        pass
+
+    return parts
+
+
+# ---- the message
+
+
+def post(settings, data):
+    url = settings.api + "/messages/" + ("template" if "template" in data else "text")
+    headers = {"Authorization": "Bearer " + settings.key, "Content-Type": "application/json", "User-Agent": "arabybot-nut/" + VERSION}
+    try:
+        with opener.open(urllib.request.Request(url, json.dumps(data).encode(), headers), timeout=10) as answer:
+            # 202: WhatsApp did not confirm in time. The message may have arrived, so it must not go again.
+            return "sent" if answer.status == 200 else "handed over, not confirmed yet"
+    except urllib.error.HTTPError as error:
+        try:
+            answer = json.loads(error.read().decode())
+            reason = "%s: %s" % (answer["error_code"], answer["message_en"])
+        except (ValueError, KeyError, TypeError, OSError):
+            reason = "HTTP %d" % error.code
+        raise (NotNow if error.code == 429 or error.code >= 500 else Refused)(reason)
+    except (OSError, http.client.HTTPException) as error:
+        raise NotNow("no answer from ArabyBot (%s)" % getattr(error, "reason", error))
+
+
+def tell(settings, what, details, told, waits=WAITS, still=lambda: True):
+    """One message to every phone. Stops trying when `still` says that the news is old. False when somebody was not told."""
+    title, details = "%s: %s" % (settings.name, words(settings)[what]), " ".join(details)
+    waiting, everybody = list(settings.to), True
+    for wait in tuple(waits) + (None,):
+        for phone in list(waiting):
+            shown = "%s...%s" % (phone[:4], phone[-3:])
+            # The same event always has the same reference, and ArabyBot sends a reference once however often it is asked.
+            reference = "nut-" + hashlib.sha256("\n".join((phone, settings.name, what, told)).encode()).hexdigest()[:32]
+            data = {"to": phone, "reference": reference}
+            if settings.sender:
+                data["from"] = settings.sender
+            if settings.template:
+                data.update(template=settings.template, language=settings.language, variables=[title[:200], details[:500]])
+            else:
+                data["text"] = title + "\n" + details
+            try:
+                note("%s: %s to %s" % (what, post(settings, data), shown))
+                waiting.remove(phone)
+            except NotNow as error:
+                if wait is None:
+                    note("%s: not told to %s. %s" % (what, shown, error), True)
+                    everybody = False
+            except Refused as error:
+                note("%s: not told to %s. ArabyBot: %s" % (what, shown, error), True)
+                waiting.remove(phone)
+                everybody = False
+        if not waiting or wait is None:
+            return everybody
+        time.sleep(wait)
+        if not still():
+            note("%s: the news is old, no more tries" % what)
+            return False
+
+
+# ---- the events of upsmon
+
+
+def event(settings, kind, ups, text, now=time.time):
+    memory, moment = Memory(settings.state), now()
+    say = words(settings)
+
+    def began(what):
+        """Something began. Wait a little, and tell only when it still lasts."""
+        since = memory.start(what, ups, moment)
+        if since is None:
+            return
+        time.sleep(settings.wait)
+
+        def still():
+            return memory.read(what).get(ups) == since
+        if still():
+            more = battery(settings, ups) if what == "out" else [say["cable"]]
+            tell(settings, what, [say["since"] % clock(since, now())] + more, "%s %d" % (ups, since), still=still)
+
+    if kind == "ONBATT":
+        began("out")
+    elif kind == "ONLINE":
+        back(settings, memory, ups, now)
+    elif kind in ("COMMBAD", "NOCOMM"):
+        began("lost")
+    elif kind == "COMMOK":
+        since = memory.end("lost", ups)
+        if since and now() - since >= settings.wait:
+            tell(settings, "found", [say["since"] % clock(now(), now())] + battery(settings, ups), "%s %d" % (ups, since))
+    elif kind == "LOWBATT":
+        tell(settings, "low", battery(settings, ups) + [say["soon"]], "%s %d" % (ups, moment), waits=(2, 5))
+    elif kind in ("FSD", "SHUTDOWN"):
+        # Both come within seconds, and upsmon gives the server about five more. So: once, and without a second try.
+        if memory.seldom("down", "server", moment, 300):
+            tell(settings, "down", [say["order"]], str(int(moment)), waits=())
+    elif kind == "REPLBATT":
+        if memory.seldom("battery", ups, moment, WEEK):
+            tell(settings, "battery", [say["worn"]], "%s %d" % (ups, moment))
+    else:  # any other event that upsmon.conf sends here goes out in NUT's own words
+        tell(settings, "other", [clean(text) or kind], "%s %s %d" % (ups, kind, moment))
+
+
+def back(settings, memory, ups, now=time.time):
+    since = memory.end("out", ups)
+    if since is None or now() - since < settings.wait:
+        return  # it was too short to tell anybody, or it is not known when it began
+    say, moment = words(settings), now()
+    details = [say["lasted"] % (clock(since, moment), clock(moment, moment), lasting(moment - since, settings.language))]
+    tell(settings, "back", details + battery(settings, ups, left=False), "%s %d" % (ups, since))
+
+
+def boot(settings, patience=600):
+    """After a shutdown upsmon says nothing about power that is already back. This looks at what was written before."""
+    memory, until = Memory(settings.state), time.time() + patience
+    waiting = memory.read("out")
+    while waiting and time.time() < until:
+        for ups in list(waiting):
+            if "OL" in ask(ups).get("ups.status", "").split():
+                back(settings, memory, ups)
+                del waiting[ups]
+        if waiting:
+            time.sleep(5)
+
+
+def test(settings):
+    say = words(settings)
+    if not tell(settings, "test", [say["nothing"]], str(time.time()), waits=()):
+        raise Refused("the test did not reach everybody")
+
+
+def main(arguments):
+    parser = argparse.ArgumentParser(
+        description="Tells you on WhatsApp when the power goes and when it is back. upsmon starts it as its NOTIFYCMD.",
+        epilog="Guide: https://arabybot.com/integrations/nut?lang=en")
+    parser.add_argument("text", nargs="*", help="what upsmon says, or one word by hand. test: sends one message now. "
+                                                "boot: for the start of the server, tells that the power is back")
+    parser.add_argument("--settings", default="/etc/nut/whatsapp.conf", metavar="FILE", help="default: %(default)s")
+    parser.add_argument("--version", action="version", version="nut-whatsapp " + VERSION)
+    options = parser.parse_args(arguments)
+    text, kind = " ".join(options.text), os.environ.get("NOTIFYTYPE", "")
+    try:
+        settings = Settings(options.settings)
+        if kind:
+            event(settings, kind, os.environ.get("UPSNAME", ""), text)
+        elif text == "test":
+            test(settings)
+        elif text == "boot":
+            boot(settings)
+        else:
+            raise Refused("upsmon starts this program by itself. By hand use: nut-whatsapp test")
+    except Refused as error:
+        note(str(error), True)
+        return 2
+
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))
