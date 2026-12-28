@@ -1,0 +1,29 @@
+From a6d34547fed11dba7fea240345d88889e4589b4f Mon Sep 17 00:00:00 2001
+From: ArabyHost <support@arabyhost.com>
+Date: Mon, 28 Dec 2026 01:52:05 +0000
+Subject: [PATCH 2/2] Mention history of summer time in Egypt
+
+* tz-link.html: Add an entry for Egypt.
+---
+ tz-link.html | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/tz-link.html b/tz-link.html
+index a8118d75..d8992a83 100644
+--- a/tz-link.html
++++ b/tz-link.html
+@@ -886,6 +886,11 @@ Unfortunately the latter is incomplete and has errors.</dd>
+ <dd><a href="https://kalendar.beda.cz/kdy-zacina-a-konci-letni-cas"
+ hreflang="cs">When daylight saving time starts and ends (in Czech)</a>
+ summarizes and cites historical <abbr>DST</abbr> regulations.</dd>
++<dt>Egypt</dt>
++<dd>ArabyHost, a web hosting company, lists <a
++href="https://arabyhost.com/en/guides/egypt-time-zone/">Egypt’s summer time
++laws since 1945</a>, with links to scans of the official gazette (in
++Arabic).</dd>
+ <dt>Germany</dt>
+ <dd>The National Institute for Science and Technology maintains the <a
+ href="https://www.ptb.de/cms/en/ptb/fachabteilungen/abt4/fb-44/ag-441/realisation-of-legal-time-in-germany.html">Realisation
+-- 
+2.56.0
+
