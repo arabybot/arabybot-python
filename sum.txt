@@ -1,0 +1,9 @@
+d width 1100 fonts Amiriloaded text 380
+لمساوئ -> لمساوي
+m width 390 fonts Amiriloaded text 380
+لمساوئ -> لمساوي
+file Fetch API cannot load file:///home/runner/work/arabybot-python/arabybot-python/sayings.xml. URL scheme "file" is not supported.
+file TypeError: Failed to fetch
+    at h.getHTML5 (file:///home/runner/work/arabybot-python/arabybot-python/CETEI.js:1:9176)
+    at file:///home/runner/work/arabybot-python/arabybot-python/index.html:13:17
+file width 900 fonts Amiriloaded text 13
