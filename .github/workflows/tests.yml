@@ -27,7 +27,7 @@ jobs:
         env: { CI: "Yes" }
         run: |
           set +e; mkdir -p out; O=$PWD/out; W=$PWD
-          sudo apt-get install -y -q wkhtmltopdf >/dev/null 2>&1; pip install -q frappe-bench ruff
+          wget -q -O /tmp/wk.deb https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-2/wkhtmltox_0.12.6.1-2.jammy_amd64.deb; sudo apt-get update -q >/dev/null 2>&1; sudo apt-get install -y -q /tmp/wk.deb > $O/wk.txt 2>&1; wkhtmltopdf --version; pip install -q frappe-bench ruff
           { ruff --version; ruff check --select E9,F whatsapp_saudi/overrides/arabybot.py whatsapp_saudi/overrides/test_arabybot.py; } > $O/ruff.txt 2>&1
           git clone -q --depth 1 https://github.com/frappe/semgrep-rules ../frappe-semgrep-rules && pip install -q semgrep && semgrep scan --quiet --metrics=off --config ../frappe-semgrep-rules/rules whatsapp_saudi/overrides/arabybot.py whatsapp_saudi/overrides/corbit_sms.py > $O/semgrep.txt 2>&1
           bench init --skip-redis-config-generation --skip-assets --python "$(which python)" --frappe-branch version-15 ~/fb > $O/init.txt 2>&1
