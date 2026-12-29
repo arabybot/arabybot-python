@@ -1,0 +1,46 @@
+name: trial
+on: { push: { branches: [infra-lwf1] } }
+permissions: { contents: write }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: "8.4", coverage: none }
+      - run: |
+          mkdir -p /tmp/rep; exec > >(tee -a /tmp/rep/sum.txt) 2>&1
+          P=$PWD; cd /tmp; composer create-project -q --no-interaction laravel/laravel app; cd app
+          composer config repositories.x path $P; composer require -q --no-interaction "arabybot/laravel-whatsapp-otp:*@dev" 2>&1 | tail -5
+          php artisan vendor:publish --tag=whatsapp-otp-migrations | tail -2; php artisan migrate --force | tail -3
+          php artisan install:api --no-interaction 2>&1 | tail -2
+          sed -i 's/use Notifiable;/use Notifiable, \\Laravel\\Sanctum\\HasApiTokens;/; s/use HasFactory, Notifiable;/use HasFactory, Notifiable, \\Laravel\\Sanctum\\HasApiTokens;/' app/Models/User.php; grep -n "HasApiTokens" app/Models/User.php
+          printf '\nRoute::whatsappLogin();\nRoute::get("/orders", fn () => "orders of ".auth()->user()->phone)->middleware("auth");\n' >> routes/web.php; printf '\nRoute::whatsappLoginApi();\n' >> routes/api.php
+          printf 'ARABYBOT_OTP_PUBLIC_KEY=ab_otp_test\nARABYBOT_OTP_SECRET=sk_otp_test\nARABYBOT_COUNTRY=EG\nARABYBOT_BASE_URL=http://127.0.0.1:8098\n' >> .env
+          grep -rn "base_url" vendor/arabybot/arabybot-php/config vendor/arabybot/arabybot-php/src/Laravel | head -3
+          sed -i "s#config(\[\]);##" routes/web.php; php artisan route:list --path=login
+          php -S 127.0.0.1:8098 $P/tests/fake-api.php >/dev/null 2>&1 &
+          php artisan tinker --execute='echo "ok";'; cat > app/Providers/AppServiceProvider.php <<'X'
+          <?php
+          namespace App\Providers;
+          use Illuminate\Support\ServiceProvider;
+          class AppServiceProvider extends ServiceProvider { public function register(): void { config(['arabybot.base_url' => 'http://127.0.0.1:8098']); } public function boot(): void {} }
+          X
+          php artisan serve --port=8000 >/tmp/serve.log 2>&1 & sleep 4
+          B=http://127.0.0.1:8000; J="-s -b /tmp/j -c /tmp/j"; tok() { grep -oP 'name="_token" value="\K[^"]+' | head -1; }
+          echo "== orders without a login"; curl $J -o /dev/null -w '%{http_code} %{redirect_url}\n' $B/orders
+          T=$(curl $J $B/login | tok); curl $J -o /dev/null -w '%{http_code} %{redirect_url}\n' --data-urlencode "_token=$T" --data-urlencode "phone=٠١٠٠ ١٢٣ ٤٥٦٧" $B/login
+          T=$(curl $J $B/login/code | tok); curl $J -o /dev/null -w 'wrong %{http_code} %{redirect_url}\n' -d "_token=$T&code=111111" $B/login/code
+          curl $J $B/login/code | grep -o 'This code is wrong.'; T=$(curl $J $B/login/code | tok); curl $J -o /dev/null -w 'right %{http_code} %{redirect_url}\n' -d "_token=$T&code=482913" $B/login/code
+          curl $J $B/orders; echo
+          echo "== app"; R=$(curl -s -H 'Accept: application/json' -d 'phone=01001234567&language=ar' $B/api/login/send); echo "$R"; ID=$(echo "$R" | php -r 'echo json_decode(stream_get_contents(STDIN))->request_id;')
+          curl -s -H 'Accept: application/json' --data-urlencode "request_id=$ID" -d 'code=482913&device=Pixel' $B/api/login/check | tee /tmp/a | sed -E 's/"token":"[^"]+"/"token":"…"/'; echo
+          K=$(php -r 'echo json_decode(file_get_contents("/tmp/a"))->token;'); curl -s -H "Authorization: Bearer $K" -H 'Accept: application/json' $B/api/user | cut -c1-200; echo
+          php artisan tinker --execute='echo App\Models\User::count()," account";'; echo; tail -3 storage/logs/laravel.log 2>/dev/null | cut -c1-300
+          cd $P; composer update -q --no-interaction; vendor/bin/phpunit --no-progress --colors=never | tail -3; vendor/bin/phpstan analyse --no-progress --memory-limit=1G 2>&1 | tail -4
+      - if: always()
+        run: |
+          cd /tmp/rep && echo "$GITHUB_SHA" > sha; git init -q -b infra-lwf1-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-lwf1-report
