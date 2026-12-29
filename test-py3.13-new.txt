@@ -1,0 +1,273 @@
+........................................FFFFF                            [100%]
+=================================== FAILURES ===================================
+___________________________ test_snakemake_finishes ____________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_snakemake_finishes0')
+api = <http.server.ThreadingHTTPServer object at 0x7f5d3ee6f690>
+
+    def test_snakemake_finishes(tmp_path, api):
+        folder = tmp_path / "rna-seq"
+        folder.mkdir()
+        run = snakemake(folder, api, *ARGS)
+>       assert run.returncode == 0, run.stderr
+E       AssertionError: Traceback (most recent call last):
+E         
+E           File "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake_interface_common/_common.py", line 84, in dataclass_field_to_argument_args
+E             kwargs["type"] = get_args(field.type)[0]  # get_args returns a tuple
+E                              ~~~~~~~~~~~~~~~~~~~~^^^
+E         
+E         IndexError: tuple index out of range
+E         
+E         
+E         During handling of the above exception, another exception occurred:
+E         
+E         
+E         Traceback (most recent call last):
+E         
+E           File "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake/cli.py", line 2400, in main
+E             parser, args = parse_args(argv)
+E                            ~~~~~~~~~~^^^^^^
+E         
+E           File "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake/cli.py", line 1902, in parse_args
+E             parser = get_argument_parser()
+E         
+E           File "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake/cli.py", line 1884, in get_argument_parser
+E             LoggerPluginRegistry().register_cli_args(parser)
+E             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+E         
+E           File "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake_interface_common/plugin_registry/__init__.py", line 70, in register_cli_args
+E             plugin.register_cli_args(argparser, plugin_type)
+E             ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+E         
+E           File "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake_interface_common/plugin_registry/plugin.py", line 161, in register_cli_args
+E             args, kwargs = dataclass_field_to_argument_args(
+E                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+E                 thefield, name=prefixed_name
+E                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E             )
+E             ^
+E         
+E           File "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake_interface_common/_common.py", line 87, in dataclass_field_to_argument_args
+E             raise ValueError(
+E             ...<3 lines>...
+E             )
+E         
+E         ValueError: Cannot infer type of items in field: to. Try using a parameterized type hint, or specifying the type explicitly using metadata['type']
+E         
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/tmp/v-3.13-new/bin/python', '-m', 'snakemake', '--cores', '2', '--logger', 'arabybot', '--log...ems in field: to. Try using a parameterized type hint, or specifying the type explicitly using metadata[\'type\']\n\n').returncode
+
+tests/test_plugin.py:208: AssertionError
+_____________________________ test_snakemake_fails _____________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_snakemake_fails0')
+api = <http.server.ThreadingHTTPServer object at 0x7f5d3ecf81f0>
+
+    def test_snakemake_fails(tmp_path, api):
+        run = snakemake(tmp_path, api, *ARGS, "--keep-going", "--logger-arabybot-variables", "result", "jobs", "failed", "error", second="exit 3")
+        assert run.returncode == 1
+>       assert len(api.seen) == 2
+E       assert 0 == 2
+E        +  where 0 = len([])
+E        +    where [] = <http.server.ThreadingHTTPServer object at 0x7f5d3ecf81f0>.seen
+
+tests/test_plugin.py:223: AssertionError
+____________________ test_snakemake_quiet_and_a_script_rule ____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_snakemake_quiet_and_a_scr0')
+api = <http.server.ThreadingHTTPServer object at 0x7f5d3ee5c590>
+
+    def test_snakemake_quiet_and_a_script_rule(tmp_path, api):
+        """A rule with run: starts Snakemake a second time for that job; only the outer run may send."""
+        run = snakemake(tmp_path, api, *ARGS, "--quiet", "all")
+>       assert run.returncode == 0, run.stderr
+E       AssertionError: Traceback (most recent call last):
+E         
+E           File "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake_interface_common/_common.py", line 84, in dataclass_field_to_argument_args
+E             kwargs["type"] = get_args(field.type)[0]  # get_args returns a tuple
+E                              ~~~~~~~~~~~~~~~~~~~~^^^
+E         
+E         IndexError: tuple index out of range
+E         
+E         
+E         During handling of the above exception, another exception occurred:
+E         
+E         
+E         Traceback (most recent call last):
+E         
+E           File "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake/cli.py", line 2400, in main
+E             parser, args = parse_args(argv)
+E                            ~~~~~~~~~~^^^^^^
+E         
+E           File "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake/cli.py", line 1902, in parse_args
+E             parser = get_argument_parser()
+E         
+E           File "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake/cli.py", line 1884, in get_argument_parser
+E             LoggerPluginRegistry().register_cli_args(parser)
+E             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+E         
+E           File "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake_interface_common/plugin_registry/__init__.py", line 70, in register_cli_args
+E             plugin.register_cli_args(argparser, plugin_type)
+E             ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+E         
+E           File "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake_interface_common/plugin_registry/plugin.py", line 161, in register_cli_args
+E             args, kwargs = dataclass_field_to_argument_args(
+E                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+E                 thefield, name=prefixed_name
+E                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E             )
+E             ^
+E         
+E           File "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake_interface_common/_common.py", line 87, in dataclass_field_to_argument_args
+E             raise ValueError(
+E             ...<3 lines>...
+E             )
+E         
+E         ValueError: Cannot infer type of items in field: to. Try using a parameterized type hint, or specifying the type explicitly using metadata['type']
+E         
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/tmp/v-3.13-new/bin/python', '-m', 'snakemake', '--cores', '2', '--logger', 'arabybot', '--log...ems in field: to. Try using a parameterized type hint, or specifying the type explicitly using metadata[\'type\']\n\n').returncode
+
+tests/test_plugin.py:232: AssertionError
+________________ test_snakemake_dry_run_and_a_broken_snakefile _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_snakemake_dry_run_and_a_b0')
+api = <http.server.ThreadingHTTPServer object at 0x7f5d3ee5cdd0>
+
+    def test_snakemake_dry_run_and_a_broken_snakefile(tmp_path, api):
+>       assert snakemake(tmp_path, api, *ARGS, "-n").returncode == 0
+E       AssertionError: assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/tmp/v-3.13-new/bin/python', '-m', 'snakemake', '--cores', '2', '--logger', 'arabybot', '--log...ems in field: to. Try using a parameterized type hint, or specifying the type explicitly using metadata[\'type\']\n\n').returncode
+E        +    where CompletedProcess(args=['/tmp/v-3.13-new/bin/python', '-m', 'snakemake', '--cores', '2', '--logger', 'arabybot', '--log...ems in field: to. Try using a parameterized type hint, or specifying the type explicitly using metadata[\'type\']\n\n') = snakemake(PosixPath('/tmp/pytest-of-runner/pytest-0/test_snakemake_dry_run_and_a_b0'), <http.server.ThreadingHTTPServer object at 0x7f5d3ee5cdd0>, *('--logger-arabybot-to', '966501234567', '201001234567', '--logger-arabybot-template', 'workflow_done'), '-n')
+
+tests/test_plugin.py:243: AssertionError
+__________________ test_snakemake_without_a_key_or_a_template __________________
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_snakemake_without_a_key_o0')
+api = <http.server.ThreadingHTTPServer object at 0x7f5d3eced650>
+
+    def test_snakemake_without_a_key_or_a_template(tmp_path, api):
+        no_key = snakemake(tmp_path, api, *ARGS, key="")
+>       assert no_key.returncode != 0 and "api-key" in (no_key.stderr + no_key.stdout).replace("_", "-").lower()
+E       assert (1 != 0 and 'api-key' in 'traceback (most recent call last):\n\n  file "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake-interface-common...tems in field: to. try using a parameterized type hint, or specifying the type explicitly using metadata[\'type\']\n\n')
+E        +  where 1 = CompletedProcess(args=['/tmp/v-3.13-new/bin/python', '-m', 'snakemake', '--cores', '2', '--logger', 'arabybot', '--log...ems in field: to. Try using a parameterized type hint, or specifying the type explicitly using metadata[\'type\']\n\n').returncode
+E        +  and   'traceback (most recent call last):\n\n  file "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake-interface-common...tems in field: to. try using a parameterized type hint, or specifying the type explicitly using metadata[\'type\']\n\n' = <built-in method lower of str object at 0x2aafc30>()
+E        +    where <built-in method lower of str object at 0x2aafc30> = 'Traceback (most recent call last):\n\n  File "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake-interface-common...tems in field: to. Try using a parameterized type hint, or specifying the type explicitly using metadata[\'type\']\n\n'.lower
+E        +      where 'Traceback (most recent call last):\n\n  File "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake-interface-common...tems in field: to. Try using a parameterized type hint, or specifying the type explicitly using metadata[\'type\']\n\n' = <built-in method replace of str object at 0x2996430>('_', '-')
+E        +        where <built-in method replace of str object at 0x2996430> = ('Traceback (most recent call last):\n\n  File "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake_interface_common...tems in field: to. Try using a parameterized type hint, or specifying the type explicitly using metadata[\'type\']\n\n' + '').replace
+E        +          where 'Traceback (most recent call last):\n\n  File "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake_interface_common...tems in field: to. Try using a parameterized type hint, or specifying the type explicitly using metadata[\'type\']\n\n' = CompletedProcess(args=['/tmp/v-3.13-new/bin/python', '-m', 'snakemake', '--cores', '2', '--logger', 'arabybot', '--log...ems in field: to. Try using a parameterized type hint, or specifying the type explicitly using metadata[\'type\']\n\n').stderr
+E        +          and   '' = CompletedProcess(args=['/tmp/v-3.13-new/bin/python', '-m', 'snakemake', '--cores', '2', '--logger', 'arabybot', '--log...ems in field: to. Try using a parameterized type hint, or specifying the type explicitly using metadata[\'type\']\n\n').stdout
+
+tests/test_plugin.py:254: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_plugin.py::test_snakemake_finishes - AssertionError: Traceback (most recent call last):
+  
+    File "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake_interface_common/_common.py", line 84, in dataclass_field_to_argument_args
+      kwargs["type"] = get_args(field.type)[0]  # get_args returns a tuple
+                       ~~~~~~~~~~~~~~~~~~~~^^^
+  
+  IndexError: tuple index out of range
+  
+  
+  During handling of the above exception, another exception occurred:
+  
+  
+  Traceback (most recent call last):
+  
+    File "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake/cli.py", line 2400, in main
+      parser, args = parse_args(argv)
+                     ~~~~~~~~~~^^^^^^
+  
+    File "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake/cli.py", line 1902, in parse_args
+      parser = get_argument_parser()
+  
+    File "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake/cli.py", line 1884, in get_argument_parser
+      LoggerPluginRegistry().register_cli_args(parser)
+      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  
+    File "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake_interface_common/plugin_registry/__init__.py", line 70, in register_cli_args
+      plugin.register_cli_args(argparser, plugin_type)
+      ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  
+    File "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake_interface_common/plugin_registry/plugin.py", line 161, in register_cli_args
+      args, kwargs = dataclass_field_to_argument_args(
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+          thefield, name=prefixed_name
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      )
+      ^
+  
+    File "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake_interface_common/_common.py", line 87, in dataclass_field_to_argument_args
+      raise ValueError(
+      ...<3 lines>...
+      )
+  
+  ValueError: Cannot infer type of items in field: to. Try using a parameterized type hint, or specifying the type explicitly using metadata['type']
+  
+  
+assert 1 == 0
+ +  where 1 = CompletedProcess(args=['/tmp/v-3.13-new/bin/python', '-m', 'snakemake', '--cores', '2', '--logger', 'arabybot', '--log...ems in field: to. Try using a parameterized type hint, or specifying the type explicitly using metadata[\'type\']\n\n').returncode
+FAILED tests/test_plugin.py::test_snakemake_fails - assert 0 == 2
+ +  where 0 = len([])
+ +    where [] = <http.server.ThreadingHTTPServer object at 0x7f5d3ecf81f0>.seen
+FAILED tests/test_plugin.py::test_snakemake_quiet_and_a_script_rule - AssertionError: Traceback (most recent call last):
+  
+    File "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake_interface_common/_common.py", line 84, in dataclass_field_to_argument_args
+      kwargs["type"] = get_args(field.type)[0]  # get_args returns a tuple
+                       ~~~~~~~~~~~~~~~~~~~~^^^
+  
+  IndexError: tuple index out of range
+  
+  
+  During handling of the above exception, another exception occurred:
+  
+  
+  Traceback (most recent call last):
+  
+    File "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake/cli.py", line 2400, in main
+      parser, args = parse_args(argv)
+                     ~~~~~~~~~~^^^^^^
+  
+    File "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake/cli.py", line 1902, in parse_args
+      parser = get_argument_parser()
+  
+    File "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake/cli.py", line 1884, in get_argument_parser
+      LoggerPluginRegistry().register_cli_args(parser)
+      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  
+    File "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake_interface_common/plugin_registry/__init__.py", line 70, in register_cli_args
+      plugin.register_cli_args(argparser, plugin_type)
+      ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  
+    File "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake_interface_common/plugin_registry/plugin.py", line 161, in register_cli_args
+      args, kwargs = dataclass_field_to_argument_args(
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+          thefield, name=prefixed_name
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      )
+      ^
+  
+    File "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake_interface_common/_common.py", line 87, in dataclass_field_to_argument_args
+      raise ValueError(
+      ...<3 lines>...
+      )
+  
+  ValueError: Cannot infer type of items in field: to. Try using a parameterized type hint, or specifying the type explicitly using metadata['type']
+  
+  
+assert 1 == 0
+ +  where 1 = CompletedProcess(args=['/tmp/v-3.13-new/bin/python', '-m', 'snakemake', '--cores', '2', '--logger', 'arabybot', '--log...ems in field: to. Try using a parameterized type hint, or specifying the type explicitly using metadata[\'type\']\n\n').returncode
+FAILED tests/test_plugin.py::test_snakemake_dry_run_and_a_broken_snakefile - AssertionError: assert 1 == 0
+ +  where 1 = CompletedProcess(args=['/tmp/v-3.13-new/bin/python', '-m', 'snakemake', '--cores', '2', '--logger', 'arabybot', '--log...ems in field: to. Try using a parameterized type hint, or specifying the type explicitly using metadata[\'type\']\n\n').returncode
+ +    where CompletedProcess(args=['/tmp/v-3.13-new/bin/python', '-m', 'snakemake', '--cores', '2', '--logger', 'arabybot', '--log...ems in field: to. Try using a parameterized type hint, or specifying the type explicitly using metadata[\'type\']\n\n') = snakemake(PosixPath('/tmp/pytest-of-runner/pytest-0/test_snakemake_dry_run_and_a_b0'), <http.server.ThreadingHTTPServer object at 0x7f5d3ee5cdd0>, *('--logger-arabybot-to', '966501234567', '201001234567', '--logger-arabybot-template', 'workflow_done'), '-n')
+FAILED tests/test_plugin.py::test_snakemake_without_a_key_or_a_template - assert (1 != 0 and 'api-key' in 'traceback (most recent call last):\n\n  file "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake-interface-common...tems in field: to. try using a parameterized type hint, or specifying the type explicitly using metadata[\'type\']\n\n')
+ +  where 1 = CompletedProcess(args=['/tmp/v-3.13-new/bin/python', '-m', 'snakemake', '--cores', '2', '--logger', 'arabybot', '--log...ems in field: to. Try using a parameterized type hint, or specifying the type explicitly using metadata[\'type\']\n\n').returncode
+ +  and   'traceback (most recent call last):\n\n  file "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake-interface-common...tems in field: to. try using a parameterized type hint, or specifying the type explicitly using metadata[\'type\']\n\n' = <built-in method lower of str object at 0x2aafc30>()
+ +    where <built-in method lower of str object at 0x2aafc30> = 'Traceback (most recent call last):\n\n  File "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake-interface-common...tems in field: to. Try using a parameterized type hint, or specifying the type explicitly using metadata[\'type\']\n\n'.lower
+ +      where 'Traceback (most recent call last):\n\n  File "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake-interface-common...tems in field: to. Try using a parameterized type hint, or specifying the type explicitly using metadata[\'type\']\n\n' = <built-in method replace of str object at 0x2996430>('_', '-')
+ +        where <built-in method replace of str object at 0x2996430> = ('Traceback (most recent call last):\n\n  File "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake_interface_common...tems in field: to. Try using a parameterized type hint, or specifying the type explicitly using metadata[\'type\']\n\n' + '').replace
+ +          where 'Traceback (most recent call last):\n\n  File "/tmp/v-3.13-new/lib/python3.13/site-packages/snakemake_interface_common...tems in field: to. Try using a parameterized type hint, or specifying the type explicitly using metadata[\'type\']\n\n' = CompletedProcess(args=['/tmp/v-3.13-new/bin/python', '-m', 'snakemake', '--cores', '2', '--logger', 'arabybot', '--log...ems in field: to. Try using a parameterized type hint, or specifying the type explicitly using metadata[\'type\']\n\n').stderr
+ +          and   '' = CompletedProcess(args=['/tmp/v-3.13-new/bin/python', '-m', 'snakemake', '--cores', '2', '--logger', 'arabybot', '--log...ems in field: to. Try using a parameterized type hint, or specifying the type explicitly using metadata[\'type\']\n\n').stdout
+5 failed, 40 passed in 11.68s
