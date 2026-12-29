@@ -29,7 +29,7 @@ jobs:
           set +e; mkdir -p out; O=$PWD/out; W=$PWD
           sudo apt-get install -y -q wkhtmltopdf >/dev/null 2>&1; pip install -q frappe-bench ruff
           { ruff --version; ruff check --select E9,F whatsapp_saudi/overrides/arabybot.py whatsapp_saudi/overrides/test_arabybot.py; } > $O/ruff.txt 2>&1
-          git clone -q --depth 1 https://github.com/frappe/semgrep-rules ../rules && pip install -q semgrep && semgrep scan --quiet --metrics=off --config ../rules/rules whatsapp_saudi/overrides/arabybot.py > $O/semgrep.txt 2>&1
+          git clone -q --depth 1 https://github.com/frappe/semgrep-rules ../frappe-semgrep-rules && pip install -q semgrep && semgrep scan --quiet --metrics=off --config ../frappe-semgrep-rules/rules whatsapp_saudi/overrides/arabybot.py whatsapp_saudi/overrides/corbit_sms.py > $O/semgrep.txt 2>&1
           bench init --skip-redis-config-generation --skip-assets --python "$(which python)" --frappe-branch version-15 ~/fb > $O/init.txt 2>&1
           mysql --host 127.0.0.1 --port 3306 -u root -proot -e "SET GLOBAL character_set_server = 'utf8mb4'; SET GLOBAL collation_server = 'utf8mb4_unicode_ci'"
           cd ~/fb

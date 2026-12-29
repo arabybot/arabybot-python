@@ -17,6 +17,8 @@ class TestInvoice(FrappeTestCase):
         from erpnext.setup.utils import before_tests
         from frappe.test_runner import make_test_records
         before_tests()
+        import frappe
+        for d in ('Payment Gateway','Payment Gateway Account'): frappe.local.test_objects.setdefault(d, [])   # they live in the separate payments app
         for d in ("Company","Customer","Item","Warehouse","Cost Center","Account","Sales Invoice"): make_test_records(d, commit=True)
         super().setUpClass()
     def test_invoice(self):
