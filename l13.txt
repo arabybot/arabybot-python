@@ -1,0 +1,30 @@
+#### Laravel Framework 13.49.0
+   only the PHP worker killed, mode [], pid 2585: php8.5
+      no lock left
+      next:   2026-12-29 11:28:41 Running ['artisan' queue:work --stop-when-empty]  3s DONE
+   only the PHP worker killed, mode [->runInBackground()], pid 2623: php8.5
+      no lock left
+      next:   2026-12-29 11:28:54 Running ['artisan' queue:work --stop-when-empty] in background  7.98ms DONE
+   how it shows: schedule:list, while locked and after schedule:clear-cache
+      LOCK in cache_locks, laravel-cache-framework/schedule-db6332c..., 9.9 minutes left 
+  * * * * *  php artisan queue:work --stop-when-empty  Has Mutex › Next Due: 53 seconds from now
+  * * * * *  '/usr/bin/php8.5' 'artisan' queue:work --stop-when-empty  Has Mutex › Next Due: 2026-12-29 11:30:00 +00:00
+      next:    INFO  No scheduled commands are ready to run.  
+
+   INFO  Deleting mutex for ['/usr/bin/php8.5' 'artisan' queue:work --stop-when-empty].  
+
+      no lock left
+  * * * * *  php artisan queue:work --stop-when-empty  Next Due: 53 seconds from now
+      next:   2026-12-29 11:29:07 Running ['artisan' queue:work --stop-when-empty]  3s DONE
+   deploy commands: which of them opens the lock?
+      after config:cache: LOCK in cache_locks, laravel-cache-framework/schedule-db6332c..., 9.9 minutes left 
+      after optimize: LOCK in cache_locks, laravel-cache-framework/schedule-db6332c..., 9.9 minutes left 
+      after optimize:clear: LOCK in cache_locks, laravel-cache-framework/schedule-db6332c..., 9.9 minutes left 
+      after cache:clear: LOCK in cache_locks, laravel-cache-framework/schedule-db6332c..., 9.9 minutes left 
+      after queue:restart: LOCK in cache_locks, laravel-cache-framework/schedule-db6332c..., 9.9 minutes left 
+   the job that was cut off, --tries=3
+      83s: 
+      98s:   2026-12-29 11:31:24 App\Jobs\Slow .................................. RUNNING   2026-12-29 11:31:27 App\Jobs\Slow .................................. 3s DONE 
+      109s: 
+      log: start3 start3 end3 
+   INFO  No failed jobs found.  
