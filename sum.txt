@@ -1,0 +1,42 @@
+=== Camunda 8.8 07:32:38
+ Container connectors Created 
+ Container elasticsearch Starting 
+ Container elasticsearch Started 
+ Container elasticsearch Healthy 
+ Container orchestration Starting 
+ Container orchestration Started 
+ Container orchestration Healthy 
+ Container connectors Starting 
+ Container connectors Started 
+ Container orchestration Healthy 
+ Container elasticsearch Healthy 
+ Container connectors Healthy 
+docker.io/library/node:24-alpine
+af05ff00946a
+mock node:24-alpine Up Less than a second
+connectors camunda/connectors-bundle:8.8.33 Up 9 seconds (healthy)
+orchestration camunda/camunda:8.8.51 Up 20 seconds (healthy)
+elasticsearch docker.elastic.co/elasticsearch/elasticsearch:8.17.10 Up 36 seconds (healthy)
+FAIL a template goes out with its variables, language and reference
+     HTTP 504 {"type":"about:blank","title":"DEADLINE_EXCEEDED","status":504,"detail":"Expected to handle request, but request timed out between gateway and broker","instance":"/v2/process-instances"}
+FAIL a recipient that is a number, not a text, is sent as text
+     HTTP 504 {"type":"about:blank","title":"DEADLINE_EXCEEDED","status":504,"detail":"Expected to handle request, but request timed out between gateway and broker","instance":"/v2/process-instances"}
+FAIL the same reference is not sent twice
+     HTTP 504 {"type":"about:blank","title":"DEADLINE_EXCEEDED","status":504,"detail":"Expected to handle request, but request timed out between gateway and broker","instance":"/v2/process-instances"}
+FAIL header, buttons and the sending number
+     HTTP 504 {"type":"about:blank","title":"DEADLINE_EXCEEDED","status":504,"detail":"Expected to handle request, but request timed out between gateway and broker","instance":"/v2/process-instances"}
+FAIL a text message
+     HTTP 504 {"type":"about:blank","title":"DEADLINE_EXCEEDED","status":504,"detail":"Expected to handle request, but request timed out between gateway and broker","instance":"/v2/process-instances"}
+done 07:37:49
+[]
+{"items":[{"processDefinitionId":"test-template","errorType":"JOB_NO_RETRIES","errorMessage":"Secret with name 'ARABYBOT_SEND_KEY' is not available | Error variables: {error={type=io.camunda.connector.api.error.ConnectorInputException, message=Secret with name 'ARABYBOT_SEND_KEY' is not available}}","elementId":"Send","creationTime":"2026-12-29T07:33:54.448Z","state":"ACTIVE","tenantId":"<default>","incidentKey":"2251799813685402","processDefinitionKey":"2251799813685340","processInstanceKey":"2251799813685363","elementInstanceKey":"2251799813685370","jobKey":"2251799813685383"},{"processDefinitionId":"test-template","errorType":"JOB_NO_RETRIES","errorMessage":"Secret with name 'ARABYBOT_SEND_KEY' is not available | Error variables: {error={type=io.camunda.connector.api.error.ConnectorInputException, message=Secret with name 'ARABYBOT_SEND_KEY' is not available}}","elementId":"Send","creationTime":"2026-12-29T07:34:35.758Z","state":"ACTIVE","tenantId":"<default>","incidentKey":"2251799813685570","processDefinitionKey":"2251799813685340","processInstanceKey":"2251799813685547","elementInstanceKey":"2251799813685554","jobKey":"2251799813685567"},{"processDefinitionId":"test-template","errorType":"JOB_NO_RETRIES","errorMessage":"Secret with name 'ARABYBOT_SEND_KEY' is not available | Error variables: {error={type=io.camunda.connector.api.error.ConnectorInputException, message=Secret with name 'ARABYBOT_SEND_KEY' is not available}}","elementId":"Send","creationTime":"2026-12-29T07:35:20.761Z","state":"ACTIVE","tenantId":"<default>","incidentKey":"2251799813685702","processDefinitionKey":"2251799813685340","processInstanceKey":"2251799813685679","elementInstanceKey":"2251799813685686","jobKey":"2251799813685699"},{"processDefinitionId":"test-template-full","errorType":"JOB_N
+      2 WARN 1 --- [           main] i.c.client.spring.bean.SpringMethodInfo  : Parameter names of method execute could not be discovered. Please set compiler flag -parameters if you rely on parameter names (e.g. for variable names to fetch from Zeebe)
+      1 WARN 1 --- [pool-2-thread-6] i.c.c.r.o.s.ProcessDefinitionModelCache  : Attempt 2/4 to fetch BPMN XML failed: io.camunda.client.api.command.ProblemException
+      1 WARN 1 --- [pool-2-thread-6] i.c.c.r.o.s.ProcessDefinitionModelCache  : Attempt 1/4 to fetch BPMN XML failed: io.camunda.client.api.command.ProblemException
+      1 WARN 1 --- [-worker-ELG-1-2] i.c.client.impl.CamundaCallCredentials   : The request's security level does not guarantee that the credentials will be confidential.
+      1 WARN 1 --- [           main] s.p.CamundaClientPropertiesPostProcessor : No 'camunda.client.auth.method' detected, will be set to 'none'
+      1 ERROR 1 --- [pool-2-thread-7] i.c.c.r.o.job.SpringConnectorJobHandler  : Exception while completing job: JobForLog[key=2251799813685965, customHeaders={elementTemplateId=com.arabybot.connectors.whatsapp.v1, elementTemplateVersion=1, errorExpression==if response.whatsapp.errorCode = "UNCERTAIN" or response.body.error_code = "UNCERTAIN" then
+      1 ERROR 1 --- [pool-2-thread-6] i.c.c.r.o.job.SpringConnectorJobHandler  : Exception while completing job: JobForLog[key=2251799813685699, customHeaders={elementTemplateId=com.arabybot.connectors.whatsapp.v1, elementTemplateVersion=1, errorExpression==if response.whatsapp.errorCode = "UNCERTAIN" or response.body.error_code = "UNCERTAIN" then
+      1 ERROR 1 --- [pool-2-thread-6] i.c.c.r.o.job.SpringConnectorJobHandler  : Exception while completing job: JobForLog[key=2251799813685383, customHeaders={elementTemplateId=com.arabybot.connectors.whatsapp.v1, elementTemplateVersion=1, errorExpression==if response.whatsapp.errorCode = "UNCERTAIN" or response.body.error_code = "UNCERTAIN" then
+      1 ERROR 1 --- [pool-2-thread-4] i.c.c.r.o.job.SpringConnectorJobHandler  : Exception while completing job: JobForLog[key=2251799813685834, customHeaders={elementTemplateId=com.arabybot.connectors.whatsapp.v1, elementTemplateVersion=1, errorExpression==if response.whatsapp.errorCode = "UNCERTAIN" or response.body.error_code = "UNCERTAIN" then
+      1 ERROR 1 --- [pool-2-thread-2] i.c.c.r.o.job.SpringConnectorJobHandler  : Exception while completing job: JobForLog[key=2251799813686090, customHeaders={elementTemplateId=com.arabybot.connectors.whatsapp.v1, elementTemplateVersion=1, errorExpression==if response.whatsapp.errorCode = "UNCERTAIN" or response.body.error_code = "UNCERTAIN" then
