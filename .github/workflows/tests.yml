@@ -1,0 +1,23 @@
+name: trial
+on: { push: { branches: [infra-lw1] } }
+permissions: { contents: write }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: "8.4", coverage: none }
+      - run: |
+          mkdir -p /tmp/rep/pages; exec > >(tee -a /tmp/rep/sum.txt) 2>&1
+          composer validate --strict
+          for tb in 11 10; do
+            composer update --no-interaction --no-progress -q --with "orchestra/testbench:^$tb.0"; composer show laravel/framework 2>/dev/null | grep versions
+            PAGES=/tmp/rep/pages vendor/bin/phpunit --no-progress 2>&1 | tail -60
+          done
+          vendor/bin/phpstan analyse --no-progress --memory-limit=1G 2>&1 | tail -70
+      - if: always()
+        run: |
+          cd /tmp/rep && echo "$GITHUB_SHA" > sha; git init -q -b infra-lw1-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-lw1-report
