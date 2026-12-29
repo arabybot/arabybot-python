@@ -1,0 +1,52 @@
+name: The Odoo module in a browser
+on:
+  push:
+    branches: [infra-odoo-ui]
+permissions:
+  contents: write
+jobs:
+  ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        v: ["17.0", "18.0", "19.0", "20.0"]
+    services:
+      db:
+        image: postgres:16
+        env: {POSTGRES_USER: odoo, POSTGRES_PASSWORD: odoo, POSTGRES_DB: postgres}
+        ports: ["5432:5432"]
+        options: --health-cmd="pg_isready -U odoo" --health-interval=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          set +e
+          V=${{ matrix.v }}; mkdir -p up; cp -r b b4; rm -rf b; cp -r b4/$V b; cp trial/* .
+          pip install -q playwright > /dev/null 2>&1; sudo apt-get install -y -q fonts-noto-core > /dev/null 2>&1
+          python3 stand.py > sent.txt 2>&1 &
+          O="docker run --rm -i --network host -v $PWD/b:/mnt/extra-addons -v odata:/var/lib/odoo -e HOST=127.0.0.1 -e USER=odoo -e PASSWORD=odoo odoo:$V odoo"
+          {
+          $O -d t -i arabybot_whatsapp,sale_management,stock --load-language=ar_001,fr_FR --without-demo=all --stop-after-init --log-level=warn 2>&1 | grep -aE "ERROR|WARNING|Error" | tail -20
+          $O shell -d t --no-http --log-level=error < prep.py > prep.txt 2>&1; grep -a PREP prep.txt | sed 's/.*PREP //' > prep.json; [ -s prep.json ] || tail -30 prep.txt
+          docker run -d --name erp --network host -v $PWD/b:/mnt/extra-addons -v odata:/var/lib/odoo -e HOST=127.0.0.1 -e USER=odoo -e PASSWORD=odoo odoo:$V odoo -d t --max-cron-threads=1 --log-level=warn
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost:8069/web/login && break; sleep 2; done
+          python3 ui.py $V 2>&1
+          echo "--- sent"; cat sent.txt
+          echo "--- the PDF from outside"; L=$(grep -a SENT sent.txt | head -1 | grep -oE 'https://erp.example.com[^"]*' | sed 's#https://erp.example.com#http://localhost:8069#'); curl -sL -m 90 -o f.pdf -w "%{http_code} %{content_type} %{size_download}\n" "$L"; head -c 5 f.pdf; echo; cp f.pdf up/$V.pdf; curl -s -o /dev/null -w "without the key in the link: %{http_code}\n" "${L%%\?*}?report_type=pdf&download=true"
+          echo "--- server log"; docker logs erp 2>&1 | grep -aE "ERROR|WARNING|Error|Traceback" -A12 | tail -60
+          } > up/$V.txt 2>&1
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with: {name: "u-${{ matrix.v }}", path: up}
+  report:
+    needs: [ui]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v6
+        with: {path: out, merge-multiple: true}
+      - run: |
+          cd out && for f in *.txt; do echo "== $f"; tail -c 9000 $f; done > ../s; mv ../s sum.txt; echo "$GITHUB_SHA" > sha; git init -q -b infra-odoo-ui-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-odoo-ui-report

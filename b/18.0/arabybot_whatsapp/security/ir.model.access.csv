@@ -1,0 +1,8 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+template_user,template user,model_arabybot_whatsapp_template,base.group_user,1,0,0,0
+rule_admin,rule admin,model_arabybot_whatsapp_rule,base.group_system,1,1,0,0
+value_admin,value admin,model_arabybot_whatsapp_rule_value,base.group_system,1,1,1,1
+message_billing,message billing,model_arabybot_whatsapp_message,account.group_account_invoice,1,0,0,0
+message_admin,message admin,model_arabybot_whatsapp_message,base.group_system,1,1,0,1
+send_user,send user,model_arabybot_whatsapp_send,base.group_user,1,1,1,1
+send_line_user,send line user,model_arabybot_whatsapp_send_line,base.group_user,1,1,1,1

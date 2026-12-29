@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_root" name="WhatsApp" web_icon="arabybot_whatsapp,static/description/icon.png" sequence="60" groups="account.group_account_invoice,base.group_system"/>
+    <menuitem id="menu_messages" name="Messages" parent="menu_root" action="message_action" sequence="10"/>
+    <menuitem id="menu_rules" name="What Customers Are Told" parent="menu_root" action="rule_action" sequence="20" groups="base.group_system"/>
+    <menuitem id="menu_templates" name="Templates" parent="menu_root" action="template_action" sequence="30" groups="base.group_system"/>
+    <menuitem id="menu_settings" name="Settings" parent="menu_root" action="settings_action" sequence="40" groups="base.group_system"/>
+</odoo>

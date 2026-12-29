@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="message_list" model="ir.ui.view">
+        <field name="name">arabybot.whatsapp.message.list</field>
+        <field name="model">arabybot.whatsapp.message</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" duplicate="0">
+                <header>
+                    <button name="action_again" type="object" string="Send again" groups="base.group_system"/>
+                </header>
+                <field name="create_date" string="Date"/>
+                <field name="event"/>
+                <field name="document"/>
+                <field name="partner_id"/>
+                <field name="phone" optional="show"/>
+                <field name="note" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'sent'" decoration-danger="state == 'failed'" decoration-warning="state == 'unknown'" decoration-info="state == 'waiting'"/>
+            </list>
+        </field>
+    </record>
+    <record id="message_form" model="ir.ui.view">
+        <field name="name">arabybot.whatsapp.message.form</field>
+        <field name="model">arabybot.whatsapp.message</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" duplicate="0">
+                <header>
+                    <button name="action_again" type="object" string="Send again" invisible="state not in ('failed', 'unknown', 'skipped')" groups="base.group_system"/>
+                    <button name="action_cancel" type="object" string="Stop it" invisible="state != 'waiting'" groups="base.group_system"/>
+                    <field name="state" widget="statusbar" statusbar_visible="waiting,sent"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open" type="object" class="oe_stat_button" icon="fa-file-text-o" string="Document"/>
+                    </div>
+                    <div class="oe_title"><h1><field name="document"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="event"/>
+                            <field name="partner_id"/>
+                            <field name="phone"/>
+                            <field name="template_id"/>
+                            <field name="lang"/>
+                        </group>
+                        <group>
+                            <field name="create_date" string="Put in the queue"/>
+                            <field name="send_after" invisible="state != 'waiting'"/>
+                            <field name="sent_at" invisible="not sent_at"/>
+                            <field name="attempts"/>
+                            <field name="remote_id" invisible="not remote_id"/>
+                            <field name="note" invisible="not note"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <field name="body" nolabel="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="message_search" model="ir.ui.view">
+        <field name="name">arabybot.whatsapp.message.search</field>
+        <field name="model">arabybot.whatsapp.message</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="document"/>
+                <field name="partner_id"/>
+                <field name="phone"/>
+                <filter name="failed" string="Not sent" domain="[('state', 'in', ('failed', 'unknown'))]"/>
+                <filter name="waiting" string="Waiting" domain="[('state', '=', 'waiting')]"/>
+                <filter name="sent" string="Sent" domain="[('state', '=', 'sent')]"/>
+            </search>
+        </field>
+    </record>
+    <record id="message_action" model="ir.actions.act_window">
+        <field name="name">WhatsApp Messages</field>
+        <field name="res_model">arabybot.whatsapp.message</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No message yet</p>
+            <p>Connect ArabyBot in the settings, then turn on the messages you want your customers to get.</p>
+        </field>
+    </record>
+</odoo>

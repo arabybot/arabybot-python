@@ -1,0 +1,53 @@
+# ArabyBot WhatsApp for Odoo
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo\n"
+"Report-Msgid-Bugs-To: support@arabybot.com\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: arabybot_whatsapp_stock
+#. odoo-python
+#: code:addons/arabybot_whatsapp_stock/models/stock_picking.py:0
+msgid "Carrier"
+msgstr "شركة الشحن"
+
+#. module: arabybot_whatsapp_stock
+#. odoo-python
+#: code:addons/arabybot_whatsapp_stock/models/stock_picking.py:0
+msgid "Order has left the warehouse"
+msgstr "خروج الطلب من المخزن"
+
+#. module: arabybot_whatsapp_stock
+#. odoo-python
+#: code:addons/arabybot_whatsapp_stock/models/stock_picking.py:0
+msgid "Tracking link"
+msgstr "رابط التتبع"
+
+#. module: arabybot_whatsapp_stock
+#. odoo-python
+#: code:addons/arabybot_whatsapp_stock/models/stock_picking.py:0
+msgid "Tracking number"
+msgstr "رقم التتبع"
+
+#. module: arabybot_whatsapp_stock
+#: model:ir.model,name:arabybot_whatsapp_stock.model_stock_picking
+msgid "Transfer"
+msgstr ""
+
+#. module: arabybot_whatsapp_stock
+#: model:ir.model,name:arabybot_whatsapp_stock.model_arabybot_whatsapp_rule_value
+msgid "Value in a WhatsApp Message"
+msgstr "قيمة في رسالة واتساب"
+
+#. module: arabybot_whatsapp_stock
+#: model_terms:ir.ui.view,arch_db:arabybot_whatsapp_stock.picking_form
+msgid "WhatsApp"
+msgstr "واتساب"
+
+#. module: arabybot_whatsapp_stock
+#: model:ir.model,name:arabybot_whatsapp_stock.model_arabybot_whatsapp_rule
+msgid "WhatsApp Message to Customers"
+msgstr "رسالة واتساب إلى العملاء"

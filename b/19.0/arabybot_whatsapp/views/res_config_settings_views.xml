@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="settings_form" model="ir.ui.view">
+        <field name="name">res.config.settings.form.arabybot.whatsapp</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority">95</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="WhatsApp" string="WhatsApp" name="arabybot_whatsapp" logo="/arabybot_whatsapp/static/description/icon.png">
+                    <block title="ArabyBot" name="arabybot_connection">
+                        <setting string="Send key" help="In ArabyBot open Developer tools, make a send key and paste it here, then save." company_dependent="1">
+                            <field name="arabybot_key" password="True" placeholder="abk_..."/>
+                            <div class="text-success mt-2" invisible="not arabybot_number"><i class="fa fa-check" title="Connected"/> Connected: <field name="arabybot_number" class="oe_inline"/></div>
+                            <div class="text-danger mt-2" invisible="not arabybot_problem"><i class="fa fa-warning" title="Stopped"/> <field name="arabybot_problem" class="oe_inline"/></div>
+                            <div class="mt-2">
+                                <button name="action_arabybot_refresh" type="object" string="Refresh the templates" class="btn-link" icon="fa-refresh" invisible="not arabybot_number"/>
+                                <button name="%(rule_action)d" type="action" string="Choose the messages" class="btn-link" icon="oi-arrow-right" invisible="not arabybot_number"/>
+                                <a href="https://arabybot.com/integrations/odoo?lang=en" target="_blank" class="btn btn-link" role="button"><i class="fa fa-book me-1" title="Guide"/>The guide, step by step</a>
+                            </div>
+                        </setting>
+                        <setting string="Number to send from" help="Only when your ArabyBot account has several numbers. With the country code." company_dependent="1">
+                            <field name="arabybot_from" placeholder="+20 100 123 4567"/>
+                        </setting>
+                        <setting string="Hours" help="New invoices, quotations and reminders wait for these hours. Payments, confirmed orders and deliveries leave at any time." company_dependent="1">
+                            <div class="d-flex gap-2 align-items-center">
+                                <field name="arabybot_hour_from" class="oe_inline" style="width: 3rem"/> <span>to</span> <field name="arabybot_hour_to" class="oe_inline" style="width: 3rem"/>
+                            </div>
+                            <field name="arabybot_tz"/>
+                        </setting>
+                        <setting help="A message leaves by itself only when “Agreed to WhatsApp messages” is ticked on the customer." company_dependent="1">
+                            <field name="arabybot_consent"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+    <record id="settings_action" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'arabybot_whatsapp', 'bin_size': False}</field>
+    </record>
+</odoo>

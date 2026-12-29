@@ -1,0 +1,48 @@
+# ArabyBot WhatsApp for Odoo
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo\n"
+"Report-Msgid-Bugs-To: support@arabybot.com\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: arabybot_whatsapp_sale
+#. odoo-python
+#: code:addons/arabybot_whatsapp_sale/models/sale_order.py:0
+msgid "Order confirmed"
+msgstr "تأكيد الطلب"
+
+#. module: arabybot_whatsapp_sale
+#. odoo-python
+#: code:addons/arabybot_whatsapp_sale/models/sale_order.py:0
+msgid "Quotation"
+msgstr "عرض السعر"
+
+#. module: arabybot_whatsapp_sale
+#: model:ir.model,name:arabybot_whatsapp_sale.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: arabybot_whatsapp_sale
+#. odoo-python
+#: code:addons/arabybot_whatsapp_sale/models/sale_order.py:0
+msgid "The order was cancelled."
+msgstr "أُلغي الطلب."
+
+#. module: arabybot_whatsapp_sale
+#. odoo-python
+#: code:addons/arabybot_whatsapp_sale/models/sale_order.py:0
+msgid "The quotation has become an order."
+msgstr "تحوّل عرض السعر إلى طلب."
+
+#. module: arabybot_whatsapp_sale
+#: model_terms:ir.ui.view,arch_db:arabybot_whatsapp_sale.order_form
+msgid "WhatsApp"
+msgstr "واتساب"
+
+#. module: arabybot_whatsapp_sale
+#: model:ir.model,name:arabybot_whatsapp_sale.model_arabybot_whatsapp_rule
+msgid "WhatsApp Message to Customers"
+msgstr "رسالة واتساب إلى العملاء"

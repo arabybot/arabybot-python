@@ -1,0 +1,15 @@
+{
+    'name': 'ArabyBot WhatsApp: deliveries',
+    'version': '17.0.1.0.0',
+    'category': 'Inventory/Inventory',
+    'summary': 'Tell the customer on WhatsApp that the order has left the warehouse, with its tracking number',
+    'author': 'ArabyBot',
+    'website': 'https://arabybot.com/integrations/odoo?lang=en',
+    'support': 'support@arabybot.com',
+    'license': 'LGPL-3',
+    'depends': ['arabybot_whatsapp', 'stock'],
+    'data': ['views/stock_picking_views.xml'],
+    'post_init_hook': 'post_init_hook',
+    'auto_install': True,
+    'installable': True,
+}
