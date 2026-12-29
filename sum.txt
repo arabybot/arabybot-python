@@ -1,0 +1,117 @@
+['4.3.0', '4.3.1', '4.4.0', '4.4.1', '4.5.0', '4.5.1', '4.5.2', '4.6.0', '4.6.1', '4.7.0', '4.7.1', '4.8.0', '4.9.0', '4.9.1']
+== old arabybot 1.0.0,Django 4.2.30,pretix 2025.7.3,
+          ********************************************************************************
+  
+  !!
+    with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+37 passed, 511 warnings in 78.10s (0:01:18)
+== new arabybot 1.0.0,Django 5.2.20,pretix 2026.10.2,
+          ********************************************************************************
+  
+  !!
+    with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+37 passed, 9 warnings in 85.77s (0:01:25)
+#### /home/runner/work/arabybot-python/arabybot-python/../out/test-new.txt
+#### /home/runner/work/arabybot-python/arabybot-python/../out/test-old.txt
+Downloading black (1.9MiB)
+ Downloaded black
+Installed 7 packages in 56ms
+Downloading isort (1.6MiB)
+ Downloaded isort
+Installed 2 packages in 2ms
+Installed 4 packages in 2ms
+All done! ✨ 🍰 ✨
+15 files would be left unchanged.
+!!
+Successfully built pretix_arabybot-1.0.0.tar.gz and pretix_arabybot-1.0.0-py3-none-any.whl
+Checking dist/pretix_arabybot-1.0.0-py3-none-any.whl: [32mPASSED[0m
+Checking dist/pretix_arabybot-1.0.0.tar.gz: [32mPASSED[0m
+ Archive:
+Name Length
+---- ---------
+pretix_arabybot/__init__.py 22
+pretix_arabybot/apps.py 1121
+pretix_arabybot/forms.py 6466
+pretix_arabybot/messages.py 2914
+pretix_arabybot/models.py 861
+pretix_arabybot/reminders.py 2229
+pretix_arabybot/signals.py 3138
+pretix_arabybot/tasks.py 3048
+pretix_arabybot/urls.py 227
+pretix_arabybot/views.py 1819
+pretix_arabybot/locale/ar/LC_MESSAGES/django.mo 5787
+pretix_arabybot/locale/ar/LC_MESSAGES/django.po 5644
+pretix_arabybot/locale/de/LC_MESSAGES/django.mo 5197
+pretix_arabybot/locale/de/LC_MESSAGES/django.po 5054
+pretix_arabybot/migrations/0001_initial.py 1182
+pretix_arabybot/migrations/__init__.py 0
+pretix_arabybot/static/pretix_arabybot/icon.png 25206
+pretix_arabybot/templates/pretix_arabybot/settings.html 2346
+pretix_arabybot-1.0.0.dist-info/licenses/LICENSE 1065
+pretix_arabybot-1.0.0.dist-info/METADATA 4272
+pretix_arabybot-1.0.0.dist-info/WHEEL 91
+pretix_arabybot-1.0.0.dist-info/entry_points.txt 67
+pretix_arabybot-1.0.0.dist-info/top_level.txt 16
+pretix_arabybot-1.0.0.dist-info/RECORD 2179
+ ---------
+ 79951
+  Applying ticketoutputpdf.0010_sales_channels_migrate_data... OK
+  Applying ticketoutputpdf.0011_sales_channels_remove_old_fields... OK
+  Applying ticketoutputpdf.0012_alter_ticketlayout_layout... OK
+server after 3 s
+FAIL login http://localhost:8345/control/login Page.fill: Timeout 12000ms exceeded.
+Call log:
+  - waiting for locator("input[name=email]")
+
+ok settings http://localhost:8345/control/login?next=/control/event/hall/winter/settings/arabybot/
+FAIL save http://localhost:8345/control/login?next=/control/event/hall/winter/settings/arabybot/ Page.click: Timeout 12000ms exceeded.
+Call log:
+  - waiting for locator("button.btn-save")
+
+FAIL wrong http://localhost:8345/control/login?next=/control/event/hall/winter/settings/arabybot/ Page.fill: Timeout 12000ms exceeded.
+Call log:
+  - waiting for locator("input[name=pretix_arabybot_confirmation_template]")
+
+FAIL buy http://localhost:8345/hall/winter/ Locator.get_attribute: Timeout 12000ms exceeded.
+Call log:
+  - waiting for locator("input[name^=item_]").first
+
+FAIL history http://localhost:8345/control/login?next=/control/event/hall/winter/orders/ Locator.click: Timeout 12000ms exceeded.
+Call log:
+  - waiting for locator("a[href*=\"/orders/\"] strong").first
+
+FAIL cart2 http://localhost:8345/hall/winter/ Locator.get_attribute: Timeout 12000ms exceeded.
+Call log:
+  - waiting for locator("input[name^=item_]").first
+
+ok ar http://localhost:8345/hall/winter/locale/set?locale=ar&next=/hall/winter/checkout/questions/
+ok de http://localhost:8345/hall/winter/locale/set?locale=de&next=/hall/winter/checkout/questions/
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 160, in render
+    return self.render_compressed(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        context, self.kind, self.mode, forced=forced, log=log, verbosity=verbosity
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 106, in render_compressed
+    return self.render_offline(context)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 84, in render_offline
+    raise OfflineGenerationError(
+    ...<4 lines>...
+    )
+compressor.exceptions.OfflineGenerationError: You have offline compression enabled but key "4051f28e50d46882c462f578bf687cc96f7bc75bd6aa17f84f8f945c00a29060" is missing from offline manifest. You may need to run "python manage.py compress". Here is the original content:
+
+
+        <link rel="stylesheet" type="text/x-scss" href="/static/pretixcontrol/scss/auth.scss"/>
+    
+[29/Dec/2026 10:03:45] "GET /control/login?next=/control/settings/%3Fx HTTP/1.1" 500 212918
+[29/Dec/2026 10:03:45] "GET /hall/winter/locale/set?locale=de&next=/hall/winter/checkout/questions/ HTTP/1.1" 404 72980

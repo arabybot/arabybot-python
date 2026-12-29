@@ -1,0 +1,53 @@
+{% extends "pretixcontrol/event/settings_base.html" %}
+{% load i18n %}
+{% load bootstrap3 %}
+{% block title %}{% trans "WhatsApp messages" %} :: {{ request.event.name }}{% endblock %}
+{% block inside %}
+    <h1>{% trans "WhatsApp messages" %}</h1>
+    <p>
+        {% blocktrans trimmed with url="https://arabybot.com/?lang=en" %}
+            Buyers who tick a box in the checkout get the link to their tickets by WhatsApp, and a reminder before the
+            event. The messages are sent from your own WhatsApp number through
+            <a href="{{ url }}" target="_blank" rel="noopener">ArabyBot</a>.
+        {% endblocktrans %}
+    </p>
+    {% if not request.event.settings.order_phone_asked %}
+        <div class="alert alert-warning">
+            {% blocktrans trimmed %}
+                This event does not ask for a phone number, so nobody can get a message. You can switch it on under
+                "General", in the section "Customer and attendee data".
+            {% endblocktrans %}
+        </div>
+    {% endif %}
+    <form action="" method="post" class="form-horizontal">
+        {% csrf_token %}
+        {% bootstrap_form_errors form layout="control" %}
+        <fieldset>
+            <legend>{% trans "Account and consent" %}</legend>
+            {% for field in form.account %}
+                {% bootstrap_field field layout="control" %}
+            {% endfor %}
+        </fieldset>
+        <fieldset>
+            <legend>{% trans "When an order is paid" %}</legend>
+            {% for field in form.confirmation %}
+                {% bootstrap_field field layout="control" %}
+            {% endfor %}
+        </fieldset>
+        <fieldset>
+            <legend>{% trans "Reminder before the event" %}</legend>
+            {% for field in form.reminder %}
+                {% bootstrap_field field layout="control" %}
+            {% endfor %}
+        </fieldset>
+        <fieldset>
+            <legend>{% trans "Placeholders for the values" %}</legend>
+            <p>
+                {% for placeholder in form.placeholders %}<code>{{ placeholder }}</code>{% if not forloop.last %} {% endif %}{% endfor %}
+            </p>
+        </fieldset>
+        <div class="form-group submit-group">
+            <button type="submit" class="btn btn-primary btn-save">{% trans "Save" %}</button>
+        </div>
+    </form>
+{% endblock %}

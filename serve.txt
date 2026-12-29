@@ -1,0 +1,1504 @@
+npm error code ENOENT
+npm error syscall open
+npm error path /tmp/v-new/lib/python3.13/site-packages/package.json
+npm error errno -2
+npm error enoent Could not read package.json: Error: ENOENT: no such file or directory, open '/tmp/v-new/lib/python3.13/site-packages/package.json'
+npm error enoent This is related to npm not being able to find a file.
+npm error enoent
+npm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-29T10_02_21_743Z-debug-0.log
+ERROR 2026-12-29 10:02:23,368 django.request log Internal Server Error: /control/login
+Traceback (most recent call last):
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/tmp/v-new/lib/python3.13/site-packages/pretix/control/views/auth.py", line 164, in login
+    return render(request, 'pretixcontrol/auth/login.html', ctx)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 172, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 160, in render
+    return self.render_compressed(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        context, self.kind, self.mode, forced=forced, log=log, verbosity=verbosity
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 106, in render_compressed
+    return self.render_offline(context)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 84, in render_offline
+    raise OfflineGenerationError(
+    ...<4 lines>...
+    )
+compressor.exceptions.OfflineGenerationError: You have offline compression enabled but key "4051f28e50d46882c462f578bf687cc96f7bc75bd6aa17f84f8f945c00a29060" is missing from offline manifest. You may need to run "python manage.py compress". Here is the original content:
+
+
+        <link rel="stylesheet" type="text/x-scss" href="/static/pretixcontrol/scss/auth.scss"/>
+    
+Internal Server Error: /control/login
+Traceback (most recent call last):
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/tmp/v-new/lib/python3.13/site-packages/pretix/control/views/auth.py", line 164, in login
+    return render(request, 'pretixcontrol/auth/login.html', ctx)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 172, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 160, in render
+    return self.render_compressed(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        context, self.kind, self.mode, forced=forced, log=log, verbosity=verbosity
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 106, in render_compressed
+    return self.render_offline(context)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 84, in render_offline
+    raise OfflineGenerationError(
+    ...<4 lines>...
+    )
+compressor.exceptions.OfflineGenerationError: You have offline compression enabled but key "4051f28e50d46882c462f578bf687cc96f7bc75bd6aa17f84f8f945c00a29060" is missing from offline manifest. You may need to run "python manage.py compress". Here is the original content:
+
+
+        <link rel="stylesheet" type="text/x-scss" href="/static/pretixcontrol/scss/auth.scss"/>
+    
+ERROR 2026-12-29 10:02:23,368 django.request log Internal Server Error: /control/login
+Traceback (most recent call last):
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/tmp/v-new/lib/python3.13/site-packages/pretix/control/views/auth.py", line 164, in login
+    return render(request, 'pretixcontrol/auth/login.html', ctx)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 172, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 160, in render
+    return self.render_compressed(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        context, self.kind, self.mode, forced=forced, log=log, verbosity=verbosity
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 106, in render_compressed
+    return self.render_offline(context)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 84, in render_offline
+    raise OfflineGenerationError(
+    ...<4 lines>...
+    )
+compressor.exceptions.OfflineGenerationError: You have offline compression enabled but key "4051f28e50d46882c462f578bf687cc96f7bc75bd6aa17f84f8f945c00a29060" is missing from offline manifest. You may need to run "python manage.py compress". Here is the original content:
+
+
+        <link rel="stylesheet" type="text/x-scss" href="/static/pretixcontrol/scss/auth.scss"/>
+    
+[29/Dec/2026 10:02:23] "GET /control/login HTTP/1.1" 500 209909
+ERROR 2026-12-29 10:02:24,164 django.request log Internal Server Error: /control/login
+Traceback (most recent call last):
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/tmp/v-new/lib/python3.13/site-packages/pretix/control/views/auth.py", line 164, in login
+    return render(request, 'pretixcontrol/auth/login.html', ctx)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 172, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 160, in render
+    return self.render_compressed(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        context, self.kind, self.mode, forced=forced, log=log, verbosity=verbosity
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 106, in render_compressed
+    return self.render_offline(context)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 84, in render_offline
+    raise OfflineGenerationError(
+    ...<4 lines>...
+    )
+compressor.exceptions.OfflineGenerationError: You have offline compression enabled but key "4051f28e50d46882c462f578bf687cc96f7bc75bd6aa17f84f8f945c00a29060" is missing from offline manifest. You may need to run "python manage.py compress". Here is the original content:
+
+
+        <link rel="stylesheet" type="text/x-scss" href="/static/pretixcontrol/scss/auth.scss"/>
+    
+Internal Server Error: /control/login
+Traceback (most recent call last):
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/tmp/v-new/lib/python3.13/site-packages/pretix/control/views/auth.py", line 164, in login
+    return render(request, 'pretixcontrol/auth/login.html', ctx)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 172, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 160, in render
+    return self.render_compressed(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        context, self.kind, self.mode, forced=forced, log=log, verbosity=verbosity
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 106, in render_compressed
+    return self.render_offline(context)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 84, in render_offline
+    raise OfflineGenerationError(
+    ...<4 lines>...
+    )
+compressor.exceptions.OfflineGenerationError: You have offline compression enabled but key "4051f28e50d46882c462f578bf687cc96f7bc75bd6aa17f84f8f945c00a29060" is missing from offline manifest. You may need to run "python manage.py compress". Here is the original content:
+
+
+        <link rel="stylesheet" type="text/x-scss" href="/static/pretixcontrol/scss/auth.scss"/>
+    
+ERROR 2026-12-29 10:02:24,164 django.request log Internal Server Error: /control/login
+Traceback (most recent call last):
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/tmp/v-new/lib/python3.13/site-packages/pretix/control/views/auth.py", line 164, in login
+    return render(request, 'pretixcontrol/auth/login.html', ctx)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 172, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 160, in render
+    return self.render_compressed(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        context, self.kind, self.mode, forced=forced, log=log, verbosity=verbosity
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 106, in render_compressed
+    return self.render_offline(context)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 84, in render_offline
+    raise OfflineGenerationError(
+    ...<4 lines>...
+    )
+compressor.exceptions.OfflineGenerationError: You have offline compression enabled but key "4051f28e50d46882c462f578bf687cc96f7bc75bd6aa17f84f8f945c00a29060" is missing from offline manifest. You may need to run "python manage.py compress". Here is the original content:
+
+
+        <link rel="stylesheet" type="text/x-scss" href="/static/pretixcontrol/scss/auth.scss"/>
+    
+[29/Dec/2026 10:02:24] "GET /control/login HTTP/1.1" 500 211668
+[29/Dec/2026 10:02:36] "GET /control/event/hall/winter/settings/arabybot/ HTTP/1.1" 302 0
+ERROR 2026-12-29 10:02:36,351 django.request log Internal Server Error: /control/login
+Traceback (most recent call last):
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/tmp/v-new/lib/python3.13/site-packages/pretix/control/views/auth.py", line 164, in login
+    return render(request, 'pretixcontrol/auth/login.html', ctx)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 172, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 160, in render
+    return self.render_compressed(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        context, self.kind, self.mode, forced=forced, log=log, verbosity=verbosity
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 106, in render_compressed
+    return self.render_offline(context)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 84, in render_offline
+    raise OfflineGenerationError(
+    ...<4 lines>...
+    )
+compressor.exceptions.OfflineGenerationError: You have offline compression enabled but key "4051f28e50d46882c462f578bf687cc96f7bc75bd6aa17f84f8f945c00a29060" is missing from offline manifest. You may need to run "python manage.py compress". Here is the original content:
+
+
+        <link rel="stylesheet" type="text/x-scss" href="/static/pretixcontrol/scss/auth.scss"/>
+    
+Internal Server Error: /control/login
+Traceback (most recent call last):
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/tmp/v-new/lib/python3.13/site-packages/pretix/control/views/auth.py", line 164, in login
+    return render(request, 'pretixcontrol/auth/login.html', ctx)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 172, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 160, in render
+    return self.render_compressed(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        context, self.kind, self.mode, forced=forced, log=log, verbosity=verbosity
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 106, in render_compressed
+    return self.render_offline(context)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 84, in render_offline
+    raise OfflineGenerationError(
+    ...<4 lines>...
+    )
+compressor.exceptions.OfflineGenerationError: You have offline compression enabled but key "4051f28e50d46882c462f578bf687cc96f7bc75bd6aa17f84f8f945c00a29060" is missing from offline manifest. You may need to run "python manage.py compress". Here is the original content:
+
+
+        <link rel="stylesheet" type="text/x-scss" href="/static/pretixcontrol/scss/auth.scss"/>
+    
+ERROR 2026-12-29 10:02:36,351 django.request log Internal Server Error: /control/login
+Traceback (most recent call last):
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/tmp/v-new/lib/python3.13/site-packages/pretix/control/views/auth.py", line 164, in login
+    return render(request, 'pretixcontrol/auth/login.html', ctx)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 172, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 160, in render
+    return self.render_compressed(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        context, self.kind, self.mode, forced=forced, log=log, verbosity=verbosity
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 106, in render_compressed
+    return self.render_offline(context)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 84, in render_offline
+    raise OfflineGenerationError(
+    ...<4 lines>...
+    )
+compressor.exceptions.OfflineGenerationError: You have offline compression enabled but key "4051f28e50d46882c462f578bf687cc96f7bc75bd6aa17f84f8f945c00a29060" is missing from offline manifest. You may need to run "python manage.py compress". Here is the original content:
+
+
+        <link rel="stylesheet" type="text/x-scss" href="/static/pretixcontrol/scss/auth.scss"/>
+    
+[29/Dec/2026 10:02:36] "GET /control/login?next=/control/event/hall/winter/settings/arabybot/ HTTP/1.1" 500 212480
+ERROR 2026-12-29 10:03:04,121 django.request log Internal Server Error: /hall/winter/
+Traceback (most recent call last):
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/base.py", line 220, in _get_response
+    response = response.render()
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/response.py", line 92, in rendered_content
+    return template.render(context, self._request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 172, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 160, in render
+    return self.render_compressed(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        context, self.kind, self.mode, forced=forced, log=log, verbosity=verbosity
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 106, in render_compressed
+    return self.render_offline(context)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 84, in render_offline
+    raise OfflineGenerationError(
+    ...<4 lines>...
+    )
+compressor.exceptions.OfflineGenerationError: You have offline compression enabled but key "a9867392c6f705a6d81ed6a2616780d2f53d1d15f3a7a96d45c04731abc2bc07" is missing from offline manifest. You may need to run "python manage.py compress". Here is the original content:
+
+
+        <link rel="stylesheet" type="text/x-scss" href="/static/pretixpresale/scss/main.scss"/>
+    
+Internal Server Error: /hall/winter/
+Traceback (most recent call last):
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/base.py", line 220, in _get_response
+    response = response.render()
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/response.py", line 92, in rendered_content
+    return template.render(context, self._request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 172, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 160, in render
+    return self.render_compressed(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        context, self.kind, self.mode, forced=forced, log=log, verbosity=verbosity
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 106, in render_compressed
+    return self.render_offline(context)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 84, in render_offline
+    raise OfflineGenerationError(
+    ...<4 lines>...
+    )
+compressor.exceptions.OfflineGenerationError: You have offline compression enabled but key "a9867392c6f705a6d81ed6a2616780d2f53d1d15f3a7a96d45c04731abc2bc07" is missing from offline manifest. You may need to run "python manage.py compress". Here is the original content:
+
+
+        <link rel="stylesheet" type="text/x-scss" href="/static/pretixpresale/scss/main.scss"/>
+    
+ERROR 2026-12-29 10:03:04,121 django.request log Internal Server Error: /hall/winter/
+Traceback (most recent call last):
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/base.py", line 220, in _get_response
+    response = response.render()
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/response.py", line 92, in rendered_content
+    return template.render(context, self._request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 172, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 160, in render
+    return self.render_compressed(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        context, self.kind, self.mode, forced=forced, log=log, verbosity=verbosity
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 106, in render_compressed
+    return self.render_offline(context)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 84, in render_offline
+    raise OfflineGenerationError(
+    ...<4 lines>...
+    )
+compressor.exceptions.OfflineGenerationError: You have offline compression enabled but key "a9867392c6f705a6d81ed6a2616780d2f53d1d15f3a7a96d45c04731abc2bc07" is missing from offline manifest. You may need to run "python manage.py compress". Here is the original content:
+
+
+        <link rel="stylesheet" type="text/x-scss" href="/static/pretixpresale/scss/main.scss"/>
+    
+[29/Dec/2026 10:03:04] "GET /hall/winter/ HTTP/1.1" 500 239407
+[29/Dec/2026 10:03:17] "GET /control/event/hall/winter/orders/ HTTP/1.1" 302 0
+ERROR 2026-12-29 10:03:17,354 django.request log Internal Server Error: /control/login
+Traceback (most recent call last):
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/tmp/v-new/lib/python3.13/site-packages/pretix/control/views/auth.py", line 164, in login
+    return render(request, 'pretixcontrol/auth/login.html', ctx)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 172, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 160, in render
+    return self.render_compressed(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        context, self.kind, self.mode, forced=forced, log=log, verbosity=verbosity
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 106, in render_compressed
+    return self.render_offline(context)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 84, in render_offline
+    raise OfflineGenerationError(
+    ...<4 lines>...
+    )
+compressor.exceptions.OfflineGenerationError: You have offline compression enabled but key "4051f28e50d46882c462f578bf687cc96f7bc75bd6aa17f84f8f945c00a29060" is missing from offline manifest. You may need to run "python manage.py compress". Here is the original content:
+
+
+        <link rel="stylesheet" type="text/x-scss" href="/static/pretixcontrol/scss/auth.scss"/>
+    
+Internal Server Error: /control/login
+Traceback (most recent call last):
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/tmp/v-new/lib/python3.13/site-packages/pretix/control/views/auth.py", line 164, in login
+    return render(request, 'pretixcontrol/auth/login.html', ctx)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 172, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 160, in render
+    return self.render_compressed(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        context, self.kind, self.mode, forced=forced, log=log, verbosity=verbosity
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 106, in render_compressed
+    return self.render_offline(context)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 84, in render_offline
+    raise OfflineGenerationError(
+    ...<4 lines>...
+    )
+compressor.exceptions.OfflineGenerationError: You have offline compression enabled but key "4051f28e50d46882c462f578bf687cc96f7bc75bd6aa17f84f8f945c00a29060" is missing from offline manifest. You may need to run "python manage.py compress". Here is the original content:
+
+
+        <link rel="stylesheet" type="text/x-scss" href="/static/pretixcontrol/scss/auth.scss"/>
+    
+ERROR 2026-12-29 10:03:17,354 django.request log Internal Server Error: /control/login
+Traceback (most recent call last):
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/tmp/v-new/lib/python3.13/site-packages/pretix/control/views/auth.py", line 164, in login
+    return render(request, 'pretixcontrol/auth/login.html', ctx)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 172, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 160, in render
+    return self.render_compressed(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        context, self.kind, self.mode, forced=forced, log=log, verbosity=verbosity
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 106, in render_compressed
+    return self.render_offline(context)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 84, in render_offline
+    raise OfflineGenerationError(
+    ...<4 lines>...
+    )
+compressor.exceptions.OfflineGenerationError: You have offline compression enabled but key "4051f28e50d46882c462f578bf687cc96f7bc75bd6aa17f84f8f945c00a29060" is missing from offline manifest. You may need to run "python manage.py compress". Here is the original content:
+
+
+        <link rel="stylesheet" type="text/x-scss" href="/static/pretixcontrol/scss/auth.scss"/>
+    
+[29/Dec/2026 10:03:17] "GET /control/login?next=/control/event/hall/winter/orders/ HTTP/1.1" 500 212370
+ERROR 2026-12-29 10:03:30,358 django.request log Internal Server Error: /hall/winter/
+Traceback (most recent call last):
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/base.py", line 220, in _get_response
+    response = response.render()
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/response.py", line 92, in rendered_content
+    return template.render(context, self._request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 172, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 160, in render
+    return self.render_compressed(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        context, self.kind, self.mode, forced=forced, log=log, verbosity=verbosity
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 106, in render_compressed
+    return self.render_offline(context)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 84, in render_offline
+    raise OfflineGenerationError(
+    ...<4 lines>...
+    )
+compressor.exceptions.OfflineGenerationError: You have offline compression enabled but key "a9867392c6f705a6d81ed6a2616780d2f53d1d15f3a7a96d45c04731abc2bc07" is missing from offline manifest. You may need to run "python manage.py compress". Here is the original content:
+
+
+        <link rel="stylesheet" type="text/x-scss" href="/static/pretixpresale/scss/main.scss"/>
+    
+Internal Server Error: /hall/winter/
+Traceback (most recent call last):
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/base.py", line 220, in _get_response
+    response = response.render()
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/response.py", line 92, in rendered_content
+    return template.render(context, self._request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 172, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 160, in render
+    return self.render_compressed(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        context, self.kind, self.mode, forced=forced, log=log, verbosity=verbosity
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 106, in render_compressed
+    return self.render_offline(context)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 84, in render_offline
+    raise OfflineGenerationError(
+    ...<4 lines>...
+    )
+compressor.exceptions.OfflineGenerationError: You have offline compression enabled but key "a9867392c6f705a6d81ed6a2616780d2f53d1d15f3a7a96d45c04731abc2bc07" is missing from offline manifest. You may need to run "python manage.py compress". Here is the original content:
+
+
+        <link rel="stylesheet" type="text/x-scss" href="/static/pretixpresale/scss/main.scss"/>
+    
+ERROR 2026-12-29 10:03:30,358 django.request log Internal Server Error: /hall/winter/
+Traceback (most recent call last):
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/base.py", line 220, in _get_response
+    response = response.render()
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/response.py", line 114, in render
+    self.content = self.rendered_content
+                   ^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/response.py", line 92, in rendered_content
+    return template.render(context, self._request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 172, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 160, in render
+    return self.render_compressed(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        context, self.kind, self.mode, forced=forced, log=log, verbosity=verbosity
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 106, in render_compressed
+    return self.render_offline(context)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 84, in render_offline
+    raise OfflineGenerationError(
+    ...<4 lines>...
+    )
+compressor.exceptions.OfflineGenerationError: You have offline compression enabled but key "a9867392c6f705a6d81ed6a2616780d2f53d1d15f3a7a96d45c04731abc2bc07" is missing from offline manifest. You may need to run "python manage.py compress". Here is the original content:
+
+
+        <link rel="stylesheet" type="text/x-scss" href="/static/pretixpresale/scss/main.scss"/>
+    
+[29/Dec/2026 10:03:30] "GET /hall/winter/ HTTP/1.1" 500 239407
+[29/Dec/2026 10:03:43] "GET /control/settings/?x HTTP/1.1" 302 0
+ERROR 2026-12-29 10:03:43,447 django.request log Internal Server Error: /control/login
+Traceback (most recent call last):
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/tmp/v-new/lib/python3.13/site-packages/pretix/control/views/auth.py", line 164, in login
+    return render(request, 'pretixcontrol/auth/login.html', ctx)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 172, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 160, in render
+    return self.render_compressed(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        context, self.kind, self.mode, forced=forced, log=log, verbosity=verbosity
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 106, in render_compressed
+    return self.render_offline(context)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 84, in render_offline
+    raise OfflineGenerationError(
+    ...<4 lines>...
+    )
+compressor.exceptions.OfflineGenerationError: You have offline compression enabled but key "4051f28e50d46882c462f578bf687cc96f7bc75bd6aa17f84f8f945c00a29060" is missing from offline manifest. You may need to run "python manage.py compress". Here is the original content:
+
+
+        <link rel="stylesheet" type="text/x-scss" href="/static/pretixcontrol/scss/auth.scss"/>
+    
+Internal Server Error: /control/login
+Traceback (most recent call last):
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/tmp/v-new/lib/python3.13/site-packages/pretix/control/views/auth.py", line 164, in login
+    return render(request, 'pretixcontrol/auth/login.html', ctx)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 172, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 160, in render
+    return self.render_compressed(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        context, self.kind, self.mode, forced=forced, log=log, verbosity=verbosity
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 106, in render_compressed
+    return self.render_offline(context)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 84, in render_offline
+    raise OfflineGenerationError(
+    ...<4 lines>...
+    )
+compressor.exceptions.OfflineGenerationError: You have offline compression enabled but key "4051f28e50d46882c462f578bf687cc96f7bc75bd6aa17f84f8f945c00a29060" is missing from offline manifest. You may need to run "python manage.py compress". Here is the original content:
+
+
+        <link rel="stylesheet" type="text/x-scss" href="/static/pretixcontrol/scss/auth.scss"/>
+    
+ERROR 2026-12-29 10:03:43,447 django.request log Internal Server Error: /control/login
+Traceback (most recent call last):
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/tmp/v-new/lib/python3.13/site-packages/pretix/control/views/auth.py", line 164, in login
+    return render(request, 'pretixcontrol/auth/login.html', ctx)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 172, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 160, in render
+    return self.render_compressed(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        context, self.kind, self.mode, forced=forced, log=log, verbosity=verbosity
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 106, in render_compressed
+    return self.render_offline(context)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 84, in render_offline
+    raise OfflineGenerationError(
+    ...<4 lines>...
+    )
+compressor.exceptions.OfflineGenerationError: You have offline compression enabled but key "4051f28e50d46882c462f578bf687cc96f7bc75bd6aa17f84f8f945c00a29060" is missing from offline manifest. You may need to run "python manage.py compress". Here is the original content:
+
+
+        <link rel="stylesheet" type="text/x-scss" href="/static/pretixcontrol/scss/auth.scss"/>
+    
+[29/Dec/2026 10:03:43] "GET /control/login?next=/control/settings/%3Fx HTTP/1.1" 500 213562
+[29/Dec/2026 10:03:43] "GET /hall/winter/locale/set?locale=ar&next=/hall/winter/checkout/questions/ HTTP/1.1" 404 72980
+[29/Dec/2026 10:03:45] "GET /control/settings/?x HTTP/1.1" 302 0
+ERROR 2026-12-29 10:03:45,549 django.request log Internal Server Error: /control/login
+Traceback (most recent call last):
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/tmp/v-new/lib/python3.13/site-packages/pretix/control/views/auth.py", line 164, in login
+    return render(request, 'pretixcontrol/auth/login.html', ctx)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 172, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 160, in render
+    return self.render_compressed(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        context, self.kind, self.mode, forced=forced, log=log, verbosity=verbosity
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 106, in render_compressed
+    return self.render_offline(context)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 84, in render_offline
+    raise OfflineGenerationError(
+    ...<4 lines>...
+    )
+compressor.exceptions.OfflineGenerationError: You have offline compression enabled but key "4051f28e50d46882c462f578bf687cc96f7bc75bd6aa17f84f8f945c00a29060" is missing from offline manifest. You may need to run "python manage.py compress". Here is the original content:
+
+
+        <link rel="stylesheet" type="text/x-scss" href="/static/pretixcontrol/scss/auth.scss"/>
+    
+Internal Server Error: /control/login
+Traceback (most recent call last):
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/tmp/v-new/lib/python3.13/site-packages/pretix/control/views/auth.py", line 164, in login
+    return render(request, 'pretixcontrol/auth/login.html', ctx)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 172, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 160, in render
+    return self.render_compressed(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        context, self.kind, self.mode, forced=forced, log=log, verbosity=verbosity
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 106, in render_compressed
+    return self.render_offline(context)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 84, in render_offline
+    raise OfflineGenerationError(
+    ...<4 lines>...
+    )
+compressor.exceptions.OfflineGenerationError: You have offline compression enabled but key "4051f28e50d46882c462f578bf687cc96f7bc75bd6aa17f84f8f945c00a29060" is missing from offline manifest. You may need to run "python manage.py compress". Here is the original content:
+
+
+        <link rel="stylesheet" type="text/x-scss" href="/static/pretixcontrol/scss/auth.scss"/>
+    
+ERROR 2026-12-29 10:03:45,549 django.request log Internal Server Error: /control/login
+Traceback (most recent call last):
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+  File "/tmp/v-new/lib/python3.13/site-packages/pretix/control/views/auth.py", line 164, in login
+    return render(request, 'pretixcontrol/auth/login.html', ctx)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/shortcuts.py", line 25, in render
+    content = loader.render_to_string(template_name, context, request, using=using)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader.py", line 62, in render_to_string
+    return template.render(context, request)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/backends/django.py", line 107, in render
+    return self.template.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 172, in render
+    return self._render(context)
+           ~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/loader_tags.py", line 159, in render
+    return compiled_parent._render(context)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 164, in _render
+    return self.nodelist.render(context)
+           ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 1018, in render
+    return SafeString("".join([node.render_annotated(context) for node in self]))
+                               ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/template/base.py", line 979, in render_annotated
+    return self.render(context)
+           ~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 160, in render
+    return self.render_compressed(
+           ~~~~~~~~~~~~~~~~~~~~~~^
+        context, self.kind, self.mode, forced=forced, log=log, verbosity=verbosity
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 106, in render_compressed
+    return self.render_offline(context)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/compressor/templatetags/compress.py", line 84, in render_offline
+    raise OfflineGenerationError(
+    ...<4 lines>...
+    )
+compressor.exceptions.OfflineGenerationError: You have offline compression enabled but key "4051f28e50d46882c462f578bf687cc96f7bc75bd6aa17f84f8f945c00a29060" is missing from offline manifest. You may need to run "python manage.py compress". Here is the original content:
+
+
+        <link rel="stylesheet" type="text/x-scss" href="/static/pretixcontrol/scss/auth.scss"/>
+    
+[29/Dec/2026 10:03:45] "GET /control/login?next=/control/settings/%3Fx HTTP/1.1" 500 212918
+[29/Dec/2026 10:03:45] "GET /hall/winter/locale/set?locale=de&next=/hall/winter/checkout/questions/ HTTP/1.1" 404 72980
