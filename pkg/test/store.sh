@@ -1,0 +1,24 @@
+#!/bin/bash
+# A real store of the given version with a stand-in for ArabyBot's address, then test/store.mjs in a browser: test/store.sh 4.1.0.4 8.3
+set -eu
+V=$1; PHP=$2; HERE=$(cd "$(dirname "$0")/.." && pwd); W=$(mktemp -d); mkdir "$W/calls"
+curl -sSfL -o "$W/oc.zip" "https://github.com/opencart/opencart/releases/download/$V/opencart-$V.zip"; unzip -q "$W/oc.zip" -d "$W/src"
+UP=$(dirname "$(find "$W/src" -path '*/upload/index.php' | head -1)"); cp "$UP/config-dist.php" "$UP/config.php"; cp "$UP/admin/config-dist.php" "$UP/admin/config.php"; chmod -R a+rwX "$UP"
+openssl req -x509 -newkey rsa:2048 -nodes -days 3 -subj /CN=app.arabybot.com -addext subjectAltName=DNS:app.arabybot.com -keyout "$W/calls/k.pem" -out "$W/calls/c.pem" 2> /dev/null; chmod -R a+rwX "$W/calls"
+docker build -q -t ocwa:$PHP - > /dev/null <<D
+FROM php:$PHP-cli
+RUN apt-get update -qq && apt-get install -y -qq libpng-dev libjpeg-dev libzip-dev > /dev/null && docker-php-ext-configure gd --with-jpeg > /dev/null && docker-php-ext-install mysqli gd zip > /dev/null
+D
+docker network create oc > /dev/null 2>&1 || true
+docker rm -f db web api > /dev/null 2>&1 || true
+docker run -d --name api --network oc --network-alias app.arabybot.com -v "$W/calls":/calls -v "$HERE/test":/t:ro node:22-alpine node /t/standin.mjs > /dev/null
+docker run -d --name db --network oc -e MARIADB_ROOT_PASSWORD=pass -e MARIADB_DATABASE=opencart mariadb:10.11 --sql-mode= > /dev/null
+for i in $(seq 60); do docker exec db mariadb -uroot -ppass -e 'select 1' opencart > /dev/null 2>&1 && break; sleep 1; done
+docker run -d --name web --network oc -p 8080:8080 -e PHP_CLI_SERVER_WORKERS=6 -v "$UP":/shop -v "$W/calls/c.pem":/usr/local/share/ca-certificates/standin.crt:ro -w /shop ocwa:$PHP sh -c 'update-ca-certificates > /dev/null 2>&1; exec php -d error_reporting=E_ALL -d display_errors=0 -d log_errors=1 -d opcache.enable=0 -S 0.0.0.0:8080 -t /shop' > /dev/null
+sleep 2
+docker exec web php install/cli_install.php install --username admin --password admin1234 --email shop@example.com --http_server http://localhost:8080/ --db_driver mysqli --db_hostname db --db_username root --db_password pass --db_database opencart --db_port 3306 --db_prefix oc_ | tail -1
+docker exec web rm -rf install
+CODE=0; OC=$V CALLS="$W/calls" node "$HERE/test/store.mjs" "${SHOTS:-}" || CODE=1
+echo "-- what PHP and OpenCart wrote about this extension"; { docker logs web 2>&1; docker exec web sh -c 'cat system/storage/logs/error.log 2>/dev/null || true'; } | grep -i "arabybot" | grep -v '\[[0-9]*\]: [A-Z]* /\|Accepted' | sed 's/user_token=[a-z0-9]*/…/g' | sort | uniq -c | head -20 || true
+[ $CODE = 0 ] || { docker logs web 2>&1 | grep -iv 'Accepted\|Closing\|\[200\]' | sed 's/user_token=[a-z0-9]*/…/g' | tail -15; docker logs api 2>&1 | tail -5; }
+exit $CODE

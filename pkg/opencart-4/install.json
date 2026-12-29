@@ -1,0 +1,7 @@
+{
+  "name": "ArabyBot WhatsApp",
+  "description": "Sends order confirmations and status updates on WhatsApp from the store's own number.",
+  "version": "1.0.0",
+  "author": "ArabyBot",
+  "link": "https://arabybot.com/integrations/opencart"
+}
