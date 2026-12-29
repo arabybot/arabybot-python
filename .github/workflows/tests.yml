@@ -18,12 +18,12 @@ jobs:
           sed -i 's#https://app.arabybot.com/api/v1/messages/#http://127.0.0.1:9777/api/v1/messages/#' ../mods/arabybot-whatsapp/main.js; grep -c 127.0.0.1:9777 ../mods/arabybot-whatsapp/main.js > ../out/sum.txt
           ls -R ../mods >> ../out/sum.txt
           (cd real && node fake.mjs &) 
-          docker run -d --name c --network host -v $PWD/../mods:/app/module-local-dev ghcr.io/bitfocus/companion/companion:latest >> ../out/sum.txt 2>&1
+          docker run -d --name companion --network host -v $PWD/../mods:/app/module-local-dev ghcr.io/bitfocus/companion/companion:latest >> ../out/sum.txt 2>&1
           docker image ls >> ../out/sum.txt
           for i in $(seq 1 40); do curl -s -o /dev/null http://127.0.0.1:8000/ && break; sleep 2; done
           cd real && npm init -y > /dev/null && npm i playwright > /dev/null 2>&1 && npx playwright install chromium --with-deps > /dev/null 2>&1
           node look.mjs >> ../../out/sum.txt 2>&1
-          docker logs c > ../../out/log.txt 2>&1; cp -r shots ../../out/; cp calls.txt ../../out/ 2>/dev/null; true
+          docker logs companion > ../../out/log.txt 2>&1; cp -r shots ../../out/; cp calls.txt ../../out/ 2>/dev/null; true
       - name: Report
         run: |
           cd ../out && echo "$GITHUB_SHA" > sha; git init -q -b infra-compreal-report && git add -A
