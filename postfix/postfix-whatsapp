@@ -1,0 +1,237 @@
+#!/usr/bin/env python3
+# Copyright (c) 2026 ArabyBot (https://arabybot.com). MIT licence.
+"""A delivery agent for Postfix pipe(8): mail for an address becomes a WhatsApp message through ArabyBot.
+
+Guide: https://arabybot.com/integrations/postfix?lang=en
+"""
+
+import argparse
+import configparser
+import email
+import email.header
+import email.policy
+import hashlib
+import html
+import http.client
+import ipaddress
+import json
+import os
+import re
+import stat
+import sys
+import urllib.error
+import urllib.request
+
+VERSION = "1.0.0"
+API = "https://app.arabybot.com/api/v1"
+CONFIG = "/etc/postfix/whatsapp.ini"
+# What pipe(8) understands: with 75 Postfix keeps the mail and tries again, with the others it returns it to the sender.
+DATAERR, NOUSER, UNAVAILABLE, TEMPFAIL, NOPERM, CONFIG_ERROR = 65, 67, 69, 75, 77, 78
+CODES = {DATAERR: "5.6.0", NOUSER: "5.1.1", UNAVAILABLE: "5.3.0", TEMPFAIL: "4.3.0", NOPERM: "5.7.1", CONFIG_ERROR: "4.3.5"}
+
+
+class Stop(Exception):
+    def __init__(self, code, reason):
+        super().__init__(reason)
+        self.code = code
+
+
+class NoRedirects(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *_args):
+        return None  # the send key goes to ArabyBot and nowhere else
+
+
+opener = urllib.request.build_opener(NoRedirects)
+
+
+def read_config(path):
+    config = configparser.ConfigParser(interpolation=None, delimiters=("=",), inline_comment_prefixes=("#", ";"))
+    try:
+        with open(path, encoding="utf-8") as file:
+            mode = os.fstat(file.fileno()).st_mode
+            config.read_file(file)
+    except (OSError, UnicodeDecodeError, configparser.Error) as error:
+        raise Stop(TEMPFAIL, "%s cannot be read: %s" % (path, getattr(error, "strerror", None) or str(error).splitlines()[0]))
+    if mode & stat.S_IROTH:
+        raise Stop(TEMPFAIL, "every user of this server can read %s, and the send key is in it. Run: chmod 640 %s" % (path, path))
+    if not re.match(r"^abk_\S+$", config.get("arabybot", "key", fallback="")):
+        raise Stop(TEMPFAIL, "%s needs key = abk_... under [arabybot]" % path)
+
+    return config
+
+
+def number(text):
+    digits = re.sub(r"[\s().+-]", "", text)
+    digits = digits[2:] if digits.startswith("00") else digits
+
+    return digits if re.match(r"^[1-9]\d{7,14}$", digits) else ""
+
+
+def phones(config, recipient):
+    """The people behind one address: a name of [people], or the number itself when any_number allows it."""
+    name = recipient.rpartition("@")[0] or recipient
+    listed = {key.strip().lower(): value for key, value in (config.items("people") if config.has_section("people") else [])}
+    if name.lower() in listed:
+        found = [number(part) for part in listed[name.lower()].split(",") if part.strip()]
+        if not found or not all(found):
+            raise Stop(TEMPFAIL, "[people] %s holds something that is not a phone number with its country code" % name)
+        return list(dict.fromkeys(found))
+    if config.getboolean("arabybot", "any_number", fallback=False) and number(name):
+        return [number(name)]
+
+    raise Stop(NOUSER, "nobody is listed under %s" % name)
+
+
+def allowed(config, client, sender):
+    """Only this server itself may send, unless the configuration names more. An open gateway would write to anybody at your cost."""
+    senders = [part.strip().lower() for part in config.get("arabybot", "senders", fallback="").split(",") if part.strip()]
+    if senders and not any(sender.lower() == part or (part.startswith("@") and sender.lower().endswith(part)) for part in senders):
+        raise Stop(NOPERM, "%s may not send to WhatsApp here" % (sender or "the empty sender"))
+    if not client or client == "unknown":
+        return  # written on this server, with the sendmail command
+    networks = "127.0.0.0/8, ::1, " + config.get("arabybot", "clients", fallback="")
+    try:
+        address = ipaddress.ip_address(re.sub(r"^\[?(?:IPv6:)?|\]$", "", client))
+        inside = any(address in ipaddress.ip_network(part.strip(), strict=False) for part in networks.split(",") if part.strip())
+    except ValueError as error:
+        raise Stop(TEMPFAIL, "clients: %s" % error)
+    if not inside:
+        raise Stop(NOPERM, "%s may not send to WhatsApp here" % client)
+
+
+def decoded(value):
+    try:
+        return str(email.header.make_header(email.header.decode_header(value or "")))
+    except (LookupError, UnicodeError, ValueError):
+        return value or ""
+
+
+def part_text(part):
+    data = part.get_payload(decode=True) or b""
+    for charset in (part.get_content_charset(), "utf-8", "windows-1256"):
+        try:
+            return data.decode(charset or "utf-8")
+        except (LookupError, UnicodeDecodeError):
+            pass
+
+    return data.decode("utf-8", "replace")
+
+
+def plain(markup):
+    markup = re.sub(r"(?is)<(style|script|head|title)\b.*?</\1\s*>|<!--.*?-->", "", markup)
+    markup = re.sub(r"\s+", " ", markup)
+    markup = re.sub(r"(?i)<br\s*/?>|</(?:p|div|tr|h\d|li|table)\s*>", "\n", markup)
+
+    return html.unescape(re.sub(r"<[^>]*>", " ", markup))
+
+
+def content(raw):
+    message = email.message_from_bytes(raw, policy=email.policy.compat32)
+    text, markup, files = "", "", []
+    for part in message.walk():
+        if part.is_multipart():
+            continue
+        name = decoded(part.get_filename() or "")
+        if name or part.get_content_disposition() == "attachment":
+            files.append(one_line(name) or part.get_content_type())
+        elif part.get_content_type() == "text/plain" and not text.strip():
+            text = part_text(part)
+        elif part.get_content_type() == "text/html" and not markup:
+            markup = part_text(part)
+    text = text if text.strip() else plain(markup)
+    text = re.split(r"(?m)^-- ?\r?$", text)[0]  # without the signature
+    text = re.sub(r"[ \t\u00a0]+", " ", text.replace("\r", ""))
+    text = re.sub(r" ?\n ?", "\n", re.sub(r"\n\s*\n+", "\n\n", text)).strip()
+
+    return one_line(decoded(message["Subject"])), text, files, one_line(message["Message-ID"] or "")
+
+
+def one_line(text):
+    return re.sub(r"\s+", " ", (text or "").strip())
+
+
+def cut(text, longest):
+    return text if len(text) <= longest else text[: longest - 1].rstrip() + "\u2026"
+
+
+def message(config, phone, recipient, queue, raw):
+    subject, text, files, name = content(raw)
+    if files:
+        text = (text + "\n\n" + "Attached to the mail: " + ", ".join(files)).strip()
+    if not subject and not text:
+        raise Stop(DATAERR, "the mail has no subject and no text")
+    # Postfix hands the same mail over again after a failure. The reference stays the same, and ArabyBot sends a reference once.
+    told = "\n".join((phone, recipient.lower(), name or queue, hashlib.sha256(raw.partition(b"\n\n")[2]).hexdigest()))
+    data = {"to": phone, "reference": "postfix-" + hashlib.sha256(told.encode("utf-8", "replace")).hexdigest()[:32]}
+    get = lambda option, fallback="": config.get("arabybot", option, fallback=fallback).strip()
+    if get("from"):
+        data["from"] = number(get("from"))
+    if get("template"):
+        # WhatsApp refuses line breaks and long runs of spaces inside a template's variable.
+        flat = one_line(re.sub(r"\s*\n\s*", "; ", text))
+        data.update(template=get("template"), language=get("language", "en"), variables=[cut(subject or "Mail", 120), cut(flat or "-", 600)])
+    else:
+        data["text"] = cut("\n\n".join(part for part in (subject, text) if part), 4000)
+
+    return data
+
+
+def send(config, data):
+    base = config.get("arabybot", "api", fallback=API).rstrip("/")
+    headers = {"Authorization": "Bearer " + config.get("arabybot", "key"), "Content-Type": "application/json", "User-Agent": "arabybot-postfix/" + VERSION}
+    url = base + "/messages/" + ("template" if "template" in data else "text")
+    try:
+        with opener.open(urllib.request.Request(url, json.dumps(data).encode(), headers), timeout=20) as answer:
+            # 202: WhatsApp did not confirm in time. The message may have arrived, so it must not go again.
+            return "sent" if answer.status == 200 else "handed over, not confirmed yet"
+    except urllib.error.HTTPError as error:
+        try:
+            answer = json.loads(error.read().decode())
+            reason = one_line("%s: %s" % (answer["error_code"], answer["message_en"]))
+        except (ValueError, KeyError, TypeError, OSError):
+            reason = "HTTP %d" % error.code
+        # A wrong key is the server's trouble and not the sender's, so the mail waits until somebody corrects it.
+        raise Stop(TEMPFAIL if error.code in (401, 403, 408, 429) or error.code >= 500 else UNAVAILABLE, "ArabyBot: " + reason)
+    except (OSError, http.client.HTTPException) as error:
+        raise Stop(TEMPFAIL, "no answer from ArabyBot (%s)" % getattr(error, "reason", error))
+
+
+def main(arguments=None):
+    parser = argparse.ArgumentParser(prog="postfix-whatsapp", description="Delivers mail from Postfix as a WhatsApp message through ArabyBot.",
+                                     epilog="Guide: https://arabybot.com/integrations/postfix?lang=en")
+    parser.add_argument("recipient", help="${recipient}")
+    parser.add_argument("--config", default=CONFIG, metavar="FILE", help="default: " + CONFIG)
+    parser.add_argument("--sender", default="", help="${sender}")
+    parser.add_argument("--client", default="", help="${client_address}")
+    parser.add_argument("--queue", default="", help="${queue_id}")
+    parser.add_argument("--dry-run", action="store_true", help="show the message and send nothing")
+    parser.add_argument("--version", action="version", version="postfix-whatsapp " + VERSION)
+    options = parser.parse_args(arguments)
+    try:
+        config = read_config(options.config)
+        allowed(config, options.client, options.sender)
+        people = phones(config, options.recipient)
+        raw = sys.stdin.buffer.read()
+        messages = [message(config, phone, options.recipient, options.queue, raw) for phone in people]
+        if options.dry_run:
+            print(json.dumps(messages, ensure_ascii=False, indent=2))
+            return 0
+        refused, told = None, []
+        for data in messages:
+            try:
+                told.append("%s...%s %s" % (data["to"][:4], data["to"][-3:], send(config, data)))
+            except Stop as error:
+                # Those who have it already do not get it again on the next try: their reference is known.
+                refused = error if refused is None or error.code == TEMPFAIL else refused
+        if refused:
+            raise refused
+        sys.stdout.write("; ".join(told))
+    except Stop as error:
+        sys.stdout.write("%s %s" % (CODES[error.code], error))  # Postfix writes this in its log and in the returned mail
+        return error.code
+
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,58 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arabybot"
+version = "1.0.0"
+description = "Official Python SDK for ArabyBot: send WhatsApp templates and messages, WhatsApp OTP verification codes, and the store API (orders, products, signed webhooks)."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "ArabyBot", email = "support@arabybot.com" }]
+requires-python = ">=3.8"
+dependencies = []
+keywords = [
+    "arabybot",
+    "whatsapp",
+    "whatsapp-api",
+    "whatsapp-business",
+    "whatsapp-otp",
+    "otp",
+    "verification-code",
+    "ecommerce",
+    "arabic",
+    "sdk",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Natural Language :: Arabic",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Communications :: Chat",
+    "Topic :: Office/Business",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://arabybot.com"
+Documentation = "https://arabybot.com/developers"
+Source = "https://github.com/arabybot/arabybot-python"
+Issues = "https://github.com/arabybot/arabybot-python/issues"
+Changelog = "https://github.com/arabybot/arabybot-python/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+arabybot = ["py.typed"]

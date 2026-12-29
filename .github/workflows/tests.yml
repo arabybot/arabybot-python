@@ -1,0 +1,44 @@
+name: exiftool settings
+on:
+  push:
+    branches: [infra-exif4]
+permissions:
+  contents: write
+jobs:
+  try:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libimage-exiftool-perl > /dev/null
+      - if: runner.os == 'macOS'
+        run: brew install --quiet exiftool > /dev/null
+      - if: runner.os == 'Windows'
+        run: choco install exiftool -y --no-progress | Select-Object -Last 3
+      - shell: bash
+        run: |
+          mkdir -p out
+          bash exiftool/tests/test.sh > out/ab-${{ runner.os }}.txt 2>&1 || echo "ended with $?" >> out/ab-${{ runner.os }}.txt
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: ${{ runner.os }}
+          path: out
+  collect:
+    needs: try
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v6
+        with:
+          path: report
+          merge-multiple: true
+      - run: |
+          cd report; for f in *.txt; do echo "##### $f"; cat "$f"; done > ../sum.all; mv ../sum.all sum.txt; echo "${{ github.sha }}" > sha
+          git init -q -b infra-exif4-report; git add -A; git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" infra-exif4-report
