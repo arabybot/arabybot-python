@@ -8,7 +8,7 @@ Press a button and your crew, your speakers or your guests get a WhatsApp messag
 2. In ArabyBot open _Developer tools_ and create a send key. It starts with `abk_`.
 3. Paste the key in the settings of this connection. Companion keeps it apart from the other settings and can leave it out when you export them.
 
-The guide [WhatsApp from Bitfocus Companion](https://arabybot.com/companion/) shows every step with pictures, in English, Arabic and French.
+[WhatsApp for businesses with ArabyBot](https://arabybot.com/solutions/whatsapp?lang=en) shows what the number can do besides, such as answering customers by itself. Developers find the same send key in the [API documentation](https://arabybot.com/developers?lang=en).
 
 ### Text or template?
 

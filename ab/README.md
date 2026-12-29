@@ -1,6 +1,6 @@
 # companion-module-arabybot-whatsapp
 
-Send WhatsApp messages from [Bitfocus Companion](https://bitfocus.io/companion) through [ArabyBot](https://arabybot.com/companion/).
+Send WhatsApp messages from [Bitfocus Companion](https://bitfocus.io/companion) through [ArabyBot](https://arabybot.com/developers?lang=en).
 
 See [HELP.md](./companion/HELP.md) and [LICENSE](./LICENSE)
 

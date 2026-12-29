@@ -38,4 +38,4 @@ Under _Days left_ there is a ready button for each domain, one for each certific
 - The date is the one in the registry. Many registrars renew a domain a few weeks before it, so a domain with automatic renewal may turn orange for a short time.
 - The module connects to `data.iana.org`, to the RDAP and WHOIS servers of the registries and to the websites you wrote down, and to nothing else.
 
-The guide [domain dates on Bitfocus Companion](https://arabyhost.com/companion/) has the same in English, Arabic and French, and what to do when a domain [has already expired](https://arabyhost.com/en/guides/domain-expired-what-happens/).
+When a domain comes close to its end, [renew it or move it to another registrar](https://arabyhost.com/en/domains/). When it is already too late, read [what happens to an expired domain](https://arabyhost.com/en/guides/domain-expired-what-happens/).

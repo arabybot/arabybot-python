@@ -1,6 +1,6 @@
 # companion-module-arabyhost-domain-expiry
 
-Shows in [Bitfocus Companion](https://bitfocus.io/companion) how many days your domains and TLS certificates have left. Written by [ArabyHost](https://arabyhost.com/companion/).
+Shows in [Bitfocus Companion](https://bitfocus.io/companion) how many days your domains and TLS certificates have left. Written by [ArabyHost](https://arabyhost.com/en/domains/).
 
 See [HELP.md](./companion/HELP.md) and [LICENSE](./LICENSE)
 
