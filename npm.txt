@@ -1,0 +1,6 @@
+
+added 35 packages in 3s
+npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn install-scripts   elm-format@0.8.8 (install: node index.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install -g --allow-scripts=elm-format` to allow these scripts once, or `npm config set allow-scripts=elm-format --location=user` to allow them for all global installs.

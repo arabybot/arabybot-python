@@ -1,0 +1,111 @@
+== ab build
+Starting downloads...
+
+  ● elm/html 1.0.1
+  ● elm-explorations/test 2.2.1
+  ● elm/bytes 1.0.8
+  ● elm/core 1.0.5
+  ● elm/json 1.1.4
+  ● elm/random 1.0.0
+  ● elm/time 1.0.0
+  ● elm/virtual-dom 1.0.6
+
+Verifying dependencies (1/8)Verifying dependencies (2/8)Verifying dependencies (3/8)Verifying dependencies (4/8)Verifying dependencies (5/8)Verifying dependencies (6/8)Verifying dependencies (7/8)Verifying dependencies (8/8)                            Dependencies ready!
+Compiling ...Compiling (1)Success! Compiled 1 module.
+== ab format
+Processing file compare/Main.elm
+Processing file src/ArabicText.elm
+Processing file tests/ArabicTextTest.elm
+== ab test
+Solving dependenciesSolving dependencies > Compiling-- ELM VERSION MISMATCH ----------------------------------------------- elm.json
+
+Your elm.json says this application needs a different version of Elm.
+
+It requires 0.19.3, but you are using 0.19.4 right now.
+
+
+`elm make` failed with exit code 1.
+== ab compare
+Starting downloads...
+
+  ● elm/json 1.1.3
+
+Verifying dependencies (1/2)Verifying dependencies (2/2)                            Dependencies ready!
+Compiling ...Compiling (1)Compiling (2)Success! Compiled 2 modules.
+
+    Main ───> elm.js
+
+100801 cases, 0 differ
+
+real	0m0.258s
+user	0m0.275s
+sys	0m0.067s
+min 17329 gzip 6613
+== ah build
+Verifying dependencies (1/8)Verifying dependencies (2/8)Verifying dependencies (3/8)Verifying dependencies (4/8)Verifying dependencies (5/8)Verifying dependencies (6/8)Verifying dependencies (7/8)Verifying dependencies (8/8)                            Dependencies ready!
+Compiling ...Compiling (1)== ah format
+Processing file tests/DomainNameTest.elm
+Processing file compare/Main.elm
+Processing file src/DomainName.elm
+== ah test
+Solving dependenciesSolving dependencies > Compiling-- ELM VERSION MISMATCH ----------------------------------------------- elm.json
+
+Your elm.json says this application needs a different version of Elm.
+
+It requires 0.19.3, but you are using 0.19.4 right now.
+
+
+`elm make` failed with exit code 1.
+== ah compare
+Verifying dependencies (0/2)Verifying dependencies (1/2)Verifying dependencies (2/2)                            Dependencies ready!
+Compiling ...Compiling (1)Compiling (2)Success! Compiled 2 modules.
+
+    Main ───> elm.js
+
+{"names":40000,"accepted":23794,"refused":16206}
+1094 answers differ
+पऴॎँग़.com | “ग़” can not stand in a domain name. | idna: xn--h1b8bxcxb2b9f.com
+0ড়ঞ.com | “ড়” can not stand in a domain name. | idna: xn--0-o2di2i.com
+ईख़ढ़ऎ8.com | “ख़” can not stand in a domain name. | idna: xn--8-2tds5a1dtib.com
+पॣ9य़ढ.ॡऋषंङऌ | “य़” can not stand in a domain name. | idna: xn--9-lvdwv9d7l.xn--i1bre5cuizj
+ড়ড়ঈ.com | “ড়” can not stand in a domain name. | idna: xn--c5b3ca1ib.com
+ħīxÎãŉŘ18.ẳă2 | “ŉ” can not stand in a domain name. | idna: xn--xn18-goa9dxw6a79ai2j.xn--2-rha319t
+וצגז.9̥̀u | “9̥̀u” mixes writing from right to left with writing from left to right. | idna: xn--6dbfe6d.xn--9u-5tb1m
+उ70ढ़.जी | “ढ़” can not stand in a domain name. | idna: xn--70-kmf6huf.xn--81b6e
+ปภู๋.३२ॐफ़खऑ८कँ | “फ़” can not stand in a domain name. | idna: xn--s3ck9e6c.xn--h1b5amc8hoe7fxhi0d
+ù7ŘẎø.ẛ | “ẛ” can not stand in a domain name. | idna: xn--7-5gab99a991j.xn--tig
+ञऎकफ़ीाौ.com | “फ़” can not stand in a domain name. | idna: xn--u1boz8cvemn1h.com
+ङ.2ज़म | “ज़” can not stand in a domain name. | idna: xn--51b.xn--2-8ud8cvc
+ŦḡĨẛṢêẢ.種开榈挩1 | “ẛ” can not stand in a domain name. | idna: xn--bda9j9gn30igjama36b.xn--1-or3bx6jn6h2ow
+ڱڈٸښ0ڞ.ڮ | “ٸ” can not stand in a domain name. | idna: xn--0-yoc0k4c6dza1k.xn--hkb
+बॉएन॔य़ह.com | “य़” can not stand in a domain name. | idna: xn--v1b4cko4cr1g4d.com
+ณืำญ.ไฐฬยื9ิภ | “ำ” can not stand in a domain name. | idna: xn--e3cl7gta4i.xn--9-oxf3cg3c9bt4h
+הנהצנ.09წზ5Ყ8კᲘ | “09წზ5ყ8კი” mixes writing from right to left with writing from left to right. | idna: xn--8dba9ab3a.xn--0958-rcrog4iub
+दऔऌऽन॑फ़.com | “फ़” can not stand in a domain name. | idna: xn--s1bp7ckp6he5n.com
+खशग़ऑओय4ॅग़.com | “ग़” can not stand in a domain name. | idna: xn--4-ludgkfd0o1bzcf1h.com
+ड7३ड़ू.com | “ड़” can not stand in a domain name. | idna: xn--7-ivdb2i4a7s.com
+زڙفػھٵږۏر.com | “ٵ” can not stand in a domain name. | idna: xn--mgbub0b3a22a9hta94a2f.com
+กถ๘6ษๅำ.com | “ำ” can not stand in a domain name. | idna: xn--6-twf7dxd0b3g8bue.com
+क़लउझ.com | “क़” can not stand in a domain name. | idna: xn--p1bxz6f3b.com
+ฯาำ.ฯสแขฤฟ | “ำ” can not stand in a domain name. | idna: xn--d4cga1i.xn--22c2dowy3i
+ᲯკᲜᲞ.01तॉख़ेँ1फ़ | “ख़” can not stand in a domain name. | idna: xn--uodgg9d.xn--011-4dh8hrd7b2hd0ita
+पङ॔ऴ८ग़.धेृथूएुडग़ | “ग़” can not stand in a domain name. | idna: xn--31bd4czb1byjph.xn--v1bq3aoj4k6agh3b
+ดศ๎ฆำฯ2.com | “ำ” can not stand in a domain name. | idna: xn--2-3wf5byeqbr2qg.com
+ঢ়়ফ৯ঌ.com | “ঢ়” can not stand in a domain name. | idna: xn--g5b7b1a8da12a.com
+ง5พณฒฃื.ะนฤ๖ำบ์ุ | “ำ” can not stand in a domain name. | idna: xn--5-ywfk9be9dzj.xn--q3cc3a9bm1b5jf4f
+7ẛẚÞẳŨ.Ზ | “ẛ” can not stand in a domain name. | idna: xn--7a-4ka24b38c213frqa.xn--rod
+ヤしゔばヨっそボ.7ช๒บ๐ำฤ๒๊ | “ำ” can not stand in a domain name. | idna: xn--68jmr5c9jtqtb9a.xn--7-dxf2cyb1dthsaxqf
+ळआछूइज़अे.च़ि़ड़ग़ेऐ | “ज़” can not stand in a domain name. | idna: xn--l1bbd3fg8ktc2bxc.xn--w1bni2a9jabbw9f
+क़3ड९.com | “क़” can not stand in a domain name. | idna: xn--3-tud1b2gpl.com
+ỴḔṝẰńḯṚũḭ.ứṺẵṻừĽūſ | “ſ” can not stand in a domain name. | idna: xn--vfa8e516h2ci8xla68d7s.xn--s-4ka9k730ja16a6lta
+ग़ू.ᲪძᲮ8ლპᲟ | “ग़” can not stand in a domain name. | idna: xn--31b8esa.xn--8-i3gme5cgv
+ŅỮßḍàĢŝŴ.ŉėōẶÆěņỉ | “ŉ” can not stand in a domain name. | idna: xn--zcac5rzewe3fu84svqb.xn--n-4fa0mra9smb59qm93gzea
+ऐॕॏग़4.ᲘᲮᲚრᲨაჯ | “ग़” can not stand in a domain name. | idna: xn--4-judv2msd9a.xn--lodpgy4b7al
+6ঘঞ.מצ | “6ঘঞ” mixes writing from right to left with writing from left to right. | idna: xn--6-c2ds.xn--jebq
+छ१ड़ॄूछ३चज.com | “ड़” can not stand in a domain name. | idna: xn--61bbafw6nrbp62aza.com
+खॎय़4ङकधउ.com | “य़” can not stand in a domain name. | idna: xn--4-5td9acq9f6b3f8g.com
+
+real	0m2.556s
+user	0m2.727s
+sys	0m0.082s
+min 31037 gzip 12444
