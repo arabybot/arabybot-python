@@ -1,0 +1,38 @@
+[32mStarting Appwrite installation...[0m
+Running "docker compose up -d --remove-orphans --renew-anon-volumes"
+[32mAppwrite installed successfully[0m
+[1m[32mtask.install[0m[2m · [0m[31m78.5s[0m[2m · [0m[2mf5049c5b[0m
+
+  [36mlevel[0m [37minfo[0m
+
+[2m────────────────────────────────────────────────────────────[0m
+20
+found 0 vulnerabilities
+├── appwrite@30.1.0
+└── node-appwrite@33.1.0
+
+appwrite 2.8.2
+project otp
+key true
+ok   the function was built | ready [31m[[0mopen-runtimes[31m][97m Build packaging finished. [0m
+[90m[11:10:23] [31m[[0mopen-runtimes[31m][97m Build cache saved. (2658304 bytes) [0m
+[90m[11:10:23] [31m[[0mopen-runtimes[31m][32m Build finished. [0m
+[90m[11:10:24] [90m[[0mappwrite[90m][32m Deployment finished. [0m
+
+FAIL a new person signs in | {"http":500,"status":400,"err":"Param \"tokenId\" is not optional."}
+FAIL the phone is marked verified
+FAIL the same person comes back to the same account, Arabic digits
+ok   a wrong code is refused | {"error":"wrong_code","http":401}
+ok   a used code is refused
+ok   an invented request is refused
+ok   a passed limit is reported | {"error":"cooldown","http":400}
+ok   a bad number is reported | {"error":"invalid_phone","http":400}
+ok   an empty request signs nobody in | {"error":"wrong_code","http":401}
+FAIL somebody who signed up by SMS before gets the old account
+FAIL two people, two accounts | 1
+FAIL no exception | AppwriteException: Missing required parameter: "tokenId"
+    at Account.createSession (file:///home/runner/t/node_modules/appwrite/dist/esm/services/account.js:3266:19)
+    at file:///home/runner/t/test.mjs:78:23
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+6 failed
+exit 1

@@ -1,0 +1,8 @@
+[32mStarting Appwrite installation...[0m
+Running "docker compose up -d --remove-orphans --renew-anon-volumes"
+[32mAppwrite installed successfully[0m
+[1m[32mtask.install[0m[2m · [0m[31m78.5s[0m[2m · [0m[2mf5049c5b[0m
+
+  [36mlevel[0m [37minfo[0m
+
+[2m────────────────────────────────────────────────────────────[0m
