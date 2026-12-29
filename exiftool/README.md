@@ -12,6 +12,15 @@ exiftool -config whatsapp.config -@ whatsapp-dates.args -common_args "WhatsApp I
 
 Photos get `DateTimeOriginal` and `CreateDate`, videos their QuickTime dates (in universal time, worked out from the computer's time zone), voice notes and documents the date of the file. A file that already has its own date is left alone. Originals stay next to the changed photos and videos as `NAME_original`; `exiftool -restore_original -r FOLDER` puts them back.
 
+Nothing changes inside a voice note or a document, only the date of the file, and ExifTool keeps no copy for that. If the old file dates matter to you, save them first. In Bash, Zsh or the Windows Command Prompt:
+
+```sh
+exiftool -csv -r -ext "*" -FileModifyDate "WhatsApp Images" > dates-before.csv
+
+# and back
+exiftool -csv=dates-before.csv -r -ext "*" "WhatsApp Images"
+```
+
 | Name | From | What it holds |
 | --- | --- | --- |
 | `IMG-20261227-WA0012.jpg` | Android | The day. The time becomes noon plus one second per number, so the order of the day stays |

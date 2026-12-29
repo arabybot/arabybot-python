@@ -1,8 +1,10 @@
 # Writes the date back into everything in FOLDER that was saved from WhatsApp.
 # exiftool -config whatsapp.config -@ whatsapp-dates.args -common_args FOLDER
 #
-# A file that still has its own date is left alone. ExifTool keeps each original as
-# NAME_original; "exiftool -restore_original -r FOLDER" puts them back.
+# A file that still has its own date is left alone. ExifTool keeps the original of each photo
+# and video as NAME_original; "exiftool -restore_original -r FOLDER" puts them back.
+# Of voice notes and documents only the file's date changes, and no copy is kept: README says
+# how to save the old dates first.
 #
 # 1. Photos: the date goes into the picture itself
 -charset
