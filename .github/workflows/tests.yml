@@ -16,7 +16,7 @@ jobs:
           set +e; mkdir -p ../out ../mods; corepack enable
           for m in ab ah; do cp -r $m ../w-$m; cd ../w-$m; git init -q .; yarn install >/dev/null 2>&1; yarn package > /dev/null 2>&1; cp -r pkg/* ../mods/; cd $GITHUB_WORKSPACE; done
           sed -i 's#https://app.arabybot.com/api/v1/messages/#http://127.0.0.1:9777/api/v1/messages/#' ../mods/arabybot-whatsapp/main.js; grep -c 127.0.0.1:9777 ../mods/arabybot-whatsapp/main.js > ../out/sum.txt
-          ls -R ../mods >> ../out/sum.txt
+          for m in ../mods/*; do touch $m/yarn.lock; done; chmod -R 777 ../mods
           (cd real && node fake.mjs &) 
           docker run -d --name companion --network host -v $PWD/../mods:/app/module-local-dev ghcr.io/bitfocus/companion/companion:latest >> ../out/sum.txt 2>&1
           docker image ls >> ../out/sum.txt
