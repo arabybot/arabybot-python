@@ -48,6 +48,7 @@ try {
   assert.equal(sql("SELECT value FROM oc_setting WHERE `key`='module_arabybot_whatsapp_owners'"), '201005550001, 966550000002'); assert.ok(!(await page.content()).includes('abk_for_the_trial')); ok('saved; the key is never written back into the page');
   await go(route); await wait('Nile Linen'); assert.equal(await page.inputValue('#key'), ''); assert.equal(await page.isChecked('#on-owner'), true); assert.equal(await page.inputValue('#owners'), '201005550001, 966550000002');
   if (shots) { await page.locator('[data-kind=order] summary').first().click(); await shot('settings', true); }
+  assert.equal(await page.getByText('object Object').count(), 0);
   await page.locator('[data-kind=order] summary').last().click(); await page.fill('#to-order', '+20 100 555 0001'); await page.locator('[data-kind=order] details').last().locator('button').click(); await page.locator('[data-kind=order] .say').filter({ hasText: 'Sent on WhatsApp' }).waitFor();
   assert.deepEqual(calls().pop().variables.slice(0, 2), ['Sara Ali', '1048']); assert.match(calls().pop().reference, /^test-/); ok('a test message');
 
@@ -56,7 +57,7 @@ try {
   const buy = async (phone) => {
     n++; page = await (await browser.newContext({ viewport: { width: 1280, height: 900 } })).newPage();
     await page.goto(U + 'index.php?route=product/product&product_id=40'); await page.click('#button-cart'); await page.locator('.alert-success').first().waitFor({ timeout: 15000 });
-    await page.goto(U + 'index.php?route=checkout/checkout');
+    await page.goto(U + 'index.php?route=checkout/checkout'); await page.waitForTimeout(1200);
     if (four) {
       await page.check('#input-guest'); await page.fill('#input-firstname', 'منى'); await page.fill('#input-lastname', 'O\'Hara & Co'); await page.fill('#input-email', `g${n}@example.com`); await page.fill('#input-telephone', phone);
       await page.fill('#input-shipping-address-1', '12 Tahrir St'); await page.fill('#input-shipping-city', 'Cairo'); await page.fill('#input-shipping-postcode', '11511'); await page.selectOption('#input-shipping-country', '63');
@@ -66,11 +67,11 @@ try {
       await page.click('#button-payment-methods'); await page.locator('#modal-payment input[type=radio]').first().check(); await page.click('#button-payment-method'); await page.waitForTimeout(1200);
       await page.locator('#input-checkout-agree').check({ timeout: 1500 }).catch(() => {});
     } else {
-      await page.check('[name=account][value=guest]'); await page.click('#button-account'); await page.waitForSelector('#input-payment-firstname');
+      await page.check('[name=account][value=guest]'); await page.click('#button-account'); await page.waitForSelector('#input-payment-firstname'); await page.waitForTimeout(700);
       await page.fill('#input-payment-firstname', 'منى'); await page.fill('#input-payment-lastname', 'O\'Hara & Co'); await page.fill('#input-payment-email', `g${n}@example.com`); await page.fill('#input-payment-telephone', phone);
       await page.fill('#input-payment-address-1', '12 Tahrir St'); await page.fill('#input-payment-city', 'Cairo'); await page.fill('#input-payment-postcode', '11511'); await page.selectOption('#input-payment-country', '63');
       await page.waitForFunction(() => document.querySelectorAll('#input-payment-zone option').length > 5); await page.locator('#input-payment-zone').selectOption({ index: 3 }); await page.waitForTimeout(400);
-      await page.click('#button-guest'); await page.click('#button-shipping-method', { timeout: 15000 }); await page.locator('#collapse-payment-method [name=agree]').check({ timeout: 15000 }); await page.click('#button-payment-method');
+      await page.click('#button-guest'); await page.locator('#button-shipping-method').waitFor(); await page.waitForTimeout(700); await page.click('#button-shipping-method'); await page.locator('#collapse-payment-method [name=agree]').waitFor(); await page.waitForTimeout(700); await page.locator('#collapse-payment-method [name=agree]').check(); await page.click('#button-payment-method');
     }
     const before = Date.now(); await page.click('#button-confirm', { timeout: 15000 }); await page.waitForURL(/checkout\/success/, { timeout: 25000 }); const took = Date.now() - before;
     return [Number(sql('SELECT MAX(order_id) FROM oc_order WHERE order_status_id > 0')), took];
@@ -85,7 +86,7 @@ try {
   // The owner moves the order on
   const move = async (order, status, comment, tell) => {
     page = await owner.newPage(); watch(page); await go(`sale/order${four ? '.' : '/'}info`, '&order_id=' + order); if (!four) await page.locator('a[href="#tab-history"]').click();
-    await page.selectOption('#input-order-status', String(status)); await page.setChecked('#input-notify', tell); await page.fill('#input-comment', comment); const rows = sql(`SELECT COUNT(*) FROM oc_order_history WHERE order_id=${order}`);
+    const f = four ? '#form-history ' : '#tab-history '; await page.selectOption(f + '#input-order-status', String(status)); await page.setChecked(f + '#input-notify', tell); await page.fill(f + '#input-comment', comment); const rows = sql(`SELECT COUNT(*) FROM oc_order_history WHERE order_id=${order}`);
     await page.click('#button-history'); await until('a new line in the history', () => sql(`SELECT COUNT(*) FROM oc_order_history WHERE order_id=${order}`) !== rows); await page.waitForTimeout(800);
   };
   from = calls().length; await move(id, 2, '', false); assert.equal(calls().length, from); ok('"Notify Customer" not ticked: nothing goes out');

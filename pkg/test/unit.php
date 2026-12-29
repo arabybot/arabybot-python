@@ -46,6 +46,11 @@ preg_match_all('/\bT\.([a-zA-Z]+)/', file_get_contents(__DIR__.'/../src/page.twi
 foreach (array_unique($m[1]) as $k) {
 	$same('text '.$k, isset($en[$k]), true);
 }
+foreach (array('ar', 'en', 'fr') as $l) {
+	$keys = array(); $depth = 0; $last = '';
+	foreach (token_get_all(file_get_contents(__DIR__.'/../src/text/'.$l.'.php')) as $t) { $depth += $t === '(' ? 1 : ($t === ')' ? -1 : 0); if ($depth === 1 && is_array($t) && $t[0] === T_CONSTANT_ENCAPSED_STRING) { $last = $t[1]; } elseif ($depth === 1 && is_array($t) && $t[0] === T_DOUBLE_ARROW) { $keys[] = $last; } }
+	$same("no word twice in $l", array_values(array_diff_assoc($keys, array_unique($keys))), array());
+}
 foreach (array('badKey', 'needsTemplate', 'needsSame', 'needsOwner', 'noRight') as $k) {
 	$same('error '.$k, isset($en[$k]), true);
 }

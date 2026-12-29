@@ -14,7 +14,7 @@ return array(
 		'note' => array('New status with your note', 'To the customer, when you write a comment with the status, such as a tracking number'),
 		'owner' => array('New order, to you', 'To the store\'s own WhatsApp numbers'),
 	),
-	'template' => 'Template', 'none' => 'No template', 'pending' => 'waits for Meta', 'places' => 'What goes in each place', 'ready' => 'Ready text', 'readyHelp' => 'In ArabyBot make a template with this name and the category Utility, then paste the text:', 'copy' => 'Copy', 'copied' => 'Copied',
+	'template' => 'Template', 'none' => 'No template', 'pending' => 'waits for Meta', 'places' => 'What goes in each place', 'readyTitle' => 'Ready text', 'readyHelp' => 'In ArabyBot make a template with this name and the category Utility, then paste the text:', 'copy' => 'Copy', 'copied' => 'Copied',
 	'samplesHelp' => 'Samples for Meta:', 'notify' => 'Only when "Notify Customer" is ticked in the order', 'only' => 'Only these statuses', 'onlyHelp' => 'Nothing ticked: every status.', 'onlyFor' => 'For the two status messages',
 	'owners' => 'Your numbers', 'ownersHelp' => 'With the country code, up to five, with commas between them.',
 	'test' => 'Send a test', 'testTo' => 'Your number with the country code', 'testHelp' => 'A real WhatsApp message with sample values, at Meta\'s usual price. Save first.', 'testMissing' => 'Save a template for this message first, and write a number with its country code.', 'send' => 'Send', 'sent' => 'Sent on WhatsApp', 'notSent' => 'Not sent:',

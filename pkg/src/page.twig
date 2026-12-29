@@ -88,9 +88,9 @@
       r.selects[l.code] = select('t-' + kind + '-' + l.code, [['', T.none]].concat(r.chosen[l.code] ? [[r.chosen[l.code], r.chosen[l.code].replace('|', ' · ')]] : []), r.chosen[l.code], function () { r.chosen[l.code] = this.value; places(kind); });
     });
     var codes = []; D.languages.forEach(function (l) { if (codes.indexOf(two(l.code)) < 0) { codes.push(two(l.code)); } });
-    var ready = el('details', {}, [el('summary', {}, T.ready), el('p', { className: 'soft' }, [T.readyHelp + ' ', el('code', { dir: 'ltr' }, D.ready.en[kind][0])])].concat(codes.map(function (c) {
+    var ready = el('details', {}, [el('summary', {}, T.readyTitle), el('p', { className: 'soft' }, [T.readyHelp + ' ', el('code', { dir: 'ltr' }, D.ready.en[kind][0])])].concat(codes.map(function (c) {
       var text = D.ready[c][kind][1], copy = el('button', { type: 'button', on: { click: function () { navigator.clipboard.writeText(text).then(function () { copy.textContent = T.copied; setTimeout(function () { copy.textContent = T.copy; }, 1500); }); } } }, T.copy);
-      return el('div', {}, [el('pre', { dir: c === 'ar' ? 'rtl' : 'ltr' }, text), el('div', { className: 'row1' }, [copy, el('span', { className: 'soft' }, T.samplesHelp + ' ' + D.defaults[kind].map(function (f, i) { return '{{ '{{' }}' + (i + 1) + '}} ' + D.samples[c][f]; }).join(' | '))])]);
+      return el('div', {}, [el('pre', { dir: c === 'ar' ? 'rtl' : 'ltr' }, text), el('div', { className: 'row1' }, [copy, el('span', { className: 'soft' }, [T.samplesHelp + ' ', el('bdi', { dir: c === 'ar' ? 'rtl' : 'ltr' }, D.defaults[kind].map(function (f, i) { return '{{ '{{' }}' + (i + 1) + '}} ' + D.samples[c][f]; }).join(' | '))])])]);
     })));
     var to = el('input', { type: 'text', id: 'to-' + kind, dir: 'ltr', inputMode: 'tel', placeholder: '201001234567', 'aria-label': T.testTo }), lang = select('l-' + kind, D.languages.map(function (l) { return [l.code, l.name]; }), (D.languages[0] || {}).code), out = el('div');
     var go = el('button', { type: 'button', on: { click: function () { go.disabled = true; ask('test', { kind: kind, to: to.value, code: lang.value }).then(function (a) { go.disabled = false; say(out, a.sent ? T.sent : a.reason === 'testMissing' ? T.testMissing : T.notSent + ' ' + a.error, !a.sent); }); } } }, T.send);

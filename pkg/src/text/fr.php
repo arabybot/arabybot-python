@@ -14,7 +14,7 @@ return array(
 		'note' => array('Nouvel état avec votre note', 'Au client, quand vous écrivez un commentaire avec l\'état, comme un numéro de suivi'),
 		'owner' => array('Nouvelle commande, pour vous', 'Aux numéros WhatsApp de la boutique'),
 	),
-	'template' => 'Modèle', 'none' => 'Aucun modèle', 'pending' => 'en attente chez Meta', 'places' => 'Ce qui va dans chaque case', 'ready' => 'Texte prêt', 'readyHelp' => 'Dans ArabyBot, créez un modèle avec ce nom et la catégorie « Utilitaire », puis collez le texte :', 'copy' => 'Copier', 'copied' => 'Copié',
+	'template' => 'Modèle', 'none' => 'Aucun modèle', 'pending' => 'en attente chez Meta', 'places' => 'Ce qui va dans chaque case', 'readyTitle' => 'Texte prêt', 'readyHelp' => 'Dans ArabyBot, créez un modèle avec ce nom et la catégorie « Utilitaire », puis collez le texte :', 'copy' => 'Copier', 'copied' => 'Copié',
 	'samplesHelp' => 'Exemples pour Meta :', 'notify' => 'Seulement si « Notify Customer » est coché dans la commande', 'only' => 'Seulement ces états', 'onlyHelp' => 'Rien de coché : tous les états.', 'onlyFor' => 'Pour les deux messages d\'état',
 	'owners' => 'Vos numéros', 'ownersHelp' => 'Avec l\'indicatif du pays, cinq au plus, séparés par des virgules.',
 	'test' => 'Envoyer un essai', 'testTo' => 'Votre numéro avec l\'indicatif', 'testHelp' => 'Un vrai message WhatsApp avec des valeurs d\'exemple, au prix habituel de Meta. Enregistrez d\'abord.', 'testMissing' => 'Enregistrez d\'abord un modèle pour ce message et écrivez un numéro avec son indicatif.', 'send' => 'Envoyer', 'sent' => 'Envoyé sur WhatsApp', 'notSent' => 'Non envoyé :',

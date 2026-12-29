@@ -4,5 +4,5 @@ npm install --ignore-scripts > /dev/null 2>&1; npx playwright-core install --wit
 export CHROME=$(find ~/.cache/ms-playwright -name 'chrome-headless-shell' -type f | head -1) SHOTS=$R
 bash build.sh > /dev/null; php test/unit.php
 while read v; do echo "== $v"; timeout 400 bash test/store.sh $v 2>&1 | tail -40; done < ../versions
-for p in 7.4 8.0 8.4 8.5; do find dist -name "*.php" -print0 | xargs -0 docker run --rm -v "$PWD":/w -w /w php:$p-cli sh -c 'for f in "$@"; do php -l $f; done' x | grep -v "^No syntax" | sed "s/^/php $p: /"; done
+for p in 7.4 8.0 8.4 8.5; do docker pull -q php:$p-cli > /dev/null; find dist -name "*.php" -print0 | xargs -0 docker run --rm -v "$PWD":/w -w /w php:$p-cli sh -c 'for f in "$@"; do php -l $f; done' x | grep -v "^No syntax" | sed "s/^/php $p: /"; done
 echo done
