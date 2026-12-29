@@ -31,7 +31,7 @@ up, and the shape of the answers is the real one.
 - Reference: [the client](reference/client.md), [error codes](reference/codes.md), [webhook functions](reference/webhooks.md).
 - [Troubleshooting](troubleshooting.md).
 
-The API itself, for other languages and tools: [ArabyBot for developers](https://arabybot.com/developers?lang=en).
+The API itself, for other languages and tools: [ArabyBot for developers](https://arabybot.com/developers?lang=en). Login codes have their own guide: [WhatsApp OTP API](https://arabybot.com/guides/whatsapp-otp-api?lang=en).
 
 Made by [ArabyBot](https://arabybot.com/?lang=en), a business messaging platform from Cairo. MIT licence.
 

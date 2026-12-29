@@ -125,3 +125,11 @@ numbers of its choice.
 
 With `otp_secret`, the client signs each request. Then turn on *Sign requests* on the page of your OTP app, and requests without a signature are
 refused, even if somebody finds the public key.
+
+## The same in other languages
+
+The calls of this page are plain HTTPS requests, so any language can make them. The
+[WhatsApp OTP API](https://arabybot.com/guides/whatsapp-otp-api?lang=en) guide has every field, limit and refusal, with PHP, Node.js and
+Python side by side. Whole logins, with their pages, are ready for [Laravel](https://arabybot.com/integrations/laravel?lang=en),
+[Supabase](https://arabybot.com/integrations/supabase?lang=en), [Better Auth](https://arabybot.com/integrations/better-auth?lang=en) and
+[Firebase](https://arabybot.com/integrations/firebase?lang=en).
