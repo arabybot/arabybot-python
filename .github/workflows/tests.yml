@@ -1,0 +1,36 @@
+name: Appwrite sign-in
+on:
+  push:
+    branches: [infra-aw4]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with: {node-version: 24}
+      - run: |
+          set +e; O=$GITHUB_WORKSPACE/../out; mkdir -p $O; O=$(realpath $O); S=$O/sum.txt; : > $S; R=$GITHUB_WORKSPACE
+          (node $R/api.mjs > $O/api.log 2>&1 &) ; sleep 1
+          mkdir -p ~/aw && cd ~/aw
+          docker run --rm --entrypoint=install appwrite/appwrite:2.8.2 --help > $O/help.txt 2>&1
+          timeout 600 docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD/appwrite:/usr/src/code/appwrite:rw" --entrypoint=install appwrite/appwrite:2.8.2 --http-port=80 --https-port=443 --interactive=N --no-start=false > $O/install.log 2>&1
+          tail -8 $O/install.log >> $S
+          grep -nE "DOMAIN|EXECUTOR|OPTIONS_F|FUNCTIONS_(RUN|NET)" appwrite/.env | sed "s/SECRET=.*/SECRET=x/" >> $S
+          sed -i 's/^_APP_DOMAIN=.*/_APP_DOMAIN="172.17.0.1"/' appwrite/.env; (cd appwrite && docker compose up -d 2>&1 | tail -2) >> $O/install.log
+          for i in $(seq 1 60); do curl -s http://172.17.0.1/v1/health/version | grep -q version && break; sleep 3; done
+          docker ps --format '{{.Names}} {{.Status}}' > $O/ps.txt; wc -l < $O/ps.txt >> $S
+          mkdir -p ~/t && cd ~/t && cp $R/test.mjs . && cp -r $R/fn fn && sed -i 's#https://app.arabybot.com#http://172.17.0.1:9999#' fn/src/main.js && mv fn/src/main.js fn/src/app.js && cp $R/wrap.js fn/src/main.js
+          tar -C fn -czf fn.tar.gz . && npm init -y >/dev/null && npm i appwrite node-appwrite 2>&1 | tail -1 >> $S; npm ls appwrite node-appwrite | tail -3 >> $S
+          timeout 500 node test.mjs >> $S 2>&1; echo "exit $?" >> $S
+          docker logs $(docker ps --format "{{.Names}}" | grep -m1 -i executor) 2>&1 | tail -40 > $O/executor.log; docker logs appwrite 2>&1 | tail -60 > $O/appwrite.log
+          true
+      - name: Report
+        if: always()
+        run: |
+          cd ../out && echo "$GITHUB_SHA" > sha; git init -q -b infra-aw4-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-aw4-report
