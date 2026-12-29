@@ -1,0 +1,9 @@
+CREATE TABLE users (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  phone VARCHAR(15) NOT NULL UNIQUE
+);
+CREATE TABLE code_requests (
+  ip VARCHAR(45) NOT NULL,
+  asked_at INT UNSIGNED NOT NULL,
+  KEY (ip, asked_at)
+);

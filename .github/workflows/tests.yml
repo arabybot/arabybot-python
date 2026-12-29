@@ -1,0 +1,31 @@
+name: trial
+on: { push: { branches: [infra-php1] } }
+permissions: { contents: write }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: "7.4", coverage: none, extensions: "pdo_mysql, pdo_sqlite, curl" }
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: "8.2", coverage: none, extensions: "pdo_mysql, pdo_sqlite, curl" }
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: "8.5", coverage: none, extensions: "pdo_mysql, pdo_sqlite, curl" }
+      - run: |
+          mkdir -p /tmp/rep; exec > >(tee -a /tmp/rep/sum.txt) 2>&1
+          sudo systemctl start mysql; mysql --version
+          sed -i "s#https://app.arabybot.com/wa_otp_api/#http://127.0.0.1:9000/wa_otp_api/#" site/public_html/whatsapp-otp.php
+          sed -i "s/ab_otp_\.\.\./ab_otp_demo/; s/sk_otp_\.\.\./sk_otp_demo/; s/host=localhost/host=127.0.0.1/; s/'my_user', 'my_password'/'root', 'root'/" site/config.php
+          for v in 7.4 8.2 8.5; do
+            mysql -h127.0.0.1 -uroot -proot -e 'DROP DATABASE IF EXISTS my_site; CREATE DATABASE my_site' 2>/dev/null; mysql -h127.0.0.1 -uroot -proot my_site < site/tables.sql 2>/dev/null
+            rm -f /tmp/api.db /tmp/sent.log; php$v -d error_reporting=-1 -d display_errors=1 -S 127.0.0.1:9000 test/api.php >/tmp/api.log 2>&1 & A=$!
+            php$v -d error_reporting=-1 -d display_errors=1 -d error_log=/tmp/err.log -S 127.0.0.1:8080 -t site/public_html >/tmp/web.log 2>&1 & B=$!
+            sleep 2; echo "== $(php$v -v | head -1)"; php$v test/try.php http://127.0.0.1:8080; grep -iE "warning|deprecated|fatal|notice" /tmp/web.log /tmp/api.log | head -5; sort /tmp/err.log 2>/dev/null | cut -c1-160 | tail -2; rm -f /tmp/err.log; kill $A $B; sleep 1
+          done
+      - if: always()
+        run: |
+          cd /tmp/rep && echo "$GITHUB_SHA" > sha; git init -q -b infra-php1-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-php1-report
