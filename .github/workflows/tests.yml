@@ -19,7 +19,7 @@ jobs:
           for v in 18 24; do for i in $(seq 1 60); do curl -s -o /dev/null -w '%{http_code}' http://localhost:80$v/index.php | grep -q 200 && break; sleep 4; done; done; sleep 5
           for v in 18 24; do docker cp t.php d$v:/tmp/t.php; { echo; echo "===== $v"; timeout 300 docker exec -u www-data d$v php /tmp/t.php; h=$(docker exec d$v cat /tmp/hash); curl -s -o p.pdf -w "public link %{http_code} %{content_type} %{size_download}\n" "http://localhost:80$v/document.php?hashp=$h"; head -c 5 p.pdf; echo; } > out/t$v.txt 2>&1; done
           pip install -q playwright >> out/a.txt 2>&1
-          for v in 18 24; do docker cp c.pem d$v:/usr/local/share/ca-certificates/stand.crt; docker exec d$v update-ca-certificates > /dev/null 2>&1; docker cp ui.php d$v:/tmp/ui.php; { echo; echo "== the screens, $v"; timeout 240 python3 ui.py $v; } > out/u$v.txt 2>&1; done
+          for v in 18 24; do docker cp c.pem d$v:/usr/local/share/ca-certificates/stand.crt; docker exec d$v update-ca-certificates > /dev/null 2>&1; docker cp ui.php d$v:/tmp/ui.php; { echo; echo "== the screens, $v"; timeout 240 python3 ui.py $v; docker cp dbg.php d$v:/tmp/dbg.php; docker exec -u www-data d$v php /tmp/dbg.php; docker logs d$v 2>&1 | grep -iE 'PHP|error' | tail -5; } > out/u$v.txt 2>&1; done
           { echo; echo "== what the stand-in received"; docker logs stand; docker exec d24 sh -c 'tail -5 /var/log/apache2/error.log 2>/dev/null'; docker logs d24 2>&1 | grep -iE "PHP (Fatal|Warning)" | tail -5; } > out/s.txt 2>&1
           grep -v ": Pull\|: Down\|: Verif\|: Wait" out/a.txt > out/sum.txt; cat out/t18.txt out/u18.txt out/t24.txt out/u24.txt out/s.txt >> out/sum.txt
       - name: Report

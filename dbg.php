@@ -1,0 +1,7 @@
+<?php
+if (!defined('NOSESSION')) define('NOSESSION','1');
+$_SERVER['REQUEST_URI']='/'; $_SERVER['SCRIPT_NAME']='t.php'; require '/var/www/html/master.inc.php'; $P=MAIN_DB_PREFIX;
+foreach (array("SELECT name,value FROM {$P}const WHERE name LIKE 'MAIN_MODULE_ARABYBOT%'","SELECT * FROM {$P}rights_def WHERE id>79432000","SELECT u.rowid,u.login,u.admin,u.entity,r.fk_id FROM {$P}user u LEFT JOIN {$P}user_rights r ON r.fk_user=u.rowid AND r.fk_id>79432000","SELECT rowid,event,status,note,object_ref FROM {$P}arabybotwhatsapp_message") as $s) { echo substr($s,0,70),"\n"; $q=$db->query($s); while ($q&&($x=$db->fetch_object($q))) echo '  ',json_encode($x),"\n"; }
+require_once DOL_DOCUMENT_ROOT.'/user/class/user.class.php'; require_once DOL_DOCUMENT_ROOT.'/compta/facture/class/facture.class.php'; require_once DOL_DOCUMENT_ROOT.'/core/class/hookmanager.class.php';
+$user=new User($db); $user->fetch(1); if (method_exists($user,'loadRights')) $user->loadRights(); else $user->getrights(); var_dump($user->hasRight('arabybotwhatsapp','send'), getDolGlobalString('ARABYBOTWHATSAPP_API_KEY')!=='');
+$f=new Facture($db); $f->fetch(21); $h=new HookManager($db); $h->initHooks(array('invoicecard','globalcard')); $a=''; $p=array(); $r=$h->executeHooks('addMoreActionsButtons',$p,$f,$a); echo 'status ',$f->status,' hooks ',json_encode(array_map('array_keys',$h->hooks)),' result ',$r,' html ',strip_tags((string)ob_get_contents()),"\n";
