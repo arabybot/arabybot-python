@@ -26,7 +26,7 @@ jobs:
         shell: bash
         env: { CI: "Yes" }
         run: |
-          mkdir -p out; O=$PWD/out; W=$PWD
+          set +e; mkdir -p out; O=$PWD/out; W=$PWD
           sudo apt-get install -y -q wkhtmltopdf >/dev/null 2>&1; pip install -q frappe-bench ruff
           { ruff --version; ruff check --select E9,F whatsapp_saudi/overrides/arabybot.py whatsapp_saudi/overrides/test_arabybot.py; } > $O/ruff.txt 2>&1
           git clone -q --depth 1 https://github.com/frappe/semgrep-rules ../rules && pip install -q semgrep && semgrep scan --quiet --metrics=off --config ../rules/rules whatsapp_saudi/overrides/arabybot.py > $O/semgrep.txt 2>&1
@@ -47,7 +47,7 @@ jobs:
       - name: Report
         if: always()
         run: |
-          cd out; for f in ruff semgrep install t1 t2 migrate; do echo "== $f"; sed -E 's/\x1b\[[0-9;]*m//g' $f.txt | tail -60; done > sum.txt; tail -40 init.txt >> sum.txt
+          set +e; mkdir -p out; cd out; for f in ruff semgrep install t1 t2 migrate; do echo "== $f"; sed -E 's/\x1b\[[0-9;]*m//g' $f.txt | tail -60; done > sum.txt; tail -40 init.txt >> sum.txt
           echo "$GITHUB_SHA" > sha; git init -q -b infra-erpgulf-report && git add -A
           git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-erpgulf-report
