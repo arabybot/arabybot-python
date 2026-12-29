@@ -1,0 +1,83 @@
+│ └── typedoc@0.28.20 deduped
+└── typedoc@0.28.20
+
+[96m[info][0m Loaded plugin typedoc-plugin-htaccess
+[96m[info][0m html generated at /home/runner/work/arabybot-python/arabybot-python/docs
+# BEGIN typedoc-plugin-htaccess
+DirectoryIndex index.html
+Options -Indexes
+AddDefaultCharset UTF-8
+ErrorDocument 404 /docs/404.html
+
+# Pages that moved
+Redirect 301 /docs/functions/oldFind.html /docs/functions/findOrder.html
+Redirect 301 "/docs/my page.html" /docs/index.html#md
+Redirect 301 /docs/classes/a$b.html https://example.org/x
+
+<IfModule mod_headers.c>
+    # Always ask for the newest page. The answer is short when nothing changed.
+    <FilesMatch "\.(html|svg|json|xml)$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+    <FilesMatch "\.(css|js)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+# Your own lines
+Header set X-Own "yes"
+# END typedoc-plugin-htaccess
+Server version: Apache/2.4.66 (Ubuntu)
+Syntax OK
+style: assets/style.css?cache=1798531440479
+== plain Apache
+/docs/ -> 200  | Content-Encoding: gzip;X-Own: yes;Cache-Control: no-cache;Content-Type: text/html; charset=UTF-8; | <title>Shop &amp; Co
+/docs/index.html -> 200  | Content-Encoding: gzip;X-Own: yes;Cache-Control: no-cache;Content-Type: text/html; charset=UTF-8; | <title>Shop &amp; Co
+/docs/assets/style.css?cache=1798531440479 -> 200  | Content-Encoding: gzip;X-Own: yes;Cache-Control: public, max-age=31536000, immutable;Content-Type: text/css; | 
+/docs/assets/icons.svg -> 200  | Content-Encoding: gzip;X-Own: yes;Cache-Control: no-cache;Content-Type: image/svg+xml; | 
+/docs/functions/ -> 403  | Content-Type: text/html; charset=iso-8859-1; | <title>403 Forbidden
+/docs/functions/findOrder.html -> 200  | Content-Encoding: gzip;X-Own: yes;Cache-Control: no-cache;Content-Type: text/html; charset=UTF-8; | <title>findOrder | Shop &amp; Co
+/docs/functions/oldFind.html -> 301 http://localhost/docs/functions/findOrder.html | Content-Type: text/html; charset=iso-8859-1; | <title>301 Moved Permanently
+/docs/my%20page.html -> 301 http://localhost/docs/index.html#md | Content-Type: text/html; charset=iso-8859-1; | <title>301 Moved Permanently
+/docs/classes/a$b.html -> 301 https://example.org/x | Content-Type: text/html; charset=iso-8859-1; | <title>301 Moved Permanently
+/docs/nothing.html -> 404  | X-Own: yes;Cache-Control: no-cache;Content-Type: text/html; charset=UTF-8; | <title>Page not found | Shop &amp; Co
+/docs/a/b/c -> 404  | X-Own: yes;Cache-Control: no-cache;Content-Type: text/html; charset=UTF-8; | <title>Page not found | Shop &amp; Co
+== WordPress and https rules in the folder above
+RewriteEngine On
+RewriteCond %{HTTP:X-Old} yes
+RewriteRule ^(.*)$ https://localhost/$1 [R=301,L]
+RewriteBase /
+RewriteRule ^index\.php$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.php [L]
+/docs/ -> 200  | Content-Encoding: gzip;X-Own: yes;Cache-Control: no-cache;Content-Type: text/html; charset=UTF-8; | <title>Shop &amp; Co
+/docs/index.html -> 200  | Content-Encoding: gzip;X-Own: yes;Cache-Control: no-cache;Content-Type: text/html; charset=UTF-8; | <title>Shop &amp; Co
+/docs/assets/style.css?cache=1798531440479 -> 200  | Content-Encoding: gzip;X-Own: yes;Cache-Control: public, max-age=31536000, immutable;Content-Type: text/css; | 
+/docs/assets/icons.svg -> 200  | Content-Encoding: gzip;X-Own: yes;Cache-Control: no-cache;Content-Type: image/svg+xml; | 
+/docs/functions/ -> 403  | Content-Type: text/html; charset=iso-8859-1; | <title>403 Forbidden
+/docs/functions/findOrder.html -> 200  | Content-Encoding: gzip;X-Own: yes;Cache-Control: no-cache;Content-Type: text/html; charset=UTF-8; | <title>findOrder | Shop &amp; Co
+/docs/functions/oldFind.html -> 301 http://localhost/docs/functions/findOrder.html | Content-Type: text/html; charset=iso-8859-1; | <title>301 Moved Permanently
+/docs/my%20page.html -> 301 http://localhost/docs/index.html#md | Content-Type: text/html; charset=iso-8859-1; | <title>301 Moved Permanently
+/docs/classes/a$b.html -> 301 https://example.org/x | Content-Type: text/html; charset=iso-8859-1; | <title>301 Moved Permanently
+/docs/nothing.html -> 200  |  | <title>WordPress
+/docs/a/b/c -> 200  |  | <title>WordPress
+https rule above still works: 301 https://localhost/docs/index.html
+== second build keeps one block
+1
+13:    Header set X-Robots-Tag "noindex"
+28:Header set X-Own "yes"
+== no address
+[96m[info][0m Loaded plugin typedoc-plugin-htaccess
+[93m[warning][0m typedoc-plugin-htaccess: set hostedBaseUrl or htaccessBase, without it there is no page for wrong addresses and no redirect
+[96m[info][0m html generated at /home/runner/work/arabybot-python/arabybot-python/docs2
+[93m[warning][0m Found 0 errors and 1 warnings
+assets functions hierarchy.html index.html AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 10.1.0.50. Set the 'ServerName' directive globally to suppress this message
+[Tue Dec 29 08:04:02.221848 2026] [mpm_event:notice] [pid 2275:tid 2275] AH00489: Apache/2.4.66 (Ubuntu) configured -- resuming normal operations
+[Tue Dec 29 08:04:02.221920 2026] [core:notice] [pid 2275:tid 2275] AH00094: Command line: '/usr/sbin/apache2 -D FOREGROUND'
+[Tue Dec 29 08:04:04.297941 2026] [autoindex:error] [pid 2279:tid 2293] [client ::1:34904] AH01276: Cannot serve directory /var/www/html/docs/functions/: No matching DirectoryIndex (index.html) found,
+[Tue Dec 29 08:04:04.680804 2026] [autoindex:error] [pid 2279:tid 2330] [client ::1:34980] AH01276: Cannot serve directory /var/www/html/docs/functions/: No matching DirectoryIndex (index.html) found,
