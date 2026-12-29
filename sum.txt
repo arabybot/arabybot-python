@@ -1,0 +1,93 @@
+docker.io/library/redis:7-alpine
+ghcr.io/nodebb/nodebb:latest
+found 0 vulnerabilities
+Chrome Headless Shell 161.0.8219.4 (playwright chromium-headless-shell v1260) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1260
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+e8950dd922a9273a5c6ba0dd78c8ccb90df7342dad3d492e74044e9595a444a7
+2026-12-29T06:14:08.984Z [4567/135] - [32minfo[39m: Activating plugin `nodebb-plugin-fix-arabic-text`
+2026-12-29T06:14:16.363Z [4567/1] - [32minfo[39m: NodeBB v4.17.4 Copyright (C) 2013-2026 NodeBB Inc.
+2026-12-29T06:14:16.364Z [4567/1] - [32minfo[39m: Initializing NodeBB v4.17.4 http://localhost:4567
+  * nodebb-plugin-emoji-android
+2026-12-29T06:14:17.671Z [4567/1] - [31merror[39m: [plugins] Error executing 'static:app.load' in plugin 'nodebb-plugin-web-push'
+    at assertVapidConfiguration (/usr/src/app/node_modules/nodebb-plugin-web-push/library.js:106:10)
+    at async plugin.init [as method] (/usr/src/app/node_modules/nodebb-plugin-web-push/library.js:69:2)
+2026-12-29T06:14:17.728Z [4567/1] - [32minfo[39m: 🎉 NodeBB Ready
+======
+user mona 200 2
+user sara 200 3
+TEMPLATE "Forum update: {{1}}\nDetails: {{2}}\nSent by your forum."
+no key: Running NodeBB v4.17.4 Upgrade to v4.17.4 / Running NodeBB v4.17.4 Upgrade to v4.17.4 / Error Write the send key first. / Looks like your connection to NodeBB was lost, please wait while we try to reconnect.
+wrong key: Error ArabyBot does not know this send key. Create one in ArabyBot under Developer tools. It starts with abk_. (HTTP 401)
+unknown user: Error There is no user called nobody.
+no country: Error The number of admin has no country code. Write it like +201001234567.
+saved: Success Saved
+test: Success Sent. It should arrive in a moment.
+PASS test message 
+PASS key is not in the page 
+PASS people kept 
+PASS others cannot save 
+PASS others cannot send 
+PASS others cannot search 
+PASS others cannot open 
+PASS page is translated 
+topic 2 2/winter-meeting-in-cairo
+reply 200 undefined
+QUEUE [{"url":"/messages/template","ok":true,"to":"201001234567","template":"nodebb_notification","variables":["NodeBB: Post awaiting review","I will come, with two friends. tea \"cake\" & more http://localhost:4567/post-queue/reply-1798524875770"],"reference":"nodebb-1e8a68d8ae4ba97a9e260082a70f17f3b19e8147"}]
+PASS queued post reaches admin as plain text 
+PASS template name 
+queue off 200
+reply 2 200 {"code":"ok","message":"OK"}
+flag 200 {"code":"ok","message":"OK"}
+MESSAGES
+{"url":"/messages/template","ok":true,"to":"201001234567","template":"nodebb_notification","variables":["NodeBB: Post awaiting review","I will come, with two friends. tea \"cake\" & more http://localhost:4567/post-queue/reply-1798524875770"],"reference":"nodebb-1e8a68d8ae4ba97a9e260082a70f17f3b19e8147"}
+{"url":"/messages/template","ok":true,"to":"201001234567","template":"nodebb_notification","variables":["NodeBB: mona posted a reply in Winter meeting in Cairo","Is [[global:home]] open, at 5? <b>bold</b> & 1 ❤️ See you, Mona http://localhost:4567/post/3"],"reference":"nodebb-0db86121db809db7da6c24449f07f86d2bd9d766"}
+{"url":"/messages/template","ok":true,"to":"201001234567","template":"nodebb_notification","variables":["NodeBB: sara flagged a post in Winter meeting in Cairo","Is [[global:home]] open, at 5? <b>bold</b> & 1 ❤️ See you, Mona http://localhost:4567/flags/1"],"reference":"nodebb-b05b5061a4529ea764cc7f4dc41341ac865e7665"}
+PASS reply reaches admin 
+PASS flag reaches admin 
+PASS no line breaks or tags 
+PASS mona gets nothing (no rights, only staff events) 
+lang 200
+ARABIC {"url":"/messages/template","ok":true,"to":"201001234567","template":"nodebb_notification","variables":["NodeBB: sara a répondu dans Winter meeting in Cairo","مرحبا بالجميع، سأحضر أيضًا http://localhost:4567/post/4"],"reference":"nodebb-a934436b57c13251fbb1f1e857c034fab088791b"}
+PASS in the reader's language 
+PASS post 1 repaired 
+PASS title 1 repaired 
+PASS code kept 1 
+PASS post 2 repaired 
+PASS title 2 repaired 
+PASS code kept 2 
+PASS post 3 repaired 
+PASS title 3 repaired 
+PASS code kept 3 
+PASS list repaired 
+COUNTS Garbled posts: 3 / 7 Garbled titles: 3 / 5
+PASS found 3 posts 
+PASS found 3 titles 
+off: Running NodeBB v4.17.4 Upgrade to v4.17.4 / Running NodeBB v4.17.4 Upgrade to v4.17.4 / Success Saved / Looks like your connection to NodeBB was lost, please wait while we try to reconnect.
+PASS off shows it as stored 
+dir  ar ترسل إشعارات المنتدى إلى واتساب الأشخاص الذين تختارهم، من رقم نشاطك.
+phone overflow 0
+ALL PASS
+======
++ npm install --no-save /p/nodebb-plugin-arabybot-1.0.0.tgz /p/nodebb-plugin-fix-arabic-text-1.0.0.tgz
++ node -e 'const f=require("fs"),c=JSON.parse(f.readFileSync("config.json"));c.arabybot={api:"http://127.0.0.1:9000/"};f.writeFileSync("config.json",JSON.stringify(c))'
++ ./nodebb activate nodebb-plugin-arabybot
+2026-12-29T06:14:08.036Z [4567/120] - [32minfo[39m: Activating plugin `nodebb-plugin-arabybot`
++ ./nodebb activate nodebb-plugin-fix-arabic-text
+2026-12-29T06:14:08.984Z [4567/135] - [32minfo[39m: Activating plugin `nodebb-plugin-fix-arabic-text`
+2026-12-29T06:14:17.660Z [4567/1] - [33mwarn[39m: [plugins/load] The following plugins may not be compatible with your version of NodeBB. This may cause unintended behaviour or crashing. In the event of an unresponsive NodeBB caused by this plugin, run `./nodebb reset -p PLUGINNAME` to disable it.
+2026-12-29T06:14:17.669Z [4567/1] - [33mwarn[39m: [plugins/web-push] VAPID key pair not found or invalid, regenerating.
+2026-12-29T06:14:17.671Z [4567/1] - [31merror[39m: [plugins] Error executing 'static:app.load' in plugin 'nodebb-plugin-web-push'
+Error: Vapid subject is not an https: or mailto: URL. http://localhost:4567
+2026-12-29T06:14:17.729Z [4567/1] - [33mwarn[39m: [startup] 'trust_proxy' is not configured, so Express proxy trust is disabled by default. Set 'trust_proxy' in config.json only when NodeBB is behind a reverse proxy that strips or overwrites X-Forwarded-For from untrusted clients.
+2026-12-29T06:14:20.567Z [4567/1] - [31merror[39m: [user.create] Validation email failed to send
+[emailer.send] Error: [[error:sendmail-not-found]]
+2026-12-29T06:14:20.925Z [4567/1] - [31merror[39m: [user.create] Validation email failed to send
+[emailer.send] Error: [[error:sendmail-not-found]]
+ab-ar.png
+ab-empty.png
+ab-full.png
+ab-phone.png
+ah-admin.png
+ah-list.png
+ah-topic.png
+sum.txt
