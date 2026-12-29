@@ -1,0 +1,40 @@
+.........................................F....                           [100%]
+=================================== FAILURES ===================================
+_____________________________ test_snakemake_fails _____________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_snakemake_fails0')
+api = <http.server.ThreadingHTTPServer object at 0x7ff56a1bb650>
+
+    def test_snakemake_fails(tmp_path, api):
+        fields = ("--logger-arabybot-variables", "result", "jobs", "failed", "error")
+        run = snakemake(tmp_path, api, *ARGS, "--keep-going", *fields, second="exit 3")
+        assert run.returncode == 1
+        assert len(api.seen) == 2
+        result, jobs, failed, error = api.seen[0]["body"]["variables"]
+>       assert (result, jobs, failed) == ("failed", "1 of 3", "maybe")
+E       AssertionError: assert ('failed', '1...ybe (2 jobs)') == ('failed', '1 of 3', 'maybe')
+E         
+E         At index 2 diff: 'maybe (2 jobs)' != 'maybe'
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           (
+E               'failed',
+E               '1 of 3',
+E         -     'maybe',
+E         +     'maybe (2 jobs)',
+E           )
+
+tests/test_plugin.py:240: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_plugin.py::test_snakemake_fails - AssertionError: assert ('failed', '1...ybe (2 jobs)') == ('failed', '1 of 3', 'maybe')
+  
+  At index 2 diff: 'maybe (2 jobs)' != 'maybe'
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+    (
+        'failed',
+        '1 of 3',
+  -     'maybe',
+  +     'maybe (2 jobs)',
+    )
+1 failed, 45 passed in 19.67s
