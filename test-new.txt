@@ -1,0 +1,50 @@
+bringing up nodes...
+bringing up nodes...
+
+............................F......                                      [100%]
+=================================== FAILURES ===================================
+_______________ test_saved_with_a_warning_when_arabybot_is_away ________________
+[gw0] linux -- Python 3.13.18 /tmp/v-new/bin/python
+
+event = <Event: Winter concert>
+staff = <django.test.client.Client object at 0x7f6ff621b610>
+api = <tests.conftest.FakeArabyBot object at 0x7f6ff6218eb0>
+
+    @pytest.mark.django_db
+    def test_saved_with_a_warning_when_arabybot_is_away(event, staff, api):
+        api.answers = [(503, {"success": False, "message_en": "x"})] * 3
+        page = staff.post(URL, values(), follow=True).content.decode()
+        alerts = re.findall(r'(?s)<div class="alert[^>]*>(.*?)</div>', page)
+>       assert [text for text in alerts if "the templates were not checked" in text], alerts
+E       AssertionError: ['
+E                                         Your changes have been saved.
+E                                     ']
+E       assert []
+
+tests/test_pages.py:119: AssertionError
+=============================== warnings summary ===============================
+../v-new/lib/python3.13/site-packages/django/conf/__init__.py:190
+../v-new/lib/python3.13/site-packages/django/conf/__init__.py:190
+../v-new/lib/python3.13/site-packages/django/conf/__init__.py:190
+  /tmp/v-new/lib/python3.13/site-packages/django/conf/__init__.py:190: RemovedInDjango60Warning: The FORMS_URLFIELD_ASSUME_HTTPS transitional setting is deprecated.
+    warnings.warn(
+
+../v-new/lib/python3.13/site-packages/pretix/plugins/stripe/signals.py:174
+../v-new/lib/python3.13/site-packages/pretix/plugins/stripe/signals.py:174
+../v-new/lib/python3.13/site-packages/pretix/plugins/stripe/signals.py:174
+  /tmp/v-new/lib/python3.13/site-packages/pretix/plugins/stripe/signals.py:174: DeprecationWarning: This signal will soon be only available for plugins that declare to be organizer-level
+    @receiver(nav_organizer, dispatch_uid="stripe_nav_organizer")
+
+../v-new/lib/python3.13/site-packages/pretix/plugins/ticketoutputpdf/signals.py:58
+../v-new/lib/python3.13/site-packages/pretix/plugins/ticketoutputpdf/signals.py:58
+../v-new/lib/python3.13/site-packages/pretix/plugins/ticketoutputpdf/signals.py:58
+  /tmp/v-new/lib/python3.13/site-packages/pretix/plugins/ticketoutputpdf/signals.py:58: DeprecationWarning: This signal will soon be only available for plugins that declare to be organizer-level
+    @receiver(register_multievent_data_exporters, dispatch_uid="dataexport_multievent_pdf")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_pages.py::test_saved_with_a_warning_when_arabybot_is_away - AssertionError: ['
+                                  Your changes have been saved.
+                              ']
+assert []
+1 failed, 34 passed, 9 warnings in 115.04s (0:01:55)

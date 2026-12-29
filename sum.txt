@@ -1,0 +1,48 @@
+['4.3.0', '4.3.1', '4.4.0', '4.4.1', '4.5.0', '4.5.1', '4.5.2', '4.6.0', '4.6.1', '4.7.0', '4.7.1', '4.8.0', '4.9.0', '4.9.1']
+== old arabybot 1.0.0,Django 4.2.30,pretix 2025.7.3,
+          ********************************************************************************
+  
+  !!
+    with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+assert []
+FAILED tests/test_pages.py::test_saving - assert not ['{"pretix_arabybot_confirmation_variables": "{name}\\r\\n{event}\\r\\n{url}", "pretix_arabybot_consent_text": {"ar": ...bot_reminder_template": "", "pretix_arabybot_reminder_variables": "{name}", "pretix_arabybot_sender": "201001234567"}']
+2 failed, 33 passed, 511 warnings in 101.79s (0:01:41)
+== new arabybot 1.0.0,Django 5.2.20,pretix 2026.10.2,
+          ********************************************************************************
+  
+  !!
+    with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+                              ']
+assert []
+1 failed, 34 passed, 9 warnings in 115.04s (0:01:55)
+#### /home/runner/work/arabybot-python/arabybot-python/../out/test-new.txt
+E       AssertionError: ['
+E                                         Your changes have been saved.
+E                                     ']
+E       assert []
+FAILED tests/test_pages.py::test_saved_with_a_warning_when_arabybot_is_away - AssertionError: ['
+#### /home/runner/work/arabybot-python/arabybot-python/../out/test-old.txt
+E       AssertionError: ['
+E                                         Your changes have been saved.
+E                                     ']
+E       assert []
+E       assert not ['{"pretix_arabybot_confirmation_variables": "{name}\\r\\n{event}\\r\\n{url}", "pretix_arabybot_consent_text": {"ar": ...bot_reminder_template": "", "pretix_arabybot_reminder_variables": "{name}", "pretix_arabybot_sender": "201001234567"}']
+FAILED tests/test_pages.py::test_saved_with_a_warning_when_arabybot_is_away - AssertionError: ['
+FAILED tests/test_pages.py::test_saving - assert not ['{"pretix_arabybot_confirmation_variables": "{name}\\r\\n{event}\\r\\n{url}", "pretix_arabybot_consent_text": {"ar": ...bot_reminder_template": "", "pretix_arabybot_reminder_variables": "{name}", "pretix_arabybot_sender": "201001234567"}']
+Installed 4 packages in 3ms
+pkg/tests/test_pages.py:162:1: W391 blank line at end of file
+Downloading isort (1.6MiB)
+ Downloaded isort
+Installed 2 packages in 3ms
+would reformat /home/runner/work/arabybot-python/arabybot-python/pkg/pretix_arabybot/messages.py
+would reformat /home/runner/work/arabybot-python/arabybot-python/pkg/pretix_arabybot/reminders.py
+would reformat /home/runner/work/arabybot-python/arabybot-python/pkg/pretix_arabybot/signals.py
+would reformat /home/runner/work/arabybot-python/arabybot-python/pkg/pretix_arabybot/views.py
+would reformat /home/runner/work/arabybot-python/arabybot-python/pkg/pretix_arabybot/forms.py
+would reformat /home/runner/work/arabybot-python/arabybot-python/pkg/pretix_arabybot/tasks.py
+would reformat /home/runner/work/arabybot-python/arabybot-python/pkg/tests/conftest.py
+would reformat /home/runner/work/arabybot-python/arabybot-python/pkg/tests/test_pages.py
+would reformat /home/runner/work/arabybot-python/arabybot-python/pkg/tests/test_messages.py
+
+Oh no! 💥 💔 💥
+11 files would be reformatted, 6 files would be left unchanged.

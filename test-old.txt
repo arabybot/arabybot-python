@@ -1,0 +1,114 @@
+bringing up nodes...
+bringing up nodes...
+
+............................F..F...                                      [100%]
+=================================== FAILURES ===================================
+_______________ test_saved_with_a_warning_when_arabybot_is_away ________________
+[gw0] linux -- Python 3.11.18 /tmp/v-old/bin/python
+
+event = <Event: Winter concert>
+staff = <django.test.client.Client object at 0x7fda9a324590>
+api = <tests.conftest.FakeArabyBot object at 0x7fda9a068cd0>
+
+    @pytest.mark.django_db
+    def test_saved_with_a_warning_when_arabybot_is_away(event, staff, api):
+        api.answers = [(503, {"success": False, "message_en": "x"})] * 3
+        page = staff.post(URL, values(), follow=True).content.decode()
+        alerts = re.findall(r'(?s)<div class="alert[^>]*>(.*?)</div>', page)
+>       assert [text for text in alerts if "the templates were not checked" in text], alerts
+E       AssertionError: ['
+E                                         Your changes have been saved.
+E                                     ']
+E       assert []
+
+tests/test_pages.py:119: AssertionError
+_________________________________ test_saving __________________________________
+[gw1] linux -- Python 3.11.18 /tmp/v-old/bin/python
+
+event = <Event: Winter concert>
+staff = <django.test.client.Client object at 0x7f110575f610>
+api = <tests.conftest.FakeArabyBot object at 0x7f1105b36e50>
+
+    @pytest.mark.django_db
+    def test_saving(event, staff, api):
+        reply = staff.post(URL, values(sender="+20 100 123 4567"), follow=True)
+        assert "Your changes have been saved." in reply.content.decode()
+        settings = fresh(event)
+        assert settings.pretix_arabybot_key == "abk_new"
+        assert settings.pretix_arabybot_sender == "201001234567"
+        assert settings.get(messages.REMINDER_HOURS, as_type=int) == 48
+        assert "from=201001234567" in api.asked[-1][1]
+        with scopes_disabled():
+            entries = [entry.data for entry in event.all_logentries()]
+        assert entries
+>       assert not [data for data in entries if "abk_" in data]
+E       assert not ['{"pretix_arabybot_confirmation_variables": "{name}\\r\\n{event}\\r\\n{url}", "pretix_arabybot_consent_text": {"ar": ...bot_reminder_template": "", "pretix_arabybot_reminder_variables": "{name}", "pretix_arabybot_sender": "201001234567"}']
+
+tests/test_pages.py:70: AssertionError
+=============================== warnings summary ===============================
+../v-old/lib/python3.11/site-packages/webauthn/helpers/verify_signature.py:3
+../v-old/lib/python3.11/site-packages/webauthn/helpers/verify_signature.py:3
+../v-old/lib/python3.11/site-packages/webauthn/helpers/verify_signature.py:3
+  /tmp/v-old/lib/python3.11/site-packages/webauthn/helpers/verify_signature.py:3: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+    from cryptography.hazmat.primitives.asymmetric.dsa import DSAPublicKey
+
+../v-old/lib/python3.11/site-packages/vat_moss/exchange_rates.py:5
+../v-old/lib/python3.11/site-packages/vat_moss/exchange_rates.py:5
+../v-old/lib/python3.11/site-packages/vat_moss/exchange_rates.py:5
+  /tmp/v-old/lib/python3.11/site-packages/vat_moss/exchange_rates.py:5: DeprecationWarning: 'cgi' is deprecated and slated for removal in Python 3.13
+    import cgi
+
+../v-old/lib/python3.11/site-packages/pretix/plugins/banktransfer/signals.py:76
+../v-old/lib/python3.11/site-packages/pretix/plugins/banktransfer/signals.py:76
+../v-old/lib/python3.11/site-packages/pretix/plugins/banktransfer/signals.py:76
+  /tmp/v-old/lib/python3.11/site-packages/pretix/plugins/banktransfer/signals.py:76: DeprecationWarning: This signal will soon be only available for plugins that declare to be organizer-level
+    @receiver(nav_organizer, dispatch_uid="payment_banktransfer_organav")
+
+../v-old/lib/python3.11/site-packages/pretix/plugins/stripe/signals.py:173
+../v-old/lib/python3.11/site-packages/pretix/plugins/stripe/signals.py:173
+../v-old/lib/python3.11/site-packages/pretix/plugins/stripe/signals.py:173
+  /tmp/v-old/lib/python3.11/site-packages/pretix/plugins/stripe/signals.py:173: DeprecationWarning: This signal will soon be only available for plugins that declare to be organizer-level
+    @receiver(nav_organizer, dispatch_uid="stripe_nav_organizer")
+
+../v-old/lib/python3.11/site-packages/pretix/plugins/ticketoutputpdf/signals.py:58
+../v-old/lib/python3.11/site-packages/pretix/plugins/ticketoutputpdf/signals.py:58
+../v-old/lib/python3.11/site-packages/pretix/plugins/ticketoutputpdf/signals.py:58
+  /tmp/v-old/lib/python3.11/site-packages/pretix/plugins/ticketoutputpdf/signals.py:58: DeprecationWarning: This signal will soon be only available for plugins that declare to be organizer-level
+    @receiver(register_multievent_data_exporters, dispatch_uid="dataexport_multievent_pdf")
+
+tests/test_messages.py: 82 warnings
+  /tmp/v-old/lib/python3.11/site-packages/django/db/models/options.py:210: RemovedInDjango51Warning: 'index_together' is deprecated. Use 'Meta.indexes' in 'pretixbase.LogEntry' instead.
+    warnings.warn(
+
+tests/test_messages.py: 120 warnings
+  /tmp/v-old/lib/python3.11/site-packages/django/db/models/options.py:210: RemovedInDjango51Warning: 'index_together' is deprecated. Use 'Meta.indexes' in 'pretixbase.Order' instead.
+    warnings.warn(
+
+tests/test_messages.py: 110 warnings
+  /tmp/v-old/lib/python3.11/site-packages/django/db/models/options.py:210: RemovedInDjango51Warning: 'index_together' is deprecated. Use 'Meta.indexes' in 'pretixbase.Transaction' instead.
+    warnings.warn(
+
+tests/test_messages.py::test_nothing_without_consent_and_a_number[changes3]
+tests/test_messages.py::test_the_buyer_gets_the_tickets_once
+  /tmp/v-old/lib/python3.11/site-packages/django/db/models/options.py:210: RemovedInDjango51Warning: 'index_together' is deprecated. Use 'Meta.indexes' in 'pretixbase.NewOrder' instead.
+    warnings.warn(
+
+tests/test_messages.py::test_nothing_without_consent_and_a_number[changes3]
+tests/test_messages.py::test_nothing_without_consent_and_a_number[changes3]
+tests/test_messages.py::test_the_buyer_gets_the_tickets_once
+tests/test_messages.py::test_the_buyer_gets_the_tickets_once
+  /tmp/v-old/lib/python3.11/site-packages/django/db/models/options.py:210: RemovedInDjango51Warning: 'index_together' is deprecated. Use 'Meta.indexes' in 'pretixbase.NewTransaction' instead.
+    warnings.warn(
+
+tests/test_messages.py: 178 warnings
+  /tmp/v-old/lib/python3.11/site-packages/django/db/models/options.py:210: RemovedInDjango51Warning: 'index_together' is deprecated. Use 'Meta.indexes' in 'pretixbase.ReusableMedium' instead.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_pages.py::test_saved_with_a_warning_when_arabybot_is_away - AssertionError: ['
+                                  Your changes have been saved.
+                              ']
+assert []
+FAILED tests/test_pages.py::test_saving - assert not ['{"pretix_arabybot_confirmation_variables": "{name}\\r\\n{event}\\r\\n{url}", "pretix_arabybot_consent_text": {"ar": ...bot_reminder_template": "", "pretix_arabybot_reminder_variables": "{name}", "pretix_arabybot_sender": "201001234567"}']
+2 failed, 33 passed, 511 warnings in 101.79s (0:01:41)
