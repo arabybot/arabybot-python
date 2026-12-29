@@ -1,0 +1,32 @@
+name: Tests
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "40 5 * * 1"
+permissions:
+  contents: read
+jobs:
+  quick:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ["7.2", "7.4", "8.1", "8.5"]
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker run --rm -v "$PWD:/m" -w /m php:${{ matrix.php }}-cli sh -c 'for f in $(find arabybotwhatsapp -name "*.php"); do php -l $f > /tmp/l || { cat /tmp/l; exit 1; }; done; php test/unit.php'
+  shop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ["9.2.x-8.4-fpm", "8.2.x-8.1-apache", "1.7.8.11-7.4-apache"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with: { node-version: "24", package-manager-cache: false }
+      - run: npm install --ignore-scripts && npx playwright-core install --with-deps chromium-headless-shell
+      - run: bash build.sh
+      - run: CHROME=$(find ~/.cache/ms-playwright -name chrome-headless-shell -type f | head -1) bash test/store.sh ${{ matrix.image }}
