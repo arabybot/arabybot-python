@@ -1,0 +1,74 @@
+161 checks passed
+== 3.0.3.9 8.1
+
+ok 3.0.3.9: uploaded and installed from the admin
+ok 3.0.3.9: connected, and the ready templates are chosen by themselves
+ok 3.0.3.9: saved; the key is never written back into the page
+ok 3.0.3.9: a test message
+ok 3.0.3.9: a guest orders: one message to the customer, one to each of the owner's numbers
+{"how":"","to":"201001234567","template":"opencart_order","language":"en","variables":["منى O'Hara & Co","1","Your Store","$106.00","Cash On Delivery"],"reference":"c060d518-order-1-1"} {"how":"","to":"201005550001","template":"opencart_new_order","language":"en","variables":["1","Your Store","$106.00","Cash On Delivery","iPhone"],"reference":"c060d518-owner-1-1"}
+ok 3.0.3.9: "Notify Customer" not ticked: nothing goes out
+ok 3.0.3.9: a new status, a note with a tracking number, and nothing for the same status again
+ok 3.0.3.9: an Arabic order gets the Arabic template and the status in Arabic
+ok 3.0.3.9: ArabyBot needs 6 s for each message: the order page opened after 6.6 s and all three messages left
+ok 3.0.3.9: ArabyBot down: the order goes through, the message waits, and the scheduled address sends it once, with the same reference
+ok 3.0.3.9: refused for good, and a number that is none: written down, not repeated
+ok 3.0.3.9: an admin without the right cannot save
+ok 3.0.3.9: uninstalled: nothing of it is left and the shop sells as before
+-- what PHP and OpenCart wrote about this extension
+== 4.1.0.4 8.3 fpm
+
+ok 4.1.0.4: uploaded and installed from the admin
+ok 4.1.0.4: connected, and the ready templates are chosen by themselves
+ok 4.1.0.4: saved; the key is never written back into the page
+ok 4.1.0.4: a test message
+ok 4.1.0.4: a guest orders: one message to the customer, one to each of the owner's numbers
+{"how":"","to":"201001234567","template":"opencart_order","language":"en","variables":["منى O'Hara & Co","1","Your Store","$106.00","Cash On Delivery"],"reference":"75ecb25d-order-1-1"} {"how":"","to":"201005550001","template":"opencart_new_order","language":"en","variables":["1","Your Store","$106.00","Cash On Delivery","iPhone"],"reference":"75ecb25d-owner-1-1"}
+ok 4.1.0.4: "Notify Customer" not ticked: nothing goes out
+ok 4.1.0.4: a new status, a note with a tracking number, and nothing for the same status again
+ok 4.1.0.4: an Arabic order gets the Arabic template and the status in Arabic
+ok 4.1.0.4: ArabyBot needs 6 s for each message: the order page opened after 0.2 s and all three messages left
+ok 4.1.0.4: ArabyBot down: the order goes through, the message waits, and the scheduled address sends it once, with the same reference
+ok 4.1.0.4: refused for good, and a number that is none: written down, not repeated
+ok 4.1.0.4: an admin without the right cannot save
+ok 4.1.0.4: uninstalled: nothing of it is left and the shop sells as before
+-- what PHP and OpenCart wrote about this extension
+== 3.0.5.1 8.3 fpm
+
+ok 3.0.5.1: uploaded and installed from the admin
+ok 3.0.5.1: connected, and the ready templates are chosen by themselves
+ok 3.0.5.1: saved; the key is never written back into the page
+ok 3.0.5.1: a test message
+ok 3.0.5.1: a guest orders: one message to the customer, one to each of the owner's numbers
+{"how":"","to":"201001234567","template":"opencart_order","language":"en","variables":["منى O'Hara & Co","1","Your Store","$106.00","Cash On Delivery"],"reference":"2da2d791-order-1-1"} {"how":"","to":"201005550001","template":"opencart_new_order","language":"en","variables":["1","Your Store","$106.00","Cash On Delivery","iPhone"],"reference":"2da2d791-owner-1-1"}
+ok 3.0.5.1: "Notify Customer" not ticked: nothing goes out
+ok 3.0.5.1: a new status, a note with a tracking number, and nothing for the same status again
+ok 3.0.5.1: an Arabic order gets the Arabic template and the status in Arabic
+ok 3.0.5.1: ArabyBot needs 6 s for each message: the order page opened after 0.6 s and all three messages left
+ok 3.0.5.1: ArabyBot down: the order goes through, the message waits, and the scheduled address sends it once, with the same reference
+ok 3.0.5.1: refused for good, and a number that is none: written down, not repeated
+ok 3.0.5.1: an admin without the right cannot save
+ok 3.0.5.1: uninstalled: nothing of it is left and the shop sells as before
+-- what PHP and OpenCart wrote about this extension
+== 4.0.2.3 8.1
+
+ok 4.0.2.3: uploaded and installed from the admin
+ok 4.0.2.3: connected, and the ready templates are chosen by themselves
+ok 4.0.2.3: saved; the key is never written back into the page
+ok 4.0.2.3: a test message
+ok 4.0.2.3: a guest orders: one message to the customer, one to each of the owner's numbers
+{"how":"","to":"201001234567","template":"opencart_order","language":"en","variables":["منى O'Hara & Co","1","Your Store","$106.00","Cash On Delivery"],"reference":"1896e620-order-1-1"} {"how":"","to":"201005550001","template":"opencart_new_order","language":"en","variables":["1","Your Store","$106.00","Cash On Delivery","iPhone"],"reference":"1896e620-owner-1-1"}
+ok 4.0.2.3: "Notify Customer" not ticked: nothing goes out
+ok 4.0.2.3: a new status, a note with a tracking number, and nothing for the same status again
+ok 4.0.2.3: an Arabic order gets the Arabic template and the status in Arabic
+ok 4.0.2.3: ArabyBot needs 6 s for each message: the order page opened after 6.2 s and all three messages left
+ok 4.0.2.3: ArabyBot down: the order goes through, the message waits, and the scheduled address sends it once, with the same reference
+ok 4.0.2.3: refused for good, and a number that is none: written down, not repeated
+ok 4.0.2.3: an admin without the right cannot save
+ok 4.0.2.3: uninstalled: nothing of it is left and the shop sells as before
+-- what PHP and OpenCart wrote about this extension
+php 7.4: 161 checks passed
+php 8.0: 161 checks passed
+php 8.4: 161 checks passed
+php 8.5: 161 checks passed
+done
