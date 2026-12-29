@@ -41,6 +41,9 @@ jobs:
           bench --site test_site install-app erpnext >> $O/init.txt 2>&1
           bench --site test_site install-app whatsapp_saudi > $O/install.txt 2>&1
           bench --site test_site set-config allow_tests true
+          echo "127.0.0.1 test_site" | sudo tee -a /etc/hosts >/dev/null; bench --site test_site set-config host_name http://test_site:8000
+          bench build --app frappe > $O/build.txt 2>&1; tail -3 $O/build.txt >> $O/install.txt; ls sites/assets/assets.json >> $O/install.txt 2>&1
+          (nohup bench serve --port 8000 > $O/serve.txt 2>&1 &); sleep 12; curl -s -o /dev/null -w 'site answers %{http_code}\n' http://test_site:8000/api/method/ping >> $O/install.txt
           bench --site test_site run-tests --app whatsapp_saudi --module whatsapp_saudi.overrides.test_arabybot > $O/t1.txt 2>&1
           bench --site test_site run-tests --app whatsapp_saudi --module whatsapp_saudi.overrides.test_ab_invoice > $O/t2.txt 2>&1
           bench --site test_site migrate > $O/migrate.txt 2>&1
