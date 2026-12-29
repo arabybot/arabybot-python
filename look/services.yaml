@@ -1,0 +1,6 @@
+services:
+    App\FakeHttp:
+        decorates: http_client
+    App\FakeMail:
+        decorates: mailer
+        arguments: ['%kernel.project_dir%']

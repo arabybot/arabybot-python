@@ -1,0 +1,74 @@
+{
+    "name": "arabyhost/contao-domain-expiry",
+    "description": "Shows in the Contao back end when the domains and SSL certificates of your websites expire, and sends an email before they do.",
+    "license": "MIT",
+    "type": "contao-bundle",
+    "keywords": [
+        "contao",
+        "domain",
+        "domain expiry",
+        "ssl",
+        "certificate",
+        "rdap",
+        "monitoring"
+    ],
+    "homepage": "https://arabyhost.com/en/",
+    "authors": [
+        {
+            "name": "ArabyHost",
+            "email": "support@arabyhost.com",
+            "homepage": "https://arabyhost.com/en/"
+        }
+    ],
+    "support": {
+        "docs": "https://arabyhost.com/en/",
+        "issues": "https://github.com/arabyhost/contao-domain-expiry/issues",
+        "source": "https://github.com/arabyhost/contao-domain-expiry"
+    },
+    "require": {
+        "php": "^8.1",
+        "ext-openssl": "*",
+        "contao/core-bundle": "^5.3 || ^6.0",
+        "doctrine/dbal": "^3.4 || ^4.0",
+        "psr/log": "^2.0 || ^3.0",
+        "symfony/cache-contracts": "^3.0",
+        "symfony/config": "^6.4 || ^7.0 || ^8.0",
+        "symfony/console": "^6.4 || ^7.0 || ^8.0",
+        "symfony/dependency-injection": "^6.4 || ^7.0 || ^8.0",
+        "symfony/http-client-contracts": "^3.0",
+        "symfony/http-kernel": "^6.4 || ^7.0 || ^8.0",
+        "symfony/mailer": "^6.4 || ^7.0 || ^8.0",
+        "symfony/mime": "^6.4 || ^7.0 || ^8.0",
+        "symfony/translation-contracts": "^3.0"
+    },
+    "require-dev": {
+        "contao/manager-plugin": "^2.0",
+        "phpunit/phpunit": "^10.5 || ^11.0 || ^12.0",
+        "symfony/cache": "^6.4 || ^7.0 || ^8.0",
+        "symfony/http-client": "^6.4 || ^7.0 || ^8.0"
+    },
+    "conflict": {
+        "contao/manager-plugin": "<2.0 || >=3.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "ArabyHost\\ContaoDomainExpiry\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "ArabyHost\\ContaoDomainExpiry\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "contao-components/installer": true,
+            "contao/manager-plugin": true,
+            "php-http/discovery": false
+        },
+        "sort-packages": true
+    },
+    "extra": {
+        "contao-manager-plugin": "ArabyHost\\ContaoDomainExpiry\\ContaoManager\\Plugin"
+    }
+}

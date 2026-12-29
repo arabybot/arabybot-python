@@ -1,0 +1,2 @@
+INSERT INTO tl_page (id,pid,sorting,tstamp,title,alias,type,dns,language,fallback,published) VALUES (1,0,128,1,'ArabyHost','arabyhost','root','arabyhost.com','en',1,1),(2,0,256,1,'Shop','shop','root','','de',1,1);
+INSERT INTO tl_domain_expiry (tstamp,address,watched) VALUES (1,'close-one.com',1),(1,'gone-one.com',1),(1,'expired.badssl.com',1),(1,'nobody-has-this.com',1),(1,'xn--mnchen-3ya.de',1),(1,'switched-off.com',0);
