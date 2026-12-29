@@ -1,0 +1,15 @@
+PHP 8.5.14 (cli) (built: Dec 19 2026 02:24:26) (NTS)
+PHP Fatal error:  Uncaught Error: Call to a member function executeHooks() on null in /var/www/html/core/class/commonobject.class.php:6191
+Stack trace:
+#0 /var/www/html/compta/facture/class/facture.class.php(5833): CommonObject->commonGenerateDocument()
+#1 /tmp/t.php(30): Facture->generateDocument()
+#2 /tmp/t.php(33): make()
+#3 {main}
+  thrown in /var/www/html/core/class/commonobject.class.php on line 6191
+
+== French must be the same as the stock
+diff: stock-invoice-fr-sponge.txt: No such file or directory
+diff: ours-invoice-fr-arabic.txt: No such file or directory
+== pages
+I/O Error: Couldn't open file '*.pdf': No such file or directory.
+*.pdf 
