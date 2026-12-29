@@ -1,0 +1,42 @@
+  Copying directory [/home/runner/work/arabybot-python/arabybot-python/database/migrations] to [database/migrations]  DONE
+
+
+  2026_12_29_114917_add_phone_to_users_table .................... 13.22ms DONE
+
+   INFO  API scaffolding installed. Please add the [Laravel\Sanctum\HasApiTokens] trait to your User model.  
+
+18:    use HasFactory, Notifiable, \Laravel\Sanctum\HasApiTokens;
+vendor/arabybot/arabybot-php/src/Laravel/ArabyBotServiceProvider.php:35:                'base_url'       => $config['base_url'] ?? null,
+
+  POST       api/login/check whatsapp-otp.api.check › ArabyBot\LaravelWhatsAp…
+  POST       api/login/send whatsapp-otp.api.send › ArabyBot\LaravelWhatsAppO…
+  GET|HEAD   login login › ArabyBot\LaravelWhatsAppOtp\Http\LoginController@p…
+  POST       login login.send › ArabyBot\LaravelWhatsAppOtp\Http\LoginControl…
+  GET|HEAD   login/code login.code › ArabyBot\LaravelWhatsAppOtp\Http\LoginCo…
+  POST       login/code login.check › ArabyBot\LaravelWhatsAppOtp\Http\LoginC…
+  POST       login/resend login.resend › ArabyBot\LaravelWhatsAppOtp\Http\Log…
+
+                                                            Showing [7] routes
+
+ok
+== orders without a login
+302 http://127.0.0.1:8000/login
+302 http://127.0.0.1:8000/login/code
+wrong 302 http://127.0.0.1:8000/login/code
+This code is wrong.
+right 302 http://127.0.0.1:8000/orders
+orders of +201001234567
+== app
+{"request_id":"r-+201001234567-ar","phone":"+201001234567","expires_in":300}
+{"token":"…","user":{"id":1,"name":"+201001234567","email":null,"email_verified_at":null,"created_at":"2026-12-29T11:49:26.000000Z","updated_at":"2026-12-29T11:49:26.000000Z","phone":"+201001234567"}}
+{"id":1,"name":"+201001234567","email":null,"email_verified_at":null,"created_at":"2026-12-29T11:49:26.000000Z","updated_at":"2026-12-29T11:49:26.000000Z","phone":"+201001234567"}
+
+1 account
+
+Time: 00:00.420, Memory: 52.50 MB
+
+OK (17 tests, 164 assertions)
+Note: Using configuration file /home/runner/work/arabybot-python/arabybot-python/phpstan.neon.dist.
+
+ [OK] No errors                                                                 
+
