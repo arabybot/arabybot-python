@@ -1,0 +1,11 @@
+id,name,model_id,group_id/id,operation,domain
+template_user,template user,arabybot.whatsapp.template,base.group_user,r,
+rule_admin,rule admin,arabybot.whatsapp.rule,base.group_system,ru,
+value_admin,value admin,arabybot.whatsapp.rule.value,base.group_system,crud,
+message_billing,message billing,arabybot.whatsapp.message,account.group_account_invoice,r,
+message_admin,message admin,arabybot.whatsapp.message,base.group_system,rud,
+send_user,send user,arabybot.whatsapp.send,base.group_user,crud,
+send_line_user,send line user,arabybot.whatsapp.send.line,base.group_user,crud,
+template_company,WhatsApp templates of the company,arabybot.whatsapp.template,,crud,"[('company_id', 'in', company_ids)]"
+rule_company,WhatsApp messages to customers of the company,arabybot.whatsapp.rule,,crud,"[('company_id', 'in', company_ids)]"
+message_company,WhatsApp messages of the company,arabybot.whatsapp.message,,crud,"[('company_id', 'in', company_ids)]"

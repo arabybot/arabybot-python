@@ -24,9 +24,9 @@ class TestWhatsApp(ArabyBotCase, AccountTestInvoicingCommon):
         self.customer = self.env['res.partner'].create(
             {'name': 'Nour Trading', 'phone': '٠١٠٠ ١٢٣ ٤٥٦٧', 'country_id': self.env.ref('base.eg').id, 'email': 'nour@example.com'})
 
-    def _invoice(self, move_type='out_invoice', due=None, day=None, post=True):
+    def _invoice(self, move_type='out_invoice', due=None, day=None, post=True, partner=None):
         day = day or fields.Date.today()
-        move = self.init_invoice(move_type, partner=self.customer, invoice_date=day, amounts=[1500.0])
+        move = self.init_invoice(move_type, partner=partner or self.customer, invoice_date=day, amounts=[1500.0])
         move.write({'invoice_payment_term_id': False, 'invoice_date_due': due or day + timedelta(14)})
         if post:
             move.action_post()
@@ -58,6 +58,9 @@ class TestWhatsApp(ArabyBotCase, AccountTestInvoicingCommon):
         settings = self.env['res.config.settings'].create({'arabybot_key': 'abk_wrong'})
         with self.assertRaisesRegex(UserError, 'not right'):
             settings.execute()
+        self.assertFalse(self.company.arabybot_number, 'a wrong key is not connected')
+        self.env['res.config.settings'].create({'arabybot_key': 'abk_right'}).execute()
+        self.assertEqual(self.company.arabybot_number, '+201000000000 (Nile Office)')
         self.env['res.config.settings'].create({'arabybot_key': False}).execute()
         self.assertFalse(self.company.arabybot_number)
         with self.assertRaises(UserError):
@@ -207,9 +210,13 @@ class TestWhatsApp(ArabyBotCase, AccountTestInvoicingCommon):
 
     def test_contact_and_company(self):
         contact = self.env['res.partner'].create({'name': 'Mona', 'parent_id': self.customer.id})
-        move = self._invoice()
-        move.partner_id = contact if move.state == 'draft' else move.partner_id
-        self.customer.phone = False
+        contact.phone = False
+        move = self._invoice(partner=contact)
+        self.assertEqual(move._arabybot_phone(), '201001234567', "the contact has no number: the company's")
+        self.assertEqual((move._arabybot_text('customer', '', 'en_US'), move._arabybot_text('contact', '', 'en_US')), ('Nour Trading', 'Mona'))
+        contact.phone = '0111 222 3344'
+        self.assertEqual(move._arabybot_phone(), '201112223344')
+        contact.phone = self.customer.phone = False
         self.assertEqual(move._arabybot_phone(), '')
         self._rule_on('invoice_paid')
         self._pay(move)

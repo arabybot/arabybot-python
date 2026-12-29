@@ -10,10 +10,10 @@ class ArabyBotSend(models.TransientModel):
     res_id = fields.Integer(required=True, readonly=True)
     company_id = fields.Many2one('res.company', compute='_compute_company_id')
     template_id = fields.Many2one(
-        'arabybot.whatsapp.template', string='Template', required=True, compute='_compute_template_id', store=True, readonly=False,
+        'arabybot.whatsapp.template', string='Template', compute='_compute_template_id', store=True, readonly=False,
         domain="[('company_id', '=', company_id)]")
-    phone = fields.Char(required=True, compute='_compute_phone', store=True, readonly=False)
-    lang = fields.Selection(selection='_select_lang', string='Language', required=True, compute='_compute_lang', store=True, readonly=False)
+    phone = fields.Char(compute='_compute_phone', store=True, readonly=False)
+    lang = fields.Selection(selection='_select_lang', string='Language', compute='_compute_lang', store=True, readonly=False)
     line_ids = fields.One2many('arabybot.whatsapp.send.line', 'send_id', string='Values', compute='_compute_line_ids', store=True, readonly=False)
     file = fields.Char(string='Document', compute='_compute_preview')
     preview = fields.Text(compute='_compute_preview')
@@ -125,7 +125,7 @@ class ArabyBotSendLine(models.TransientModel):
     _order = 'place, id'
 
     send_id = fields.Many2one('arabybot.whatsapp.send', required=True, ondelete='cascade')
-    place = fields.Integer(readonly=True)
+    place = fields.Integer(string='Number', readonly=True)
     label = fields.Char(string='Place', compute='_compute_label')
     text = fields.Char(string='Value')
 

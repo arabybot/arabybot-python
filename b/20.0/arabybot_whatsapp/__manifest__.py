@@ -9,8 +9,7 @@
     'license': 'LGPL-3',
     'depends': ['account', 'phone_validation'],
     'data': [
-        'security/ir.model.access.csv',
-        'security/rules.xml',
+        'security/ir.access.csv',
         'data/cron.xml',
         'views/message_views.xml',
         'views/template_views.xml',

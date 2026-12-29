@@ -26,6 +26,15 @@ class ResCompany(models.Model):
         self.env['arabybot.whatsapp.rule']._make(companies)
         return companies
 
+    def write(self, vals):
+        account = [name for name in ('arabybot_key', 'arabybot_from') if name in vals]
+        changed = self.filtered(lambda company: any((vals[name] or False) != company.sudo()[name] for name in account)) if account else self.browse()
+        result = super().write(vals)
+        if changed:
+            # Another key or number: not connected until ArabyBot says yes to it.
+            changed.sudo().write({'arabybot_number': False, 'arabybot_problem': False})
+        return result
+
     def _arabybot_url(self):
         return self.env['ir.config_parameter'].sudo().get_param('arabybot_whatsapp.api_url') or arabybot.BASE
 

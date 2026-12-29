@@ -18,15 +18,11 @@ class ResConfigSettings(models.TransientModel):
 
     def set_values(self):
         company = self.company_id
-        before = (company.arabybot_key, company.arabybot_from)
         result = super().set_values()
         if not (0 <= company.arabybot_hour_from <= 24 and 0 <= company.arabybot_hour_to <= 24):
             raise UserError(_('Write the hours as numbers from 0 to 24.'))
-        if (company.arabybot_key, company.arabybot_from) != before:
-            if company.arabybot_key:
-                self._arabybot_try()
-            else:
-                company.write({'arabybot_number': False, 'arabybot_problem': False})
+        if company.arabybot_key and not company.arabybot_number:
+            self._arabybot_try()
         return result
 
     def _arabybot_try(self):

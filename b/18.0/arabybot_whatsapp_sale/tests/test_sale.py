@@ -12,6 +12,7 @@ class TestSale(ArabyBotCase, AccountTestInvoicingCommon):
 
     def setUp(self):
         super().setUp()
+        self._may('sales_team.group_sale_manager')
         self._arabybot_start(self.env.company)
         customer = self.env['res.partner'].create({'name': 'Nour Trading', 'phone': '+20 100 123 4567', 'country_id': self.env.ref('base.eg').id})
         self.order = self.env['sale.order'].create({

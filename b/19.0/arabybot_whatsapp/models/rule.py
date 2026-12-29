@@ -163,7 +163,7 @@ class ArabyBotRuleValue(models.Model):
     _order = 'place, id'
 
     rule_id = fields.Many2one('arabybot.whatsapp.rule', required=True, ondelete='cascade', index=True)
-    place = fields.Integer(readonly=True)
+    place = fields.Integer(string='Number', readonly=True)
     name = fields.Char(readonly=True)
     label = fields.Char(string='Place', compute='_compute_label')
     value = fields.Selection(selection='_select_value', required=True, default='customer')

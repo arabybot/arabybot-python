@@ -16,7 +16,7 @@
                             <div class="mt-2">
                                 <button name="action_arabybot_refresh" type="object" string="Refresh the templates" class="btn-link" icon="fa-refresh" invisible="not arabybot_number"/>
                                 <button name="%(rule_action)d" type="action" string="Choose the messages" class="btn-link" icon="oi-arrow-right" invisible="not arabybot_number"/>
-                                <a href="https://arabybot.com/integrations/odoo?lang=en" target="_blank" class="btn btn-link"><i class="fa fa-book me-1" title="Guide"/>The guide, step by step</a>
+                                <a href="https://arabybot.com/integrations/odoo?lang=en" target="_blank" class="btn btn-link" role="button"><i class="fa fa-book me-1" title="Guide"/>The guide, step by step</a>
                             </div>
                         </setting>
                         <setting string="Number to send from" help="Only when your ArabyBot account has several numbers. With the country code." company_dependent="1">

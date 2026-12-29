@@ -56,6 +56,10 @@ class ArabyBotCase:
         company._arabybot_connect()
         self.messages = self.env['arabybot.whatsapp.message'].sudo()
 
+    def _may(self, *groups):
+        field = 'group_ids' if 'group_ids' in self.env.user._fields else 'groups_id'
+        self.env.user.sudo().write({field: [(4, self.env.ref(group).id) for group in groups]})
+
     def _rule_on(self, event, company=None, **values):
         rule = self.env['arabybot.whatsapp.rule'].sudo().search([('company_id', '=', (company or self.env.company).id), ('event', '=', event)])
         rule.write({'enabled': True, **values})

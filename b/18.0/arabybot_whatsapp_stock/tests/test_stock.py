@@ -10,6 +10,7 @@ class TestStock(ArabyBotCase, AccountTestInvoicingCommon):
 
     def setUp(self):
         super().setUp()
+        self._may('stock.group_stock_manager')
         self._arabybot_start(self.env.company)
         self.customer = self.env['res.partner'].create({'name': 'Nour Trading', 'phone': '+20 100 123 4567', 'country_id': self.env.ref('base.eg').id})
         self.warehouse = self.env['stock.warehouse'].search([('company_id', '=', self.env.company.id)], limit=1)
