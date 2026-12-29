@@ -33,7 +33,7 @@ class ControllerExtensionModuleArabybotWhatsapp extends Controller
 				array('text' => $this->language->get('text_extension'), 'href' => $this->url->link('marketplace/extension', $token.'&type=module', true)),
 				array('text' => $this->language->get('heading_title'), 'href' => $this->url->link(self::ROUTE, $token, true)),
 			),
-			'page_data' => json_encode($shop->page($this->language->get('code'), $links) + array('log' => $shop->log()), JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE),
+			'page_data' => json_encode($shop->page($this->config->get('config_admin_language'), $links) + array('log' => $shop->log()), JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE),
 			'header' => $this->load->controller('common/header'),
 			'column_left' => $this->load->controller('common/column_left'),
 			'footer' => $this->load->controller('common/footer'),
@@ -121,7 +121,7 @@ class ControllerExtensionModuleArabybotWhatsapp extends Controller
 	private function shop()
 	{
 		if ($this->request->server['REQUEST_METHOD'] !== 'POST' || !$this->user->hasPermission('modify', self::ROUTE)) {
-			$this->json(array('errors' => array('all' => 'noRight'), 'error' => \ArabyBot\OpenCart\Shop::text($this->language->get('code'))['noRight'], 'reason' => 'noRight'));
+			$this->json(array('errors' => array('all' => 'noRight'), 'error' => \ArabyBot\OpenCart\Shop::text($this->config->get('config_admin_language'))['noRight'], 'reason' => 'noRight'));
 			return null;
 		}
 		return new \ArabyBot\OpenCart\Shop($this->registry);

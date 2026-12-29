@@ -114,7 +114,7 @@ try {
   const odd = await fetch(`${U}index.php?route=${route}${four ? '.' : '/'}order`); assert.ok(odd.status < 500, 'status ' + odd.status);
 
   page = await owner.newPage(); watch(page); await go(route); await wait('Nile Linen'); assert.equal(await page.getByText('No valid phone number in the order').count(), 1); assert.equal(await page.getByText('The number is not on WhatsApp.').count(), 3); if (shots) { await page.locator('#abwa table').scrollIntoViewIfNeeded(); await shot('log'); }
-  const rights = sql('SELECT permission FROM oc_user_group WHERE user_group_id=1'), give = (p) => sql(`UPDATE oc_user_group SET permission=${"'" + p.replace(/\\/g, '\\\\').replace(/'/g, "''") + "'"} WHERE user_group_id=1`), some = JSON.parse(rights); some.modify = some.modify.filter((r) => !r.includes('arabybot_whatsapp'));
+  const rights = sql("SELECT REPLACE(permission, CHAR(92), '') FROM oc_user_group WHERE user_group_id=1"), give = (p) => sql(`UPDATE oc_user_group SET permission='${p}' WHERE user_group_id=1`), some = JSON.parse(rights); some.modify = some.modify.filter((r) => !r.includes('arabybot_whatsapp'));
   give(JSON.stringify(some)); await page.click('#abwa-save'); await wait('may not change this extension'); give(rights); ok('an admin without the right cannot save');
 
   await go('marketplace/extension', '&type=module'); page.on('dialog', (d) => d.accept()); await page.locator('#extension tr', { hasText: 'ArabyBot WhatsApp' }).locator('a.btn-danger').click(); await until('the table is gone', () => sql("SHOW TABLES LIKE 'oc_arabybot_whatsapp'") === ''); assert.equal(sql("SELECT COUNT(*) FROM oc_event WHERE code='arabybot_whatsapp'"), '0'); assert.equal(sql("SELECT COUNT(*) FROM oc_setting WHERE `key` LIKE 'module_arabybot_whatsapp%'"), '0');
