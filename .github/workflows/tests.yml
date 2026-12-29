@@ -1,0 +1,23 @@
+name: Elm packages
+on:
+  push:
+    branches: [infra-elmpub]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          mkdir -p out; curl -sL https://github.com/elm/compiler/releases/download/0.19.4/elm-0.19.4-linux-x64.gz | gunzip > elm; chmod +x elm; sudo mv elm /usr/local/bin/elm
+          for r in $(cat list.txt); do
+            echo "== $r"; git clone -q https://github.com/$r p; ( cd p; git fetch -q --tags; git log --oneline | head -3; git status --short; git diff --stat 1.0.0; echo "--"; timeout 300 elm publish < /dev/null 2>&1 | tr '\r' '\n' | tail -40; echo "exit ${PIPESTATUS[0]}" ); /bin/rm -r p
+          done > out/run.txt 2>&1; true
+      - name: Report
+        if: always()
+        run: |
+          cp out/run.txt out/sum.txt; cd out && echo "$GITHUB_SHA" > sha; git init -q -b infra-elmpub-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-elmpub-report
