@@ -1,0 +1,53 @@
+name: ERPGulf
+on:
+  push:
+    branches: [infra-erpgulf]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      redis-cache: { image: 'redis:alpine', ports: ["13000:6379"] }
+      redis-queue: { image: 'redis:alpine', ports: ["11000:6379"] }
+      mariadb:
+        image: mariadb:10.11
+        env: { MARIADB_ROOT_PASSWORD: root }
+        ports: ["3306:3306"]
+        options: --health-cmd="mariadb-admin ping -uroot -proot" --health-interval=5s --health-timeout=2s --health-retries=10
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.11" }
+      - uses: actions/setup-node@v6
+        with: { node-version: "20" }
+      - name: All
+        shell: bash
+        env: { CI: "Yes" }
+        run: |
+          mkdir -p out; O=$PWD/out; W=$PWD
+          sudo apt-get install -y -q wkhtmltopdf >/dev/null 2>&1; pip install -q frappe-bench ruff
+          { ruff --version; ruff check --select E9,F whatsapp_saudi/overrides/arabybot.py whatsapp_saudi/overrides/test_arabybot.py; } > $O/ruff.txt 2>&1
+          git clone -q --depth 1 https://github.com/frappe/semgrep-rules ../rules && pip install -q semgrep && semgrep scan --quiet --metrics=off --config ../rules/rules whatsapp_saudi/overrides/arabybot.py > $O/semgrep.txt 2>&1
+          bench init --skip-redis-config-generation --skip-assets --python "$(which python)" --frappe-branch version-15 ~/fb > $O/init.txt 2>&1
+          mysql --host 127.0.0.1 --port 3306 -u root -proot -e "SET GLOBAL character_set_server = 'utf8mb4'; SET GLOBAL collation_server = 'utf8mb4_unicode_ci'"
+          cd ~/fb
+          bench get-app erpnext --branch version-15 --skip-assets >> $O/init.txt 2>&1
+          (cd $W && git checkout -q -B main)
+          bench get-app whatsapp_saudi "$W" --skip-assets >> $O/init.txt 2>&1
+          bench setup requirements --dev >> $O/init.txt 2>&1
+          bench new-site --db-root-password root --admin-password admin --mariadb-user-host-login-scope='%' test_site >> $O/init.txt 2>&1
+          bench --site test_site install-app erpnext >> $O/init.txt 2>&1
+          bench --site test_site install-app whatsapp_saudi > $O/install.txt 2>&1
+          bench --site test_site set-config allow_tests true
+          bench --site test_site run-tests --app whatsapp_saudi --module whatsapp_saudi.overrides.test_arabybot > $O/t1.txt 2>&1
+          bench --site test_site run-tests --app whatsapp_saudi --module whatsapp_saudi.overrides.test_ab_invoice > $O/t2.txt 2>&1
+          bench --site test_site migrate > $O/migrate.txt 2>&1
+      - name: Report
+        if: always()
+        run: |
+          cd out; for f in ruff semgrep install t1 t2 migrate; do echo "== $f"; sed -E 's/\x1b\[[0-9;]*m//g' $f.txt | tail -60; done > sum.txt; tail -40 init.txt >> sum.txt
+          echo "$GITHUB_SHA" > sha; git init -q -b infra-erpgulf-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-erpgulf-report
