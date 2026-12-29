@@ -1,0 +1,60 @@
+                   [--show-failed-logs] [--logger {arabybot} [{arabybot} ...]]
+                   [--job-deploy-sources] [--benchmark-extended]
+                   [--persistence-backend {db,file}]
+                   [--persistence-backend-db-url PERSISTENCE_BACKEND_DB_URL]
+                   [--container-image IMAGE] [--immediate-submit]
+                   [--jobscript SCRIPT] [--jobname NAME]
+                   [--software-deployment-method {apptainer,conda,env-modules} [{apptainer,conda,env-modules} ...]]
+                   [--container-cleanup-images] [--use-conda]
+                   [--conda-not-block-search-path-envvars] [--list-conda-envs]
+                   [--conda-prefix DIR] [--conda-cleanup-envs]
+                   [--conda-cleanup-pkgs [{tarballs,cache}]]
+                   [--conda-create-envs-only] [--conda-frontend {conda,mamba}]
+                   [--use-apptainer] [--apptainer-prefix DIR]
+                   [--apptainer-args ARGS] [--use-envmodules]
+                   [--deploy-sources QUERY CHECKSUM]
+                   [--target-jobs TARGET_JOBS [TARGET_JOBS ...]]
+                   [--mode {default,remote,subprocess}]
+                   [--scheduler-solver-path SCHEDULER_SOLVER_PATH]
+                   [--max-jobs-per-second MAX_JOBS_PER_SECOND]
+                   [--report-html-path VALUE]
+                   [--report-html-stylesheet-path VALUE]
+                   [--logger-arabybot-to VALUE [VALUE ...]]
+                   [--logger-arabybot-template VALUE]
+                   [--logger-arabybot-api-key VALUE]
+                   [--logger-arabybot-language VALUE]
+                   [--logger-arabybot-variables VALUE [VALUE ...]]
+                   [--logger-arabybot-on VALUE]
+                   [--logger-arabybot-min-minutes VALUE]
+                   [--logger-arabybot-name VALUE]
+                   [--logger-arabybot-sender VALUE]
+                   [--scheduler-greedy-greediness VALUE]
+                   [--scheduler-greedy-omit-prioritize-by-temp-and-input]
+                   [--scheduler-ilp-solver VALUE]
+                   [--scheduler-ilp-solver-path VALUE]
+                   [targets ...]
+
+Snakemake is a Python based language and execution environment for GNU Make-
+like workflows.
+
+options:
+  -h, --help            show this help message and exit
+
+EXECUTION:
+  targets               Targets to build. May be rules or files.
+  --dry-run, --dryrun, -n
+                        Do not execute anything, and display what would be
+                        done. If you have a very large workflow, use `--dry-
+                        run --quiet` to just print a summary of the DAG of
+                        jobs. (default: False)
+  --profile PROFILE     Profile to use for configuring the Snakemake run with
+                        settings regarding the compute environment. Every key
+                        in this YAML file gets parsed into the respective
+                        command line argument: `executor: slurm` gets parsed
+                        to `--executor slurm`, `default-resources: mem_mb:
+                        16000` is interpreted as `--default-resources
+                        mem_mb=16000`, etc. You can specify a Snakemake
+                        profile as (i) a profile name, (ii) a relative path to
+                        a folder or (iii) the relative path to the profile
+                        YAML file itself. Snakemake will look for a folder
+                        with the profile name or the existence of the relative

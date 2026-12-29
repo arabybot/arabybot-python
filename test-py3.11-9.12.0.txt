@@ -1,0 +1,84 @@
+..........................................F....                          [100%]
+=================================== FAILURES ===================================
+________________ test_snakemake_job_that_works_the_second_time _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_snakemake_job_that_works_0')
+api = <http.server.ThreadingHTTPServer object at 0x7f83a5ce8c50>
+
+    def test_snakemake_job_that_works_the_second_time(tmp_path, api):
+        second = "test -e tried && echo b > {output} || (touch tried; exit 3)"
+        fields = ("--logger-arabybot-variables", "result", "jobs", "failed", "error")
+        run = snakemake(tmp_path, api, *ARGS, "--retries", "1", *fields, second=second)
+        assert run.returncode == 0, run.stderr
+        assert "Error in rule maybe" in run.stderr
+>       assert [s["body"]["variables"] for s in api.seen] == [["finished", "3 of 3", "-", "-"]] * 2
+E       assert [['failed', '...t status 3.']] == [['finished',...3', '-', '-']]
+E         
+E         At index 0 diff: ['failed', '3 of 3', '-', 'RuleException: CalledProcessError in file "/tmp/pytest-of-runner/pytest-0/test_snakemake_job_that_works_0/Snakefile", line 11: Command \'set -euo pipefail; test -e tried && echo b > b.txt || (touch tried; exit 3)\' returned non-zero exit status 3.'] != ['finished', '3 of 3', '-', '-']
+E         
+E         Full diff: (-: missing in left side, +: extra in left side)
+E           [
+E               [
+E         -         'finished',
+E         ?            ^^^^
+E         +         'failed',
+E         ?           + ^
+E                   '3 of 3',
+E                   '-',
+E         -         '-',
+E         +         'RuleException: CalledProcessError in file '
+E         +         '"/tmp/pytest-of-runner/pytest-0/test_snakemake_job_that_works_0/Snakefile", '
+E         +         "line 11: Command 'set -euo pipefail; test -e tried && echo b > b.txt "
+E         +         "|| (touch tried; exit 3)' returned non-zero exit status 3.",
+E               ],
+E               [
+E         -         'finished',
+E         ?            ^^^^
+E         +         'failed',
+E         ?           + ^
+E                   '3 of 3',
+E                   '-',
+E         -         '-',
+E         +         'RuleException: CalledProcessError in file '
+E         +         '"/tmp/pytest-of-runner/pytest-0/test_snakemake_job_that_works_0/Snakefile", '
+E         +         "line 11: Command 'set -euo pipefail; test -e tried && echo b > b.txt "
+E         +         "|| (touch tried; exit 3)' returned non-zero exit status 3.",
+E               ],
+E           ]
+
+tests/test_plugin.py:253: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_plugin.py::test_snakemake_job_that_works_the_second_time - assert [['failed', '...t status 3.']] == [['finished',...3', '-', '-']]
+  
+  At index 0 diff: ['failed', '3 of 3', '-', 'RuleException: CalledProcessError in file "/tmp/pytest-of-runner/pytest-0/test_snakemake_job_that_works_0/Snakefile", line 11: Command \'set -euo pipefail; test -e tried && echo b > b.txt || (touch tried; exit 3)\' returned non-zero exit status 3.'] != ['finished', '3 of 3', '-', '-']
+  
+  Full diff: (-: missing in left side, +: extra in left side)
+    [
+        [
+  -         'finished',
+  ?            ^^^^
+  +         'failed',
+  ?           + ^
+            '3 of 3',
+            '-',
+  -         '-',
+  +         'RuleException: CalledProcessError in file '
+  +         '"/tmp/pytest-of-runner/pytest-0/test_snakemake_job_that_works_0/Snakefile", '
+  +         "line 11: Command 'set -euo pipefail; test -e tried && echo b > b.txt "
+  +         "|| (touch tried; exit 3)' returned non-zero exit status 3.",
+        ],
+        [
+  -         'finished',
+  ?            ^^^^
+  +         'failed',
+  ?           + ^
+            '3 of 3',
+            '-',
+  -         '-',
+  +         'RuleException: CalledProcessError in file '
+  +         '"/tmp/pytest-of-runner/pytest-0/test_snakemake_job_that_works_0/Snakefile", '
+  +         "line 11: Command 'set -euo pipefail; test -e tried && echo b > b.txt "
+  +         "|| (touch tried; exit 3)' returned non-zero exit status 3.",
+        ],
+    ]
+1 failed, 46 passed in 22.29s
