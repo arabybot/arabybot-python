@@ -1,0 +1,17 @@
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+
+found 0 vulnerabilities
+Chrome Headless Shell 161.0.8219.4 (playwright chromium-headless-shell v1260) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1260
+raw Phaser 4.3.0
+raw {"w":[347,733,729],"renderer":2}
+fixed Phaser 4.3.0
+fixed {"w":[244,555,645],"renderer":2}
+text Phaser 4.3.0
+text {"w":[170,410,501],"renderer":2}
+total 164
+drwxr-xr-x 2 runner runner  4096 Dec 29 05:44 .
+drwxr-xr-x 4 runner runner  4096 Dec 29 05:43 ..
+-rw-r--r-- 1 runner runner 57938 Dec 29 05:44 fixed.png
+-rw-r--r-- 1 runner runner 69893 Dec 29 05:44 raw.png
+-rw-r--r-- 1 runner runner   423 Dec 29 05:44 sum.txt
+-rw-r--r-- 1 runner runner 20228 Dec 29 05:44 text.png
