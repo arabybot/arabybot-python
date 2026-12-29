@@ -1,0 +1,2 @@
+schema valid: true []
+{"errs":[],"warnings":[],"found":"com.arabybot.connectors.whatsapp.v1","compat":true,"unknown":["_commandStack","_eventBus","_injector","_modeling","_templatesById"]}
