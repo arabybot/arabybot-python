@@ -1,0 +1,69 @@
+schema valid: true []
+{"errs":[],"warnings":[],"found":"com.arabybot.connectors.whatsapp.v1","compat":true,"unknown":["_commandStack","_eventBus","_injector","_modeling","_templatesById"]}
+General | Documentation | Template | Operation | Authentication | Message | Response mapping | Error handling | Retries | Execution listeners
+invalid entries: []
+differs in:operation | modeler default: sendTemplate | ours: getMessage
+differs in:method | modeler default: post | ours: get
+differs in:url | modeler default: https://app.arabybot.com/api/v1/messages/template | ours: ="https://app.arabybot.com/api/v1/messages/" + string(messageId)
+differs in:templateLanguage | modeler default: en | ours: undefined
+differs in:templateVariables | modeler default: =[] | ours: undefined
+differs in:body | modeler default: =context merge([{to: string(recipient), template: templateName, language: templateLanguage, reference: sendingReference}, if templateVariables = null then {} el | ours: undefined
+differs in:messageId | modeler default: undefined | ours: =whatsapp.id
+=== Camunda 8.10 07:23:07
+ Container connectors Created 
+ Container camunda-810-camunda-data-init-1 Starting 
+ Container camunda-810-camunda-data-init-1 Started 
+ Container camunda-810-camunda-data-init-1 Exited 
+ Container orchestration Starting 
+ Container orchestration Started 
+ Container orchestration Healthy 
+ Container connectors Starting 
+ Container connectors Started 
+ Container camunda-810-camunda-data-init-1 Exited 
+ Container orchestration Healthy 
+ Container connectors Healthy 
+Unable to find image 'node:24-alpine' locally
+24-alpine: Pulling from library/node
+83945018ef1d: Pulling fs layer
+da0a1c98e295: Pulling fs layer
+bb13f0333d2b: Pulling fs layer
+b2c0fd336fa5: Pulling fs layer
+ca2f7377a0cf: Download complete
+83945018ef1d: Download complete
+b2c0fd336fa5: Download complete
+d9902ad27010: Download complete
+da0a1c98e295: Download complete
+da0a1c98e295: Pull complete
+bb13f0333d2b: Download complete
+bb13f0333d2b: Pull complete
+83945018ef1d: Pull complete
+b2c0fd336fa5: Pull complete
+Digest: sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+Status: Downloaded newer image for node:24-alpine
+95b6673ea9e0
+mock node:24-alpine Up Less than a second
+connectors camunda/connectors-bundle:8.10.12 Up 15 seconds (healthy)
+orchestration camunda/camunda:8.10.16 Up 30 seconds (healthy)
+FAIL a template goes out with its variables, language and reference
+     HTTP 504 {"type":"about:blank","title":"DEADLINE_EXCEEDED","status":504,"detail":"Expected to handle request, but request timed out between gateway and broker","instance":"/v2/process-instances"}
+FAIL a recipient that is a number, not a text, is sent as text
+     HTTP 504 {"type":"about:blank","title":"DEADLINE_EXCEEDED","status":504,"detail":"Expected to handle request, but request timed out between gateway and broker","instance":"/v2/process-instances"}
+FAIL the same reference is not sent twice
+     HTTP 504 {"type":"about:blank","title":"DEADLINE_EXCEEDED","status":504,"detail":"Expected to handle request, but request timed out between gateway and broker","instance":"/v2/process-instances"}
+FAIL header, buttons and the sending number
+     HTTP 504 {"type":"about:blank","title":"DEADLINE_EXCEEDED","status":504,"detail":"Expected to handle request, but request timed out between gateway and broker","instance":"/v2/process-instances"}
+FAIL a text message
+     HTTP 504 {"type":"about:blank","title":"DEADLINE_EXCEEDED","status":504,"detail":"Expected to handle request, but request timed out between gateway and broker","instance":"/v2/process-instances"}
+done 07:28:09
+[]
+{"items":[{"processDefinitionId":"test-template","errorType":"JOB_NO_RETRIES","errorMessage":"Secret with name 'ARABYBOT_SEND_KEY' is not available | Error variables: {error={message=Secret with name 'ARABYBOT_SEND_KEY' is not available, type=io.camunda.connector.runtime.core.secret.SecretNotAvailableException}}","elementId":"Send","creationTime":"2026-12-29T07:24:10.417Z","state":"ACTIVE","tenantId":"<default>","incidentKey":"2251799813685448","processDefinitionKey":"2251799813685422","processInstanceKey":"2251799813685425","rootProcessInstanceKey":"2251799813685425","elementInstanceKey":"2251799813685432","jobKey":"2251799813685445"},{"processDefinitionId":"test-template","errorType":"JOB_NO_RETRIES","errorMessage":"Secret with name 'ARABYBOT_SEND_KEY' is not available | Error variables: {error={message=Secret with name 'ARABYBOT_SEND_KEY' is not available, type=io.camunda.connector.runtime.core.secret.SecretNotAvailableException}}","elementId":"Send","creationTime":"2026-12-29T07:24:54.772Z","state":"ACTIVE","tenantId":"<default>","incidentKey":"2251799813685660","processDefinitionKey":"2251799813685422","processInstanceKey":"2251799813685637","rootProcessInstanceKey":"2251799813685637","elementInstanceKey":"2251799813685644","jobKey":"2251799813685657"},{"processDefinitionId":"test-template","errorType":"JOB_NO_RETRIES","errorMessage":"Secret with name 'ARABYBOT_SEND_KEY' is not available | Error variables: {error={message=Secret with name 'ARABYBOT_SEND_KEY' is not available, type=io.camunda.connector.runtime.core.secret.SecretNotAvailableException}}","elementId":"Send","creationTime":"2026-12-29T07:25:39.777Z","state":"ACTIVE","tenantId":"<default>","incidentKey":"2251799813685825","processDefinitionKey":"2251799813685422","processInstanceKey":"2251799813685802","
+      2 WARN processDefinitionKey=2251799813685424, processInstanceKey=2251799813686019, elementInstanceKey=2251799813686026, jobKey=2251799813686037 1 --- [orker-virtual-4] i.c.c.r.s.EnvironmentSecretProvider      : Rejected connector secret 'ARABYBOT_SEND_KEY': environment variable 'ARABYBOT_SEND_KEY' exists but does not match the configured prefix 'CONNECTORS_SECRET'. Rename it to 'CONNECTORS_SECRETARABYBOT_SEND_KEY' to make it available as a connector secret.
+      2 WARN processDefinitionKey=2251799813685423, processInstanceKey=2251799813686079, elementInstanceKey=2251799813686084, jobKey=2251799813686092 1 --- [orker-virtual-5] i.c.c.r.s.EnvironmentSecretProvider      : Rejected connector secret 'ARABYBOT_SEND_KEY': environment variable 'ARABYBOT_SEND_KEY' exists but does not match the configured prefix 'CONNECTORS_SECRET'. Rename it to 'CONNECTORS_SECRETARABYBOT_SEND_KEY' to make it available as a connector secret.
+      2 WARN processDefinitionKey=2251799813685422, processInstanceKey=2251799813685802, elementInstanceKey=2251799813685809, jobKey=2251799813685822 1 --- [orker-virtual-2] i.c.c.r.s.EnvironmentSecretProvider      : Rejected connector secret 'ARABYBOT_SEND_KEY': environment variable 'ARABYBOT_SEND_KEY' exists but does not match the configured prefix 'CONNECTORS_SECRET'. Rename it to 'CONNECTORS_SECRETARABYBOT_SEND_KEY' to make it available as a connector secret.
+      2 WARN processDefinitionKey=2251799813685422, processInstanceKey=2251799813685637, elementInstanceKey=2251799813685644, jobKey=2251799813685657 1 --- [orker-virtual-1] i.c.c.r.s.EnvironmentSecretProvider      : Rejected connector secret 'ARABYBOT_SEND_KEY': environment variable 'ARABYBOT_SEND_KEY' exists but does not match the configured prefix 'CONNECTORS_SECRET'. Rename it to 'CONNECTORS_SECRETARABYBOT_SEND_KEY' to make it available as a connector secret.
+      2 WARN processDefinitionKey=2251799813685422, processInstanceKey=2251799813685425, elementInstanceKey=2251799813685432, jobKey=2251799813685445 1 --- [orker-virtual-0] i.c.c.r.s.EnvironmentSecretProvider      : Rejected connector secret 'ARABYBOT_SEND_KEY': environment variable 'ARABYBOT_SEND_KEY' exists but does not match the configured prefix 'CONNECTORS_SECRET'. Rename it to 'CONNECTORS_SECRETARABYBOT_SEND_KEY' to make it available as a connector secret.
+      2 WARN processDefinitionKey=2251799813685421, processInstanceKey=2251799813685924, elementInstanceKey=2251799813685931, jobKey=2251799813685947 1 --- [orker-virtual-3] i.c.c.r.s.EnvironmentSecretProvider      : Rejected connector secret 'ARABYBOT_SEND_KEY': environment variable 'ARABYBOT_SEND_KEY' exists but does not match the configured prefix 'CONNECTORS_SECRET'. Rename it to 'CONNECTORS_SECRETARABYBOT_SEND_KEY' to make it available as a connector secret.
+      1 WARN  1 --- [-worker-ELG-1-3] i.c.client.impl.CamundaCallCredentials   : The request's security level does not guarantee that the credentials will be confidential.
+      1 WARN  1 --- [           main] s.p.CamundaClientPropertiesPostProcessor : No 'camunda.client.auth.method' detected, will be set to 'none'
+      1 WARN  1 --- [           main] i.m.core.instrument.MeterRegistry        : This Gauge has been already registered (MeterId{name='executor.active', tags=[tag(name=camundaClientExecutor)]}), the registration will be ignored. Note that subsequent logs will be logged at debug level.
+      1 WARN  1 --- [           main] i.m.c.i.b.cache.CaffeineCacheMetrics     : The cache 'processDefinitions' is not recording statistics. No meters except 'cache.size' will be registered. Call 'Caffeine#recordStats()' prior to building the cache for metrics to be recorded.
