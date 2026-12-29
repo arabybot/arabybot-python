@@ -297,6 +297,7 @@ class ArabyBotMessage
 			return $more + array('status' => $status, 'note' => dol_trunc((string) $note, 240, 'right', 'UTF-8', 1));
 		};
 		$byhand = !empty($row->byhand);
+		$who = array();
 		try {
 			$rule = self::rule($row->event);
 			if (!$byhand && !$rule['on']) {
@@ -328,16 +329,16 @@ class ArabyBotMessage
 			return $done('sent', '', $who + $tries + array('api_id' => (string) ($answer['id'] ?? '')));
 		} catch (ArabyBotApiException $e) {
 			if ($e->kind === ArabyBotApiException::UNCERTAIN) {
-				return $done('unknown', $e->getMessage(), $tries);
+				return $done('unknown', $e->getMessage(), $who + $tries);
 			}
 			if ($byhand || $e->kind === ArabyBotApiException::REFUSED || $tries['attempts'] >= self::ATTEMPTS) {
-				return $done('failed', $e->getMessage(), $tries);
+				return $done('failed', $e->getMessage(), $who + $tries);
 			}
 			$stop = $e->kind === ArabyBotApiException::ACCOUNT;
 			// 5, 10, 20, 40 minutes, then every hour.
-			return $done('waiting', $e->getMessage(), $tries + array('send_after' => (string) $this->db->idate(dol_now() + min(3600, 300 * pow(2, min(6, (int) $row->attempts))))));
+			return $done('waiting', $e->getMessage(), $who + $tries + array('send_after' => (string) $this->db->idate(dol_now() + min(3600, 300 * pow(2, min(6, (int) $row->attempts))))));
 		} catch (Exception $e) {
-			return $done('failed', $e->getMessage(), $tries);
+			return $done('failed', $e->getMessage(), $who + $tries);
 		}
 	}
 

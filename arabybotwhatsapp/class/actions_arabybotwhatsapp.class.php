@@ -48,7 +48,11 @@ class ActionsArabyBotWhatsApp
 		global $user;
 
 		dol_include_once('/arabybotwhatsapp/class/arabybotmessage.class.php');
-		$event = ArabyBotEvents::BUTTONS[$parameters['currentcontext'] ?? ''] ?? '';
+		// Dolibarr calls a module once a page, in the first of the page's contexts ("main:invoicecard:globalcard"): look at them all.
+		$event = '';
+		foreach (explode(':', (string) ($parameters['context'] ?? '')) as $context) {
+			$event = ArabyBotEvents::BUTTONS[$context] ?? $event;
+		}
 		if ($event === '' || !is_object($object) || empty($object->id) || (int) $object->status < 1 || !$user->hasRight('arabybotwhatsapp', 'send') || getDolGlobalString('ARABYBOTWHATSAPP_API_KEY') === '') {
 			return '';
 		}

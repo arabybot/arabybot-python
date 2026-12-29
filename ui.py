@@ -20,7 +20,7 @@ with sync_playwright() as pw:
     for i,n in zip(ids,('good','refused')):
         p.goto(f'{B}/compta/facture/card.php?facid={i}'); p.locator('a.butAction',has_text=re.compile('^\\s*(Valider|Validate)\\s*$',re.I)).first.click(); p.wait_for_load_state(); p.wait_for_timeout(900); p.screenshot(path=f'out/{V}-3-{n}-valid.png')
         p.locator('.ui-dialog-buttonset button').first.click(); p.wait_for_load_state(); p.wait_for_timeout(2500); print('validated:',shown(p),'|',p.locator('.refid').first.inner_text().split('\n')[0]); p.goto(f'{B}/compta/facture/card.php?facid={i}')
-        g=p.locator('a:has-text("WhatsApp")').filter(has_text=re.compile('Send on|Envoyer sur|إرسال على')); print(n,'button',g.count()); p.screenshot(path=f'out/{V}-4-{n}-card.png',full_page=True)
+        g=p.locator('a[href*="action=arabybotsend"]'); print(n,'button',g.count()); p.screenshot(path=f'out/{V}-4-{n}-card.png',full_page=True)
         g.first.click(); p.wait_for_load_state(); p.wait_for_timeout(800); print('asks:',p.locator('.ui-dialog, .confirmmessage, .confirmquestions, table.valid').first.inner_text().replace('\n',' ')[:260]); p.screenshot(path=f'out/{V}-5-{n}-ask.png')
         p.locator('.ui-dialog-buttonset button').first.click(); p.wait_for_load_state(); p.wait_for_timeout(1500); print('after:',shown(p)); p.screenshot(path=f'out/{V}-6-{n}-after.png')
     for l in ('en_US','fr_FR','ar_SA'):
