@@ -1,0 +1,60 @@
+                   [--report-website-path VALUE]
+                   [--report-website-title VALUE]
+                   [--report-website-stylesheet-path VALUE]
+                   [--report-website-user VALUE]
+                   [--report-website-password VALUE]
+                   [--report-website-htpasswd-path VALUE]
+                   [--report-website-search-engines]
+                   [--report-html-path VALUE]
+                   [--report-html-stylesheet-path VALUE]
+                   [--scheduler-greedy-greediness VALUE]
+                   [--scheduler-greedy-omit-prioritize-by-temp-and-input]
+                   [--scheduler-ilp-solver VALUE]
+                   [--scheduler-ilp-solver-path VALUE]
+                   [targets ...]
+
+Snakemake is a Python based language and execution environment for GNU Make-
+like workflows.
+
+options:
+  -h, --help            show this help message and exit
+
+EXECUTION:
+  targets               Targets to build. May be rules or files.
+  --dry-run, --dryrun, -n
+                        Do not execute anything, and display what would be
+                        done. If you have a very large workflow, use `--dry-
+                        run --quiet` to just print a summary of the DAG of
+                        jobs. (default: False)
+  --profile PROFILE     Profile to use for configuring the Snakemake run with
+                        settings regarding the compute environment. Every key
+                        in this YAML file gets parsed into the respective
+                        command line argument: `executor: slurm` gets parsed
+                        to `--executor slurm`, `default-resources: mem_mb:
+                        16000` is interpreted as `--default-resources
+                        mem_mb=16000`, etc. You can specify a Snakemake
+                        profile as (i) a profile name, (ii) a relative path to
+                        a folder or (iii) the relative path to the profile
+                        YAML file itself. Snakemake will look for a folder
+                        with the profile name or the existence of the relative
+                        path in `/etc/xdg/snakemake`,
+                        `/home/runner/.config/snakemake` and the current
+                        working directory. Alternatively, you can also specify
+                        absolute paths. If a profile name or folder is given,
+                        it has to contain a file `profile.yaml` (or a
+                        `config.yaml` file, for backwards compatibility). This
+                        file can have an optional infix specifying a minimal
+                        snakemake version (for example `profile.v9+.yaml`).
+                        The profile can also be set via the environment
+                        variable `$SNAKEMAKE_PROFILE`. However, once you
+                        provide a profile via the command line argument
+                        `--profile`, this environment variable is ignored. And
+                        to override this variable without setting another one,
+                        provide the value `none` to this argument. Finally,
+                        you can specify this argument multiple times. In this
+                        case, the profiles get merged with the later
+                        `--profile` instances overriding top-level entries in
+                        profiles specified earlier. For example, if the last
+                        `--profile` specifies the top level `default-
+                        resources:` keyword, all entries under that keyword
+                        from previous `--profile`s will be ignored. Similarly,
