@@ -1,0 +1,33 @@
+ℹ pass 17
+ℹ fail 0
+arabybot-sdk-1.1.0.tgz
+npm warn install-scripts Run `npm install -g --allow-scripts=protobufjs` to allow these scripts once, or `npm config set allow-scripts=protobufjs --location=user` to allow them for all global installs.
+Installed /home/runner/work/arabybot-python/pk/package
+exports DefaultPackageManager SkillInvocationMessageComponent formatSkillsForPrompt getPackageDir loadSkills loadSkillsFromDir parseSkillBlock
+SKILLS [["arabybot-sdk",398,"/home/runner/work/arabybot-python/arabybot-python/sdk/skills/arabybot-sdk/SKILL.md"]]
+DIAGNOSTICS []
+== intent validate
+0.5.7
+✅ Validated 1 skill file — all passed
+
+Warnings:
+  ⚠ package.json: @tanstack/intent is not in devDependencies
+  ⚠ Skill code blocks were not typechecked: TypeScript is not installed in this repository
+== a project that installs the package
+
+found 0 vulnerabilities
+
+1 intent-enabled package, 1 skill
+
+PACKAGE        SOURCE  VERSION  SKILLS  
+────────────────────────────────────────
+@arabybot/sdk  local   1.1.0    1       
+
+Skills:
+
+  @arabybot/sdk
+    arabybot-sdk  Write Node.js or TypeScript code that sends WhatsApp messages, verifies phone numbers with one-time codes (OTP) or reads and updates an ArabyBot store's orders, stock and prices, with the @arabybot/sdk package. Use when a project needs order, invoice or booking messages over WhatsApp, phone verification, or a link between a shop and another system, or when the code already imports @arabybot/sdk.
+      Load: npm exec --no -- intent load @arabybot/sdk#arabybot-sdk
+
+Notices:
+  ℹ intent.skills is not set — all discovered skill sources are surfaced. A future version will require an explicit intent.skills allowlist; add one to opt in to specific sources.
