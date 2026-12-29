@@ -1,0 +1,20 @@
+appwrite-traefik Up 17 seconds
+appwrite-task-interval Up 12 seconds
+appwrite Up 18 seconds (healthy)
+appwrite-task-maintenance Up 14 seconds
+appwrite-realtime Up 22 seconds
+appwrite-worker Up 13 seconds
+appwrite-task-scheduler Up 11 seconds
+appwrite-worker-executions Up 28 seconds
+appwrite-worker-mails Up 29 seconds
+appwrite-mqtt Up 31 seconds (healthy)
+exc1 Up 30 seconds (healthy)
+appwrite-browser Up 32 seconds
+appwrite-geo Up 31 seconds (healthy)
+appwrite-redis Up 29 seconds (healthy)
+appwrite-postgresql Up 29 seconds (healthy)
+appwrite-clickhouse-1 Up 31 seconds (healthy)
+orchestrator Up 30 seconds
+appwrite-autogravity Up 32 seconds (healthy)
+appwrite-console Up 32 seconds (healthy)
+appwrite-exiftool Up 32 seconds (healthy)

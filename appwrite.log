@@ -1,0 +1,60 @@
+
+[2m────────────────────────────────────────────────────────────[0m
+[1m[32mhttp.request[0m[2m · [0m[32m10.8ms[0m[2m · [0m[2m29e46a69[0m
+
+  [36mlevel                 [0m [37minfo[0m
+  [36mhttp.method           [0m [37mGET[0m
+  [36mhttp.uri              [0m [37m/v1/functions/whatsapp-login/executions[0m
+  [36mlistener.usage.event  [0m [37mAppwrite\Bus\Events\RequestCompleted[0m
+  [36mlistener.usage.success[0m [37mtrue[0m
+  [36mhttp.path             [0m [37m/v1/functions/:functionId/executions[0m
+  [36mhttp.response.code    [0m [37m200[0m
+
+[2m────────────────────────────────────────────────────────────[0m
+[1m[32mhttp.request[0m[2m · [0m[32m7.1ms[0m[2m · [0m[2m8c59e8f7[0m
+
+  [36mlevel                 [0m [37minfo[0m
+  [36mhttp.method           [0m [37mGET[0m
+  [36mhttp.uri              [0m [37m/v1/users[0m
+  [36mlistener.usage.event  [0m [37mAppwrite\Bus\Events\RequestCompleted[0m
+  [36mlistener.usage.success[0m [37mtrue[0m
+  [36mhttp.path             [0m [37m/v1/users[0m
+  [36mhttp.response.code    [0m [37m200[0m
+
+[2m────────────────────────────────────────────────────────────[0m
+[1m[32mhttp.request[0m[2m · [0m[32m23.6ms[0m[2m · [0m[2m47f9bd70[0m
+
+  [36mlevel                 [0m [37minfo[0m
+  [36mhttp.method           [0m [37mPOST[0m
+  [36mhttp.uri              [0m [37m/v1/functions/whatsapp-login/executions[0m
+  [36mlistener.log.event    [0m [37mAppwrite\Bus\Events\ExecutionCompleted[0m
+  [36mproject.id            [0m [37motp[0m
+  [36mfunction.id           [0m [37mwhatsapp-login[0m
+  [36mexecution.id          [0m [37m6b3395f23404baac8245[0m
+  [36mdeployment.id         [0m [37m6b3395e43f01a40f07dc[0m
+  [36mexecution.status      [0m [37mcompleted[0m
+  [36mlistener.log.success  [0m [37mtrue[0m
+  [36mlistener.usage.event  [0m [37mAppwrite\Bus\Events\RequestCompleted[0m
+  [36mlistener.usage.success[0m [37mtrue[0m
+  [36mhttp.path             [0m [37m/v1/functions/:functionId/executions[0m
+  [36mhttp.response.code    [0m [37m201[0m
+
+[2m────────────────────────────────────────────────────────────[0m
+[1m[32mhttp.request[0m[2m · [0m[32m27.7ms[0m[2m · [0m[2m06a53d9f[0m
+
+  [36mlevel                 [0m [37minfo[0m
+  [36mhttp.method           [0m [37mPOST[0m
+  [36mhttp.uri              [0m [37m/v1/functions/whatsapp-login/executions[0m
+  [36mlistener.log.event    [0m [37mAppwrite\Bus\Events\ExecutionCompleted[0m
+  [36mproject.id            [0m [37motp[0m
+  [36mfunction.id           [0m [37mwhatsapp-login[0m
+  [36mexecution.id          [0m [37m6b3395f23a6b3c9f4dfe[0m
+  [36mdeployment.id         [0m [37m6b3395e43f01a40f07dc[0m
+  [36mexecution.status      [0m [37mfailed[0m
+  [36mlistener.log.success  [0m [37mtrue[0m
+  [36mlistener.usage.event  [0m [37mAppwrite\Bus\Events\RequestCompleted[0m
+  [36mlistener.usage.success[0m [37mtrue[0m
+  [36mhttp.path             [0m [37m/v1/functions/:functionId/executions[0m
+  [36mhttp.response.code    [0m [37m201[0m
+
+[2m────────────────────────────────────────────────────────────[0m
