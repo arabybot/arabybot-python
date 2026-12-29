@@ -11,7 +11,13 @@ const see = async (name) => {
 }
 try {
   await page.goto('http://127.0.0.1:8000/', { waitUntil: 'load' }); await page.waitForTimeout(4000); await see('home')
-  await page.keyboard.press('Escape'); await page.waitForTimeout(800)
-  await page.goto('http://127.0.0.1:8000/connections'); await page.waitForTimeout(4000); await see('connections')
+  await page.getByRole('button', { name: 'Close modal' }).click(); await page.waitForTimeout(1000); await see('closed')
+  await page.goto('http://127.0.0.1:8000/connections'); await page.waitForTimeout(3000)
+  if (await page.getByRole('button', { name: 'Close modal' }).count()) await page.getByRole('button', { name: 'Close modal' }).click()
+  await page.waitForTimeout(800); await see('connections')
+  const add = page.getByRole('button', { name: /add connection/i }); if (await add.count()) { await add.first().click(); await page.waitForTimeout(2500) }
+  await see('add')
+  const search = page.getByPlaceholder(/search/i); console.log('search boxes', await search.count())
+  await search.last().fill('araby'); await page.waitForTimeout(2500); await see('searched')
 } catch (e) { console.log('stopped:', e.message) }
 await browser.close()
