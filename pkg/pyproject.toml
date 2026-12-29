@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "snakemake-report-plugin-website"
+version = "1.0.0"
+description = "Snakemake report plugin that writes the report as a folder for any web server, with a password if you want."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "ArabyHost", email = "support@arabyhost.com" }]
+requires-python = ">=3.11"
+dependencies = [
+    "bcrypt>=4",
+    "snakemake[reports]>=9.12,<10",
+    "snakemake-interface-common>=1.20.1,<2",
+    "snakemake-interface-report-plugins>=1.2.0,<3",
+]
+keywords = ["snakemake", "plugin", "report", "website", "htaccess", "workflow"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Scientific/Engineering",
+]
+
+[project.urls]
+Homepage = "https://arabyhost.com/en/"
+Documentation = "https://github.com/arabyhost/snakemake-report-plugin-website#readme"
+Repository = "https://github.com/arabyhost/snakemake-report-plugin-website"
+Issues = "https://github.com/arabyhost/snakemake-report-plugin-website/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["B", "C4", "E", "F", "I", "N", "PL", "RUF", "SIM", "UP", "W"]
+ignore = ["PLR2004", "UP045"]
