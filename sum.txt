@@ -1,0 +1,69 @@
+=== server, node v24.24.0
+
+found 0 vulnerabilities
+
+> test
+> node --test test/server.test.js
+
+✔ sign in with a local number and a code, both in Arabic digits (219.872597ms)
+✔ what the visitor is told, and what stays in the log (19.714438ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 357.465772
+--- node 22
+ok 2 - what the visitor is told, and what stays in the log
+  ---
+  duration_ms: 22.609487
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 342.01011
+=== app
+
+Your application code is in ./lib/main.dart.
+
+README.md
+analysis_options.yaml
+android
+lib
+login.iml
+pubspec.lock
+pubspec.yaml
+test
+--- lib kept
+same
+::group::✅ Passing tests
+✅ sign in from Arabic digits, a wrong code, then the paste button
+✅ opened with no connection, and a token the server does not know
+✅ asked too soon
+✅ a new code after a minute, and another number
+✅ digitsOnly refuses Arabic digits
+::endgroup::
+🎉 5 tests passed.
+code.png
+fonts
+in.png
+phone.png
+sent.png
+widget_test.dart
+wrong.png
+Running Gradle task 'assembleDebug'...                            217.4s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk
+--- demo log
+> node --import ./test/fake-arabybot.js server.js
+
+WhatsApp to +201001234567: your code is 482913
+WhatsApp to +966555550001: your code is 482913
+WhatsApp to +966555550001: your code is 482913
