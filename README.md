@@ -97,6 +97,8 @@ client.otp.ping()              # the app behind the key
 
 When the secret is given, every request is signed (`X-Signature: sha256=…`). This matches the app's «Sign requests» setting. The SDK never retries a code limit (`cooldown`, `rate_limit_phone`) on its own: you get the error with `retry_after` and decide what to tell the person.
 
+Codes can go out from ArabyBot's shared number, with no monthly fee and no Meta account. [WhatsApp OTP providers compared](https://arabybot.com/guides/whatsapp-otp-providers?lang=en) shows what the other ways cost.
+
 ## Store API
 
 ```python
