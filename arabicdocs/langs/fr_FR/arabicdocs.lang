@@ -1,0 +1,10 @@
+# Arabic documents
+ModuleArabicDocsName = Documents arabes
+ArabicDocsDescription = Factures, commandes et devis de droite à gauche, avec le total en toutes lettres arabes
+ArabicDocsDescriptionLong = Trois modèles pour les entreprises qui écrivent en arabe : facture, commande client et devis, dessinés de droite à gauche, avec le total en toutes lettres arabes. Les noms d’articles arabes gardent l’ordre de leurs mots dans tous les autres modèles aussi.
+ArabicDocsTemplate = Arabe, de droite à gauche, total en toutes lettres
+ArabicDocsSetup = Documents arabes
+ArabicDocsSetupHelp = Un document en arabe est dessiné de droite à gauche. Un document dans une autre langue sort exactement comme le modèle d’origine le dessine.
+ArabicDocsDefault = Utiliser le modèle arabe par défaut pour
+ArabicDocsWords = Écrire le total en toutes lettres arabes
+ArabicDocsNoCurrency = %s n’a pas encore de forme arabe : le total est imprimé en chiffres seulement.
