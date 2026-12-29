@@ -1,0 +1,15 @@
+vendor/laravel/framework/src/Illuminate/Console/Scheduling/ManagesAttributes.php:145:    public function withoutOverlapping($expiresAt = 1440)
+146-    {
+147-        $this->withoutOverlapping = true;
+148-
+149-        $this->expiresAt = $expiresAt;
+150-
+151-        return $this->skip(function () {
+152-            return $this->mutex->exists($this);
+153-        });
+154-    }
+155-
+156-    /**
+157-     * Allow the event to only run on one server for each cron expression.
+158-     *
+159-     * @return $this

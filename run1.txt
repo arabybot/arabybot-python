@@ -1,0 +1,4 @@
+
+  2026-12-29 11:21:33 Running ['artisan' queue:work --stop-when-empty] in background  5.65ms DONE
+  ⇂ ('/usr/bin/php8.5' 'artisan' queue:work --stop-when-empty > '/dev/null' 2>&1 ; '/usr/bin/php8.5' 'artisan' schedule:finish "framework/schedule-db6332c07af5786aeb82bdd4c8b5d2fa54c46eec" "$?") > '/dev/null' 2>&1 &  
+

@@ -1,0 +1,64 @@
+Laravel Framework 12.78.0
+DB_CONNECTION=sqlite
+QUEUE_CONNECTION=database
+CACHE_STORE=database
+#### Laravel 12, version:v12.78.0
+   [plain/worker9] started: start20 
+      left running: 0  no lock left
+      next minute:   2026-12-29 11:20:46 Running ['artisan' queue:work --stop-when-empty]  3s DONE
+      next minute:   ⇂ '/usr/bin/php8.5' 'artisan' queue:work --stop-when-empty > '/dev/null' 2>&1  
+   [plain/all9] started: start20 
+      3523 php artisan schedule:run
+      3527 sh -c '/usr/bin/php8.5' 'artisan' queue:work --stop-when-empty > '/dev/null' 2>&1
+      3528 /usr/bin/php8.5 artisan queue:work --stop-when-empty
+      left running: 0  LOCK in cache_locks, laravel-cache-framework/schedule-db6332c..., 1439.9 minutes left 
+      next minute:    INFO  No scheduled commands are ready to run.  
+   [plain/parent9] started: start20 
+      left running: 2  LOCK in cache_locks, laravel-cache-framework/schedule-db6332c..., 1439.9 minutes left 
+      next minute:    INFO  No scheduled commands are ready to run.  
+   [plain/all15] started: start20 
+      left running: 1  LOCK in cache_locks, laravel-cache-framework/schedule-db6332c..., 1439.9 minutes left 
+      next minute:    INFO  No scheduled commands are ready to run.  
+   [background/worker9] started: start20 
+      left running: 0  LOCK in cache_locks, laravel-cache-framework/schedule-db6332c..., 1439.9 minutes left 
+      next minute:    INFO  No scheduled commands are ready to run.  
+   [background/all9] started: start20 
+      3703 sh -c ('/usr/bin/php8.5' 'artisan' queue:work --stop-when-empty > '/dev/null' 2>&1 ; '/usr/bin/php8.5' 'a
+      3704 /usr/bin/php8.5 artisan queue:work --stop-when-empty
+      left running: 0  LOCK in cache_locks, laravel-cache-framework/schedule-db6332c..., 1439.9 minutes left 
+      next minute:    INFO  No scheduled commands are ready to run.  
+   -- withoutOverlapping(1), all killed, then every 15 seconds
+LOCK in cache_locks, laravel-cache-framework/schedule-db6332c..., 0.9 minutes left       1s:    INFO  No scheduled commands are ready to run.  
+      15s:    INFO  No scheduled commands are ready to run.  
+      29s:    INFO  No scheduled commands are ready to run.  
+      44s:    INFO  No scheduled commands are ready to run.  
+      61s:   2026-12-29 11:22:47 Running ['artisan' queue:work --stop-when-empty]  3s DONE
+      78s:   2026-12-29 11:23:04 Running ['artisan' queue:work --stop-when-empty]  3s DONE
+      jobs log: start20 
+   -- job that lives longer than the lock (lock 1 minute, job 100 s): do two run?
+      workers running: 4
+      3868 php artisan schedule:run
+      3872 sh -c '/usr/bin/php8.5' 'artisan' queue:work --stop-when-empty > '/dev/null' 2>&1
+      3873 /usr/bin/php8.5 artisan queue:work --stop-when-empty
+      3901 php artisan schedule:run
+      3905 sh -c '/usr/bin/php8.5' 'artisan' queue:work --stop-when-empty > '/dev/null' 2>&1
+      3906 /usr/bin/php8.5 artisan queue:work --stop-when-empty
+      jobs log: start100 start5 end5 
+   -- flock from cron, no scheduler
+      second copy while the first runs: exit 1
+      after kill -9:   2026-12-29 11:24:55 App\Jobs\Slow .................................. RUNNING
+      after kill -9:   2026-12-29 11:24:56 App\Jobs\Slow .................................. 1s DONE
+      exit 0
+      jobs log: start20 start1 end1 
+   -- the job that was cut off: when does it come back? (retry_after)
+43:            'retry_after' => (int) env('DB_QUEUE_RETRY_AFTER', 90),
+51:            'retry_after' => (int) env('BEANSTALKD_QUEUE_RETRY_AFTER', 90),
+      3s: 
+      20s: 
+      38s: 
+      55s: 
+      72s: 
+      89s: 
+      106s:   2026-12-29 11:26:47 App\Jobs\Slow .............................. 3.60ms FAIL
+      123s: 
+  2026-12-29 11:26:47 fe84cc60-8451-46e6-9d1b-61f003926542  database@default App\Jobs\Slow  

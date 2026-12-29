@@ -1,0 +1,66 @@
+Laravel Framework 13.49.0
+DB_CONNECTION=sqlite
+QUEUE_CONNECTION=database
+CACHE_STORE=database
+#### Laravel 13, version:v13.49.0
+   [plain/worker9] started: start20 
+      left running: 0  no lock left
+      next minute:   2026-12-29 11:13:51 Running ['artisan' queue:work --stop-when-empty]  3s DONE
+      next minute:   ⇂ '/usr/bin/php8.5' 'artisan' queue:work --stop-when-empty > '/dev/null' 2>&1  
+   [plain/all9] started: start20 
+      2667 php artisan schedule:run
+      2669 sh -c '/usr/bin/php8.5' 'artisan' queue:work --stop-when-empty > '/dev/null' 2>&1
+      2670 /usr/bin/php8.5 artisan queue:work --stop-when-empty
+      left running: 0  LOCK in cache_locks, laravel-cache-framework/schedule-db6332c..., 1439.9 minutes left 
+      next minute:    INFO  No scheduled commands are ready to run.  
+   [plain/parent9] started: start20 
+      left running: 2  LOCK in cache_locks, laravel-cache-framework/schedule-db6332c..., 1439.9 minutes left 
+      next minute:    INFO  No scheduled commands are ready to run.  
+   [plain/all15] started: start20 
+      left running: 1  no lock left
+      next minute:   2026-12-29 11:14:25 Running ['artisan' queue:work --stop-when-empty]  3s DONE
+      next minute:   ⇂ '/usr/bin/php8.5' 'artisan' queue:work --stop-when-empty > '/dev/null' 2>&1  
+   [background/worker9] started: start20 
+      left running: 0  LOCK in cache_locks, laravel-cache-framework/schedule-db6332c..., 1439.9 minutes left 
+      next minute:    INFO  No scheduled commands are ready to run.  
+   [background/all9] started: start20 
+      2788 sh -c ('/usr/bin/php8.5' 'artisan' queue:work --stop-when-empty > '/dev/null' 2>&1 ; '/usr/bin/php8.5' 'a
+      2789 /usr/bin/php8.5 artisan queue:work --stop-when-empty
+      left running: 0  LOCK in cache_locks, laravel-cache-framework/schedule-db6332c..., 1439.9 minutes left 
+      next minute:    INFO  No scheduled commands are ready to run.  
+   -- withoutOverlapping(1), all killed, then every 15 seconds
+LOCK in cache_locks, laravel-cache-framework/schedule-db6332c..., 0.9 minutes left       1s:    INFO  No scheduled commands are ready to run.  
+      15s:    INFO  No scheduled commands are ready to run.  
+      29s:    INFO  No scheduled commands are ready to run.  
+      43s:    INFO  No scheduled commands are ready to run.  
+      61s:   2026-12-29 11:15:55 Running ['artisan' queue:work --stop-when-empty]  3s DONE
+      78s:   2026-12-29 11:16:12 Running ['artisan' queue:work --stop-when-empty]  3s DONE
+      jobs log: start20 
+   -- job that lives longer than the lock (lock 1 minute, job 100 s): do two run?
+      workers running: 4
+      2918 php artisan schedule:run
+      2920 sh -c '/usr/bin/php8.5' 'artisan' queue:work --stop-when-empty > '/dev/null' 2>&1
+      2921 /usr/bin/php8.5 artisan queue:work --stop-when-empty
+      2942 php artisan schedule:run
+      2944 sh -c '/usr/bin/php8.5' 'artisan' queue:work --stop-when-empty > '/dev/null' 2>&1
+      2945 /usr/bin/php8.5 artisan queue:work --stop-when-empty
+      jobs log: start100 start5 end5 
+   -- flock from cron, no scheduler
+      second copy while the first runs: exit 1
+      after kill -9:   2026-12-29 11:18:03 App\Jobs\Slow .................................. RUNNING
+      after kill -9:   2026-12-29 11:18:04 App\Jobs\Slow .................................. 1s DONE
+      after kill -9:   2026-12-29 11:18:07 Worker STOPPED Queue empty
+      exit 0
+      jobs log: start20 start1 end1 
+   -- the job that was cut off: when does it come back? (retry_after)
+43:            'retry_after' => (int) env('DB_QUEUE_RETRY_AFTER', 90),
+51:            'retry_after' => (int) env('BEANSTALKD_QUEUE_RETRY_AFTER', 90),
+      3s:   2026-12-29 11:18:15 Worker STOPPED Queue empty
+      20s:   2026-12-29 11:18:32 Worker STOPPED Queue empty
+      37s:   2026-12-29 11:18:49 Worker STOPPED Queue empty
+      55s:   2026-12-29 11:19:07 Worker STOPPED Queue empty
+      72s:   2026-12-29 11:19:24 Worker STOPPED Queue empty
+      89s:   2026-12-29 11:19:41 Worker STOPPED Queue empty
+      106s:   2026-12-29 11:19:58 Worker STOPPED Queue empty
+      123s:   2026-12-29 11:20:15 Worker STOPPED Queue empty
+  2026-12-29 11:19:55 5b0563a2-4380-4929-8890-10e0ac8c1296  database@default App\Jobs\Slow  

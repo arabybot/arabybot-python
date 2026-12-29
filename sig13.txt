@@ -1,0 +1,3 @@
+vendor/laravel/framework/src/Illuminate/Console/Scheduling/ScheduleWorkCommand.php:123:        $this->trap(fn (): array => [SIGINT, SIGTERM, SIGQUIT], function (): void {
+vendor/laravel/framework/src/Illuminate/Console/Scheduling/Event.php:903:        foreach ([SIGTERM, SIGINT, SIGQUIT] as $signal) {
+vendor/laravel/framework/src/Illuminate/Console/Scheduling/Event.php:904:            pcntl_signal($signal, function (): never {
