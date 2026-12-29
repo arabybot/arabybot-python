@@ -265,7 +265,7 @@ if ($tab === 'messages' && $connected) {
 		}
 		$samples = array();
 		foreach ($about['fields'] as $i => $field) {
-			$samples[] = '<span dir="ltr">{{'.($i + 1).'}} = '.dol_escape_htmltag(ArabyBotEvents::FIELDS[$field]).'</span>';
+			$samples[] = '<span dir="ltr" class="nowrap">{{'.($i + 1).'}} = '.dol_escape_htmltag(ArabyBotEvents::FIELDS[$field]).'</span>';
 		}
 		print '<tr class="oddeven"><td class="tdtop"><label><input type="checkbox" name="'.$event.'_on" value="1"'.($rule['on'] ? ' checked' : '').'> <b>'.$langs->trans('ArabyBotEvent_'.$event).'</b></label><br><span class="opacitymedium small">'.$langs->trans('ArabyBotWhen_'.$event).'</span>';
 		print '<details class="paddingtop"><summary>'.$langs->trans('ArabyBotReady').'</summary><div class="small">'.str_replace($mine, '<b>'.$mine.'</b>', $langs->trans($about['file'] ? 'ArabyBotReadyHelpFile' : 'ArabyBotReadyHelp', $mine)).$ready.$langs->trans('ArabyBotSamples').' '.implode(' &middot; ', $samples).'</div></details></td>';
