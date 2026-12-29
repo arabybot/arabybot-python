@@ -1,0 +1,43 @@
+{
+  "name": "datocms-plugin-fix-arabic-text",
+  "version": "1.0.0",
+  "description": "Finds Arabic text that shows as symbols, like Ø§Ù„Ø³Ù„Ø§Ù…, in the record you are editing and turns it into letters again.",
+  "homepage": "https://arabyhost.com/en/",
+  "bugs": {
+    "email": "support@arabyhost.com"
+  },
+  "author": "ArabyHost <support@arabyhost.com> (https://arabyhost.com/en/)",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "datocms",
+    "datocms-plugin",
+    "sidebar",
+    "arabic",
+    "encoding",
+    "mojibake",
+    "utf-8",
+    "import",
+    "migration"
+  ],
+  "datoCmsPlugin": {
+    "title": "Repair damaged Arabic text",
+    "coverImage": "docs/cover.png",
+    "previewImage": "docs/preview.png",
+    "entryPoint": "dist/index.html",
+    "permissions": []
+  },
+  "files": [
+    "dist",
+    "docs"
+  ],
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=esm --target=es2022 --outdir=dist && cp index.html dist/",
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "datocms-plugin-sdk": "^3.1.0",
+    "esbuild": "^0.28.2",
+    "fix-arabic-text": "^1.1.0"
+  }
+}
