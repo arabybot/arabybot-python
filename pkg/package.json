@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "bash test/store.sh 9.2.x-8.4-apache" },
+  "devDependencies": { "playwright-core": "^1.60.0" }
+}

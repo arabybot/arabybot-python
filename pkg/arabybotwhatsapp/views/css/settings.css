@@ -1,0 +1,43 @@
+/* ArabyBot WhatsApp: the settings page */
+#abwa{--ink:#16232b;--soft:#5b6b75;--line:#dfe5e8;--wa:#0b7a4b;--tint:#eef7f2;color:var(--ink);font-size:14px;line-height:1.6;max-width:920px}
+#abwa *{box-sizing:border-box}
+#abwa section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin:0 0 18px}
+#abwa h2{font-size:18px;font-weight:600;margin:0 0 12px;color:var(--ink)}
+#abwa h3{font-size:15px;font-weight:600;margin:0;color:var(--ink)}
+#abwa p{margin:0 0 10px}
+#abwa .soft{color:var(--soft);font-size:13px}
+#abwa label{display:block;font-weight:600;margin:0 0 4px}
+#abwa label.tick{display:flex;gap:9px;align-items:flex-start;font-weight:400;margin:0 0 6px;cursor:pointer}
+#abwa label.tick input{margin:4px 0 0;width:16px;height:16px;flex:none}
+#abwa input[type=text],#abwa select{width:100%;max-width:100%;height:38px;border:1px solid #b9c5cb;border-radius:7px;padding:6px 10px;background:#fff;color:var(--ink);font-size:14px}
+#abwa input:focus-visible,#abwa select:focus-visible,#abwa button:focus-visible,#abwa a:focus-visible{outline:2px solid var(--wa);outline-offset:2px}
+#abwa button{border:1px solid #b9c5cb;background:#fff;color:var(--ink);border-radius:7px;padding:7px 14px;font-size:14px;cursor:pointer;min-height:38px}
+#abwa button.main{background:var(--wa);border-color:var(--wa);color:#fff;font-weight:600}
+#abwa button:disabled{opacity:.55;cursor:default}
+#abwa .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:0 0 14px}
+#abwa .say{border-radius:7px;padding:9px 13px;margin:10px 0;background:var(--tint);color:#0a4d31}
+#abwa .say.bad{background:#fdeeee;color:#8c1d1d}
+#abwa .wrong{color:#a02020;font-size:13px;margin:4px 0 0}
+#abwa .msg{border-top:1px solid var(--line);padding:16px 0 4px}
+#abwa .msg:first-of-type{border-top:0;padding-top:4px}
+#abwa .msg>header{display:flex;gap:12px;align-items:flex-start}
+#abwa .msg>header input{width:18px;height:18px;margin:3px 0 0;flex:none}
+#abwa .msg .in{margin:12px 0 0;padding-inline-start:30px}
+#abwa .places{display:flex;flex-wrap:wrap;gap:8px}
+#abwa .places span{display:flex;align-items:center;gap:6px}
+#abwa .places select{width:auto;min-width:130px}
+#abwa details{margin:12px 0}
+#abwa summary{display:list-item;cursor:pointer;color:var(--wa);font-weight:600}
+#abwa pre{white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere;background:#f5f8f9;border:1px solid var(--line);border-radius:7px;padding:11px 13px;margin:6px 0;font:inherit;color:var(--ink)}
+#abwa code{background:#f1f4f5;color:var(--ink);padding:2px 6px;border-radius:5px;font-size:13px;unicode-bidi:isolate}
+#abwa .row1{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:8px 0}
+#abwa .row1 input[type=text],#abwa .row1 select{width:auto;flex:0 1 230px}
+#abwa table{width:100%;border-collapse:collapse;margin:8px 0 14px}
+#abwa th,#abwa td{text-align:start;padding:7px 9px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}
+#abwa .addr{display:block;direction:ltr;text-align:left;overflow-wrap:anywhere;padding:9px 12px}
+#abwa button.main:hover:not(:disabled){background:#096640}
+#abwa .bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 18px}
+#abwa a{color:var(--wa);text-decoration:underline}
+#abwa input[type=checkbox]{accent-color:var(--wa)}
+#abwa h2,#abwa h3{text-transform:none;letter-spacing:0;border:0;padding:0;font-family:inherit}
+#abwa section{height:auto}
