@@ -26,7 +26,7 @@ jobs:
           - { opencart: 4.1.0.4, php: "8.3", server: fpm }
           - { opencart: 4.0.2.3, php: "8.1" }
           - { opencart: 3.0.5.1, php: "8.3", server: fpm }
-          - { opencart: 3.0.3.9, php: "7.4" }
+          - { opencart: 3.0.3.9, php: "8.0" }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
