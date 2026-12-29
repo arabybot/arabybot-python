@@ -86,7 +86,10 @@ test('it tries again with the same reference', async () => {
 		['same', 'same', 'same'],
 	)
 	const down = server(new Error('offline'))
-	assert.deepEqual(await send(KEY, '1', '', text, 'r', { fetch: down.fetch, waits: [1, 1] }).then((a) => a.reason), 'ArabyBot could not be reached')
+	assert.deepEqual(
+		await send(KEY, '1', '', text, 'r', { fetch: down.fetch, waits: [1, 1] }).then((a) => a.reason),
+		'ArabyBot could not be reached',
+	)
 	assert.equal(down.calls.length, 3)
 })
 

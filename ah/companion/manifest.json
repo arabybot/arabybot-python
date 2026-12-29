@@ -23,17 +23,6 @@
 	},
 	"legacyIds": [],
 	"manufacturer": "ArabyHost",
-	"products": [
-		"Domain Expiry"
-	],
-	"keywords": [
-		"certificate",
-		"tls",
-		"ssl",
-		"https",
-		"website",
-		"whois",
-		"rdap",
-		"monitoring"
-	]
+	"products": ["Domain Expiry"],
+	"keywords": ["certificate", "tls", "ssl", "https", "website", "whois", "rdap", "monitoring"]
 }

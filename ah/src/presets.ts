@@ -55,7 +55,11 @@ export function UpdatePresets(self: ModuleInstance): void {
 	self.setPresetDefinitions(structure, presets)
 }
 
-function group(id: string, name: string, presets: string[]): { id: string; name: string; type: 'simple'; presets: string[] } {
+function group(
+	id: string,
+	name: string,
+	presets: string[],
+): { id: string; name: string; type: 'simple'; presets: string[] } {
 	return { id, name, type: 'simple', presets }
 }
 

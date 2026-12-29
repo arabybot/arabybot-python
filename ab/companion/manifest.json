@@ -23,14 +23,6 @@
 	},
 	"legacyIds": [],
 	"manufacturer": "ArabyBot",
-	"products": [
-		"WhatsApp"
-	],
-	"keywords": [
-		"message",
-		"notification",
-		"alert",
-		"sms",
-		"chat"
-	]
+	"products": ["WhatsApp"],
+	"keywords": ["message", "notification", "alert", "sms", "chat"]
 }

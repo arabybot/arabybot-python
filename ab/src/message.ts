@@ -6,8 +6,7 @@ const WAITS = [2_000, 6_000]
 const MOST = 20
 
 export type Letter =
-	| { kind: 'text'; text: string }
-	| { kind: 'template'; template: string; language: string; variables: string[] }
+	{ kind: 'text'; text: string } | { kind: 'template'; template: string; language: string; variables: string[] }
 
 export type Answer = {
 	/** sent: WhatsApp took it. unsure: it was handed over, WhatsApp has not confirmed. failed: it did not go out. */
@@ -76,15 +75,12 @@ export async function send(
 	const body: Record<string, unknown> = { to, reference, ...content }
 	if (from) body.from = from
 	const waits = tools.waits ?? WAITS
-	let last: Answer = failed('ArabyBot did not answer')
 
 	for (let attempt = 0; ; attempt++) {
-		const answer = await once(key, API + kind, body, tools)
-		if (!answer.again) return answer
-		last = answer
-		if (attempt >= waits.length || tools.signal?.aborted) return last
+		const { again, ...answer } = await once(key, API + kind, body, tools)
+		if (!again || attempt >= waits.length || tools.signal?.aborted) return answer
 		await pause(waits[attempt], tools.signal)
-		if (tools.signal?.aborted) return last
+		if (tools.signal?.aborted) return answer
 	}
 }
 

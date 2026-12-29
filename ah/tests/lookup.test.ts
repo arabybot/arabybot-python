@@ -42,7 +42,12 @@ function registries(pages: Record<string, any>, whois: Record<string, string | n
 test('a domain over RDAP', async () => {
 	const r = registries({ 'https://rdap.example/com/v1/domain/example.com': domain('2099-08-13T04:00:00Z') })
 	const found = await r.read('www.example.com')
-	assert.deepEqual(found, { state: 'ok', name: 'example.com', ends: Date.UTC(2099, 7, 13, 4), registrar: 'Example Registrar' })
+	assert.deepEqual(found, {
+		state: 'ok',
+		name: 'example.com',
+		ends: Date.UTC(2099, 7, 13, 4),
+		registrar: 'Example Registrar',
+	})
 	await r.read('example.net')
 	assert.equal(r.asked.filter((url: string) => url === LIST).length, 1, 'the list of registries is fetched once')
 })
@@ -56,25 +61,51 @@ test('states', async () => {
 	const at = 'https://rdap.example/com/v1/domain/a.com'
 	assert.equal((await registries({ [at]: domain('2099-01-01', ['client hold']) }).read('a.com')).state, 'hold')
 	assert.equal((await registries({ [at]: domain('2020-01-01') }).read('a.com')).state, 'expired')
-	assert.equal((await registries({ [at]: domain('2020-01-01', ['pending delete', 'redemption period']) }).read('a.com')).state, 'deleted')
+	assert.equal(
+		(await registries({ [at]: domain('2020-01-01', ['pending delete', 'redemption period']) }).read('a.com')).state,
+		'deleted',
+	)
 	assert.equal((await registries({ [at]: 503 }).read('a.com')).state, 'silent')
 	assert.equal((await registries({ [LIST]: 500 }).read('a.com')).state, 'silent')
 	assert.equal((await registries({}).read('a.com')).state, 'free')
-	assert.equal((await registries({}, {}, true).read('a.com')).state, 'none', 'it has name servers, so it belongs to somebody')
+	assert.equal(
+		(await registries({}, {}, true).read('a.com')).state,
+		'none',
+		'it has name servers, so it belongs to somebody',
+	)
 	assert.equal((await registries({}).read('a.nosuchending')).state, 'free')
 })
 
 test('a country without RDAP', async () => {
-	const r = registries({}, {
-		'whois.iana.org zz': 'domain: ZZ\nwhois:        whois.nic.zz\n',
-		'whois.nic.zz example.com.zz': 'Domain Name: example.com.zz\nRegistrar: Local Names\nExpiry Date: 01-Mar-2099\n',
+	const r = registries(
+		{},
+		{
+			'whois.iana.org zz': 'domain: ZZ\nwhois:        whois.nic.zz\n',
+			'whois.nic.zz example.com.zz': 'Domain Name: example.com.zz\nRegistrar: Local Names\nExpiry Date: 01-Mar-2099\n',
+		},
+	)
+	assert.deepEqual(await r.read('www.example.com.zz'), {
+		state: 'ok',
+		name: 'example.com.zz',
+		ends: Date.UTC(2099, 2, 1),
+		registrar: 'Local Names',
 	})
-	assert.deepEqual(await r.read('www.example.com.zz'), { state: 'ok', name: 'example.com.zz', ends: Date.UTC(2099, 2, 1), registrar: 'Local Names' })
 })
 
 test('dates the way registries write them', () => {
 	const want = Date.UTC(2027, 2, 1)
-	for (const one of ['2027-03-01T10:00:00Z', '2027.03.01', '2027/03/01', '20270301', '2027-Mar-01', '01-Mar-2027', '1 March 2027', 'Mon, Mar 1 2027', '01.03.2027']) assert.equal(day(one), want, one)
+	for (const one of [
+		'2027-03-01T10:00:00Z',
+		'2027.03.01',
+		'2027/03/01',
+		'20270301',
+		'2027-Mar-01',
+		'01-Mar-2027',
+		'1 March 2027',
+		'Mon, Mar 1 2027',
+		'01.03.2027',
+	])
+		assert.equal(day(one), want, one)
 	assert.equal(day('03/01/2027'), 0, 'a day or a month? better no date than a wrong one')
 	assert.equal(day('01-03-2027', true), want)
 	assert.equal(day('soon'), 0)
@@ -85,8 +116,28 @@ test('certificates', async (t) => {
 	const folder = mkdtempSync(join(tmpdir(), 'cert-'))
 	t.after(() => rmSync(folder, { recursive: true }))
 	const [key, cert] = [join(folder, 'key.pem'), join(folder, 'cert.pem')]
-	execFileSync('openssl', ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '20', '-subj', '/CN=localhost/O=Test', '-keyout', key, '-out', cert], { stdio: 'ignore' })
-	const server = createServer({ key: readFileSync(key), cert: readFileSync(cert) }, (line) => line.on('error', () => {}))
+	execFileSync(
+		'openssl',
+		[
+			'req',
+			'-x509',
+			'-newkey',
+			'rsa:2048',
+			'-nodes',
+			'-days',
+			'20',
+			'-subj',
+			'/CN=localhost/O=Test',
+			'-keyout',
+			key,
+			'-out',
+			cert,
+		],
+		{ stdio: 'ignore' },
+	)
+	const server = createServer({ key: readFileSync(key), cert: readFileSync(cert) }, (line) =>
+		line.on('error', () => {}),
+	)
 	server.on('tlsClientError', () => {})
 	const quiet = plain((line) => line.destroy())
 	const port = await new Promise((done) => server.listen(0, '127.0.0.1', () => done((server.address() as any).port)))

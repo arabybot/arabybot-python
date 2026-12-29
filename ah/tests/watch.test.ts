@@ -33,15 +33,24 @@ test('what ends first', () => {
 		domain: { state: 'ok', name: 'b.com', ends: now + 200 * DAY, registrar: '' },
 		certificate: { state: 'ok', ends: now + 12 * DAY, issuer: '' },
 	}
-	assert.deepEqual(first([a, b, start('c.com')], now), { name: 'b.com', what: 'certificate', ends: now + 12 * DAY, days: 12 })
+	assert.deepEqual(first([a, b, start('c.com')], now), {
+		name: 'b.com',
+		what: 'certificate',
+		ends: now + 12 * DAY,
+		days: 12,
+	})
 	assert.equal(first([start('c.com')], now), undefined)
 	assert.equal(left('domain', a, now), 90)
 	assert.equal(left('certificate', a, now), undefined)
 })
 
 test('what counts as trouble', () => {
-	const known = (state: string, ends = now + DAY): any => ({ ...start('a.com'), domain: { state, ends, name: '', registrar: '' } })
-	for (const state of ['expired', 'hold', 'redemption', 'deleted', 'free']) assert.ok(trouble('domain', known(state), now), state)
+	const known = (state: string, ends = now + DAY): any => ({
+		...start('a.com'),
+		domain: { state, ends, name: '', registrar: '' },
+	})
+	for (const state of ['expired', 'hold', 'redemption', 'deleted', 'free'])
+		assert.ok(trouble('domain', known(state), now), state)
 	for (const state of ['ok', 'none', 'silent']) assert.ok(!trouble('domain', known(state), now), state)
 	assert.ok(!trouble('certificate', known('ok'), now), 'not looked at yet')
 	assert.equal(words('domain', known('ok', now - DAY), now), 'expired', 'it ended since the module looked')

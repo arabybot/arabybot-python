@@ -1,3 +1,4 @@
+import type { CompanionInputFieldDropdown } from '@companion-module/base'
 import type ModuleInstance from './main.js'
 import type { State } from './main.js'
 
@@ -9,7 +10,7 @@ export type FeedbacksSchema = {
 	failed: { type: 'boolean'; options: Options }
 }
 
-const whose = {
+const whose: CompanionInputFieldDropdown<'whose', string> = {
 	id: 'whose',
 	type: 'dropdown',
 	label: 'Which message',
@@ -18,7 +19,7 @@ const whose = {
 		{ id: 'button', label: 'The last one from this button' },
 		{ id: 'any', label: 'The last one from any button' },
 	],
-} as const
+}
 
 export function UpdateFeedbacks(self: ModuleInstance): void {
 	const last = (controlId: string, options: Options): State | undefined =>

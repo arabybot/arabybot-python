@@ -16,15 +16,12 @@ export function which(self: ModuleInstance, all: string): CompanionInputFieldDro
 		type: 'dropdown',
 		label: 'Domain',
 		default: 'all',
-		choices: [
-			{ id: 'all', label: all },
-			...[...self.watched.values()].map(({ name }) => ({ id: name, label: name })),
-		],
+		choices: [{ id: 'all', label: all }, ...[...self.watched.values()].map(({ name }) => ({ id: name, label: name }))],
 		allowCustom: true,
 	}
 }
 
-const what = {
+const what: CompanionInputFieldDropdown<'what', string> = {
 	id: 'what',
 	type: 'dropdown',
 	label: 'What',
@@ -34,13 +31,15 @@ const what = {
 		{ id: 'domain', label: 'The domain' },
 		{ id: 'certificate', label: 'The certificate' },
 	],
-} as const
+}
 
 export function UpdateFeedbacks(self: ModuleInstance): void {
 	const any = ({ domain, what }: Options, test: (one: What, known: Known) => boolean): boolean =>
 		self
 			.named(domain)
-			.some((known) => (['domain', 'certificate'] as const).some((one) => (what === 'both' || what === one) && test(one, known)))
+			.some((known) =>
+				(['domain', 'certificate'] as const).some((one) => (what === 'both' || what === one) && test(one, known)),
+			)
 
 	self.setFeedbackDefinitions({
 		ends_soon: {

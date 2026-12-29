@@ -22,7 +22,7 @@ jobs:
               echo "=== $m build"; yarn build 2>&1 | tail -40; echo "exit ${PIPESTATUS[0]}"
               echo "=== $m lint"; yarn lint 2>&1 | tail -60; echo "exit ${PIPESTATUS[0]}"
               echo "=== $m test"; yarn test 2>&1 | tail -70; echo "exit ${PIPESTATUS[0]}"
-              echo "=== $m package"; yarn package 2>&1 | tail -20; echo "exit ${PIPESTATUS[0]}"; ls -la *.tgz pkg 2>&1 | head -20
+              echo "=== $m package"; yarn package 2>&1 | tail -20; echo "exit ${PIPESTATUS[0]}"; yarn companion-module-check 2>&1 | tail; echo "check ${PIPESTATUS[0]}"; ls -la *.tgz pkg 2>&1 | head -20
             } >> $GITHUB_WORKSPACE/../out/sum.txt 2>&1
             mkdir -p $GITHUB_WORKSPACE/../out/$m; cp -r src tests companion README.md package.json yarn.lock $GITHUB_WORKSPACE/../out/$m/; cp *.tgz $GITHUB_WORKSPACE/../out/$m/ 2>/dev/null
             cd $GITHUB_WORKSPACE

@@ -37,7 +37,8 @@ export function GetConfigFields(): SomeCompanionConfigField[] {
 			type: 'textinput',
 			id: 'from',
 			label: 'Send from (only if you have several numbers)',
-			tooltip: 'One of your own WhatsApp numbers in ArabyBot, with the country code. Leave it empty to use the main one.',
+			tooltip:
+				'One of your own WhatsApp numbers in ArabyBot, with the country code. Leave it empty to use the main one.',
 			width: 6,
 			default: '',
 		},

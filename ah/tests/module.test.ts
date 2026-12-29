@@ -16,7 +16,10 @@ globalThis.fetch = (async (url: string) => {
 	const name = url.split('/').at(-1) ?? ''
 	asked.push(name)
 	if (!ends[name]) return new Response('', { status: 404 })
-	return Response.json({ objectClassName: 'domain', events: [{ eventAction: 'expiration', eventDate: new Date(Date.now() + ends[name] * DAY + 60_000).toISOString() }] })
+	return Response.json({
+		objectClassName: 'domain',
+		events: [{ eventAction: 'expiration', eventDate: new Date(Date.now() + ends[name] * DAY + 60_000).toISOString() }],
+	})
 }) as typeof fetch
 after(() => {
 	globalThis.fetch = real
@@ -43,7 +46,8 @@ function companion(): any {
 		setVariableValues: (values: any) => Object.assign(host.values, values),
 		checkFeedbacks: (types: string[]) => host.checked.push(...types),
 	}
-	host.look = (id: string, options: any) => host.feedbacks[id].callback({ id: 'f', feedbackId: id, controlId: 'b', options, type: 'boolean' }, {})
+	host.look = (id: string, options: any) =>
+		host.feedbacks[id].callback({ id: 'f', feedbackId: id, controlId: 'b', options, type: 'boolean' }, {})
 	return host
 }
 
@@ -64,7 +68,10 @@ test('days, dates and what ends first', async () => {
 	assert.equal(host.status.at(-1)[0], 'ok')
 	assert.equal(host.values.www_soon_com_days, 12)
 	assert.match(host.values.later_com_ends, /^\d{4}-\d\d-\d\d$/)
-	assert.deepEqual([host.values.next_name, host.values.next_what, host.values.next_days], ['www.soon.com', 'domain', 12])
+	assert.deepEqual(
+		[host.values.next_name, host.values.next_what, host.values.next_days],
+		['www.soon.com', 'domain', 12],
+	)
 	for (const id of Object.keys(host.values)) assert.ok(host.variables[id], id)
 	assert.ok(host.look('ends_soon', { domain: 'all', what: 'both', days: 30 }))
 	assert.ok(!host.look('ends_soon', { domain: 'all', what: 'both', days: 11 }))

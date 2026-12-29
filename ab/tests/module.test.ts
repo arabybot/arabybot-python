@@ -88,7 +88,16 @@ test('a failure is red, says why, and a refused key changes the status', async (
 	const host = await start()
 	status = 422
 	answer = { error_code: 'template_missing', message_en: 'No such template' }
-	const options = { to: '966501234567, 201001234567', template: 'call', language: '', value1: 'Sara', value2: '', value3: '', value4: '', value5: '' }
+	const options = {
+		to: '966501234567, 201001234567',
+		template: 'call',
+		language: '',
+		value1: 'Sara',
+		value2: '',
+		value3: '',
+		value4: '',
+		value5: '',
+	}
 	await host.press('send_template', options)
 	assert.equal(calls.length, 2)
 	assert.deepEqual([calls[0].language, calls[0].variables], ['en', ['Sara']])

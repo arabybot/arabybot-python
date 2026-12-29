@@ -11,7 +11,8 @@ export function UpdatePresets(self: ModuleInstance): void {
 				{
 					id: 'send',
 					name: 'Send',
-					description: 'Yellow while the message is on its way, green when WhatsApp took it, red when it did not go out.',
+					description:
+						'Yellow while the message is on its way, green when WhatsApp took it, red when it did not go out.',
 					type: 'simple',
 					presets: ['text', 'template'],
 				},
@@ -75,9 +76,7 @@ export function UpdatePresets(self: ModuleInstance): void {
 				bgcolor: 0x000000,
 			},
 			steps: [],
-			feedbacks: [
-				{ feedbackId: 'failed', options: { whose: 'any' }, style: { bgcolor: 0xc01818, color: 0xffffff } },
-			],
+			feedbacks: [{ feedbackId: 'failed', options: { whose: 'any' }, style: { bgcolor: 0xc01818, color: 0xffffff } }],
 		},
 	}
 
