@@ -1,0 +1,26 @@
+name: trial
+on: { push: { branches: [infra-flp5] } }
+permissions: { contents: write }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          mkdir -p /tmp/rep; exec > >(tee -a /tmp/rep/sum.txt) 2>&1
+          git clone -q --depth 1 -b stable https://github.com/flutter/flutter.git ~/flutter; export PATH="$HOME/flutter/bin:$HOME/.pub-cache/bin:$PATH"; flutter --version 2>&1 | grep -E "Flutter|Dart"
+          grep -rn 'localizationsDelegates' ~/.pub-cache/hosted/pub.dev/material_ui-*/lib 2>/dev/null | head -5
+          flutter pub get 2>&1 | tail -2; flutter pub get >/dev/null; grep -rln 'class GlobalMaterialLocalizations' ~/.pub-cache/hosted/pub.dev/material_ui-*/lib | head -3; dart format . >/tmp/f.txt; tail -3 /tmp/f.txt; git diff --stat; git diff > /tmp/rep/format.diff
+          flutter analyze 2>&1 | tail -15
+          flutter test --update-goldens 2>&1 | tr '\r' '\n' | grep -E "Expected|Actual|Which|Error|error|EXCEPTION|\[E\]|passed|failed|dart:[0-9]+" | tail -40
+          cp -r test/goldens /tmp/rep/ || true
+          mkdir -p doc; cp test/goldens/*.png doc/
+          cd example; flutter create --platforms=android,web . >/dev/null 2>&1; flutter analyze 2>&1 | tail -4; flutter build web 2>&1 | tail -2; cd ..; git clean -fdxq example -e lib -e pubspec.yaml; git checkout -q example 2>/dev/null
+          rm -f .gitignore.bak; git add -A; git -c user.name=t -c user.email=t@t.t commit -qm t; flutter pub publish --dry-run 2>&1 | tail -45
+          sudo apt-get install -yq webp >/dev/null 2>&1; dart pub global activate pana >/dev/null 2>&1; pana --no-warning --exit-code-threshold 200 . 2>&1 | sed -n '/^## /,$p' | grep -vE '^\|' | tail -90
+      - if: always()
+        run: |
+          cd /tmp/rep && echo "$GITHUB_SHA" > sha; git init -q -b infra-flp5-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-flp5-report

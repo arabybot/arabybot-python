@@ -1,0 +1,10 @@
+.github/
+test/fonts/
+test/goldens/
+doc/*.json
+build/
+.dart_tool/
+pubspec.lock
+example/android/
+example/web/
+example/ios/
