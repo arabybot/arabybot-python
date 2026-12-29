@@ -1,0 +1,24 @@
+name: One-time codes, the iPhone build
+on:
+  push:
+    branches: [infra-otpios1]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          set +e; mkdir -p $GITHUB_WORKSPACE/../out; O=$(cd $GITHUB_WORKSPACE/../out; pwd); S=$O/sum.txt; R=$GITHUB_WORKSPACE
+          { cd ~; git clone -q --depth 1 -b stable https://github.com/flutter/flutter.git; export PATH=$PATH:~/flutter/bin; flutter config --no-analytics >/dev/null 2>&1; flutter --version 2>&1 | grep -E "^(Flutter|Tools)"
+            flutter create --platforms=ios --project-name login ~/fl 2>&1 | tail -1; cd ~/fl; rm -rf test lib; cp -r $R/fl/lib .; flutter pub add http flutter_secure_storage 2>&1 | grep -E "^\+ (http|flutter_secure_storage) "
+            flutter build ios --release --no-codesign 2>&1 | tail -6; } > $S 2>&1
+          true
+      - name: Report
+        if: always()
+        run: |
+          cd ../out && echo "$GITHUB_SHA" > sha; git init -q -b infra-otpios1-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-otpios1-report
