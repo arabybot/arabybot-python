@@ -1,0 +1,60 @@
+│ └── typedoc@0.28.20 deduped
+└── typedoc@0.28.20
+
+[96m[info][0m Loaded plugin typedoc-plugin-htaccess
+[91m[error][0m The tsconfig file ./tsconfig.json does not exist
+[91m[error][0m Found 1 errors and 0 warnings
+cat: docs/.htaccess: No such file or directory
+cp: cannot stat 'docs/.htaccess': No such file or directory
+cp: cannot stat 'docs/404.html': No such file or directory
+Server version: Apache/2.4.66 (Ubuntu)
+cp: cannot stat 'docs': No such file or directory
+Syntax OK
+grep: docs/index.html: No such file or directory
+style: 
+== plain Apache
+/docs/ -> 404  | Content-Type: text/html; charset=iso-8859-1; | <title>404 Not Found
+/docs/index.html -> 404  | Content-Type: text/html; charset=iso-8859-1; | <title>404 Not Found
+/docs/ -> 404  | Content-Type: text/html; charset=iso-8859-1; | <title>404 Not Found
+/docs/assets/icons.svg -> 404  | Content-Type: text/html; charset=iso-8859-1; | <title>404 Not Found
+/docs/functions/ -> 404  | Content-Type: text/html; charset=iso-8859-1; | <title>404 Not Found
+/docs/functions/findOrder.html -> 404  | Content-Type: text/html; charset=iso-8859-1; | <title>404 Not Found
+/docs/functions/oldFind.html -> 404  | Content-Type: text/html; charset=iso-8859-1; | <title>404 Not Found
+/docs/my%20page.html -> 404  | Content-Type: text/html; charset=iso-8859-1; | <title>404 Not Found
+/docs/classes/a$b.html -> 404  | Content-Type: text/html; charset=iso-8859-1; | <title>404 Not Found
+/docs/nothing.html -> 404  | Content-Type: text/html; charset=iso-8859-1; | <title>404 Not Found
+/docs/a/b/c -> 404  | Content-Type: text/html; charset=iso-8859-1; | <title>404 Not Found
+== WordPress and https rules in the folder above
+RewriteEngine On
+RewriteCond %{HTTP:X-Old} yes
+RewriteRule ^(.*)$ https://localhost/$1 [R=301,L]
+RewriteBase /
+RewriteRule ^index\.php$ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.php [L]
+/docs/ -> 200  |  | <title>WordPress
+/docs/index.html -> 200  |  | <title>WordPress
+/docs/ -> 200  |  | <title>WordPress
+/docs/assets/icons.svg -> 200  |  | <title>WordPress
+/docs/functions/ -> 200  |  | <title>WordPress
+/docs/functions/findOrder.html -> 200  |  | <title>WordPress
+/docs/functions/oldFind.html -> 200  |  | <title>WordPress
+/docs/my%20page.html -> 200  |  | <title>WordPress
+/docs/classes/a$b.html -> 200  |  | <title>WordPress
+/docs/nothing.html -> 200  |  | <title>WordPress
+/docs/a/b/c -> 200  |  | <title>WordPress
+https rule above still works: 301 https://localhost/docs/index.html
+== second build keeps one block
+[91m[error][0m The tsconfig file ./tsconfig.json does not exist
+[91m[error][0m Found 1 errors and 0 warnings
+grep: docs/.htaccess: No such file or directory
+grep: docs/.htaccess: No such file or directory
+== no address
+[96m[info][0m Loaded plugin typedoc-plugin-htaccess
+[91m[error][0m hostedBaseUrl must start with http:// or https://
+[91m[error][0m The tsconfig file ./tsconfig.json does not exist
+[91m[error][0m Found 2 errors and 0 warnings
+ls: cannot access 'docs2': No such file or directory
+[Tue Dec 29 08:02:04.622083 2026] [mpm_event:notice] [pid 2563:tid 2563] AH00489: Apache/2.4.66 (Ubuntu) configured -- resuming normal operations
+[Tue Dec 29 08:02:04.622196 2026] [core:notice] [pid 2563:tid 2563] AH00094: Command line: '/usr/sbin/apache2 -D FOREGROUND'
