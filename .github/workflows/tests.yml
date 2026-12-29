@@ -1,0 +1,26 @@
+name: Contao
+on:
+  push:
+    branches: [infra-ctah3]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - run: mkdir -p out && sudo systemctl start mysql && cd look && npm init -y >/dev/null && npm i playwright >/dev/null 2>&1 && npx playwright install --with-deps chromium >/dev/null 2>&1; echo ok
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.2', coverage: none, tools: composer, extensions: 'intl, gd, pdo_mysql' }
+      - run: bash all.sh 8.2 5.3 > out/81.txt 2>&1 || echo "8.2 left with an error" >> out/81.txt
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.4', coverage: none, tools: composer, extensions: 'intl, gd, pdo_mysql' }
+      - run: bash all.sh 8.4 5.7 > out/84.txt 2>&1 || echo "8.4 left with an error" >> out/84.txt
+      - run: bash all.sh 8.4 6.0 > out/60.txt 2>&1 || echo "6.0 left with an error" >> out/60.txt
+      - name: Report
+        if: always()
+        run: |
+          cat out/81.txt out/84.txt out/60.txt > out/sum.txt; cd out && echo "$GITHUB_SHA" > sha; git init -q -b infra-ctah3-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-ctah3-report
