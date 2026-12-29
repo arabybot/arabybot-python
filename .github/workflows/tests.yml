@@ -13,7 +13,7 @@ jobs:
       - run: |
           mkdir -p out; curl -sL https://github.com/elm/compiler/releases/download/0.19.4/elm-0.19.4-linux-x64.gz | gunzip > elm; chmod +x elm; sudo mv elm /usr/local/bin/elm
           for r in $(cat list.txt); do
-            echo "== $r"; git clone -q https://github.com/$r p; ( cd p; git fetch -q --tags; git log --oneline | head -3; git status --short; git diff --stat 1.0.0; echo "--"; timeout 300 elm publish < /dev/null 2>&1 | tr '\r' '\n' | tail -40; echo "exit ${PIPESTATUS[0]}" ); /bin/rm -r p
+            echo "== $r"; git clone -q https://github.com/$r p; ( cd p; git fetch -q --tags; git log --oneline | head -3; git status --short; git diff --stat 1.0.0; echo "--"; for i in 1 2 3 4 5 6 7 8; do elm make --docs=/tmp/d.json > /tmp/m.txt 2>&1 && break; sleep 20; done; tail -2 /tmp/m.txt; for i in 1 2 3 4 5; do timeout 300 elm publish < /dev/null 2>&1 | tr "\r" "\n" > /tmp/p.txt; grep -q "PROBLEM DOWNLOADING\|Bad Gateway" /tmp/p.txt || break; echo "again $i"; sleep 30; done; cut -c1-200 /tmp/p.txt | tail -40 ); /bin/rm -r p
           done > out/run.txt 2>&1; true
       - name: Report
         if: always()
