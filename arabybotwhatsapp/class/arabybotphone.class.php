@@ -34,10 +34,10 @@ class ArabyBotPhone
 	);
 
 	/** Countries whose numbers keep their first 0 abroad. */
-	const KEEPS_ZERO = array('IT', 'SM', 'VA', 'CI', 'CG', 'BJ');
+	const KEEPS_ZERO = array('IT', 'SM', 'VA', 'CI', 'CG', 'BJ', 'GA');
 
 	/** Countries that dial something other than 0 before a number at home: the digits, and the length with them. */
-	const TRUNK = array('RU' => array('8', 11), 'KZ' => array('8', 11), 'HU' => array('06', 11), 'LT' => array('8', 9), 'TM' => array('8', 9));
+	const TRUNK = array('RU' => array('8', 11), 'KZ' => array('8', 11), 'HU' => array('06', 11), 'LT' => array('8', 9), 'TM' => array('8', 9), 'BY' => array('80', 11));
 
 	/**
 	 * @param	string|null	$number		As it was typed
@@ -66,6 +66,8 @@ class ArabyBotPhone
 			$whole = strpos($digits, $code) === 0 && strlen($digits) >= strlen($code) + 8 && ($code !== '1' || strlen($digits) === 11) && $digits[0] !== '0';
 			if (isset(self::TRUNK[$country]) && strpos($digits, self::TRUNK[$country][0]) === 0 && strlen($digits) === self::TRUNK[$country][1]) {
 				$digits = $code.substr($digits, strlen(self::TRUNK[$country][0]));
+			} elseif ($country === 'AR' && preg_match('/^0?(?=\d{12}$)(11|[23]\d{2,3})15(\d{6,8})$/', $digits, $m)) {
+				$digits = $code.'9'.$m[1].$m[2]; // A mobile is 15 after the area code at home, and 9 before it abroad.
 			} elseif (!$whole) {
 				$digits = $code.(in_array($country, self::KEEPS_ZERO, true) ? $digits : ltrim($digits, '0'));
 			}

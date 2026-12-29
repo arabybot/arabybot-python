@@ -217,14 +217,14 @@ if ($tab === 'settings') {
 	if (!isModEnabled('cron')) {
 		print info_admin($langs->trans('ArabyBotNoCron'), 0, 0, '1', 'warning');
 	}
-	print '<form method="POST" action="'.dol_escape_htmltag($self).'"><input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="save"><table class="noborder centpercent">';
-	arabybot_line('ArabyBotKey', '<input type="password" class="minwidth400" name="api_key" autocomplete="new-password" placeholder="'.($key !== '' ? dol_escape_htmltag($langs->trans('ArabyBotKeySaved', substr($key, -4))) : 'abk_...').'">', 'ArabyBotKeyHelp');
-	arabybot_line('ArabyBotFrom', '<input type="text" class="minwidth200" name="from" dir="ltr" value="'.dol_escape_htmltag(getDolGlobalString('ARABYBOTWHATSAPP_FROM')).'">', 'ArabyBotFromHelp');
+	print '<form method="POST" action="'.dol_escape_htmltag($self).'"><input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="save"><div class="div-table-responsive-no-min"><table class="noborder centpercent">';
+	arabybot_line('ArabyBotKey', '<input type="password" class="minwidth400 maxwidth200onsmartphone" name="api_key" autocomplete="new-password" placeholder="'.($key !== '' ? dol_escape_htmltag($langs->trans('ArabyBotKeySaved', substr($key, -4))) : 'abk_...').'">', 'ArabyBotKeyHelp');
+	arabybot_line('ArabyBotFrom', '<input type="text" class="minwidth200 maxwidth200onsmartphone" name="from" dir="ltr" value="'.dol_escape_htmltag(getDolGlobalString('ARABYBOTWHATSAPP_FROM')).'">', 'ArabyBotFromHelp');
 	arabybot_line('ArabyBotHours', '<input type="text" class="width75" name="hours" dir="ltr" value="'.implode('-', ArabyBotMessage::hours()).'">', 'ArabyBotHoursHelp');
 	arabybot_line('ArabyBotBefore', '<input type="text" class="width75" name="before" dir="ltr" value="'.implode(',', ArabyBotMessage::days('ARABYBOTWHATSAPP_BEFORE', '2')).'">', 'ArabyBotBeforeHelp');
 	arabybot_line('ArabyBotAfter', '<input type="text" class="width75" name="after" dir="ltr" value="'.implode(',', ArabyBotMessage::days('ARABYBOTWHATSAPP_AFTER', '3,10')).'">', 'ArabyBotAfterHelp');
-	arabybot_line('ArabyBotConsent', $form->selectarray('consent', $consents, getDolGlobalString('ARABYBOTWHATSAPP_CONSENT'), $langs->trans('ArabyBotConsentNone')), 'ArabyBotConsentHelp');
-	print '</table><div class="center">'.$form->buttonsSaveCancel('Save', '').'</div></form>';
+	arabybot_line('ArabyBotConsent', $form->selectarray('consent', $consents, getDolGlobalString('ARABYBOTWHATSAPP_CONSENT'), $langs->trans('ArabyBotConsentNone'), 0, 0, '', 0, 0, 0, '', 'minwidth200 maxwidth200onsmartphone'), 'ArabyBotConsentHelp');
+	print '</table></div><div class="center">'.$form->buttonsSaveCancel('Save', '').'</div></form>';
 }
 
 if ($tab === 'messages' && !$connected) {
@@ -237,7 +237,7 @@ if ($tab === 'messages' && $connected) {
 	}
 	print '<span class="opacitymedium">'.$langs->trans('ArabyBotMessagesHelp').'</span><br><br>';
 	print '<form method="POST" action="'.dol_escape_htmltag($self).'"><input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="saverules"><input type="hidden" name="tab" value="messages">';
-	print '<table class="noborder centpercent"><tr class="liste_titre"><td>'.$langs->trans('ArabyBotMessage').'</td><td>'.$langs->trans('ArabyBotTemplates').'</td><td>'.$langs->trans('ArabyBotFields').'</td></tr>';
+	print '<div class="div-table-responsive-no-min"><table class="noborder centpercent"><tr class="liste_titre"><td>'.$langs->trans('ArabyBotMessage').'</td><td>'.$langs->trans('ArabyBotTemplates').'</td><td>'.$langs->trans('ArabyBotFields').'</td></tr>';
 	foreach (ArabyBotEvents::ALL as $event => $about) {
 		$rule = ArabyBotMessage::rule($event);
 		$mine = ArabyBotEvents::templateName($event);
@@ -253,11 +253,11 @@ if ($tab === 'messages' && $connected) {
 				$chosen = $chosen === '' && strpos($name, $mine.'|'.$side) === 0 ? $name : $chosen;
 			}
 			$count = max($count, isset($templates[$chosen]) ? $templates[$chosen]['count'] : 0);
-			$selects .= '<div class="paddingbottom"><span class="inline-block width75">'.$label.'</span> '.$form->selectarray($event.'_'.$side, $options, $chosen, 1, 0, 0, '', 0, 0, 0, '', 'minwidth200 maxwidth300').'</div>';
+			$selects .= '<div class="paddingbottom"><span class="inline-block width75">'.$label.'</span> '.$form->selectarray($event.'_'.$side, $options, $chosen, 1, 0, 0, '', 0, 0, 0, '', 'minwidth200 maxwidth300 maxwidth200onsmartphone').'</div>';
 		}
 		$values = '';
 		for ($i = 0; $i < $count; $i++) {
-			$values .= '<div class="paddingbottom"><span dir="ltr">{{'.($i + 1).'}}</span> '.$form->selectarray($event.'_f'.$i, $fields, $rule['fields'][$i] ?? ($about['fields'][$i] ?? 'customer'), 0, 0, 0, '', 0, 0, 0, '', 'minwidth150').'</div>';
+			$values .= '<div class="paddingbottom"><span dir="ltr">{{'.($i + 1).'}}</span> '.$form->selectarray($event.'_f'.$i, $fields, $rule['fields'][$i] ?? ($about['fields'][$i] ?? 'customer'), 0, 0, 0, '', 0, 0, 0, '', 'minwidth150 maxwidth200onsmartphone').'</div>';
 		}
 		$ready = '';
 		foreach (array('ar', 'fr', 'en') as $side) {
@@ -268,10 +268,10 @@ if ($tab === 'messages' && $connected) {
 			$samples[] = '<span dir="ltr">{{'.($i + 1).'}} = '.dol_escape_htmltag(ArabyBotEvents::FIELDS[$field]).'</span>';
 		}
 		print '<tr class="oddeven"><td class="tdtop"><label><input type="checkbox" name="'.$event.'_on" value="1"'.($rule['on'] ? ' checked' : '').'> <b>'.$langs->trans('ArabyBotEvent_'.$event).'</b></label><br><span class="opacitymedium small">'.$langs->trans('ArabyBotWhen_'.$event).'</span>';
-		print '<details class="paddingtop"><summary>'.$langs->trans('ArabyBotReady').'</summary><div class="small">'.$langs->trans($about['file'] ? 'ArabyBotReadyHelpFile' : 'ArabyBotReadyHelp', '<b dir="ltr">'.$mine.'</b>').$ready.$langs->trans('ArabyBotSamples').' '.implode(' &middot; ', $samples).'</div></details></td>';
+		print '<details class="paddingtop"><summary>'.$langs->trans('ArabyBotReady').'</summary><div class="small">'.str_replace($mine, '<b>'.$mine.'</b>', $langs->trans($about['file'] ? 'ArabyBotReadyHelpFile' : 'ArabyBotReadyHelp', $mine)).$ready.$langs->trans('ArabyBotSamples').' '.implode(' &middot; ', $samples).'</div></details></td>';
 		print '<td class="tdtop">'.$selects.'</td><td class="tdtop">'.($values !== '' ? $values : '<span class="opacitymedium small">'.$langs->trans('ArabyBotChooseFirst').'</span>').'</td></tr>';
 	}
-	print '</table><div class="center">'.$form->buttonsSaveCancel('Save', '').'</div></form><br>';
+	print '</table></div><div class="center">'.$form->buttonsSaveCancel('Save', '').'</div></form><br>';
 
 	print load_fiche_titre($langs->trans('ArabyBotTest'), '', '');
 	print '<form method="POST" action="'.dol_escape_htmltag($self).'"><input type="hidden" name="token" value="'.newToken().'"><input type="hidden" name="action" value="test"><input type="hidden" name="tab" value="messages">';
@@ -284,7 +284,7 @@ if ($tab === 'messages' && $connected) {
 
 if ($tab === 'log') {
 	print '<div class="right"><a class="button small" href="'.dol_escape_htmltag($self).'?tab=log&action=sendnow&token='.newToken().'">'.$langs->trans('ArabyBotSendNow').'</a></div>';
-	print '<table class="noborder centpercent"><tr class="liste_titre"><td>'.$langs->trans('Date').'</td><td>'.$langs->trans('ArabyBotMessage').'</td><td>'.$langs->trans('Ref').'</td><td>'.$langs->trans('ThirdParty').'</td><td>'.$langs->trans('Status').'</td></tr>';
+	print '<div class="div-table-responsive-no-min"><table class="noborder centpercent"><tr class="liste_titre"><td>'.$langs->trans('Date').'</td><td>'.$langs->trans('ArabyBotMessage').'</td><td>'.$langs->trans('Ref').'</td><td>'.$langs->trans('ThirdParty').'</td><td>'.$langs->trans('Status').'</td></tr>';
 	$found = $db->query("SELECT m.*, s.nom as name FROM ".$table." as m LEFT JOIN ".MAIN_DB_PREFIX."societe as s ON s.rowid = m.fk_soc WHERE m.entity = ".((int) $conf->entity)." ORDER BY m.rowid DESC LIMIT 100");
 	$any = false;
 	while ($found && ($row = $db->fetch_object($found))) {
@@ -296,7 +296,7 @@ if ($tab === 'log') {
 	if (!$any) {
 		print '<tr class="oddeven"><td colspan="5"><span class="opacitymedium">'.$langs->trans('ArabyBotLogEmpty').'</span></td></tr>';
 	}
-	print '</table>';
+	print '</table></div>';
 }
 
 print dol_get_fiche_end();

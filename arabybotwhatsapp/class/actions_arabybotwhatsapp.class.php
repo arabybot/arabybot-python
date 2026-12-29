@@ -131,7 +131,7 @@ class ActionsArabyBotWhatsApp
 		}
 		$langs->load('arabybotwhatsapp@arabybotwhatsapp');
 		$v = new ArabyBotValues($this->db, $event, (int) $object->id, true);
-		$question = $v->phone !== '' ? $langs->trans('ArabyBotSendQuestion', dol_escape_htmltag($object->ref), dol_escape_htmltag($v->values['customer'] ?? ''), '<span dir="ltr">+'.$v->phone.'</span>') : $langs->trans('ArabyBotNoPhone');
+		$question = $v->phone !== '' ? $langs->trans('ArabyBotSendQuestion', dol_escape_htmltag($object->ref), dol_escape_htmltag($v->values['customer'] ?? ''), "\u{200E}+".$v->phone."\u{200E}") : $langs->trans('ArabyBotNoPhone');
 		$this->resprints = $form->formconfirm($_SERVER['PHP_SELF'].'?id='.((int) $object->id), $langs->trans('ArabyBotSendButton'), $question, 'confirm_arabybotsend', '', 'yes', 1);
 		return 1;
 	}
