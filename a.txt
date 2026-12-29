@@ -1,0 +1,141 @@
+PHP 8.5.4 (cli) (built: Dec  6 2026 23:31:12) (NTS)
+188 passed
+phone TK 7290 wanted 6907290 got 
+phone TK +690 7290 wanted 6907290 got 
+2 of 488 phone numbers differ
+ 
+Unable to find image 'dolibarr/dolibarr:18' locally
+18: Pulling from dolibarr/dolibarr
+0347dcb76707: Pulling fs layer
+03fd3b23fe21: Pulling fs layer
+3e12e0f3b060: Pulling fs layer
+d83ae7cc7bc7: Pulling fs layer
+228a68f5bfd9: Pulling fs layer
+a5f786dc0e27: Pulling fs layer
+08065f295a3a: Pulling fs layer
+ecc66facb7fa: Pulling fs layer
+8cd1b5f58124: Pulling fs layer
+95f7cdbe55b9: Pulling fs layer
+02f7257c98c7: Pulling fs layer
+574e418057ec: Pulling fs layer
+3123d3151f23: Pulling fs layer
+2eadb63980a2: Pulling fs layer
+4f9453bd4c79: Pulling fs layer
+de7cf071cb00: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+fc1580ab57bf: Pulling fs layer
+d6ec78bc6982: Pulling fs layer
+9d8dffcbd9cc: Pulling fs layer
+47515a93ea45: Pulling fs layer
+4f4fb700ef54: Already exists
+574e418057ec: Download complete
+fc1580ab57bf: Download complete
+9d8dffcbd9cc: Download complete
+ecc66facb7fa: Download complete
+08065f295a3a: Download complete
+a5f786dc0e27: Download complete
+2eadb63980a2: Download complete
+3123d3151f23: Download complete
+03fd3b23fe21: Download complete
+3e12e0f3b060: Download complete
+228a68f5bfd9: Download complete
+47515a93ea45: Download complete
+02f7257c98c7: Download complete
+4f9453bd4c79: Download complete
+d6ec78bc6982: Download complete
+44136fa355b3: Already exists
+0347dcb76707: Download complete
+d83ae7cc7bc7: Download complete
+f93507ef90e8: Download complete
+8cd1b5f58124: Download complete
+95f7cdbe55b9: Download complete
+de7cf071cb00: Download complete
+47515a93ea45: Pull complete
+0347dcb76707: Pull complete
+03fd3b23fe21: Pull complete
+de7cf071cb00: Pull complete
+d83ae7cc7bc7: Pull complete
+fc1580ab57bf: Pull complete
+08065f295a3a: Pull complete
+3123d3151f23: Pull complete
+4f9453bd4c79: Pull complete
+3e12e0f3b060: Pull complete
+228a68f5bfd9: Pull complete
+d6ec78bc6982: Pull complete
+4f4fb700ef54: Pull complete
+9d8dffcbd9cc: Pull complete
+2eadb63980a2: Pull complete
+ecc66facb7fa: Pull complete
+a5f786dc0e27: Pull complete
+95f7cdbe55b9: Pull complete
+574e418057ec: Pull complete
+02f7257c98c7: Pull complete
+8cd1b5f58124: Pull complete
+Digest: sha256:e3baa5c765108b813b01957be3d250b8ed999e2411806e6b0fd65f96865f10ea
+Status: Downloaded newer image for dolibarr/dolibarr:18
+Unable to find image 'dolibarr/dolibarr:24' locally
+24: Pulling from dolibarr/dolibarr
+008634973876: Pulling fs layer
+a8c10c2d7370: Pulling fs layer
+ff4aa767380a: Pulling fs layer
+154877c434f0: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+fd5fa19be5e2: Pulling fs layer
+9060e4abc2be: Pulling fs layer
+e6d682186d98: Pulling fs layer
+e92fdb7948a8: Pulling fs layer
+094f299635a3: Pulling fs layer
+022b25a13616: Pulling fs layer
+b505e33c5656: Pulling fs layer
+2c0ca67ddd6c: Pulling fs layer
+4f533ded4139: Pulling fs layer
+6473e96ae95c: Pulling fs layer
+69b579125953: Pulling fs layer
+335b068f6eac: Pulling fs layer
+e7c6aa51feea: Pulling fs layer
+c7557730170a: Pulling fs layer
+7a76311d898c: Pulling fs layer
+4f4fb700ef54: Already exists
+a8c10c2d7370: Download complete
+7a76311d898c: Download complete
+008634973876: Download complete
+ff4aa767380a: Download complete
+022b25a13616: Download complete
+fd5fa19be5e2: Download complete
+69b579125953: Download complete
+c7557730170a: Download complete
+b505e33c5656: Download complete
+2c0ca67ddd6c: Download complete
+e7c6aa51feea: Download complete
+44136fa355b3: Already exists
+154877c434f0: Download complete
+d6fa7ad4bacd: Download complete
+e6d682186d98: Download complete
+6473e96ae95c: Download complete
+335b068f6eac: Download complete
+4f533ded4139: Download complete
+e92fdb7948a8: Download complete
+094f299635a3: Download complete
+9060e4abc2be: Download complete
+fd5fa19be5e2: Pull complete
+4f533ded4139: Pull complete
+a8c10c2d7370: Pull complete
+9060e4abc2be: Pull complete
+ff4aa767380a: Pull complete
+2c0ca67ddd6c: Pull complete
+e6d682186d98: Pull complete
+7a76311d898c: Pull complete
+335b068f6eac: Pull complete
+4f4fb700ef54: Pull complete
+c7557730170a: Pull complete
+e7c6aa51feea: Pull complete
+154877c434f0: Pull complete
+6473e96ae95c: Pull complete
+69b579125953: Pull complete
+b505e33c5656: Pull complete
+e92fdb7948a8: Pull complete
+022b25a13616: Pull complete
+094f299635a3: Pull complete
+008634973876: Pull complete
+Digest: sha256:e99d28ab21eac13e46ee708c351a061e651bda1c432d59f133816954281b8cd7
+Status: Downloaded newer image for dolibarr/dolibarr:24

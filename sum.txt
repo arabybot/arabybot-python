@@ -1,0 +1,278 @@
+PHP 8.5.4 (cli) (built: Dec  6 2026 23:31:12) (NTS)
+188 passed
+phone TK 7290 wanted 6907290 got 
+phone TK +690 7290 wanted 6907290 got 
+2 of 488 phone numbers differ
+ 
+Unable to find image 'dolibarr/dolibarr:18' locally
+4f4fb700ef54: Already exists
+44136fa355b3: Already exists
+Digest: sha256:e3baa5c765108b813b01957be3d250b8ed999e2411806e6b0fd65f96865f10ea
+Unable to find image 'dolibarr/dolibarr:24' locally
+4f4fb700ef54: Already exists
+44136fa355b3: Already exists
+Digest: sha256:e99d28ab21eac13e46ee708c351a061e651bda1c432d59f133816954281b8cd7
+
+===== 18
+Dolibarr 18.0.9 PHP 8.1.34
+ok   module on
+ok   one scheduled job
+key in the database: dolcrypt:AES...
+ok   key read back
+ok   turned off: nothing in the queue
+ok   queued at validation
+ok   nothing left before the page ends
+ok   sent at the end of the page
+ok   to
+ok   template
+["Papeterie Atlas","IN2612-0002","1 200,00 MAD","18\/01\/2027"]
+ok   values
+ok   amount in dirhams
+ok   due
+{"link":"https://erp.example.com/document.php?hashp=Aw2xC90CX1BoPscU3fy1Vtn7C7nJA47m","filename":"IN2612-0002.pdf"}
+ok   file
+ok   file name
+ok   row
+ok   in the invoice's events
+WhatsApp : Nouvelle facture (IN2612-0002)
+ok   not twice
+ok   added again: no
+ok   the button, in a page with several contexts
+ok   Arabic
+ok   name
+ok   Egypt
+ok   PDF made on the spot
+ok   PDF exists
+ok   no number
+ok   credit note
+payment 1 
+ok   paid
+ok   no file with it
+ok   two reminders and one more
+3 sent.
+dolibarr-6a048591-invoice_reminder-6-20261231-2 ["Papeterie Atlas","IN2612-0005","1 200,00 MAD","31\/12\/2026"]
+dolibarr-6a048591-invoice_overdue-7-20261225-3 ["Papeterie Atlas","IN2612-0006","1 200,00 MAD","25\/12\/2026"]
+dolibarr-6a048591-invoice_overdue-8-20261217-10 ["مكتبة الأمل & أولاده","IN2612-0007","1 200,00 MAD","17\/12\/2026"]
+ok   the job again: nothing new
+ok   what is left
+ok   quote
+ok   valid until
+ok   quote file
+ok   order
+ok   order file
+ok   shipment
+ok   tracking
+["Papeterie Atlas","SH2612-0001","UPS","1Z999AA1"]
+ok   waits
+ok   then goes
+ok   may have arrived: not sent again
+ok   refused
+ok   limit reached: stops at the first
+ok   outside the hours
+ok   by hand goes at any hour
+ok   did not agree
+ok   agreed
+ok   says why
+WhatsApp needs an https address to read the PDF from, and this Dolibarr has: http://localhost/dolibarr/document.php
+ok   the billing contact's mobile
+ok   turned off
+ok   still one scheduled job
+ok   the settings stayed
+ok   turned on again
+ok   no PHP warnings
+ALL 54 PASSED
+public link 200 application/pdf 8279
+%PDF-
+
+== the screens, 18
+drafts ['21', '22']
+in Accueil - Dolibarr 18.0.9
+bad key: La clé d'envoi commence par abk_
+unknown key: 1
+saved: Configuration sauvegardée | days 2,5 | key box '' Enregistrée, se termine par rial
+chosen by themselves dolibarr_invoice_new|ar dolibarr_shipment_new|en | fields ['customer', 'number', 'total', 'due']
+rules: Configuration sauvegardée | on 5
+test: Envoyé sur WhatsApp
+validated:  | IN2612-0020
+good button 1
+asks: Envoyer sur WhatsApp Close  Envoyer IN2612-0020 à Papeterie Atlas sur WhatsApp, ‎+212661234567‎ ? OuiNon
+after: Envoyé sur WhatsApp
+validated:  | IN2612-0021
+refused button 1
+asks: Envoyer sur WhatsApp Close  Envoyer IN2612-0021 à Bureau Rif sur WhatsApp, ‎+212661230009‎ ? OuiNon
+after: Non envoyé : The number is not right.
+en_US settings overflow 0 untranslated []
+en_US messages overflow 0 untranslated []
+en_US log overflow 0 untranslated []
+button SEND ON WHATSAPP
+fr_FR settings overflow 0 untranslated []
+fr_FR messages overflow 0 untranslated []
+fr_FR log overflow 0 untranslated []
+button ENVOYER SUR WHATSAPP
+ar_SA settings overflow 0 untranslated []
+ar_SA messages overflow 0 untranslated []
+ar_SA log overflow 0 untranslated []
+button إرسال على واتساب
+phone settings 0
+phone messages 0
+phone log 0
+page errors []
+SELECT name,value FROM llx_const WHERE name LIKE 'MAIN_MODULE_ARABYBOT
+  {"name":"MAIN_MODULE_ARABYBOTWHATSAPP","value":"1"}
+  {"name":"MAIN_MODULE_ARABYBOTWHATSAPP_TRIGGERS","value":"1"}
+  {"name":"MAIN_MODULE_ARABYBOTWHATSAPP_HOOKS","value":"[\"main\",\"invoicecard\",\"propalcard\",\"ordercard\",\"expeditioncard\"]"}
+SELECT * FROM llx_rights_def WHERE id>79432000
+  {"id":"79432001","libelle":"ArabyBotRightSend","module":"arabybotwhatsapp","module_position":"0","family_position":"0","entity":"1","perms":"send","subperms":null,"type":"w","bydefault":"0"}
+SELECT u.rowid,u.login,u.admin,u.entity,r.fk_id FROM llx_user u LEFT J
+  {"rowid":"1","login":"admin","admin":"1","entity":"0","fk_id":"79432001"}
+SELECT rowid,event,status,note,object_ref FROM llx_arabybotwhatsapp_me
+  {"rowid":"29","event":"invoice_new","status":"sent","note":"","object_ref":"IN2612-0020"}
+  {"rowid":"30","event":"invoice_new","status":"sent","note":"","object_ref":"IN2612-0020"}
+  {"rowid":"31","event":"invoice_new","status":"failed","note":"The number is not right.","object_ref":"IN2612-0021"}
+  {"rowid":"32","event":"invoice_new","status":"failed","note":"The number is not right.","object_ref":"IN2612-0021"}
+int(1)
+bool(true)
+<a class= "butAction" href= "/tmp/dbg.php?id=21&amp;action=arabybotsend&amp;token=" title= "" aria-label= "">Envoyer sur WhatsApp</a>status 1 hooks {"invoicecard":["50:arabybotwhatsapp"]} result 0 html 
+11.22.33.1 - - [29/Dec/2026:20:59:42 +0000] "GET /core/js/lib_foot.js.php?lang=ar_SA&layout=classic&version=18.0.9 HTTP/1.1" 200 4547 "http://localhost:8018/index.php?mainmenu=home" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+11.22.33.1 - - [29/Dec/2026:20:59:42 +0000] "GET /custom/arabybotwhatsapp/admin/setup.php?tab=settings HTTP/1.1" 200 9457 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+11.22.33.1 - - [29/Dec/2026:20:59:43 +0000] "GET /theme/eldy/style.css.php?lang=ar_SA&theme=eldy&userid=1&entity=1&layout=classic&version=18.0.9&revision=0 HTTP/1.1" 200 49002 "http://localhost:8018/custom/arabybotwhatsapp/admin/setup.php?tab=settings" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+11.22.33.1 - - [29/Dec/2026:20:59:43 +0000] "GET /custom/arabybotwhatsapp/admin/setup.php?tab=messages HTTP/1.1" 200 15261 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+11.22.33.1 - - [29/Dec/2026:20:59:43 +0000] "GET /custom/arabybotwhatsapp/admin/setup.php?tab=log HTTP/1.1" 200 8198 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+
+===== 24
+Dolibarr 24.0.4 PHP 8.5.14
+ok   module on
+ok   one scheduled job
+key in the database: dolcrypt:AES...
+ok   key read back
+ok   turned off: nothing in the queue
+ok   queued at validation
+ok   nothing left before the page ends
+ok   sent at the end of the page
+ok   to
+ok   template
+["Papeterie Atlas","IN2612-0002","1 200,00 MAD","18\/01\/2027"]
+ok   values
+ok   amount in dirhams
+ok   due
+{"link":"https://erp.example.com/document.php?hashp=xPY3rD7QU1iXT0O9prQi8YG81u2mpgw4","filename":"IN2612-0002.pdf"}
+ok   file
+ok   file name
+ok   row
+ok   in the invoice's events
+WhatsApp : Nouvelle facture (IN2612-0002)
+ok   not twice
+ok   added again: no
+ok   the button, in a page with several contexts
+ok   Arabic
+ok   name
+ok   Egypt
+ok   PDF made on the spot
+ok   PDF exists
+ok   no number
+ok   credit note
+payment 1 
+ok   paid
+ok   no file with it
+ok   two reminders and one more
+3 sent.
+dolibarr-6a048591-invoice_reminder-6-20261231-2 ["Papeterie Atlas","IN2612-0005","1 200,00 MAD","31\/12\/2026"]
+dolibarr-6a048591-invoice_overdue-7-20261225-3 ["Papeterie Atlas","IN2612-0006","1 200,00 MAD","25\/12\/2026"]
+dolibarr-6a048591-invoice_overdue-8-20261217-10 ["مكتبة الأمل & أولاده","IN2612-0007","1 200,00 MAD","17\/12\/2026"]
+ok   the job again: nothing new
+ok   what is left
+ok   quote
+ok   valid until
+ok   quote file
+ok   order
+ok   order file
+ok   shipment
+ok   tracking
+["Papeterie Atlas","SH2612-0001","UPS","1Z999AA1"]
+ok   waits
+ok   then goes
+ok   may have arrived: not sent again
+ok   refused
+ok   limit reached: stops at the first
+ok   outside the hours
+ok   by hand goes at any hour
+ok   did not agree
+ok   agreed
+ok   says why
+WhatsApp needs an https address to read the PDF from, and this Dolibarr has: http://localhost/dolibarr/document.php
+ok   the billing contact's mobile
+ok   turned off
+ok   still one scheduled job
+ok   the settings stayed
+ok   turned on again
+ok   no PHP warnings
+ALL 54 PASSED
+public link 200 application/pdf 8657
+%PDF-
+
+== the screens, 24
+drafts ['21', '22']
+in Accueil - Dolibarr 24.0.4
+bad key: La clé d'envoi commence par abk_
+unknown key: 1
+saved: Configuration sauvegardée | days 2,5 | key box '' Enregistrée, se termine par rial
+chosen by themselves dolibarr_invoice_new|ar dolibarr_shipment_new|en | fields ['customer', 'number', 'total', 'due']
+rules: Configuration sauvegardée | on 5
+test: Envoyé sur WhatsApp
+validated:  | IN2612-0020
+good button 1
+asks: Envoyer sur WhatsApp Close  Envoyer IN2612-0020 à Papeterie Atlas sur WhatsApp, ‎+212661234567‎ ? OuiNon
+after: Envoyé sur WhatsApp
+validated:  | IN2612-0021
+refused button 1
+asks: Envoyer sur WhatsApp Close  Envoyer IN2612-0021 à Bureau Rif sur WhatsApp, ‎+212661230009‎ ? OuiNon
+after: Non envoyé : The number is not right.
+en_US settings overflow 0 untranslated []
+en_US messages overflow 0 untranslated []
+en_US log overflow 0 untranslated []
+button SEND ON WHATSAPP
+fr_FR settings overflow 0 untranslated []
+fr_FR messages overflow 0 untranslated []
+fr_FR log overflow 0 untranslated []
+button ENVOYER SUR WHATSAPP
+ar_SA settings overflow 0 untranslated []
+ar_SA messages overflow 0 untranslated []
+ar_SA log overflow 0 untranslated []
+button إرسال على واتساب
+phone settings 0
+phone messages 0
+phone log 0
+page errors []
+SELECT name,value FROM llx_const WHERE name LIKE 'MAIN_MODULE_ARABYBOT
+  {"name":"MAIN_MODULE_ARABYBOTWHATSAPP","value":"1"}
+  {"name":"MAIN_MODULE_ARABYBOTWHATSAPP_TRIGGERS","value":"1"}
+  {"name":"MAIN_MODULE_ARABYBOTWHATSAPP_HOOKS","value":"[\"main\",\"invoicecard\",\"propalcard\",\"ordercard\",\"expeditioncard\"]"}
+SELECT * FROM llx_rights_def WHERE id>79432000
+  {"id":"79432001","entity":"1","libelle":"ArabyBotRightSend","module":"arabybotwhatsapp","module_origin":"","module_position":"100090","family":"interface","family_position":"0","perms":"send","subperms":"","type":"0","bydefault":"0","enabled":"1"}
+SELECT u.rowid,u.login,u.admin,u.entity,r.fk_id FROM llx_user u LEFT J
+  {"rowid":"1","login":"admin","admin":"1","entity":"0","fk_id":"79432001"}
+SELECT rowid,event,status,note,object_ref FROM llx_arabybotwhatsapp_me
+  {"rowid":"29","event":"invoice_new","status":"sent","note":"","object_ref":"IN2612-0020"}
+  {"rowid":"30","event":"invoice_new","status":"sent","note":"","object_ref":"IN2612-0020"}
+  {"rowid":"31","event":"invoice_new","status":"failed","note":"The number is not right.","object_ref":"IN2612-0021"}
+  {"rowid":"32","event":"invoice_new","status":"failed","note":"The number is not right.","object_ref":"IN2612-0021"}
+int(1)
+bool(true)
+<a class="butAction" href="/tmp/dbg.php?id=21&amp;action=arabybotsend&amp;token=" title="" aria-label=""><span class="textbutton">Envoyer sur WhatsApp</span></a>status 1 hooks {"invoicecard":["arabybotwhatsapp"]} result 0 html 
+11.22.33.1 - - [29/Dec/2026:21:00:10 +0000] "GET /core/js/lib_foot.js.php?lang=ar_SA&layout=classic&version=24.0.4 HTTP/1.1" 200 7877 "http://localhost:8024/index.php?mainmenu=home" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+11.22.33.1 - - [29/Dec/2026:21:00:10 +0000] "GET /custom/arabybotwhatsapp/admin/setup.php?tab=settings HTTP/1.1" 200 10044 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+11.22.33.1 - - [29/Dec/2026:21:00:10 +0000] "GET /theme/eldy/style.css.php?lang=ar_SA&theme=eldy&userid=1&entity=1&layout=classic&version=24.0.4&revision=0 HTTP/1.1" 200 62982 "http://localhost:8024/custom/arabybotwhatsapp/admin/setup.php?tab=settings" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+11.22.33.1 - - [29/Dec/2026:21:00:10 +0000] "GET /custom/arabybotwhatsapp/admin/setup.php?tab=messages HTTP/1.1" 200 16157 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+11.22.33.1 - - [29/Dec/2026:21:00:10 +0000] "GET /custom/arabybotwhatsapp/admin/setup.php?tab=log HTTP/1.1" 200 8643 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36"
+
+== what the stand-in received
+SENT {"to": "212600000001", "template": "dolibarr_invoice_new", "language": "fr", "variables": ["Nile Trading", "FA2612-0042", "1,200.00 MAD", "05/01/2027"], "reference": "dolibarr-6a048591-test-88b4940870f7", "header": {"link": "https://arabybot.com/downloads/dolibarr-sample.pdf", "filename": "FA2612-0042.pdf"}}
+SENT {"to": "212661234567", "template": "dolibarr_invoice_new", "language": "fr", "variables": ["Papeterie Atlas", "IN2612-0020", "1 200,00 MAD", "30/12/2026"], "reference": "dolibarr-6a048591-invoice_new-21", "header": {"link": "https://erp.example.com/document.php?hashp=4X1sLOp73Lj9okGf3y32hEvK57fPLbEH", "filename": "IN2612-0020.pdf"}}
+SENT {"to": "212661234567", "template": "dolibarr_invoice_new", "language": "fr", "variables": ["Papeterie Atlas", "IN2612-0020", "1 200,00 MAD", "30/12/2026"], "reference": "dolibarr-6a048591-invoice_new-21-hand-20261229205926", "header": {"link": "https://erp.example.com/document.php?hashp=4X1sLOp73Lj9okGf3y32hEvK57fPLbEH", "filename": "IN2612-0020.pdf"}}
+SENT {"to": "212661230009", "template": "dolibarr_invoice_new", "language": "fr", "variables": ["Bureau Rif", "IN2612-0021", "1 200,00 MAD", "30/12/2026"], "reference": "dolibarr-6a048591-invoice_new-22", "header": {"link": "https://erp.example.com/document.php?hashp=rN9TSOhw10snsquE7eOXIw20X4oNB404", "filename": "IN2612-0021.pdf"}}
+SENT {"to": "212661230009", "template": "dolibarr_invoice_new", "language": "fr", "variables": ["Bureau Rif", "IN2612-0021", "1 200,00 MAD", "30/12/2026"], "reference": "dolibarr-6a048591-invoice_new-22-hand-20261229205932", "header": {"link": "https://erp.example.com/document.php?hashp=rN9TSOhw10snsquE7eOXIw20X4oNB404", "filename": "IN2612-0021.pdf"}}
+SENT {"to": "212600000001", "template": "dolibarr_invoice_new", "language": "fr", "variables": ["Nile Trading", "FA2612-0042", "1,200.00 MAD", "05/01/2027"], "reference": "dolibarr-6a048591-test-012fff5bde3c", "header": {"link": "https://arabybot.com/downloads/dolibarr-sample.pdf", "filename": "FA2612-0042.pdf"}}
+SENT {"to": "212661234567", "template": "dolibarr_invoice_new", "language": "fr", "variables": ["Papeterie Atlas", "IN2612-0020", "1 200,00 MAD", "30/12/2026"], "reference": "dolibarr-6a048591-invoice_new-21", "header": {"link": "https://erp.example.com/document.php?hashp=DjF90SLR01qD5f25RffP9cCjlwFP1x0p", "filename": "IN2612-0020.pdf"}}
+SENT {"to": "212661234567", "template": "dolibarr_invoice_new", "language": "fr", "variables": ["Papeterie Atlas", "IN2612-0020", "1 200,00 MAD", "30/12/2026"], "reference": "dolibarr-6a048591-invoice_new-21-hand-20261229205953", "header": {"link": "https://erp.example.com/document.php?hashp=DjF90SLR01qD5f25RffP9cCjlwFP1x0p", "filename": "IN2612-0020.pdf"}}
+SENT {"to": "212661230009", "template": "dolibarr_invoice_new", "language": "fr", "variables": ["Bureau Rif", "IN2612-0021", "1 200,00 MAD", "30/12/2026"], "reference": "dolibarr-6a048591-invoice_new-22", "header": {"link": "https://erp.example.com/document.php?hashp=rOb28Xz1e6IQ1e2Ts546gPFcOtJt5RJs", "filename": "IN2612-0021.pdf"}}
+SENT {"to": "212661230009", "template": "dolibarr_invoice_new", "language": "fr", "variables": ["Bureau Rif", "IN2612-0021", "1 200,00 MAD", "30/12/2026"], "reference": "dolibarr-6a048591-invoice_new-22-hand-20261229205959", "header": {"link": "https://erp.example.com/document.php?hashp=rOb28Xz1e6IQ1e2Ts546gPFcOtJt5RJs", "filename": "IN2612-0021.pdf"}}

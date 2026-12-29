@@ -1,0 +1,71 @@
+
+===== 24
+Dolibarr 24.0.4 PHP 8.5.14
+ok   module on
+ok   one scheduled job
+key in the database: dolcrypt:AES...
+ok   key read back
+ok   turned off: nothing in the queue
+ok   queued at validation
+ok   nothing left before the page ends
+ok   sent at the end of the page
+ok   to
+ok   template
+["Papeterie Atlas","IN2612-0002","1 200,00 MAD","18\/01\/2027"]
+ok   values
+ok   amount in dirhams
+ok   due
+{"link":"https://erp.example.com/document.php?hashp=xPY3rD7QU1iXT0O9prQi8YG81u2mpgw4","filename":"IN2612-0002.pdf"}
+ok   file
+ok   file name
+ok   row
+ok   in the invoice's events
+WhatsApp : Nouvelle facture (IN2612-0002)
+ok   not twice
+ok   added again: no
+ok   the button, in a page with several contexts
+ok   Arabic
+ok   name
+ok   Egypt
+ok   PDF made on the spot
+ok   PDF exists
+ok   no number
+ok   credit note
+payment 1 
+ok   paid
+ok   no file with it
+ok   two reminders and one more
+3 sent.
+dolibarr-6a048591-invoice_reminder-6-20261231-2 ["Papeterie Atlas","IN2612-0005","1 200,00 MAD","31\/12\/2026"]
+dolibarr-6a048591-invoice_overdue-7-20261225-3 ["Papeterie Atlas","IN2612-0006","1 200,00 MAD","25\/12\/2026"]
+dolibarr-6a048591-invoice_overdue-8-20261217-10 ["مكتبة الأمل & أولاده","IN2612-0007","1 200,00 MAD","17\/12\/2026"]
+ok   the job again: nothing new
+ok   what is left
+ok   quote
+ok   valid until
+ok   quote file
+ok   order
+ok   order file
+ok   shipment
+ok   tracking
+["Papeterie Atlas","SH2612-0001","UPS","1Z999AA1"]
+ok   waits
+ok   then goes
+ok   may have arrived: not sent again
+ok   refused
+ok   limit reached: stops at the first
+ok   outside the hours
+ok   by hand goes at any hour
+ok   did not agree
+ok   agreed
+ok   says why
+WhatsApp needs an https address to read the PDF from, and this Dolibarr has: http://localhost/dolibarr/document.php
+ok   the billing contact's mobile
+ok   turned off
+ok   still one scheduled job
+ok   the settings stayed
+ok   turned on again
+ok   no PHP warnings
+ALL 54 PASSED
+public link 200 application/pdf 8657
+%PDF-
