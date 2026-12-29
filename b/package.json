@@ -1,0 +1,41 @@
+{
+  "name": "datocms-plugin-chat-link",
+  "version": "1.0.0",
+  "description": "A field that turns a phone number and a message into a ready WhatsApp chat link, and checks the number for its country.",
+  "homepage": "https://arabybot.com/?lang=en",
+  "bugs": {
+    "email": "support@arabybot.com"
+  },
+  "author": "ArabyBot <support@arabybot.com> (https://arabybot.com/?lang=en)",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "datocms",
+    "datocms-plugin",
+    "field-editor",
+    "whatsapp",
+    "wa.me",
+    "click-to-chat",
+    "phone-number",
+    "contact"
+  ],
+  "datoCmsPlugin": {
+    "title": "WhatsApp chat link",
+    "coverImage": "docs/cover.png",
+    "previewImage": "docs/preview.png",
+    "entryPoint": "dist/index.html",
+    "permissions": []
+  },
+  "files": [
+    "dist",
+    "docs"
+  ],
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --format=esm --target=es2022 --outdir=dist && cp index.html dist/",
+    "test": "node --test test/*.test.js"
+  },
+  "devDependencies": {
+    "datocms-plugin-sdk": "^3.1.0",
+    "esbuild": "^0.28.2"
+  }
+}
