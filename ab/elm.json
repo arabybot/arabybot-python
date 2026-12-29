@@ -1,0 +1,17 @@
+{
+    "type": "package",
+    "name": "arabybot/elm-arabic-text",
+    "summary": "Arabic search that ignores spelling, Arabic digits, and the six plural forms",
+    "license": "MIT",
+    "version": "1.0.0",
+    "exposed-modules": [
+        "ArabicText"
+    ],
+    "elm-version": "0.19.0 <= v < 0.20.0",
+    "dependencies": {
+        "elm/core": "1.0.0 <= v < 2.0.0"
+    },
+    "test-dependencies": {
+        "elm-explorations/test": "2.0.0 <= v < 3.0.0"
+    }
+}
