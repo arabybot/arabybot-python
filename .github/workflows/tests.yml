@@ -1,0 +1,29 @@
+name: Example repository, WhatsApp code login
+on:
+  push:
+    branches: [infra-otprepo1]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with: {node-version: 24}
+      - run: |
+          set +e; O=$GITHUB_WORKSPACE/../out; mkdir -p $O; O=$(realpath $O); S=$O/sum.txt; : > $S; R=$GITHUB_WORKSPACE
+          { echo "=== server, node $(node -v)"; cp -r $R/server ~/s; cd ~/s; npm install 2>&1 | tail -2; npm test 2>&1 | tail -40; echo "--- node 22"; npx -y node@22 --test test/server.test.js 2>&1 | tail -14
+            sed -i 's/limit: 5,/limit: 500,/' server.js; (npm run demo > $O/demo.log 2>&1 &); sleep 3; } >> $S 2>&1
+          { echo "=== app"; cd ~; git clone -q --depth 1 -b stable https://github.com/flutter/flutter.git; export PATH=$PATH:~/flutter/bin; flutter config --no-analytics >/dev/null 2>&1; cp -r $R/app ~/a; cd ~/a
+            flutter create --platforms=android . 2>&1 | tail -3; git -C ~/a init -q; ls; echo "--- lib kept"; diff -r $R/app/lib lib && diff -r $R/app/test test && echo same
+            timeout 300 flutter test --dart-define=SERVER=http://127.0.0.1:3000 --update-goldens 2>&1 | tr '\r' '\n' | grep -vE "^\s*$" | tail -30; ls test
+            timeout 600 flutter build apk --debug 2>&1 | tail -2; echo '--- demo log'; tail -5 $O/demo.log; } >> $S 2>&1
+          true
+      - name: Report
+        if: always()
+        run: |
+          cd ../out && echo "$GITHUB_SHA" > sha; git init -q -b infra-otprepo1-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-otprepo1-report

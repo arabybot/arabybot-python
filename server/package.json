@@ -1,0 +1,17 @@
+{
+  "name": "whatsapp-otp-login-server",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --env-file=.env server.js",
+    "demo": "node --import ./test/fake-arabybot.js server.js",
+    "test": "node --test test/server.test.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6"
+  }
+}
