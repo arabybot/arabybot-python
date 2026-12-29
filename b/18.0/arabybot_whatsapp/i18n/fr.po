@@ -10,23 +10,14 @@ msgstr ""
 
 #. module: arabybot_whatsapp
 #: model_terms:ir.ui.view,arch_db:arabybot_whatsapp.settings_form
-msgid "<i class=\"fa fa-book me-1\" title=\"Guide\"/>The guide, step by step"
-msgstr "<i class=\"fa fa-book me-1\" title=\"Guide\"/>Le guide pas à pas"
-
-#. module: arabybot_whatsapp
-#: model_terms:ir.ui.view,arch_db:arabybot_whatsapp.settings_form
-msgid "<i class=\"fa fa-check\" title=\"Connected\"/> Connected:"
-msgstr "<i class=\"fa fa-check\" title=\"Connecté\"/> Connecté :"
-
-#. module: arabybot_whatsapp
-#: model_terms:ir.ui.view,arch_db:arabybot_whatsapp.settings_form
-msgid "<i class=\"fa fa-warning\" title=\"Stopped\"/>"
-msgstr "<i class=\"fa fa-warning\" title=\"Arrêté\"/>"
-
-#. module: arabybot_whatsapp
-#: model_terms:ir.ui.view,arch_db:arabybot_whatsapp.settings_form
 msgid "<span>to</span>"
 msgstr "<span>à</span>"
+
+#. module: arabybot_whatsapp
+#. odoo-python
+#: code:addons/arabybot_whatsapp/wizard/send.py:0
+msgid "A WhatsApp message about it is waiting to leave."
+msgstr "Un message WhatsApp à son sujet attend de partir."
 
 #. module: arabybot_whatsapp
 #: model_terms:ir.ui.view,arch_db:arabybot_whatsapp.settings_form
@@ -43,6 +34,12 @@ msgstr "Actif"
 #: model:ir.model.fields,field_description:arabybot_whatsapp.field_res_users__arabybot_consent
 msgid "Agreed to WhatsApp messages"
 msgstr "Accepte les messages WhatsApp"
+
+#. module: arabybot_whatsapp
+#. odoo-python
+#: code:addons/arabybot_whatsapp/wizard/send.py:0
+msgid "Already sent on WhatsApp on %s."
+msgstr "Déjà envoyé sur WhatsApp le %s."
 
 #. module: arabybot_whatsapp
 #. odoo-python
@@ -81,6 +78,16 @@ msgstr "Au moins une langue n'est pas encore approuvée"
 #: model:ir.model.fields,field_description:arabybot_whatsapp.field_arabybot_whatsapp_message__attempts
 msgid "Attempts"
 msgstr "Tentatives"
+
+#. module: arabybot_whatsapp
+#: model:ir.model.fields,field_description:arabybot_whatsapp.field_arabybot_whatsapp_send__before
+msgid "Before"
+msgstr "Avant"
+
+#. module: arabybot_whatsapp
+#: model:ir.model.fields,field_description:arabybot_whatsapp.field_arabybot_whatsapp_message__body
+msgid "Body"
+msgstr "Corps du message"
 
 #. module: arabybot_whatsapp
 #: model:ir.model.fields,field_description:arabybot_whatsapp.field_arabybot_whatsapp_message__by_hand
@@ -131,6 +138,11 @@ msgstr "Connectez ArabyBot dans les paramètres, puis activez les messages que v
 #: model:ir.model.fields,field_description:arabybot_whatsapp.field_res_config_settings__arabybot_number
 msgid "Connected WhatsApp number"
 msgstr "Numéro WhatsApp connecté"
+
+#. module: arabybot_whatsapp
+#: model_terms:ir.ui.view,arch_db:arabybot_whatsapp.settings_form
+msgid "Connected:"
+msgstr "Connecté :"
 
 #. module: arabybot_whatsapp
 #. odoo-python
@@ -622,9 +634,9 @@ msgid "Templates are written in ArabyBot and approved by Meta. The ready texts a
 msgstr "Les modèles s'écrivent dans ArabyBot et sont approuvés par Meta. Les textes prêts se trouvent sous chaque message."
 
 #. module: arabybot_whatsapp
-#: model:ir.model.fields,field_description:arabybot_whatsapp.field_arabybot_whatsapp_message__body
-#: model:ir.model.fields,field_description:arabybot_whatsapp.field_arabybot_whatsapp_rule__body
-#: model:ir.model.fields,field_description:arabybot_whatsapp.field_arabybot_whatsapp_template__body
+#: model:ir.model.fields,field_description:arabybot_whatsapp.field_arabybot_whatsapp_message__shown
+#: model:ir.model.fields,field_description:arabybot_whatsapp.field_arabybot_whatsapp_rule__shown
+#: model:ir.model.fields,field_description:arabybot_whatsapp.field_arabybot_whatsapp_template__shown
 msgid "Text"
 msgstr "Texte"
 
@@ -656,6 +668,11 @@ msgstr "La référence du client"
 #: code:addons/arabybot_whatsapp/models/message.py:0
 msgid "The document was deleted."
 msgstr "Le document a été supprimé."
+
+#. module: arabybot_whatsapp
+#: model_terms:ir.ui.view,arch_db:arabybot_whatsapp.settings_form
+msgid "The guide, step by step"
+msgstr "Le guide pas à pas"
 
 #. module: arabybot_whatsapp
 #. odoo-python
@@ -697,6 +714,12 @@ msgstr "Le modèle n'existe plus dans ArabyBot. Choisissez-en un autre."
 #: code:addons/arabybot_whatsapp/models/rule.py:0
 msgid "There is no field “%s” that can be written in a message."
 msgstr "Il n'y a pas de champ « %s » que l'on puisse écrire dans un message."
+
+#. module: arabybot_whatsapp
+#. odoo-python
+#: code:addons/arabybot_whatsapp/wizard/send.py:0
+msgid "There is no template yet. An administrator connects ArabyBot in the settings of WhatsApp, and makes the templates there."
+msgstr "Aucun modèle pour l'instant. Un administrateur connecte ArabyBot dans les paramètres de WhatsApp et y crée les modèles."
 
 #. module: arabybot_whatsapp
 #. odoo-python

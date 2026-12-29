@@ -6,7 +6,7 @@ def url(a,i=None,m=None):
     if N<18: return f'{B}/web#action={a}'+(f'&id={i}&model={m}&view_type=form' if i else '')
     return f'{B}/odoo/action-{a}'+(f'/{i}' if i else '')
 with sync_playwright() as pw:
-    b=pw.chromium.launch(channel='chrome'); x=b.new_context(viewport={'width':1360,'height':950}); p=x.new_page(); p.set_default_timeout(20000); errs=[]; p.on('pageerror',lambda e:errs.append(str(e)[:300]))
+    b=pw.chromium.launch(channel='chrome'); x=b.new_context(viewport={'width':1360,'height':950},timezone_id='Africa/Cairo'); p=x.new_page(); p.set_default_timeout(20000); errs=[]; p.on('pageerror',lambda e:errs.append(str(e)[:300]))
     shot=lambda n,**k:p.screenshot(path=f'up/{V}-{n}.png',**k)
     def go(u,w='.o_action_manager .o_view_controller, .o_action_manager .o_form_view, .o_list_view'):
         p.goto('about:blank'); p.goto(u); p.wait_for_selector(w,timeout=60000); p.wait_for_timeout(1200)
@@ -41,15 +41,16 @@ with sync_playwright() as pw:
     def order():
         go(url(A['order'],P['order'],'sale.order')); print('order button',p.locator('button[name=action_arabybot_whatsapp]').count()); p.locator('button[name=action_confirm]:visible').first.click(); p.wait_for_timeout(9000); go(url(A['order'],P['order'],'sale.order')); print('order notes:',[re.sub(r'\s+',' ',t)[:200] for t in p.locator('.o-mail-Message-body').all_inner_texts()[:3]]); shot('7-order')
     step('order',order)
+    c=rpc('res.company','search',[[]])['result'][0]; print('hours',rpc('res.company','write',[[c],{'arabybot_hour_from':9,'arabybot_hour_to':21}]).get('result'), 'zone',rpc('res.company','read',[[c],['arabybot_tz']]).get('result'))
     for l in ('en_US','fr_FR','ar_001'):
         def lang():
             rpc('res.users','write',[[P['user']],{'lang':l}])
             for s in ('settings','rules','messages','templates'): go(url(A[s])); shot(f'8-{l}-{s}'); print(l,s,'overflow',wide(),'|',re.sub(r'\s+',' ',p.locator('.o_action_manager').inner_text())[:330])
             i=rpc('arabybot.whatsapp.rule','search',[[]])['result'][0]; go(url(A['rules'],i,'arabybot.whatsapp.rule')); shot(f'8-{l}-rule'); p.locator('.o_notebook .nav-link').last.click(); p.wait_for_timeout(400); shot(f'8-{l}-ready')
             m=rpc('arabybot.whatsapp.message','search',[[]])['result'][-1]; go(url(A['messages'],m,'arabybot.whatsapp.message')); shot(f'8-{l}-message')
-            go(url(A['move'],P['moves'][0],'account.move')); p.locator('button[name=action_arabybot_whatsapp]').first.click(); p.wait_for_selector('.modal .o_form_view'); p.wait_for_timeout(900); shot(f'8-{l}-ask')
+            go(url(A['move'],P['show'][l],'account.move')); p.locator('button[name=action_arabybot_whatsapp]').first.click(); p.wait_for_selector('.modal .o_form_view'); p.wait_for_timeout(900); p.locator('.modal-header').click(); p.wait_for_timeout(300); shot(f'8-{l}-ask')
         step('lang-'+l,lang)
-    x2=b.new_context(viewport={'width':390,'height':800},storage_state=x.storage_state()); q=p; p=x2.new_page(); p.set_default_timeout(20000); p.on('pageerror',lambda e:errs.append('phone '+str(e)[:200]))
+    x2=b.new_context(viewport={'width':390,'height':800},timezone_id='Africa/Cairo',storage_state=x.storage_state()); q=p; p=x2.new_page(); p.set_default_timeout(20000); p.on('pageerror',lambda e:errs.append('phone '+str(e)[:200]))
     def phone():
         for s in ('settings','rules','messages'): 
             p.goto(url(A[s])); p.wait_for_timeout(4500); shot(f'9-phone-{s}'); print('phone',s,wide())

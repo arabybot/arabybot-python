@@ -2,7 +2,7 @@
     'name': 'ArabyBot WhatsApp: invoices and payment reminders',
     'version': '20.0.1.0.0',
     'category': 'Accounting/Accounting',
-    'summary': 'WhatsApp for Odoo Community and Enterprise: invoices with their PDF, payment reminders and receipts from your own number, in Arabic, French and English',
+    'summary': 'WhatsApp for Odoo Community: invoices with their PDF, payment reminders and receipts from your own number, in Arabic, French and English',
     'author': 'ArabyBot',
     'website': 'https://arabybot.com/integrations/odoo?lang=en',
     'support': 'support@arabybot.com',
