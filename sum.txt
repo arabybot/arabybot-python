@@ -1,0 +1,80 @@
+##### ab-Linux.txt
+2026:12:27 14:05:01  IMG-20261227-WA0013.jpg  (chat export)
+2026:12:27 14:05:00  IMG-20261227-WA0012.jpg  (chat export)
+2026:12:27 12:00:04  VID-20261227-WA0004.mp4  (file name, day only)
+2025:11:05 09:56:01  WhatsApp Image 1447-05-14 at 09.56.01_988375b7.jpg  (file name)
+2026:12:27 12:00:03  STK-20261227-WA0003.webp  (file name, day only)
+2026:12:27 12:00:05  PTT-20261227-WA0005.opus  (file name, day only)
+2026:12:27 12:00:08  IMG-20261227-WA0008.jpg  (file name, day only)
+2026:12:27 12:00:06  AUD-20261227-WA0006.m4a  (file name, day only)
+2026:12:27 12:00:02  IMG-20261227-WA0002.png  (file name, day only)
+2021:06:28 12:01:14  IMG-20210628-WA0074.jpg  (file name, day only)
+2026:12:27 14:05:33  WhatsApp Image 2026-12-27 at 2.05.33 PM.jpeg  (file name)
+    3 directories scanned
+    1 files failed condition
+    7 image files updated
+    3 directories scanned
+    2 image files updated
+    3 directories scanned
+    1 image files updated
+ok    IMG-20210628-WA0074.jpg  DateTimeOriginal  2021-06-28 12:01:14
+ok    IMG-20261227-WA0002.png  DateTimeOriginal  2026-12-27 12:00:02
+ok    STK-20261227-WA0003.webp  CreateDate  2026-12-27 12:00:03
+ok    VID-20261227-WA0004.mp4  TrackCreateDate  2026-12-27 12:00:04
+ok    PTT-20261227-WA0005.opus  FileModifyDate  2026-12-27 12:00:05
+ok    AUD-20261227-WA0006.m4a  CreateDate  2026-12-27 12:00:06
+ok    WhatsApp Image 2026-12-27 at 2.05.33 PM.jpeg  DateTimeOriginal  2026-12-27 14:05:33
+ok    WhatsApp Image 1447-05-14 at 09.56.01_988375b7.jpg  DateTimeOriginal  2025-11-05 09:56:01
+ok    IMG-20261227-WA0008.jpg  DateTimeOriginal  2019-01-02 03:04:05
+ok    IMG-20261227-WA0012.jpg  DateTimeOriginal  2026-12-27 14:05:00
+ok    IMG-20261227-WA0013.jpg  DateTimeOriginal  2026-12-27 14:05:01
+No SourceFile '/tmp/tmp.p0p5x36TOf/chat/IMG-20261227-WA0012.jpg_original' in imported CSV database
+No SourceFile '/tmp/tmp.p0p5x36TOf/chat/IMG-20261227-WA0013.jpg_original' in imported CSV database
+No SourceFile '/tmp/tmp.p0p5x36TOf/plain/IMG-20210628-WA0074.jpg_original' in imported CSV database
+No SourceFile '/tmp/tmp.p0p5x36TOf/plain/AUD-20261227-WA0006.m4a_original' in imported CSV database
+No SourceFile '/tmp/tmp.p0p5x36TOf/plain/VID-20261227-WA0004.mp4_original' in imported CSV database
+No SourceFile '/tmp/tmp.p0p5x36TOf/plain/IMG-20261227-WA0002.png_original' in imported CSV database
+No SourceFile '/tmp/tmp.p0p5x36TOf/plain/WhatsApp Image 2026-12-27 at 2.05.33 PM.jpeg_original' in imported CSV database
+No SourceFile '/tmp/tmp.p0p5x36TOf/plain/STK-20261227-WA0003.webp_original' in imported CSV database
+No SourceFile '/tmp/tmp.p0p5x36TOf/plain/WhatsApp Image 1447-05-14 at 09.56.01_988375b7.jpg_original' in imported CSV database
+ok    PTT-20261227-WA0005.opus  FileModifyDate  2026-12-29 08:09:10
+##### ab-Windows.txt
+2026:12:27 14:05:00  IMG-20261227-WA0012.jpg  (chat export)
+2026:12:27 14:05:01  IMG-20261227-WA0013.jpg  (chat export)
+2026:12:27 12:00:06  AUD-20261227-WA0006.m4a  (file name, day only)
+2021:06:28 12:01:14  IMG-20210628-WA0074.jpg  (file name, day only)
+2026:12:27 12:00:02  IMG-20261227-WA0002.png  (file name, day only)
+2026:12:27 12:00:08  IMG-20261227-WA0008.jpg  (file name, day only)
+2026:12:27 12:00:05  PTT-20261227-WA0005.opus  (file name, day only)
+2026:12:27 12:00:03  STK-20261227-WA0003.webp  (file name, day only)
+2026:12:27 12:00:04  VID-20261227-WA0004.mp4  (file name, day only)
+2025:11:05 09:56:01  WhatsApp Image 1447-05-14 at 09.56.01_988375b7.jpg  (file name)
+2026:12:27 14:05:33  WhatsApp Image 2026-12-27 at 2.05.33 PM.jpeg  (file name)
+    3 directories scanned
+    1 files failed condition
+    7 image files updated
+    3 directories scanned
+    2 image files updated
+    3 directories scanned
+    1 image files updated
+ok    IMG-20210628-WA0074.jpg  DateTimeOriginal  2021-06-28 12:01:14
+ok    IMG-20261227-WA0002.png  DateTimeOriginal  2026-12-27 12:00:02
+ok    STK-20261227-WA0003.webp  CreateDate  2026-12-27 12:00:03
+ok    VID-20261227-WA0004.mp4  TrackCreateDate  2026-12-27 12:00:04
+ok    PTT-20261227-WA0005.opus  FileModifyDate  2026-12-27 12:00:05
+ok    AUD-20261227-WA0006.m4a  CreateDate  2026-12-27 12:00:06
+ok    WhatsApp Image 2026-12-27 at 2.05.33 PM.jpeg  DateTimeOriginal  2026-12-27 14:05:33
+ok    WhatsApp Image 1447-05-14 at 09.56.01_988375b7.jpg  DateTimeOriginal  2025-11-05 09:56:01
+ok    IMG-20261227-WA0008.jpg  DateTimeOriginal  2019-01-02 03:04:05
+ok    IMG-20261227-WA0012.jpg  DateTimeOriginal  2026-12-27 14:05:00
+ok    IMG-20261227-WA0013.jpg  DateTimeOriginal  2026-12-27 14:05:01
+No SourceFile 'C:/Users/RUNNER~1/AppData/Local/Temp/tmp.ivYcpeWrMV/chat/IMG-20261227-WA0012.jpg_original' in imported CSV database
+No SourceFile 'C:/Users/RUNNER~1/AppData/Local/Temp/tmp.ivYcpeWrMV/chat/IMG-20261227-WA0013.jpg_original' in imported CSV database
+No SourceFile 'C:/Users/RUNNER~1/AppData/Local/Temp/tmp.ivYcpeWrMV/plain/AUD-20261227-WA0006.m4a_original' in imported CSV database
+No SourceFile 'C:/Users/RUNNER~1/AppData/Local/Temp/tmp.ivYcpeWrMV/plain/IMG-20210628-WA0074.jpg_original' in imported CSV database
+No SourceFile 'C:/Users/RUNNER~1/AppData/Local/Temp/tmp.ivYcpeWrMV/plain/IMG-20261227-WA0002.png_original' in imported CSV database
+No SourceFile 'C:/Users/RUNNER~1/AppData/Local/Temp/tmp.ivYcpeWrMV/plain/STK-20261227-WA0003.webp_original' in imported CSV database
+No SourceFile 'C:/Users/RUNNER~1/AppData/Local/Temp/tmp.ivYcpeWrMV/plain/VID-20261227-WA0004.mp4_original' in imported CSV database
+No SourceFile 'C:/Users/RUNNER~1/AppData/Local/Temp/tmp.ivYcpeWrMV/plain/WhatsApp Image 1447-05-14 at 09.56.01_988375b7.jpg_original' in imported CSV database
+No SourceFile 'C:/Users/RUNNER~1/AppData/Local/Temp/tmp.ivYcpeWrMV/plain/WhatsApp Image 2026-12-27 at 2.05.33 PM.jpeg_original' in imported CSV database
+ok    PTT-20261227-WA0005.opus  FileModifyDate  2026-12-29 08:09:10
