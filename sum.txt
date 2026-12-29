@@ -1,0 +1,240 @@
+##### ruby 3.4
+Unable to find image 'ruby:3.4' locally
+3.4: Pulling from library/ruby
+2045e1e551a2: Pulling fs layer
+b0a8c25fcc4a: Pulling fs layer
+698d49b613c7: Pulling fs layer
+dd02494ead16: Pulling fs layer
+b1f6b78086fc: Pulling fs layer
+2d1a6fb889e4: Pulling fs layer
+a822b0ac1ed4: Pulling fs layer
+2d1a6fb889e4: Download complete
+2045e1e551a2: Download complete
+6ace6ca0e579: Download complete
+698d49b613c7: Download complete
+7a05251f4198: Download complete
+a822b0ac1ed4: Download complete
+b0a8c25fcc4a: Download complete
+dd02494ead16: Download complete
+b1f6b78086fc: Download complete
+b0a8c25fcc4a: Pull complete
+698d49b613c7: Pull complete
+dd02494ead16: Pull complete
+b1f6b78086fc: Pull complete
+2d1a6fb889e4: Pull complete
+a822b0ac1ed4: Pull complete
+2045e1e551a2: Pull complete
+Digest: sha256:91a3d72825fc895c2dc4a3216a5c354e67a6989ae1d009229bb6904d25ac9bf0
+Status: Downloaded newer image for ruby:3.4
+ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +PRISM [x86_64-linux]
+  File: fluent-plugin-domain-expiry-1.0.0.gem
+  File: fastlane-plugin-app_links-1.0.0.gem
+Successfully installed async-http-0.107.0
+Successfully installed fluentd-1.20.1
+1 gem installed
+== fluentd fluentd 1.20.1
+/usr/local/bundle/gems/fluentd-1.20.1/lib/fluent/log.rb:581: warning: literal string will be frozen in the future (run with --debug-frozen-string-literal for more information)
+/usr/local/bundle/gems/fluentd-1.20.1/lib/fluent/log.rb:581: warning: literal string will be frozen in the future (run with --debug-frozen-string-literal for more information)
+/usr/local/bundle/gems/fluentd-1.20.1/lib/fluent/log.rb:581: warning: literal string will be frozen in the future (run with --debug-frozen-string-literal for more information)
+/usr/local/bundle/gems/fluentd-1.20.1/lib/fluent/log.rb:581: warning: literal string will be frozen in the future (run with --debug-frozen-string-literal for more information)
+Finished in 1.272267357 seconds.
+-------------------------------------------------------------------------------
+10 tests, 25 assertions, 0 failures, 0 errors, 0 pendings, 0 omissions, 0 notifications
+100% passed
+-------------------------------------------------------------------------------
+7.86 tests/s, 19.65 assertions/s
+== live
+2026-12-29 09:19:23 +0000 [warn]: #0 the registry of this domain did not answer domain="surely-nobody-has-this-name-4821.com"
+2026-12-29 09:19:20.170732883 +0000 domain.expiry: {"domain":"arabyhost.com","status":"ok","expires_on":"2027-11-25","registrar":"Cloudflare, Inc.","days_left":331,"watched":"arabyhost.com"}
+2026-12-29 09:19:20.170732883 +0000 domain.expiry: {"domain":"arabybot.com","status":"ok","expires_on":"2027-12-07","registrar":"Cloudflare, Inc.","days_left":343,"watched":"arabybot.com"}
+2026-12-29 09:19:20.170732883 +0000 domain.expiry: {"domain":"bbc.co.uk","status":"ok","expires_on":"2034-12-13","registrar":"British Broadcasting Corporation","days_left":2906,"watched":"www.bbc.co.uk"}
+2026-12-29 09:19:20.170732883 +0000 domain.expiry: {"domain":"google.com.eg","status":"no_date","expires_on":null,"registrar":null,"days_left":null,"watched":"google.com.eg"}
+2026-12-29 09:19:20.170732883 +0000 domain.expiry: {"domain":"example.org","status":"ok","expires_on":"2027-08-30","registrar":"ICANN","days_left":244,"watched":"example.org"}
+2026-12-29 09:19:20.170732883 +0000 domain.expiry: {"domain":"surely-nobody-has-this-name-4821.com","status":"unreachable","expires_on":null,"registrar":null,"days_left":null,"watched":"surely-nobody-has-this-name-4821.com"}
+Successfully installed artifactory-3.0.17
+Successfully installed fastlane-2.243.0
+1 gem installed
+== fastlane >= 2.243
+     ArgumentError:
+       wrong number of arguments (given 0, expected 1)
+     # ./spec/check_app_links_spec.rb:23:in 'apple'
+     # ./spec/check_app_links_spec.rb:58:in 'block (2 levels) in <top (required)>'
+
+  2) Fastlane::Actions::CheckAppLinksAction asks for both phones and each domain once
+     Failure/Error: expect(said).to eq(['example.com: its links open the app'])
+
+       expected: ["example.com: its links open the app"]
+            got: ["Driving the lane 'test' 🚀", "example.com: its links open the app"]
+
+       (compared using ==)
+     # ./spec/check_app_links_spec.rb:86:in 'block (2 levels) in <top (required)>'
+
+  3) Fastlane::Actions::CheckAppLinksAction names a wrong setting
+     Failure/Error: expect { lane(text) }.to raise_error(FastlaneCore::Interface::FastlaneError, words)
+
+       expected FastlaneCore::Interface::FastlaneError with message matching /belong to/, got #<FastlaneCore::Interface::FastlaneError: give package_name for Android, app_ids for iOS, or both> with backtrace:
+         # /usr/local/bundle/gems/fastlane-2.243.0/fastlane_core/lib/fastlane_core/ui/interface.rb:141:in 'FastlaneCore::Interface#user_error!'
+         # /usr/local/bundle/gems/fastlane-2.243.0/fastlane_core/lib/fastlane_core/ui/ui.rb:17:in 'FastlaneCore::UI.method_missing'
+         # ./lib/fastlane/plugin/app_links/actions/check_app_links_action.rb:17:in 'Fastlane::Actions::CheckAppLinksAction.run'
+         # /usr/local/bundle/gems/fastlane-2.243.0/fastlane/lib/fastlane/runner.rb:265:in 'block (2 levels) in Fastlane::Runner#execute_action'
+         # /usr/local/bundle/gems/fastlane-2.243.0/fastlane/lib/fastlane/actions/actions_helper.rb:69:in 'Fastlane::Actions.execute_action'
+         # /usr/local/bundle/gems/fastlane-2.243.0/fastlane/lib/fastlane/runner.rb:257:in 'block in Fastlane::Runner#execute_action'
+         # /usr/local/bundle/gems/fastlane-2.243.0/fastlane/lib/fastlane/runner.rb:231:in 'Dir.chdir'
+         # /usr/local/bundle/gems/fastlane-2.243.0/fastlane/lib/fastlane/runner.rb:231:in 'Fastlane::Runner#execute_action'
+         # /usr/local/bundle/gems/fastlane-2.243.0/fastlane/lib/fastlane/runner.rb:158:in 'Fastlane::Runner#trigger_action_by_name'
+         # /usr/local/bundle/gems/fastlane-2.243.0/fastlane/lib/fastlane/fast_file.rb:154:in 'Fastlane::FastFile#method_missing'
+         # (eval):2:in 'block in Fastlane::FastFile#parsing_binding'
+         # /usr/local/bundle/gems/fastlane-2.243.0/fastlane/lib/fastlane/lane.rb:41:in 'Fastlane::Lane#call'
+         # /usr/local/bundle/gems/fastlane-2.243.0/fastlane/lib/fastlane/runner.rb:49:in 'block in Fastlane::Runner#execute'
+         # /usr/local/bundle/gems/fastlane-2.243.0/fastlane/lib/fastlane/runner.rb:45:in 'Dir.chdir'
+         # /usr/local/bundle/gems/fastlane-2.243.0/fastlane/lib/fastlane/runner.rb:45:in 'Fastlane::Runner#execute'
+         # ./spec/check_app_links_spec.rb:79:in 'RSpec::ExampleGroups::FastlaneActionsCheckAppLinksAction#lane'
+         # ./spec/check_app_links_spec.rb:101:in 'block (4 levels) in <top (required)>'
+         # ./spec/check_app_links_spec.rb:101:in 'block (3 levels) in <top (required)>'
+         # ./spec/check_app_links_spec.rb:100:in 'Hash#each'
+         # ./spec/check_app_links_spec.rb:100:in 'block (2 levels) in <top (required)>'
+     # ./spec/check_app_links_spec.rb:101:in 'block (3 levels) in <top (required)>'
+     # ./spec/check_app_links_spec.rb:100:in 'Hash#each'
+     # ./spec/check_app_links_spec.rb:100:in 'block (2 levels) in <top (required)>'
+
+  4) Fastlane::Actions::CheckAppLinksAction is documented
+     Failure/Error: expect { Fastlane::ActionsList.print_detail(filter: 'check_app_links') }.not_to raise_error
+
+       expected no Exception, got #<NoMethodError: undefined method 'print_detail' for class Fastlane::ActionsList> with backtrace:
+         # ./spec/check_app_links_spec.rb:107:in 'block (3 levels) in <top (required)>'
+         # ./spec/check_app_links_spec.rb:107:in 'block (2 levels) in <top (required)>'
+     # ./spec/check_app_links_spec.rb:107:in 'block (2 levels) in <top (required)>'
+
+Finished in 0.03182 seconds (files took 0.70044 seconds to load)
+9 examples, 4 failures
+
+Failed examples:
+
+rspec ./spec/check_app_links_spec.rb:57 # FastlaneCore::Helper::AppLinksHelper finds what is wrong with an Apple file
+rspec ./spec/check_app_links_spec.rb:82 # Fastlane::Actions::CheckAppLinksAction asks for both phones and each domain once
+rspec ./spec/check_app_links_spec.rb:98 # Fastlane::Actions::CheckAppLinksAction names a wrong setting
+rspec ./spec/check_app_links_spec.rb:105 # Fastlane::Actions::CheckAppLinksAction is documented
+
+== live
+/usr/local/bundle/gems/fastlane-2.243.0/fastlane_core/lib/fastlane_core/ui/interface.rb:141:in 'FastlaneCore::Interface#user_error!': Could not find lane 'ios live'. Available lanes: live (FastlaneCore::Interface::FastlaneError)
+	from /usr/local/bundle/gems/fastlane-2.243.0/fastlane_core/lib/fastlane_core/ui/ui.rb:17:in 'FastlaneCore::UI.method_missing'
+	from /usr/local/bundle/gems/fastlane-2.243.0/fastlane/lib/fastlane/runner.rb:29:in 'Fastlane::Runner#execute'
+	from -e:1:in '<main>'
+##### ruby 3.2
+Unable to find image 'ruby:3.2' locally
+3.2: Pulling from library/ruby
+a7730063fcfe: Pulling fs layer
+5397da1d1537: Pulling fs layer
+96dc6ce924a1: Pulling fs layer
+f33970743aee: Pulling fs layer
+1ecbddc58afb: Pulling fs layer
+34fd890546f4: Pulling fs layer
+01529f49ba5e: Pulling fs layer
+78b438033b99: Download complete
+96dc6ce924a1: Download complete
+34fd890546f4: Download complete
+3bbcdbcf3c2b: Download complete
+f33970743aee: Download complete
+01529f49ba5e: Download complete
+a7730063fcfe: Download complete
+5397da1d1537: Download complete
+1ecbddc58afb: Download complete
+a7730063fcfe: Pull complete
+f33970743aee: Pull complete
+5397da1d1537: Pull complete
+1ecbddc58afb: Pull complete
+34fd890546f4: Pull complete
+01529f49ba5e: Pull complete
+96dc6ce924a1: Pull complete
+Digest: sha256:d3bcbd845d26ae1efafcc987f641aa9ac796267b9b857e0f196a2b05070c8330
+Status: Downloaded newer image for ruby:3.2
+ruby 3.2.11 (2026-03-27 revision 5483bfc1ae) [x86_64-linux]
+  File: fluent-plugin-domain-expiry-1.0.0.gem
+  File: fastlane-plugin-app_links-1.0.0.gem
+Successfully installed console-1.23.7
+Successfully installed fluentd-1.16.9
+1 gem installed
+== fluentd fluentd 1.16.9
+Finished in 1.144400385 seconds.
+-------------------------------------------------------------------------------
+10 tests, 25 assertions, 0 failures, 0 errors, 0 pendings, 0 omissions, 0 notifications
+100% passed
+-------------------------------------------------------------------------------
+8.74 tests/s, 21.85 assertions/s
+== live
+2026-12-29 09:18:49 +0000 [warn]: #0 the registry of this domain did not answer domain="surely-nobody-has-this-name-4821.com"
+2026-12-29 09:18:47.497866568 +0000 domain.expiry: {"domain":"arabyhost.com","status":"ok","expires_on":"2027-11-25","registrar":"Cloudflare, Inc.","days_left":331,"watched":"arabyhost.com"}
+2026-12-29 09:18:47.497866568 +0000 domain.expiry: {"domain":"arabybot.com","status":"ok","expires_on":"2027-12-07","registrar":"Cloudflare, Inc.","days_left":343,"watched":"arabybot.com"}
+2026-12-29 09:18:47.497866568 +0000 domain.expiry: {"domain":"bbc.co.uk","status":"ok","expires_on":"2034-12-13","registrar":"British Broadcasting Corporation","days_left":2906,"watched":"www.bbc.co.uk"}
+2026-12-29 09:18:47.497866568 +0000 domain.expiry: {"domain":"google.com.eg","status":"no_date","expires_on":null,"registrar":null,"days_left":null,"watched":"google.com.eg"}
+2026-12-29 09:18:47.497866568 +0000 domain.expiry: {"domain":"example.org","status":"ok","expires_on":"2027-08-30","registrar":"ICANN","days_left":244,"watched":"example.org"}
+2026-12-29 09:18:47.497866568 +0000 domain.expiry: {"domain":"surely-nobody-has-this-name-4821.com","status":"unreachable","expires_on":null,"registrar":null,"days_left":null,"watched":"surely-nobody-has-this-name-4821.com"}
+Successfully installed artifactory-3.0.17
+Successfully installed fastlane-2.242.0
+1 gem installed
+== fastlane 2.242.0
+     ArgumentError:
+       wrong number of arguments (given 0, expected 1)
+     # ./spec/check_app_links_spec.rb:23:in `apple'
+     # ./spec/check_app_links_spec.rb:58:in `block (2 levels) in <top (required)>'
+
+  2) Fastlane::Actions::CheckAppLinksAction asks for both phones and each domain once
+     Failure/Error: expect(said).to eq(['example.com: its links open the app'])
+
+       expected: ["example.com: its links open the app"]
+            got: ["Driving the lane 'test' 🚀", "example.com: its links open the app"]
+
+       (compared using ==)
+     # ./spec/check_app_links_spec.rb:86:in `block (2 levels) in <top (required)>'
+
+  3) Fastlane::Actions::CheckAppLinksAction names a wrong setting
+     Failure/Error: expect { lane(text) }.to raise_error(FastlaneCore::Interface::FastlaneError, words)
+
+       expected FastlaneCore::Interface::FastlaneError with message matching /belong to/, got #<FastlaneCore::Interface::FastlaneError: give package_name for Android, app_ids for iOS, or both> with backtrace:
+         # /usr/local/bundle/gems/fastlane-2.242.0/fastlane_core/lib/fastlane_core/ui/interface.rb:141:in `user_error!'
+         # /usr/local/bundle/gems/fastlane-2.242.0/fastlane_core/lib/fastlane_core/ui/ui.rb:17:in `method_missing'
+         # ./lib/fastlane/plugin/app_links/actions/check_app_links_action.rb:17:in `run'
+         # /usr/local/bundle/gems/fastlane-2.242.0/fastlane/lib/fastlane/runner.rb:261:in `block (2 levels) in execute_action'
+         # /usr/local/bundle/gems/fastlane-2.242.0/fastlane/lib/fastlane/actions/actions_helper.rb:69:in `execute_action'
+         # /usr/local/bundle/gems/fastlane-2.242.0/fastlane/lib/fastlane/runner.rb:253:in `block in execute_action'
+         # /usr/local/bundle/gems/fastlane-2.242.0/fastlane/lib/fastlane/runner.rb:227:in `chdir'
+         # /usr/local/bundle/gems/fastlane-2.242.0/fastlane/lib/fastlane/runner.rb:227:in `execute_action'
+         # /usr/local/bundle/gems/fastlane-2.242.0/fastlane/lib/fastlane/runner.rb:158:in `trigger_action_by_name'
+         # /usr/local/bundle/gems/fastlane-2.242.0/fastlane/lib/fastlane/fast_file.rb:159:in `method_missing'
+         # (eval):2:in `block in parsing_binding'
+         # /usr/local/bundle/gems/fastlane-2.242.0/fastlane/lib/fastlane/lane.rb:41:in `call'
+         # /usr/local/bundle/gems/fastlane-2.242.0/fastlane/lib/fastlane/runner.rb:49:in `block in execute'
+         # /usr/local/bundle/gems/fastlane-2.242.0/fastlane/lib/fastlane/runner.rb:45:in `chdir'
+         # /usr/local/bundle/gems/fastlane-2.242.0/fastlane/lib/fastlane/runner.rb:45:in `execute'
+         # ./spec/check_app_links_spec.rb:79:in `lane'
+         # ./spec/check_app_links_spec.rb:101:in `block (4 levels) in <top (required)>'
+         # ./spec/check_app_links_spec.rb:101:in `block (3 levels) in <top (required)>'
+         # ./spec/check_app_links_spec.rb:100:in `each'
+         # ./spec/check_app_links_spec.rb:100:in `block (2 levels) in <top (required)>'
+     # ./spec/check_app_links_spec.rb:101:in `block (3 levels) in <top (required)>'
+     # ./spec/check_app_links_spec.rb:100:in `each'
+     # ./spec/check_app_links_spec.rb:100:in `block (2 levels) in <top (required)>'
+
+  4) Fastlane::Actions::CheckAppLinksAction is documented
+     Failure/Error: expect { Fastlane::ActionsList.print_detail(filter: 'check_app_links') }.not_to raise_error
+
+       expected no Exception, got #<NoMethodError: undefined method `print_detail' for Fastlane::ActionsList:Class> with backtrace:
+         # ./spec/check_app_links_spec.rb:107:in `block (3 levels) in <top (required)>'
+         # ./spec/check_app_links_spec.rb:107:in `block (2 levels) in <top (required)>'
+     # ./spec/check_app_links_spec.rb:107:in `block (2 levels) in <top (required)>'
+
+Finished in 0.03001 seconds (files took 1.03 seconds to load)
+9 examples, 4 failures
+
+Failed examples:
+
+rspec ./spec/check_app_links_spec.rb:57 # FastlaneCore::Helper::AppLinksHelper finds what is wrong with an Apple file
+rspec ./spec/check_app_links_spec.rb:82 # Fastlane::Actions::CheckAppLinksAction asks for both phones and each domain once
+rspec ./spec/check_app_links_spec.rb:98 # Fastlane::Actions::CheckAppLinksAction names a wrong setting
+rspec ./spec/check_app_links_spec.rb:105 # Fastlane::Actions::CheckAppLinksAction is documented
+
+== live
+/usr/local/bundle/gems/fastlane-2.242.0/fastlane_core/lib/fastlane_core/ui/interface.rb:141:in `user_error!': Could not find lane 'ios live'. Available lanes: live (FastlaneCore::Interface::FastlaneError)
+	from /usr/local/bundle/gems/fastlane-2.242.0/fastlane_core/lib/fastlane_core/ui/ui.rb:17:in `method_missing'
+	from /usr/local/bundle/gems/fastlane-2.242.0/fastlane/lib/fastlane/runner.rb:29:in `execute'
+	from -e:1:in `<main>'
