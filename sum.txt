@@ -1,0 +1,183 @@
+Unable to find image 'redis:7-alpine' locally
+7-alpine: Pulling from library/redis
+4a603bc2424c: Pulling fs layer
+710f3da1112f: Pulling fs layer
+f55179448640: Pulling fs layer
+6c0bde7286d0: Pulling fs layer
+ad83137ff0b2: Pulling fs layer
+0e50696bc150: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+4f4fb700ef54: Already exists
+6c0bde7286d0: Download complete
+4a603bc2424c: Download complete
+ad83137ff0b2: Download complete
+0e50696bc150: Download complete
+710f3da1112f: Download complete
+dfed3a5d50b9: Download complete
+f55179448640: Download complete
+710f3da1112f: Pull complete
+5864e364268f: Download complete
+6c0bde7286d0: Pull complete
+ad83137ff0b2: Pull complete
+f55179448640: Pull complete
+0e50696bc150: Pull complete
+4f4fb700ef54: Pull complete
+4a603bc2424c: Pull complete
+Digest: sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
+Status: Downloaded newer image for redis:7-alpine
+found 0 vulnerabilities
+Chrome Headless Shell 161.0.8219.4 (playwright chromium-headless-shell v1260) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1260
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+Unable to find image 'ghcr.io/nodebb/nodebb:latest' locally
+latest: Pulling from nodebb/nodebb
+4f4fb700ef54: Pulling fs layer
+47ca68b653c6: Pulling fs layer
+b4f5eda887b5: Pulling fs layer
+f2bbe3683577: Pulling fs layer
+95e67d9a68c4: Pulling fs layer
+959d5b02d28c: Pulling fs layer
+25213841ac11: Pulling fs layer
+5152e3ee0ed1: Pulling fs layer
+37bfa1bf8be3: Pulling fs layer
+4f4fb700ef54: Already exists
+44136fa355b3: Already exists
+25213841ac11: Download complete
+47ca68b653c6: Download complete
+b4f5eda887b5: Download complete
+f2bbe3683577: Download complete
+992155a886e8: Download complete
+5152e3ee0ed1: Download complete
+95e67d9a68c4: Download complete
+25213841ac11: Pull complete
+95e67d9a68c4: Pull complete
+37bfa1bf8be3: Download complete
+47ca68b653c6: Pull complete
+b4f5eda887b5: Pull complete
+37bfa1bf8be3: Pull complete
+5152e3ee0ed1: Pull complete
+959d5b02d28c: Download complete
+f2bbe3683577: Pull complete
+959d5b02d28c: Pull complete
+4f4fb700ef54: Pull complete
+Digest: sha256:08cce2245c6f7920f68a3951c16569c25b59e427e8782cdb742da815ee6c00b4
+Status: Downloaded newer image for ghcr.io/nodebb/nodebb:latest
+108119ccf042c314cb4d2df9e4d9d36913a99dd799a356d1f7d4aee9d5c57935
+2026-12-29T06:05:44.825Z [4567/118] - [32minfo[39m: Activating plugin `nodebb-plugin-arabybot`
++ ./nodebb activate nodebb-plugin-fix-arabic-text
+2026-12-29T06:05:45.847Z [4567/133] - [32minfo[39m: Connected to Redis successfully
+2026-12-29T06:05:45.867Z [4567/133] - [32minfo[39m: Activating plugin `nodebb-plugin-fix-arabic-text`
++ ./nodebb build
++ tail -4
+[2K[1A[2K[GBuild finished at 06:05:52 by 0.000s
+[2K[1A[2K[GBuild finished at 06:05:52 by 0.000s
+[2K[1A[2K[G2026-12-29T06:05:52.593Z [4567/148] - [32minfo[39m: [build] Bundling took 2727 ms
+2026-12-29T06:05:52.598Z [4567/148] - [32minfo[39m: [build] Asset compilation successful. Completed in 5.762sec.
++ exec node app.js
+2026-12-29T06:05:52.815Z [4567/1] - [32minfo[39m: NodeBB v4.17.4 Copyright (C) 2013-2026 NodeBB Inc.
+2026-12-29T06:05:52.815Z [4567/1] - [32minfo[39m: This program comes with ABSOLUTELY NO WARRANTY.
+2026-12-29T06:05:52.815Z [4567/1] - [32minfo[39m: This is free software, and you are welcome to redistribute it under certain conditions.
+2026-12-29T06:05:52.815Z [4567/1] - [32minfo[39m: 
+2026-12-29T06:05:52.816Z [4567/1] - [32minfo[39m: Initializing NodeBB v4.17.4 http://localhost:4567
+2026-12-29T06:05:52.938Z [4567/1] - [32minfo[39m: Connected to Redis successfully
+2026-12-29T06:05:53.654Z [4567/1] - [32minfo[39m: Connected to Redis successfully
+2026-12-29T06:05:53.778Z [4567/1] - [32minfo[39m: [socket.io] Restricting access to origin: http://localhost:*
+
+2026-12-29T06:05:54.133Z [4567/1] - [33mwarn[39m: [plugins/load] The following plugins may not be compatible with your version of NodeBB. This may cause unintended behaviour or crashing. In the event of an unresponsive
+  * nodebb-plugin-emoji-android
+
+2026-12-29T06:05:54.142Z [4567/1] - [33mwarn[39m: [plugins/web-push] VAPID key pair not found or invalid, regenerating.
+2026-12-29T06:05:54.143Z [4567/1] - [31merror[39m: [plugins] Error executing 'static:app.load' in plugin 'nodebb-plugin-web-push'
+Error: Vapid subject is not an https: or mailto: URL. http://localhost:4567
+    at Object.validateSubject (/usr/src/app/node_modules/web-push/src/vapid-helper.js:85:11)
+    at WebPushLib.setVapidDetails (/usr/src/app/node_modules/web-push/src/web-push-lib.js:59:17)
+    at assertVapidConfiguration (/usr/src/app/node_modules/nodebb-plugin-web-push/library.js:106:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async plugin.init [as method] (/usr/src/app/node_modules/nodebb-plugin-web-push/library.js:69:2)
+    at async Object.fireStaticHook [as static] (/usr/src/app/src/plugins/hooks.js:241:4)
+    at async Hooks.fire (/usr/src/app/src/plugins/hooks.js:111:17)
+    at async Plugins.reloadRoutes (/usr/src/app/src/plugins/index.js:150:2)
+    at async module.exports (/usr/src/app/src/routes/index.js:148:2)
+    at async initializeNodeBB (/usr/src/app/src/webserver.js:136:2)
+2026-12-29T06:05:54.146Z [4567/1] - [32minfo[39m: [emoji] Building emoji assets
+2026-12-29T06:05:54.150Z [4567/1] - [32minfo[39m: [emoji] Loaded packs: android
+2026-12-29T06:05:54.189Z [4567/1] - [32minfo[39m: [api] Adding 8 route(s) to `api/v3/plugins`
+2026-12-29T06:05:54.195Z [4567/1] - [32minfo[39m: [router] Routes added
+2026-12-29T06:05:54.205Z [4567/1] - [32minfo[39m: 🎉 NodeBB Ready
+2026-12-29T06:05:54.206Z [4567/1] - [33mwarn[39m: [startup] 'trust_proxy' is not configured, so Express proxy trust is disabled by default. Set 'trust_proxy' in config.json only when NodeBB is behind a reverse proxy th
+2026-12-29T06:05:54.206Z [4567/1] - [32minfo[39m: ❌ Setting 'trust proxy' to false
+2026-12-29T06:05:54.207Z [4567/1] - [32minfo[39m: 📡 NodeBB is now listening on: 0.0.0.0:4567
+2026-12-29T06:05:54.207Z [4567/1] - [32minfo[39m: 🔗 Canonical URL: http://localhost:4567
+======
+user mona 200 2
+user sara 200 3
+TEMPLATE "[[arabybot:template-line-1]] {{1}}\n[[arabybot:template-line-2]] {{2}}\n[[arabybot:template-line-3]]"
+no key: Running NodeBB v4.17.4 Upgrade to v / Running NodeBB v4.17.4 Upgrade to v / Error Write the send key first. / Looks like your connection to NodeBB was lost, please wait while we try to reconnect.
+wrong key: Error ArabyBot does not know this send key. Create one in ArabyBot under Developer tools. It starts with abk_. (HTTP 401)
+unknown user: Error There is no user called nobody.
+no country: Error The number of admin has no country code. Write it like +201001234567.
+saved: Success Saved
+test: Success Sent. It should arrive in a moment.
+PASS test message 
+PASS key is not in the page 
+PASS people kept 
+PASS others cannot save 
+PASS others cannot send 
+PASS others cannot search 
+PASS others cannot open 
+topic 2 2/winter-meeting-in-cairo
+reply 200 undefined
+flag 400 {"code":"bad-request","message":"Invalid Data"}
+MESSAGES
+{"url":"/messages/template","ok":true,"to":"201001234567","template":"[object Object]","variables":["NodeBB: Post awaiting review","<p dir&#x3D;\"auto\">I will come, with <em>two</em> friends.</p> <ul> <li>tea</li> <li>\"cake\" & more</li> </ul> http://localhost:4567/post-queue/reply-1798524371693"],"reference":"nodebb-6f3ab03fd168282d1bd5f2347171e64d2d326c5c"}
+FAIL reply reaches admin 
+FAIL flag reaches admin 
+FAIL no line breaks or tags 
+PASS mona gets nothing (no rights, only staff events) 
+lang 200
+ARABIC {"url":"/messages/template","ok":true,"to":"201001234567","template":"[object Object]","variables":["NodeBB: Post awaiting review","<p dir&#x3D;\"rtl\">مرحبا بالجميع، سأحضر أيضًا</p> http://localhost:4567/post-queue/reply-1798524378749"],"reference":"nodebb-46e340a55352bfa0bf58dcd7df9535fcf5eed2ab"}
+PASS post 1 repaired 
+PASS title 1 repaired 
+PASS code kept 1 
+PASS post 2 repaired 
+PASS title 2 repaired 
+PASS code kept 2 
+PASS post 3 repaired 
+PASS title 3 repaired 
+PASS code kept 3 
+PASS list repaired 
+COUNTS [[fix-arabic-text:posts]] 3 / 5 [[fix-arabic-text:topics]] 3 / 5
+PASS found 3 posts 
+PASS found 3 titles 
+off: Running NodeBB v4.17.4 Upgrade to v / Running NodeBB v4.17.4 Upgrade to v / Success Saved / Looks like your connection to NodeBB was lost, please wait while we try to reconnect.
+PASS off shows it as stored 
+phone overflow 0
+FAILED 3
+======
++ npm install --no-save /p/nodebb-plugin-arabybot-1.0.0.tgz /p/nodebb-plugin-fix-arabic-text-1.0.0.tgz
++ node -e 'const f=require("fs"),c=JSON.parse(f.readFileSync("config.json"));c.arabybot={api:"http://127.0.0.1:9000/"};f.writeFileSync("config.json",JSON.stringify(c))'
++ ./nodebb activate nodebb-plugin-arabybot
+2026-12-29T06:05:44.825Z [4567/118] - [32minfo[39m: Activating plugin `nodebb-plugin-arabybot`
++ ./nodebb activate nodebb-plugin-fix-arabic-text
+2026-12-29T06:05:45.867Z [4567/133] - [32minfo[39m: Activating plugin `nodebb-plugin-fix-arabic-text`
+2026-12-29T06:05:54.133Z [4567/1] - [33mwarn[39m: [plugins/load] The following plugins may not be compatible with your version of NodeBB. This may cause unintended behaviour or crashing. In the event of an unresponsive NodeBB caused by this plugin, run `./nodebb reset -p PLUGINNAME` to disable it.
+2026-12-29T06:05:54.142Z [4567/1] - [33mwarn[39m: [plugins/web-push] VAPID key pair not found or invalid, regenerating.
+2026-12-29T06:05:54.143Z [4567/1] - [31merror[39m: [plugins] Error executing 'static:app.load' in plugin 'nodebb-plugin-web-push'
+Error: Vapid subject is not an https: or mailto: URL. http://localhost:4567
+2026-12-29T06:05:54.206Z [4567/1] - [33mwarn[39m: [startup] 'trust_proxy' is not configured, so Express proxy trust is disabled by default. Set 'trust_proxy' in config.json only when NodeBB is behind a reverse proxy that strips or overwrites X-Forwarded-For from untrusted clients.
+2026-12-29T06:05:56.968Z [4567/1] - [31merror[39m: [user.create] Validation email failed to send
+[emailer.send] Error: [[error:sendmail-not-found]]
+2026-12-29T06:05:57.286Z [4567/1] - [31merror[39m: [user.create] Validation email failed to send
+[emailer.send] Error: [[error:sendmail-not-found]]
+2026-12-29T06:05:57.339Z [4567/1] - [31merror[39m: [acp] Failed to fetch latest versionError: rate limit exceeded
+2026-12-29T06:06:08.390Z [4567/1] - [31merror[39m: [acp] Failed to fetch latest versionError: rate limit exceeded
+2026-12-29T06:06:28.010Z [4567/1] - [31merror[39m: [acp] Failed to fetch latest versionError: rate limit exceeded
+2026-12-29T06:06:33.640Z [4567/1] - [31merror[39m: [acp] Failed to fetch latest versionError: rate limit exceeded
+2026-12-29T06:06:36.023Z [4567/1] - [31merror[39m: [acp] Failed to fetch latest versionError: rate limit exceeded
+ab-ar.png
+ab-empty.png
+ab-full.png
+ab-phone.png
+ah-admin.png
+ah-list.png
+ah-topic.png
+sum.txt
