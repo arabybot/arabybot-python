@@ -1,0 +1,240 @@
+##### ruby 3.4
+Unable to find image 'ruby:3.4' locally
+3.4: Pulling from library/ruby
+2045e1e551a2: Pulling fs layer
+dd02494ead16: Pulling fs layer
+2d1a6fb889e4: Pulling fs layer
+698d49b613c7: Pulling fs layer
+a822b0ac1ed4: Pulling fs layer
+b0a8c25fcc4a: Pulling fs layer
+b1f6b78086fc: Pulling fs layer
+2045e1e551a2: Download complete
+2d1a6fb889e4: Download complete
+6ace6ca0e579: Download complete
+7a05251f4198: Download complete
+698d49b613c7: Download complete
+dd02494ead16: Download complete
+a822b0ac1ed4: Download complete
+b0a8c25fcc4a: Download complete
+b0a8c25fcc4a: Pull complete
+b1f6b78086fc: Download complete
+698d49b613c7: Pull complete
+dd02494ead16: Pull complete
+b1f6b78086fc: Pull complete
+2d1a6fb889e4: Pull complete
+2045e1e551a2: Pull complete
+a822b0ac1ed4: Pull complete
+Digest: sha256:91a3d72825fc895c2dc4a3216a5c354e67a6989ae1d009229bb6904d25ac9bf0
+Status: Downloaded newer image for ruby:3.4
+ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +PRISM [x86_64-linux]
+  File: fluent-plugin-domain-expiry-1.0.0.gem
+  File: fastlane-plugin-app_links-1.0.0.gem
+Successfully installed async-http-0.107.0
+Successfully installed fluentd-1.20.1
+1 gem installed
+== fluentd fluentd 1.20.1
+Finished in 1.256793281 seconds.
+-------------------------------------------------------------------------------
+10 tests, 25 assertions, 0 failures, 0 errors, 0 pendings, 0 omissions, 0 notifications
+100% passed
+-------------------------------------------------------------------------------
+7.96 tests/s, 19.89 assertions/s
+== live
+2026-12-29 09:22:56.168857010 +0000 domain.expiry: {"domain":"arabyhost.com","status":"ok","expires_on":"2027-11-25","registrar":"Cloudflare, Inc.","days_left":331,"watched":"arabyhost.com"}
+2026-12-29 09:22:56.168857010 +0000 domain.expiry: {"domain":"arabybot.com","status":"ok","expires_on":"2027-12-07","registrar":"Cloudflare, Inc.","days_left":343,"watched":"arabybot.com"}
+2026-12-29 09:22:56.168857010 +0000 domain.expiry: {"domain":"bbc.co.uk","status":"ok","expires_on":"2034-12-13","registrar":"British Broadcasting Corporation","days_left":2906,"watched":"www.bbc.co.uk"}
+2026-12-29 09:22:56.168857010 +0000 domain.expiry: {"domain":"google.com.eg","status":"no_date","expires_on":null,"registrar":null,"days_left":null,"watched":"google.com.eg"}
+2026-12-29 09:22:56.168857010 +0000 domain.expiry: {"domain":"example.org","status":"ok","expires_on":"2027-08-30","registrar":"ICANN","days_left":244,"watched":"example.org"}
+2026-12-29 09:22:56.168857010 +0000 domain.expiry: {"domain":"surely-nobody-has-this-name-4821.com","status":"not_found","expires_on":null,"registrar":null,"days_left":null,"watched":"surely-nobody-has-this-name-4821.com"}
+Successfully installed artifactory-3.0.17
+Successfully installed fastlane-2.243.0
+1 gem installed
+== fastlane >= 2.243
+| listed, and stops the release before people get links that open the browser  |
+| instead of the app.                                                          |
+|                                                                              |
+| Created by [32mArabyHost[0m                                                         |
++------------------------------------------------------------------------------+
+
++---------------------------------------------------------------+
+|                    [32mcheck_app_links Options[0m                    |
++---------------+------------------+------------------+---------+
+| Key           | Description      | Env Var(s)       | Default |
++---------------+------------------+------------------+---------+
+| [33mdomains[0m       | The domains      | APP_LINKS_DOMAI  |         |
+|               | whose links      | NS               |         |
+|               | open the app.    |                  |         |
+|               | www.example.com  |                  |         |
+|               | and example.com  |                  |         |
+|               | are two          |                  |         |
+| [33mpackage_name[0m  | The Android      | APP_LINKS_PACKA  |         |
+|               | package name,    | GE_NAME          |         |
+|               | such as          |                  |         |
+|               | com.example.sho  |                  |         |
+|               | p                |                  |         |
+| [33mfingerprints[0m  | SHA-256          | APP_LINKS_FINGE  | []      |
+|               | fingerprints     | RPRINTS          |         |
+|               | that have to be  |                  |         |
+|               | listed. With     |                  |         |
+|               | Play App         |                  |         |
+|               | Signing take     |                  |         |
+|               | the one in Play  |                  |         |
+|               | Console under    |                  |         |
+|               | App integrity    |                  |         |
+| [33mapp_ids[0m       | The iOS app      | APP_LINKS_APP_I  | []      |
+|               | IDs: team ID     | DS               |         |
+|               | and bundle ID,   |                  |         |
+|               | such as          |                  |         |
+|               | ABCDE12345.com.  |                  |         |
+|               | example.shop     |                  |         |
+| [33mtimeout[0m       | How many         | APP_LINKS_TIMEO  | 15      |
+|               | seconds to wait  | UT               |         |
+|               | for the website  |                  |         |
+| [33mfail_on_error[0m | Stop the lane    | APP_LINKS_FAIL_  | true    |
+|               | when something   | ON_ERROR         |         |
+|               | is wrong         |                  |         |
++---------------+------------------+------------------+---------+
+* = default value is dependent on the user's system
+
++-----------------------------------------------------------------------------+
+|                        [32mcheck_app_links Return Value[0m                         |
++-----------------------------------------------------------------------------+
+| A hash with the list of problems for each domain; the lists are empty when  |
+| everything is right                                                         |
++-----------------------------------------------------------------------------+
+
+More information can be found on https://docs.fastlane.tools/actions/check_app_links
+
+.
+
+Finished in 0.0307 seconds (files took 0.62936 seconds to load)
+9 examples, 0 failures
+
+== live
+[09:23:37]: [32mDriving the lane 'live' 🚀[0m
+[09:23:37]: [32m-----------------------------[0m
+[09:23:37]: [32m--- Step: check_app_links ---[0m
+[09:23:37]: [32m-----------------------------[0m
+[09:23:38]: [32mopen.spotify.com: its links open the app[0m
+[09:23:38]: [31mhttps://arabyhost.com/.well-known/assetlinks.json: the website answered HTTP 404, so the file is missing[0m
+[09:23:38]: [31mhttps://arabyhost.com/.well-known/apple-app-site-association: the website answered HTTP 404, so the file is missing[0m
+##### ruby 3.2
+Unable to find image 'ruby:3.2' locally
+3.2: Pulling from library/ruby
+5397da1d1537: Pulling fs layer
+01529f49ba5e: Pulling fs layer
+34fd890546f4: Pulling fs layer
+f33970743aee: Pulling fs layer
+96dc6ce924a1: Pulling fs layer
+a7730063fcfe: Pulling fs layer
+1ecbddc58afb: Pulling fs layer
+34fd890546f4: Download complete
+96dc6ce924a1: Download complete
+78b438033b99: Download complete
+3bbcdbcf3c2b: Download complete
+f33970743aee: Download complete
+01529f49ba5e: Download complete
+5397da1d1537: Download complete
+a7730063fcfe: Download complete
+a7730063fcfe: Pull complete
+1ecbddc58afb: Download complete
+f33970743aee: Pull complete
+5397da1d1537: Pull complete
+1ecbddc58afb: Pull complete
+34fd890546f4: Pull complete
+96dc6ce924a1: Pull complete
+01529f49ba5e: Pull complete
+Digest: sha256:d3bcbd845d26ae1efafcc987f641aa9ac796267b9b857e0f196a2b05070c8330
+Status: Downloaded newer image for ruby:3.2
+ruby 3.2.11 (2026-03-27 revision 5483bfc1ae) [x86_64-linux]
+  File: fluent-plugin-domain-expiry-1.0.0.gem
+  File: fastlane-plugin-app_links-1.0.0.gem
+Successfully installed console-1.23.7
+Successfully installed fluentd-1.16.9
+1 gem installed
+== fluentd fluentd 1.16.9
+Finished in 1.144714128 seconds.
+-------------------------------------------------------------------------------
+10 tests, 25 assertions, 0 failures, 0 errors, 0 pendings, 0 omissions, 0 notifications
+100% passed
+-------------------------------------------------------------------------------
+8.74 tests/s, 21.84 assertions/s
+== live
+2026-12-29 09:22:28.540159399 +0000 domain.expiry: {"domain":"arabyhost.com","status":"ok","expires_on":"2027-11-25","registrar":"Cloudflare, Inc.","days_left":331,"watched":"arabyhost.com"}
+2026-12-29 09:22:28.540159399 +0000 domain.expiry: {"domain":"arabybot.com","status":"ok","expires_on":"2027-12-07","registrar":"Cloudflare, Inc.","days_left":343,"watched":"arabybot.com"}
+2026-12-29 09:22:28.540159399 +0000 domain.expiry: {"domain":"bbc.co.uk","status":"ok","expires_on":"2034-12-13","registrar":"British Broadcasting Corporation","days_left":2906,"watched":"www.bbc.co.uk"}
+2026-12-29 09:22:28.540159399 +0000 domain.expiry: {"domain":"google.com.eg","status":"no_date","expires_on":null,"registrar":null,"days_left":null,"watched":"google.com.eg"}
+2026-12-29 09:22:28.540159399 +0000 domain.expiry: {"domain":"example.org","status":"ok","expires_on":"2027-08-30","registrar":"ICANN","days_left":244,"watched":"example.org"}
+2026-12-29 09:22:28.540159399 +0000 domain.expiry: {"domain":"surely-nobody-has-this-name-4821.com","status":"not_found","expires_on":null,"registrar":null,"days_left":null,"watched":"surely-nobody-has-this-name-4821.com"}
+Successfully installed artifactory-3.0.17
+Successfully installed fastlane-2.242.0
+1 gem installed
+== fastlane 2.242.0
+| listed, and stops the release before people get links that open the browser  |
+| instead of the app.                                                          |
+|                                                                              |
+| Created by [32mArabyHost[0m                                                         |
++------------------------------------------------------------------------------+
+
++---------------------------------------------------------------+
+|                    [32mcheck_app_links Options[0m                    |
++---------------+------------------+------------------+---------+
+| Key           | Description      | Env Var(s)       | Default |
++---------------+------------------+------------------+---------+
+| [33mdomains[0m       | The domains      | APP_LINKS_DOMAI  |         |
+|               | whose links      | NS               |         |
+|               | open the app.    |                  |         |
+|               | www.example.com  |                  |         |
+|               | and example.com  |                  |         |
+|               | are two          |                  |         |
+| [33mpackage_name[0m  | The Android      | APP_LINKS_PACKA  |         |
+|               | package name,    | GE_NAME          |         |
+|               | such as          |                  |         |
+|               | com.example.sho  |                  |         |
+|               | p                |                  |         |
+| [33mfingerprints[0m  | SHA-256          | APP_LINKS_FINGE  | []      |
+|               | fingerprints     | RPRINTS          |         |
+|               | that have to be  |                  |         |
+|               | listed. With     |                  |         |
+|               | Play App         |                  |         |
+|               | Signing take     |                  |         |
+|               | the one in Play  |                  |         |
+|               | Console under    |                  |         |
+|               | App integrity    |                  |         |
+| [33mapp_ids[0m       | The iOS app      | APP_LINKS_APP_I  | []      |
+|               | IDs: team ID     | DS               |         |
+|               | and bundle ID,   |                  |         |
+|               | such as          |                  |         |
+|               | ABCDE12345.com.  |                  |         |
+|               | example.shop     |                  |         |
+| [33mtimeout[0m       | How many         | APP_LINKS_TIMEO  | 15      |
+|               | seconds to wait  | UT               |         |
+|               | for the website  |                  |         |
+| [33mfail_on_error[0m | Stop the lane    | APP_LINKS_FAIL_  | true    |
+|               | when something   | ON_ERROR         |         |
+|               | is wrong         |                  |         |
++---------------+------------------+------------------+---------+
+* = default value is dependent on the user's system
+
++-----------------------------------------------------------------------------+
+|                        [32mcheck_app_links Return Value[0m                         |
++-----------------------------------------------------------------------------+
+| A hash with the list of problems for each domain; the lists are empty when  |
+| everything is right                                                         |
++-----------------------------------------------------------------------------+
+
+More information can be found on https://docs.fastlane.tools/actions/check_app_links
+
+.
+
+Finished in 0.04905 seconds (files took 1.01 seconds to load)
+9 examples, 0 failures
+
+== live
+[09:23:41]: [32mDriving the lane 'live' 🚀[0m
+[09:23:41]: [32m-----------------------------[0m
+[09:23:41]: [32m--- Step: check_app_links ---[0m
+[09:23:41]: [32m-----------------------------[0m
+[09:23:41]: [32mopen.spotify.com: its links open the app[0m
+[09:23:41]: [31mhttps://arabyhost.com/.well-known/assetlinks.json: the website answered HTTP 404, so the file is missing[0m
+[09:23:41]: [31mhttps://arabyhost.com/.well-known/apple-app-site-association: the website answered HTTP 404, so the file is missing[0m
