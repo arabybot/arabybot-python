@@ -1,0 +1,276 @@
+##### ruby 3.4
+Unable to find image 'ruby:3.4' locally
+3.4: Pulling from library/ruby
+2045e1e551a2: Pulling fs layer
+b0a8c25fcc4a: Pulling fs layer
+698d49b613c7: Pulling fs layer
+2d1a6fb889e4: Pulling fs layer
+dd02494ead16: Pulling fs layer
+a822b0ac1ed4: Pulling fs layer
+b1f6b78086fc: Pulling fs layer
+2045e1e551a2: Download complete
+2d1a6fb889e4: Download complete
+6ace6ca0e579: Download complete
+7a05251f4198: Download complete
+698d49b613c7: Download complete
+a822b0ac1ed4: Download complete
+b0a8c25fcc4a: Download complete
+dd02494ead16: Download complete
+b1f6b78086fc: Download complete
+b0a8c25fcc4a: Pull complete
+698d49b613c7: Pull complete
+dd02494ead16: Pull complete
+2d1a6fb889e4: Pull complete
+b1f6b78086fc: Pull complete
+a822b0ac1ed4: Pull complete
+2045e1e551a2: Pull complete
+Digest: sha256:91a3d72825fc895c2dc4a3216a5c354e67a6989ae1d009229bb6904d25ac9bf0
+Status: Downloaded newer image for ruby:3.4
+ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +PRISM [x86_64-linux]
+  File: arabybot-1.0.0.gem
+  File: fluent-plugin-arabybot-1.0.0.gem
+  File: fastlane-plugin-arabybot-1.0.0.gem
+1 gem installed
+== client
+Finished in 0.316690168 seconds.
+-------------------------------------------------------------------------------
+12 tests, 48 assertions, 0 failures, 0 errors, 0 pendings, 0 omissions, 0 notifications
+100% passed
+-------------------------------------------------------------------------------
+37.89 tests/s, 151.57 assertions/s
+Successfully installed async-http-0.107.0
+Successfully installed fluentd-1.20.1
+1 gem installed
+== fluentd fluentd 1.20.1
+	from /w/src/fluent-plugin-arabybot/lib/fluent/plugin/out_arabybot.rb:83:in 'Fluent::Plugin::ArabybotOutput#write'
+	from /usr/local/bundle/gems/fluentd-1.20.1/lib/fluent/plugin/output.rb:1279:in 'Fluent::Plugin::Output#try_flush'
+	from /usr/local/bundle/gems/fluentd-1.20.1/lib/fluent/plugin/output.rb:1599:in 'Fluent::Plugin::Output#flush_thread_run'
+	from /usr/local/bundle/gems/fluentd-1.20.1/lib/fluent/plugin/output.rb:529:in 'block (2 levels) in Fluent::Plugin::Output#start'
+	from /usr/local/bundle/gems/fluentd-1.20.1/lib/fluent/plugin_helper/thread.rb:78:in 'block in Fluent::PluginHelper::Thread#thread_create'
+E, [2026-12-29T09:19:15.121339 #897] ERROR -- : unexpected error while after_shutdown, Arabybot::Error:busy
+E, [2026-12-29T09:19:15.121371 #897] ERROR -- : 	/usr/local/bundle/gems/arabybot-1.0.0/lib/arabybot/http.rb:72:in 'Arabybot::Http#answer'
+E, [2026-12-29T09:19:15.121379 #897] ERROR -- : 	/usr/local/bundle/gems/arabybot-1.0.0/lib/arabybot/http.rb:29:in 'Arabybot::Http#call'
+E, [2026-12-29T09:19:15.121385 #897] ERROR -- : 	/usr/local/bundle/gems/arabybot-1.0.0/lib/arabybot/client.rb:54:in 'Arabybot::Client#send_message'
+E, [2026-12-29T09:19:15.121389 #897] ERROR -- : 	/usr/local/bundle/gems/arabybot-1.0.0/lib/arabybot/client.rb:22:in 'Arabybot::Client#send_template'
+E, [2026-12-29T09:19:15.121393 #897] ERROR -- : 	/w/src/fluent-plugin-arabybot/lib/fluent/plugin/out_arabybot.rb:169:in 'block in Fluent::Plugin::ArabybotOutput#deliver'
+E, [2026-12-29T09:19:15.121397 #897] ERROR -- : 	/w/src/fluent-plugin-arabybot/lib/fluent/plugin/out_arabybot.rb:168:in 'Array#each'
+E, [2026-12-29T09:19:15.121402 #897] ERROR -- : 	/w/src/fluent-plugin-arabybot/lib/fluent/plugin/out_arabybot.rb:168:in 'Enumerable#each_with_index'
+E, [2026-12-29T09:19:15.121406 #897] ERROR -- : 	/w/src/fluent-plugin-arabybot/lib/fluent/plugin/out_arabybot.rb:168:in 'Fluent::Plugin::ArabybotOutput#deliver'
+E, [2026-12-29T09:19:15.121411 #897] ERROR -- : 	/w/src/fluent-plugin-arabybot/lib/fluent/plugin/out_arabybot.rb:83:in 'Fluent::Plugin::ArabybotOutput#write'
+E, [2026-12-29T09:19:15.121415 #897] ERROR -- : 	/usr/local/bundle/gems/fluentd-1.20.1/lib/fluent/plugin/output.rb:1279:in 'Fluent::Plugin::Output#try_flush'
+E, [2026-12-29T09:19:15.121419 #897] ERROR -- : 	/usr/local/bundle/gems/fluentd-1.20.1/lib/fluent/plugin/output.rb:1599:in 'Fluent::Plugin::Output#flush_thread_run'
+E, [2026-12-29T09:19:15.121423 #897] ERROR -- : 	/usr/local/bundle/gems/fluentd-1.20.1/lib/fluent/plugin/output.rb:529:in 'block (2 levels) in Fluent::Plugin::Output#start'
+E, [2026-12-29T09:19:15.121428 #897] ERROR -- : 	/usr/local/bundle/gems/fluentd-1.20.1/lib/fluent/plugin_helper/thread.rb:78:in 'block in Fluent::PluginHelper::Thread#thread_create'
+E
+===============================================================================
+Error: test: a passing failure is tried again with the same reference(ArabybotOutputTest): Arabybot::Error: busy
+/usr/local/bundle/gems/arabybot-1.0.0/lib/arabybot/http.rb:72:in 'Arabybot::Http#answer'
+/usr/local/bundle/gems/arabybot-1.0.0/lib/arabybot/http.rb:29:in 'Arabybot::Http#call'
+/usr/local/bundle/gems/arabybot-1.0.0/lib/arabybot/client.rb:54:in 'Arabybot::Client#send_message'
+/usr/local/bundle/gems/arabybot-1.0.0/lib/arabybot/client.rb:22:in 'Arabybot::Client#send_template'
+/w/src/fluent-plugin-arabybot/lib/fluent/plugin/out_arabybot.rb:169:in 'block in Fluent::Plugin::ArabybotOutput#deliver'
+/w/src/fluent-plugin-arabybot/lib/fluent/plugin/out_arabybot.rb:168:in 'Array#each'
+/w/src/fluent-plugin-arabybot/lib/fluent/plugin/out_arabybot.rb:168:in 'Enumerable#each_with_index'
+/w/src/fluent-plugin-arabybot/lib/fluent/plugin/out_arabybot.rb:168:in 'Fluent::Plugin::ArabybotOutput#deliver'
+/w/src/fluent-plugin-arabybot/lib/fluent/plugin/out_arabybot.rb:83:in 'Fluent::Plugin::ArabybotOutput#write'
+/usr/local/bundle/gems/fluentd-1.20.1/lib/fluent/plugin/output.rb:1279:in 'Fluent::Plugin::Output#try_flush'
+/usr/local/bundle/gems/fluentd-1.20.1/lib/fluent/plugin/output.rb:1599:in 'Fluent::Plugin::Output#flush_thread_run'
+/usr/local/bundle/gems/fluentd-1.20.1/lib/fluent/plugin/output.rb:529:in 'block (2 levels) in Fluent::Plugin::Output#start'
+/usr/local/bundle/gems/fluentd-1.20.1/lib/fluent/plugin_helper/thread.rb:78:in 'block in Fluent::PluginHelper::Thread#thread_create'
+===============================================================================/usr/local/bundle/gems/fluentd-1.20.1/lib/fluent/plugin/buffer/memory_chunk.rb:25: warning: literal string will be frozen in the future (run with --debug-frozen-string-literal for more information)
+/usr/local/bundle/gems/fluentd-1.20.1/lib/fluent/log.rb:581: warning: literal string will be frozen in the future (run with --debug-frozen-string-literal for more information)
+/usr/local/bundle/gems/fluentd-1.20.1/lib/fluent/log.rb:581: warning: literal string will be frozen in the future (run with --debug-frozen-string-literal for more information)
+/usr/local/bundle/gems/fluentd-1.20.1/lib/fluent/log.rb:581: warning: literal string will be frozen in the future (run with --debug-frozen-string-literal for more information)
+/usr/local/bundle/gems/fluentd-1.20.1/lib/fluent/plugin/buffer/memory_chunk.rb:25: warning: literal string will be frozen in the future (run with --debug-frozen-string-literal for more information)
+/usr/local/bundle/gems/fluentd-1.20.1/lib/fluent/plugin/buffer/memory_chunk.rb:25: warning: literal string will be frozen in the future (run with --debug-frozen-string-literal for more information)
+/usr/local/bundle/gems/fluentd-1.20.1/lib/fluent/log.rb:581: warning: literal string will be frozen in the future (run with --debug-frozen-string-literal for more information)
+/usr/local/bundle/gems/fluentd-1.20.1/lib/fluent/plugin/buffer/memory_chunk.rb:25: warning: literal string will be frozen in the future (run with --debug-frozen-string-literal for more information)
+/usr/local/bundle/gems/fluentd-1.20.1/lib/fluent/plugin/buffer/memory_chunk.rb:25: warning: literal string will be frozen in the future (run with --debug-frozen-string-literal for more information)
+/usr/local/bundle/gems/fluentd-1.20.1/lib/fluent/log.rb:581: warning: literal string will be frozen in the future (run with --debug-frozen-string-literal for more information)
+/usr/local/bundle/gems/fluentd-1.20.1/lib/fluent/plugin/buffer/memory_chunk.rb:25: warning: literal string will be frozen in the future (run with --debug-frozen-string-literal for more information)
+/usr/local/bundle/gems/fluentd-1.20.1/lib/fluent/plugin/buffer/memory_chunk.rb:25: warning: literal string will be frozen in the future (run with --debug-frozen-string-literal for more information)
+/usr/local/bundle/gems/fluentd-1.20.1/lib/fluent/plugin/buffer/memory_chunk.rb:25: warning: literal string will be frozen in the future (run with --debug-frozen-string-literal for more information)
+/usr/local/bundle/gems/fluentd-1.20.1/lib/fluent/plugin/buffer/memory_chunk.rb:25: warning: literal string will be frozen in the future (run with --debug-frozen-string-literal for more information)
+/usr/local/bundle/gems/fluentd-1.20.1/lib/fluent/plugin/buffer/memory_chunk.rb:25: warning: literal string will be frozen in the future (run with --debug-frozen-string-literal for more information)
+/usr/local/bundle/gems/fluentd-1.20.1/lib/fluent/plugin/buffer/memory_chunk.rb:25: warning: literal string will be frozen in the future (run with --debug-frozen-string-literal for more information)
+/usr/local/bundle/gems/fluentd-1.20.1/lib/fluent/plugin/buffer/memory_chunk.rb:25: warning: literal string will be frozen in the future (run with --debug-frozen-string-literal for more information)
+/usr/local/bundle/gems/fluentd-1.20.1/lib/fluent/config/element.rb:146: warning: literal string will be frozen in the future (run with --debug-frozen-string-literal for more information)
+/usr/local/bundle/gems/fluentd-1.20.1/lib/fluent/log.rb:581: warning: literal string will be frozen in the future (run with --debug-frozen-string-literal for more information)
+Finished in 11.358919142 seconds.
+-------------------------------------------------------------------------------
+12 tests, 33 assertions, 0 failures, 1 errors, 0 pendings, 0 omissions, 0 notifications
+91.6667% passed
+-------------------------------------------------------------------------------
+1.06 tests/s, 2.91 assertions/s
+Successfully installed artifactory-3.0.17
+Successfully installed fastlane-2.243.0
+1 gem installed
+== fastlane >= 2.243
+[09:19:47]: [32m-------------------------------[0m
+[09:19:47]: [32m--- Step: arabybot_whatsapp ---[0m
+[09:19:47]: [32m-------------------------------[0m
+.[09:19:47]: [32m-------------------------------[0m
+[09:19:47]: [32m--- Step: arabybot_whatsapp ---[0m
+[09:19:47]: [32m-------------------------------[0m
+.[09:19:47]: [32m-------------------------------[0m
+[09:19:47]: [32m--- Step: arabybot_whatsapp ---[0m
+[09:19:47]: [32m-------------------------------[0m
+.F[09:19:47]: [32m-------------------------------[0m
+[09:19:47]: [32m--- Step: arabybot_whatsapp ---[0m
+[09:19:47]: [32m-------------------------------[0m
+.[09:19:47]: [32m-------------------------------[0m
+[09:19:47]: [32m--- Step: arabybot_whatsapp ---[0m
+[09:19:47]: [32m-------------------------------[0m
+.
+
+Failures:
+
+  1) Fastlane::Actions::ArabybotWhatsappAction is documented
+     Failure/Error: expect { Fastlane::ActionsList.print_detail(filter: 'arabybot_whatsapp') }.not_to raise_error
+
+       expected no Exception, got #<NoMethodError: undefined method 'print_detail' for class Fastlane::ActionsList> with backtrace:
+         # ./spec/arabybot_whatsapp_spec.rb:60:in 'block (3 levels) in <top (required)>'
+         # ./spec/arabybot_whatsapp_spec.rb:60:in 'block (2 levels) in <top (required)>'
+     # ./spec/arabybot_whatsapp_spec.rb:60:in 'block (2 levels) in <top (required)>'
+
+Finished in 0.03707 seconds (files took 0.81175 seconds to load)
+6 examples, 1 failure
+
+Failed examples:
+
+rspec ./spec/arabybot_whatsapp_spec.rb:57 # Fastlane::Actions::ArabybotWhatsappAction is documented
+
+##### ruby 3.2
+Unable to find image 'ruby:3.2' locally
+3.2: Pulling from library/ruby
+96dc6ce924a1: Pulling fs layer
+5397da1d1537: Pulling fs layer
+a7730063fcfe: Pulling fs layer
+f33970743aee: Pulling fs layer
+1ecbddc58afb: Pulling fs layer
+01529f49ba5e: Pulling fs layer
+34fd890546f4: Pulling fs layer
+34fd890546f4: Download complete
+96dc6ce924a1: Download complete
+78b438033b99: Download complete
+3bbcdbcf3c2b: Download complete
+f33970743aee: Download complete
+01529f49ba5e: Download complete
+a7730063fcfe: Download complete
+5397da1d1537: Download complete
+1ecbddc58afb: Download complete
+a7730063fcfe: Pull complete
+f33970743aee: Pull complete
+5397da1d1537: Pull complete
+1ecbddc58afb: Pull complete
+34fd890546f4: Pull complete
+96dc6ce924a1: Pull complete
+01529f49ba5e: Pull complete
+Digest: sha256:d3bcbd845d26ae1efafcc987f641aa9ac796267b9b857e0f196a2b05070c8330
+Status: Downloaded newer image for ruby:3.2
+ruby 3.2.11 (2026-03-27 revision 5483bfc1ae) [x86_64-linux]
+  File: arabybot-1.0.0.gem
+./lib/fluent/plugin/out_arabybot.rb:157: warning: character class has duplicated range: /[[:space:][:cntrl:]]+/
+  File: fluent-plugin-arabybot-1.0.0.gem
+./lib/fastlane/plugin/arabybot/actions/arabybot_whatsapp_action.rb:60: warning: character class has duplicated range: /[[:space:][:cntrl:]]+/
+  File: fastlane-plugin-arabybot-1.0.0.gem
+1 gem installed
+== client
+Finished in 0.319583344 seconds.
+-------------------------------------------------------------------------------
+12 tests, 48 assertions, 0 failures, 0 errors, 0 pendings, 0 omissions, 0 notifications
+100% passed
+-------------------------------------------------------------------------------
+37.55 tests/s, 150.20 assertions/s
+Successfully installed console-1.23.7
+Successfully installed fluentd-1.16.9
+1 gem installed
+== fluentd fluentd 1.16.9
+/usr/local/bundle/gems/arabybot-1.0.0/lib/arabybot/http.rb:72:in `answer': busy (Arabybot::Error)
+	from /usr/local/bundle/gems/arabybot-1.0.0/lib/arabybot/http.rb:29:in `call'
+	from /usr/local/bundle/gems/arabybot-1.0.0/lib/arabybot/client.rb:54:in `send_message'
+	from /usr/local/bundle/gems/arabybot-1.0.0/lib/arabybot/client.rb:22:in `send_template'
+	from /w/src/fluent-plugin-arabybot/lib/fluent/plugin/out_arabybot.rb:169:in `block in deliver'
+	from /w/src/fluent-plugin-arabybot/lib/fluent/plugin/out_arabybot.rb:168:in `each'
+	from /w/src/fluent-plugin-arabybot/lib/fluent/plugin/out_arabybot.rb:168:in `each_with_index'
+	from /w/src/fluent-plugin-arabybot/lib/fluent/plugin/out_arabybot.rb:168:in `deliver'
+	from /w/src/fluent-plugin-arabybot/lib/fluent/plugin/out_arabybot.rb:83:in `write'
+	from /usr/local/bundle/gems/fluentd-1.16.9/lib/fluent/plugin/output.rb:1225:in `try_flush'
+	from /usr/local/bundle/gems/fluentd-1.16.9/lib/fluent/plugin/output.rb:1538:in `flush_thread_run'
+	from /usr/local/bundle/gems/fluentd-1.16.9/lib/fluent/plugin/output.rb:510:in `block (2 levels) in start'
+	from /usr/local/bundle/gems/fluentd-1.16.9/lib/fluent/plugin_helper/thread.rb:78:in `block in thread_create'
+E, [2026-12-29T09:19:05.931691 #422] ERROR -- : unexpected error while after_shutdown, Arabybot::Error:busy
+E, [2026-12-29T09:19:05.931726 #422] ERROR -- : 	/usr/local/bundle/gems/arabybot-1.0.0/lib/arabybot/http.rb:72:in `answer'
+E, [2026-12-29T09:19:05.931735 #422] ERROR -- : 	/usr/local/bundle/gems/arabybot-1.0.0/lib/arabybot/http.rb:29:in `call'
+E, [2026-12-29T09:19:05.931742 #422] ERROR -- : 	/usr/local/bundle/gems/arabybot-1.0.0/lib/arabybot/client.rb:54:in `send_message'
+E, [2026-12-29T09:19:05.931748 #422] ERROR -- : 	/usr/local/bundle/gems/arabybot-1.0.0/lib/arabybot/client.rb:22:in `send_template'
+E, [2026-12-29T09:19:05.931753 #422] ERROR -- : 	/w/src/fluent-plugin-arabybot/lib/fluent/plugin/out_arabybot.rb:169:in `block in deliver'
+E, [2026-12-29T09:19:05.931759 #422] ERROR -- : 	/w/src/fluent-plugin-arabybot/lib/fluent/plugin/out_arabybot.rb:168:in `each'
+E, [2026-12-29T09:19:05.931764 #422] ERROR -- : 	/w/src/fluent-plugin-arabybot/lib/fluent/plugin/out_arabybot.rb:168:in `each_with_index'
+E, [2026-12-29T09:19:05.931769 #422] ERROR -- : 	/w/src/fluent-plugin-arabybot/lib/fluent/plugin/out_arabybot.rb:168:in `deliver'
+E, [2026-12-29T09:19:05.931775 #422] ERROR -- : 	/w/src/fluent-plugin-arabybot/lib/fluent/plugin/out_arabybot.rb:83:in `write'
+E, [2026-12-29T09:19:05.931780 #422] ERROR -- : 	/usr/local/bundle/gems/fluentd-1.16.9/lib/fluent/plugin/output.rb:1225:in `try_flush'
+E, [2026-12-29T09:19:05.931785 #422] ERROR -- : 	/usr/local/bundle/gems/fluentd-1.16.9/lib/fluent/plugin/output.rb:1538:in `flush_thread_run'
+E, [2026-12-29T09:19:05.931790 #422] ERROR -- : 	/usr/local/bundle/gems/fluentd-1.16.9/lib/fluent/plugin/output.rb:510:in `block (2 levels) in start'
+E, [2026-12-29T09:19:05.931795 #422] ERROR -- : 	/usr/local/bundle/gems/fluentd-1.16.9/lib/fluent/plugin_helper/thread.rb:78:in `block in thread_create'
+E
+===============================================================================
+Error: test: a passing failure is tried again with the same reference(ArabybotOutputTest): Arabybot::Error: busy
+/usr/local/bundle/gems/arabybot-1.0.0/lib/arabybot/http.rb:72:in `answer'
+/usr/local/bundle/gems/arabybot-1.0.0/lib/arabybot/http.rb:29:in `call'
+/usr/local/bundle/gems/arabybot-1.0.0/lib/arabybot/client.rb:54:in `send_message'
+/usr/local/bundle/gems/arabybot-1.0.0/lib/arabybot/client.rb:22:in `send_template'
+/w/src/fluent-plugin-arabybot/lib/fluent/plugin/out_arabybot.rb:169:in `block in deliver'
+/w/src/fluent-plugin-arabybot/lib/fluent/plugin/out_arabybot.rb:168:in `each'
+/w/src/fluent-plugin-arabybot/lib/fluent/plugin/out_arabybot.rb:168:in `each_with_index'
+/w/src/fluent-plugin-arabybot/lib/fluent/plugin/out_arabybot.rb:168:in `deliver'
+/w/src/fluent-plugin-arabybot/lib/fluent/plugin/out_arabybot.rb:83:in `write'
+/usr/local/bundle/gems/fluentd-1.16.9/lib/fluent/plugin/output.rb:1225:in `try_flush'
+/usr/local/bundle/gems/fluentd-1.16.9/lib/fluent/plugin/output.rb:1538:in `flush_thread_run'
+/usr/local/bundle/gems/fluentd-1.16.9/lib/fluent/plugin/output.rb:510:in `block (2 levels) in start'
+/usr/local/bundle/gems/fluentd-1.16.9/lib/fluent/plugin_helper/thread.rb:78:in `block in thread_create'
+===============================================================================
+Finished in 11.334483318 seconds.
+-------------------------------------------------------------------------------
+12 tests, 33 assertions, 0 failures, 1 errors, 0 pendings, 0 omissions, 0 notifications
+91.6667% passed
+-------------------------------------------------------------------------------
+1.06 tests/s, 2.91 assertions/s
+Successfully installed artifactory-3.0.17
+Successfully installed fastlane-2.242.0
+1 gem installed
+== fastlane 2.242.0
+[09:20:38]: [32m-------------------------------[0m
+[09:20:38]: [32m--- Step: arabybot_whatsapp ---[0m
+[09:20:38]: [32m-------------------------------[0m
+.[09:20:38]: [32m-------------------------------[0m
+[09:20:38]: [32m--- Step: arabybot_whatsapp ---[0m
+[09:20:38]: [32m-------------------------------[0m
+.[09:20:38]: [32m-------------------------------[0m
+[09:20:38]: [32m--- Step: arabybot_whatsapp ---[0m
+[09:20:38]: [32m-------------------------------[0m
+.F[09:20:38]: [32m-------------------------------[0m
+[09:20:38]: [32m--- Step: arabybot_whatsapp ---[0m
+[09:20:38]: [32m-------------------------------[0m
+.[09:20:38]: [32m-------------------------------[0m
+[09:20:38]: [32m--- Step: arabybot_whatsapp ---[0m
+[09:20:38]: [32m-------------------------------[0m
+.
+
+Failures:
+
+  1) Fastlane::Actions::ArabybotWhatsappAction is documented
+     Failure/Error: expect { Fastlane::ActionsList.print_detail(filter: 'arabybot_whatsapp') }.not_to raise_error
+
+       expected no Exception, got #<NoMethodError: undefined method `print_detail' for Fastlane::ActionsList:Class> with backtrace:
+         # ./spec/arabybot_whatsapp_spec.rb:60:in `block (3 levels) in <top (required)>'
+         # ./spec/arabybot_whatsapp_spec.rb:60:in `block (2 levels) in <top (required)>'
+     # ./spec/arabybot_whatsapp_spec.rb:60:in `block (2 levels) in <top (required)>'
+
+Finished in 0.03035 seconds (files took 1.18 seconds to load)
+6 examples, 1 failure
+
+Failed examples:
+
+rspec ./spec/arabybot_whatsapp_spec.rb:57 # Fastlane::Actions::ArabybotWhatsappAction is documented
+
