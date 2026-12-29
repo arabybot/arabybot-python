@@ -1,0 +1,134 @@
+├─┬ typedoc-plugin-arabic@1.0.0
+│ └── typedoc@0.28.20 deduped
+├─┬ typedoc@0.28.20
+│ └── typescript@6.0.3 deduped
+└── typescript@6.0.3
+
+[96m[info][0m Loaded plugin typedoc-plugin-arabic
+[96m[info][0m html generated at ./d-ar
+[96m[info][0m Loaded plugin typedoc-plugin-arabic
+[96m[info][0m html generated at ./d-en
+[96m[info][0m Loaded plugin typedoc-plugin-arabic
+[96m[info][0m html generated at ./d-eg
+[96m[info][0m You can define/override local locales with the `locales` option, or contribute them to TypeDoc!
+[96m[info][0m html generated at ./d-base
+[93m[warning][0m Found 0 errors and 1 warnings
+d-ar/index.html:<html dir="rtl" class="default" lang="ar" data-base="./">
+d-en/index.html:<html class="default" lang="en" data-base="./">
+d-eg/index.html:<html dir="rtl" class="default" lang="ar-EG" data-base="./">
+      1 d-ar/index.html:<html dir="rtl"
+      1 d-ar/index.html:<p dir="ltr"
+      1 d-en/index.html:<blockquote dir="rtl"
+      1 d-en/index.html:<p dir="rtl"
+      1 d-en/index.html:<ul dir="rtl"
+ar-cache {"dir":"rtl","over":0}
+ar-class {"dir":"rtl","over":0}
+ar-hier {"dir":"rtl","over":0}
+ar-fn {"dir":"rtl","over":0}
+ar-dark {"dir":"rtl","over":0}
+en-index {"dir":"","over":0}
+en-fn {"dir":"","over":0}
+errors [
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-cache file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-class file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-class file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-class file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-class file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-class file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-class file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-class file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-class file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-class file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-class file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-class file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-class file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-class file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-class file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-class file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-class file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-class file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-class file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-class file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-class file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-class file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-class file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-class file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-class file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-class file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-class file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-class file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-class file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-class file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-class file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-class file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-class file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-class file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-class file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-class file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-class file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-class file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-class file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-hier file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-hier file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-hier file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-hier file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-hier file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-hier file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-hier file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-hier file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-fn file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-fn file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-fn file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-fn file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-fn file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-dark file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-dark file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-dark file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-dark file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-dark file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-dark file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-dark file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  'ar-dark file:///home/runner/work/arabybot-python/arabybot-python/d-ar/assets/icons.svg',
+  ... 45 more items
+]
+style-same
