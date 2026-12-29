@@ -1,0 +1,69 @@
+=== PHP 8.4, Contao 5.7
+contao : * 5.7.20
+./composer.json is valid
+PHPUnit 12.5.51 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.29
+Configuration: /home/runner/work/arabybot-python/arabybot-python/unit-5.7/phpunit.xml.dist
+
+........................                                          24 / 24 (100%)
+
+Time: 00:00.007, Memory: 18.00 MB
+
+[30;42mOK (24 tests, 48 assertions)[0m
+
+ [OK] All migrations completed.                                                 
+
+
+ [OK] All migrations completed.                                                 
+
+ [OK] User admin with admin permissions created.                                
+
+ --------------------- --------------- ------------------------------- ------------------------- 
+  Address               Domain          Domain expires                  Certificate expires      
+ --------------------- --------------- ------------------------------- ------------------------- 
+  close-one.com         close-one.com   2027-01-03 (5 days)             no certificate           
+  gone-one.com          gone-one.com    2026-12-27 (-2 days)            no certificate           
+  expired.badssl.com    badssl.com      2028-02-02 (400 days)           2015-04-12 (-4279 days)  
+  nobody-has-this.com   -               no such domain                  no certificate           
+  münchen.de            -               not published by the registry   2027-03-24 (85 days)     
+  arabyhost.com         arabyhost.com   2027-11-24 (330 days)           2027-02-23 (56 days)     
+ --------------------- --------------- ------------------------------- ------------------------- 
+
+Email sent about expired.badssl.com, gone-one.com, close-one.com.
+exit code 1
+
+No email was needed.
+--- the email
+From: admin@example.org To: admin@example.org Subject: The SSL certificate of expired.badssl.com expired 4279 days ago (2015-04-12)
+These dates are close:
+
+- The SSL certificate of expired.badssl.com expired 4279 days ago (2015-04-12).
+- The domain gone-one.com expired 2 days ago (2026-12-27).
+- The domain close-one.com expires in 5 days (2027-01-03).
+
+A domain is renewed at the company you bought it from. A certificate is renewed by your web host, or by the program that issued it.
+
+--- the daily job
+  ArabyHost\ContaoDomainExpiry\Cron\CheckCron   daily                 ArabyHost\ContaoDomainExpiry\Cron\CheckCron              
+
+Current configuration for extension with alias "domain_expiry"
+==============================================================
+
+domain_expiry:
+    days:
+        - 30
+        - 14
+        - 7
+        - 3
+        - 1
+    certificate_days:
+        - 7
+        - 3
+        - 1
+    to: ''
+
+signed in at http://127.0.0.1:8080/contao
+start 200 {"h":"Dashboard","labels":[],"err":["The SSL certificate of shop.example.org expires in 3 days (2027-01-01)."]}
+list 200 {"labels":["Search","Filter"],"err":[]}
+edit 200 {"labels":["Address","Mandatory field\nAddress*","Mandatory field\nAddress*","Watch this address"],"err":[]}
