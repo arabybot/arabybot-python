@@ -1,0 +1,71 @@
+=== node v24.24.0
+
+found 0 vulnerabilities
+├── express-rate-limit@8.7.6
+└── express@5.3.0
+
+ok   a local number in Arabic digits
+ok   a wrong code
+ok   the right code in Arabic digits
+ok   signed in as the number the code went to, not the number in the request
+ok   the same code twice
+ok   the same person comes back to the same account
+ok   no token
+ok   a made-up token
+ok   asked too soon
+ok   a number too short
+ok   an empty balance is not told to the visitor
+ok   the sixth request from one address
+ok   no request id
+ok   no body
+ok   still closed
+all passed
+--- server's own log
+ArabyBot: insufficient_balance
+--- node 22
+v22.24.0
+ok   no body
+ok   still closed
+all passed
+(node:2499) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ArabyBot: insufficient_balance
+
+=== flutter
+Flutter 3.50.4 • channel stable • https://github.com/flutter/flutter.git
+Tools • Dart 3.14.4 • DevTools 2.61.0
+Your application code is in fl/lib/main.dart.
+
++ flutter_secure_storage 11.2.0
++ http 1.7.0
+Analyzing fl...                                                 
+
+   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/main.dart:3:1 • deprecated_member_use
+   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/whatsapp_login.dart:4:1 • deprecated_member_use
+   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • test/login_test.dart:4:1 • deprecated_member_use
+
+3 issues found. (ran in 5.8s)
+::group::✅ Passing tests
+✅ sign in from Arabic digits, a wrong code, then the paste button
+✅ opened with no connection, and a token the server does not know
+✅ asked too soon
+✅ a new code after a minute, and another number
+✅ digitsOnly refuses Arabic digits
+::endgroup::
+🎉 5 tests passed.
+"Install CMake 3.22.1 v.3.22.1" finished.
+Running Gradle task 'assembleRelease'...                          214.0s
+✓ Built build/app/outputs/flutter-apk/app-release.apk (48.0MB)
+--- internet permission
+android/app/src/debug/AndroidManifest.xml
+android/app/src/profile/AndroidManifest.xml
+--- material_ui
+Analyzing fl2...                                                
+No issues found! (ran in 9.7s)
+::group::✅ Passing tests
+✅ sign in from Arabic digits, a wrong code, then the paste button
+✅ opened with no connection, and a token the server does not know
+✅ asked too soon
+✅ a new code after a minute, and another number
+✅ digitsOnly refuses Arabic digits
+🎉 5 tests passed.
