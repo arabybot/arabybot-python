@@ -1,0 +1,132 @@
+Unable to find image 'jekkos/opensourcepos:master' locally
+master: Pulling from jekkos/opensourcepos
+e456639255e1: Pulling fs layer
+205e5419b75e: Pulling fs layer
+0a6029673b83: Pulling fs layer
+2a35109aef30: Pulling fs layer
+ae5692f8e25e: Pulling fs layer
+a7a0ad2fc3ca: Pulling fs layer
+3c1efb9d82ee: Pulling fs layer
+7257af1b19f5: Pulling fs layer
+18aa763a39c2: Pulling fs layer
+ccf1a00442ff: Pulling fs layer
+82db5416ec0e: Pulling fs layer
+6c41ec5d25cb: Pulling fs layer
+95e67d9a68c4: Pulling fs layer
+76bde212cd43: Pulling fs layer
+cc506e0f0fa1: Pulling fs layer
+6213b0ac87f4: Pulling fs layer
+b456e1bfbbce: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+afe5d795af26: Pulling fs layer
+a933afdffce5: Pulling fs layer
+35fce62a25be: Pulling fs layer
+44136fa355b3: Already exists
+4f4fb700ef54: Already exists
+afe5d795af26: Download complete
+7257af1b19f5: Download complete
+0a6029673b83: Download complete
+6213b0ac87f4: Download complete
+b456e1bfbbce: Download complete
+e456639255e1: Download complete
+18aa763a39c2: Download complete
+6c41ec5d25cb: Download complete
+76bde212cd43: Download complete
+91fa1de74b4f: Download complete
+35fce62a25be: Download complete
+3c1efb9d82ee: Download complete
+ccf1a00442ff: Download complete
+ae5692f8e25e: Download complete
+205e5419b75e: Download complete
+a7a0ad2fc3ca: Download complete
+a933afdffce5: Download complete
+cc506e0f0fa1: Download complete
+95e67d9a68c4: Download complete
+95e67d9a68c4: Pull complete
+2a35109aef30: Download complete
+82db5416ec0e: Download complete
+3c1efb9d82ee: Pull complete
+82db5416ec0e: Pull complete
+b456e1bfbbce: Pull complete
+afe5d795af26: Pull complete
+e456639255e1: Pull complete
+76bde212cd43: Pull complete
+35fce62a25be: Pull complete
+cc506e0f0fa1: Pull complete
+7257af1b19f5: Pull complete
+0a6029673b83: Pull complete
+6c41ec5d25cb: Pull complete
+205e5419b75e: Pull complete
+4f4fb700ef54: Pull complete
+6213b0ac87f4: Pull complete
+ccf1a00442ff: Pull complete
+ae5692f8e25e: Pull complete
+2a35109aef30: Pull complete
+18aa763a39c2: Pull complete
+a7a0ad2fc3ca: Pull complete
+a933afdffce5: Pull complete
+Digest: sha256:d314b54008e04713e4dc81b91ccf2da89e5532135656d1e4a8963b0bda876d8b
+Status: Downloaded newer image for jekkos/opensourcepos:master
+01730de80d35c444f58c2f63301105be34438bf585db0d0d2a8a005237ac8f11
+PHP 8.2.37 (cli) (built: Dec 19 2026 02:29:53) (NTS)
+0
+--------------
+select * from ospos_app_config where `key` in ('language','language_code','version','company','currency_symbol','timezone','number_locale')
+--------------
+
+ERROR 1146 (42S02) at line 1: Table 'ospos.ospos_app_config' doesn't exist
+--------------
+update ospos_app_config set value='ar-EG' where `key`='language_code'
+--------------
+
+ERROR 1146 (42S02) at line 1: Table 'ospos.ospos_app_config' doesn't exist
+ospos-login {"dir": "ltr", "html": "", "lang": "en", "title": "Home | OSPOS | Login", "ar": 0, "en": 29, "english": ["Database", "Error", "Initialization", "Initialize", "Initializing", "Open", "Password", "Point", "Required", "Running", "Sale", "Source", "The", "Username", "You", "been", "can", "database", "has", "initialized", "log", "migrations", "not", "now", "successfully"]}
+chrome-error://chromewebdata/
+ospos-home {"dir": "ltr", "html": "", "lang": "", "title": "", "ar": 0, "en": 0, "english": []}
+ospos-sales FAILED Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8083/sales
+Call log:
+  - navigating to "http://localhost:8083/sales", waiting until "networkidle"
+
+ospos-items FAILED Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8083/items
+Call log:
+  - navigating to "http://localhost:8083/items", waiting until "networkidle"
+
+ospos-customers FAILED Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8083/customers
+Call log:
+  - navigating to "http://localhost:8083/customers", waiting until "networkidle"
+
+ospos-reports FAILED Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8083/reports
+Call log:
+  - navigating to "http://localhost:8083/reports", waiting until "networkidle"
+
+ospos-config FAILED Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8083/config
+Call log:
+  - navigating to "http://localhost:8083/config", waiting until "networkidle"
+
+ospos-sales FAILED Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8083/sales
+Call log:
+  - navigating to "http://localhost:8083/sales", waiting until "networkidle"
+
+sale Page.click: Timeout 45000ms exceeded.
+Call log:
+  - waiting for locator("#item")
+
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.4. Set the 'ServerName' directive globally to suppress this message
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.4. Set the 'ServerName' directive globally to suppress this message
+[Tue Dec 29 19:32:31.163110 2026] [mpm_prefork:notice] [pid 1:tid 1] AH00163: Apache/2.4.72 (Debian) configured -- resuming normal operations
+[Tue Dec 29 19:32:31.163241 2026] [core:notice] [pid 1:tid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+172.18.0.1 - - [29/Dec/2026:19:32:31 +0000] "GET /login HTTP/1.1" 200 13836 "-" "curl/8.18.0"
+172.18.0.1 - - [29/Dec/2026:19:32:31 +0000] "GET /login HTTP/1.1" 200 3845 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:32:57 +0000] "GET /sales HTTP/1.1" 302 495 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:32:57 +0000] "GET /items HTTP/1.1" 302 349 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:32:57 +0000] "GET /customers HTTP/1.1" 302 349 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:32:57 +0000] "GET /reports HTTP/1.1" 302 349 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:32:57 +0000] "GET /config HTTP/1.1" 302 349 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:32:57 +0000] "GET /sales HTTP/1.1" 302 349 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:33:43 +0000] "GET /login HTTP/1.1" 200 3846 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:34:08 +0000] "GET /sales HTTP/1.1" 302 495 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:34:09 +0000] "GET /items HTTP/1.1" 302 349 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:34:09 +0000] "GET /customers HTTP/1.1" 302 349 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:34:09 +0000] "GET /reports HTTP/1.1" 302 349 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:34:09 +0000] "GET /config HTTP/1.1" 302 349 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:34:09 +0000] "GET /sales HTTP/1.1" 302 349 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"

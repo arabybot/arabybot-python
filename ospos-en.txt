@@ -1,0 +1,31 @@
+ospos-login {"dir": "ltr", "html": "", "lang": "en", "title": "Home | OSPOS | Login", "ar": 0, "en": 29, "english": ["Database", "Error", "Initialization", "Initialize", "Initializing", "Open", "Password", "Point", "Required", "Running", "Sale", "Source", "The", "Username", "You", "been", "can", "database", "has", "initialized", "log", "migrations", "not", "now", "successfully"]}
+chrome-error://chromewebdata/
+ospos-home {"dir": "ltr", "html": "", "lang": "", "title": "", "ar": 0, "en": 0, "english": []}
+ospos-sales FAILED Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8083/sales
+Call log:
+  - navigating to "http://localhost:8083/sales", waiting until "networkidle"
+
+ospos-items FAILED Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8083/items
+Call log:
+  - navigating to "http://localhost:8083/items", waiting until "networkidle"
+
+ospos-customers FAILED Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8083/customers
+Call log:
+  - navigating to "http://localhost:8083/customers", waiting until "networkidle"
+
+ospos-reports FAILED Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8083/reports
+Call log:
+  - navigating to "http://localhost:8083/reports", waiting until "networkidle"
+
+ospos-config FAILED Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8083/config
+Call log:
+  - navigating to "http://localhost:8083/config", waiting until "networkidle"
+
+ospos-sales FAILED Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8083/sales
+Call log:
+  - navigating to "http://localhost:8083/sales", waiting until "networkidle"
+
+sale Page.click: Timeout 45000ms exceeded.
+Call log:
+  - waiting for locator("#item")
+

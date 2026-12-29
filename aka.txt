@@ -1,0 +1,120 @@
+Unable to find image 'akaunting/akaunting:3.3.3' locally
+3.3.3: Pulling from akaunting/akaunting
+e1af7931d349: Pulling fs layer
+c2df53f4c168: Pulling fs layer
+9305e45d6aa7: Pulling fs layer
+056a652ef66c: Pulling fs layer
+f51748d48a28: Pulling fs layer
+37fb86c2a767: Pulling fs layer
+d358ffc0447f: Pulling fs layer
+c59ddaf7351f: Pulling fs layer
+1f4340b3e423: Pulling fs layer
+158904e0d3fc: Pulling fs layer
+55717ea62d05: Pulling fs layer
+76f6862a7165: Pulling fs layer
+63c4ad33bcd3: Pulling fs layer
+5f7765a2ccd9: Pulling fs layer
+7eee9dfd24a7: Pulling fs layer
+63d9600416fc: Pulling fs layer
+a147b36bc291: Pulling fs layer
+8d78208d397c: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+6edd1405aec4: Pulling fs layer
+9dcff67cec52: Pulling fs layer
+c2df53f4c168: Download complete
+4f4fb700ef54: Already exists
+e1af7931d349: Download complete
+056a652ef66c: Download complete
+76f6862a7165: Download complete
+f51748d48a28: Download complete
+44136fa355b3: Already exists
+158904e0d3fc: Download complete
+63d9600416fc: Download complete
+d358ffc0447f: Download complete
+5f7765a2ccd9: Download complete
+9305e45d6aa7: Download complete
+63c4ad33bcd3: Download complete
+a147b36bc291: Download complete
+8d78208d397c: Download complete
+c59ddaf7351f: Download complete
+7eee9dfd24a7: Download complete
+1f4340b3e423: Download complete
+ce8fd94f70ba: Download complete
+37fb86c2a767: Download complete
+6edd1405aec4: Download complete
+55717ea62d05: Download complete
+9dcff67cec52: Download complete
+e1af7931d349: Pull complete
+37fb86c2a767: Pull complete
+c2df53f4c168: Pull complete
+55717ea62d05: Pull complete
+63c4ad33bcd3: Pull complete
+7eee9dfd24a7: Pull complete
+1f4340b3e423: Pull complete
+f51748d48a28: Pull complete
+9305e45d6aa7: Pull complete
+4f4fb700ef54: Pull complete
+056a652ef66c: Pull complete
+76f6862a7165: Pull complete
+158904e0d3fc: Pull complete
+63d9600416fc: Pull complete
+c59ddaf7351f: Pull complete
+6edd1405aec4: Pull complete
+5f7765a2ccd9: Pull complete
+a147b36bc291: Pull complete
+9dcff67cec52: Pull complete
+d358ffc0447f: Pull complete
+8d78208d397c: Pull complete
+Digest: sha256:f1bb9d9b1b231ec7e0908bf204df868abb32e71fc265569efa031266d2e5d1ea
+Status: Downloaded newer image for akaunting/akaunting:3.3.3
+3b4f4b06b0fd06d039c35994c7deb587bea1e2f4c7b3766ebcafc348ed336a34
+PHP 8.2.35 (cli) (built: Nov  5 2026 07:29:05) (NTS)
+Laravel Framework 10.50.5
+App\Exceptions\Job\NotAllowed: Not able to create a new user. /var/www/html/app/Jobs/Document/CreateDocument.php:79
+id	locale
+1	ar-SA
+key	value
+default.locale	ar-SA
+default.account	1
+default.income_category	2
+default.expense_category	4
+default.item_category	5
+default.currency	EGP
+aka-login {"dir": "rtl", "html": "rtl", "lang": "ar-SA", "title": "تسجيل الدخول", "ar": 33, "en": 2, "english": ["Akaunting"]}
+http://localhost:8082/1
+aka-home {"dir": "rtl", "html": "rtl", "lang": "ar-SA", "title": "لوحات تحكم - شركة النيل", "ar": 240, "en": 100, "english": ["Akaunting", "CSV", "PNG", "SVG", "account", "add", "alarm", "arrow", "attach", "badge", "balance", "business", "card", "cart", "circle", "code", "credit", "description", "donut", "down", "drag", "drop", "email", "engineering", "expand", "file", "flag", "folder", "handle", "horiz", "inventory", "launch", "money", "more", "new", "notifications", "open", "outline", "paid", "payments"]}
+aka-dash {"dir": "rtl", "html": "rtl", "lang": "ar-SA", "title": "لوحات تحكم - شركة النيل", "ar": 240, "en": 100, "english": ["Akaunting", "CSV", "PNG", "SVG", "account", "add", "alarm", "arrow", "attach", "badge", "balance", "business", "card", "cart", "circle", "code", "credit", "description", "donut", "down", "drag", "drop", "email", "engineering", "expand", "file", "flag", "folder", "handle", "horiz", "inventory", "launch", "money", "more", "new", "notifications", "open", "outline", "paid", "payments"]}
+aka-invoices {"dir": "rtl", "html": "rtl", "lang": "ar-SA", "title": "الفاتورة - شركة النيل", "ar": 114, "en": 117, "english": ["API", "Akaunting", "Create", "Credit", "Estimates", "Issue", "Not", "Notes", "Orders", "Quotes", "Sales", "able", "account", "add", "alarm", "and", "approval", "attach", "badge", "balance", "business", "card", "cart", "chevron", "circle", "code", "convert", "create", "credit", "customers", "delivered", "description", "documents", "donut", "down", "email", "engineering", "error", "estimates", "expand"]}
+aka-new {"dir": "rtl", "html": "rtl", "lang": "ar-SA", "title": "المستخدم - شركة النيل", "ar": 93, "en": 76, "english": ["API", "Akaunting", "Not", "able", "account", "add", "admin", "alarm", "attach", "badge", "balance", "business", "cancel", "card", "cart", "circle", "code", "com", "create", "credit", "description", "donut", "email", "engineering", "error", "example", "expand", "file", "flag", "folder", "grade", "horiz", "inventory", "launch", "money", "more", "new", "notifications", "open", "outline"]}
+aka-items {"dir": "rtl", "html": "rtl", "lang": "ar-SA", "title": "الصنف - شركة النيل", "ar": 99, "en": 82, "english": ["Akaunting", "Inventory", "Manage", "account", "add", "adjustments", "alarm", "attach", "badge", "balance", "business", "card", "cart", "chevron", "circle", "code", "credit", "description", "donut", "down", "email", "engineering", "expand", "file", "flag", "folder", "horiz", "inventory", "launch", "money", "more", "new", "notifications", "open", "orders", "outline", "paid", "payments", "people", "percent"]}
+aka-reports {"dir": "rtl", "html": "rtl", "lang": "ar-SA", "title": "التقرير - شركة النيل", "ar": 119, "en": 111, "english": ["Akaunting", "Double", "Entry", "Reports", "Schedule", "account", "add", "alarm", "assessment", "attach", "badge", "balance", "border", "business", "card", "cart", "circle", "code", "credit", "description", "donut", "down", "email", "engineering", "expand", "favorite", "file", "flag", "folder", "grade", "horiz", "inventory", "launch", "money", "more", "new", "notifications", "open", "outline", "paid"]}
+aka-invoices {"dir": "rtl", "html": "rtl", "lang": "ar-SA", "title": "الفاتورة - شركة النيل", "ar": 114, "en": 117, "english": ["API", "Akaunting", "Create", "Credit", "Estimates", "Issue", "Not", "Notes", "Orders", "Quotes", "Sales", "able", "account", "add", "alarm", "and", "approval", "attach", "badge", "balance", "business", "card", "cart", "chevron", "circle", "code", "convert", "create", "credit", "customers", "delivered", "description", "documents", "donut", "down", "email", "engineering", "error", "estimates", "expand"]}
+[]
+I/O Error: Couldn't open file 'out/aka.pdf': No such file or directory.
+I/O Error: Couldn't open file 'out/aka.pdf': No such file or directory.
+172.18.0.1 - - [29/Dec/2026:19:32:09 +0000] "GET /public/css/fonts/material-icons/Regular/MaterialIcons-Regular.woff2 HTTP/1.1" 200 118322 "http://localhost:8082/public/css/fonts/material-icons/style.css?v=3.3.3" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:32:09 +0000] "GET /public/css/fonts/material-icons/Rounded/MaterialIconsRound-Regular.woff2 HTTP/1.1" 200 146654 "http://localhost:8082/public/css/fonts/material-icons/style.css?v=3.3.3" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:32:09 +0000] "GET /public/js/common/dashboards.min.js?v=3.3.3 HTTP/1.1" 200 1150285 "http://localhost:8082/1" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:32:09 +0000] "GET /public/css/fonts/element-icons.woff HTTP/1.1" 200 28487 "http://localhost:8082/public/css/element.css?v=3.3.3" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:32:09 +0000] "GET /1/common/widgets HTTP/1.1" 200 2500 "http://localhost:8082/1" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:32:11 +0000] "GET /serviceworker.js HTTP/1.1" 200 809 "http://localhost:8082/serviceworker.js" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:32:14 +0000] "GET /1 HTTP/1.1" 200 18756 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:32:14 +0000] "GET /1/common/widgets HTTP/1.1" 200 2500 "http://localhost:8082/1" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:32:15 +0000] "GET /1/sales/invoices HTTP/1.1" 200 15067 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:32:15 +0000] "GET /public/img/empty_pages/invoices.png HTTP/1.1" 200 62563 "http://localhost:8082/1/sales/invoices" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:32:15 +0000] "GET /public/css/fonts/material-icons/Sharp/MaterialIconsSharp-Regular.woff2 HTTP/1.1" 200 114790 "http://localhost:8082/public/css/fonts/material-icons/style.css?v=3.3.3" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:32:15 +0000] "GET /public/js/common/documents.min.js?v=3.3.3 HTTP/1.1" 200 1298673 "http://localhost:8082/1/sales/invoices" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:32:16 +0000] "GET /1/sales/invoices/create HTTP/1.1" 302 1867 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:32:16 +0000] "GET /1/auth/users HTTP/1.1" 200 16724 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:32:16 +0000] "GET /public/img/akaunting-loading.gif HTTP/1.1" 200 104746 "http://localhost:8082/1/auth/users" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:32:16 +0000] "GET /public/img/user.svg HTTP/1.1" 200 859 "http://localhost:8082/1/auth/users" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:32:16 +0000] "GET /public/js/auth/users.min.js?v=3.3.3 HTTP/1.1" 200 1147963 "http://localhost:8082/1/auth/users" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:32:16 +0000] "GET /public/img/tailwind_icons/not-equal.svg HTTP/1.1" 200 1217 "http://localhost:8082/1/auth/users" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:32:17 +0000] "GET /1/common/items HTTP/1.1" 200 13993 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:32:17 +0000] "GET /public/img/empty_pages/items.png HTTP/1.1" 200 94140 "http://localhost:8082/1/common/items" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:32:17 +0000] "GET /public/js/common/items.min.js?v=3.3.3 HTTP/1.1" 200 1148110 "http://localhost:8082/1/common/items" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:32:18 +0000] "GET /serviceworker.js HTTP/1.1" 200 809 "http://localhost:8082/serviceworker.js" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:32:18 +0000] "GET /1/common/reports HTTP/1.1" 200 15713 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:32:18 +0000] "GET /public/js/common/reports.min.js?v=3.3.3 HTTP/1.1" 200 1161582 "http://localhost:8082/1/common/reports" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:32:18 +0000] "GET /1/sales/invoices HTTP/1.1" 200 15074 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+351	/var/www/html
