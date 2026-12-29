@@ -347,7 +347,7 @@ class TestWhatsApp(ArabyBotCase, AccountTestInvoicingCommon):
 
     def test_plain_address(self):
         message = self._one()
-        self.env['ir.config_parameter'].sudo().set_param('web.base.url', 'http://localhost:8069')
+        self.env['ir.config_parameter'].sudo().set_str('web.base.url', 'http://localhost:8069')
         self.messages._cron()
         self.assertEqual(message.state, 'failed')
         self.assertIn('https', message.note)

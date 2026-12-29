@@ -51,7 +51,7 @@ class ArabyBotCase:
             patcher = patch.object(target, name, new)
             patcher.start()
             self.addCleanup(patcher.stop)
-        self.env['ir.config_parameter'].sudo().set_param('web.base.url', 'https://erp.example.com')
+        self.env['ir.config_parameter'].sudo().set_str('web.base.url', 'https://erp.example.com')
         company.write({'arabybot_key': 'abk_right', 'arabybot_hour_from': 0, 'arabybot_hour_to': 0, 'arabybot_tz': 'Africa/Cairo'})
         company._arabybot_connect()
         self.messages = self.env['arabybot.whatsapp.message'].sudo()

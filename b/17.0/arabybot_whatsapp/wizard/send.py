@@ -28,7 +28,8 @@ class ArabyBotSend(models.TransientModel):
     def _record(self):
         """The document, only for a user who may read it."""
         self.ensure_one()
-        record = self.env[self.res_model].browse(self.res_id)
+        # Stored values are computed with all rights: the check is on the user's own.
+        record = self.sudo(False).env[self.res_model].browse(self.res_id)
         if not isinstance(record, self.pool['arabybot.whatsapp.mixin']):
             raise UserError(_('This document cannot be sent on WhatsApp.'))
         record.read(['display_name'])

@@ -36,7 +36,7 @@ class ResCompany(models.Model):
         return result
 
     def _arabybot_url(self):
-        return self.env['ir.config_parameter'].sudo().get_param('arabybot_whatsapp.api_url') or arabybot.BASE
+        return self.env['ir.config_parameter'].sudo().get_str('arabybot_whatsapp.api_url') or arabybot.BASE
 
     def _arabybot_connect(self):
         """Ask ArabyBot whose key this is, and bring the templates."""

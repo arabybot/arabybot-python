@@ -180,7 +180,7 @@ class ArabyBotMessage(models.Model):
 
     def _reference(self):
         """The same for every try of one message, and never the same in two databases."""
-        return 'odoo-%s-%s' % (self.env['ir.config_parameter'].sudo().get_param('database.uuid', '')[:8], self.id)
+        return 'odoo-%s-%s' % (self.env['ir.config_parameter'].sudo().get_str('database.uuid', '')[:8], self.id)
 
     def _record(self):
         self.ensure_one()
