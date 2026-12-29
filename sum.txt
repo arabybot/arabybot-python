@@ -1,0 +1,40 @@
+=== Camunda 8.8.51, connectors 8.8.33 07:17:23
+docker.io/camunda/camunda:8.8.51
+docker.io/camunda/connectors-bundle:8.8.33
+pulled 07:17:39
+ebb453d94eb6
+{"brokers":[{"nodeId":0,"host":"10.1.0.202","port":26501,"partitions":[{"partitionId":1,"role":"leader","health":"healthy"}],"version":"8.8.51"}],"clusterSize":1,"partitionsCount":1,"replicationFactor":1,"gatewayVersion":"8.8.51","lastCompletedChangeId":"-1"} 07:17:49
+58da8f982336
+connectors 07:17:55
+FAIL a template goes out with its variables, language and reference
+     HTTP 504 {"type":"about:blank","title":"DEADLINE_EXCEEDED","status":504,"detail":"Expected to handle request, but request timed out between gateway and broker","instance":"/v2/process-instances"}
+FAIL a recipient that is a number, not a text, is sent as text
+     HTTP 504 {"type":"about:blank","title":"DEADLINE_EXCEEDED","status":504,"detail":"Expected to handle request, but request timed out between gateway and broker","instance":"/v2/process-instances"}
+FAIL the same reference is not sent twice
+     HTTP 504 {"type":"about:blank","title":"DEADLINE_EXCEEDED","status":504,"detail":"Expected to handle request, but request timed out between gateway and broker","instance":"/v2/process-instances"}
+FAIL header, buttons and the sending number
+     HTTP 504 {"type":"about:blank","title":"DEADLINE_EXCEEDED","status":504,"detail":"Expected to handle request, but request timed out between gateway and broker","instance":"/v2/process-instances"}
+FAIL a text message
+     HTTP 504 {"type":"about:blank","title":"DEADLINE_EXCEEDED","status":504,"detail":"Expected to handle request, but request timed out between gateway and broker","instance":"/v2/process-instances"}
+done 07:21:55
+[]
+     16 jobError(if error.variables.response.body.message_en != null then error.variables.response.body.error_code + ": " + error.variables.response.body.message_en else error.message)
+     16 errorCode: response.body.error_code
+     16 else if error.variables.response.body.error_code in ("BAD_PHONE", "OPTED_OUT", "META_REFUSED") then
+     16 else if error.code in ("400", "401", "402", "403", "404", "409", "422") then
+     16 else if error = null then
+     16 bpmnError("WHATSAPP_UNCERTAIN", "WhatsApp stopped answering, so the message may have arrived. Read its status before sending again.", {whatsapp: response.whatsapp})
+     16 bpmnError("WHATSAPP_NOT_SENT", error.variables.response.body.message_en, {whatsapp: {id: error.variables.response.body.id, status: "failed", duplicate: false, errorCode: error.variables.response.body.error_code}})
+      4 WARN 1 --- [pool-2-thread-4] i.c.c.r.o.s.ProcessDefinitionModelCache  : Attempt 2/4 to fetch BPMN XML failed: io.camunda.client.api.command.ProblemException
+      4 WARN 1 --- [pool-2-thread-4] i.c.c.r.o.s.ProcessDefinitionModelCache  : Attempt 1/4 to fetch BPMN XML failed: io.camunda.client.api.command.ProblemException
+      3 }}, tenantId=<default>, bpmnProcessId=test-text, type=io.camunda:http-json:1, processDefinitionKey=2251799813685339, processDefinitionVersion=1, processInstanceKey=2251799813685938], message: Error retrieving secret keys for element 'Send' in process definition key 2251799813685339 (io.camunda.client.api.command.ProblemException)
+      3 }}, tenantId=<default>, bpmnProcessId=test-template-full, type=io.camunda:http-json:1, processDefinitionKey=2251799813685336, processDefinitionVersion=1, processInstanceKey=2251799813685801], message: Error retrieving secret keys for element 'Send' in process definition key 2251799813685336 (io.camunda.client.api.command.ProblemException)
+      3 }}, tenantId=<default>, bpmnProcessId=test-template, type=io.camunda:http-json:1, processDefinitionKey=2251799813685337, processDefinitionVersion=1, processInstanceKey=2251799813685664], message: Error retrieving secret keys for element 'Send' in process definition key 2251799813685337 (io.camunda.client.api.command.ProblemException)
+      3 }}, tenantId=<default>, bpmnProcessId=test-template, type=io.camunda:http-json:1, processDefinitionKey=2251799813685337, processDefinitionVersion=1, processInstanceKey=2251799813685511], message: Error retrieving secret keys for element 'Send' in process definition key 2251799813685337 (io.camunda.client.api.command.ProblemException)
+      3 }}, tenantId=<default>, bpmnProcessId=test-template, type=io.camunda:http-json:1, processDefinitionKey=2251799813685337, processDefinitionVersion=1, processInstanceKey=2251799813685340], message: Error retrieving secret keys for element 'Send' in process definition key 2251799813685337 (io.camunda.client.api.command.ProblemException)
+cut: write error: Broken pipe
+	org.springdoc.core.events.SpringDocAppInitializer - SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+[2026-12-29 07:17:48.962] [http-nio-0.0.0.0-8080-exec-1] INFO 
+	org.springframework.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+[2026-12-29 07:17:48.964] [http-nio-0.0.0.0-8080-exec-1] INFO 
+	org.springframework.web.servlet.DispatcherServlet - Completed initialization in 1 ms
