@@ -1,0 +1,170 @@
+=== better-auth
+npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+└── better-auth@1.7.32
+
+ok   code asked 
+ok   wrong code refused 
+ok   other number refused 
+ok   right code signs in 
+ok   session has the number 
+ok   same code twice refused 
+ok   bad number refused 
+ok   limit told 
+ok   second sign-in, same person 
+ok   the client calls 
+types 0
+
+=== laravel
+PHP 8.5.4 (cli) (built: Dec  6 2026 23:31:12) (NTS)
+  [37;44m INFO [39;49m No publishable resources for tag [1m[laravel-assets][22m.  
+
+No security vulnerability advisories found.
+Using version ^1.0 for arabybot/laravel-whatsapp
+Laravel Framework 13.49.0
+  Copying file [vendor/arabybot/arabybot-php/config/arabybot.php] to [config/arabybot.php]  DONE
+
+7:use Illuminate\Database\Eloquent\Attributes\Fillable;
+8-use Illuminate\Database\Eloquent\Attributes\Hidden;
+9-use Illuminate\Database\Eloquent\Factories\HasFactory;
+10-use Illuminate\Foundation\Auth\User as Authenticatable;
+--
+13:#[Fillable(['name', 'email', 'password'])]
+14-#[Hidden(['password', 'remember_token'])]
+15-class User extends Authenticatable
+16-{
+7:use Illuminate\Database\Eloquent\Attributes\Fillable;
+8-use Illuminate\Database\Eloquent\Attributes\Hidden;
+9-use Illuminate\Database\Eloquent\Factories\HasFactory;
+10-use Illuminate\Foundation\Auth\User as Authenticatable;
+--
+13:#[Fillable(['name', 'phone', 'email', 'password'])]
+14-#[Hidden(['password', 'remember_token'])]
+15-class User extends Authenticatable
+16-{
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\WhatsAppLoginTest[39m
+  [32;1m✓[39;22m[90m [39m[90mpages open[39m[90m                                                          [39m [90m0.15s[39m  
+  [32;1m✓[39;22m[90m [39m[90ma person signs in[39m[90m                                                   [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90mrefusals[39m[90m                                                            [39m [90m0.04s[39m  
+  [32;1m✓[39;22m[90m [39m[90man empty code[39m[90m                                                       [39m [90m0.02s[39m  
+  [32;1m✓[39;22m[90m [39m[90mlimits[39m[90m                                                              [39m [90m0.03s[39m  
+
+  [90mTests:[39m    [32;1m5 passed[39;22m[90m (29 assertions)[39m
+  [90mDuration:[39m [39m0.35s[39m
+
+
+=== firebase
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+functions@ /home/runner/fb/functions
+├── firebase-admin@14.7.0
+└── firebase-functions@7.4.1
+
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+├── firebase-tools@16.0.1
+└── firebase@13.5.1
+
+openjdk version "25.0.5.1" 2026-11-17 LTS
+(node:2844) MetadataLookupWarning: received unexpected error = All promises were rejected code = 404, ENOTFOUND
+MetadataLookupWarning: received unexpected error = All promises were rejected code = 404, ENOTFOUND
+ok   code asked 
+ok   wrong code refused 
+ok   other number refused 
+ok   right code answers a token 
+ok   signed in, with the number 
+ok   same code twice refused 
+ok   the request ids are closed to visitors 
+ok   second sign-in is the same person 
+ok   limit told 
+ok   bad number refused 
+ok   Arabic digits 
+ok   no number 
+
+=== supabase
+
+found 0 vulnerabilities
+3.8.0
+Finished supabase init.
+README.md
+config.jsonc
+functions
+migrations
+
+╭──────────────────────────────────────────────────────╮
+│ 🌐 APIs                                              │
+├────────────────┬─────────────────────────────────────┤
+│ Project URL    │ http://127.0.0.1:54321              │
+│ REST           │ http://127.0.0.1:54321/rest/v1      │
+│ GraphQL        │ http://127.0.0.1:54321/graphql/v1   │
+│ Edge Functions │ http://127.0.0.1:54321/functions/v1 │
+╰────────────────┴─────────────────────────────────────╯
+
+╭───────────────────────────────────────────────────────────────╮
+│ ⛁ Database                                                    │
+├─────┬─────────────────────────────────────────────────────────┤
+│ URL │ postgresql://postgres:postgres@127.0.0.1:54322/postgres │
+╰─────┴─────────────────────────────────────────────────────────╯
+
+╭──────────────────────────────────────────────────────────────╮
+├─────────────┬────────────────────────────────────────────────┤
+│ Publishable │ sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH │
+╰─────────────┴────────────────────────────────────────────────╯
+
+Local dev security notice
+All services bind to 0.0.0.0 (network-accessible, not just localhost)
+Studio, pgMeta (/pg/*), and analytics have no authentication
+
+api http://127.0.0.1:54321 sb_publishable
+ok   code asked 
+ok   wrong code refused 
+ok   other number refused 
+ok   right code answers a token 
+ok   session opened, with the number 
+ok   same code twice refused 
+ok   the table is closed to visitors 
+ok   and to signed-in people 
+ok   second sign-in is the same person 
+ok   limit told 
+ok   bad number refused 
+ok   Arabic digits 
+ok   still in after a new e-mail address 
+ok   an older phone account is told, not taken 
+ok   hook: Supabase asked for a code 
+ok   hook: the message has the number and the code 
+ok   hook: that code signs in 
+ok   hook: unsigned call refused 
+--- dart
+Dart SDK version: 3.14.5 (stable) (Tue Dec 22 00:00:35 2026 -0800) on "linux_x64"
++ supabase 2.16.7
++ supabase_common 0.1.2
+Analyzing bin...
+No issues found!
+ok   dart signs in
+Serving functions on http://127.0.0.1:54321/functions/v1/<function-name>
+ - http://127.0.0.1:54321/functions/v1/send-code
+ - http://127.0.0.1:54321/functions/v1/whatsapp-login
+Using supabase-edge-runtime-1.83.0 (compatible with Deno v2.1.4)
+serving the request with supabase/functions/whatsapp-login
+serving the request with supabase/functions/whatsapp-login
+serving the request with supabase/functions/whatsapp-login
+serving the request with supabase/functions/whatsapp-login
+serving the request with supabase/functions/whatsapp-login
+serving the request with supabase/functions/whatsapp-login
+serving the request with supabase/functions/whatsapp-login
+serving the request with supabase/functions/whatsapp-login
+serving the request with supabase/functions/whatsapp-login
+serving the request with supabase/functions/whatsapp-login
+serving the request with supabase/functions/whatsapp-login
+serving the request with supabase/functions/whatsapp-login
+serving the request with supabase/functions/whatsapp-login
+serving the request with supabase/functions/whatsapp-login
+serving the request with supabase/functions/whatsapp-login
+serving the request with supabase/functions/send-code
+serving the request with supabase/functions/send-code
+serving the request with supabase/functions/whatsapp-login
+serving the request with supabase/functions/whatsapp-login
+{"component":"api","duration":1405363,"error":"422: Phone number already registered by another user","error_code":"phone_exists","level":"warning","method":"POST","msg":"request completed","path":"/admin/users","referer":"http://127.0.0.1:3000","remote_addr":"172.18.0.7","request_id":"e1d830de-c311-
+{"action":"run_hook","auth_event":{"action":"user_confirmation_requested","actor_id":"5619b3a9-5a33-4307-898b-151271839daa","actor_username":"966501234567","actor_via_sso":false,"log_type":"user","traits":{"provider":"phone"}},"component":"api","duration":109837,"error":null,"hook":"http://host.dock
