@@ -1,0 +1,38 @@
+name: Accounting programs in Arabic
+on:
+  push:
+    branches: [infra-acct3]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          set +e; mkdir -p out; sudo apt-get install -y poppler-utils fonts-noto-core > out/apt.txt 2>&1; pip install playwright > out/pip.txt 2>&1; playwright install --with-deps chromium > out/pw.txt 2>&1
+          docker network create n; docker run -d --name db --network n -e MARIADB_ROOT_PASSWORD=root mariadb:11.4 > /dev/null
+          for i in $(seq 1 40); do docker exec db mariadb -uroot -proot -e "select 1" > /dev/null 2>&1 && break; sleep 2; done
+          docker exec db mariadb -uroot -proot -e "create database doli; create database aka; create database ospos; create user t@'%' identified by 'Trial12345'; grant all on *.* to t@'%'" > out/db.txt 2>&1
+      - run: |
+          set +e
+          { docker run -d --name aka --network n -p 8082:80 -e APP_URL=http://localhost:8082 -e LOCALE=ar-SA -e DB_HOST=db -e DB_PORT=3306 -e DB_NAME=aka -e DB_USERNAME=t -e DB_PASSWORD=Trial12345 -e DB_PREFIX=ak_ -e COMPANY_NAME="شركة النيل" -e COMPANY_EMAIL=info@example.com -e ADMIN_EMAIL=admin@example.com -e ADMIN_PASSWORD=Trial12345 -e AKAUNTING_SETUP=true akaunting/akaunting:3.3.3
+          for i in $(seq 1 60); do curl -s -o /dev/null -w '%{http_code}' http://localhost:8082/auth/login | grep -q 200 && break; sleep 4; done
+          docker exec aka php -v | head -1; docker exec aka php artisan --version; docker cp lim.php aka:/tmp/lim.php; docker exec aka php /tmp/lim.php; docker cp aka.php aka:/tmp/aka.php; docker exec aka php /tmp/aka.php
+          docker exec db mariadb -uroot -proot aka -e "select id,locale from ak_users; select \`key\`,value from ak_settings where \`key\` like 'default.%' limit 12; select id,document_number,amount from ak_documents"
+          python3 shots.py aka; pdftoppm -r 110 -png out/aka.pdf out/aka-pdf; pdffonts out/aka.pdf; docker logs aka 2>&1 | tail -25; docker exec aka du -sm /var/www/html; } > out/aka.txt 2>&1
+      - run: |
+          set +e
+          { K=$(openssl rand -hex 32); mkdir -p cfg; chmod 777 cfg; docker run -d --name ospos --network n -p 80:80 -v $PWD/cfg:/run/ospos-config -e OSPOS_ENV_DIR=/run/ospos-config -e CI_ENVIRONMENT=production -e ALLOWED_HOSTNAMES=localhost -e FORCE_HTTPS=false -e PHP_TIMEZONE=Africa/Cairo -e MYSQL_USERNAME=t -e MYSQL_PASSWORD=Trial12345 -e MYSQL_DB_NAME=ospos -e MYSQL_HOST_NAME=db -e ENCRYPTION_KEY=$K -e THROTTLE_KEY=$K jekkos/opensourcepos:master
+          for i in $(seq 1 40); do curl -s -L -o /dev/null -w '%{http_code}' http://localhost/login | grep -q 200 && break; sleep 3; done
+          docker exec ospos php -v | head -1; docker exec db mariadb -uroot -proot ospos -e "show tables" | wc -l; docker exec db mariadb -uroot -proot ospos -e "select * from ospos_app_config where \`key\` in ('language','language_code','version','company','currency_symbol','timezone','number_locale')"
+          python3 shots.py ospos > out/ospos-en.txt 2>&1
+          docker exec db mariadb -uroot -proot ospos -e "update ospos_app_config set value='ar-EG' where \`key\`='language_code'; update ospos_app_config set value='arabic' where \`key\`='language'; update ospos_app_config set value='ar_EG' where \`key\`='number_locale'; insert into ospos_items(name,category,item_number,description,cost_price,unit_price,reorder_level,receiving_quantity) values ('ورق تصوير A4','أدوات مكتبية','1001','رزمة 500 ورقة',200,240,5,1),('أقلام جاف زرقاء','أدوات مكتبية','1002','علبة 50 قلم',140,175,5,1)"
+          python3 shots.py ospos; docker logs ospos 2>&1 | tail -25; } > out/ospos.txt 2>&1
+      - name: Report
+        if: always()
+        run: |
+          for f in db aka ospos ospos-en; do echo "=== $f"; cat out/$f.txt; done > out/sum.txt; cd out && echo "$GITHUB_SHA" > sha; git init -q -b infra-acct3-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-acct3-report

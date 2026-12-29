@@ -1,0 +1,3 @@
+<?php chdir('/var/www/html'); require 'vendor/autoload.php'; $a=require 'bootstrap/app.php'; $a->make('Illuminate\Contracts\Console\Kernel')->bootstrap(); company(1)->makeCurrent();
+class L { use App\Traits\Plans; static function r(){ return static::getResponse('GET','plans/limits',['timeout'=>10]); } }
+$r=L::r(); echo 'status ',is_object($r)&&method_exists($r,'getStatusCode')?$r->getStatusCode().' '.substr((string)$r->getBody(),0,900):gettype($r).' '.(is_object($r)?get_class($r).' '.$r->getMessage():json_encode($r)),"\n"; echo 'apikey [',setting('apps.api_key'),"]\n"; echo json_encode((new L)->getUserLimitOfPlan()),"\n";
