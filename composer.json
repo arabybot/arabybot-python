@@ -1,0 +1,66 @@
+{
+    "name": "arabybot/laravel-whatsapp-otp",
+    "description": "Phone login for Laravel with an OTP code on WhatsApp instead of SMS: ready pages in English and Arabic, a JSON API for Flutter and mobile apps, limits against code abuse, and a fake for tests. For Egypt, Saudi Arabia and 17 more Arab countries.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["laravel", "otp", "laravel-otp", "whatsapp-otp", "phone-verification", "phone-login", "passwordless", "sms-alternative", "whatsapp", "authentication", "egypt", "saudi-arabia", "arabic"],
+    "homepage": "https://arabybot.com/integrations/laravel?lang=en",
+    "authors": [
+        {
+            "name": "ArabyBot",
+            "email": "support@arabybot.com",
+            "homepage": "https://arabybot.com/?lang=en"
+        }
+    ],
+    "support": {
+        "email": "support@arabybot.com",
+        "docs": "https://arabybot.com/integrations/laravel?lang=en",
+        "issues": "https://github.com/arabybot/laravel-whatsapp-otp/issues",
+        "source": "https://github.com/arabybot/laravel-whatsapp-otp"
+    },
+    "require": {
+        "php": "^8.2",
+        "arabybot/arabybot-php": "^1.0",
+        "arabybot/laravel-whatsapp": "^1.0",
+        "illuminate/auth": "^12.0 || ^13.0",
+        "illuminate/cache": "^12.0 || ^13.0",
+        "illuminate/database": "^12.0 || ^13.0",
+        "illuminate/http": "^12.0 || ^13.0",
+        "illuminate/routing": "^12.0 || ^13.0",
+        "illuminate/support": "^12.0 || ^13.0",
+        "illuminate/validation": "^12.0 || ^13.0"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.0",
+        "laravel/sanctum": "^4.0",
+        "orchestra/testbench": "^10.0 || ^11.0",
+        "phpunit/phpunit": "^11.5 || ^12.0"
+    },
+    "suggest": {
+        "laravel/sanctum": "For Route::whatsappLoginApi(), which answers a token to a mobile app"
+    },
+    "autoload": {
+        "psr-4": {
+            "ArabyBot\\LaravelWhatsAppOtp\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "ArabyBot\\LaravelWhatsAppOtp\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "ArabyBot\\LaravelWhatsAppOtp\\WhatsAppOtpServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "analyse": "phpstan analyse"
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
