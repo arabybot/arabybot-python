@@ -1,0 +1,228 @@
+##### ruby 3.4
+Unable to find image 'ruby:3.4' locally
+3.4: Pulling from library/ruby
+2045e1e551a2: Pulling fs layer
+b0a8c25fcc4a: Pulling fs layer
+698d49b613c7: Pulling fs layer
+dd02494ead16: Pulling fs layer
+b1f6b78086fc: Pulling fs layer
+2d1a6fb889e4: Pulling fs layer
+a822b0ac1ed4: Pulling fs layer
+6ace6ca0e579: Download complete
+2045e1e551a2: Download complete
+2d1a6fb889e4: Download complete
+7a05251f4198: Download complete
+698d49b613c7: Download complete
+a822b0ac1ed4: Download complete
+b0a8c25fcc4a: Download complete
+dd02494ead16: Download complete
+b1f6b78086fc: Download complete
+b0a8c25fcc4a: Pull complete
+698d49b613c7: Pull complete
+dd02494ead16: Pull complete
+b1f6b78086fc: Pull complete
+2d1a6fb889e4: Pull complete
+a822b0ac1ed4: Pull complete
+2045e1e551a2: Pull complete
+Digest: sha256:91a3d72825fc895c2dc4a3216a5c354e67a6989ae1d009229bb6904d25ac9bf0
+Status: Downloaded newer image for ruby:3.4
+ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +PRISM [x86_64-linux]
+  File: arabybot-1.0.0.gem
+  File: fluent-plugin-arabybot-1.0.0.gem
+  File: fastlane-plugin-arabybot-1.0.0.gem
+1 gem installed
+== client
+Finished in 0.316871446 seconds.
+-------------------------------------------------------------------------------
+12 tests, 48 assertions, 0 failures, 0 errors, 0 pendings, 0 omissions, 0 notifications
+100% passed
+-------------------------------------------------------------------------------
+37.87 tests/s, 151.48 assertions/s
+Successfully installed async-http-0.107.0
+Successfully installed fluentd-1.20.1
+1 gem installed
+== fluentd fluentd 1.20.1
+Finished in 11.625404751 seconds.
+-------------------------------------------------------------------------------
+12 tests, 35 assertions, 0 failures, 0 errors, 0 pendings, 0 omissions, 0 notifications
+100% passed
+-------------------------------------------------------------------------------
+1.03 tests/s, 3.01 assertions/s
+Successfully installed artifactory-3.0.17
+Successfully installed fastlane-2.243.0
+1 gem installed
+== fastlane >= 2.243
+| [33mtemplate[0m      | The name of an   | ARABYBOT_TEMPLA  |                  |
+|               | approved         | TE               |                  |
+|               | template         |                  |                  |
+| [33mvariables[0m     | The values of    | ARABYBOT_VARIAB  | []               |
+|               | the template,    | LES              |                  |
+|               | in order         |                  |                  |
+| [33mlanguage[0m      | The template's   | ARABYBOT_LANGUA  |                  |
+|               | language, such   | GE               |                  |
+|               | as en or ar      |                  |                  |
+| [33mfrom[0m          | The WhatsApp     | ARABYBOT_FROM    |                  |
+|               | number to send   |                  |                  |
+|               | from, when the   |                  |                  |
+|               | account has      |                  |                  |
+|               | more than one    |                  |                  |
+| [33mreference[0m     | Your own name    | ARABYBOT_REFERE  |                  |
+|               | for this         | NCE              |                  |
+|               | message. The     |                  |                  |
+|               | same one never   |                  |                  |
+|               | sends twice,     |                  |                  |
+|               | also when the    |                  |                  |
+|               | lane runs again  |                  |                  |
+| [33mfail_on_error[0m | Stop the lane    | ARABYBOT_FAIL_O  | false            |
+|               | when a message   | N_ERROR          |                  |
+|               | cannot be sent   |                  |                  |
+| [33mhost[0m          | Where ArabyBot   | ARABYBOT_HOST    | https://app.ara  |
+|               | answers. Change  |                  | bybot.com        |
+|               | it for tests     |                  |                  |
+|               | only             |                  |                  |
++---------------+------------------+------------------+------------------+
+* = default value is dependent on the user's system
+
++--------------------------------------------------------------+
+|              [32marabybot_whatsapp Output Variables[0m              |
++----------------------------+---------------------------------+
+| Key                        | Description                     |
++----------------------------+---------------------------------+
+| [33mARABYBOT_WHATSAPP_MESSAGES[0m | The id of the message for each  |
+|                            | phone                           |
++----------------------------+---------------------------------+
+Access the output values using `lane_context[SharedValues::VARIABLE_NAME]`
+
++-------------------------------------------------------------------+
+|                  [32marabybot_whatsapp Return Value[0m                   |
++-------------------------------------------------------------------+
+| A hash with the id of the message for each phone that accepted it |
++-------------------------------------------------------------------+
+
+More information can be found on https://docs.fastlane.tools/actions/arabybot_whatsapp
+
+.[09:23:26]: [32m-------------------------------[0m
+[09:23:26]: [32m--- Step: arabybot_whatsapp ---[0m
+[09:23:26]: [32m-------------------------------[0m
+.[09:23:26]: [32m-------------------------------[0m
+[09:23:26]: [32m--- Step: arabybot_whatsapp ---[0m
+[09:23:26]: [32m-------------------------------[0m
+.
+
+Finished in 0.06049 seconds (files took 0.8791 seconds to load)
+6 examples, 0 failures
+
+##### ruby 3.2
+Unable to find image 'ruby:3.2' locally
+3.2: Pulling from library/ruby
+f33970743aee: Pulling fs layer
+96dc6ce924a1: Pulling fs layer
+a7730063fcfe: Pulling fs layer
+5397da1d1537: Pulling fs layer
+01529f49ba5e: Pulling fs layer
+34fd890546f4: Pulling fs layer
+1ecbddc58afb: Pulling fs layer
+96dc6ce924a1: Download complete
+34fd890546f4: Download complete
+78b438033b99: Download complete
+f33970743aee: Download complete
+3bbcdbcf3c2b: Download complete
+01529f49ba5e: Download complete
+a7730063fcfe: Download complete
+5397da1d1537: Download complete
+1ecbddc58afb: Download complete
+a7730063fcfe: Pull complete
+f33970743aee: Pull complete
+5397da1d1537: Pull complete
+34fd890546f4: Pull complete
+1ecbddc58afb: Pull complete
+96dc6ce924a1: Pull complete
+01529f49ba5e: Pull complete
+Digest: sha256:d3bcbd845d26ae1efafcc987f641aa9ac796267b9b857e0f196a2b05070c8330
+Status: Downloaded newer image for ruby:3.2
+ruby 3.2.11 (2026-03-27 revision 5483bfc1ae) [x86_64-linux]
+  File: arabybot-1.0.0.gem
+  File: fluent-plugin-arabybot-1.0.0.gem
+  File: fastlane-plugin-arabybot-1.0.0.gem
+1 gem installed
+== client
+Finished in 0.319733169 seconds.
+-------------------------------------------------------------------------------
+12 tests, 48 assertions, 0 failures, 0 errors, 0 pendings, 0 omissions, 0 notifications
+100% passed
+-------------------------------------------------------------------------------
+37.53 tests/s, 150.13 assertions/s
+Successfully installed console-1.23.7
+Successfully installed fluentd-1.16.9
+1 gem installed
+== fluentd fluentd 1.16.9
+Finished in 11.58273062 seconds.
+-------------------------------------------------------------------------------
+12 tests, 35 assertions, 0 failures, 0 errors, 0 pendings, 0 omissions, 0 notifications
+100% passed
+-------------------------------------------------------------------------------
+1.04 tests/s, 3.02 assertions/s
+Successfully installed artifactory-3.0.17
+Successfully installed fastlane-2.242.0
+1 gem installed
+== fastlane 2.242.0
+| [33mtemplate[0m      | The name of an   | ARABYBOT_TEMPLA  |                  |
+|               | approved         | TE               |                  |
+|               | template         |                  |                  |
+| [33mvariables[0m     | The values of    | ARABYBOT_VARIAB  | []               |
+|               | the template,    | LES              |                  |
+|               | in order         |                  |                  |
+| [33mlanguage[0m      | The template's   | ARABYBOT_LANGUA  |                  |
+|               | language, such   | GE               |                  |
+|               | as en or ar      |                  |                  |
+| [33mfrom[0m          | The WhatsApp     | ARABYBOT_FROM    |                  |
+|               | number to send   |                  |                  |
+|               | from, when the   |                  |                  |
+|               | account has      |                  |                  |
+|               | more than one    |                  |                  |
+| [33mreference[0m     | Your own name    | ARABYBOT_REFERE  |                  |
+|               | for this         | NCE              |                  |
+|               | message. The     |                  |                  |
+|               | same one never   |                  |                  |
+|               | sends twice,     |                  |                  |
+|               | also when the    |                  |                  |
+|               | lane runs again  |                  |                  |
+| [33mfail_on_error[0m | Stop the lane    | ARABYBOT_FAIL_O  | false            |
+|               | when a message   | N_ERROR          |                  |
+|               | cannot be sent   |                  |                  |
+| [33mhost[0m          | Where ArabyBot   | ARABYBOT_HOST    | https://app.ara  |
+|               | answers. Change  |                  | bybot.com        |
+|               | it for tests     |                  |                  |
+|               | only             |                  |                  |
++---------------+------------------+------------------+------------------+
+* = default value is dependent on the user's system
+
++--------------------------------------------------------------+
+|              [32marabybot_whatsapp Output Variables[0m              |
++----------------------------+---------------------------------+
+| Key                        | Description                     |
++----------------------------+---------------------------------+
+| [33mARABYBOT_WHATSAPP_MESSAGES[0m | The id of the message for each  |
+|                            | phone                           |
++----------------------------+---------------------------------+
+Access the output values using `lane_context[SharedValues::VARIABLE_NAME]`
+
++-------------------------------------------------------------------+
+|                  [32marabybot_whatsapp Return Value[0m                   |
++-------------------------------------------------------------------+
+| A hash with the id of the message for each phone that accepted it |
++-------------------------------------------------------------------+
+
+More information can be found on https://docs.fastlane.tools/actions/arabybot_whatsapp
+
+.[09:24:12]: [32m-------------------------------[0m
+[09:24:12]: [32m--- Step: arabybot_whatsapp ---[0m
+[09:24:12]: [32m-------------------------------[0m
+.[09:24:12]: [32m-------------------------------[0m
+[09:24:12]: [32m--- Step: arabybot_whatsapp ---[0m
+[09:24:12]: [32m-------------------------------[0m
+.
+
+Finished in 0.03923 seconds (files took 1.19 seconds to load)
+6 examples, 0 failures
+
