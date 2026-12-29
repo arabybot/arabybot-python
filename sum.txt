@@ -1,0 +1,111 @@
+=== node v24.24.0
+
+found 0 vulnerabilities
+├── express-rate-limit@8.7.6
+└── express@5.3.0
+
+ok   a local number in Arabic digits
+ok   a wrong code
+ok   the right code in Arabic digits
+ok   signed in as the number the code went to, not the number in the request
+ok   the same code twice
+ok   the same person comes back to the same account
+ok   no token
+ok   a made-up token
+ok   asked too soon
+ok   a number too short
+ok   an empty balance is not told to the visitor
+ok   the sixth request from one address
+ok   no request id
+ok   no body
+ok   still closed
+all passed
+--- server's own log
+ArabyBot: insufficient_balance
+--- node 22
+v22.24.0
+ok   no body
+ok   still closed
+all passed
+(node:2293) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ArabyBot: insufficient_balance
+
+=== flutter
+Flutter 3.50.4 • channel stable • https://github.com/flutter/flutter.git
+Tools • Dart 3.14.4 • DevTools 2.61.0
+Your application code is in fl/lib/main.dart.
+
++ flutter_secure_storage 11.2.0
++ http 1.7.0
+Analyzing fl...                                                 
+
+   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/main.dart:3:1 • deprecated_member_use
+   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • lib/whatsapp_login.dart:4:1 • deprecated_member_use
+   info • 'package:flutter/material.dart' is deprecated and shouldn't be used. Use package:material_ui/material_ui.dart instead. This feature was deprecated after v3.47.0-0.0.pre. Try replacing the use of the deprecated member with the replacement • test/login_test.dart:4:1 • deprecated_member_use
+
+3 issues found. (ran in 4.6s)
+  sign in from Arabic digits, a wrong code, then the paste button
+════════════════════════════════════════════════════════════════════════════════════════════════════
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test (but after the test had completed):
+Expected: exactly one matching candidate
+  Actual: _TextContainingWidgetFinder:<Found 0 widgets with text containing 201001234567: []>
+   Which: means none were found but one was expected
+When the exception was thrown, this was the stack:
+#0      fail (package:matcher/src/expect/expect.dart:187:31)
+#1      _expect (package:matcher/src/expect/expect.dart:182:3)
+#2      expect (package:matcher/src/expect/expect.dart:65:3)
+#3      expect (package:flutter_test/src/widget_tester.dart:473:18)
+#4      main.<anonymous closure> (file:///home/runner/fl/test/login_test.dart:66:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Test failed. See exception logs above.
+The test description was: sign in from Arabic digits, a wrong code, then the paste button
+Test failed. See exception logs above.
+The test description was: sign in from Arabic digits, a wrong code, then the paste button
+::endgroup::
+::group::✅ Passing tests
+✅ asked too soon
+::endgroup::
+::group::❌ a new code after a minute, and another number (failed)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following assertion was thrown while running async test code:
+The finder "Found 0 widgets with text "أرسل رمزًا جديدًا": []" (used in a call to "tap()") could not
+find any matching widgets.
+When the exception was thrown, this was the stack:
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2094:7)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
+#3      tap.<anonymous closure> (file:///home/runner/fl/test/login_test.dart:17:34)
+#4      AutomatedTestWidgetsFlutterBinding.runAsync.<anonymous closure> (package:flutter_test/src/binding.dart:2416:17)
+#6      AutomatedTestWidgetsFlutterBinding.runAsync (package:flutter_test/src/binding.dart:2412:26)
+#7      WidgetTester.runAsync (package:flutter_test/src/widget_tester.dart:838:17)
+#8      tap (file:///home/runner/fl/test/login_test.dart:17:11)
+#9      main.<anonymous closure> (file:///home/runner/fl/test/login_test.dart:91:11)
+<asynchronous suspension>
+#10     testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#11     TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided 2 frames from dart:async and package:stack_trace)
+The exception was caught asynchronously.
+════════════════════════════════════════════════════════════════════════════════════════════════════
+Test failed. See exception logs above.
+The test description was: a new code after a minute, and another number
+::endgroup::
+::group::✅ Passing tests
+✅ digitsOnly refuses Arabic digits
+::endgroup::
+::error::2 tests passed, 2 failed.
+"Install CMake 3.22.1 v.3.22.1" complete.
+"Install CMake 3.22.1 v.3.22.1" finished.
+Running Gradle task 'assembleDebug'...                            183.1s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk
