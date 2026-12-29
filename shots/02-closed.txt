@@ -1,0 +1,195 @@
+- region "Notifications"
+- dialog "What's New in Companion":
+  - heading "What's New in Companion" [level=2]
+  - button "Close modal"
+  - tablist:
+    - tab "v5.1.0" [selected]
+    - tab "v5.0.0"
+    - tab "v4.3.0"
+    - tab "v4.2.0"
+    - tab "v4.1.0"
+    - tab "v4.0.0"
+    - tab "v3.5.0"
+    - tab "v3.4.0"
+  - tabpanel "v5.1.0":
+    - paragraph: Companion 5.1 builds on the new graphics system from 5.0, making buttons quicker to design and easier to reuse. It also adds page variables, a new REST API, and many smaller improvements throughout.
+    - heading "Easier button styling" [level=2]
+    - paragraph: "The button style editor has had a lot of attention in this release:"
+    - list:
+      - listitem:
+        - strong: Edit on the preview
+        - text: — select, move and resize elements by dragging them on the button preview, with snapping to the edges and centres of the button and other elements. A toolbar alongside the preview centres, fills and reorders the selected element.
+      - listitem:
+        - strong: Pinned properties
+        - text: — the properties you change most often, such as a button's text and colors, are gathered together in one place, so relabelling a lot of buttons no longer means hunting through each element.
+      - listitem:
+        - strong: Better aspect ratio previews
+        - text: — preview your design on the button shapes of the Stream Deck Studio and Stream Deck +, on any surface Companion has seen, or on any shape you enter.
+    - paragraph:
+      - img "Editing on the preview"
+    - paragraph: "There are new styling options too:"
+    - list:
+      - listitem:
+        - strong: Bold
+        - text: ","
+        - strong: italic
+        - text: ","
+        - strong: underline
+        - text: and
+        - strong: strikethrough
+        - text: text.
+      - listitem:
+        - strong: Rounded corners
+        - text: for boxes.
+      - listitem: Text now shrinks smoothly to the largest size which fits, instead of jumping between a few fixed sizes.
+      - listitem:
+        - text: Gauges gain a
+        - strong: fill width
+        - text: ", partly transparent colors, and a better automatic starting point for ranges which go below zero."
+      - listitem:
+        - strong: Value feedbacks
+        - text: can now restyle a button, using the feedback's value in an expression with
+        - code: $(this:value)
+        - text: .
+    - paragraph:
+      - text: Read more in the
+      - strong: Button styling
+      - text: section of the user guide.
+    - heading "Linked presets" [level=2]
+    - paragraph:
+      - text: Presets can now stay
+      - strong: linked
+      - text: to the module that provided them. When the module updates a preset, for example in a new version of the module, every button you placed from it updates too. You no longer need to delete and re-place your preset buttons to pick up improvements.
+    - paragraph:
+      - text: Linked buttons work just like any other button, but their setup is managed by the preset. You can still switch which connection they use, and change the values which make each button of a set different, such as which input a switcher button selects. If you want to customise one further, click
+      - strong: Edit
+      - text: to unlink it into a normal button.
+    - paragraph:
+      - text: Linked is now the default for modules which support it. Use the
+      - strong: When placed
+      - text: toggle at the top of the Presets tab to place a one-off copy instead, as in earlier versions.
+    - paragraph:
+      - img "Linked or copied presets"
+    - paragraph:
+      - text: Read more in the
+      - strong: Using presets
+      - text: section of the user guide.
+    - heading "Button references" [level=2]
+    - paragraph:
+      - text: A new
+      - strong: Button reference
+      - text: "button type mirrors another button: it looks exactly like it, and pressing it presses the other button. Use it to have the same button in several places, such as on every page, while only having one button to maintain. Create one from the button type picker, or copy a button and right-click on another to"
+      - strong: Paste as reference
+      - text: .
+    - paragraph: The location to mirror can use variables and expressions, so a reference can also switch between buttons.
+    - paragraph:
+      - img "Button reference"
+    - paragraph:
+      - text: Read more in the
+      - strong: Button references
+      - text: section of the user guide.
+    - heading "Page variables" [level=2]
+    - paragraph:
+      - text: Pages can now have their own variables, shared by every button on the page and used with
+      - code: $(page:name)
+      - text: . They make it easy to build a page of buttons which all work on the same thing, such as one camera or one presenter, and then change it in one place. There are new internal actions to set them from anywhere, including from other pages.
+    - paragraph:
+      - img "Page variables"
+    - paragraph:
+      - text: Read more in the
+      - strong: Pages
+      - text: section of the user guide.
+    - heading "Reworked button grid" [level=2]
+    - paragraph: "Arranging buttons on the grid has been reworked:"
+    - list:
+      - listitem: "A new toolbar chooses what clicking does: select, multi-select, arrange, or press buttons for real."
+      - listitem:
+        - text: Select several buttons at once by dragging a box, or with
+        - strong: Shift
+        - text: and
+        - strong: Ctrl
+        - text: /
+        - strong: Cmd
+        - text: ", then move, copy or clear them together."
+      - listitem: Right-click a button for a menu of common operations.
+      - listitem: Keyboard shortcuts for moving, selecting, copying and pasting buttons.
+      - listitem: The page actions, such as exporting or clearing a page, are now in a menu next to the page selector.
+    - paragraph:
+      - text: Note that holding
+      - strong: Shift
+      - text: to press a button has been replaced by the new
+      - strong: Press
+      - text: tool.
+    - paragraph:
+      - img "Grid toolbar"
+    - paragraph:
+      - text: Read more in the
+      - strong: Buttons
+      - text: section of the user guide.
+    - heading "Gauges on surface LEDs" [level=2]
+    - paragraph: A gauge element can now also be shown on the LEDs of a surface, such as the light rings around the dials of a Stream Deck Studio. The lights follow the colors of the gauge on screen.
+    - heading "REST API" [level=2]
+    - paragraph:
+      - text: Companion 5.1 introduces the first part of a new, versioned
+      - strong: REST API
+      - text: for configuring Companion from scripts and other software. To begin with it can manage connections, list surfaces and set their brightness. It will grow to cover more of Companion in future releases.
+    - paragraph:
+      - text: The REST API is disabled by default. Turn it on in
+      - strong: Settings > Protocols
+      - text: ", where you can also create API keys with just the permissions each script needs. While enabled, interactive documentation is available at"
+      - code: /api/v2/docs
+      - text: .
+    - paragraph:
+      - img "REST API settings"
+    - paragraph:
+      - text: Read more in the
+      - strong: REST API
+      - text: section of the user guide.
+    - heading "And more" [level=2]
+    - list:
+      - listitem:
+        - text: Button styling
+        - list:
+          - listitem: Properties which use an expression show what they currently evaluate to
+          - listitem: Composite elements provided by modules can be rotated
+      - listitem:
+        - text: Expressions
+        - list:
+          - listitem:
+            - text: New maths functions, including
+            - code: sqrt
+            - text: ","
+            - code: pow
+            - text: ","
+            - code: log
+            - text: ", trigonometry and"
+            - code: PI
+            - text: (#4388)
+          - listitem:
+            - text: New color functions, such as
+            - code: rgb
+            - text: ","
+            - code: hsl
+            - text: ","
+            - code: colorMix
+            - text: and
+            - code: colorLighten
+            - text: (#4420)
+          - listitem:
+            - code: oscillate()
+            - text: function for smooth animations (#4328)
+          - listitem:
+            - text: Trigger conditions are checked again each time the trigger fires, so
+            - code: randomInt()
+            - text: "works as expected #3297"
+      - listitem:
+        - text: Variables
+        - list:
+          - listitem:
+            - code: $(this:delta)
+            - text: gives the amount a dial was turned in rotary actions (#4387)
+          - listitem: Collapsed local variables show their current value (#4386)
+          - listitem:
+            - code: $(internal:date_monthname)
+            - text: "variable #3819"
+          - listitem: "Connection collection status variables, and connections in a disabled collection are reported 

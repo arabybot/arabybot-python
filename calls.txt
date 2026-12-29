@@ -1,0 +1,2 @@
+POST /api/v1/messages/text Bearer abk_trial_only {"to":"201001234567","reference":"companion-4c6bbe7f-be47-4a81-b4b6-29e1479c9ec8-201001234567","text":"Doors are open."}
+POST /api/v1/messages/text Bearer abk_trial_only {"to":"966501234567","reference":"companion-4c6bbe7f-be47-4a81-b4b6-29e1479c9ec8-966501234567","text":"Doors are open."}

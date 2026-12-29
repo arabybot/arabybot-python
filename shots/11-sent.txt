@@ -1,0 +1,105 @@
+- img "logo"
+- text: Bitfocus Companion
+- list:
+  - listitem:
+    - link "Connections":
+      - /url: /connections
+  - listitem:
+    - link "Buttons":
+      - /url: /buttons
+  - listitem:
+    - link "Image Library":
+      - /url: /image-library
+  - listitem:
+    - link "Surfaces":
+      - /url: /surfaces
+  - listitem:
+    - link "Triggers":
+      - /url: /triggers
+  - listitem:
+    - link "Variables":
+      - /url: /variables
+  - listitem:
+    - link "Modules":
+      - /url: /modules
+  - listitem:
+    - link "Settings":
+      - /url: /settings
+  - listitem:
+    - link "Import / Export":
+      - /url: /import-export
+  - listitem:
+    - link "Log":
+      - /url: /log
+  - listitem: Interactive Buttons
+- list:
+  - listitem: What's New
+  - listitem:
+    - link "User Guide":
+      - /url: /user-guide
+  - listitem: Support
+- text: v5.1.5
+- navigation
+- navigation
+- button "Help and support menu"
+- heading "Buttons context help" [level=4]:
+  - text: Buttons
+  - link "context help":
+    - /url: /user-guide/config/buttons/
+    - img "context help"
+- paragraph: The squares below represent each button on your Streamdeck. Click on them to set up how you want them to look, and what they should do when you press or click on them.
+- button
+- group:
+  - combobox "1 (PAGE)"
+  - button
+- button
+- button "View Scale"
+- button "Home Position"
+- button "Page actions"
+- toolbar:
+  - button "Select" [pressed]
+  - button "Multi"
+  - button "Arrange"
+  - button "Press"
+  - button "Copy"
+  - button "Move"
+  - button "Swap"
+  - button "Delete"
+  - status: Select tool
+  - button "Cancel" [disabled]
+- text: 0/1 0/2 0/3 0/4 0/5 0/6 0/7 1/4 1/5 1/6 1/7 2/5 2/6 2/7 3/0 3/1 3/2 3/3 3/4 3/5 3/6 3/7
+- tablist:
+  - tab "Pages"
+  - tab "Page Variables"
+  - tab "Presets" [selected]
+  - tab "Recorder"
+- tabpanel "Presets":
+  - heading "Presets" [level=5]
+  - group:
+    - button "Go back"
+    - button "domains" [disabled]
+  - textbox "Search":
+    - /placeholder: Search ...
+  - button "Clear search filter"
+  - strong: Drag and drop
+  - text: "the preset buttons below into your buttons-configuration. When placed:"
+  - group:
+    - button "Linked"
+    - button "Copy"
+  - button "Days left" [expanded]
+  - heading "All together" [level=5]
+  - paragraph: Orange when the end is 30 days away, red when something is wrong. Press to look now.
+  - button "What ends first"
+  - heading "Domains" [level=5]
+  - 'button "arabyhost.com: the domain"'
+  - 'button "arabybot.com: the domain"'
+  - 'button "example.com: the domain"'
+  - 'button "nic.de: the domain"'
+  - heading "Certificates" [level=5]
+  - 'button "arabyhost.com: the certificate"'
+  - 'button "arabybot.com: the certificate"'
+  - 'button "example.com: the certificate"'
+  - 'button "nic.de: the certificate"'
+- separator
+- region "Notifications"
+- status: Draggable item preset:eInotuPxoSLyVi5PEmAqO:nic_de_domain:base was dropped over droppable target gridbtn:1:4:2

@@ -1,0 +1,27 @@
+- region "Notifications"
+- dialog "logo Welcome to Companion":
+  - heading "logo Welcome to Companion" [level=2]:
+    - img "logo"
+    - text: Welcome to Companion
+  - button "Close modal"
+  - list:
+    - listitem:
+      - button "Surfaces": 1 Surfaces
+    - listitem:
+      - button "Button Grid": 2 Button Grid
+    - listitem:
+      - button "Buttons": 3 Buttons
+    - listitem:
+      - button "Services": 4 Services
+    - listitem:
+      - button "Usage Stats": 5 Usage Stats
+    - listitem:
+      - button "Password": 6 Password
+    - listitem:
+      - button "Timezone": 7 Timezone
+    - listitem:
+      - button "Review": 8 Review
+  - heading "Welcome to Companion" [level=4]
+  - paragraph: Let's get you set up. We'll walk through a few settings worth reviewing before you start - use the steps above to navigate.
+  - button "Previous" [disabled]
+  - button "Next"

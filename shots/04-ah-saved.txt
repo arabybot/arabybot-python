@@ -1,0 +1,85 @@
+- img "logo"
+- text: Bitfocus Companion
+- list:
+  - listitem:
+    - link "Connections":
+      - /url: /connections
+  - listitem:
+    - link "Buttons":
+      - /url: /buttons
+  - listitem:
+    - link "Image Library":
+      - /url: /image-library
+  - listitem:
+    - link "Surfaces":
+      - /url: /surfaces
+  - listitem:
+    - link "Triggers":
+      - /url: /triggers
+  - listitem:
+    - link "Variables":
+      - /url: /variables
+  - listitem:
+    - link "Modules":
+      - /url: /modules
+  - listitem:
+    - link "Settings":
+      - /url: /settings
+  - listitem:
+    - link "Import / Export":
+      - /url: /import-export
+  - listitem:
+    - link "Log":
+      - /url: /log
+  - listitem: Interactive Buttons
+- list:
+  - listitem: What's New
+  - listitem:
+    - link "User Guide":
+      - /url: /user-guide
+  - listitem: Support
+- text: v5.1.5
+- navigation
+- navigation
+- button "Help and support menu"
+- heading "Connections context help" [level=4]:
+  - text: Connections
+  - link "context help":
+    - /url: /user-guide/config/connections
+    - img "context help"
+- paragraph: When you want to control devices or software with Companion, you need to add a connection to let Companion know how to communicate with whatever you want to control.
+- group:
+  - button "Create Collection"
+- text: Connection
+- group:
+  - button "Disabled"
+  - button "OK"
+  - button "Warning"
+  - button "Error"
+- button
+- text: domains ArabyHost Domain Expiry Dev
+- switch [checked]
+- button "Click for additional options."
+- 'heading "Edit Connection: ArabyHost Domain Expiry" [level=4]'
+- button "context help":
+  - img "context help"
+- button "Close"
+- text: Label
+- textbox "Label": domains
+- text: Enabled
+- switch "Enabled" [checked]
+- text: Module Version Dev
+- button "Change module version"
+- text: Update Policy
+- combobox "Update Policy": Stable
+- separator
+- text: Domains, one on each line (up to 50)
+- textbox "Domains, one on each line (up to 50)": arabyhost.com arabybot.com example.com nic.de
+- text: Also look at the certificate of the website
+- switch "Also look at the certificate of the website" [checked]
+- button "Save" [disabled]
+- button "Done"
+- button "Delete"
+- separator
+- region "Notifications"
+- status

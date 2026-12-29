@@ -1,0 +1,65 @@
+1
+Unable to find image 'ghcr.io/bitfocus/companion/companion:latest' locally
+latest: Pulling from bitfocus/companion/companion
+95e67d9a68c4: Pulling fs layer
+55e12d9a71b8: Pulling fs layer
+f4410dcb181d: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+7c0f133b4799: Pulling fs layer
+9a37a250e9c6: Pulling fs layer
+31f3012cec5d: Pulling fs layer
+69fba915405b: Pulling fs layer
+acc0c70d1c9c: Pulling fs layer
+4f4fb700ef54: Already exists
+7c0f133b4799: Download complete
+f4410dcb181d: Download complete
+9a37a250e9c6: Download complete
+69fba915405b: Download complete
+acc0c70d1c9c: Download complete
+1e222789c863: Download complete
+44136fa355b3: Already exists
+55e12d9a71b8: Download complete
+95e67d9a68c4: Download complete
+31f3012cec5d: Download complete
+95e67d9a68c4: Pull complete
+acc0c70d1c9c: Pull complete
+55e12d9a71b8: Pull complete
+4f4fb700ef54: Pull complete
+7c0f133b4799: Pull complete
+f4410dcb181d: Pull complete
+9a37a250e9c6: Pull complete
+69fba915405b: Pull complete
+31f3012cec5d: Pull complete
+Digest: sha256:849a867322967ff061e97f08e22b56e883525f47e16caeb644e9d0031a91771f
+Status: Downloaded newer image for ghcr.io/bitfocus/companion/companion:latest
+dd9971357653d40626c79bd040e94860cad7314475eb73d28c03140295d4e438
+IMAGE                                               ID             DISK USAGE   CONTENT SIZE   EXTRA
+ghcr.io/bitfocus/companion/companion:latest         849a86732296       1.12GB          319MB   U    
+ghcr.io/dependabot/dependabot-updater-core:latest   0bbe542de11c       1.26GB          335MB        
+ghcr.io/github/gh-aw-firewall/agent:latest          c308ffd19ffe       1.56GB          394MB        
+ghcr.io/github/gh-aw-firewall/api-proxy:latest      e42eb1a59baa        535MB          129MB        
+ghcr.io/github/gh-aw-firewall/squid:latest          51d54d366103       77.5MB         22.5MB        
+ghcr.io/github/gh-aw-mcpg:latest                    a8e95addd6ee        271MB         81.6MB        
+ghcr.io/github/github-mcp-server:latest             f8ee4dedc7d5         73MB         17.9MB        
+next_name 200 arabybot.com
+next_what 200 certificate
+next_days 200 46
+arabyhost_com_days 200 331
+arabyhost_com_ends 200 2027-11-25
+arabyhost_com_state 200 ok
+arabyhost_com_certificate_days 200 56
+arabybot_com_ends 200 2027-12-07
+nic_de_state 200 no public date
+nic_de_certificate_days 200 76
+example_com_ends 200 2027-08-13
+press 200 ok
+last_result 200 sending
+last_result 200 sent
+sent 200 2
+failed 200 0
+last_time 200 06:05:27
+last_error 200 
+press template without a name 200 ok
+last_result 200 failed
+failed 200 1
+last_error 200 The template name is empty

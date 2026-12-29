@@ -1,0 +1,84 @@
+Installing dependencies for all local dev modules...
+Installing dependencies for module arabybot-whatsapp
+➤ YN0000: · Yarn 4.18.1
+➤ YN0000: ┌ Resolution step
+➤ YN0000: └ Completed
+➤ YN0000: ┌ Fetch step
+➤ YN0000: └ Completed
+➤ YN0000: ┌ Link step
+➤ YN0000: └ Completed
+➤ YN0000: · Done in 0s 47ms
+Installing dependencies for module arabyhost-domain-expiry
+➤ YN0000: · Yarn 4.18.1
+➤ YN0000: ┌ Resolution step
+➤ YN0000: └ Completed
+➤ YN0000: ┌ Fetch step
+➤ YN0000: └ Completed
+➤ YN0000: ┌ Link step
+➤ YN0000: └ Completed
+➤ YN0000: · Done in 0s 35ms
+Created /companion/config.yaml with 16 option(s).
+/companion/config.yaml is valid.
+2026-12-29T06:03:47.521Z info [38;5;199;1mMain[0m Application starting 
+2026-12-29T06:03:47.524Z info [38;5;197;1mRegistry[0m Build 5.1.5+10077-stable-16804076de 
+2026-12-29T06:03:47.524Z info [38;5;197;1mRegistry[0m configuration directory: /companion/v5.1 
+2026-12-29T06:03:47.548Z info [38;5;45;1mLog/Controller[0m Sentry error reporting configured 
+2026-12-29T06:03:47.628Z info [38;5;112;1mGraphics/Controller[0m Render worker created 
+2026-12-29T06:03:47.631Z info [38;5;112;1mGraphics/Controller[0m Render worker created 
+2026-12-29T06:03:47.633Z info [38;5;112;1mGraphics/Controller[0m Loading fonts 
+2026-12-29T06:03:47.635Z info [38;5;112;1mGraphics/Controller[0m Fonts loaded 
+2026-12-29T06:03:47.642Z warn [38;5;80;1mSurface/Controller[0m USB is not available on this machine, USB surfaces and hotplug are disabled 
+2026-12-29T06:03:47.729Z info [38;5;62;1mService/RestApi[0m REST API mounted at /api/v2/ (resources versioned independently) 
+2026-12-29T06:03:47.742Z info [38;5;77;1mService/BonjourDiscovery[0m Listening for Bonjour messages 
+2026-12-29T06:03:47.744Z info [38;5;167;1mService/MdnsAdvertise[0m Advertising Companion satellite ports via mDNS 
+2026-12-29T06:03:47.781Z info [38;5;205;1mData/UsageStatistics[0m Starting usage statistics cycle 
+2026-12-29T06:03:47.846Z info [38;5;45;1mInstance/Modules[0m Looking for extra modules in: /app/module-local-dev 
+2026-12-29T06:03:47.849Z info [38;5;45;1mInstance/Modules[0m Found 2 extra modules 
+2026-12-29T06:03:47.850Z info [38;5;45;1mInstance/Modules[0m Connection: arabybot-whatsapp: ArabyBot WhatsApp (Dev & Packaged) 
+2026-12-29T06:03:47.850Z info [38;5;45;1mInstance/Modules[0m Connection: arabyhost-domain-expiry: ArabyHost Domain Expiry (Dev & Packaged) 
+2026-12-29T06:03:47.850Z info [38;5;45;1mInstance/Modules[0m Surface: Builtin: elgato-stream-deck@builtin: Elgato Stream Deck 
+2026-12-29T06:03:47.850Z info [38;5;45;1mInstance/Modules[0m Surface: Builtin: xkeys@builtin: XKeys 
+2026-12-29T06:03:47.851Z info [38;5;220;1mInstance/Controller[0m Adding surface module elgato-stream-deck 
+2026-12-29T06:03:47.853Z info [38;5;202;1mInstance/ProcessManager[0m Starting instance: elgato-stream-deck 
+2026-12-29T06:03:47.854Z info [38;5;220;1mInstance/Controller[0m Adding surface module xkeys 
+2026-12-29T06:03:47.855Z info [38;5;202;1mInstance/ProcessManager[0m Starting instance: xkeys 
+2026-12-29T06:03:47.884Z info [38;5;98;1mData/UserConfig[0m set 'https_self_cn' to: "::" 
+Started
+2026-12-29T06:03:47.902Z info [38;5;148;1mInstance/Child/elgato-stream-deck[0m Process started process 104 
+2026-12-29T06:03:47.909Z info [38;5;129;1mInstance/Child/xkeys[0m Process started process 105 
+2026-12-29T06:03:48.149Z info [38;5;43;1mSurface/Wrapper/xdB5dUWmWEsaPcL2WhzGA/PluginWrapper[0m Initializing for outbound connections 
+2026-12-29T06:03:48.149Z info [38;5;43;1mSurface/Wrapper/xdB5dUWmWEsaPcL2WhzGA/PluginWrapper[0m Initializing plugin 
+2026-12-29T06:03:48.164Z info [38;5;39;1mSurface/Wrapper/xdB5dUWmWEsaPcL2WhzGA/Entrypoint[0m Module-host accepted registration 
+2026-12-29T06:03:48.164Z info [38;5;39;1mSurface/Wrapper/xdB5dUWmWEsaPcL2WhzGA/Entrypoint[0m Module initialized successfully 
+2026-12-29T06:03:48.166Z info [38;5;20;1mSurface/Wrapper/vDw_eqvBvSZm2A2lgSNFB/Entrypoint[0m Module-host accepted registration 
+2026-12-29T06:03:48.166Z info [38;5;162;1mSurface/Wrapper/vDw_eqvBvSZm2A2lgSNFB/PluginWrapper[0m Initializing plugin 
+2026-12-29T06:03:48.166Z info [38;5;43;1mSurface/Wrapper/xdB5dUWmWEsaPcL2WhzGA/PluginWrapper[0m Setting up 0 remote connections: 
+2026-12-29T06:03:48.167Z info [38;5;20;1mSurface/Wrapper/vDw_eqvBvSZm2A2lgSNFB/Entrypoint[0m Module initialized successfully 
+2026-12-29T06:03:48.168Z info [38;5;68;1mSurface/Wrapper/xdB5dUWmWEsaPcL2WhzGA/RemoteService[0m Starting connections:  
+2026-12-29T06:03:49.886Z info [38;5;220;1mUI/Server[0m new url: http://127.0.0.1:8000/ 
+2026-12-29T06:04:21.614Z info [38;5;98;1mData/UserConfig[0m set 'setup_wizard' to: 50 
+2026-12-29T06:04:31.297Z info [38;5;220;1mInstance/Controller[0m Adding connection arabyhost-domain-expiry ArabyHost: Domain Expiry 
+2026-12-29T06:04:31.298Z info [38;5;202;1mInstance/ProcessManager[0m Starting instance: domains 
+2026-12-29T06:04:31.299Z info [38;5;220;1mInstance/Controller[0m Created connection "domains" (eInotuPxoSLyVi5PEmAqO) 
+2026-12-29T06:04:31.313Z info [38;5;220;1mInstance/Child/domains[0m Process started process 181 
+2026-12-29T06:04:31.478Z info [38;5;81;1mInstance/Connection/domains/Entrypoint[0m Module-host accepted registration 
+2026-12-29T06:04:31.486Z info [38;5;81;1mInstance/Connection/domains/Entrypoint[0m Found module entrypoint, with 0 upgrade scripts 
+2026-12-29T06:04:31.501Z info [38;5;81;1mInstance/Connection/domains/Entrypoint[0m Module initialized successfully 
+2026-12-29T06:04:34.343Z info [38;5;220;1mInstance/Controller[0m Updating config for  
+2026-12-29T06:04:55.344Z info [38;5;220;1mInstance/Controller[0m Adding connection arabybot-whatsapp ArabyBot: WhatsApp 
+2026-12-29T06:04:55.345Z info [38;5;202;1mInstance/ProcessManager[0m Starting instance: whatsapp 
+2026-12-29T06:04:55.345Z info [38;5;220;1mInstance/Controller[0m Created connection "whatsapp" (e431dlZXP-tglkUHv_EyI) 
+2026-12-29T06:04:55.357Z info [38;5;113;1mInstance/Child/whatsapp[0m Process started process 215 
+2026-12-29T06:04:55.498Z info [38;5;184;1mInstance/Connection/whatsapp/Entrypoint[0m Module-host accepted registration 
+2026-12-29T06:04:55.504Z info [38;5;184;1mInstance/Connection/whatsapp/Entrypoint[0m Found module entrypoint, with 0 upgrade scripts 
+2026-12-29T06:04:55.515Z info [38;5;184;1mInstance/Connection/whatsapp/Entrypoint[0m Module initialized successfully 
+2026-12-29T06:04:58.407Z info [38;5;220;1mInstance/Controller[0m Updating config for  
+2026-12-29T06:05:02.035Z info [38;5;112;1mGraphics/Controller[0m Render worker created 
+2026-12-29T06:05:16.753Z info [38;5;112;1mGraphics/Controller[0m Render worker created 
+2026-12-29T06:05:25.552Z info [38;5;62;1mService/HttpApi[0m Got HTTP control press 1/1/1 - bank:J3P59ejzKzksGaVhrVYwZ 
+2026-12-29T06:05:25.573Z info [38;5;62;1mService/HttpApi[0m Auto releasing HTTP control press 1/1/1 - bank:J3P59ejzKzksGaVhrVYwZ 
+2026-12-29T06:05:26.318Z info [38;5;205;1mInstance/Connection/whatsapp[0m Sent to 2010...67 
+2026-12-29T06:05:27.022Z info [38;5;205;1mInstance/Connection/whatsapp[0m Sent to 9665...67 
+2026-12-29T06:05:39.696Z info [38;5;62;1mService/HttpApi[0m Got HTTP control press 1/1/2 - bank:LZUbvnMIyNZsJMVujrYN9 
+2026-12-29T06:05:39.698Z error [38;5;205;1mInstance/Connection/whatsapp[0m Not sent: The template name is empty 
+2026-12-29T06:05:39.717Z info [38;5;62;1mService/HttpApi[0m Auto releasing HTTP control press 1/1/2 - bank:LZUbvnMIyNZsJMVujrYN9 

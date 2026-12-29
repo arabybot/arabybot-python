@@ -1,0 +1,345 @@
+- img "logo"
+- text: Bitfocus Companion
+- list:
+  - listitem:
+    - link "Connections":
+      - /url: /connections
+  - listitem:
+    - link "Buttons":
+      - /url: /buttons
+  - listitem:
+    - link "Image Library":
+      - /url: /image-library
+  - listitem:
+    - link "Surfaces":
+      - /url: /surfaces
+  - listitem:
+    - link "Triggers":
+      - /url: /triggers
+  - listitem:
+    - link "Variables":
+      - /url: /variables
+  - listitem:
+    - link "Modules":
+      - /url: /modules
+  - listitem:
+    - link "Settings":
+      - /url: /settings
+  - listitem:
+    - link "Import / Export":
+      - /url: /import-export
+  - listitem:
+    - link "Log":
+      - /url: /log
+  - listitem: Interactive Buttons
+- list:
+  - listitem: What's New
+  - listitem:
+    - link "User Guide":
+      - /url: /user-guide
+  - listitem: Support
+- text: v5.1.5
+- navigation
+- navigation
+- button "Help and support menu"
+- heading "Connections context help" [level=4]:
+  - text: Connections
+  - link "context help":
+    - /url: /user-guide/config/connections
+    - img "context help"
+- paragraph: When you want to control devices or software with Companion, you need to add a connection to let Companion know how to communicate with whatever you want to control.
+- group:
+  - button "Create Collection"
+- text: Connection
+- group:
+  - button "Disabled"
+  - button "OK"
+  - button "Warning"
+  - button "Error"
+- text: You haven't set up any connections yet. Try adding something from the list to the right.
+- heading "Add New Connection" [level=4]
+- link "context help":
+  - /url: /user-guide/config/connections#adding-a-connection
+  - img "context help"
+- paragraph:
+  - strong: Companion supports over 947 different devices
+  - text: ", and the list grows every day."
+- text: Can't find your device?
+- link "Check our guidance for getting device support":
+  - /url: /user-guide/config/modules
+- text: . To import an offline module, go to the
+- link "Modules page":
+  - /url: /modules
+- text: .
+- group:
+  - button "Installed Only"
+  - button "All Available" [disabled]
+- button "Refresh modules list"
+- text: "Last updated: a few seconds ago"
+- textbox "Search":
+  - /placeholder: Search ...
+- button "Clear search filter"
+- button "Add"
+- text: "1stPass: 1stPass"
+- link:
+  - /url: /modules/connection/1stpass-1stpass
+- button "Add"
+- text: "7thSense Design: Delta Media Server"
+- link:
+  - /url: /modules/connection/7thsensedesign-delta
+- button "Add"
+- text: "[Project-Name-Here]: opencountdown"
+- link:
+  - /url: /modules/connection/pnh-opencountdown
+- button "Add"
+- text: "[Project-Name-Here]: Soundr"
+- link:
+  - /url: /modules/connection/pnh-soundr
+- button "Add"
+- text: Ableton Live (OSC)
+- link:
+  - /url: /modules/connection/ableton-osc
+- button "Add"
+- text: "Adam Tow: MixEffect"
+- link:
+  - /url: /modules/connection/tow-mixeffect
+- button "Add"
+- text: "Adder: AIM"
+- link:
+  - /url: /modules/connection/adder-infinity-aim
+- button "Add"
+- text: "Adder: ALIF"
+- link:
+  - /url: /modules/connection/adder-infinity-alif
+- button "Add"
+- text: "Adder: AVM"
+- link:
+  - /url: /modules/connection/adder-avm
+- button "Add"
+- text: "Adder: CCS-PRO4; CCS-PRO8"
+- link:
+  - /url: /modules/connection/adder-ccs-pro
+- button "Add"
+- text: "Adder: Infinity 1000R Series; Infinity 2020R Series"
+- link:
+  - /url: /modules/connection/adder-infinity100xseries
+- button "Add"
+- text: "Adder: XDIP"
+- link:
+  - /url: /modules/connection/adder-xdip
+- button "Add"
+- text: "adlerluiz: YouTube Music Desktop"
+- link:
+  - /url: /modules/connection/adlerluiz-ytmdesktop
+- button "Add"
+- text: Advatek PixLite Mk3
+- link:
+  - /url: /modules/connection/advatek-pixlite-mk3
+- button "Add"
+- text: AES70
+- link:
+  - /url: /modules/connection/generic-aes70
+- button "Add"
+- text: AETA Audio Codecs
+- link:
+  - /url: /modules/connection/aetaaudio-codecs
+- button "Add"
+- text: "AGF: Characterworks"
+- link:
+  - /url: /modules/connection/agf-characterworks
+- button "Add"
+- text: "AI Media: AV 610; HD 1492; HD 492"
+- link:
+  - /url: /modules/connection/aimedia-encoder-captions
+- button "Add"
+- text: "AI Media: iCap Portal"
+- link:
+  - /url: /modules/connection/aimedia-icap
+- button "Add"
+- text: "AI Media: Lexi Live"
+- link:
+  - /url: /modules/connection/aimedia-lexilive
+- button "Add"
+- text: "AIMP: AIMP"
+- link:
+  - /url: /modules/connection/aimp-audioplayer
+- button "Add"
+- text: "Airtable: Airtable"
+- link:
+  - /url: /modules/connection/airtable-api
+- button "Add"
+- text: AJA Dante 12GAM
+- link:
+  - /url: /modules/connection/aja-dante-12gam
+- button "Add"
+- text: "AJA: FS2; FS4; FS-HDR"
+- link:
+  - /url: /modules/connection/aja-fs
+- button "Add"
+- text: "AJA: HELO"
+- link:
+  - /url: /modules/connection/aja-helo
+- button "Add"
+- text: "AJA: Ki Pro; Ki Pro Ultra"
+- link:
+  - /url: /modules/connection/aja-kipro
+- button "Add"
+- text: "AJA: Kumo"
+- link:
+  - /url: /modules/connection/aja-kumo
+- button "Add"
+- text: Allen & Heath DT168
+- link:
+  - /url: /modules/connection/allenheath-dt168
+- button "Add"
+- text: "Allen & Heath: AHM"
+- link:
+  - /url: /modules/connection/allenheath-ahm
+- button "Add"
+- text: "Allen & Heath: Avantis"
+- link:
+  - /url: /modules/connection/allenheath-avantis
+- button "Add"
+- text: "Allen & Heath: CQ-12T; CQ-18T; CQ-20B"
+- link:
+  - /url: /modules/connection/allenheath-cq
+- button "Add"
+- text: "Allen & Heath: dLive"
+- link:
+  - /url: /modules/connection/allenheath-dlive
+- button "Add"
+- text: "Allen & Heath: dLive; ilive"
+- link:
+  - /url: /modules/connection/allenheath-dlive-ilive
+- button "Add"
+- text: "Allen & Heath: QU16; QU24; QU32; QUSB; QUPAC"
+- link:
+  - /url: /modules/connection/allenheath-qu
+- button "Add"
+- text: "Allen & Heath: SQ5; SQ6; SQ7"
+- link:
+  - /url: /modules/connection/allenheath-sq
+- button "Add"
+- text: ALLNET PoE RGBW Lamp / MSR
+- link:
+  - /url: /modules/connection/allnet-msr
+- button "Add"
+- text: "Alto Professional: TMD16"
+- link:
+  - /url: /modules/connection/alto-tmd16
+- button "Add"
+- text: "Analog Way: Aquilon"
+- link:
+  - /url: /modules/connection/analogway-livepremier
+- button "Add"
+- text: "Analog Way: AWJ Protocol Device; LivePremier; Alta 4K; Midra 4K"
+- link:
+  - /url: /modules/connection/analogway-awj
+- button "Add"
+- text: "Analog Way: CorePlay Solo"
+- link:
+  - /url: /modules/connection/analogway-coreplay
+- button "Add"
+- text: "Analog Way: LiveCore series"
+- link:
+  - /url: /modules/connection/analogway-livecore
+- button "Add"
+- text: "Analog Way: Midra; Eikos2; Saphyr; Pulse2; SmartMatriX2; QuickMatriX; QuickVu; Saphyr - H; Pulse2 - H; SmartMatriX2 - H"
+- link:
+  - /url: /modules/connection/analogway-midra
+- button "Add"
+- text: "Analog Way: Picturall Media Server"
+- link:
+  - /url: /modules/connection/analogway-picturall
+- button "Add"
+- text: "Analog Way: PLS 300"
+- link:
+  - /url: /modules/connection/analogway-pls300
+- button "Add"
+- text: "Analog Way: Vertige"
+- link:
+  - /url: /modules/connection/analogway-vertige
+- button "Add"
+- text: "Analog Way: VIO 4K"
+- link:
+  - /url: /modules/connection/analogway-vio
+- button "Add"
+- text: "Anomes: Millumin 2; Millumin 3; Millumin 4"
+- link:
+  - /url: /modules/connection/anomes-millumin
+- button "Add"
+- text: "APC: Rack PDU"
+- link:
+  - /url: /modules/connection/apc-rackpdu
+- button "Add"
+- text: "APC: UPS"
+- link:
+  - /url: /modules/connection/apc-ups
+- button "Add"
+- text: Apple TV
+- link:
+  - /url: /modules/connection/apple-tv
+- button "Add"
+- text: "Aputure: Amaran Lights"
+- link:
+  - /url: /modules/connection/amaran-desktop
+- button "Add"
+- text: ArabyBot WhatsApp
+- link:
+  - /url: /modules/connection/arabybot-whatsapp
+- button "Add"
+- text: ArabyHost Domain Expiry
+- link:
+  - /url: /modules/connection/arabyhost-domain-expiry
+- button "Add"
+- text: "ArKaos: MediaMaster Remote Player"
+- link:
+  - /url: /modules/connection/arkaos-mediamaster
+- button "Add"
+- text: "Arkona Technologies: BLADE//runner AT1130"
+- link:
+  - /url: /modules/connection/arkona-bladerunner
+- button "Add"
+- text: "Arri: Alexa; Amira"
+- link:
+  - /url: /modules/connection/arri-tally
+- button "Add"
+- text: astrastudio OnAirScreen
+- link:
+  - /url: /modules/connection/astrastudio-onairscreen
+- button "Add"
+- text: "ATEN: Matrix"
+- link:
+  - /url: /modules/connection/aten-matrix
+- button "Add"
+- text: Athom Homey
+- link:
+  - /url: /modules/connection/athom-homey
+- button "Add"
+- text: "AtlasIED: Atmosphere"
+- link:
+  - /url: /modules/connection/atlasied-atmosphere
+- button "Add"
+- text: "Atlona: AT-UHD-CLSO-840"
+- link:
+  - /url: /modules/connection/atlona-clso
+- button "Add"
+- text: "Atlona: Omega Matrix Switchers"
+- link:
+  - /url: /modules/connection/atlona-omega
+- button "Add"
+- text: "Attend2IT: Speakertimer.co.uk"
+- link:
+  - /url: /modules/connection/attend2it-speakertimer
+- button "Add"
+- text: "Audac: MTX48/88"
+- link:
+  - /url: /modules/connection/audac-mtx
+- button "Add"
+- text: "Audinate: Dante"
+- link:
+  - /url: /modules/connection/audinate-dante-ddm
+- button "Add"
+- text: "Audio Technica: AT-UC50; AT-UCIR"
+- link:
+  - /url: /modu

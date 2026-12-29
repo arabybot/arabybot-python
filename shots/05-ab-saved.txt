@@ -1,0 +1,94 @@
+- img "logo"
+- text: Bitfocus Companion
+- list:
+  - listitem:
+    - link "Connections":
+      - /url: /connections
+  - listitem:
+    - link "Buttons":
+      - /url: /buttons
+  - listitem:
+    - link "Image Library":
+      - /url: /image-library
+  - listitem:
+    - link "Surfaces":
+      - /url: /surfaces
+  - listitem:
+    - link "Triggers":
+      - /url: /triggers
+  - listitem:
+    - link "Variables":
+      - /url: /variables
+  - listitem:
+    - link "Modules":
+      - /url: /modules
+  - listitem:
+    - link "Settings":
+      - /url: /settings
+  - listitem:
+    - link "Import / Export":
+      - /url: /import-export
+  - listitem:
+    - link "Log":
+      - /url: /log
+  - listitem: Interactive Buttons
+- list:
+  - listitem: What's New
+  - listitem:
+    - link "User Guide":
+      - /url: /user-guide
+  - listitem: Support
+- text: v5.1.5
+- navigation
+- navigation
+- button "Help and support menu"
+- heading "Connections context help" [level=4]:
+  - text: Connections
+  - link "context help":
+    - /url: /user-guide/config/connections
+    - img "context help"
+- paragraph: When you want to control devices or software with Companion, you need to add a connection to let Companion know how to communicate with whatever you want to control.
+- group:
+  - button "Create Collection"
+- text: Connection
+- group:
+  - button "Disabled"
+  - button "OK"
+  - button "Warning"
+  - button "Error"
+- button
+- text: domains ArabyHost Domain Expiry Dev
+- switch [checked]
+- button "Click for additional options."
+- button
+- text: whatsapp ArabyBot WhatsApp Dev
+- switch [checked]
+- button "Click for additional options."
+- 'heading "Edit Connection: ArabyBot WhatsApp" [level=4]'
+- button "context help":
+  - img "context help"
+- button "Close"
+- text: Label
+- textbox "Label": whatsapp
+- text: Enabled
+- switch "Enabled" [checked]
+- text: Module Version Dev
+- button "Change module version"
+- text: Update Policy
+- combobox "Update Policy": Stable
+- separator
+- text: What you need
+- paragraph: A WhatsApp Business number connected to ArabyBot, and a send key. In ArabyBot open Developer tools and create a send key. The help page has the steps.
+- text: Send key (starts with abk_)
+- textbox "Send key (starts with abk_)": abk_trial_only
+- button "Show secret value"
+- text: Usual recipients
+- textbox "Usual recipients": +20 100 123 4567, +966 50 123 4567
+- text: Send from (only if you have several numbers)
+- textbox "Send from (only if you have several numbers)"
+- button "Save" [disabled]
+- button "Done"
+- button "Delete"
+- separator
+- region "Notifications"
+- status
