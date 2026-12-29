@@ -1,10 +1,11 @@
 import re
+from datetime import datetime
 
-from odoo import _, api, fields, models
-from odoo.tools import format_date
+import babel
+import babel.dates
+
+from odoo import _, fields, models
 from odoo.tools.misc import formatLang
-
-from odoo.addons.phone_validation.tools import phone_validation
 
 ARABIC_DIGITS = str.maketrans('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹', '01234567890123456789')
 
@@ -54,7 +55,16 @@ class ArabyBotMixin(models.AbstractModel):
         return '%s %s' % (formatLang(self.with_context(lang=lang).env, amount, digits=currency.decimal_places), currency.name)
 
     def _arabybot_day(self, day, lang):
-        return format_date(self.env, day, lang_code=lang, date_format='d MMMM yyyy') if day else ''
+        if not day:
+            return ''
+        if isinstance(day, datetime):
+            day = fields.Datetime.context_timestamp(self.with_context(tz=self.company_id.sudo().arabybot_tz), day).date()
+        try:
+            locale = babel.Locale.parse(lang)
+        except (ValueError, babel.UnknownLocaleError):
+            locale = babel.Locale('en')
+        # Not Odoo's own format_date: it writes the month in another language when this one is not installed.
+        return babel.dates.format_date(day, 'd MMMM yyyy', locale=locale)
 
     def _arabybot_value(self, value, lang):
         """The values every document has. Each document adds its own."""

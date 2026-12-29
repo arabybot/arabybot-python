@@ -9,11 +9,12 @@
                 <field name="res_id" invisible="1"/>
                 <field name="company_id" invisible="1"/>
                 <div class="alert alert-warning" role="alert" invisible="not warning"><field name="warning"/></div>
+                <div class="alert alert-info" role="alert" invisible="not before"><field name="before"/></div>
                 <group>
                     <group>
                         <field name="template_id" required="1" options="{'no_create': True, 'no_open': True}"/>
                         <field name="lang" required="1"/>
-                        <field name="phone" required="1"/>
+                        <field name="phone" required="1" class="o_force_ltr"/>
                         <field name="file" invisible="not file"/>
                     </group>
                     <group>

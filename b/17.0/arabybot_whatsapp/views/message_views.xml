@@ -12,7 +12,7 @@
                 <field name="event"/>
                 <field name="document"/>
                 <field name="partner_id"/>
-                <field name="phone" optional="show"/>
+                <field name="phone" class="o_force_ltr" optional="show"/>
                 <field name="note" optional="show"/>
                 <field name="company_id" groups="base.group_multi_company" optional="hide"/>
                 <field name="state" widget="badge" decoration-success="state == 'sent'" decoration-danger="state == 'failed'" decoration-warning="state == 'unknown'" decoration-info="state == 'waiting'"/>
@@ -38,7 +38,7 @@
                         <group>
                             <field name="event"/>
                             <field name="partner_id"/>
-                            <field name="phone"/>
+                            <field name="phone" class="o_force_ltr"/>
                             <field name="template_id"/>
                             <field name="lang"/>
                         </group>
@@ -52,7 +52,7 @@
                             <field name="company_id" groups="base.group_multi_company"/>
                         </group>
                     </group>
-                    <field name="body" nolabel="1"/>
+                    <field name="shown" nolabel="1"/>
                 </sheet>
             </form>
         </field>

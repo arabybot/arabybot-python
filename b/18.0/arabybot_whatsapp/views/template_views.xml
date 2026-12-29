@@ -30,7 +30,7 @@
                         <field name="file"/>
                         <field name="waiting"/>
                     </group>
-                    <field name="body" nolabel="1"/>
+                    <field name="shown" nolabel="1"/>
                 </sheet>
             </form>
         </field>
