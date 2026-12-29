@@ -1,0 +1,12 @@
+import { chromium } from 'playwright'; import http from 'http'; import fs from 'fs'; import path from 'path';
+const D=process.cwd(); http.createServer((q,r)=>{ const f=path.join(D,decodeURIComponent(q.url.split('?')[0])); fs.readFile(f,(e,b)=>{ r.writeHead(e?404:200,{'content-type':f.endsWith('.html')?'text/html':f.endsWith('js')?'text/javascript':f.endsWith('.png')?'image/png':'text/plain'}); r.end(b||''); }); }).listen(8099);
+const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']});
+for (const mode of ['pad','cards']) { const p=await b.newPage({viewport:{width:900,height:360},deviceScaleFactor:mode==='pad'?2:1}); p.on('pageerror',e=>console.log(mode,'ERR',e.message));
+  await p.goto('http://127.0.0.1:8099/index.html'); await p.addScriptTag({url:'/node_modules/phaser/dist/phaser.min.js'}); console.log(mode,await p.evaluate(()=>Phaser.VERSION));
+  const r=await p.evaluate((mode)=>new Promise(done=>{ new Phaser.Game({type:Phaser.WEBGL,width:900,height:360,backgroundColor:'#2b1766',scene:{ preload(){ this.load.bitmapFont('title','title.png','title-xml.fnt'); }, create(){ const T='المستوى 12: لا تتوقف!', out={};
+    if (mode==='pad') { const S={fontFamily:'sans-serif',fontSize:60,color:'#fff',backgroundColor:'#7a4bd0'};
+      const a=this.add.text(880,10,'ابدأ إلى حجج',{...S,rtl:true}); const c=this.add.text(880,120,'ابدأ إلى حجج',{...S,rtl:true,padding:{y:14}}); const d=this.add.text(880,240,'ابدأ إلى حجج',{...S,rtl:true,testString:'|MÉqأجإي'}); const e=this.add.text(20,10,'Score 1,250 نقطة',{...S,fontSize:36}); const f=this.add.text(420,70,'Score 1,250 نقطة',{...S,fontSize:36,rtl:true});
+      const g=this.add.text(20,150,'سطر أول\nوسطر ثانٍ أطول',{...S,fontSize:36,rtl:true}).setOrigin(0,0); for (const [k,o] of Object.entries({a,c,d,e,f,g})) out[k]=[o.originX,Math.round(o.x),Math.round(o.getBounds().left),Math.round(o.getBounds().right),Math.round(o.height)]; }
+    else { this.add.bitmapText(20,20,'title',T); this.add.bitmapText(880,140,'title',arabicLine(T)).setOrigin(1,0); const w=this.add.bitmapText(880,240,'title',arabicLine('اجمع عشر نجوم ثم افتح الباب الكبير')).setOrigin(1,0).setMaxWidth(420); out.w=[Math.round(w.width),w.height]; }
+    setTimeout(()=>done(out),900); } }}); }),mode); console.log(mode,JSON.stringify(r)); await p.screenshot({path:'../out/'+mode+'.png'}); await p.close(); }
+await b.close(); process.exit(0);
