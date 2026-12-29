@@ -1,0 +1,75 @@
+PHP 8.5.14 (cli) (built: Dec 19 2026 02:24:26) (NTS)
+pdf stock invoice-ar sponge result=1 121105 bytes 0.13s 
+pdf stock invoice-ar octopus result=1 125943 bytes 0.11s 
+pdf stock invoice-en sponge result=1 120899 bytes 0.09s 
+pdf stock invoice-en octopus result=1 125820 bytes 0.1s 
+pdf stock invoice-long sponge result=1 125532 bytes 0.24s 
+pdf stock invoice-long octopus result=1 133603 bytes 0.27s 
+pdf stock invoice-fr sponge result=1 12789 bytes 0.03s 
+pdf stock invoice-fr octopus result=1 15952 bytes 0.04s 
+pdf stock proposal-ar cyan result=1 122478 bytes 0.1s 
+pdf stock proposal-ar azur result=1 122239 bytes 0.09s 
+pdf stock order-ar eratosthene result=1 121686 bytes 0.09s 
+pdf stock order-ar einstein result=1 121452 bytes 0.09s 
+module on {"nbmodules":1,"errors":[],"nbperms":0}
+model arabic invoice
+model arabic_order order
+model arabic_proposal propal
+pdf hook invoice-ar sponge result=1 121219 bytes 0.09s 
+pdf hook invoice-ar octopus result=1 126062 bytes 0.1s 
+pdf ours invoice-ar arabic result=1 123689 bytes 0.1s 
+pdf hook invoice-en sponge result=1 121014 bytes 0.09s 
+pdf hook invoice-en octopus result=1 125940 bytes 0.1s 
+pdf ours invoice-en arabic result=1 123600 bytes 0.1s 
+pdf hook invoice-long sponge result=1 128541 bytes 0.25s 
+pdf hook invoice-long octopus result=1 137340 bytes 0.28s 
+pdf ours invoice-long arabic result=1 131021 bytes 0.26s 
+pdf hook invoice-fr sponge result=1 12901 bytes 0.03s 
+pdf hook invoice-fr octopus result=1 16087 bytes 0.03s 
+pdf ours invoice-fr arabic result=1 12901 bytes 0.03s 
+pdf hook proposal-ar cyan result=1 122586 bytes 0.09s 
+pdf hook proposal-ar azur result=1 122338 bytes 0.09s 
+pdf ours proposal-ar arabic_proposal result=1 124116 bytes 0.1s 
+pdf hook order-ar eratosthene result=1 121799 bytes 0.09s 
+pdf hook order-ar einstein result=1 121552 bytes 0.09s 
+pdf ours order-ar arabic_order result=1 123636 bytes 0.09s 
+payment 1 
+pdf ours invoice-paid arabic result=1 123984 bytes 0.1s 
+after off sponge
+models left 0
+done
+
+== French must be the same as the stock
+same
+== pages
+hook-invoice-ar-octopus.pdf Pages:           3
+hook-invoice-ar-sponge.pdf Pages:           1
+hook-invoice-en-octopus.pdf Pages:           3
+hook-invoice-en-sponge.pdf Pages:           1
+hook-invoice-fr-octopus.pdf Pages:           3
+hook-invoice-fr-sponge.pdf Pages:           1
+hook-invoice-long-octopus.pdf Pages:           7
+hook-invoice-long-sponge.pdf Pages:           4
+hook-order-ar-einstein.pdf Pages:           1
+hook-order-ar-eratosthene.pdf Pages:           1
+hook-proposal-ar-azur.pdf Pages:           1
+hook-proposal-ar-cyan.pdf Pages:           1
+ours-invoice-ar-arabic.pdf Pages:           1
+ours-invoice-en-arabic.pdf Pages:           1
+ours-invoice-fr-arabic.pdf Pages:           1
+ours-invoice-long-arabic.pdf Pages:           4
+ours-invoice-paid-arabic.pdf Pages:           1
+ours-order-ar-arabic_order.pdf Pages:           1
+ours-proposal-ar-arabic_proposal.pdf Pages:           1
+stock-invoice-ar-octopus.pdf Pages:           3
+stock-invoice-ar-sponge.pdf Pages:           1
+stock-invoice-en-octopus.pdf Pages:           3
+stock-invoice-en-sponge.pdf Pages:           1
+stock-invoice-fr-octopus.pdf Pages:           3
+stock-invoice-fr-sponge.pdf Pages:           1
+stock-invoice-long-octopus.pdf Pages:           5
+stock-invoice-long-sponge.pdf Pages:           2
+stock-order-ar-einstein.pdf Pages:           1
+stock-order-ar-eratosthene.pdf Pages:           1
+stock-proposal-ar-azur.pdf Pages:           1
+stock-proposal-ar-cyan.pdf Pages:           1

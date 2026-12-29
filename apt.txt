@@ -1,0 +1,55 @@
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Solving dependencies...
+The following additional packages will be installed:
+  libgpgmepp7 libpoppler156 poppler-data
+Suggested packages:
+  ghostscript fonts-japanese-mincho | fonts-ipafont-mincho
+  fonts-japanese-gothic | fonts-ipafont-gothic fonts-arphic-ukai
+  fonts-arphic-uming fonts-nanum
+The following NEW packages will be installed:
+  libgpgmepp7 libpoppler156 poppler-data poppler-utils
+0 upgraded, 4 newly installed, 0 to remove and 16 not upgraded.
+Need to get 3607 kB of archives.
+After this operation, 18.8 MB of additional disk space will be used.
+Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+Get:2 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 poppler-data all 0.4.12-1build1 [2000 kB]
+Get:3 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libgpgmepp7 amd64 2.0.0-2 [132 kB]
+Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libpoppler156 amd64 26.01.0-2ubuntu0.3 [1243 kB]
+Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 poppler-utils amd64 26.01.0-2ubuntu0.3 [231 kB]
+Fetched 3607 kB in 0s (12.3 MB/s)
+Selecting previously unselected package poppler-data.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 214874 files and directories currently installed.)
+Preparing to unpack .../poppler-data_0.4.12-1build1_all.deb ...
+Unpacking poppler-data (0.4.12-1build1) ...
+Selecting previously unselected package libgpgmepp7:amd64.
+Preparing to unpack .../libgpgmepp7_2.0.0-2_amd64v3.deb ...
+Unpacking libgpgmepp7:amd64 (2.0.0-2) ...
+Selecting previously unselected package libpoppler156:amd64.
+Preparing to unpack .../libpoppler156_26.01.0-2ubuntu0.3_amd64v3.deb ...
+Unpacking libpoppler156:amd64 (26.01.0-2ubuntu0.3) ...
+Selecting previously unselected package poppler-utils.
+Preparing to unpack .../poppler-utils_26.01.0-2ubuntu0.3_amd64v3.deb ...
+Unpacking poppler-utils (26.01.0-2ubuntu0.3) ...
+Setting up libgpgmepp7:amd64 (2.0.0-2) ...
+Setting up poppler-data (0.4.12-1build1) ...
+Setting up libpoppler156:amd64 (26.01.0-2ubuntu0.3) ...
+Setting up poppler-utils (26.01.0-2ubuntu0.3) ...
+Processing triggers for libc-bin (2.43-2ubuntu2.8) ...
+Processing triggers for man-db (2.13.1-1build1) ...
+Not building database; man-db/auto-update is not 'true'.
+Processing triggers for fontconfig (2.17.1-3ubuntu1) ...
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
