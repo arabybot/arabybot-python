@@ -1,0 +1,23 @@
+name: Elm
+on:
+  push:
+    branches: [infra-elm5]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with: { node-version: 24 }
+      - run: |
+          mkdir -p out; ( npm install --global elm@0.19.3-0 elm-test@0.19.3-0 elm-doc-preview && pip install idna ) > out/npm.txt 2>&1
+          for d in ab ah; do ( cd $d; echo "== $d"; elm-test 2>&1 | tail -9; elm make --docs=docs.json | tail -3; cd compare; elm make Main.elm --output=elm.js | tail -3; node compare.js; echo "exit $?" ); done > out/run.txt 2>&1; true
+      - name: Report
+        if: always()
+        run: |
+          cp out/run.txt out/sum.txt; cd out && echo "$GITHUB_SHA" > sha; git init -q -b infra-elm5-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-elm5-report
