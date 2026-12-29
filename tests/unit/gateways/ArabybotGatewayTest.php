@@ -181,12 +181,18 @@ class ArabybotGatewayTest extends WP_UnitTestCase
 
     public function testOneWrongNumberDoesNotStopTheOthers()
     {
+        global $sms;
+        $active = $sms;
+
         $gateway         = $this->makeGateway();
         $gateway->to     = ['+20 100 000 0000', '12', '966501234567'];
+        // The plugin keeps only the first number unless the active gateway sends in bulk.
+        $sms             = $gateway;
         $accepted        = $this->responses[0];
         $this->responses = [$accepted, $this->response($this->error('BAD_PHONE', 'The number is not valid.'), 422), $accepted];
 
         $result = $gateway->SendSMS();
+        $sms    = $active;
 
         $this->assertCount(2, $result);
         $this->assertCount(3, $this->requests);
