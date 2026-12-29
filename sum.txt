@@ -1,0 +1,56 @@
+[32mStarting Appwrite installation...[0m
+Running "docker compose up -d --remove-orphans --renew-anon-volumes"
+[32mAppwrite installed successfully[0m
+[1m[32mtask.install[0m[2m · [0m[31m90.6s[0m[2m · [0m[2mcc9858f1[0m
+
+  [36mlevel[0m [37minfo[0m
+
+[2m────────────────────────────────────────────────────────────[0m
+7:_APP_OPTIONS_FORCE_HTTPS="disabled"
+8:_APP_OPTIONS_FUNCTIONS_FORCE_HTTPS="disabled"
+21:_APP_DOMAIN="localhost"
+22:_APP_CUSTOM_DOMAIN_DENY_LIST="example.com,test.com,app.example.com"
+23:_APP_DOMAIN_FUNCTIONS="functions.localhost"
+24:_APP_DOMAIN_FUNCTIONS_FALLBACK=
+25:_APP_DOMAIN_SITES="sites.localhost"
+26:_APP_DOMAIN_TARGET="localhost"
+27:_APP_DOMAIN_TARGET_CNAME="localhost"
+28:_APP_DOMAIN_TARGET_AAAA="::1"
+29:_APP_DOMAIN_TARGET_A="127.0.0.1"
+30:_APP_DOMAIN_TARGET_CAA=
+163:_APP_FUNCTIONS_RUNTIMES="node-16.0,node-22,php-8.0,python-3.9,ruby-3.0"
+164:_APP_EXECUTOR_SECRET=x
+165:_APP_EXECUTOR_HOST="http://exc1/v1"
+166:_APP_EXECUTOR_CONNECTION_STORAGE="local://localhost"
+172:_APP_EXECUTOR_RUNTIME_NETWORK="appwrite_runtimes"
+180:_APP_FUNCTIONS_RUNTIMES_NETWORK="runtimes"
+260:_APP_EXECUTOR_IMAGES="openruntimes/node:v5-16.0,openruntimes/node:v5-22,openruntimes/php:v5-8.0,openruntimes/python:v5-3.9,openruntimes/ruby:v5-3.0,openruntimes/static:v5-1,openruntimes/flutter:v5-3.29"
+20
+found 0 vulnerabilities
+├── appwrite@30.1.0
+└── node-appwrite@33.1.0
+
+appwrite 2.8.2
+project otp
+key true
+ok   the function was built | ready [31m[[0mopen-runtimes[31m][97m Build packaging finished. [0m
+[90m[11:26:21] [31m[[0mopen-runtimes[31m][97m Build cache saved. (2658304 bytes) [0m
+[90m[11:26:21] [31m[[0mopen-runtimes[31m][32m Build finished. [0m
+[90m[11:26:22] [90m[[0mappwrite[90m][32m Deployment finished. [0m
+
+ok   a new person signs in | {"http":200,"status":201,"phone":"+966501234567","verified":true,"provider":"token"}
+ok   the phone is marked verified
+ok   the same person comes back to the same account, Arabic digits
+ok   a wrong code is refused | {"error":"wrong_code","http":401}
+ok   a used code is refused
+ok   an invented request is refused
+ok   a passed limit is reported | {"error":"cooldown","http":400}
+ok   a bad number is reported | {"error":"invalid_phone","http":400}
+ok   an empty request signs nobody in | {"error":"wrong_code","http":401}
+ok   somebody who signed up by SMS before gets the old account | old-sms-user
+ok   two people, two accounts | 2
+ok   account.createSession of the library accepts it | token
+  second use: Invalid token passed in the request.
+ok   the sign-in token works once
+all passed
+exit 0
