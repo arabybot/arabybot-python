@@ -1,0 +1,194 @@
+/* typedoc-plugin-arabic: right-to-left layout for TypeDoc's default theme. */
+
+/* Code is always written from left to right, whatever the text around it is. */
+code,
+pre,
+.tsd-signature,
+.tsd-signature-type {
+    direction: ltr;
+    unicode-bidi: isolate;
+}
+pre,
+.tsd-signature {
+    text-align: left;
+}
+.tsd-typography a[class*="tsd-kind-"],
+.tsd-kind-parameter,
+.tsd-kind-type-parameter {
+    unicode-bidi: isolate;
+}
+
+/* A block of text with its own direction, on a page of the other direction. */
+.tsd-typography [dir] {
+    text-align: start;
+}
+.tsd-typography ul[dir],
+.tsd-typography ol[dir] {
+    padding-left: 0;
+    padding-right: 0;
+    padding-inline-start: 20px;
+}
+.tsd-typography ol[dir] {
+    padding-inline-start: 40px;
+}
+blockquote[dir] {
+    padding: 0;
+    padding-inline-start: 1em;
+    border-left: 0;
+    border-right: 0;
+    border-inline-start: 4px solid gray;
+}
+[dir="rtl"] {
+    line-height: 1.7;
+}
+
+/* The whole page, when "lang" is Arabic. */
+html[dir="rtl"] {
+    line-height: normal;
+}
+html[dir="rtl"] body {
+    font-family: "Segoe UI", "Noto Sans Arabic", "Geeza Pro", Tahoma, Arial, sans-serif;
+}
+html[dir="rtl"] .tsd-typography {
+    line-height: 1.7;
+}
+html[dir="rtl"] a.external[target="_blank"] {
+    background-position: top 3px left;
+    padding-right: 0;
+    padding-left: 13px;
+}
+html[dir="rtl"] blockquote:not([dir]) {
+    padding: 0 1em 0 0;
+    border-left: 0;
+    border-right: 4px solid gray;
+}
+html[dir="rtl"] .tsd-typography ul:not([dir]) {
+    padding: 0 20px 0 0;
+}
+html[dir="rtl"] .tsd-alert {
+    border-left: 0;
+    border-right: 0.25em solid var(--alert-color);
+}
+html[dir="rtl"] .tsd-alert-title span {
+    margin-left: 0;
+    margin-right: 4px;
+}
+html[dir="rtl"] dl.tsd-comment-tag-group dt {
+    margin-right: 0;
+    margin-left: 0.5em;
+}
+html[dir="rtl"] code.tsd-tag {
+    direction: rtl;
+    margin-right: 0;
+    margin-left: 0.25em;
+}
+html[dir="rtl"] h1 code.tsd-tag:first-of-type {
+    margin-right: 0.25em;
+}
+html[dir="rtl"] .tsd-filter-input svg,
+html[dir="rtl"] .tsd-kind-icon {
+    margin-right: 0;
+    margin-left: 0.5rem;
+}
+html[dir="rtl"] .tsd-signature > .tsd-kind-icon {
+    margin-left: 0;
+    margin-right: 0.8rem;
+}
+html[dir="rtl"] .tsd-theme-toggle .settings-label {
+    margin: 0.75rem 0 0 0.75rem;
+}
+html[dir="rtl"] .tsd-full-hierarchy ul {
+    padding-left: 0;
+    padding-right: 1.5rem;
+}
+html[dir="rtl"] .tsd-full-hierarchy svg[data-dropdown="false"],
+html[dir="rtl"] .tsd-accordion:not([open]) > .tsd-accordion-summary > svg:first-child {
+    transform: rotate(90deg);
+}
+html[dir="rtl"] .tsd-nested-navigation {
+    margin-left: 0;
+    margin-right: 3rem;
+}
+html[dir="rtl"] .tsd-nested-navigation > li > details,
+html[dir="rtl"] .tsd-small-nested-navigation > li > details {
+    margin-left: 0;
+    margin-right: -1.5rem;
+}
+html[dir="rtl"] .tsd-small-nested-navigation {
+    margin-left: 0;
+    margin-right: 1.5rem;
+}
+html[dir="rtl"] .tsd-page-navigation-section > summary > svg {
+    margin-right: 0;
+    margin-left: 0.25rem;
+}
+html[dir="rtl"] .tsd-page-navigation-section > div {
+    margin-left: 0;
+    margin-right: 30px;
+}
+html[dir="rtl"] .tsd-page-navigation ul {
+    padding-left: 0;
+    padding-right: 1.75rem;
+}
+html[dir="rtl"] ul.tsd-parameter-list,
+html[dir="rtl"] ul.tsd-type-parameter-list {
+    padding-left: 0;
+    padding-right: 20px;
+}
+html[dir="rtl"] ul.tsd-parameter-list > li.tsd-parameter-signature,
+html[dir="rtl"] ul.tsd-type-parameter-list > li.tsd-parameter-signature {
+    margin-left: 0;
+    margin-right: -20px;
+}
+html[dir="rtl"] .tsd-toolbar-contents > .title {
+    margin-right: 0;
+    margin-left: auto;
+}
+html[dir="rtl"] #tsd-toolbar-links {
+    margin-right: 0;
+    margin-left: 1rem;
+}
+html[dir="rtl"] .tsd-anchor-icon {
+    margin-left: 0;
+    margin-right: 0.5rem;
+}
+
+@media (max-width: 769px) {
+    html[dir="rtl"] .col-sidebar {
+        left: 0 !important;
+        right: auto !important;
+        transform: translate(-100%, 0);
+    }
+    html[dir="rtl"].has-menu .col-sidebar {
+        transform: translate(0, 0);
+    }
+    html[dir="rtl"].to-has-menu .col-sidebar {
+        animation-name: tsd-arabic-in;
+    }
+    html[dir="rtl"].from-has-menu .col-sidebar {
+        animation-name: tsd-arabic-out;
+    }
+}
+@media (min-width: 1200px) {
+    html[dir="rtl"] .page-menu {
+        padding-left: 0;
+        padding-right: 1rem;
+    }
+}
+@keyframes tsd-arabic-in {
+    from {
+        transform: translate(-100%, 0);
+    }
+    to {
+        transform: translate(0, 0);
+    }
+}
+@keyframes tsd-arabic-out {
+    from {
+        transform: translate(0, 0);
+        visibility: visible;
+    }
+    to {
+        transform: translate(-100%, 0);
+    }
+}
