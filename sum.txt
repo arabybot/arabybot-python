@@ -1,0 +1,41 @@
+=== Camunda 8.8 07:36:04
+ Container connectors Created 
+ Container elasticsearch Starting 
+ Container elasticsearch Started 
+ Container elasticsearch Healthy 
+ Container orchestration Starting 
+ Container orchestration Started 
+ Container orchestration Healthy 
+ Container connectors Starting 
+ Container connectors Started 
+ Container elasticsearch Healthy 
+ Container orchestration Healthy 
+ Container connectors Healthy 
+docker.io/library/node:24-alpine
+93525dd5f4cf
+mock node:24-alpine Up Less than a second
+connectors camunda/connectors-bundle:8.8.33 Up 13 seconds (healthy)
+orchestration camunda/camunda:8.8.51 Up 29 seconds (healthy)
+elasticsearch docker.elastic.co/elasticsearch/elasticsearch:8.17.10 Up 50 seconds (healthy)
+ok   a template goes out with its variables, language and reference
+ok   a recipient that is a number, not a text, is sent as text
+ok   the same reference is not sent twice
+ok   header, buttons and the sending number
+ok   a text message
+ok   the status of a message
+ok   no answer from WhatsApp takes its own path, with the ID, and is not repeated
+ok   BAD_PHONE takes the "not sent" path at once
+ok   OPTED_OUT takes the "not sent" path at once
+ok   a busy moment is retried until it works
+ok   a template that is not approved stops at once and does not retry
+ok   the example process ends when the message was delivered
+ok   the example process waits and reads the status when WhatsApp did not answer
+13 passed, 0 failed
+done 07:37:40
+[{"method":"POST","url":"/api/v1/messages/template","body":{"reference":"3dff73e9-1","template":"order_confirmed","variables":["Sara","1042"],"language":"en","to":"966500000001"}},{"method":"POST","url":"/api/v1/messages/template","body":{"reference":"3dff73e9-1b","template":"order_confirmed","variables":["Sara","7"],"language":"en","to":"966500000001"}},{"method":"POST","url":"/api/v1/messages/template","body":{"reference":"3dff73e9-1","template":"order_confirmed","variables":["Sara","1042"],"language":"en","to":"966500000001"}},{"method":"POST","url":"/api/v1/messages/template","body":{"reference":"3dff73e9-2","template":"order_confirmed","variables":["Sara","1042"],"buttons":["1042"],"hea
+{"items":[{"processDefinitionId":"test-template","errorType":"JOB_NO_RETRIES","errorMessage":"TEMPLATE_NOT_APPROVED: The template is in review. | Error variables: {error=TEMPLATE_NOT_APPROVED: The template is in review.}","elementId":"Send","creationTime":"2026-12-29T07:37:26.937Z","state":"ACTIVE","tenantId":"<default>","incidentKey":"2251799813685704","processDefinitionKey":"2251799813685376","processInstanceKey":"2251799813685681","elementInstanceKey":"2251799813685688","jobKey":"2251799813685701"}],"page":{"totalItems":1,"hasMoreTotalItems":false,"startCursor":"WzIyNTE3OTk4MTM2ODU3MDRd","endCursor":"WzIyNTE3OTk4MTM2ODU3MDRd"}}
+      2 WARN 1 --- [           main] i.c.client.spring.bean.SpringMethodInfo  : Parameter names of method execute could not be discovered. Please set compiler flag -parameters if you rely on parameter names (e.g. for variable names to fetch from Zeebe)
+      1 WARN 1 --- [pool-2-thread-8] i.c.c.r.o.s.ProcessDefinitionModelCache  : Attempt 1/4 to fetch BPMN XML failed: io.camunda.client.api.command.ProblemException
+      1 WARN 1 --- [-worker-ELG-1-1] i.c.client.impl.CamundaCallCredentials   : The request's security level does not guarantee that the credentials will be confidential.
+      1 WARN 1 --- [           main] s.p.CamundaClientPropertiesPostProcessor : No 'camunda.client.auth.method' detected, will be set to 'none'
+      1 ERROR 1 --- [pool-2-thread-7] i.c.c.r.o.job.SpringConnectorJobHandler  : Exception while completing job: JobForLog[key=2251799813685669, customHeaders={elementTemplateId=com.arabybot.connectors.whatsapp.v1, elementTemplateVersion=1, errorExpression==if response.whatsapp.errorCode = "UNCERTAIN" or response.body.error_code = "UNCERTAIN" then
