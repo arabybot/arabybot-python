@@ -1,0 +1,10 @@
+mysql  Ver 8.4.13-0ubuntu0.26.04.1 for Linux on x86_64 ((Ubuntu))
+== PHP 7.4.33 (cli) (built: Dec 15 2026 22:37:24) ( NTS )
+all 22 checks pass
+[29-Dec-2026 12:21:18 UTC] ArabyBot: insufficient_balance
+== PHP 8.2.37 (cli) (built: Dec 15 2026 21:43:17) (NTS)
+all 22 checks pass
+[29-Dec-2026 12:21:22 UTC] ArabyBot: insufficient_balance
+== PHP 8.5.14 (cli) (built: Dec 15 2026 23:09:38) (NTS)
+all 22 checks pass
+[29-Dec-2026 12:21:27 UTC] ArabyBot: insufficient_balance
