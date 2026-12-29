@@ -1,0 +1,4 @@
+.github/
+test/fonts/
+test/goldens/
+doc/*.json
