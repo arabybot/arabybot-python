@@ -1,0 +1,16 @@
+{
+  "name": "typedoc-plugin-htaccess",
+  "version": "1.0.0",
+  "description": "Publish TypeDoc pages on Apache or LiteSpeed hosting: writes the .htaccess on every build, with caching, compression, redirects for pages that moved and a page for wrong addresses. Made by [ArabyHost](https://arabyhost.com/en/).",
+  "keywords": ["typedoc-plugin", "typedoc", "htaccess", "apache", "litespeed", "cpanel", "redirects", "cache", "404", "documentation"],
+  "homepage": "https://arabyhost.com/en/tools/htaccess-checker/",
+  "bugs": { "email": "support@arabyhost.com" },
+  "author": "ArabyHost <support@arabyhost.com> (https://arabyhost.com/en/)",
+  "license": "MIT",
+  "type": "module",
+  "exports": "./index.js",
+  "files": ["index.js", "rules.js"],
+  "scripts": { "test": "node --test test/rules.test.js" },
+  "peerDependencies": { "typedoc": "0.28.x" },
+  "engines": { "node": ">=20" }
+}

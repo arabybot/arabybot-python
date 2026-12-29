@@ -1,0 +1,1 @@
+{"entryPoints":["index.ts"],"tsconfig":"tsconfig.json","name":"Shop & Co","plugin":["typedoc-plugin-htaccess"],"hostedBaseUrl":"http://localhost/docs/","cacheBust":true,"htaccessOwn":"../own.txt","htaccessRedirects":{"functions/oldFind.html":"functions/findOrder.html","my page.html":"index.html#md","classes/a$b.html":"https://example.org/x"}}
