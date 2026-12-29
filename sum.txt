@@ -1,0 +1,129 @@
+++ dirname t.sh
++ cd .
++ R0=/home/runner/work/arabybot-python/arabybot-python
++ python3 --version
+Python 3.14.4
++ for v in 7.4 8.1
++ python3 -m venv /tmp/v7.4
++ . /tmp/v7.4/bin/activate
+++ deactivate nondestructive
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
+++ '[' -n '' ']'
+++ unset VIRTUAL_ENV
+++ unset VIRTUAL_ENV_PROMPT
+++ '[' '!' nondestructive = nondestructive ']'
+++ case "$(uname)" in
++++ uname
+++ export VIRTUAL_ENV=/tmp/v7.4
+++ VIRTUAL_ENV=/tmp/v7.4
+++ _OLD_VIRTUAL_PATH=/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ PATH=/tmp/v7.4/bin:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ export PATH
+++ VIRTUAL_ENV_PROMPT=v7.4
+++ export VIRTUAL_ENV_PROMPT
+++ '[' -n '' ']'
+++ '[' -z '' ']'
+++ _OLD_VIRTUAL_PS1=
+++ PS1='(v7.4) '
+++ export PS1
+++ hash -r
++ pip -q install wagtail~=7.4.0 django-arabic-search
++ tail -2
++ pip list
++ grep -iE '^(wagtail|django|django-arabic-search) '
+Django                   6.1.4
+django-arabic-search     1.0.1
+wagtail                  7.4.5
++ mkdir -p /tmp/s7.4
++ cd /tmp/s7.4
++ wagtail start site .
+'site' conflicts with the name of an existing Python module and cannot be used as a project name. Please try another name.
++ cp /home/runner/work/arabybot-python/arabybot-python/models.py home/models.py
+cp: cannot create regular file 'home/models.py': No such file or directory
++ cp /home/runner/work/arabybot-python/arabybot-python/tests.py home/tests.py
+cp: cannot create regular file 'home/tests.py': No such file or directory
++ python manage.py makemigrations home
++ tail -3
+python: can't open file '/tmp/s7.4/manage.py': [Errno 2] No such file or directory
++ python manage.py test home
++ tail -25
+python: can't open file '/tmp/s7.4/manage.py': [Errno 2] No such file or directory
++ cd /
++ deactivate
++ '[' -n /snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin ']'
++ PATH=/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ export PATH
++ unset _OLD_VIRTUAL_PATH
++ '[' -n '' ']'
++ hash -r
++ '[' -n '' ']'
++ unset VIRTUAL_ENV
++ unset VIRTUAL_ENV_PROMPT
++ '[' '!' '' = nondestructive ']'
++ unset -f deactivate
++ for v in 7.4 8.1
++ python3 -m venv /tmp/v8.1
++ . /tmp/v8.1/bin/activate
+++ deactivate nondestructive
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
+++ '[' -n '' ']'
+++ unset VIRTUAL_ENV
+++ unset VIRTUAL_ENV_PROMPT
+++ '[' '!' nondestructive = nondestructive ']'
+++ case "$(uname)" in
++++ uname
+++ export VIRTUAL_ENV=/tmp/v8.1
+++ VIRTUAL_ENV=/tmp/v8.1
+++ _OLD_VIRTUAL_PATH=/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ PATH=/tmp/v8.1/bin:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ export PATH
+++ VIRTUAL_ENV_PROMPT=v8.1
+++ export VIRTUAL_ENV_PROMPT
+++ '[' -n '' ']'
+++ '[' -z '' ']'
+++ _OLD_VIRTUAL_PS1='(v7.4) '
+++ PS1='(v8.1) (v7.4) '
+++ export PS1
+++ hash -r
++ pip -q install wagtail~=8.1.0 django-arabic-search
++ tail -2
++ pip list
++ grep -iE '^(wagtail|django|django-arabic-search) '
+Django                   6.1.4
+django-arabic-search     1.0.1
+wagtail                  8.1.1
++ mkdir -p /tmp/s8.1
++ cd /tmp/s8.1
++ wagtail start site .
+'site' conflicts with the name of an existing Python module and cannot be used as a project name. Please try another name.
++ cp /home/runner/work/arabybot-python/arabybot-python/models.py home/models.py
+cp: cannot create regular file 'home/models.py': No such file or directory
++ cp /home/runner/work/arabybot-python/arabybot-python/tests.py home/tests.py
+cp: cannot create regular file 'home/tests.py': No such file or directory
++ python manage.py makemigrations home
++ tail -3
+python: can't open file '/tmp/s8.1/manage.py': [Errno 2] No such file or directory
++ python manage.py test home
++ tail -25
+python: can't open file '/tmp/s8.1/manage.py': [Errno 2] No such file or directory
++ cd /
++ deactivate
++ '[' -n /snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin ']'
++ PATH=/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
++ export PATH
++ unset _OLD_VIRTUAL_PATH
++ '[' -n '' ']'
++ hash -r
++ '[' -n '(v7.4) ' ']'
++ PS1='(v7.4) '
++ export PS1
++ unset _OLD_VIRTUAL_PS1
++ unset VIRTUAL_ENV
++ unset VIRTUAL_ENV_PROMPT
++ '[' '!' '' = nondestructive ']'
++ unset -f deactivate
++ true
