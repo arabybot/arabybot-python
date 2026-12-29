@@ -1,0 +1,10 @@
+# Arabic documents
+ModuleArabicDocsName = Arabic documents
+ArabicDocsDescription = Right-to-left invoices, orders and proposals, with the total in Arabic words
+ArabicDocsDescriptionLong = Three document templates for companies that write in Arabic: invoice, customer order and proposal, drawn from right to left, with the total written in Arabic words. Arabic item names keep their word order in every other template too.
+ArabicDocsTemplate = Arabic, right to left, total in words
+ArabicDocsSetup = Arabic documents
+ArabicDocsSetupHelp = A document in Arabic is drawn from right to left. A document in any other language comes out exactly as the stock template draws it.
+ArabicDocsDefault = Use the Arabic template by default for
+ArabicDocsWords = Write the total in Arabic words
+ArabicDocsNoCurrency = %s has no Arabic wording yet: the total is printed in figures only.
