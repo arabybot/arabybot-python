@@ -1,0 +1,336 @@
+=== db
+=== aka
+Unable to find image 'akaunting/akaunting:3.3.3' locally
+3.3.3: Pulling from akaunting/akaunting
+d358ffc0447f: Pulling fs layer
+37fb86c2a767: Pulling fs layer
+55717ea62d05: Pulling fs layer
+056a652ef66c: Pulling fs layer
+c2df53f4c168: Pulling fs layer
+63d9600416fc: Pulling fs layer
+7eee9dfd24a7: Pulling fs layer
+8d78208d397c: Pulling fs layer
+6edd1405aec4: Pulling fs layer
+158904e0d3fc: Pulling fs layer
+63c4ad33bcd3: Pulling fs layer
+c59ddaf7351f: Pulling fs layer
+1f4340b3e423: Pulling fs layer
+76f6862a7165: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+5f7765a2ccd9: Pulling fs layer
+9305e45d6aa7: Pulling fs layer
+f51748d48a28: Pulling fs layer
+a147b36bc291: Pulling fs layer
+9dcff67cec52: Pulling fs layer
+e1af7931d349: Pulling fs layer
+4f4fb700ef54: Already exists
+e1af7931d349: Download complete
+158904e0d3fc: Download complete
+c59ddaf7351f: Download complete
+1f4340b3e423: Download complete
+8d78208d397c: Download complete
+5f7765a2ccd9: Download complete
+a147b36bc291: Download complete
+056a652ef66c: Download complete
+63d9600416fc: Download complete
+63c4ad33bcd3: Download complete
+76f6862a7165: Download complete
+f51748d48a28: Download complete
+d358ffc0447f: Download complete
+c2df53f4c168: Download complete
+9305e45d6aa7: Download complete
+7eee9dfd24a7: Download complete
+44136fa355b3: Already exists
+37fb86c2a767: Download complete
+ce8fd94f70ba: Download complete
+9dcff67cec52: Download complete
+6edd1405aec4: Download complete
+55717ea62d05: Download complete
+e1af7931d349: Pull complete
+37fb86c2a767: Pull complete
+c2df53f4c168: Pull complete
+55717ea62d05: Pull complete
+1f4340b3e423: Pull complete
+63c4ad33bcd3: Pull complete
+f51748d48a28: Pull complete
+9305e45d6aa7: Pull complete
+7eee9dfd24a7: Pull complete
+4f4fb700ef54: Pull complete
+158904e0d3fc: Pull complete
+c59ddaf7351f: Pull complete
+056a652ef66c: Pull complete
+63d9600416fc: Pull complete
+76f6862a7165: Pull complete
+5f7765a2ccd9: Pull complete
+a147b36bc291: Pull complete
+6edd1405aec4: Pull complete
+8d78208d397c: Pull complete
+d358ffc0447f: Pull complete
+9dcff67cec52: Pull complete
+Digest: sha256:f1bb9d9b1b231ec7e0908bf204df868abb32e71fc265569efa031266d2e5d1ea
+Status: Downloaded newer image for akaunting/akaunting:3.3.3
+adca51bbe95c2f2fa53154a9b143dbf3c2805037e7e865209332cff7049ac61e
+PHP 8.2.35 (cli) (built: Nov  5 2026 07:29:05) (NTS)
+Laravel Framework 10.50.5
+status boolean false
+apikey []
+{"action_status":false,"view_status":false,"message":"Not able to create a new user."}
+App\Exceptions\Job\NotAllowed: Not able to create a new user. /var/www/html/app/Jobs/Document/CreateDocument.php:79
+id	locale
+1	ar-SA
+key	value
+default.locale	ar-SA
+default.account	1
+default.income_category	2
+default.expense_category	4
+default.item_category	5
+default.currency	EGP
+aka-login {"dir": "rtl", "html": "rtl", "lang": "ar-SA", "title": "تسجيل الدخول", "ar": 33, "en": 2, "english": ["Akaunting"]}
+http://localhost:8082/1
+aka-home {"dir": "rtl", "html": "rtl", "lang": "ar-SA", "title": "لوحات تحكم - شركة النيل", "ar": 240, "en": 100, "english": ["Akaunting", "CSV", "PNG", "SVG", "account", "add", "alarm", "arrow", "attach", "badge", "balance", "business", "card", "cart", "circle", "code", "credit", "description", "donut", "down", "drag", "drop", "email", "engineering", "expand", "file", "flag", "folder", "handle", "horiz", "inventory", "launch", "money", "more", "new", "notifications", "open", "outline", "paid", "payments"]}
+aka-dash {"dir": "rtl", "html": "rtl", "lang": "ar-SA", "title": "لوحات تحكم - شركة النيل", "ar": 240, "en": 100, "english": ["Akaunting", "CSV", "PNG", "SVG", "account", "add", "alarm", "arrow", "attach", "badge", "balance", "business", "card", "cart", "circle", "code", "credit", "description", "donut", "down", "drag", "drop", "email", "engineering", "expand", "file", "flag", "folder", "handle", "horiz", "inventory", "launch", "money", "more", "new", "notifications", "open", "outline", "paid", "payments"]}
+aka-invoices {"dir": "rtl", "html": "rtl", "lang": "ar-SA", "title": "الفاتورة - شركة النيل", "ar": 114, "en": 117, "english": ["API", "Akaunting", "Create", "Credit", "Estimates", "Issue", "Not", "Notes", "Orders", "Quotes", "Sales", "able", "account", "add", "alarm", "and", "approval", "attach", "badge", "balance", "business", "card", "cart", "chevron", "circle", "code", "convert", "create", "credit", "customers", "delivered", "description", "documents", "donut", "down", "email", "engineering", "error", "estimates", "expand"]}
+aka-new {"dir": "rtl", "html": "rtl", "lang": "ar-SA", "title": "المستخدم - شركة النيل", "ar": 93, "en": 76, "english": ["API", "Akaunting", "Not", "able", "account", "add", "admin", "alarm", "attach", "badge", "balance", "business", "cancel", "card", "cart", "circle", "code", "com", "create", "credit", "description", "donut", "email", "engineering", "error", "example", "expand", "file", "flag", "folder", "grade", "horiz", "inventory", "launch", "money", "more", "new", "notifications", "open", "outline"]}
+aka-items {"dir": "rtl", "html": "rtl", "lang": "ar-SA", "title": "الصنف - شركة النيل", "ar": 99, "en": 82, "english": ["Akaunting", "Inventory", "Manage", "account", "add", "adjustments", "alarm", "attach", "badge", "balance", "business", "card", "cart", "chevron", "circle", "code", "credit", "description", "donut", "down", "email", "engineering", "expand", "file", "flag", "folder", "horiz", "inventory", "launch", "money", "more", "new", "notifications", "open", "orders", "outline", "paid", "payments", "people", "percent"]}
+aka-reports {"dir": "rtl", "html": "rtl", "lang": "ar-SA", "title": "التقرير - شركة النيل", "ar": 119, "en": 111, "english": ["Akaunting", "Double", "Entry", "Reports", "Schedule", "account", "add", "alarm", "assessment", "attach", "badge", "balance", "border", "business", "card", "cart", "circle", "code", "credit", "description", "donut", "down", "email", "engineering", "expand", "favorite", "file", "flag", "folder", "grade", "horiz", "inventory", "launch", "money", "more", "new", "notifications", "open", "outline", "paid"]}
+aka-invoices {"dir": "rtl", "html": "rtl", "lang": "ar-SA", "title": "الفاتورة - شركة النيل", "ar": 114, "en": 117, "english": ["API", "Akaunting", "Create", "Credit", "Estimates", "Issue", "Not", "Notes", "Orders", "Quotes", "Sales", "able", "account", "add", "alarm", "and", "approval", "attach", "badge", "balance", "business", "card", "cart", "chevron", "circle", "code", "convert", "create", "credit", "customers", "delivered", "description", "documents", "donut", "down", "email", "engineering", "error", "estimates", "expand"]}
+[]
+I/O Error: Couldn't open file 'out/aka.pdf': No such file or directory.
+I/O Error: Couldn't open file 'out/aka.pdf': No such file or directory.
+172.18.0.1 - - [29/Dec/2026:19:40:49 +0000] "GET /public/css/fonts/material-icons/Rounded/MaterialIconsRound-Regular.woff2 HTTP/1.1" 200 146654 "http://localhost:8082/public/css/fonts/material-icons/style.css?v=3.3.3" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:40:49 +0000] "GET /public/js/common/dashboards.min.js?v=3.3.3 HTTP/1.1" 200 1150285 "http://localhost:8082/1" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:40:50 +0000] "GET /public/css/fonts/element-icons.woff HTTP/1.1" 200 28487 "http://localhost:8082/public/css/element.css?v=3.3.3" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:40:50 +0000] "GET /1/common/widgets HTTP/1.1" 200 2500 "http://localhost:8082/1" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:40:51 +0000] "GET /serviceworker.js HTTP/1.1" 200 809 "http://localhost:8082/serviceworker.js" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:40:54 +0000] "GET /1 HTTP/1.1" 200 18739 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:40:54 +0000] "GET /1/common/widgets HTTP/1.1" 200 2500 "http://localhost:8082/1" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:40:55 +0000] "GET /1/sales/invoices HTTP/1.1" 200 15054 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:40:55 +0000] "GET /public/img/empty_pages/invoices.png HTTP/1.1" 200 62563 "http://localhost:8082/1/sales/invoices" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:40:55 +0000] "GET /public/css/fonts/material-icons/Sharp/MaterialIconsSharp-Regular.woff2 HTTP/1.1" 200 114790 "http://localhost:8082/public/css/fonts/material-icons/style.css?v=3.3.3" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+127.0.0.1 - - [29/Dec/2026:19:40:55 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) PHP/8.2.35 (internal dummy connection)"
+172.18.0.1 - - [29/Dec/2026:19:40:55 +0000] "GET /public/js/common/documents.min.js?v=3.3.3 HTTP/1.1" 200 1298673 "http://localhost:8082/1/sales/invoices" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:40:56 +0000] "GET /1/sales/invoices/create HTTP/1.1" 302 1867 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:40:56 +0000] "GET /1/auth/users HTTP/1.1" 200 16715 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:40:56 +0000] "GET /public/img/user.svg HTTP/1.1" 200 859 "http://localhost:8082/1/auth/users" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:40:56 +0000] "GET /public/img/akaunting-loading.gif HTTP/1.1" 200 104746 "http://localhost:8082/1/auth/users" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:40:56 +0000] "GET /public/js/auth/users.min.js?v=3.3.3 HTTP/1.1" 200 1147963 "http://localhost:8082/1/auth/users" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:40:56 +0000] "GET /public/img/tailwind_icons/not-equal.svg HTTP/1.1" 200 1217 "http://localhost:8082/1/auth/users" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:40:57 +0000] "GET /1/common/items HTTP/1.1" 200 13987 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:40:57 +0000] "GET /public/img/empty_pages/items.png HTTP/1.1" 200 94140 "http://localhost:8082/1/common/items" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:40:57 +0000] "GET /public/js/common/items.min.js?v=3.3.3 HTTP/1.1" 200 1148110 "http://localhost:8082/1/common/items" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:40:57 +0000] "GET /1/common/reports HTTP/1.1" 200 15708 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:40:58 +0000] "GET /serviceworker.js HTTP/1.1" 200 809 "http://localhost:8082/serviceworker.js" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:40:58 +0000] "GET /public/js/common/reports.min.js?v=3.3.3 HTTP/1.1" 200 1161582 "http://localhost:8082/1/common/reports" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:40:58 +0000] "GET /1/sales/invoices HTTP/1.1" 200 15068 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+351	/var/www/html
+=== ospos
+Unable to find image 'jekkos/opensourcepos:master' locally
+master: Pulling from jekkos/opensourcepos
+95e67d9a68c4: Pulling fs layer
+6c41ec5d25cb: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+6213b0ac87f4: Pulling fs layer
+82db5416ec0e: Pulling fs layer
+76bde212cd43: Pulling fs layer
+2a35109aef30: Pulling fs layer
+b456e1bfbbce: Pulling fs layer
+e456639255e1: Pulling fs layer
+3c1efb9d82ee: Pulling fs layer
+ae5692f8e25e: Pulling fs layer
+afe5d795af26: Pulling fs layer
+cc506e0f0fa1: Pulling fs layer
+ccf1a00442ff: Pulling fs layer
+205e5419b75e: Pulling fs layer
+0a6029673b83: Pulling fs layer
+a7a0ad2fc3ca: Pulling fs layer
+7257af1b19f5: Pulling fs layer
+18aa763a39c2: Pulling fs layer
+a933afdffce5: Pulling fs layer
+35fce62a25be: Pulling fs layer
+4f4fb700ef54: Already exists
+76bde212cd43: Download complete
+b456e1bfbbce: Download complete
+ae5692f8e25e: Download complete
+ccf1a00442ff: Download complete
+6213b0ac87f4: Download complete
+0a6029673b83: Download complete
+18aa763a39c2: Download complete
+95e67d9a68c4: Download complete
+e456639255e1: Download complete
+35fce62a25be: Download complete
+3c1efb9d82ee: Download complete
+6c41ec5d25cb: Download complete
+7257af1b19f5: Download complete
+a7a0ad2fc3ca: Download complete
+afe5d795af26: Download complete
+205e5419b75e: Download complete
+44136fa355b3: Already exists
+cc506e0f0fa1: Download complete
+a933afdffce5: Download complete
+91fa1de74b4f: Download complete
+2a35109aef30: Download complete
+82db5416ec0e: Download complete
+95e67d9a68c4: Pull complete
+3c1efb9d82ee: Pull complete
+82db5416ec0e: Pull complete
+76bde212cd43: Pull complete
+b456e1bfbbce: Pull complete
+e456639255e1: Pull complete
+afe5d795af26: Pull complete
+cc506e0f0fa1: Pull complete
+35fce62a25be: Pull complete
+4f4fb700ef54: Pull complete
+6213b0ac87f4: Pull complete
+0a6029673b83: Pull complete
+6c41ec5d25cb: Pull complete
+7257af1b19f5: Pull complete
+205e5419b75e: Pull complete
+ae5692f8e25e: Pull complete
+ccf1a00442ff: Pull complete
+2a35109aef30: Pull complete
+18aa763a39c2: Pull complete
+a7a0ad2fc3ca: Pull complete
+a933afdffce5: Pull complete
+Digest: sha256:d314b54008e04713e4dc81b91ccf2da89e5532135656d1e4a8963b0bda876d8b
+Status: Downloaded newer image for jekkos/opensourcepos:master
+7958cc1a71ba4125ed7d5bd1677cb063b984de5a43f2d985052d85549abc13ea
+PHP 8.2.37 (cli) (built: Dec 19 2026 02:29:53) (NTS)
+0
+--------------
+select * from ospos_app_config where `key` in ('language','language_code','version','company','currency_symbol','timezone','number_locale')
+--------------
+
+ERROR 1146 (42S02) at line 1: Table 'ospos.ospos_app_config' doesn't exist
+--------------
+update ospos_app_config set value='ar-EG' where `key`='language_code'
+--------------
+
+ERROR 1146 (42S02) at line 1: Table 'ospos.ospos_app_config' doesn't exist
+ospos-login {"dir": "ltr", "html": "", "lang": "en", "title": "Home | OSPOS | Login", "ar": 0, "en": 14, "english": ["Database", "Initialization", "Initialize", "Open", "Point", "Required", "Sale", "Source", "The", "been", "database", "has", "initialized", "not"]}
+Traceback (most recent call last):
+  File "/home/runner/work/arabybot-python/arabybot-python/shots.py", line 29, in <module>
+    go(B+'/login','ospos-login'); p.fill('input[name=username]','admin'); p.fill('input[name=password]','pointofsale'); p.click('button[name=login-button], button[type=submit], input[type=submit]'); p.wait_for_timeout(25000); p.wait_for_load_state('networkidle'); print(p.url); info(p,'ospos-home')
+                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/sync_api/_generated.py", line 17961, in fill
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.fill(
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        )
+        ^
+    )
+    ^
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/_sync_base.py", line 125, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/page.py", line 1231, in fill
+    return await self._main_frame.fill(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/frame.py", line 724, in fill
+    return await self._channel.fill(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 394, in finish
+    raise e from None
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 353, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.TimeoutError: Page.fill: Timeout 45000ms exceeded.
+Call log:
+  - waiting for locator("input[name=username]")
+    - locator resolved to <input type="text" name="username" id="input-username" class="form-control" placeholder="Username"/>
+    - fill("admin")
+  - attempting fill action
+    2 × waiting for element to be visible, enabled and editable
+      - element is not visible
+    - retrying fill action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and editable
+      - element is not visible
+    - retrying fill action
+      - waiting 100ms
+    90 × waiting for element to be visible, enabled and editable
+       - element is not visible
+     - retrying fill action
+       - waiting 500ms
+
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.4. Set the 'ServerName' directive globally to suppress this message
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.4. Set the 'ServerName' directive globally to suppress this message
+[Tue Dec 29 19:41:07.460610 2026] [mpm_prefork:notice] [pid 1:tid 1] AH00163: Apache/2.4.72 (Debian) configured -- resuming normal operations
+[Tue Dec 29 19:41:07.460667 2026] [core:notice] [pid 1:tid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+172.18.0.1 - - [29/Dec/2026:19:41:10 +0000] "GET /login HTTP/1.1" 200 13836 "-" "curl/8.18.0"
+172.18.0.1 - - [29/Dec/2026:19:41:11 +0000] "GET /login HTTP/1.1" 200 3845 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:41:11 +0000] "GET /css/login.css HTTP/1.1" 200 1279 "http://localhost/login" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:41:11 +0000] "GET /resources/bootswatch5/flatly/bootstrap.min.css HTTP/1.1" 200 32163 "http://localhost/login" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:41:11 +0000] "GET /resources/jquery-2c872dbe60.min.js HTTP/1.1" 200 30709 "http://localhost/login" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:41:57 +0000] "GET /login HTTP/1.1" 200 3847 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:41:57 +0000] "GET /css/login.css HTTP/1.1" 200 1279 "http://localhost/login" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:41:57 +0000] "GET /resources/bootswatch5/flatly/bootstrap.min.css HTTP/1.1" 200 32163 "http://localhost/login" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:41:57 +0000] "GET /resources/jquery-2c872dbe60.min.js HTTP/1.1" 200 30709 "http://localhost/login" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+=== ospos-en
+ospos-login {"dir": "ltr", "html": "", "lang": "en", "title": "Home | OSPOS | Login", "ar": 0, "en": 14, "english": ["Database", "Initialization", "Initialize", "Open", "Point", "Required", "Sale", "Source", "The", "been", "database", "has", "initialized", "not"]}
+Traceback (most recent call last):
+  File "/home/runner/work/arabybot-python/arabybot-python/shots.py", line 29, in <module>
+    go(B+'/login','ospos-login'); p.fill('input[name=username]','admin'); p.fill('input[name=password]','pointofsale'); p.click('button[name=login-button], button[type=submit], input[type=submit]'); p.wait_for_timeout(25000); p.wait_for_load_state('networkidle'); print(p.url); info(p,'ospos-home')
+                                  ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/sync_api/_generated.py", line 17961, in fill
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.fill(
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        )
+        ^
+    )
+    ^
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/_sync_base.py", line 125, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/page.py", line 1231, in fill
+    return await self._main_frame.fill(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+    )
+    ^
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/frame.py", line 724, in fill
+    return await self._channel.fill(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 394, in finish
+    raise e from None
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 353, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.TimeoutError: Page.fill: Timeout 45000ms exceeded.
+Call log:
+  - waiting for locator("input[name=username]")
+    - locator resolved to <input type="text" name="username" id="input-username" class="form-control" placeholder="Username"/>
+    - fill("admin")
+  - attempting fill action
+    2 × waiting for element to be visible, enabled and editable
+      - element is not visible
+    - retrying fill action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and editable
+      - element is not visible
+    - retrying fill action
+      - waiting 100ms
+    90 × waiting for element to be visible, enabled and editable
+       - element is not visible
+     - retrying fill action
+       - waiting 500ms
+
