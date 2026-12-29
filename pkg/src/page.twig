@@ -131,7 +131,7 @@
       check.disabled = false;
       if (a.error !== undefined) { say(state, a.reason === 'broken' ? a.error : T.problem + ' ' + a.error, true); return; }
       known = a.templates;
-      say(state, T.connected + ' ' + a.numbers.map(function (n) { return '\u2066+' + n.number + '\u2069' + (n.name ? ' (' + n.name + ')' : ''); }).join(T.dir === 'rtl' ? '، ' : ', '));
+      say(state, T.connected + ' ' + a.numbers.map(function (n) { return '\u2066+' + n.number + (n.name ? ' (' + n.name + ')' : '') + '\u2069'; }).join(T.dir === 'rtl' ? '، ' : ', '));
       var now = from.value;
       from.replaceChildren(el('option', { value: '' }, T.fromFirst)); a.numbers.forEach(function (n) { from.append(el('option', { value: n.number }, '+' + n.number + (n.name ? ' · ' + n.name : ''))); }); from.value = now; if (from.selectedIndex < 0) { from.value = ''; }
       Object.keys(rows).forEach(function (kind) {

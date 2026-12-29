@@ -50,8 +50,8 @@ try {
   if (shots) {
     await page.locator('[data-kind=order] summary').first().click(); await page.waitForTimeout(300); await shot('settings', true); await page.setViewportSize({ width: 1180, height: 1080 }); await shot('doc-en');
     execFileSync('docker', ['exec', 'web', 'sh', '-c', `cd admin/language && mkdir -p ar && for f in en-gb/default.php en-gb/en-gb.php; do [ -f $f ] && sed "s/\\(\\['code'\\] *= *'\\)[a-z-]*/\\1ar/; s/'ltr'/'rtl'/" $f > ar/$(basename $f | sed s/en-gb/ar/); done; true`]);
-    config('config_language_admin', 'ar'); await go(route); await wait('Nile Linen'); await page.locator('[data-kind=order] summary').first().click(); await page.waitForTimeout(300); await shot('doc-ar'); await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(300); await shot('phone-ar', true); await page.setViewportSize({ width: 1280, height: 900 });
-    config('config_language_admin', 'en-gb'); await go(route); await wait('Nile Linen'); await page.locator('[data-kind=order] summary').first().click();
+    config(four ? 'config_language_admin' : 'config_admin_language', 'ar'); await go(route); await wait('Nile Linen'); await page.locator('[data-kind=order] summary').first().click(); await page.waitForTimeout(300); await shot('doc-ar'); await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(300); await shot('phone-ar', true); await page.setViewportSize({ width: 1280, height: 900 });
+    config(four ? 'config_language_admin' : 'config_admin_language', 'en-gb'); await go(route); await wait('Nile Linen'); await page.locator('[data-kind=order] summary').first().click();
   }
   assert.equal(await page.getByText('object Object').count(), 0);
   await page.locator('[data-kind=order] summary').last().click(); await page.fill('#to-order', '+20 100 555 0001'); await page.locator('[data-kind=order] details').last().locator('button').click(); await page.locator('[data-kind=order] .say').filter({ hasText: 'Sent on WhatsApp' }).waitFor();
