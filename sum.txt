@@ -1,0 +1,27 @@
+npm warn install-scripts Run `npm install -g --allow-scripts=protobufjs` to allow these scripts once, or `npm config set allow-scripts=protobufjs --location=user` to allow them for all global installs.
+Installed /home/runner/work/arabybot-python/pk/package
+exports DefaultPackageManager SkillInvocationMessageComponent formatSkillsForPrompt getPackageDir loadSkills loadSkillsFromDir parseSkillBlock
+SKILLS [["fix-arabic-text",385,"/home/runner/work/arabybot-python/pk/package/skills/fix-arabic-text/SKILL.md"]]
+DIAGNOSTICS []
+== intent validate
+✅ Validated 1 skill file — all passed
+
+Warnings:
+  ⚠ package.json: @tanstack/intent is not in devDependencies
+  ⚠ Skill code blocks were not typechecked: TypeScript is not installed in this repository
+found 0 vulnerabilities
+
+1 intent-enabled package, 1 skill
+
+PACKAGE          SOURCE  VERSION  SKILLS  
+──────────────────────────────────────────
+fix-arabic-text  local   1.2.0    1       
+
+Skills:
+
+  fix-arabic-text
+    fix-arabic-text  Repair Arabic, Persian or Urdu text that shows as symbols (Ø§Ù„, ط§ظ„, ÇáÓáÇã, question marks, separate or reversed letters) in files, CSV exports, subtitles, logs, API answers or MySQL and MariaDB columns, and find the place in the code that damaged it. Use when Arabic looks garbled anywhere in a project, or when someone asks about mojibake, wrong encoding, Windows-1256 or utf8mb4.
+      Load: npm exec --no -- intent load fix-arabic-text#fix-arabic-text
+UTF-8 read as Windows-1252
+id,name
+1,السلام
