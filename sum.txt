@@ -1,0 +1,103 @@
+['4.3.0', '4.3.1', '4.4.0', '4.4.1', '4.5.0', '4.5.1', '4.5.2', '4.6.0', '4.6.1', '4.7.0', '4.7.1', '4.8.0', '4.9.0', '4.9.1']
+== old arabybot 1.0.0,Django 4.2.30,pretix 2025.7.3,
+          ********************************************************************************
+  
+  !!
+    with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+37 passed, 511 warnings in 80.37s (0:01:20)
+== new arabybot 1.0.0,Django 5.2.20,pretix 2026.10.2,
+          ********************************************************************************
+  
+  !!
+    with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+37 passed, 9 warnings in 89.94s (0:01:29)
+#### /home/runner/work/arabybot-python/arabybot-python/../out/test-new.txt
+#### /home/runner/work/arabybot-python/arabybot-python/../out/test-old.txt
+Downloading black (1.9MiB)
+ Downloaded black
+Installed 7 packages in 2ms
+Downloading isort (1.6MiB)
+ Downloaded isort
+Installed 2 packages in 2ms
+Installed 4 packages in 3ms
+All done! ✨ 🍰 ✨
+15 files would be left unchanged.
+!!
+Successfully built pretix_arabybot-1.0.0.tar.gz and pretix_arabybot-1.0.0-py3-none-any.whl
+Checking dist/pretix_arabybot-1.0.0-py3-none-any.whl: [32mPASSED[0m
+Checking dist/pretix_arabybot-1.0.0.tar.gz: [32mPASSED[0m
+ Archive:
+Name Length
+---- ---------
+pretix_arabybot/__init__.py 22
+pretix_arabybot/apps.py 1121
+pretix_arabybot/forms.py 6466
+pretix_arabybot/messages.py 3178
+pretix_arabybot/models.py 861
+pretix_arabybot/reminders.py 2229
+pretix_arabybot/signals.py 3111
+pretix_arabybot/tasks.py 3262
+pretix_arabybot/urls.py 227
+pretix_arabybot/views.py 1819
+pretix_arabybot/locale/ar/LC_MESSAGES/django.mo 5787
+pretix_arabybot/locale/ar/LC_MESSAGES/django.po 5644
+pretix_arabybot/locale/de/LC_MESSAGES/django.mo 5197
+pretix_arabybot/locale/de/LC_MESSAGES/django.po 5054
+pretix_arabybot/migrations/0001_initial.py 1182
+pretix_arabybot/migrations/__init__.py 0
+pretix_arabybot/static/pretix_arabybot/icon.png 25206
+pretix_arabybot/templates/pretix_arabybot/settings.html 2346
+pretix_arabybot-1.0.0.dist-info/licenses/LICENSE 1065
+pretix_arabybot-1.0.0.dist-info/METADATA 4441
+pretix_arabybot-1.0.0.dist-info/WHEEL 91
+pretix_arabybot-1.0.0.dist-info/entry_points.txt 67
+pretix_arabybot-1.0.0.dist-info/top_level.txt 16
+pretix_arabybot-1.0.0.dist-info/RECORD 2179
+ ---------
+ 80571
+  Applying ticketoutputpdf.0010_sales_channels_migrate_data... OK
+  Applying ticketoutputpdf.0011_sales_channels_remove_old_fields... OK
+  Applying ticketoutputpdf.0012_alter_ticketlayout_layout... OK
+server after 3 s
+ok login http://localhost:8345/control/
+ok settings http://localhost:8345/control/event/hall/winter/settings/arabybot/
+  alerts ['Your changes have been saved.', "Click here to do a license compliance check to make sure your usage of pretix is in line with pretix' license."]
+ok save http://localhost:8345/control/event/hall/winter/settings/arabybot/
+  alerts ['We could not save your changes. See below for details.\nTemplate - This number has no template with this name.', "Click here to do a license compliance check to make sure your usage of pretix is in line with pretix' license.", 'Template\nOptional\nThis number has no template with this name.\nThe name of an approved WhatsApp template. Leave empty to send nothing.']
+ok wrong http://localhost:8345/control/event/hall/winter/settings/arabybot/
+  after http://localhost:8345/hall/winter/order/HJ7AU/3z6aay36h4z2gl1r/?thanks=1
+ok buy http://localhost:8345/hall/winter/order/HJ7AU/3z6aay36h4z2gl1r/?thanks=1
+ok history http://localhost:8345/control/event/hall/winter/orders/HJ7AU/
+ok cart2 http://localhost:8345/hall/winter/?require_cookie=true
+ok ar http://localhost:8345/hall/winter/checkout/questions/
+ok de http://localhost:8345/hall/winter/checkout/questions/
+DEBUG 2026-12-29 10:13:45,798 MARKDOWN core Successfully loaded extension "markdown.extensions.nl2br.Nl2BrExtension".
+DEBUG 2026-12-29 10:13:45,798 MARKDOWN core Successfully loaded extension "pretix.base.templatetags.rich_text.LinkifyAndCleanExtension".
+INFO 2026-12-29 10:13:45,801 celery.app.trace trace Task pretix.presale.checkoutflow._update_is_business_heuristic[beac679a-a6bd-49c1-ab5a-32d07dba003b] succeeded in 0.002219643000017868s: None
+[29/Dec/2026 10:13:46] "GET /hall/winter/checkout/questions/ HTTP/1.1" 200 52599
+[29/Dec/2026 10:13:46] "GET /static/CACHE/css/main.ec66b66e60db.css HTTP/1.1" 200 660797
+[29/Dec/2026 10:13:46] "GET /jsi18n/ar/ HTTP/1.1" 200 43140
+[29/Dec/2026 10:13:46] "GET /hall/winter/theme.css?version=c534d21b5f04-1798539225-1798539225 HTTP/1.1" 200 2365
+[29/Dec/2026 10:13:46] "GET /js_helpers/address_form/?invoice=true&organizer=hall&event=winter&locale=ar&is_business=individual&country=AR&transmission_type=email&transmission_type_required=false HTTP/1.1" 200 1090
+[29/Dec/2026 10:13:48] "GET /locale/set?locale=de&next=/hall/winter/checkout/questions/ HTTP/1.1" 302 0
+DEBUG 2026-12-29 10:13:48,094 MARKDOWN core Successfully imported extension module "markdown.extensions.sane_lists".
+DEBUG 2026-12-29 10:13:48,094 MARKDOWN core Successfully loaded extension "markdown.extensions.sane_lists.SaneListExtension".
+DEBUG 2026-12-29 10:13:48,094 MARKDOWN core Successfully imported extension module "markdown.extensions.nl2br".
+DEBUG 2026-12-29 10:13:48,094 MARKDOWN core Successfully loaded extension "markdown.extensions.nl2br.Nl2BrExtension".
+DEBUG 2026-12-29 10:13:48,094 MARKDOWN core Successfully loaded extension "pretix.base.templatetags.rich_text.LinkifyAndCleanExtension".
+DEBUG 2026-12-29 10:13:48,095 MARKDOWN core Successfully imported extension module "markdown.extensions.sane_lists".
+DEBUG 2026-12-29 10:13:48,095 MARKDOWN core Successfully loaded extension "markdown.extensions.sane_lists.SaneListExtension".
+DEBUG 2026-12-29 10:13:48,095 MARKDOWN core Successfully imported extension module "markdown.extensions.nl2br".
+DEBUG 2026-12-29 10:13:48,095 MARKDOWN core Successfully loaded extension "markdown.extensions.nl2br.Nl2BrExtension".
+DEBUG 2026-12-29 10:13:48,095 MARKDOWN core Successfully loaded extension "pretix.base.templatetags.rich_text.LinkifyAndCleanExtension".
+INFO 2026-12-29 10:13:48,098 celery.app.trace trace Task pretix.presale.checkoutflow._update_is_business_heuristic[281d88f0-9f50-432a-8b94-417b95c1b8aa] succeeded in 0.002287576000014724s: None
+[29/Dec/2026 10:13:48] "GET /hall/winter/checkout/questions/ HTTP/1.1" 200 48205
+[29/Dec/2026 10:13:48] "GET /static/CACHE/css/main.ec66b66e60db.css HTTP/1.1" 200 660797
+[29/Dec/2026 10:13:48] "GET /hall/winter/theme.css?version=c534d21b5f04-1798539228-1798539228 HTTP/1.1" 200 2377
+[29/Dec/2026 10:13:48] "GET /jsi18n/de/ HTTP/1.1" 200 20688
+[29/Dec/2026 10:13:48] "GET /js_helpers/address_form/?invoice=true&organizer=hall&event=winter&locale=de&is_business=individual&country=DE&transmission_type=email&transmission_type_required=false HTTP/1.1" 200 817
+SENT {'to': '4930901820', 'template': 'ticket_ready', 'variables': ['Winter concert', 'http://localhost:8345/hall/winter/order/HJ7AU/3z6aay36h4z2gl1r/open/27c0b6266/'], 'reference': 'pretix-6a522e2b8dbdcf5fc97b27818c83e22d5996e601'}
