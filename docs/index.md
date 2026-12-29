@@ -35,6 +35,10 @@ The API itself, for other languages and tools: [ArabyBot for developers](https:/
 
 Made by [ArabyBot](https://arabybot.com/?lang=en), a business messaging platform from Cairo. MIT licence.
 
+## بالعربية
+
+المكتبة الرسمية لعربي بوت بلغة Python: ترسل رسائل واتساب بالقوالب المعتمدة، وترسل رموز التحقق وتفحصها، وتقرأ طلبات المتجر ومخزونه وأسعاره. تحتاج حسابًا على [عربي بوت](https://arabybot.com/solutions/whatsapp)، منصة بوت واتساب يرد على العملاء ويأخذ طلباتهم بالعربية.
+
 ```{toctree}
 :hidden:
 
