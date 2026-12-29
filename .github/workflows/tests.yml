@@ -1,0 +1,48 @@
+name: WSMS gateway
+on:
+  push:
+    branches: [infra-wsms]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      database:
+        image: mysql:8.4
+        env:
+          MYSQL_DATABASE: wordpress_tests
+          MYSQL_ROOT_PASSWORD: root
+        ports:
+          - 3306:3306
+    steps:
+      - uses: actions/checkout@v7
+        with: { path: ours }
+      - uses: actions/checkout@v7
+        with: { repository: wp-sms/wp-sms, path: plugin }
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '7.4'
+          tools: phpunit-polyfills:1.1, wp-cli
+      - run: |
+          mkdir -p out; sudo apt-get update > /dev/null; sudo apt-get install -y subversion > /dev/null
+          cp -r ours/includes ours/tests plugin/; cd plugin
+          git log -1 --format='%h %cd %s' > ../out/v.txt; git status --short >> ../out/v.txt
+          composer install --no-interaction --prefer-dist > ../out/composer.txt 2>&1
+          bash bin/install-wp-tests.sh wordpress_tests root root 127.0.0.1 latest true > ../out/install.txt 2>&1
+          php -l includes/gateways/class-wpsms-gateway-arabybot.php >> ../out/v.txt
+          phpunit --testdox --filter 'ArabybotGatewayTest|TskinGatewayTest' > ../out/one.txt 2>&1; echo "exit $?" >> ../out/one.txt
+          phpunit > ../out/all.txt 2>&1; echo "exit $?" >> ../out/all.txt; true
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          tools: phpunit-polyfills:1.1, wp-cli
+      - run: |
+          cd plugin; phpunit --testdox --filter ArabybotGatewayTest > ../out/84.txt 2>&1; echo "exit $?" >> ../out/84.txt; true
+      - name: Report
+        if: always()
+        run: |
+          (cat out/v.txt; tail -5 out/install.txt; echo "== 7.4"; tail -90 out/one.txt; echo "== all"; tail -25 out/all.txt; echo "== 8.4"; tail -40 out/84.txt) > out/sum.txt; cd out && echo "$GITHUB_SHA" > sha; git init -q -b infra-wsms-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-wsms-report
