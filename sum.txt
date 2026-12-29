@@ -1,0 +1,49 @@
+=== Camunda 8.9 07:28:47
+ Container connectors Created 
+ Container camunda-89-camunda-data-init-1 Starting 
+ Container camunda-89-camunda-data-init-1 Started 
+ Container camunda-89-camunda-data-init-1 Exited 
+ Container orchestration Starting 
+ Container orchestration Started 
+ Container orchestration Healthy 
+ Container connectors Starting 
+ Container connectors Started 
+ Container orchestration Healthy 
+ Container camunda-89-camunda-data-init-1 Exited 
+ Container connectors Healthy 
+0a3501514546
+mock node:24-alpine Up Less than a second
+connectors camunda/connectors-bundle:8.9.25 Up 12 seconds (healthy)
+orchestration camunda/camunda:8.9.33 Up 28 seconds (healthy)
+ok   a template goes out with its variables, language and reference
+ok   a recipient that is a number, not a text, is sent as text
+ok   the same reference is not sent twice
+ok   header, buttons and the sending number
+ok   a text message
+ok   the status of a message
+FAIL no answer from WhatsApp takes its own path, with the ID, and is not repeated
+     Cannot read properties of undefined (reading 'id')
+FAIL BAD_PHONE takes the "not sent" path at once
+     Cannot read properties of undefined (reading 'errorCode')
+FAIL OPTED_OUT takes the "not sent" path at once
+     Cannot read properties of undefined (reading 'errorCode')
+ok   a busy moment is retried until it works
+ok   a template that is not approved stops at once and does not retry
+FAIL the example process ends when the message was delivered
+     HTTP 504 {"type":"about:blank","title":"DEADLINE_EXCEEDED","status":504,"detail":"Expected to handle request, but request timed out between gateway and broker","instance":"/v2/process-instances"}
+FAIL the example process waits and reads the status when WhatsApp did not answer
+     HTTP 504 {"type":"about:blank","title":"DEADLINE_EXCEEDED","status":504,"detail":"Expected to handle request, but request timed out between gateway and broker","instance":"/v2/process-instances"}
+8 passed, 5 failed
+done 07:31:26
+[{"method":"POST","url":"/api/v1/messages/template","body":{"reference":"d63c30a8-1","template":"order_confirmed","variables":["Sara","1042"],"language":"en","to":"966500000001"}},{"method":"POST","url":"/api/v1/messages/template","body":{"reference":"d63c30a8-1b","template":"order_confirmed","variables":["Sara","7"],"language":"en","to":"966500000001"}},{"method":"POST","url":"/api/v1/messages/template","body":{"reference":"d63c30a8-1","template":"order_confirmed","variables":["Sara","1042"],"language":"en","to":"966500000001"}},{"method":"POST","url":"/api/v1/messages/template","body":{"reference":"d63c30a8-2","template":"order_confirmed","variables":["Sara","1042"],"buttons":["1042"],"hea
+{"page":{"totalItems":3,"hasMoreTotalItems":false,"startCursor":"WzIyNTE3OTk4MTM2ODU3MjZd","endCursor":"WzIyNTE3OTk4MTM2ODYwMDld"},"items":[{"processDefinitionId":"test-template","errorType":"JOB_NO_RETRIES","errorMessage":"TEMPLATE_NOT_APPROVED: The template is in review. | Error variables: {error=TEMPLATE_NOT_APPROVED: The template is in review.}","elementId":"Send","creationTime":"2026-12-29T07:29:47.372Z","state":"ACTIVE","tenantId":"<default>","incidentKey":"2251799813685726","processDefinitionKey":"2251799813685361","processInstanceKey":"2251799813685703","rootProcessInstanceKey":"2251799813685703","elementInstanceKey":"2251799813685710","jobKey":"2251799813685723"},{"processDefinitionId":"order-confirmation-whatsapp","errorType":"JOB_NO_RETRIES","errorMessage":"jakarta.validation.ValidationException: Found constraints violated while validating input: \n - Property: url: Validation failed. Original message: must not be blank | Error variables: {error={type=io.camunda.connector.api.error.ConnectorInputException, message=jakarta.validation.ValidationException: Found constraints violated while validating input: \n - Property: url: Validation failed. Original message: must not be blank}}","elementId":"Task_Status","creationTime":"2026-12-29T07:29:58.431Z","state":"ACTIVE","tenantId":"<default>","incidentKey":"2251799813685807","processDefinitionKey":"2251799813685359","processInstanceKey":"2251799813685767","rootProcessInstanceKey":"2251799813685767","elementInstanceKey":"2251799813685796","jobKey":"2251799813685804"},{"processDefinitionId":"order-confirmation-whatsapp","errorType":"JOB_NO_RETRIES","errorMessage":"jakarta.validation.ValidationException: Found constraints violated while validating input: \n - Property: url: Validation failed. Original message: must not
+      7 WARN  1 --- [           main] i.c.client.spring.bean.SpringMethodInfo  : Parameter names of method execute could not be discovered. Please set compiler flag -parameters if you rely on parameter names (e.g. for variable names to fetch from Zeebe)
+      1 WARN processDefinitionKey=2251799813685361, processInstanceKey=2251799813685364, elementInstanceKey=2251799813685371, jobKey=2251799813685384 1 --- [orker-virtual-0] i.c.c.r.o.s.ProcessDefinitionModelCache  : Attempt 1/4 to fetch BPMN XML failed: io.camunda.client.api.command.ProblemException
+      1 WARN  1 --- [-worker-ELG-1-4] i.c.client.impl.CamundaCallCredentials   : The request's security level does not guarantee that the credentials will be confidential.
+      1 WARN  1 --- [           main] s.p.CamundaClientPropertiesPostProcessor : No 'camunda.client.auth.method' detected, will be set to 'none'
+      1 WARN  1 --- [           main] i.m.core.instrument.MeterRegistry        : This Gauge has been already registered (MeterId{name='executor.active', tags=[tag(name=camundaClientExecutor)]}), the registration will be ignored. Note that subsequent logs will be logged at debug level.
+      1 WARN  1 --- [           main] i.m.c.i.b.cache.CaffeineCacheMetrics     : The cache 'processDefinitions' is not recording statistics. No meters except 'cache.size' will be registered. Call 'Caffeine#recordStats()' prior to building the cache for metrics to be recorded.
+      1 ERROR processDefinitionKey=2251799813685361, processInstanceKey=2251799813685703, elementInstanceKey=2251799813685710, jobKey=2251799813685723 1 --- [rker-virtual-11] i.c.c.h.c.c.a.CustomResponseHandler      : Failed to process response: 409 Conflict HTTP/1.1
+      1 ERROR processDefinitionKey=2251799813685361, processInstanceKey=2251799813685671, elementInstanceKey=2251799813685678, jobKey=2251799813685691 1 --- [orker-virtual-9] i.c.c.r.o.job.SpringConnectorJobHandler  : Exception while completing job: JobForLog[key=2251799813685691, customHeaders={elementTemplateId=com.arabybot.connectors.whatsapp.v1, elementTemplateVersion=1, errorExpression==if response.whatsapp.errorCode = "UNCERTAIN" or response.body.error_code = "UNCERTAIN" then
+      1 ERROR processDefinitionKey=2251799813685361, processInstanceKey=2251799813685671, elementInstanceKey=2251799813685678, jobKey=2251799813685691 1 --- [orker-virtual-9] i.c.c.h.c.c.a.CustomResponseHandler      : Failed to process response: 503 Service Unavailable HTTP/1.1
+      1 ERROR processDefinitionKey=2251799813685361, processInstanceKey=2251799813685640, elementInstanceKey=2251799813685647, jobKey=2251799813685660 1 --- [orker-virtual-8] i.c.c.h.c.c.a.CustomResponseHandler      : Failed to process response: 409 Conflict HTTP/1.1
