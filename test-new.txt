@@ -1,0 +1,925 @@
+bringing up nodes...
+bringing up nodes...
+
+FFFFFFFFFFFFF......F.........F.....                                      [100%]
+=================================== FAILURES ===================================
+_____________ test_nothing_without_consent_and_a_number[changes3] ______________
+[gw1] linux -- Python 3.13.18 /tmp/v-new/bin/python
+
+self = <django.db.models.fields.related_descriptors.create_reverse_many_to_one_manager.<locals>.RelatedManager object at 0x7f0ebb1a96d0>
+
+    def get_queryset(self):
+        # Even if this relation is not to pk, we require still pk value.
+        # The wish is that the instance has been already saved to DB,
+        # although having a pk value isn't a guarantee of that.
+        if not self.instance._is_pk_set():
+            raise ValueError(
+                f"{self.instance.__class__.__name__!r} instance needs to have a "
+                f"primary key value before this relationship can be used."
+            )
+        try:
+>           return self.instance._prefetched_objects_cache[
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                self.field.remote_field.cache_name
+            ]
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:765: AttributeError
+
+During handling of the above exception, another exception occurred:
+
+make_order = <function make_order.<locals>.make at 0x7f0eb816d3a0>
+api = <tests.conftest.FakeArabyBot object at 0x7f0ebc5ef770>
+changes = {'meta_info': None}
+django_capture_on_commit_callbacks = <bound method TestCase.captureOnCommitCallbacks of <class 'django.test.testcases.TestCase'>>
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("changes", [{"consent": False}, {"phone": None}, {"meta_info": "{}"}, {"meta_info": None}])
+    def test_nothing_without_consent_and_a_number(make_order, api, changes, django_capture_on_commit_callbacks):
+>       pay(make_order(**changes), django_capture_on_commit_callbacks)
+            ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_messages.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/conftest.py:114: in make
+    "sales_channel": event.organizer.sales_channels.get(identifier="web"),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/manager.py:87: in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:770: in get_queryset
+    return self._apply_rel_filters(queryset)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:719: in _apply_rel_filters
+    queryset = queryset.filter(**self.core_filters)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[QuerySet disabled by scopes]>, args = ()
+kwargs = {'organizer': <Organizer: Dummy>}
+
+    def error(self, *args, **kwargs):
+>       raise ScopeError("A scope on dimension(s) {} needs to be active for this query.".format(
+            ', '.join(self.__missing_scopes)
+        ))
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+
+../v-new/lib/python3.13/site-packages/django_scopes/manager.py:31: ScopeError
+____________ test_nothing_before_it_is_set_up[pretix_arabybot_key] _____________
+[gw1] linux -- Python 3.13.18 /tmp/v-new/bin/python
+
+self = <django.db.models.fields.related_descriptors.create_reverse_many_to_one_manager.<locals>.RelatedManager object at 0x7f0eb8de4dd0>
+
+    def get_queryset(self):
+        # Even if this relation is not to pk, we require still pk value.
+        # The wish is that the instance has been already saved to DB,
+        # although having a pk value isn't a guarantee of that.
+        if not self.instance._is_pk_set():
+            raise ValueError(
+                f"{self.instance.__class__.__name__!r} instance needs to have a "
+                f"primary key value before this relationship can be used."
+            )
+        try:
+>           return self.instance._prefetched_objects_cache[
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                self.field.remote_field.cache_name
+            ]
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:765: AttributeError
+
+During handling of the above exception, another exception occurred:
+
+event = <Event: Winter concert>
+make_order = <function make_order.<locals>.make at 0x7f0eb8cf0ea0>
+api = <tests.conftest.FakeArabyBot object at 0x7f0eb866f890>
+name = 'pretix_arabybot_key'
+django_capture_on_commit_callbacks = <bound method TestCase.captureOnCommitCallbacks of <class 'django.test.testcases.TestCase'>>
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("name", ["pretix_arabybot_key", "pretix_arabybot_confirmation_template"])
+    def test_nothing_before_it_is_set_up(event, make_order, api, name, django_capture_on_commit_callbacks):
+        event.settings.delete(name)
+>       pay(make_order(), django_capture_on_commit_callbacks)
+            ^^^^^^^^^^^^
+
+tests/test_messages.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/conftest.py:114: in make
+    "sales_channel": event.organizer.sales_channels.get(identifier="web"),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/manager.py:87: in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:770: in get_queryset
+    return self._apply_rel_filters(queryset)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:719: in _apply_rel_filters
+    queryset = queryset.filter(**self.core_filters)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[QuerySet disabled by scopes]>, args = ()
+kwargs = {'organizer': <Organizer: Dummy>}
+
+    def error(self, *args, **kwargs):
+>       raise ScopeError("A scope on dimension(s) {} needs to be active for this query.".format(
+            ', '.join(self.__missing_scopes)
+        ))
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+
+../v-new/lib/python3.13/site-packages/django_scopes/manager.py:31: ScopeError
+___ test_nothing_before_it_is_set_up[pretix_arabybot_confirmation_template] ____
+[gw1] linux -- Python 3.13.18 /tmp/v-new/bin/python
+
+self = <django.db.models.fields.related_descriptors.create_reverse_many_to_one_manager.<locals>.RelatedManager object at 0x7f0ebbfe4a50>
+
+    def get_queryset(self):
+        # Even if this relation is not to pk, we require still pk value.
+        # The wish is that the instance has been already saved to DB,
+        # although having a pk value isn't a guarantee of that.
+        if not self.instance._is_pk_set():
+            raise ValueError(
+                f"{self.instance.__class__.__name__!r} instance needs to have a "
+                f"primary key value before this relationship can be used."
+            )
+        try:
+>           return self.instance._prefetched_objects_cache[
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                self.field.remote_field.cache_name
+            ]
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:765: AttributeError
+
+During handling of the above exception, another exception occurred:
+
+event = <Event: Winter concert>
+make_order = <function make_order.<locals>.make at 0x7f0eb8cf1a80>
+api = <tests.conftest.FakeArabyBot object at 0x7f0eb866d450>
+name = 'pretix_arabybot_confirmation_template'
+django_capture_on_commit_callbacks = <bound method TestCase.captureOnCommitCallbacks of <class 'django.test.testcases.TestCase'>>
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("name", ["pretix_arabybot_key", "pretix_arabybot_confirmation_template"])
+    def test_nothing_before_it_is_set_up(event, make_order, api, name, django_capture_on_commit_callbacks):
+        event.settings.delete(name)
+>       pay(make_order(), django_capture_on_commit_callbacks)
+            ^^^^^^^^^^^^
+
+tests/test_messages.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/conftest.py:114: in make
+    "sales_channel": event.organizer.sales_channels.get(identifier="web"),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/manager.py:87: in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:770: in get_queryset
+    return self._apply_rel_filters(queryset)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:719: in _apply_rel_filters
+    queryset = queryset.filter(**self.core_filters)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[QuerySet disabled by scopes]>, args = ()
+kwargs = {'organizer': <Organizer: Dummy>}
+
+    def error(self, *args, **kwargs):
+>       raise ScopeError("A scope on dimension(s) {} needs to be active for this query.".format(
+            ', '.join(self.__missing_scopes)
+        ))
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+
+../v-new/lib/python3.13/site-packages/django_scopes/manager.py:31: ScopeError
+___________________________ test_language_and_sender ___________________________
+[gw1] linux -- Python 3.13.18 /tmp/v-new/bin/python
+
+self = <django.db.models.fields.related_descriptors.create_reverse_many_to_one_manager.<locals>.RelatedManager object at 0x7f0eb7f9d8b0>
+
+    def get_queryset(self):
+        # Even if this relation is not to pk, we require still pk value.
+        # The wish is that the instance has been already saved to DB,
+        # although having a pk value isn't a guarantee of that.
+        if not self.instance._is_pk_set():
+            raise ValueError(
+                f"{self.instance.__class__.__name__!r} instance needs to have a "
+                f"primary key value before this relationship can be used."
+            )
+        try:
+>           return self.instance._prefetched_objects_cache[
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                self.field.remote_field.cache_name
+            ]
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:765: AttributeError
+
+During handling of the above exception, another exception occurred:
+
+event = <Event: Winter concert>
+make_order = <function make_order.<locals>.make at 0x7f0ebb2b62a0>
+api = <tests.conftest.FakeArabyBot object at 0x7f0ebb3f03e0>
+django_capture_on_commit_callbacks = <bound method TestCase.captureOnCommitCallbacks of <class 'django.test.testcases.TestCase'>>
+
+    @pytest.mark.django_db
+    def test_language_and_sender(event, make_order, api, django_capture_on_commit_callbacks):
+        event.settings.pretix_arabybot_confirmation_language = "ar"
+        event.settings.pretix_arabybot_sender = "201001234567"
+        event.settings.pretix_arabybot_confirmation_variables = "Order {code}\n\n {total_with_currency} \n{event_location}"
+>       pay(make_order(), django_capture_on_commit_callbacks)
+            ^^^^^^^^^^^^
+
+tests/test_messages.py:84: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/conftest.py:114: in make
+    "sales_channel": event.organizer.sales_channels.get(identifier="web"),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/manager.py:87: in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:770: in get_queryset
+    return self._apply_rel_filters(queryset)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:719: in _apply_rel_filters
+    queryset = queryset.filter(**self.core_filters)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[QuerySet disabled by scopes]>, args = ()
+kwargs = {'organizer': <Organizer: Dummy>}
+
+    def error(self, *args, **kwargs):
+>       raise ScopeError("A scope on dimension(s) {} needs to be active for this query.".format(
+            ', '.join(self.__missing_scopes)
+        ))
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+
+../v-new/lib/python3.13/site-packages/django_scopes/manager.py:31: ScopeError
+_______________________ test_a_refusal_is_in_the_history _______________________
+[gw1] linux -- Python 3.13.18 /tmp/v-new/bin/python
+
+self = <django.db.models.fields.related_descriptors.create_reverse_many_to_one_manager.<locals>.RelatedManager object at 0x7f0ebc0df520>
+
+    def get_queryset(self):
+        # Even if this relation is not to pk, we require still pk value.
+        # The wish is that the instance has been already saved to DB,
+        # although having a pk value isn't a guarantee of that.
+        if not self.instance._is_pk_set():
+            raise ValueError(
+                f"{self.instance.__class__.__name__!r} instance needs to have a "
+                f"primary key value before this relationship can be used."
+            )
+        try:
+>           return self.instance._prefetched_objects_cache[
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                self.field.remote_field.cache_name
+            ]
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:765: AttributeError
+
+During handling of the above exception, another exception occurred:
+
+make_order = <function make_order.<locals>.make at 0x7f0ebaad0ae0>
+api = <tests.conftest.FakeArabyBot object at 0x7f0ebb3f2ea0>
+django_capture_on_commit_callbacks = <bound method TestCase.captureOnCommitCallbacks of <class 'django.test.testcases.TestCase'>>
+
+    @pytest.mark.django_db
+    def test_a_refusal_is_in_the_history(make_order, api, django_capture_on_commit_callbacks):
+        api.answers = [(422, {"success": False, "error_code": "TEMPLATE_NOT_APPROVED", "message_en": "The template is not approved."})]
+>       order = make_order()
+                ^^^^^^^^^^^^
+
+tests/test_messages.py:95: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/conftest.py:114: in make
+    "sales_channel": event.organizer.sales_channels.get(identifier="web"),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/manager.py:87: in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:770: in get_queryset
+    return self._apply_rel_filters(queryset)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:719: in _apply_rel_filters
+    queryset = queryset.filter(**self.core_filters)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[QuerySet disabled by scopes]>, args = ()
+kwargs = {'organizer': <Organizer: Dummy>}
+
+    def error(self, *args, **kwargs):
+>       raise ScopeError("A scope on dimension(s) {} needs to be active for this query.".format(
+            ', '.join(self.__missing_scopes)
+        ))
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+
+../v-new/lib/python3.13/site-packages/django_scopes/manager.py:31: ScopeError
+_____________________ test_a_short_failure_is_tried_again ______________________
+[gw1] linux -- Python 3.13.18 /tmp/v-new/bin/python
+
+self = <django.db.models.fields.related_descriptors.create_reverse_many_to_one_manager.<locals>.RelatedManager object at 0x7f0ebb715a70>
+
+    def get_queryset(self):
+        # Even if this relation is not to pk, we require still pk value.
+        # The wish is that the instance has been already saved to DB,
+        # although having a pk value isn't a guarantee of that.
+        if not self.instance._is_pk_set():
+            raise ValueError(
+                f"{self.instance.__class__.__name__!r} instance needs to have a "
+                f"primary key value before this relationship can be used."
+            )
+        try:
+>           return self.instance._prefetched_objects_cache[
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                self.field.remote_field.cache_name
+            ]
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:765: AttributeError
+
+During handling of the above exception, another exception occurred:
+
+make_order = <function make_order.<locals>.make at 0x7f0ebacc0680>
+api = <tests.conftest.FakeArabyBot object at 0x7f0eb8de7530>
+django_capture_on_commit_callbacks = <bound method TestCase.captureOnCommitCallbacks of <class 'django.test.testcases.TestCase'>>
+
+    @pytest.mark.django_db
+    def test_a_short_failure_is_tried_again(make_order, api, django_capture_on_commit_callbacks):
+        down = (503, {"success": False, "error_code": "SERVER", "message_en": "Try again."})
+        api.answers = [down] * 3  # the client tries three times by itself, then the task starts again
+>       order = make_order()
+                ^^^^^^^^^^^^
+
+tests/test_messages.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/conftest.py:114: in make
+    "sales_channel": event.organizer.sales_channels.get(identifier="web"),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/manager.py:87: in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:770: in get_queryset
+    return self._apply_rel_filters(queryset)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:719: in _apply_rel_filters
+    queryset = queryset.filter(**self.core_filters)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[QuerySet disabled by scopes]>, args = ()
+kwargs = {'organizer': <Organizer: Dummy>}
+
+    def error(self, *args, **kwargs):
+>       raise ScopeError("A scope on dimension(s) {} needs to be active for this query.".format(
+            ', '.join(self.__missing_scopes)
+        ))
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+
+../v-new/lib/python3.13/site-packages/django_scopes/manager.py:31: ScopeError
+_____________________ test_a_lost_message_is_started_again _____________________
+[gw1] linux -- Python 3.13.18 /tmp/v-new/bin/python
+
+self = <django.db.models.fields.related_descriptors.create_reverse_many_to_one_manager.<locals>.RelatedManager object at 0x7f0ebacc2df0>
+
+    def get_queryset(self):
+        # Even if this relation is not to pk, we require still pk value.
+        # The wish is that the instance has been already saved to DB,
+        # although having a pk value isn't a guarantee of that.
+        if not self.instance._is_pk_set():
+            raise ValueError(
+                f"{self.instance.__class__.__name__!r} instance needs to have a "
+                f"primary key value before this relationship can be used."
+            )
+        try:
+>           return self.instance._prefetched_objects_cache[
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                self.field.remote_field.cache_name
+            ]
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:765: AttributeError
+
+During handling of the above exception, another exception occurred:
+
+make_order = <function make_order.<locals>.make at 0x7f0ebacc2a20>
+api = <tests.conftest.FakeArabyBot object at 0x7f0eb84ddae0>
+django_capture_on_commit_callbacks = <bound method TestCase.captureOnCommitCallbacks of <class 'django.test.testcases.TestCase'>>
+
+    @pytest.mark.django_db
+    def test_a_lost_message_is_started_again(make_order, api, django_capture_on_commit_callbacks):
+>       order = make_order(status=Order.STATUS_PAID)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_messages.py:118: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/conftest.py:114: in make
+    "sales_channel": event.organizer.sales_channels.get(identifier="web"),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/manager.py:87: in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:770: in get_queryset
+    return self._apply_rel_filters(queryset)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:719: in _apply_rel_filters
+    queryset = queryset.filter(**self.core_filters)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[QuerySet disabled by scopes]>, args = ()
+kwargs = {'organizer': <Organizer: Dummy>}
+
+    def error(self, *args, **kwargs):
+>       raise ScopeError("A scope on dimension(s) {} needs to be active for this query.".format(
+            ', '.join(self.__missing_scopes)
+        ))
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+
+../v-new/lib/python3.13/site-packages/django_scopes/manager.py:31: ScopeError
+____________________ test_the_reminder_comes_when_it_is_due ____________________
+[gw1] linux -- Python 3.13.18 /tmp/v-new/bin/python
+
+self = <django.db.models.fields.related_descriptors.create_reverse_many_to_one_manager.<locals>.RelatedManager object at 0x7f0eb8436a30>
+
+    def get_queryset(self):
+        # Even if this relation is not to pk, we require still pk value.
+        # The wish is that the instance has been already saved to DB,
+        # although having a pk value isn't a guarantee of that.
+        if not self.instance._is_pk_set():
+            raise ValueError(
+                f"{self.instance.__class__.__name__!r} instance needs to have a "
+                f"primary key value before this relationship can be used."
+            )
+        try:
+>           return self.instance._prefetched_objects_cache[
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                self.field.remote_field.cache_name
+            ]
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:765: AttributeError
+
+During handling of the above exception, another exception occurred:
+
+event = <Event: Winter concert>
+make_order = <function make_order.<locals>.make at 0x7f0ebacc3f60>
+api = <tests.conftest.FakeArabyBot object at 0x7f0eb84dde10>
+django_capture_on_commit_callbacks = <bound method TestCase.captureOnCommitCallbacks of <class 'django.test.testcases.TestCase'>>
+
+    @pytest.mark.django_db
+    def test_the_reminder_comes_when_it_is_due(event, make_order, api, django_capture_on_commit_callbacks):
+>       order = make_order(status=Order.STATUS_PAID)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_messages.py:132: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/conftest.py:114: in make
+    "sales_channel": event.organizer.sales_channels.get(identifier="web"),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/manager.py:87: in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:770: in get_queryset
+    return self._apply_rel_filters(queryset)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:719: in _apply_rel_filters
+    queryset = queryset.filter(**self.core_filters)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[QuerySet disabled by scopes]>, args = ()
+kwargs = {'organizer': <Organizer: Dummy>}
+
+    def error(self, *args, **kwargs):
+>       raise ScopeError("A scope on dimension(s) {} needs to be active for this query.".format(
+            ', '.join(self.__missing_scopes)
+        ))
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+
+../v-new/lib/python3.13/site-packages/django_scopes/manager.py:31: ScopeError
+_________________ test_no_reminder_once_the_event_has_started __________________
+[gw1] linux -- Python 3.13.18 /tmp/v-new/bin/python
+
+self = <django.db.models.fields.related_descriptors.create_reverse_many_to_one_manager.<locals>.RelatedManager object at 0x7f0eb8437ed0>
+
+    def get_queryset(self):
+        # Even if this relation is not to pk, we require still pk value.
+        # The wish is that the instance has been already saved to DB,
+        # although having a pk value isn't a guarantee of that.
+        if not self.instance._is_pk_set():
+            raise ValueError(
+                f"{self.instance.__class__.__name__!r} instance needs to have a "
+                f"primary key value before this relationship can be used."
+            )
+        try:
+>           return self.instance._prefetched_objects_cache[
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                self.field.remote_field.cache_name
+            ]
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:765: AttributeError
+
+During handling of the above exception, another exception occurred:
+
+event = <Event: Winter concert>
+make_order = <function make_order.<locals>.make at 0x7f0ebacc3e20>
+api = <tests.conftest.FakeArabyBot object at 0x7f0ebbfe5f50>
+django_capture_on_commit_callbacks = <bound method TestCase.captureOnCommitCallbacks of <class 'django.test.testcases.TestCase'>>
+
+    @pytest.mark.django_db
+    def test_no_reminder_once_the_event_has_started(event, make_order, api, django_capture_on_commit_callbacks):
+>       order = make_order(status=Order.STATUS_PAID)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_messages.py:152: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/conftest.py:114: in make
+    "sales_channel": event.organizer.sales_channels.get(identifier="web"),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/manager.py:87: in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:770: in get_queryset
+    return self._apply_rel_filters(queryset)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:719: in _apply_rel_filters
+    queryset = queryset.filter(**self.core_filters)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[QuerySet disabled by scopes]>, args = ()
+kwargs = {'organizer': <Organizer: Dummy>}
+
+    def error(self, *args, **kwargs):
+>       raise ScopeError("A scope on dimension(s) {} needs to be active for this query.".format(
+            ', '.join(self.__missing_scopes)
+        ))
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+
+../v-new/lib/python3.13/site-packages/django_scopes/manager.py:31: ScopeError
+_____________________ test_the_buyer_gets_the_tickets_once _____________________
+[gw0] linux -- Python 3.13.18 /tmp/v-new/bin/python
+
+self = <django.db.models.fields.related_descriptors.create_reverse_many_to_one_manager.<locals>.RelatedManager object at 0x7fb4aa09c690>
+
+    def get_queryset(self):
+        # Even if this relation is not to pk, we require still pk value.
+        # The wish is that the instance has been already saved to DB,
+        # although having a pk value isn't a guarantee of that.
+        if not self.instance._is_pk_set():
+            raise ValueError(
+                f"{self.instance.__class__.__name__!r} instance needs to have a "
+                f"primary key value before this relationship can be used."
+            )
+        try:
+>           return self.instance._prefetched_objects_cache[
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                self.field.remote_field.cache_name
+            ]
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:765: AttributeError
+
+During handling of the above exception, another exception occurred:
+
+make_order = <function make_order.<locals>.make at 0x7fb4958393a0>
+api = <tests.conftest.FakeArabyBot object at 0x7fb49a3eb770>
+django_capture_on_commit_callbacks = <bound method TestCase.captureOnCommitCallbacks of <class 'django.test.testcases.TestCase'>>
+
+    @pytest.mark.django_db
+    def test_the_buyer_gets_the_tickets_once(make_order, api, django_capture_on_commit_callbacks):
+>       order = make_order()
+                ^^^^^^^^^^^^
+
+tests/test_messages.py:39: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/conftest.py:114: in make
+    "sales_channel": event.organizer.sales_channels.get(identifier="web"),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/manager.py:87: in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:770: in get_queryset
+    return self._apply_rel_filters(queryset)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:719: in _apply_rel_filters
+    queryset = queryset.filter(**self.core_filters)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[QuerySet disabled by scopes]>, args = ()
+kwargs = {'organizer': <Organizer: Dummy>}
+
+    def error(self, *args, **kwargs):
+>       raise ScopeError("A scope on dimension(s) {} needs to be active for this query.".format(
+            ', '.join(self.__missing_scopes)
+        ))
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+
+../v-new/lib/python3.13/site-packages/django_scopes/manager.py:31: ScopeError
+_____________ test_nothing_without_consent_and_a_number[changes0] ______________
+[gw0] linux -- Python 3.13.18 /tmp/v-new/bin/python
+
+self = <django.db.models.fields.related_descriptors.create_reverse_many_to_one_manager.<locals>.RelatedManager object at 0x7fb4965b28d0>
+
+    def get_queryset(self):
+        # Even if this relation is not to pk, we require still pk value.
+        # The wish is that the instance has been already saved to DB,
+        # although having a pk value isn't a guarantee of that.
+        if not self.instance._is_pk_set():
+            raise ValueError(
+                f"{self.instance.__class__.__name__!r} instance needs to have a "
+                f"primary key value before this relationship can be used."
+            )
+        try:
+>           return self.instance._prefetched_objects_cache[
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                self.field.remote_field.cache_name
+            ]
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:765: AttributeError
+
+During handling of the above exception, another exception occurred:
+
+make_order = <function make_order.<locals>.make at 0x7fb4964ea160>
+api = <tests.conftest.FakeArabyBot object at 0x7fb496544190>
+changes = {'consent': False}
+django_capture_on_commit_callbacks = <bound method TestCase.captureOnCommitCallbacks of <class 'django.test.testcases.TestCase'>>
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("changes", [{"consent": False}, {"phone": None}, {"meta_info": "{}"}, {"meta_info": None}])
+    def test_nothing_without_consent_and_a_number(make_order, api, changes, django_capture_on_commit_callbacks):
+>       pay(make_order(**changes), django_capture_on_commit_callbacks)
+            ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_messages.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/conftest.py:114: in make
+    "sales_channel": event.organizer.sales_channels.get(identifier="web"),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/manager.py:87: in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:770: in get_queryset
+    return self._apply_rel_filters(queryset)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:719: in _apply_rel_filters
+    queryset = queryset.filter(**self.core_filters)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[QuerySet disabled by scopes]>, args = ()
+kwargs = {'organizer': <Organizer: Dummy>}
+
+    def error(self, *args, **kwargs):
+>       raise ScopeError("A scope on dimension(s) {} needs to be active for this query.".format(
+            ', '.join(self.__missing_scopes)
+        ))
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+
+../v-new/lib/python3.13/site-packages/django_scopes/manager.py:31: ScopeError
+_____________ test_nothing_without_consent_and_a_number[changes1] ______________
+[gw0] linux -- Python 3.13.18 /tmp/v-new/bin/python
+
+self = <django.db.models.fields.related_descriptors.create_reverse_many_to_one_manager.<locals>.RelatedManager object at 0x7fb49549af50>
+
+    def get_queryset(self):
+        # Even if this relation is not to pk, we require still pk value.
+        # The wish is that the instance has been already saved to DB,
+        # although having a pk value isn't a guarantee of that.
+        if not self.instance._is_pk_set():
+            raise ValueError(
+                f"{self.instance.__class__.__name__!r} instance needs to have a "
+                f"primary key value before this relationship can be used."
+            )
+        try:
+>           return self.instance._prefetched_objects_cache[
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                self.field.remote_field.cache_name
+            ]
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:765: AttributeError
+
+During handling of the above exception, another exception occurred:
+
+make_order = <function make_order.<locals>.make at 0x7fb4966d9ee0>
+api = <tests.conftest.FakeArabyBot object at 0x7fb496545450>
+changes = {'phone': None}
+django_capture_on_commit_callbacks = <bound method TestCase.captureOnCommitCallbacks of <class 'django.test.testcases.TestCase'>>
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("changes", [{"consent": False}, {"phone": None}, {"meta_info": "{}"}, {"meta_info": None}])
+    def test_nothing_without_consent_and_a_number(make_order, api, changes, django_capture_on_commit_callbacks):
+>       pay(make_order(**changes), django_capture_on_commit_callbacks)
+            ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_messages.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/conftest.py:114: in make
+    "sales_channel": event.organizer.sales_channels.get(identifier="web"),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/manager.py:87: in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:770: in get_queryset
+    return self._apply_rel_filters(queryset)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:719: in _apply_rel_filters
+    queryset = queryset.filter(**self.core_filters)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[QuerySet disabled by scopes]>, args = ()
+kwargs = {'organizer': <Organizer: Dummy>}
+
+    def error(self, *args, **kwargs):
+>       raise ScopeError("A scope on dimension(s) {} needs to be active for this query.".format(
+            ', '.join(self.__missing_scopes)
+        ))
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+
+../v-new/lib/python3.13/site-packages/django_scopes/manager.py:31: ScopeError
+_____________ test_nothing_without_consent_and_a_number[changes2] ______________
+[gw0] linux -- Python 3.13.18 /tmp/v-new/bin/python
+
+self = <django.db.models.fields.related_descriptors.create_reverse_many_to_one_manager.<locals>.RelatedManager object at 0x7fb499b1d310>
+
+    def get_queryset(self):
+        # Even if this relation is not to pk, we require still pk value.
+        # The wish is that the instance has been already saved to DB,
+        # although having a pk value isn't a guarantee of that.
+        if not self.instance._is_pk_set():
+            raise ValueError(
+                f"{self.instance.__class__.__name__!r} instance needs to have a "
+                f"primary key value before this relationship can be used."
+            )
+        try:
+>           return self.instance._prefetched_objects_cache[
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                self.field.remote_field.cache_name
+            ]
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:765: AttributeError
+
+During handling of the above exception, another exception occurred:
+
+make_order = <function make_order.<locals>.make at 0x7fb495cb85e0>
+api = <tests.conftest.FakeArabyBot object at 0x7fb498f4c2b0>
+changes = {'meta_info': '{}'}
+django_capture_on_commit_callbacks = <bound method TestCase.captureOnCommitCallbacks of <class 'django.test.testcases.TestCase'>>
+
+    @pytest.mark.django_db
+    @pytest.mark.parametrize("changes", [{"consent": False}, {"phone": None}, {"meta_info": "{}"}, {"meta_info": None}])
+    def test_nothing_without_consent_and_a_number(make_order, api, changes, django_capture_on_commit_callbacks):
+>       pay(make_order(**changes), django_capture_on_commit_callbacks)
+            ^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_messages.py:65: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/conftest.py:114: in make
+    "sales_channel": event.organizer.sales_channels.get(identifier="web"),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/manager.py:87: in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:770: in get_queryset
+    return self._apply_rel_filters(queryset)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:719: in _apply_rel_filters
+    queryset = queryset.filter(**self.core_filters)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[QuerySet disabled by scopes]>, args = ()
+kwargs = {'organizer': <Organizer: Dummy>}
+
+    def error(self, *args, **kwargs):
+>       raise ScopeError("A scope on dimension(s) {} needs to be active for this query.".format(
+            ', '.join(self.__missing_scopes)
+        ))
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+
+../v-new/lib/python3.13/site-packages/django_scopes/manager.py:31: ScopeError
+_________________ test_nothing_when_the_plugin_is_switched_off _________________
+[gw1] linux -- Python 3.13.18 /tmp/v-new/bin/python
+
+self = <django.db.models.fields.related_descriptors.create_reverse_many_to_one_manager.<locals>.RelatedManager object at 0x7f0eb7940d70>
+
+    def get_queryset(self):
+        # Even if this relation is not to pk, we require still pk value.
+        # The wish is that the instance has been already saved to DB,
+        # although having a pk value isn't a guarantee of that.
+        if not self.instance._is_pk_set():
+            raise ValueError(
+                f"{self.instance.__class__.__name__!r} instance needs to have a "
+                f"primary key value before this relationship can be used."
+            )
+        try:
+>           return self.instance._prefetched_objects_cache[
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                self.field.remote_field.cache_name
+            ]
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:765: AttributeError
+
+During handling of the above exception, another exception occurred:
+
+event = <Event: Winter concert>
+make_order = <function make_order.<locals>.make at 0x7f0eb7941120>
+api = <tests.conftest.FakeArabyBot object at 0x7f0ebb29caa0>
+django_capture_on_commit_callbacks = <bound method TestCase.captureOnCommitCallbacks of <class 'django.test.testcases.TestCase'>>
+
+    @pytest.mark.django_db
+    def test_nothing_when_the_plugin_is_switched_off(event, make_order, api, django_capture_on_commit_callbacks):
+        event.plugins = "pretix.plugins.banktransfer"
+        event.date_from = now() + timedelta(hours=3)
+        event.save()
+>       make_order("PAID", status=Order.STATUS_PAID)
+
+tests/test_messages.py:194: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/conftest.py:114: in make
+    "sales_channel": event.organizer.sales_channels.get(identifier="web"),
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/manager.py:87: in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+                   ^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:770: in get_queryset
+    return self._apply_rel_filters(queryset)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../v-new/lib/python3.13/site-packages/django/db/models/fields/related_descriptors.py:719: in _apply_rel_filters
+    queryset = queryset.filter(**self.core_filters)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[QuerySet disabled by scopes]>, args = ()
+kwargs = {'organizer': <Organizer: Dummy>}
+
+    def error(self, *args, **kwargs):
+>       raise ScopeError("A scope on dimension(s) {} needs to be active for this query.".format(
+            ', '.join(self.__missing_scopes)
+        ))
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+
+../v-new/lib/python3.13/site-packages/django_scopes/manager.py:31: ScopeError
+_______________ test_saved_with_a_warning_when_arabybot_is_away ________________
+[gw0] linux -- Python 3.13.18 /tmp/v-new/bin/python
+
+event = <Event: Winter concert>
+staff = <django.test.client.Client object at 0x7fb491e4f7f0>
+api = <tests.conftest.FakeArabyBot object at 0x7fb492042620>
+
+    @pytest.mark.django_db
+    def test_saved_with_a_warning_when_arabybot_is_away(event, staff, api):
+        api.answers = [(503, {"success": False, "message_en": "x"})] * 3
+        page = staff.post(URL, values(), follow=True).content.decode()
+>       assert "the templates were not checked" in page
+E       assert 'the templates were not checked' in '\n\n\n\n\n\n\n\n\n<!DOCTYPE html>\n<html>\n\t<head>\n\t\t<title>WhatsApp messages :: Winter concert :: \n            ..."steps">\n            </div>\n        \n            </div>\n        </form>\n    </dialog>\n    \n\t</body>\n</html>\n'
+
+tests/test_pages.py:117: AssertionError
+=============================== warnings summary ===============================
+../v-new/lib/python3.13/site-packages/django/conf/__init__.py:190
+../v-new/lib/python3.13/site-packages/django/conf/__init__.py:190
+../v-new/lib/python3.13/site-packages/django/conf/__init__.py:190
+  /tmp/v-new/lib/python3.13/site-packages/django/conf/__init__.py:190: RemovedInDjango60Warning: The FORMS_URLFIELD_ASSUME_HTTPS transitional setting is deprecated.
+    warnings.warn(
+
+../v-new/lib/python3.13/site-packages/pretix/plugins/stripe/signals.py:174
+../v-new/lib/python3.13/site-packages/pretix/plugins/stripe/signals.py:174
+../v-new/lib/python3.13/site-packages/pretix/plugins/stripe/signals.py:174
+  /tmp/v-new/lib/python3.13/site-packages/pretix/plugins/stripe/signals.py:174: DeprecationWarning: This signal will soon be only available for plugins that declare to be organizer-level
+    @receiver(nav_organizer, dispatch_uid="stripe_nav_organizer")
+
+../v-new/lib/python3.13/site-packages/pretix/plugins/ticketoutputpdf/signals.py:58
+../v-new/lib/python3.13/site-packages/pretix/plugins/ticketoutputpdf/signals.py:58
+../v-new/lib/python3.13/site-packages/pretix/plugins/ticketoutputpdf/signals.py:58
+  /tmp/v-new/lib/python3.13/site-packages/pretix/plugins/ticketoutputpdf/signals.py:58: DeprecationWarning: This signal will soon be only available for plugins that declare to be organizer-level
+    @receiver(register_multievent_data_exporters, dispatch_uid="dataexport_multievent_pdf")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_messages.py::test_nothing_without_consent_and_a_number[changes3] - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_messages.py::test_nothing_before_it_is_set_up[pretix_arabybot_key] - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_messages.py::test_nothing_before_it_is_set_up[pretix_arabybot_confirmation_template] - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_messages.py::test_language_and_sender - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_messages.py::test_a_refusal_is_in_the_history - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_messages.py::test_a_short_failure_is_tried_again - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_messages.py::test_a_lost_message_is_started_again - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_messages.py::test_the_reminder_comes_when_it_is_due - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_messages.py::test_no_reminder_once_the_event_has_started - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_messages.py::test_the_buyer_gets_the_tickets_once - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_messages.py::test_nothing_without_consent_and_a_number[changes0] - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_messages.py::test_nothing_without_consent_and_a_number[changes1] - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_messages.py::test_nothing_without_consent_and_a_number[changes2] - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_messages.py::test_nothing_when_the_plugin_is_switched_off - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_pages.py::test_saved_with_a_warning_when_arabybot_is_away - assert 'the templates were not checked' in '\n\n\n\n\n\n\n\n\n<!DOCTYPE html>\n<html>\n\t<head>\n\t\t<title>WhatsApp messages :: Winter concert :: \n            ..."steps">\n            </div>\n        \n            </div>\n        </form>\n    </dialog>\n    \n\t</body>\n</html>\n'
+15 failed, 20 passed, 9 warnings in 83.52s (0:01:23)

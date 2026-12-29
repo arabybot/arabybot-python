@@ -1,0 +1,127 @@
+['4.3.0', '4.3.1', '4.4.0', '4.4.1', '4.5.0', '4.5.1', '4.5.2', '4.6.0', '4.6.1', '4.7.0', '4.7.1', '4.8.0', '4.9.0', '4.9.1']
+== old arabybot 1.0.0,Django 4.2.30,pretix 2025.7.3,
+          ********************************************************************************
+  
+  !!
+    with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+FAILED tests/test_messages.py::test_nothing_when_the_plugin_is_switched_off - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_pages.py::test_saved_with_a_warning_when_arabybot_is_away - assert 'the templates were not checked' in '\n\n\n\n\n\n\n\n<!DOCTYPE html>\n<html>\n\t<head>\n\t\t<title>WhatsApp messages :: Winter concert :: \n            pr..."steps">\n            </div>\n        \n            </div>\n        </form>\n    </dialog>\n    \n\t</body>\n</html>\n'
+16 failed, 19 passed, 511 warnings in 74.59s (0:01:14)
+== new arabybot 1.0.0,Django 5.2.20,pretix 2026.10.2,
+          ********************************************************************************
+  
+  !!
+    with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+FAILED tests/test_messages.py::test_nothing_when_the_plugin_is_switched_off - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_pages.py::test_saved_with_a_warning_when_arabybot_is_away - assert 'the templates were not checked' in '\n\n\n\n\n\n\n\n\n<!DOCTYPE html>\n<html>\n\t<head>\n\t\t<title>WhatsApp messages :: Winter concert :: \n            ..."steps">\n            </div>\n        \n            </div>\n        </form>\n    </dialog>\n    \n\t</body>\n</html>\n'
+15 failed, 20 passed, 9 warnings in 83.52s (0:01:23)
+#### /home/runner/work/arabybot-python/arabybot-python/../out/test-new.txt
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+E       assert 'the templates were not checked' in '\n\n\n\n\n\n\n\n\n<!DOCTYPE html>\n<html>\n\t<head>\n\t\t<title>WhatsApp messages :: Winter concert :: \n            ..."steps">\n            </div>\n        \n            </div>\n        </form>\n    </dialog>\n    \n\t</body>\n</html>\n'
+FAILED tests/test_messages.py::test_nothing_without_consent_and_a_number[changes3] - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_messages.py::test_nothing_before_it_is_set_up[pretix_arabybot_key] - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_messages.py::test_nothing_before_it_is_set_up[pretix_arabybot_confirmation_template] - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_messages.py::test_language_and_sender - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_messages.py::test_a_refusal_is_in_the_history - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_messages.py::test_a_short_failure_is_tried_again - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_messages.py::test_a_lost_message_is_started_again - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_messages.py::test_the_reminder_comes_when_it_is_due - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_messages.py::test_no_reminder_once_the_event_has_started - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_messages.py::test_the_buyer_gets_the_tickets_once - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_messages.py::test_nothing_without_consent_and_a_number[changes0] - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_messages.py::test_nothing_without_consent_and_a_number[changes1] - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_messages.py::test_nothing_without_consent_and_a_number[changes2] - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_messages.py::test_nothing_when_the_plugin_is_switched_off - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_pages.py::test_saved_with_a_warning_when_arabybot_is_away - assert 'the templates were not checked' in '\n\n\n\n\n\n\n\n\n<!DOCTYPE html>\n<html>\n\t<head>\n\t\t<title>WhatsApp messages :: Winter concert :: \n            ..."steps">\n            </div>\n        \n            </div>
+#### /home/runner/work/arabybot-python/arabybot-python/../out/test-old.txt
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+E       assert (['{"pretix_arabybot_confirmation_variables": "{name}\\r\\n{event}\\r\\n{url}", "pretix_arabybot_consent_text": {"ar": ...bot_reminder_template": "", "pretix_arabybot_reminder_variables": "{name}", "pretix_arabybot_sender": "201001234567"}'] and not True)
+E        +  where True = any(<generator object test_saving.<locals>.<genexpr> at 0x7fe38df0f920>)
+E           AttributeError: 'Organizer' object has no attribute '_prefetched_objects_cache'
+E       django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+E       assert 'the templates were not checked' in '\n\n\n\n\n\n\n\n<!DOCTYPE html>\n<html>\n\t<head>\n\t\t<title>WhatsApp messages :: Winter concert :: \n            pr..."steps">\n            </div>\n        \n            </div>\n        </form>\n    </dialog>\n    \n\t</body>\n</html>\n'
+FAILED tests/test_messages.py::test_nothing_without_consent_and_a_number[changes3] - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_messages.py::test_nothing_before_it_is_set_up[pretix_arabybot_key] - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_messages.py::test_the_buyer_gets_the_tickets_once - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_messages.py::test_nothing_without_consent_and_a_number[changes0] - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_messages.py::test_nothing_without_consent_and_a_number[changes1] - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_messages.py::test_nothing_before_it_is_set_up[pretix_arabybot_confirmation_template] - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_messages.py::test_language_and_sender - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_messages.py::test_a_refusal_is_in_the_history - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_messages.py::test_nothing_without_consent_and_a_number[changes2] - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_messages.py::test_a_short_failure_is_tried_again - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_messages.py::test_no_reminder_once_the_event_has_started - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_messages.py::test_a_lost_message_is_started_again - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_messages.py::test_the_reminder_comes_when_it_is_due - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_pages.py::test_saving - assert (['{"pretix_arabybot_confirmation_variables": "{name}\\r\\n{event}\\r\\n{url}", "pretix_arabybot_consent_text": {"ar": ...bot_reminder_template": "", "pretix_arabybot_reminder_variables": "{name}", "pretix_arabybot_sender": "201001234567"}'] and not T
+FAILED tests/test_messages.py::test_nothing_when_the_plugin_is_switched_off - django_scopes.exceptions.ScopeError: A scope on dimension(s) organizer needs to be active for this query.
+FAILED tests/test_pages.py::test_saved_with_a_warning_when_arabybot_is_away - assert 'the templates were not checked' in '\n\n\n\n\n\n\n\n<!DOCTYPE html>\n<html>\n\t<head>\n\t\t<title>WhatsApp messages :: Winter concert :: \n            pr..."steps">\n            </div>\n        \n            </div>
+Installed 4 packages in 1ms
+pkg/tests/test_pages.py:160:1: W391 blank line at end of file
+Downloading isort (1.6MiB)
+ Downloaded isort
+Installed 2 packages in 1ms
+would reformat /home/runner/work/arabybot-python/arabybot-python/pkg/pretix_arabybot/messages.py
+would reformat /home/runner/work/arabybot-python/arabybot-python/pkg/pretix_arabybot/reminders.py
+would reformat /home/runner/work/arabybot-python/arabybot-python/pkg/pretix_arabybot/signals.py
+would reformat /home/runner/work/arabybot-python/arabybot-python/pkg/pretix_arabybot/views.py
+would reformat /home/runner/work/arabybot-python/arabybot-python/pkg/pretix_arabybot/forms.py
+would reformat /home/runner/work/arabybot-python/arabybot-python/pkg/pretix_arabybot/tasks.py
+would reformat /home/runner/work/arabybot-python/arabybot-python/pkg/tests/conftest.py
+would reformat /home/runner/work/arabybot-python/arabybot-python/pkg/tests/test_pages.py
+would reformat /home/runner/work/arabybot-python/arabybot-python/pkg/tests/test_messages.py
+
+Oh no! 💥 💔 💥
+11 files would be reformatted, 6 files would be left unchanged.
