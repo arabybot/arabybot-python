@@ -1,0 +1,30 @@
+=== PHP 8.4, Contao 5.7
+notification center : * 2.8.0
+./composer.json is valid
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.29
+Configuration: /home/runner/work/arabybot-python/arabybot-python/unit-5.7/phpunit.xml.dist
+
+.............................                                     29 / 29 (100%)
+
+Time: 00:00.026, Memory: 12.00 MB
+
+OK (29 tests, 81 assertions)
+ [OK] Executed 1 migrations.                                                    
+
+ [OK] All migrations completed.                                                 
+
+
+ [OK] All migrations completed.                                                 
+
+ [OK] User admin with admin permissions created.                                
+
+
+                                                         
+  There are no commands defined in the "app" namespace.  
+                                                         
+  Did you mean this?                                     
+      doctrine:mapping                                   
+                                                         
+
