@@ -1,0 +1,46 @@
+[project]
+name = "pretix-arabybot"
+dynamic = ["version"]
+description = "pretix plugin: tickets and event reminders by WhatsApp, for buyers who ask for them"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["pretix", "whatsapp", "tickets", "events", "reminder"]
+authors = [{ name = "ArabyBot", email = "support@arabybot.com" }]
+maintainers = [{ name = "ArabyBot", email = "support@arabybot.com" }]
+dependencies = ["arabybot>=1.0.0,<2"]
+
+[project.entry-points."pretix.plugin"]
+pretix_arabybot = "pretix_arabybot:PretixPluginMeta"
+
+[build-system]
+requires = ["setuptools>=77", "babel"]
+build-backend = "setuptools.build_meta"
+
+[project.urls]
+Homepage = "https://arabybot.com/?lang=en"
+Documentation = "https://github.com/arabybot/pretix-arabybot#readme"
+Repository = "https://github.com/arabybot/pretix-arabybot"
+Issues = "https://github.com/arabybot/pretix-arabybot/issues"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.dynamic]
+version = { attr = "pretix_arabybot.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["pretix_arabybot*"]
+namespaces = false
+
+[tool.black]
+line-length = 120
+extend-exclude = "migrations"
+
+[tool.isort]
+profile = "black"
+combine_as_imports = true
+line_length = 120
+known_third_party = ["pretix"]
+known_first_party = ["pretix_arabybot"]

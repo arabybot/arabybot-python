@@ -1,0 +1,25 @@
+bringing up nodes...
+bringing up nodes...
+
+.....................................                                    [100%]
+=============================== warnings summary ===============================
+../v-new/lib/python3.13/site-packages/django/conf/__init__.py:190
+../v-new/lib/python3.13/site-packages/django/conf/__init__.py:190
+../v-new/lib/python3.13/site-packages/django/conf/__init__.py:190
+  /tmp/v-new/lib/python3.13/site-packages/django/conf/__init__.py:190: RemovedInDjango60Warning: The FORMS_URLFIELD_ASSUME_HTTPS transitional setting is deprecated.
+    warnings.warn(
+
+../v-new/lib/python3.13/site-packages/pretix/plugins/stripe/signals.py:174
+../v-new/lib/python3.13/site-packages/pretix/plugins/stripe/signals.py:174
+../v-new/lib/python3.13/site-packages/pretix/plugins/stripe/signals.py:174
+  /tmp/v-new/lib/python3.13/site-packages/pretix/plugins/stripe/signals.py:174: DeprecationWarning: This signal will soon be only available for plugins that declare to be organizer-level
+    @receiver(nav_organizer, dispatch_uid="stripe_nav_organizer")
+
+../v-new/lib/python3.13/site-packages/pretix/plugins/ticketoutputpdf/signals.py:58
+../v-new/lib/python3.13/site-packages/pretix/plugins/ticketoutputpdf/signals.py:58
+../v-new/lib/python3.13/site-packages/pretix/plugins/ticketoutputpdf/signals.py:58
+  /tmp/v-new/lib/python3.13/site-packages/pretix/plugins/ticketoutputpdf/signals.py:58: DeprecationWarning: This signal will soon be only available for plugins that declare to be organizer-level
+    @receiver(register_multievent_data_exporters, dispatch_uid="dataexport_multievent_pdf")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+37 passed, 9 warnings in 79.84s (0:01:19)

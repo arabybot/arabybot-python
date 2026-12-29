@@ -1,0 +1,97 @@
+['4.3.0', '4.3.1', '4.4.0', '4.4.1', '4.5.0', '4.5.1', '4.5.2', '4.6.0', '4.6.1', '4.7.0', '4.7.1', '4.8.0', '4.9.0', '4.9.1']
+== new arabybot 1.0.0,Django 5.2.20,pretix 2026.10.2,
+          ********************************************************************************
+  
+  !!
+    with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+37 passed, 9 warnings in 79.84s (0:01:19)
+#### /home/runner/work/arabybot-python/arabybot-python/../out/test-new.txt
+Downloading black (1.9MiB)
+ Downloaded black
+Installed 7 packages in 4ms
+Downloading isort (1.6MiB)
+ Downloaded isort
+Installed 2 packages in 3ms
+Installed 4 packages in 2ms
+All done! ✨ 🍰 ✨
+15 files would be left unchanged.
+!!
+Successfully built pretix_arabybot-1.0.0.tar.gz and pretix_arabybot-1.0.0-py3-none-any.whl
+Checking dist/pretix_arabybot-1.0.0-py3-none-any.whl: [32mPASSED[0m
+Checking dist/pretix_arabybot-1.0.0.tar.gz: [32mPASSED[0m
+ Archive:
+Name Length
+---- ---------
+pretix_arabybot/__init__.py 22
+pretix_arabybot/apps.py 1121
+pretix_arabybot/forms.py 6466
+pretix_arabybot/messages.py 2914
+pretix_arabybot/models.py 861
+pretix_arabybot/reminders.py 2229
+pretix_arabybot/signals.py 3138
+pretix_arabybot/tasks.py 3262
+pretix_arabybot/urls.py 227
+pretix_arabybot/views.py 1819
+pretix_arabybot/locale/ar/LC_MESSAGES/django.mo 5787
+pretix_arabybot/locale/ar/LC_MESSAGES/django.po 5644
+pretix_arabybot/locale/de/LC_MESSAGES/django.mo 5197
+pretix_arabybot/locale/de/LC_MESSAGES/django.po 5054
+pretix_arabybot/migrations/0001_initial.py 1182
+pretix_arabybot/migrations/__init__.py 0
+pretix_arabybot/static/pretix_arabybot/icon.png 25206
+pretix_arabybot/templates/pretix_arabybot/settings.html 2346
+pretix_arabybot-1.0.0.dist-info/licenses/LICENSE 1065
+pretix_arabybot-1.0.0.dist-info/METADATA 4272
+pretix_arabybot-1.0.0.dist-info/WHEEL 91
+pretix_arabybot-1.0.0.dist-info/entry_points.txt 67
+pretix_arabybot-1.0.0.dist-info/top_level.txt 16
+pretix_arabybot-1.0.0.dist-info/RECORD 2179
+ ---------
+ 80165
+  Applying ticketoutputpdf.0010_sales_channels_migrate_data... OK
+  Applying ticketoutputpdf.0011_sales_channels_remove_old_fields... OK
+  Applying ticketoutputpdf.0012_alter_ticketlayout_layout... OK
+server after 3 s
+ok login http://localhost:8345/control/
+ok settings http://localhost:8345/control/event/hall/winter/settings/arabybot/
+  alerts ['Your changes have been saved.', "Click here to do a license compliance check to make sure your usage of pretix is in line with pretix' license."]
+ok save http://localhost:8345/control/event/hall/winter/settings/arabybot/
+  alerts ['We could not save your changes. See below for details.\nTemplate - This number has no template with this name.', "Click here to do a license compliance check to make sure your usage of pretix is in line with pretix' license.", 'Template\nOptional\nThis number has no template with this name.\nThe name of an approved WhatsApp template. Leave empty to send nothing.']
+ok wrong http://localhost:8345/control/event/hall/winter/settings/arabybot/
+  after http://localhost:8345/hall/winter/order/TYLVX/do9yu5tok4zsvtbo/?thanks=1
+ok buy http://localhost:8345/hall/winter/order/TYLVX/do9yu5tok4zsvtbo/?thanks=1
+FAIL history http://localhost:8345/control/event/hall/winter/orders/ Locator.click: Timeout 12000ms exceeded.
+Call log:
+  - waiting for locator("a[href*=\"/orders/\"] strong").first
+
+ok cart2 http://localhost:8345/hall/winter/?require_cookie=true
+ok ar http://localhost:8345/hall/winter/locale/set?locale=ar&next=/hall/winter/checkout/questions/
+ok de http://localhost:8345/hall/winter/locale/set?locale=de&next=/hall/winter/checkout/questions/
+[29/Dec/2026 10:08:24] "GET /static/pretixcontrol/js/ui/quicksetup.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/pretixcontrol/js/ui/dashboard.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/pretixcontrol/js/ui/tabs.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/leaflet/leaflet.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/pretixcontrol/js/ui/geo.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/pretixbase/js/details.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/pretixbase/js/asynctask.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/pretixbase/js/reldate.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/sortable/Sortable.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/colorpicker/bootstrap-colorpicker.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/fileupload/jquery.ui.widget.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/fileupload/jquery.fileupload.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/lightbox/js/lightbox.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/are-you-sure/jquery.are-you-sure.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/pretixbase/js/addressform.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/pretixbase/js/errors.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/pretixbase/img/pretix-icon-white-mini.svg HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/fonts/opensans_regular_macroman/OpenSans-Regular-webfont.woff HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/fontawesome/fonts/fontawesome-webfont.woff2 HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/fonts/opensans_bold_macroman/OpenSans-Bold-webfont.woff HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/lightbox/images/prev.png HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/lightbox/images/next.png HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/lightbox/images/loading.gif HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/lightbox/images/close.png HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /hall/winter/locale/set?locale=de&next=/hall/winter/checkout/questions/ HTTP/1.1" 404 72980
+SENT {'to': '4930901820', 'template': 'ticket_ready', 'variables': ['-', 'Winter concert', 'http://localhost:8345/hall/winter/order/TYLVX/do9yu5tok4zsvtbo/open/8b7a62092/'], 'reference': 'pretix-751e6491a4b86c90283afd0c6e3831644bb38a05'}

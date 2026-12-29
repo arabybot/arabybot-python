@@ -1,0 +1,509 @@
+npm error code ENOENT
+npm error syscall open
+npm error path /tmp/v-new/lib/python3.13/site-packages/package.json
+npm error errno -2
+npm error enoent Could not read package.json: Error: ENOENT: no such file or directory, open '/tmp/v-new/lib/python3.13/site-packages/package.json'
+npm error enoent This is related to npm not being able to find a file.
+npm error enoent
+npm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-29T10_07_39_007Z-debug-0.log
+[29/Dec/2026 10:07:40] "GET /control/login HTTP/1.1" 200 2795
+[29/Dec/2026 10:07:41] "GET /control/login HTTP/1.1" 200 2795
+[29/Dec/2026 10:07:41] "GET /static/pretixbase/js/csrfcookieretry.js HTTP/1.1" 200 2530
+[29/Dec/2026 10:07:41] "GET /static/pretixcontrol/js/auth.js HTTP/1.1" 200 680
+[29/Dec/2026 10:07:41] "GET /static/pretixbase/img/pretix-logo.svg HTTP/1.1" 200 2405
+[29/Dec/2026 10:07:41] "GET /static/CACHE/css/auth.451fbf34a5e3.css HTTP/1.1" 200 485631
+WARNING 2026-12-29 10:07:41,343 pretix.control.views.auth auth Received report of unexpected origin value. Origin sent from JavaScript: http://localhost:8345 / Expected origin from configuration: http://localhost / HTTP Host header: localhost:8345 / HTTP origin header: http://localhost:8345 / HTTP referer header: http://localhost:8345/control/login / IP address: 127.0.0.1
+[29/Dec/2026 10:07:41] "POST /control/login/bad_origin HTTP/1.1" 200 0
+WARNING 2026-12-29 10:07:41,542 pretix.control.views.auth auth Received login form submission with unexpected origin value. Origin sent from JavaScript: http://localhost:8345 / Expected origin from configuration: http://localhost / HTTP Host header: localhost:8345 / HTTP origin header: http://localhost:8345 / HTTP referer header: http://localhost:8345/control/login / IP address: 127.0.0.1 / Login result: True
+INFO 2026-12-29 10:07:41,543 pretix.control.views.auth auth Backend login successful for user 2.
+[29/Dec/2026 10:07:41] "POST /control/login HTTP/1.1" 302 0
+WARNING 2026-12-29 10:07:41,931 pretix.base.templatetags.vite vite Failed to fetch import map from Vite dev server
+[29/Dec/2026 10:07:41] "GET /control/ HTTP/1.1" 200 21178
+[29/Dec/2026 10:07:41] "GET /static/jquery/js/jquery-3.6.4.min.js HTTP/1.1" 200 89795
+[29/Dec/2026 10:07:42] "GET /static/CACHE/css/lightbox.7c22d4116b07.css HTTP/1.1" 200 6386
+[29/Dec/2026 10:07:42] "GET /static/js/jquery.formset.js HTTP/1.1" 200 13235
+[29/Dec/2026 10:07:42] "GET /static/CACHE/css/main.4aa32dc6d5f1.css HTTP/1.1" 200 808896
+[29/Dec/2026 10:07:42] "GET /static/bootstrap/js/bootstrap.js HTTP/1.1" 200 75484
+[29/Dec/2026 10:07:42] "GET /static/typeahead/typeahead.bundle.js HTTP/1.1" 200 96186
+[29/Dec/2026 10:07:42] "GET /static/datetimepicker/bootstrap-datetimepicker.js HTTP/1.1" 200 106566
+[29/Dec/2026 10:07:42] "GET /jsi18n/en/ HTTP/1.1" 200 3346
+[29/Dec/2026 10:07:42] "GET /static/select2/select2.js HTTP/1.1" 200 155085
+[29/Dec/2026 10:07:42] "GET /static/moment/moment-with-locales.js HTTP/1.1" 200 617829
+[29/Dec/2026 10:07:42] "GET /static/select2/i18n/de.js HTTP/1.1" 200 872
+[29/Dec/2026 10:07:42] "GET /static/select2/i18n/en.js HTTP/1.1" 200 893
+[29/Dec/2026 10:07:42] "GET /static/charts/raphael-min.js HTTP/1.1" 200 90649
+[29/Dec/2026 10:07:42] "GET /static/charts/morris.js HTTP/1.1" 200 73539
+[29/Dec/2026 10:07:42] "GET /static/clipboard/clipboard.js HTTP/1.1" 200 23618
+[29/Dec/2026 10:07:42] "GET /static/cropper/cropper.js HTTP/1.1" 200 113779
+[29/Dec/2026 10:07:42] "GET /static/rrule/rrule.js HTTP/1.1" 200 130577
+[29/Dec/2026 10:07:42] "GET /static/pretixbase/js/gettextstub.js HTTP/1.1" 200 885
+[29/Dec/2026 10:07:42] "GET /static/pretixpresale/js/ui/questions.js HTTP/1.1" 200 16955
+[29/Dec/2026 10:07:42] "GET /static/pretixcontrol/js/jquery.qrcode.min.js HTTP/1.1" 200 13995
+[29/Dec/2026 10:07:42] "GET /static/pretixcontrol/js/clipboard.js HTTP/1.1" 200 666
+[29/Dec/2026 10:07:42] "GET /static/pretixcontrol/js/menu.js HTTP/1.1" 200 2027
+[29/Dec/2026 10:07:42] "GET /static/pretixcontrol/js/sb-admin-2.js HTTP/1.1" 200 1063
+[29/Dec/2026 10:07:42] "GET /static/pretixcontrol/js/ui/main.js HTTP/1.1" 200 37844
+[29/Dec/2026 10:07:42] "GET /static/pretixcontrol/js/ui/quota.js HTTP/1.1" 200 876
+[29/Dec/2026 10:07:42] "GET /static/pretixcontrol/js/ui/rrule.js HTTP/1.1" 200 535
+[29/Dec/2026 10:07:42] "GET /static/pretixcontrol/js/ui/subevent.js HTTP/1.1" 200 7580
+[29/Dec/2026 10:07:42] "GET /static/pretixcontrol/js/ui/question.js HTTP/1.1" 200 4073
+[29/Dec/2026 10:07:42] "GET /static/pretixcontrol/js/ui/variations.js HTTP/1.1" 200 2747
+[29/Dec/2026 10:07:42] "GET /static/pretixcontrol/js/ui/dragndroplist.js HTTP/1.1" 200 3061
+[29/Dec/2026 10:07:42] "GET /static/pretixcontrol/js/ui/mail.js HTTP/1.1" 200 2258
+[29/Dec/2026 10:07:42] "GET /static/pretixcontrol/js/ui/orderchange.js HTTP/1.1" 200 1853
+[29/Dec/2026 10:07:42] "GET /static/pretixcontrol/js/ui/typeahead.js HTTP/1.1" 200 5470
+[29/Dec/2026 10:07:42] "GET /static/pretixcontrol/js/ui/quicksetup.js HTTP/1.1" 200 1511
+[29/Dec/2026 10:07:42] "GET /static/pretixcontrol/js/ui/dashboard.js HTTP/1.1" 200 772
+[29/Dec/2026 10:07:42] "GET /static/pretixcontrol/js/ui/tabs.js HTTP/1.1" 200 1715
+[29/Dec/2026 10:07:42] "GET /static/leaflet/leaflet.js HTTP/1.1" 200 141833
+[29/Dec/2026 10:07:42] "GET /static/pretixcontrol/js/ui/geo.js HTTP/1.1" 200 5518
+[29/Dec/2026 10:07:42] "GET /static/pretixbase/js/details.js HTTP/1.1" 200 5073
+[29/Dec/2026 10:07:42] "GET /static/pretixbase/js/reldate.js HTTP/1.1" 200 1512
+[29/Dec/2026 10:07:42] "GET /static/pretixbase/js/asynctask.js HTTP/1.1" 200 11289
+[29/Dec/2026 10:07:42] "GET /static/sortable/Sortable.js HTTP/1.1" 200 120382
+[29/Dec/2026 10:07:42] "GET /static/colorpicker/bootstrap-colorpicker.js HTTP/1.1" 200 38755
+[29/Dec/2026 10:07:42] "GET /static/fileupload/jquery.ui.widget.js HTTP/1.1" 200 16089
+[29/Dec/2026 10:07:42] "GET /static/fileupload/jquery.fileupload.js HTTP/1.1" 200 63769
+[29/Dec/2026 10:07:42] "GET /static/lightbox/js/lightbox.js HTTP/1.1" 200 15887
+[29/Dec/2026 10:07:42] "GET /static/are-you-sure/jquery.are-you-sure.js HTTP/1.1" 200 5559
+[29/Dec/2026 10:07:42] "GET /static/pretixbase/js/addressform.js HTTP/1.1" 200 7213
+[29/Dec/2026 10:07:42] "GET /static/pretixbase/js/errors.js HTTP/1.1" 200 407
+[29/Dec/2026 10:07:42] "GET /static/pretixbase/img/pretix-icon-white-mini.svg HTTP/1.1" 200 1364
+[29/Dec/2026 10:07:42] "GET /static/fonts/opensans_italic_macroman/OpenSans-Italic-webfont.woff HTTP/1.1" 200 23188
+[29/Dec/2026 10:07:42] "GET /static/fonts/opensans_regular_macroman/OpenSans-Regular-webfont.woff HTTP/1.1" 200 22660
+[29/Dec/2026 10:07:42] "GET /static/fonts/opensans_bold_macroman/OpenSans-Bold-webfont.woff HTTP/1.1" 200 22432
+[29/Dec/2026 10:07:42] "GET /static/fontawesome/fonts/fontawesome-webfont.woff2 HTTP/1.1" 200 77160
+[29/Dec/2026 10:07:42] "GET /static/lightbox/images/prev.png HTTP/1.1" 200 1360
+[29/Dec/2026 10:07:42] "GET /static/lightbox/images/loading.gif HTTP/1.1" 200 8476
+[29/Dec/2026 10:07:42] "GET /static/lightbox/images/next.png HTTP/1.1" 200 1350
+[29/Dec/2026 10:07:42] "GET /static/lightbox/images/close.png HTTP/1.1" 200 280
+[29/Dec/2026 10:07:42] "GET /control/widgets.json HTTP/1.1" 200 755
+[29/Dec/2026 10:07:42] "GET /control/event/hall/winter/settings/arabybot/ HTTP/1.1" 200 41174
+[29/Dec/2026 10:07:42] "GET /static/CACHE/css/lightbox.7c22d4116b07.css HTTP/1.1" 200 6386
+[29/Dec/2026 10:07:42] "GET /static/CACHE/css/main.4aa32dc6d5f1.css HTTP/1.1" 200 808896
+[29/Dec/2026 10:07:42] "GET /static/pretixbase/img/flags/gb.png HTTP/1.1" 200 599
+[29/Dec/2026 10:07:42] "GET /static/pretixbase/img/flags/arab-league.png HTTP/1.1" 200 417
+[29/Dec/2026 10:07:42] "GET /static/pretixbase/img/flags/de.png HTTP/1.1" 200 545
+[29/Dec/2026 10:07:44] "POST /control/event/hall/winter/settings/arabybot/ HTTP/1.1" 302 0
+[29/Dec/2026 10:07:45] "GET /control/event/hall/winter/settings/arabybot/ HTTP/1.1" 200 41404
+[29/Dec/2026 10:07:45] "GET /static/CACHE/css/lightbox.7c22d4116b07.css HTTP/1.1" 200 6386
+[29/Dec/2026 10:07:45] "GET /static/CACHE/css/main.4aa32dc6d5f1.css HTTP/1.1" 200 808896
+[29/Dec/2026 10:07:46] "POST /control/event/hall/winter/settings/arabybot/ HTTP/1.1" 200 41589
+[29/Dec/2026 10:07:46] "GET /static/CACHE/css/lightbox.7c22d4116b07.css HTTP/1.1" 200 6386
+[29/Dec/2026 10:07:46] "GET /static/CACHE/css/main.4aa32dc6d5f1.css HTTP/1.1" 200 808896
+[29/Dec/2026 10:07:47] "GET /hall/winter/ HTTP/1.1" 200 17083
+[29/Dec/2026 10:07:47] "GET /static/pretixpresale/js/floatformat.js HTTP/1.1" 200 871
+[29/Dec/2026 10:07:47] "GET /static/pretixpresale/js/ui/main.js HTTP/1.1" 200 30206
+[29/Dec/2026 10:07:47] "GET /static/pretixpresale/js/ui/sso.js HTTP/1.1" 200 1542
+[29/Dec/2026 10:07:47] "GET /static/slider/bootstrap-slider.js HTTP/1.1" 200 71371
+[29/Dec/2026 10:07:47] "GET /static/pretixpresale/js/ui/cookieconsent.js HTTP/1.1" 200 5390
+[29/Dec/2026 10:07:47] "GET /static/moment/moment-timezone-with-data-1970-2030.js HTTP/1.1" 200 153037
+[29/Dec/2026 10:07:47] "GET /static/pretixpresale/js/ui/cart.js HTTP/1.1" 200 6331
+[29/Dec/2026 10:07:47] "GET /static/pretixpresale/js/ui/iframe.js HTTP/1.1" 200 359
+[29/Dec/2026 10:07:47] "GET /hall/winter/theme.css?version=c534d21b5f04-1798538867-1798538867 HTTP/1.1" 200 2380
+[29/Dec/2026 10:07:47] "GET /static/CACHE/css/main.ec66b66e60db.css HTTP/1.1" 200 660797
+[29/Dec/2026 10:07:47] "GET /static/pretixbase/js/deanonymize_email.js HTTP/1.1" 200 394
+WARNING 2026-12-29 10:07:48,899 kombu.connection connection No hostname was supplied. Reverting to default 'localhost'
+INFO 2026-12-29 10:07:48,964 celery.app.trace trace Task pretix.base.services.cart.add_items_to_cart[d6d3ab10-45f8-400b-a941-94f31766d18f] succeeded in 0.06207285599998613s: None
+[29/Dec/2026 10:07:48] "POST /hall/winter/cart/add?next=/hall/winter/&next_error=/hall/winter/ HTTP/1.1" 200 565
+[29/Dec/2026 10:07:49] "GET /hall/winter/?require_cookie=true HTTP/1.1" 200 25683
+[29/Dec/2026 10:07:49] "GET /static/CACHE/css/main.ec66b66e60db.css HTTP/1.1" 200 660797
+[29/Dec/2026 10:07:49] "GET /hall/winter/theme.css?version=c534d21b5f04-1798538869-1798538869 HTTP/1.1" 200 2341
+DEBUG 2026-12-29 10:07:52,946 MARKDOWN core Successfully imported extension module "markdown.extensions.sane_lists".
+DEBUG 2026-12-29 10:07:52,946 MARKDOWN core Successfully loaded extension "markdown.extensions.sane_lists.SaneListExtension".
+DEBUG 2026-12-29 10:07:52,946 MARKDOWN core Successfully imported extension module "markdown.extensions.nl2br".
+DEBUG 2026-12-29 10:07:52,946 MARKDOWN core Successfully loaded extension "markdown.extensions.nl2br.Nl2BrExtension".
+DEBUG 2026-12-29 10:07:52,946 MARKDOWN core Successfully loaded extension "pretix.base.templatetags.rich_text.LinkifyAndCleanExtension".
+DEBUG 2026-12-29 10:07:52,947 MARKDOWN core Successfully imported extension module "markdown.extensions.sane_lists".
+DEBUG 2026-12-29 10:07:52,947 MARKDOWN core Successfully loaded extension "markdown.extensions.sane_lists.SaneListExtension".
+DEBUG 2026-12-29 10:07:52,947 MARKDOWN core Successfully imported extension module "markdown.extensions.nl2br".
+DEBUG 2026-12-29 10:07:52,947 MARKDOWN core Successfully loaded extension "markdown.extensions.nl2br.Nl2BrExtension".
+DEBUG 2026-12-29 10:07:52,947 MARKDOWN core Successfully loaded extension "pretix.base.templatetags.rich_text.LinkifyAndCleanExtension".
+INFO 2026-12-29 10:07:52,977 celery.app.trace trace Task pretix.presale.checkoutflow._update_is_business_heuristic[701a82be-90fa-45e7-b347-18cf77f0d756] succeeded in 0.0029920850000166865s: None
+[29/Dec/2026 10:07:53] "GET /hall/winter/checkout/questions/ HTTP/1.1" 200 47417
+[29/Dec/2026 10:07:53] "GET /static/CACHE/css/main.ec66b66e60db.css HTTP/1.1" 200 660797
+[29/Dec/2026 10:07:53] "GET /hall/winter/theme.css?version=c534d21b5f04-1798538872-1798538872 HTTP/1.1" 200 2316
+[29/Dec/2026 10:07:53] "GET /js_helpers/address_form/?invoice=true&organizer=hall&event=winter&locale=en&is_business=individual&country=AF&transmission_type=email&transmission_type_required=false HTTP/1.1" 200 801
+DEBUG 2026-12-29 10:07:55,037 MARKDOWN core Successfully imported extension module "markdown.extensions.sane_lists".
+DEBUG 2026-12-29 10:07:55,037 MARKDOWN core Successfully loaded extension "markdown.extensions.sane_lists.SaneListExtension".
+DEBUG 2026-12-29 10:07:55,037 MARKDOWN core Successfully imported extension module "markdown.extensions.nl2br".
+DEBUG 2026-12-29 10:07:55,037 MARKDOWN core Successfully loaded extension "markdown.extensions.nl2br.Nl2BrExtension".
+DEBUG 2026-12-29 10:07:55,037 MARKDOWN core Successfully loaded extension "pretix.base.templatetags.rich_text.LinkifyAndCleanExtension".
+DEBUG 2026-12-29 10:07:55,037 MARKDOWN core Successfully imported extension module "markdown.extensions.sane_lists".
+DEBUG 2026-12-29 10:07:55,037 MARKDOWN core Successfully loaded extension "markdown.extensions.sane_lists.SaneListExtension".
+DEBUG 2026-12-29 10:07:55,037 MARKDOWN core Successfully imported extension module "markdown.extensions.nl2br".
+DEBUG 2026-12-29 10:07:55,037 MARKDOWN core Successfully loaded extension "markdown.extensions.nl2br.Nl2BrExtension".
+DEBUG 2026-12-29 10:07:55,037 MARKDOWN core Successfully loaded extension "pretix.base.templatetags.rich_text.LinkifyAndCleanExtension".
+INFO 2026-12-29 10:07:55,052 celery.app.trace trace Task pretix.presale.checkoutflow._update_is_business_heuristic[e75be4b4-a398-4b80-8e48-bf0e1e13b481] succeeded in 0.010141731999993908s: None
+[29/Dec/2026 10:07:55] "POST /hall/winter/checkout/questions/ HTTP/1.1" 302 0
+DEBUG 2026-12-29 10:07:55,091 MARKDOWN core Successfully imported extension module "markdown.extensions.sane_lists".
+DEBUG 2026-12-29 10:07:55,091 MARKDOWN core Successfully loaded extension "markdown.extensions.sane_lists.SaneListExtension".
+DEBUG 2026-12-29 10:07:55,091 MARKDOWN core Successfully imported extension module "markdown.extensions.nl2br".
+DEBUG 2026-12-29 10:07:55,091 MARKDOWN core Successfully loaded extension "markdown.extensions.nl2br.Nl2BrExtension".
+DEBUG 2026-12-29 10:07:55,091 MARKDOWN core Successfully loaded extension "pretix.base.templatetags.rich_text.LinkifyAndCleanExtension".
+DEBUG 2026-12-29 10:07:55,091 MARKDOWN core Successfully loaded extension "pretix.base.templatetags.rich_text.SnippetExtension".
+[29/Dec/2026 10:07:55] "GET /hall/winter/checkout/confirm/ HTTP/1.1" 200 21299
+[29/Dec/2026 10:07:55] "GET /static/CACHE/css/main.ec66b66e60db.css HTTP/1.1" 200 660797
+[29/Dec/2026 10:07:55] "GET /hall/winter/theme.css?version=c534d21b5f04-1798538875-1798538875 HTTP/1.1" 200 2374
+INFO 2026-12-29 10:07:58,063 celery.app.trace trace Task pretix.base.services.notifications.notify[15af0249-490b-4f25-b50c-d1dbde744a08] succeeded in 0.009759070000001202s: None
+INFO 2026-12-29 10:07:58,066 celery.app.trace trace Task pretix.api.webhooks.notify_webhooks[654fd76d-cd0d-45c5-9f09-8b007bdb3aba] succeeded in 0.003046546000007311s: None
+INFO 2026-12-29 10:07:58,070 celery.app.trace trace Task pretix.api.webhooks.notify_webhooks[98c302aa-f388-4616-8e33-398403274c18] succeeded in 0.003352634999998827s: None
+INFO 2026-12-29 10:07:58,077 celery.app.trace trace Task pretix.base.services.notifications.notify[09e1021c-0629-4e63-91ba-3c107b168b82] succeeded in 0.006774509000024409s: None
+INFO 2026-12-29 10:07:58,081 celery.app.trace trace Task pretix.api.webhooks.notify_webhooks[3de5d686-dc52-4d3d-ab56-f797f4b0a0ff] succeeded in 0.003612508000003345s: None
+December 29, 2026 - 10:07:38
+Django version 5.2.20, using settings 'pretix.settings'
+Starting development server at http://127.0.0.1:8345/
+Quit the server with CONTROL-C.
+
+WARNING: This is a development server. Do not use it in a production setting. Use a production WSGI or ASGI server instead.
+For more information on production servers see: https://docs.djangoproject.com/en/5.2/howto/deployment/
+SENT {'to': '4930901820', 'template': 'ticket_ready', 'variables': ['-', 'Winter concert', 'http://localhost:8345/hall/winter/order/TYLVX/do9yu5tok4zsvtbo/open/8b7a62092/'], 'reference': 'pretix-751e6491a4b86c90283afd0c6e3831644bb38a05'}
+INFO 2026-12-29 10:07:58,098 celery.app.trace trace Task pretix_arabybot.tasks.send_message[4ecb56be-d6a4-477c-be94-14af8bef78b7] succeeded in 0.016281501000008802s: None
+DEBUG 2026-12-29 10:07:58,105 MARKDOWN core Successfully imported extension module "markdown.extensions.sane_lists".
+DEBUG 2026-12-29 10:07:58,105 MARKDOWN core Successfully loaded extension "markdown.extensions.sane_lists.SaneListExtension".
+DEBUG 2026-12-29 10:07:58,106 MARKDOWN core Successfully imported extension module "markdown.extensions.tables".
+DEBUG 2026-12-29 10:07:58,106 MARKDOWN core Successfully loaded extension "markdown.extensions.tables.TableExtension".
+DEBUG 2026-12-29 10:07:58,106 MARKDOWN core Successfully loaded extension "pretix.base.templatetags.rich_text.EmailNl2BrExtension".
+DEBUG 2026-12-29 10:07:58,106 MARKDOWN core Successfully loaded extension "pretix.base.templatetags.rich_text.LinkifyAndCleanExtension".
+DEBUG 2026-12-29 10:07:58,109 MARKDOWN core Successfully imported extension module "markdown.extensions.sane_lists".
+DEBUG 2026-12-29 10:07:58,109 MARKDOWN core Successfully loaded extension "markdown.extensions.sane_lists.SaneListExtension".
+DEBUG 2026-12-29 10:07:58,109 MARKDOWN core Successfully imported extension module "markdown.extensions.tables".
+DEBUG 2026-12-29 10:07:58,109 MARKDOWN core Successfully loaded extension "markdown.extensions.tables.TableExtension".
+DEBUG 2026-12-29 10:07:58,109 MARKDOWN core Successfully loaded extension "pretix.base.templatetags.rich_text.EmailNl2BrExtension".
+DEBUG 2026-12-29 10:07:58,109 MARKDOWN core Successfully loaded extension "pretix.base.templatetags.rich_text.LinkifyAndCleanExtension".
+ERROR 2026-12-29 10:07:58,184 pretix.base.mail mail Error sending email dee41638-bbf2-406a-b13c-9199902b7004
+Traceback (most recent call last):
+  File "/tmp/v-new/lib/python3.13/site-packages/pretix/base/services/mail.py", line 655, in mail_send_task
+    backend.send_messages([email])
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/mail/backends/smtp.py", line 146, in send_messages
+    new_conn_created = self.open()
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/mail/backends/smtp.py", line 92, in open
+    self._partial_connection = self.connection_class(
+                               ~~~~~~~~~~~~~~~~~~~~~^
+        self.host, self.port, **connection_params
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/runner/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/smtplib.py", line 263, in __init__
+    (code, msg) = self.connect(host, port)
+                  ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/runner/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/smtplib.py", line 350, in connect
+    self.sock = self._get_socket(host, port, self.timeout)
+                ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/smtplib.py", line 320, in _get_socket
+    return socket.create_connection((host, port), timeout,
+           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+                                    self.source_address)
+                                    ^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/socket.py", line 868, in create_connection
+    raise exceptions[0]
+  File "/home/runner/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/socket.py", line 853, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [Errno 111] Connection refused
+INFO 2026-12-29 10:07:58,194 celery.app.trace trace Task pretix.base.services.mail.mail_send_task[49151d65-25bf-40a3-81fc-e74cd771fcb3] retry: Retry in 10s
+ERROR 2026-12-29 10:07:58,211 pretix.base.mail mail Error sending email dee41638-bbf2-406a-b13c-9199902b7004
+Traceback (most recent call last):
+  File "/tmp/v-new/lib/python3.13/site-packages/pretix/base/services/mail.py", line 655, in mail_send_task
+    backend.send_messages([email])
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/mail/backends/smtp.py", line 146, in send_messages
+    new_conn_created = self.open()
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/mail/backends/smtp.py", line 92, in open
+    self._partial_connection = self.connection_class(
+                               ~~~~~~~~~~~~~~~~~~~~~^
+        self.host, self.port, **connection_params
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/runner/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/smtplib.py", line 263, in __init__
+    (code, msg) = self.connect(host, port)
+                  ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/runner/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/smtplib.py", line 350, in connect
+    self.sock = self._get_socket(host, port, self.timeout)
+                ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/smtplib.py", line 320, in _get_socket
+    return socket.create_connection((host, port), timeout,
+           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+                                    self.source_address)
+                                    ^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/socket.py", line 868, in create_connection
+    raise exceptions[0]
+  File "/home/runner/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/socket.py", line 853, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [Errno 111] Connection refused
+INFO 2026-12-29 10:07:58,222 celery.app.trace trace Task pretix.base.services.mail.mail_send_task[49151d65-25bf-40a3-81fc-e74cd771fcb3] retry: Retry in 30s
+ERROR 2026-12-29 10:07:58,238 pretix.base.mail mail Error sending email dee41638-bbf2-406a-b13c-9199902b7004
+Traceback (most recent call last):
+  File "/tmp/v-new/lib/python3.13/site-packages/pretix/base/services/mail.py", line 655, in mail_send_task
+    backend.send_messages([email])
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/mail/backends/smtp.py", line 146, in send_messages
+    new_conn_created = self.open()
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/mail/backends/smtp.py", line 92, in open
+    self._partial_connection = self.connection_class(
+                               ~~~~~~~~~~~~~~~~~~~~~^
+        self.host, self.port, **connection_params
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/runner/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/smtplib.py", line 263, in __init__
+    (code, msg) = self.connect(host, port)
+                  ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/runner/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/smtplib.py", line 350, in connect
+    self.sock = self._get_socket(host, port, self.timeout)
+                ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/smtplib.py", line 320, in _get_socket
+    return socket.create_connection((host, port), timeout,
+           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+                                    self.source_address)
+                                    ^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/socket.py", line 868, in create_connection
+    raise exceptions[0]
+  File "/home/runner/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/socket.py", line 853, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [Errno 111] Connection refused
+INFO 2026-12-29 10:07:58,247 celery.app.trace trace Task pretix.base.services.mail.mail_send_task[49151d65-25bf-40a3-81fc-e74cd771fcb3] retry: Retry in 60s
+ERROR 2026-12-29 10:07:58,262 pretix.base.mail mail Error sending email dee41638-bbf2-406a-b13c-9199902b7004
+Traceback (most recent call last):
+  File "/tmp/v-new/lib/python3.13/site-packages/pretix/base/services/mail.py", line 655, in mail_send_task
+    backend.send_messages([email])
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/mail/backends/smtp.py", line 146, in send_messages
+    new_conn_created = self.open()
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/mail/backends/smtp.py", line 92, in open
+    self._partial_connection = self.connection_class(
+                               ~~~~~~~~~~~~~~~~~~~~~^
+        self.host, self.port, **connection_params
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/runner/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/smtplib.py", line 263, in __init__
+    (code, msg) = self.connect(host, port)
+                  ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/runner/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/smtplib.py", line 350, in connect
+    self.sock = self._get_socket(host, port, self.timeout)
+                ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/smtplib.py", line 320, in _get_socket
+    return socket.create_connection((host, port), timeout,
+           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+                                    self.source_address)
+                                    ^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/socket.py", line 868, in create_connection
+    raise exceptions[0]
+  File "/home/runner/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/socket.py", line 853, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [Errno 111] Connection refused
+INFO 2026-12-29 10:07:58,268 celery.app.trace trace Task pretix.base.services.mail.mail_send_task[49151d65-25bf-40a3-81fc-e74cd771fcb3] retry: Retry in 300s
+ERROR 2026-12-29 10:07:58,284 pretix.base.mail mail Error sending email dee41638-bbf2-406a-b13c-9199902b7004
+Traceback (most recent call last):
+  File "/tmp/v-new/lib/python3.13/site-packages/pretix/base/services/mail.py", line 655, in mail_send_task
+    backend.send_messages([email])
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/mail/backends/smtp.py", line 146, in send_messages
+    new_conn_created = self.open()
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/mail/backends/smtp.py", line 92, in open
+    self._partial_connection = self.connection_class(
+                               ~~~~~~~~~~~~~~~~~~~~~^
+        self.host, self.port, **connection_params
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/runner/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/smtplib.py", line 263, in __init__
+    (code, msg) = self.connect(host, port)
+                  ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/runner/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/smtplib.py", line 350, in connect
+    self.sock = self._get_socket(host, port, self.timeout)
+                ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/smtplib.py", line 320, in _get_socket
+    return socket.create_connection((host, port), timeout,
+           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+                                    self.source_address)
+                                    ^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/socket.py", line 868, in create_connection
+    raise exceptions[0]
+  File "/home/runner/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/socket.py", line 853, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [Errno 111] Connection refused
+INFO 2026-12-29 10:07:58,292 celery.app.trace trace Task pretix.base.services.mail.mail_send_task[49151d65-25bf-40a3-81fc-e74cd771fcb3] retry: Retry in 900s
+ERROR 2026-12-29 10:07:58,309 pretix.base.mail mail Error sending email dee41638-bbf2-406a-b13c-9199902b7004
+Traceback (most recent call last):
+  File "/tmp/v-new/lib/python3.13/site-packages/pretix/base/services/mail.py", line 655, in mail_send_task
+    backend.send_messages([email])
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/mail/backends/smtp.py", line 146, in send_messages
+    new_conn_created = self.open()
+  File "/tmp/v-new/lib/python3.13/site-packages/django/core/mail/backends/smtp.py", line 92, in open
+    self._partial_connection = self.connection_class(
+                               ~~~~~~~~~~~~~~~~~~~~~^
+        self.host, self.port, **connection_params
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/runner/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/smtplib.py", line 263, in __init__
+    (code, msg) = self.connect(host, port)
+                  ~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/home/runner/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/smtplib.py", line 350, in connect
+    self.sock = self._get_socket(host, port, self.timeout)
+                ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/smtplib.py", line 320, in _get_socket
+    return socket.create_connection((host, port), timeout,
+           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+                                    self.source_address)
+                                    ^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/socket.py", line 868, in create_connection
+    raise exceptions[0]
+  File "/home/runner/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/socket.py", line 853, in create_connection
+    sock.connect(sa)
+    ~~~~~~~~~~~~^^^^
+ConnectionRefusedError: [Errno 111] Connection refused
+INFO 2026-12-29 10:07:58,318 celery.app.trace trace Task pretix.base.services.mail.mail_send_task[49151d65-25bf-40a3-81fc-e74cd771fcb3] succeeded in 0.024886498000000756s: False
+INFO 2026-12-29 10:07:58,324 pretix.base.models.orders orders Confirmed payment TYLVX-P-1 but ignored due to likely race condition.
+INFO 2026-12-29 10:07:58,324 celery.app.trace trace Task pretix.base.services.orders.perform_order[67a4f952-4786-4d02-b1e8-50e71aa983d8] succeeded in 0.3187841700000149s: {'order_id': 1, 'warnings': []}
+[29/Dec/2026 10:07:58] "POST /hall/winter/checkout/confirm/ HTTP/1.1" 200 288
+[29/Dec/2026 10:07:58] "GET /hall/winter/order/TYLVX/do9yu5tok4zsvtbo/?thanks=1 HTTP/1.1" 200 18740
+[29/Dec/2026 10:07:58] "GET /static/CACHE/css/main.ec66b66e60db.css HTTP/1.1" 200 660797
+[29/Dec/2026 10:07:58] "GET /hall/winter/theme.css?version=c534d21b5f04-1798538878-1798538878 HTTP/1.1" 200 2343
+[29/Dec/2026 10:08:03] "GET /control/event/hall/winter/orders/ HTTP/1.1" 200 50094
+[29/Dec/2026 10:08:03] "GET /static/jquery/js/jquery-3.6.4.min.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/CACHE/css/lightbox.7c22d4116b07.css HTTP/1.1" 200 6386
+[29/Dec/2026 10:08:03] "GET /static/js/jquery.formset.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/typeahead/typeahead.bundle.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/moment/moment-with-locales.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/bootstrap/js/bootstrap.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/datetimepicker/bootstrap-datetimepicker.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/select2/select2.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/select2/i18n/de.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/select2/i18n/en.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/CACHE/css/main.4aa32dc6d5f1.css HTTP/1.1" 200 808896
+[29/Dec/2026 10:08:03] "GET /static/charts/raphael-min.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/charts/morris.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/clipboard/clipboard.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/cropper/cropper.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/rrule/rrule.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/pretixbase/js/gettextstub.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/pretixcontrol/js/jquery.qrcode.min.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/pretixpresale/js/ui/questions.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/pretixcontrol/js/clipboard.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/pretixcontrol/js/menu.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/pretixcontrol/js/ui/main.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/pretixcontrol/js/sb-admin-2.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/pretixcontrol/js/ui/rrule.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/pretixcontrol/js/ui/quota.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/pretixcontrol/js/ui/question.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/pretixcontrol/js/ui/subevent.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/pretixcontrol/js/ui/variations.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/pretixcontrol/js/ui/dragndroplist.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/pretixcontrol/js/ui/mail.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/pretixcontrol/js/ui/orderchange.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/pretixcontrol/js/ui/typeahead.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/pretixcontrol/js/ui/quicksetup.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/pretixcontrol/js/ui/tabs.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/pretixcontrol/js/ui/dashboard.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/leaflet/leaflet.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/pretixcontrol/js/ui/geo.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/pretixbase/js/reldate.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/pretixbase/js/details.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/sortable/Sortable.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/pretixbase/js/asynctask.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/fileupload/jquery.ui.widget.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/fileupload/jquery.fileupload.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/colorpicker/bootstrap-colorpicker.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/lightbox/js/lightbox.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/are-you-sure/jquery.are-you-sure.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/pretixbase/js/addressform.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/pretixbase/img/pretix-icon-white-mini.svg HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/pretixbase/js/errors.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/fonts/opensans_regular_macroman/OpenSans-Regular-webfont.woff HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/fontawesome/fonts/fontawesome-webfont.woff2 HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/fonts/opensans_italic_macroman/OpenSans-Italic-webfont.woff HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/fonts/opensans_bold_macroman/OpenSans-Bold-webfont.woff HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/lightbox/images/next.png HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/lightbox/images/close.png HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/lightbox/images/loading.gif HTTP/1.1" 304 0
+[29/Dec/2026 10:08:03] "GET /static/lightbox/images/prev.png HTTP/1.1" 304 0
+[29/Dec/2026 10:08:16] "GET /hall/winter/ HTTP/1.1" 200 17083
+[29/Dec/2026 10:08:16] "GET /static/pretixpresale/js/floatformat.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:16] "GET /static/slider/bootstrap-slider.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:16] "GET /static/CACHE/css/main.ec66b66e60db.css HTTP/1.1" 200 660797
+[29/Dec/2026 10:08:16] "GET /static/pretixpresale/js/ui/cookieconsent.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:16] "GET /static/moment/moment-timezone-with-data-1970-2030.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:16] "GET /static/pretixpresale/js/ui/main.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:16] "GET /static/pretixpresale/js/ui/sso.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:16] "GET /static/pretixpresale/js/ui/iframe.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:16] "GET /static/pretixpresale/js/ui/cart.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:16] "GET /static/pretixbase/js/deanonymize_email.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:16] "GET /hall/winter/theme.css?version=c534d21b5f04-1798538896-1798538896 HTTP/1.1" 200 2365
+[29/Dec/2026 10:08:16] "GET /static/pretixbase/js/csrfcookieretry.js HTTP/1.1" 304 0
+INFO 2026-12-29 10:08:17,903 celery.app.trace trace Task pretix.base.services.cart.add_items_to_cart[66168103-9abe-42d4-8680-18fc177633d1] succeeded in 0.06045545099999572s: None
+[29/Dec/2026 10:08:17] "POST /hall/winter/cart/add?next=/hall/winter/&next_error=/hall/winter/ HTTP/1.1" 200 565
+[29/Dec/2026 10:08:18] "GET /hall/winter/?require_cookie=true HTTP/1.1" 200 25683
+[29/Dec/2026 10:08:18] "GET /static/CACHE/css/main.ec66b66e60db.css HTTP/1.1" 200 660797
+[29/Dec/2026 10:08:18] "GET /hall/winter/theme.css?version=c534d21b5f04-1798538897-1798538897 HTTP/1.1" 200 2368
+[29/Dec/2026 10:08:22] "GET /control/settings/?x HTTP/1.1" 200 53198
+[29/Dec/2026 10:08:22] "GET /static/CACHE/css/lightbox.7c22d4116b07.css HTTP/1.1" 200 6386
+[29/Dec/2026 10:08:22] "GET /static/CACHE/css/main.4aa32dc6d5f1.css HTTP/1.1" 200 808896
+[29/Dec/2026 10:08:22] "GET /hall/winter/locale/set?locale=ar&next=/hall/winter/checkout/questions/ HTTP/1.1" 404 72980
+[29/Dec/2026 10:08:24] "GET /control/settings/?x HTTP/1.1" 200 53198
+[29/Dec/2026 10:08:24] "GET /static/js/jquery.formset.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/CACHE/css/lightbox.7c22d4116b07.css HTTP/1.1" 200 6386
+[29/Dec/2026 10:08:24] "GET /static/typeahead/typeahead.bundle.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/moment/moment-with-locales.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/jquery/js/jquery-3.6.4.min.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/bootstrap/js/bootstrap.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/datetimepicker/bootstrap-datetimepicker.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/select2/select2.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/select2/i18n/de.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/CACHE/css/main.4aa32dc6d5f1.css HTTP/1.1" 200 808896
+[29/Dec/2026 10:08:24] "GET /static/charts/raphael-min.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/select2/i18n/en.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/charts/morris.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/rrule/rrule.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/clipboard/clipboard.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/cropper/cropper.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/pretixbase/js/gettextstub.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/pretixpresale/js/ui/questions.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/pretixcontrol/js/jquery.qrcode.min.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/pretixcontrol/js/sb-admin-2.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/pretixcontrol/js/clipboard.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/pretixcontrol/js/menu.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/pretixcontrol/js/ui/main.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/pretixcontrol/js/ui/quota.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/pretixcontrol/js/ui/rrule.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/pretixcontrol/js/ui/question.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/pretixcontrol/js/ui/subevent.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/pretixcontrol/js/ui/variations.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/pretixcontrol/js/ui/dragndroplist.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/pretixcontrol/js/ui/mail.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/pretixcontrol/js/ui/orderchange.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/pretixcontrol/js/ui/typeahead.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/pretixcontrol/js/ui/quicksetup.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/pretixcontrol/js/ui/dashboard.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/pretixcontrol/js/ui/tabs.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/leaflet/leaflet.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/pretixcontrol/js/ui/geo.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/pretixbase/js/details.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/pretixbase/js/asynctask.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/pretixbase/js/reldate.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/sortable/Sortable.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/colorpicker/bootstrap-colorpicker.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/fileupload/jquery.ui.widget.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/fileupload/jquery.fileupload.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/lightbox/js/lightbox.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/are-you-sure/jquery.are-you-sure.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/pretixbase/js/addressform.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/pretixbase/js/errors.js HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/pretixbase/img/pretix-icon-white-mini.svg HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/fonts/opensans_regular_macroman/OpenSans-Regular-webfont.woff HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/fontawesome/fonts/fontawesome-webfont.woff2 HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/fonts/opensans_bold_macroman/OpenSans-Bold-webfont.woff HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/lightbox/images/prev.png HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/lightbox/images/next.png HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/lightbox/images/loading.gif HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /static/lightbox/images/close.png HTTP/1.1" 304 0
+[29/Dec/2026 10:08:24] "GET /hall/winter/locale/set?locale=de&next=/hall/winter/checkout/questions/ HTTP/1.1" 404 72980
