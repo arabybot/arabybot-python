@@ -1,0 +1,14 @@
+v24.24.0
+arabybot-sdk-1.1.0.tgz
+npm warn install-scripts
+npm warn install-scripts Run `npm install -g --allow-scripts=protobufjs` to allow these scripts once, or `npm config set allow-scripts=protobufjs --location=user` to allow them for all global installs.
+1.12.0
+Installing /home/runner/work/arabybot-python/pk/package...
+Installed /home/runner/work/arabybot-python/pk/package
+LIST:
+User packages:
+  ../../work/arabybot-python/pk/package
+    /home/runner/work/arabybot-python/pk/package
+exports DefaultPackageManager SkillInvocationMessageComponent formatSkillsForPrompt getPackageDir loadSkills loadSkillsFromDir parseSkillBlock
+SKILLS [["arabybot-sdk",398,"/home/runner/work/arabybot-python/arabybot-python/sdk/skills/arabybot-sdk/SKILL.md"]]
+DIAGNOSTICS []
