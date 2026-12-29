@@ -1,0 +1,187 @@
+Unable to find image 'appwrite/appwrite:2.8.2' locally
+2.8.2: Pulling from appwrite/appwrite
+d38c61504000: Pulling fs layer
+b7b86c112038: Pulling fs layer
+b3a7cd94aaee: Pulling fs layer
+4ad44d2edef0: Pulling fs layer
+5e6b899088e7: Pulling fs layer
+6530d27638a0: Pulling fs layer
+2db9346ca4eb: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+a6a592afa44f: Pulling fs layer
+012d5d40da77: Pulling fs layer
+a0e8cf40cd9b: Pulling fs layer
+18e243e64f04: Pulling fs layer
+87e58926cfd8: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+058bae1eb5a3: Pulling fs layer
+7dcd3d68c261: Pulling fs layer
+19de93f45e58: Pulling fs layer
+41bec7ad2b5d: Pulling fs layer
+2dd198b04767: Pulling fs layer
+08909b7cc48e: Pulling fs layer
+0618adbc0356: Pulling fs layer
+712cc6a3d550: Pulling fs layer
+22d8a5ae8cf7: Pulling fs layer
+836a012e4892: Pulling fs layer
+159d9f8e9660: Pulling fs layer
+ff76437d03ec: Pulling fs layer
+1f9b63d0ee18: Pulling fs layer
+6fbb57abd135: Pulling fs layer
+5af405d5b9f0: Pulling fs layer
+0dcd197f181a: Pulling fs layer
+6667ea09df55: Pulling fs layer
+70b4668b05e2: Pulling fs layer
+211978c6c6d0: Pulling fs layer
+0d7fe82e4698: Pulling fs layer
+98d51ab6f0a2: Pulling fs layer
+ecaf102854fa: Pulling fs layer
+f33b16c1fcad: Pulling fs layer
+21bf1cf41605: Pulling fs layer
+adfdcbf1761f: Pulling fs layer
+2b7d925e7916: Pulling fs layer
+8a7c189b34cd: Pulling fs layer
+bebfe794751d: Pulling fs layer
+85fd4a7ed073: Pulling fs layer
+ad7188cd1139: Pulling fs layer
+4fd94be9ca2c: Pulling fs layer
+5c3015a45f98: Pulling fs layer
+08517ade9bcc: Pulling fs layer
+6db687e06819: Pulling fs layer
+2af017873a48: Pulling fs layer
+de98ad54b692: Pulling fs layer
+23dbc0819109: Pulling fs layer
+d060b6af94ac: Pulling fs layer
+b64cdf39b5c6: Pulling fs layer
+4f4fb700ef54: Already exists
+0618adbc0356: Download complete
+058bae1eb5a3: Download complete
+5af405d5b9f0: Download complete
+b7b86c112038: Download complete
+5c3015a45f98: Download complete
+de98ad54b692: Download complete
+a0e8cf40cd9b: Download complete
+ecaf102854fa: Download complete
+85fd4a7ed073: Download complete
+ad7188cd1139: Download complete
+0dcd197f181a: Download complete
+70b4668b05e2: Download complete
+6db687e06819: Download complete
+159d9f8e9660: Download complete
+6667ea09df55: Download complete
+bebfe794751d: Download complete
+712cc6a3d550: Download complete
+adfdcbf1761f: Download complete
+23dbc0819109: Download complete
+b3a7cd94aaee: Download complete
+211978c6c6d0: Download complete
+d060b6af94ac: Download complete
+87e58926cfd8: Download complete
+19de93f45e58: Download complete
+1f9b63d0ee18: Download complete
+2af017873a48: Download complete
+0d7fe82e4698: Download complete
+98d51ab6f0a2: Download complete
+f33b16c1fcad: Download complete
+8a7c189b34cd: Download complete
+2db9346ca4eb: Download complete
+4ad44d2edef0: Download complete
+22d8a5ae8cf7: Download complete
+836a012e4892: Download complete
+21bf1cf41605: Download complete
+4fd94be9ca2c: Download complete
+6ac965e2caa6: Download complete
+a6a592afa44f: Download complete
+7dcd3d68c261: Download complete
+ff76437d03ec: Download complete
+b64cdf39b5c6: Download complete
+08517ade9bcc: Download complete
+6fbb57abd135: Download complete
+44136fa355b3: Already exists
+5e6b899088e7: Download complete
+6530d27638a0: Download complete
+012d5d40da77: Download complete
+18e243e64f04: Download complete
+2b7d925e7916: Download complete
+2dd198b04767: Download complete
+a6a592afa44f: Pull complete
+d38c61504000: Download complete
+41bec7ad2b5d: Download complete
+b7b86c112038: Pull complete
+2db9346ca4eb: Pull complete
+5e6b899088e7: Pull complete
+a0e8cf40cd9b: Pull complete
+08909b7cc48e: Download complete
+058bae1eb5a3: Pull complete
+19de93f45e58: Pull complete
+4ad44d2edef0: Pull complete
+d38c61504000: Pull complete
+0618adbc0356: Pull complete
+159d9f8e9660: Pull complete
+712cc6a3d550: Pull complete
+87e58926cfd8: Pull complete
+1f9b63d0ee18: Pull complete
+08909b7cc48e: Pull complete
+ecaf102854fa: Pull complete
+bebfe794751d: Pull complete
+23dbc0819109: Pull complete
+211978c6c6d0: Pull complete
+836a012e4892: Pull complete
+b64cdf39b5c6: Pull complete
+4f4fb700ef54: Pull complete
+4fd94be9ca2c: Pull complete
+08517ade9bcc: Pull complete
+6530d27638a0: Pull complete
+012d5d40da77: Pull complete
+18e243e64f04: Pull complete
+7dcd3d68c261: Pull complete
+41bec7ad2b5d: Pull complete
+22d8a5ae8cf7: Pull complete
+2dd198b04767: Pull complete
+ff76437d03ec: Pull complete
+5af405d5b9f0: Pull complete
+5c3015a45f98: Pull complete
+de98ad54b692: Pull complete
+ad7188cd1139: Pull complete
+0dcd197f181a: Pull complete
+70b4668b05e2: Pull complete
+6db687e06819: Pull complete
+6667ea09df55: Pull complete
+adfdcbf1761f: Pull complete
+d060b6af94ac: Pull complete
+2af017873a48: Pull complete
+0d7fe82e4698: Pull complete
+98d51ab6f0a2: Pull complete
+f33b16c1fcad: Pull complete
+8a7c189b34cd: Pull complete
+21bf1cf41605: Pull complete
+6fbb57abd135: Pull complete
+85fd4a7ed073: Pull complete
+2b7d925e7916: Pull complete
+b3a7cd94aaee: Pull complete
+Digest: sha256:0c32b15e555539fbd67b14ff46fc562610eda7d617bbe5e41658fc7a5f322c01
+Status: Downloaded newer image for appwrite/appwrite:2.8.2
+
+Warning: Undefined array key 1 in /usr/src/code/packages/cli/src/CLI.php on line 229
+[32mStarting Appwrite installation...[0m
+Choose your server HTTP port: (default: 80)
+Choose your server HTTPS port: (default: 443)
+Choose a secret API key, make sure to make a backup of your key in a secure location (default: '')
+ (default: 'your-secret-key')
+Enter your Appwrite hostname (default: 'localhost')
+Enter a DNS A record hostname to serve as a CNAME for your custom domains.
+You can use the same value as used for the Appwrite hostname. (default: 'localhost')
+Enter an email that will be used when registering for SSL certificates (default: '')
+Choose your database (postgresql|mariadb|mongodb) (default: 'postgresql')
+[1m[31mtask.install[0m[2m · [0m[32m96ms[0m[2m · [0m[2mb39d935e[0m
+
+  [36mlevel[0m [37merror[0m
+
+[31m[1m  Exception[0m[31m: Failed to save Docker Compose file: file_put_contents(/usr/src/code/appwrite/docker-compose.yml): Failed to open stream: No such file or directory (path: /usr/src/code/appwrite/docker-compose.yml)[0m
+[2m    at /usr/src/code/src/Appwrite/Platform/Tasks/Install.php:1346[0m
+[2m    at /usr/src/code/src/Appwrite/Platform/Tasks/Install.php:760[0m
+[2m    at /usr/src/code/src/Appwrite/Platform/Tasks/Install.php:337[0m
+[2m    at /usr/src/code/packages/cli/src/CLI.php:314[0m
+[2m    ... 3 more[0m
+
+[2m────────────────────────────────────────────────────────────[0m
