@@ -1,0 +1,27 @@
+=== PHP 8.1, Contao 5.3
+Your requirements could not be resolved to an installable set of packages.
+
+  Problem 1
+    - Root composer.json requires contao/core-bundle 5.3.* -> satisfiable by contao/core-bundle[5.3.56, 5.3.57].
+    - contao/core-bundle[5.3.56, ..., 5.3.57] require lcobucci/jwt ^4.0 || ^5.0 -> satisfiable by lcobucci/jwt[5.6.2, 5.7.0].
+    - lcobucci/jwt 5.6.2 requires php ~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0 -> your php version (8.1.34) does not satisfy that requirement.
+    - lcobucci/jwt 5.7.0 requires php ~8.4.0 || ~8.5.0 || ~8.6.0 -> your php version (8.1.34) does not satisfy that requirement.
+
+::error ::Your requirements could not be resolved to an installable set of packages.%0A%0A  Problem 1%0A    - Root composer.json requires contao/core-bundle 5.3.* -> satisfiable by contao/core-bundle[5.3.56, 5.3.57].%0A    - contao/core-bundle[5.3.56, ..., 5.3.57] require lcobucci/jwt ^4.0 || ^5.0 -> satisfiable by lcobucci/jwt[5.6.2, 5.7.0].%0A    - lcobucci/jwt 5.6.2 requires php ~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0 -> your php version (8.1.34) does not satisfy that requirement.%0A    - lcobucci/jwt 5.7.0 requires php ~8.4.0 || ~8.5.0 || ~8.6.0 -> your php version (8.1.34) does not satisfy that requirement.%0A
+./composer.json is valid
+all.sh: line 4: vendor/bin/phpunit: No such file or directory
+Your requirements could not be resolved to an installable set of packages.
+
+  Problem 1
+    - Root composer.json requires arabybot/contao-whatsapp @dev -> satisfiable by arabybot/contao-whatsapp[dev-infra-ctwa2].
+    - arabybot/contao-whatsapp dev-infra-ctwa2 requires contao/core-bundle ^5.3 -> satisfiable by contao/core-bundle[5.3.56, 5.3.57, 5.7.19, 5.7.20].
+    - contao/core-bundle[5.3.56, ..., 5.3.57] require lcobucci/jwt ^4.0 || ^5.0 -> satisfiable by lcobucci/jwt[5.6.2, 5.7.0].
+    - contao/core-bundle[5.7.19, ..., 5.7.20] require php ^8.3 -> your php version (8.1.34) does not satisfy that requirement.
+    - lcobucci/jwt 5.6.2 requires php ~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0 -> your php version (8.1.34) does not satisfy that requirement.
+    - lcobucci/jwt 5.7.0 requires php ~8.4.0 || ~8.5.0 || ~8.6.0 -> your php version (8.1.34) does not satisfy that requirement.
+
+::error ::Your requirements could not be resolved to an installable set of packages.%0A%0A  Problem 1%0A    - Root composer.json requires arabybot/contao-whatsapp @dev -> satisfiable by arabybot/contao-whatsapp[dev-infra-ctwa2].%0A    - arabybot/contao-whatsapp dev-infra-ctwa2 requires contao/core-bundle ^5.3 -> satisfiable by contao/core-bundle[5.3.56, 5.3.57, 5.7.19, 5.7.20].%0A    - contao/core-bundle[5.3.56, ..., 5.3.57] require lcobucci/jwt ^4.0 || ^5.0 -> satisfiable by lcobucci/jwt[5.6.2, 5.7.0].%0A    - contao/core-bundle[5.7.19, ..., 5.7.20] require php ^8.3 -> your php version (8.1.34) does not satisfy that requirement.%0A    - lcobucci/jwt 5.6.2 requires php ~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0 -> your php version (8.1.34) does not satisfy that requirement.%0A    - lcobucci/jwt 5.7.0 requires php ~8.4.0 || ~8.5.0 || ~8.6.0 -> your php version (8.1.34) does not satisfy that requirement.%0A
+You can also try re-running composer require with an explicit version constraint, e.g. "composer require terminal42/notification_center:*" to figure out if any version is installable, or "composer require terminal42/notification_center:^2.1" if you know which you need.
+
+Installation failed, reverting ./composer.json to its original content.
+Could not open input file: vendor/bin/contao-console

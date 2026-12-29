@@ -1,0 +1,64 @@
+=== PHP 8.1, Contao 5.3
+Your requirements could not be resolved to an installable set of packages.
+
+  Problem 1
+    - Root composer.json requires contao/core-bundle 5.3.* -> satisfiable by contao/core-bundle[5.3.56, 5.3.57].
+    - contao/core-bundle[5.3.56, ..., 5.3.57] require lcobucci/jwt ^4.0 || ^5.0 -> satisfiable by lcobucci/jwt[5.6.2, 5.7.0].
+    - lcobucci/jwt 5.6.2 requires php ~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0 -> your php version (8.1.34) does not satisfy that requirement.
+    - lcobucci/jwt 5.7.0 requires php ~8.4.0 || ~8.5.0 || ~8.6.0 -> your php version (8.1.34) does not satisfy that requirement.
+
+::error ::Your requirements could not be resolved to an installable set of packages.%0A%0A  Problem 1%0A    - Root composer.json requires contao/core-bundle 5.3.* -> satisfiable by contao/core-bundle[5.3.56, 5.3.57].%0A    - contao/core-bundle[5.3.56, ..., 5.3.57] require lcobucci/jwt ^4.0 || ^5.0 -> satisfiable by lcobucci/jwt[5.6.2, 5.7.0].%0A    - lcobucci/jwt 5.6.2 requires php ~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0 -> your php version (8.1.34) does not satisfy that requirement.%0A    - lcobucci/jwt 5.7.0 requires php ~8.4.0 || ~8.5.0 || ~8.6.0 -> your php version (8.1.34) does not satisfy that requirement.%0A
+./composer.json is valid
+all.sh: line 4: vendor/bin/phpunit: No such file or directory
+Your requirements could not be resolved to an installable set of packages.
+
+  Problem 1
+    - Root composer.json requires arabybot/contao-whatsapp @dev -> satisfiable by arabybot/contao-whatsapp[dev-infra-ctwa2].
+    - arabybot/contao-whatsapp dev-infra-ctwa2 requires contao/core-bundle ^5.3 -> satisfiable by contao/core-bundle[5.3.56, 5.3.57, 5.7.19, 5.7.20].
+    - contao/core-bundle[5.3.56, ..., 5.3.57] require lcobucci/jwt ^4.0 || ^5.0 -> satisfiable by lcobucci/jwt[5.6.2, 5.7.0].
+    - contao/core-bundle[5.7.19, ..., 5.7.20] require php ^8.3 -> your php version (8.1.34) does not satisfy that requirement.
+    - lcobucci/jwt 5.6.2 requires php ~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0 -> your php version (8.1.34) does not satisfy that requirement.
+    - lcobucci/jwt 5.7.0 requires php ~8.4.0 || ~8.5.0 || ~8.6.0 -> your php version (8.1.34) does not satisfy that requirement.
+
+::error ::Your requirements could not be resolved to an installable set of packages.%0A%0A  Problem 1%0A    - Root composer.json requires arabybot/contao-whatsapp @dev -> satisfiable by arabybot/contao-whatsapp[dev-infra-ctwa2].%0A    - arabybot/contao-whatsapp dev-infra-ctwa2 requires contao/core-bundle ^5.3 -> satisfiable by contao/core-bundle[5.3.56, 5.3.57, 5.7.19, 5.7.20].%0A    - contao/core-bundle[5.3.56, ..., 5.3.57] require lcobucci/jwt ^4.0 || ^5.0 -> satisfiable by lcobucci/jwt[5.6.2, 5.7.0].%0A    - contao/core-bundle[5.7.19, ..., 5.7.20] require php ^8.3 -> your php version (8.1.34) does not satisfy that requirement.%0A    - lcobucci/jwt 5.6.2 requires php ~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0 -> your php version (8.1.34) does not satisfy that requirement.%0A    - lcobucci/jwt 5.7.0 requires php ~8.4.0 || ~8.5.0 || ~8.6.0 -> your php version (8.1.34) does not satisfy that requirement.%0A
+You can also try re-running composer require with an explicit version constraint, e.g. "composer require terminal42/notification_center:*" to figure out if any version is installable, or "composer require terminal42/notification_center:^2.1" if you know which you need.
+
+Installation failed, reverting ./composer.json to its original content.
+Could not open input file: vendor/bin/contao-console
+=== PHP 8.4, Contao 5.7
+notification center : * 2.8.0
+./composer.json is valid
+PHPUnit 11.5.58 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.29
+Configuration: /home/runner/work/arabybot-python/arabybot-python/unit-5.7/phpunit.xml.dist
+
+.............................                                     29 / 29 (100%)
+
+Time: 00:00.019, Memory: 12.00 MB
+
+OK (29 tests, 81 assertions)
+ [OK] Executed 1 migrations.                                                    
+
+ [OK] All migrations completed.                                                 
+
+
+ [OK] All migrations completed.                                                 
+
+ [OK] User admin with admin permissions created.                                
+
+delivered
+delivered
+01:52:46 ERROR     [contao.error] The parcel could not be delivered via the "whatsapp" gateway because of an internal issue: there is no phone number to send to, perhaps because the field was left empty. ["exception" => Terminal42\NotificationCenterBundle\Exception\Parcel\CouldNotDeliverParcelException { …},"contao" => Contao\CoreBundle\Monolog\ContaoContext { …}] ["contao" => Contao\CoreBundle\Monolog\ContaoContext { …}]
+not delivered: The parcel could not be delivered via the "whatsapp" gateway because of an internal issue: there is no phone number to send to, perhaps because the field was left empty.
+--- what left
+POST https://graph.facebook.com/v27.0/105512345678901/messages {"messaging_product":"whatsapp","to":"491701234567","type":"template","template":{"name":"enquiry_received","language":{"code":"en"},"components":[{"type":"body","parameters":[{"type":"text","text":"Ada Lovelace"},{"type":"text","text":"Page: Contact"}]}]}}
+POST https://graph.facebook.com/v27.0/105512345678901/messages {"messaging_product":"whatsapp","to":"491701234567","type":"template","template":{"name":"enquiry_received","language":{"code":"en"},"components":[{"type":"body","parameters":[{"type":"text","text":"Two lines \u0026 \u003Cb\u003E"},{"type":"text","text":"Page: Contact"}]}]}}
+--- the log
+ERROR	Terminal42\\NotificationCenterBundle\\EventListener\\LogUnsuccessfulDeliveries::__invoke	The parcel could not be delivered via the &quot;whatsapp&quot; gateway because of an internal issue: there is no phone number to send to, perhaps because the field was left empty.
+signed in at http://127.0.0.1:8080/contao
+gateway 200 {"labels":["Title & type","Mandatory field\nTitle*","Mandatory field\nTitle*","Mandatory field\nType*","Mandatory field\nType*","Gateway settings","Mandatory field\nSend through*","Mandatory field\nSend through*","Mandatory field\nPhone number ID*","Mandatory field\nPhone number ID*","Access token","Access token","Country code for local numbers","Country code for local numbers","Limits","Messages to one number in a day","Messages to one number in a day","Messages in one hour","Messages in one hour"],"err":[]}
+gateway2 200 {"labels":["Title & type","Mandatory field\nTitle*","Mandatory field\nTitle*","Mandatory field\nType*","Mandatory field\nType*","Gateway settings","Mandatory field\nSend through*","Mandatory field\nSend through*","Access token","Access token","Country code for local numbers","Country code for local numbers","Limits","Messages to one number in a day","Messages to one number in a day","Messages in one hour","Messages in one hour"],"err":[]}
+message 200 {"labels":["Title & Gateway","Mandatory field\nTitle*","Mandatory field\nTitle*","Mandatory field\nGateway*","Mandatory field\nGateway*","Languages","Languages","Languages","Publish settings","Publish message","Start time","Start time","Stop time","Stop time"],"err":[]}
+language 200 {"labels":["General language settings","Mandatory field\nLanguage*","Mandatory field\nLanguage*","Fallback","Meta information","Mandatory field\nRecipients*","Mandatory field\nRecipients*","Content","Mandatory field\nTemplate name*","Mandatory field\nTemplate name*","Mandatory field\nTemplate language*","Mandatory field\nTemplate language*","Variables","Variables"],"err":[]}
+list 200 {"labels":["Search","Filter"],"err":[]}
