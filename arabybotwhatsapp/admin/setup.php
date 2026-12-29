@@ -205,7 +205,7 @@ if ($tab === 'settings') {
 		foreach ($numbers as $n) {
 			$list[] = '<span dir="ltr">+'.dol_escape_htmltag((string) ($n['number'] ?? '')).'</span>'.(!empty($n['name']) ? ' ('.dol_escape_htmltag($n['name']).')' : '');
 		}
-		print info_admin($langs->trans('ArabyBotConnected').' '.implode(', ', $list), 0, 0, '1', 'opacitymedium');
+		print info_admin($langs->trans('ArabyBotConnected').' '.implode(', ', $list), 0, 0, '1', 'info');
 	} elseif ($problem !== '') {
 		print info_admin($langs->trans('ArabyBotProblem').' '.dol_escape_htmltag($problem), 0, 0, '1', 'error');
 	} else {

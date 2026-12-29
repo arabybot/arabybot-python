@@ -18,9 +18,8 @@ with sync_playwright() as pw:
     p.click('input[name=save]'); p.wait_for_load_state(); print('rules:',shown(p),'| on',p.locator('input[type=checkbox]:checked').count())
     p.fill('input[name=phone]','+212 6 00 00 00 01'); p.click('input[type=submit].small'); p.wait_for_load_state(); print('test:',shown(p))
     for i,n in zip(ids,('good','refused')):
-        p.goto(f'{B}/compta/facture/card.php?facid={i}&action=valid'); p.screenshot(path=f'out/{V}-3-{n}-valid.png')
-        if p.locator('.ui-dialog-buttonset button').count(): p.locator('.ui-dialog-buttonset button').first.click()
-        p.wait_for_load_state(); p.wait_for_timeout(1500); p.goto(f'{B}/compta/facture/card.php?facid={i}'); u=p.url
+        p.goto(f'{B}/compta/facture/card.php?facid={i}'); p.locator('a.butAction',has_text=re.compile('^\\s*(Valider|Validate)\\s*$',re.I)).first.click(); p.wait_for_load_state(); p.wait_for_timeout(900); p.screenshot(path=f'out/{V}-3-{n}-valid.png')
+        p.locator('.ui-dialog-buttonset button').first.click(); p.wait_for_load_state(); p.wait_for_timeout(2500); print('validated:',shown(p),'|',p.locator('.refid').first.inner_text().split('\n')[0]); p.goto(f'{B}/compta/facture/card.php?facid={i}')
         g=p.locator('a:has-text("WhatsApp")').filter(has_text=re.compile('Send on|Envoyer sur|إرسال على')); print(n,'button',g.count()); p.screenshot(path=f'out/{V}-4-{n}-card.png',full_page=True)
         g.first.click(); p.wait_for_load_state(); p.wait_for_timeout(800); print('asks:',p.locator('.ui-dialog, .confirmmessage, .confirmquestions, table.valid').first.inner_text().replace('\n',' ')[:260]); p.screenshot(path=f'out/{V}-5-{n}-ask.png')
         p.locator('.ui-dialog-buttonset button').first.click(); p.wait_for_load_state(); p.wait_for_timeout(1500); print('after:',shown(p)); p.screenshot(path=f'out/{V}-6-{n}-after.png')
