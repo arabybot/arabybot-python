@@ -1,0 +1,147 @@
+./composer.json is valid
+versions : * v13.49.0
+/home/runner/work/arabybot-python/arabybot-python/database/migrations/2026_12_29_000000_add_phone_to_users_table.php:12
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:535
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:452
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:464
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:261
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Console/View/Components/Task.php:43
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:879
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:900
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:261
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:219
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:146
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php:118
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:699
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php:110
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php:89
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:42
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Container/Util.php:46
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:101
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:41
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Container/Container.php:834
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Console/Command.php:288
+/home/runner/work/arabybot-python/arabybot-python/vendor/symfony/console/Command/Command.php:313
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Console/Command.php:260
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php:63
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php:28
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/FreshCommand.php:95
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:42
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Container/Util.php:46
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:101
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:41
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Container/Container.php:834
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Console/Command.php:288
+/home/runner/work/arabybot-python/arabybot-python/vendor/symfony/console/Command/Command.php:313
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Console/Command.php:260
+/home/runner/work/arabybot-python/arabybot-python/vendor/symfony/console/Application.php:1180
+/home/runner/work/arabybot-python/arabybot-python/vendor/symfony/console/Application.php:433
+/home/runner/work/arabybot-python/arabybot-python/vendor/symfony/console/Application.php:228
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Console/Application.php:167
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php:481
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Testing/PendingCommand.php:464
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Testing/PendingCommand.php:597
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithConsole.php:85
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Foundation/Testing/RefreshDatabase.php:119
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Foundation/Testing/RefreshDatabase.php:83
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Foundation/Testing/RefreshDatabase.php:25
+/home/runner/work/arabybot-python/arabybot-python/vendor/orchestra/testbench-core/src/Concerns/Testing.php:119
+/home/runner/work/arabybot-python/arabybot-python/vendor/orchestra/testbench-core/src/Concerns/HandlesDatabases.php:75
+/home/runner/work/arabybot-python/arabybot-python/vendor/orchestra/testbench-core/src/Concerns/Testing.php:117
+/home/runner/work/arabybot-python/arabybot-python/vendor/orchestra/testbench-core/src/TestCase.php:71
+/home/runner/work/arabybot-python/arabybot-python/vendor/orchestra/testbench-core/src/Concerns/Testing.php:43
+/home/runner/work/arabybot-python/arabybot-python/vendor/orchestra/testbench-core/src/Concerns/ApplicationTestingHooks.php:89
+/home/runner/work/arabybot-python/arabybot-python/vendor/orchestra/testbench-core/src/Concerns/Testing.php:42
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Collections/helpers.php:275
+/home/runner/work/arabybot-python/arabybot-python/vendor/orchestra/sidekick/src/functions.php:110
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Collections/helpers.php:275
+/home/runner/work/arabybot-python/arabybot-python/vendor/orchestra/testbench-core/src/Concerns/Testing.php:56
+/home/runner/work/arabybot-python/arabybot-python/vendor/orchestra/testbench-core/src/TestCase.php:50
+
+[37;41mERRORS![0m
+[37;41mTests: 17[0m[37;41m, Assertions: 0[0m[37;41m, Errors: 17[0m[37;41m.[0m
+versions : * v12.78.0
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Support/Facades/Facade.php:363
+/home/runner/work/arabybot-python/arabybot-python/database/migrations/2026_12_29_000000_add_phone_to_users_table.php:12
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:517
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:442
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:451
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:253
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Console/View/Components/Task.php:41
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:814
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:253
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:211
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:138
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php:116
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Database/Migrations/Migrator.php:671
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php:109
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/MigrateCommand.php:88
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:36
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Container/Util.php:43
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:96
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:35
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Container/Container.php:799
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Console/Command.php:211
+/home/runner/work/arabybot-python/arabybot-python/vendor/symfony/console/Command/Command.php:341
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Console/Command.php:180
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php:68
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Console/Concerns/CallsCommands.php:29
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Database/Console/Migrations/FreshCommand.php:88
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:36
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Container/Util.php:43
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:96
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Container/BoundMethod.php:35
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Container/Container.php:799
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Console/Command.php:211
+/home/runner/work/arabybot-python/arabybot-python/vendor/symfony/console/Command/Command.php:341
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Console/Command.php:180
+/home/runner/work/arabybot-python/arabybot-python/vendor/symfony/console/Application.php:1104
+/home/runner/work/arabybot-python/arabybot-python/vendor/symfony/console/Application.php:357
+/home/runner/work/arabybot-python/arabybot-python/vendor/symfony/console/Application.php:196
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Console/Application.php:165
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Foundation/Console/Kernel.php:467
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Testing/PendingCommand.php:451
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Testing/PendingCommand.php:675
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Foundation/Testing/Concerns/InteractsWithConsole.php:87
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Foundation/Testing/RefreshDatabase.php:119
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Foundation/Testing/RefreshDatabase.php:84
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Foundation/Testing/RefreshDatabase.php:25
+/home/runner/work/arabybot-python/arabybot-python/vendor/orchestra/testbench-core/src/Concerns/Testing.php:120
+/home/runner/work/arabybot-python/arabybot-python/vendor/orchestra/testbench-core/src/Concerns/HandlesDatabases.php:76
+/home/runner/work/arabybot-python/arabybot-python/vendor/orchestra/testbench-core/src/Concerns/Testing.php:118
+/home/runner/work/arabybot-python/arabybot-python/vendor/orchestra/testbench-core/src/TestCase.php:71
+/home/runner/work/arabybot-python/arabybot-python/vendor/orchestra/testbench-core/src/Concerns/Testing.php:44
+/home/runner/work/arabybot-python/arabybot-python/vendor/orchestra/testbench-core/src/Concerns/ApplicationTestingHooks.php:89
+/home/runner/work/arabybot-python/arabybot-python/vendor/orchestra/testbench-core/src/Concerns/Testing.php:43
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Collections/helpers.php:266
+/home/runner/work/arabybot-python/arabybot-python/vendor/orchestra/sidekick/src/functions.php:110
+/home/runner/work/arabybot-python/arabybot-python/vendor/laravel/framework/src/Illuminate/Collections/helpers.php:266
+/home/runner/work/arabybot-python/arabybot-python/vendor/orchestra/testbench-core/src/Concerns/Testing.php:57
+/home/runner/work/arabybot-python/arabybot-python/vendor/orchestra/testbench-core/src/TestCase.php:50
+
+[37;41mERRORS![0m
+[37;41mTests: 17[0m[37;41m, Assertions: 0[0m[37;41m, Errors: 17[0m[37;41m.[0m
+Note: Using configuration file /home/runner/work/arabybot-python/arabybot-python/phpstan.neon.dist.
+::error file=src/Http/LoginController.php,line=33,col=0::Parameter #1 $view of function view expects view-string|null, string given.%0A🪪  argument.type: https://phpstan.org/error-identifiers/argument.type
+::error file=src/Http/LoginController.php,line=54,col=0::Parameter #1 $view of function view expects view-string|null, string given.%0A🪪  argument.type: https://phpstan.org/error-identifiers/argument.type
+::error file=src/Http/LoginController.php,line=86,col=0::Instanceof between Illuminate\Auth\SessionGuard and Illuminate\Contracts\Auth\StatefulGuard will always evaluate to true.%0A🪪  instanceof.alwaysTrue: https://phpstan.org/error-identifiers/instanceof.alwaysTrue%0A💡  Because the type is coming from a PHPDoc, you can turn off this check by setting treatPhpDocTypesAsCertain: false in your phpstan.neon.dist.
+ ------ ----------------------------------------------------------------------- 
+  Line   Http/LoginController.php                                               
+ ------ ----------------------------------------------------------------------- 
+  33     Parameter #1 $view of function view expects view-string|null, string   
+         given.                                                                 
+         🪪  argument.type                                                      
+  54     Parameter #1 $view of function view expects view-string|null, string   
+         given.                                                                 
+         🪪  argument.type                                                      
+  86     Instanceof between Illuminate\Auth\SessionGuard and                    
+         Illuminate\Contracts\Auth\StatefulGuard will always evaluate to true.  
+         🪪  instanceof.alwaysTrue                                              
+         💡  Because the type is coming from a PHPDoc, you can turn off this    
+         check by setting treatPhpDocTypesAsCertain: false in your phpstan.neo  
+         n.dist.                                                                
+ ------ ----------------------------------------------------------------------- 
+
+
+ [ERROR] Found 3 errors                                                         
+
