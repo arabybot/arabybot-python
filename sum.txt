@@ -1,0 +1,163 @@
+== py3.11-9.0.0: snakemake                            9.0.0 snakemake-interface-common           1.24.1 snakemake-interface-executor-plugins 9.4.0 snakemake-interface-logger-plugins   1.2.4 snakemake-interface-report-plugins   1.3.0 snakemake-interface-storage-plugins  3.5.0 snakemake-logger-plugin-arabybot     1.0.0 
+ +  where 2 = CompletedProcess(args=['/tmp/v-3.11-9.0.0/bin/python', '-m', 'snakemake', '--cores', '2', '--logger', 'arabybot', '--l...               [targets ...]\n__main__.py: error: argument --logger-arabybot-to: invalid List value: '966501234567'\n").returncode
+ +    where CompletedProcess(args=['/tmp/v-3.11-9.0.0/bin/python', '-m', 'snakemake', '--cores', '2', '--logger', 'arabybot', '--l...               [targets ...]\n__main__.py: error: argument --logger-arabybot-to: invalid List value: '966501234567'\n") = snakemake(PosixPath('/tmp/pytest-of-runner/pytest-0/test_snakemake_dry_run_and_a_b0'), <http.server.ThreadingHTTPServer object at 0x7f0d8c170310>, *('--logger-arabybot-to', '966501234567', '201001234567', '--logger-arabybot-template', 'workflow_done'), '-n')
+19 failed, 7 passed in 10.71s
+== py3.13-new: snakemake                             9.27.2 snakemake-interface-common            1.23.0 snakemake-interface-executor-plugins  9.4.0 snakemake-interface-logger-plugins    2.1.0 snakemake-interface-report-plugins    1.3.0 snakemake-interface-scheduler-plugins 2.0.2 snakemake-interface-storage-plugins   4.4.1 snakemake-logger-plugin-arabybot      1.0.0 
+ +  where 2 = CompletedProcess(args=['/tmp/v-3.13-new/bin/python', '-m', 'snakemake', '--cores', '2', '--logger', 'arabybot', '--log...               [targets ...]\n__main__.py: error: argument --logger-arabybot-to: invalid List value: '966501234567'\n").returncode
+ +    where CompletedProcess(args=['/tmp/v-3.13-new/bin/python', '-m', 'snakemake', '--cores', '2', '--logger', 'arabybot', '--log...               [targets ...]\n__main__.py: error: argument --logger-arabybot-to: invalid List value: '966501234567'\n") = snakemake(PosixPath('/tmp/pytest-of-runner/pytest-1/test_snakemake_dry_run_and_a_b0'), <http.server.ThreadingHTTPServer object at 0x7f01b080c100>, *('--logger-arabybot-to', '966501234567', '201001234567', '--logger-arabybot-template', 'workflow_done'), '-n')
+5 failed, 41 passed in 15.68s
+== py3.14-new: snakemake                             9.27.2 snakemake-interface-common            1.23.0 snakemake-interface-executor-plugins  9.4.0 snakemake-interface-logger-plugins    2.1.0 snakemake-interface-report-plugins    1.3.0 snakemake-interface-scheduler-plugins 2.0.2 snakemake-interface-storage-plugins   4.4.1 snakemake-logger-plugin-arabybot      1.0.0 
+ +  where 2 = CompletedProcess(args=['/tmp/v-3.14-new/bin/python', '-m', 'snakemake', '--cores', '2', '--logger', 'arabybot', '--log...       [targets ...]\npython -m snakemake: error: argument --logger-arabybot-to: invalid List value: '966501234567'\n").returncode
+ +    where CompletedProcess(args=['/tmp/v-3.14-new/bin/python', '-m', 'snakemake', '--cores', '2', '--logger', 'arabybot', '--log...       [targets ...]\npython -m snakemake: error: argument --logger-arabybot-to: invalid List value: '966501234567'\n") = snakemake(PosixPath('/tmp/pytest-of-runner/pytest-2/test_snakemake_dry_run_and_a_b0'), <http.server.ThreadingHTTPServer object at 0x7fbf22425d30>, *('--logger-arabybot-to', '966501234567', '201001234567', '--logger-arabybot-template', 'workflow_done'), '-n')
+5 failed, 41 passed in 15.69s
+Downloading ruff (10.2MiB)
+ Downloaded ruff
+Installed 1 package in 0.72ms
+All checks passed!
+7 files already formatted
+Installed 3 packages in 2ms
+* Creating isolated environment: venv+pip...
+* Installing packages in isolated environment:
+  - setuptools>=77
+* Getting build dependencies for sdist...
+* Installed build dependency versions:
+  - setuptools==84.2.1
+* Building sdist...
+* Building wheel from sdist
+* Creating isolated environment: venv+pip...
+* Installing packages in isolated environment:
+  - setuptools>=77
+* Getting build dependencies for wheel...
+* Installed build dependency versions:
+  - setuptools==84.2.1
+* Building wheel...
+Successfully built snakemake_logger_plugin_arabybot-1.0.0.tar.gz and snakemake_logger_plugin_arabybot-1.0.0-py3-none-any.whl
+Downloading cryptography (4.7MiB)
+ Downloaded cryptography
+Installed 27 packages in 11ms
+Checking dist/snakemake_logger_plugin_arabybot-1.0.0-py3-none-any.whl: [32mPASSED[0m
+Checking dist/snakemake_logger_plugin_arabybot-1.0.0.tar.gz: [32mPASSED[0m
+grep: write error: Broken pipe
+#### /home/runner/work/arabybot-python/arabybot-python/../out/test-py3.11-9.0.0.txt
+E       AttributeError: 'LogHandler' object has no attribute 'filters'
+E       AttributeError: 'LogHandler' object has no attribute 'filters'
+E       AttributeError: 'LogHandler' object has no attribute 'filters'
+E       AttributeError: 'LogHandler' object has no attribute 'filters'
+E       AttributeError: 'LogHandler' object has no attribute 'filters'
+E       AttributeError: 'LogHandler' object has no attribute 'filters'
+E       AttributeError: 'LogHandler' object has no attribute 'filters'
+E       AttributeError: 'LogHandler' object has no attribute 'filters'
+E       AttributeError: 'LogHandler' object has no attribute 'filters'
+E       AttributeError: 'LogHandler' object has no attribute 'filters'
+E       AttributeError: 'LogHandler' object has no attribute 'filters'
+E       AttributeError: 'LogHandler' object has no attribute 'filters'
+E       AttributeError: 'LogHandler' object has no attribute 'filters'
+E       AttributeError: 'LogHandler' object has no attribute 'filters'
+E       AssertionError: usage: __main__.py [-h] [--dry-run] [--profile PROFILE]
+E                            [--workflow-profile WORKFLOW_PROFILE] [--cache [RULE ...]]
+E                            [--snakefile FILE] [--cores N] [--jobs N] [--local-cores N]
+E                            [--resources NAME=INT [NAME=INT ...]]
+E                            [--set-threads RULE=THREADS [RULE=THREADS ...]]
+E                            [--max-threads MAX_THREADS]
+E                            [--set-resources RULE:RESOURCE=VALUE [RULE:RESOURCE=VALUE ...]]
+E                            [--set-scatter NAME=SCATTERITEMS [NAME=SCATTERITEMS ...]]
+E                            [--set-resource-scopes RESOURCE=[global|local]
+E                            [RESOURCE=[global|local] ...]]
+E                            [--default-resources [NAME=INT ...]]
+E                            [--preemptible-rules [PREEMPTIBLE_RULES ...]]
+E                            [--preemptible-retries PREEMPTIBLE_RETRIES]
+E                            [--configfile FILE [FILE ...]] [--config [KEY=VALUE ...]]
+E                            [--replace-workflow-config]
+E                            [--envvars VARNAME [VARNAME ...]] [--directory DIR]
+E                            [--touch] [--keep-going]
+E                            [--rerun-triggers {code,input,mtime,params,software-env} [{code,input,mtime,params,software-env} ...]]
+E                            [--force] [--executor {local,dryrun,touch}] [--forceall]
+E                            [--forcerun [TARGET ...]]
+E                            [--consider-ancient RULE=INPUTITEMS [RULE=INPUTITEMS ...]]
+E                            [--prioritize TARGET [TARGET ...]]
+E                            [--batch RULE=BATCH/BATCHES] [--until TARGET [TARGET ...]]
+E                            [--omit-from TARGET [TARGET ...]] [--rerun-incomplete]
+E                            [--shadow-prefix DIR]
+E                            [--strict-dag-evaluation {cyclic-graph,functions,periodic-wildcards} [{cyclic-graph,functions,periodic-wildcards} ...]]
+#### /home/runner/work/arabybot-python/arabybot-python/../out/test-py3.13-new.txt
+E       AssertionError: usage: __main__.py [-h] [--dry-run] [--profile PROFILE]
+E                            [--workflow-profile WORKFLOW_PROFILE] [--cache [RULE ...]]
+E                            [--snakefile FILE] [--cores N] [--jobs N] [--local-cores N]
+E                            [--resources NAME=INT [NAME=INT ...]]
+E                            [--set-threads RULE=THREADS [RULE=THREADS ...]]
+E                            [--max-threads MAX_THREADS]
+E                            [--set-resources RULE:RESOURCE=VALUE [RULE:RESOURCE=VALUE ...]]
+E                            [--set-scatter NAME=SCATTERITEMS [NAME=SCATTERITEMS ...]]
+E                            [--set-resource-scopes RESOURCE=[global|local] [RESOURCE=[global|local] ...]]
+E                            [--default-resources [NAME=INT ...]]
+E                            [--preemptible-rules [PREEMPTIBLE_RULES ...]]
+E                            [--preemptible-retries PREEMPTIBLE_RETRIES]
+E                            [--configfile FILE [FILE ...]] [--config [KEY=VALUE ...]]
+E                            [--replace-workflow-config]
+E                            [--envvars VARNAME [VARNAME ...]] [--directory DIR]
+E                            [--touch] [--keep-going]
+E                            [--rerun-triggers {code,input,mtime,params,software-env} [{code,input,mtime,params,software-env} ...]]
+E                            [--force] [--executor {local,dryrun,touch}] [--forceall]
+E                            [--forcerun [TARGET ...]]
+E                            [--consider-ancient RULE=INPUTITEMS [RULE=INPUTITEMS ...]]
+E                            [--prioritize TARGET [TARGET ...]]
+E                            [--batch RULE=BATCH/BATCHES] [--until TARGET [TARGET ...]]
+E                            [--omit-from TARGET [TARGET ...]] [--rerun-incomplete]
+E                            [--shadow-prefix DIR]
+E                            [--strict-dag-evaluation {cyclic-graph,functions,periodic-wildcards} [{cyclic-graph,functions,periodic-wildcards} ...]]
+E                            [--scheduler [{greedy,ilp}]]
+E                            [--conda-base-path CONDA_BASE_PATH] [--no-subworkflows]
+E                            [--precommand PRECOMMAND] [--groups GROUPS [GROUPS ...]]
+E                            [--group-components GROUP_COMPONENTS [GROUP_COMPONENTS ...]]
+E                            [--report [FILE]] [--report-after-run]
+E                            [--report-stylesheet CSSFILE] [--report-metadata FILE]
+E                            [--reporter PLUGIN] [--draft-notebook TARGET]
+E                            [--edit-notebook TARGET] [--notebook-listen IP:PORT]
+E                            [--lint [{text,json}]] [--generate-unit-tests [TESTPATH]]
+E                            [--containerize [{dockerfile,apptainer}]]
+E                            [--export-cwl FILE] [--list-rules] [--list-target-rules]
+E                            [--dag [{dot,mermaid-js}]] [--rulegraph [{dot,mermaid-js}]]
+E                            [--filegraph] [--d3dag] [--summary] [--detailed-summary]
+E                            [--archive FILE] [--cleanup-metadata FILE [FILE ...]]
+E                            [--cleanup-shadow] [--skip-script-cleanup] [--unlock]
+#### /home/runner/work/arabybot-python/arabybot-python/../out/test-py3.14-new.txt
+E       AssertionError: usage: python -m snakemake [-h] [--dry-run] [--profile PROFILE]
+E                                    [--workflow-profile WORKFLOW_PROFILE]
+E                                    [--cache [RULE ...]] [--snakefile FILE] [--cores N]
+E                                    [--jobs N] [--local-cores N]
+E                                    [--resources NAME=INT [NAME=INT ...]]
+E                                    [--set-threads RULE=THREADS [RULE=THREADS ...]]
+E                                    [--max-threads MAX_THREADS]
+E                                    [--set-resources RULE:RESOURCE=VALUE [RULE:RESOURCE=VALUE ...]]
+E                                    [--set-scatter NAME=SCATTERITEMS [NAME=SCATTERITEMS ...]]
+E                                    [--set-resource-scopes RESOURCE=[global|local] [RESOURCE=[global|local] ...]]
+E                                    [--default-resources [NAME=INT ...]]
+E                                    [--preemptible-rules [PREEMPTIBLE_RULES ...]]
+E                                    [--preemptible-retries PREEMPTIBLE_RETRIES]
+E                                    [--configfile FILE [FILE ...]]
+E                                    [--config [KEY=VALUE ...]]
+E                                    [--replace-workflow-config]
+E                                    [--envvars VARNAME [VARNAME ...]] [--directory DIR]
+E                                    [--touch] [--keep-going]
+E                                    [--rerun-triggers {code,input,mtime,params,software-env} [{code,input,mtime,params,software-env} ...]]
+E                                    [--force] [--executor {local,dryrun,touch}]
+E                                    [--forceall] [--forcerun [TARGET ...]]
+E                                    [--consider-ancient RULE=INPUTITEMS [RULE=INPUTITEMS ...]]
+E                                    [--prioritize TARGET [TARGET ...]]
+E                                    [--batch RULE=BATCH/BATCHES]
+E                                    [--until TARGET [TARGET ...]]
+E                                    [--omit-from TARGET [TARGET ...]]
+E                                    [--rerun-incomplete] [--shadow-prefix DIR]
+E                                    [--strict-dag-evaluation {cyclic-graph,functions,periodic-wildcards} [{cyclic-graph,functions,periodic-wildcards} ...]]
+E                                    [--scheduler [{greedy,ilp}]]
+E                                    [--conda-base-path CONDA_BASE_PATH]
+E                                    [--no-subworkflows] [--precommand PRECOMMAND]
+E                                    [--groups GROUPS [GROUPS ...]]
+E                                    [--group-components GROUP_COMPONENTS [GROUP_COMPONENTS ...]]
+E                                    [--report [FILE]] [--report-after-run]
+E                                    [--report-stylesheet CSSFILE]
+E                                    [--report-metadata FILE] [--reporter PLUGIN]
+E                                    [--draft-notebook TARGET] [--edit-notebook TARGET]
+E                                    [--notebook-listen IP:PORT] [--lint [{text,json}]]
+E                                    [--generate-unit-tests [TESTPATH]]
+E                                    [--containerize [{dockerfile,apptainer}]]

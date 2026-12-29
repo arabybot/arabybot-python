@@ -1,0 +1,7 @@
+snakemake                            9.0.0
+snakemake-interface-common           1.24.1
+snakemake-interface-executor-plugins 9.4.0
+snakemake-interface-logger-plugins   1.2.4
+snakemake-interface-report-plugins   1.3.0
+snakemake-interface-storage-plugins  3.5.0
+snakemake-logger-plugin-arabybot     1.0.0

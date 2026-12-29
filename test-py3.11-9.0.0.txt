@@ -1,0 +1,1313 @@
+FFFFFFFFFFFFFF......FFFFF.                                               [100%]
+=================================== FAILURES ===================================
+_____________________________ test_a_finished_run ______________________________
+
+api = <http.server.ThreadingHTTPServer object at 0x7f0d8d600ad0>
+
+    def test_a_finished_run(api):
+        h = handler()
+>       log(h, LogEvent.RUN_INFO, stats={"total": 3, "all": 1, "align": 2})
+
+tests/test_plugin.py:61: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_plugin.py:44: in log
+    h.handle(record)
+/home/runner/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/logging/__init__.py:974: in handle
+    rv = self.filter(record)
+         ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'LogHandler' object has no attribute 'level'") raised in repr()] LogHandler object at 0x7f0d8d2b0050>
+record = <LogRecord: snakemake, 20, x.py, 1, "">
+
+    def filter(self, record):
+        """
+        Determine if a record is loggable by consulting all the filters.
+    
+        The default is to allow the record to be logged; any filter can veto
+        this and the record is then dropped. Returns a zero value if a record
+        is to be dropped, else non-zero.
+    
+        .. versionchanged:: 3.2
+    
+           Allow filters to be just callables.
+        """
+        rv = True
+>       for f in self.filters:
+                 ^^^^^^^^^^^^
+E       AttributeError: 'LogHandler' object has no attribute 'filters'
+
+/home/runner/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/logging/__init__.py:828: AttributeError
+______________________ test_a_failed_run_with_every_field ______________________
+
+api = <http.server.ThreadingHTTPServer object at 0x7f0d8d349e10>
+
+    def test_a_failed_run_with_every_field(api):
+        h = handler(variables=["name", "result", "jobs", "failed", "error", "host"], language="en", sender="201001234567")
+>       log(h, LogEvent.RUN_INFO, stats={"total": 5})
+
+tests/test_plugin.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_plugin.py:44: in log
+    h.handle(record)
+/home/runner/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/logging/__init__.py:974: in handle
+    rv = self.filter(record)
+         ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'LogHandler' object has no attribute 'level'") raised in repr()] LogHandler object at 0x7f0d8d407c10>
+record = <LogRecord: snakemake, 20, x.py, 1, "">
+
+    def filter(self, record):
+        """
+        Determine if a record is loggable by consulting all the filters.
+    
+        The default is to allow the record to be logged; any filter can veto
+        this and the record is then dropped. Returns a zero value if a record
+        is to be dropped, else non-zero.
+    
+        .. versionchanged:: 3.2
+    
+           Allow filters to be just callables.
+        """
+        rv = True
+>       for f in self.filters:
+                 ^^^^^^^^^^^^
+E       AttributeError: 'LogHandler' object has no attribute 'filters'
+
+/home/runner/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/logging/__init__.py:828: AttributeError
+______________ test_every_number_once_and_with_its_own_reference _______________
+
+api = <http.server.ThreadingHTTPServer object at 0x7f0d8d619550>
+
+    def test_every_number_once_and_with_its_own_reference(api):
+        h = handler(to=["966501234567", "+966501234567", "201001234567"])
+>       log(h, LogEvent.PROGRESS, done=1, total=1)
+
+tests/test_plugin.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_plugin.py:44: in log
+    h.handle(record)
+/home/runner/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/logging/__init__.py:974: in handle
+    rv = self.filter(record)
+         ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'LogHandler' object has no attribute 'level'") raised in repr()] LogHandler object at 0x7f0d8d2b1b50>
+record = <LogRecord: snakemake, 20, x.py, 1, "">
+
+    def filter(self, record):
+        """
+        Determine if a record is loggable by consulting all the filters.
+    
+        The default is to allow the record to be logged; any filter can veto
+        this and the record is then dropped. Returns a zero value if a record
+        is to be dropped, else non-zero.
+    
+        .. versionchanged:: 3.2
+    
+           Allow filters to be just callables.
+        """
+        rv = True
+>       for f in self.filters:
+                 ^^^^^^^^^^^^
+E       AttributeError: 'LogHandler' object has no attribute 'filters'
+
+/home/runner/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/logging/__init__.py:828: AttributeError
+______________________ test_an_empty_field_becomes_a_dash ______________________
+
+api = <http.server.ThreadingHTTPServer object at 0x7f0d8d2e8d90>
+
+    def test_an_empty_field_becomes_a_dash(api):
+        h = handler(variables=["failed", "error"])
+>       log(h, LogEvent.PROGRESS, done=1, total=1)
+
+tests/test_plugin.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_plugin.py:44: in log
+    h.handle(record)
+/home/runner/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/logging/__init__.py:974: in handle
+    rv = self.filter(record)
+         ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'LogHandler' object has no attribute 'level'") raised in repr()] LogHandler object at 0x7f0d8d2e9f50>
+record = <LogRecord: snakemake, 20, x.py, 1, "">
+
+    def filter(self, record):
+        """
+        Determine if a record is loggable by consulting all the filters.
+    
+        The default is to allow the record to be logged; any filter can veto
+        this and the record is then dropped. Returns a zero value if a record
+        is to be dropped, else non-zero.
+    
+        .. versionchanged:: 3.2
+    
+           Allow filters to be just callables.
+        """
+        rv = True
+>       for f in self.filters:
+                 ^^^^^^^^^^^^
+E       AttributeError: 'LogHandler' object has no attribute 'filters'
+
+/home/runner/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/logging/__init__.py:828: AttributeError
+____________________________ test_on[always-True-1] ____________________________
+
+api = <http.server.ThreadingHTTPServer object at 0x7f0d8d324610>, on = 'always'
+failed = True, messages = 1
+
+    @pytest.mark.parametrize(
+        ("on", "failed", "messages"),
+        [
+            ("always", True, 1),
+            ("always", False, 1),
+            ("failure", True, 1),
+            ("failure", False, 0),
+            ("success", True, 0),
+            ("success", False, 1),
+        ],
+    )
+    def test_on(api, on, failed, messages):
+        h = handler(on=on)
+>       log(h, LogEvent.PROGRESS, done=1, total=1)
+
+tests/test_plugin.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_plugin.py:44: in log
+    h.handle(record)
+/home/runner/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/logging/__init__.py:974: in handle
+    rv = self.filter(record)
+         ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'LogHandler' object has no attribute 'level'") raised in repr()] LogHandler object at 0x7f0d8d324450>
+record = <LogRecord: snakemake, 20, x.py, 1, "">
+
+    def filter(self, record):
+        """
+        Determine if a record is loggable by consulting all the filters.
+    
+        The default is to allow the record to be logged; any filter can veto
+        this and the record is then dropped. Returns a zero value if a record
+        is to be dropped, else non-zero.
+    
+        .. versionchanged:: 3.2
+    
+           Allow filters to be just callables.
+        """
+        rv = True
+>       for f in self.filters:
+                 ^^^^^^^^^^^^
+E       AttributeError: 'LogHandler' object has no attribute 'filters'
+
+/home/runner/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/logging/__init__.py:828: AttributeError
+___________________________ test_on[always-False-1] ____________________________
+
+api = <http.server.ThreadingHTTPServer object at 0x7f0d8d3934d0>, on = 'always'
+failed = False, messages = 1
+
+    @pytest.mark.parametrize(
+        ("on", "failed", "messages"),
+        [
+            ("always", True, 1),
+            ("always", False, 1),
+            ("failure", True, 1),
+            ("failure", False, 0),
+            ("success", True, 0),
+            ("success", False, 1),
+        ],
+    )
+    def test_on(api, on, failed, messages):
+        h = handler(on=on)
+>       log(h, LogEvent.PROGRESS, done=1, total=1)
+
+tests/test_plugin.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_plugin.py:44: in log
+    h.handle(record)
+/home/runner/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/logging/__init__.py:974: in handle
+    rv = self.filter(record)
+         ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'LogHandler' object has no attribute 'level'") raised in repr()] LogHandler object at 0x7f0d8d3dea50>
+record = <LogRecord: snakemake, 20, x.py, 1, "">
+
+    def filter(self, record):
+        """
+        Determine if a record is loggable by consulting all the filters.
+    
+        The default is to allow the record to be logged; any filter can veto
+        this and the record is then dropped. Returns a zero value if a record
+        is to be dropped, else non-zero.
+    
+        .. versionchanged:: 3.2
+    
+           Allow filters to be just callables.
+        """
+        rv = True
+>       for f in self.filters:
+                 ^^^^^^^^^^^^
+E       AttributeError: 'LogHandler' object has no attribute 'filters'
+
+/home/runner/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/logging/__init__.py:828: AttributeError
+___________________________ test_on[failure-True-1] ____________________________
+
+api = <http.server.ThreadingHTTPServer object at 0x7f0d8d3dfd50>, on = 'failure'
+failed = True, messages = 1
+
+    @pytest.mark.parametrize(
+        ("on", "failed", "messages"),
+        [
+            ("always", True, 1),
+            ("always", False, 1),
+            ("failure", True, 1),
+            ("failure", False, 0),
+            ("success", True, 0),
+            ("success", False, 1),
+        ],
+    )
+    def test_on(api, on, failed, messages):
+        h = handler(on=on)
+>       log(h, LogEvent.PROGRESS, done=1, total=1)
+
+tests/test_plugin.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_plugin.py:44: in log
+    h.handle(record)
+/home/runner/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/logging/__init__.py:974: in handle
+    rv = self.filter(record)
+         ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'LogHandler' object has no attribute 'level'") raised in repr()] LogHandler object at 0x7f0d8d336e50>
+record = <LogRecord: snakemake, 20, x.py, 1, "">
+
+    def filter(self, record):
+        """
+        Determine if a record is loggable by consulting all the filters.
+    
+        The default is to allow the record to be logged; any filter can veto
+        this and the record is then dropped. Returns a zero value if a record
+        is to be dropped, else non-zero.
+    
+        .. versionchanged:: 3.2
+    
+           Allow filters to be just callables.
+        """
+        rv = True
+>       for f in self.filters:
+                 ^^^^^^^^^^^^
+E       AttributeError: 'LogHandler' object has no attribute 'filters'
+
+/home/runner/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/logging/__init__.py:828: AttributeError
+___________________________ test_on[failure-False-0] ___________________________
+
+api = <http.server.ThreadingHTTPServer object at 0x7f0d8d3411d0>, on = 'failure'
+failed = False, messages = 0
+
+    @pytest.mark.parametrize(
+        ("on", "failed", "messages"),
+        [
+            ("always", True, 1),
+            ("always", False, 1),
+            ("failure", True, 1),
+            ("failure", False, 0),
+            ("success", True, 0),
+            ("success", False, 1),
+        ],
+    )
+    def test_on(api, on, failed, messages):
+        h = handler(on=on)
+>       log(h, LogEvent.PROGRESS, done=1, total=1)
+
+tests/test_plugin.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_plugin.py:44: in log
+    h.handle(record)
+/home/runner/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/logging/__init__.py:974: in handle
+    rv = self.filter(record)
+         ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'LogHandler' object has no attribute 'level'") raised in repr()] LogHandler object at 0x7f0d8d341890>
+record = <LogRecord: snakemake, 20, x.py, 1, "">
+
+    def filter(self, record):
+        """
+        Determine if a record is loggable by consulting all the filters.
+    
+        The default is to allow the record to be logged; any filter can veto
+        this and the record is then dropped. Returns a zero value if a record
+        is to be dropped, else non-zero.
+    
+        .. versionchanged:: 3.2
+    
+           Allow filters to be just callables.
+        """
+        rv = True
+>       for f in self.filters:
+                 ^^^^^^^^^^^^
+E       AttributeError: 'LogHandler' object has no attribute 'filters'
+
+/home/runner/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/logging/__init__.py:828: AttributeError
+___________________________ test_on[success-True-0] ____________________________
+
+api = <http.server.ThreadingHTTPServer object at 0x7f0d8c170b90>, on = 'success'
+failed = True, messages = 0
+
+    @pytest.mark.parametrize(
+        ("on", "failed", "messages"),
+        [
+            ("always", True, 1),
+            ("always", False, 1),
+            ("failure", True, 1),
+            ("failure", False, 0),
+            ("success", True, 0),
+            ("success", False, 1),
+        ],
+    )
+    def test_on(api, on, failed, messages):
+        h = handler(on=on)
+>       log(h, LogEvent.PROGRESS, done=1, total=1)
+
+tests/test_plugin.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_plugin.py:44: in log
+    h.handle(record)
+/home/runner/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/logging/__init__.py:974: in handle
+    rv = self.filter(record)
+         ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'LogHandler' object has no attribute 'level'") raised in repr()] LogHandler object at 0x7f0d8c173fd0>
+record = <LogRecord: snakemake, 20, x.py, 1, "">
+
+    def filter(self, record):
+        """
+        Determine if a record is loggable by consulting all the filters.
+    
+        The default is to allow the record to be logged; any filter can veto
+        this and the record is then dropped. Returns a zero value if a record
+        is to be dropped, else non-zero.
+    
+        .. versionchanged:: 3.2
+    
+           Allow filters to be just callables.
+        """
+        rv = True
+>       for f in self.filters:
+                 ^^^^^^^^^^^^
+E       AttributeError: 'LogHandler' object has no attribute 'filters'
+
+/home/runner/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/logging/__init__.py:828: AttributeError
+___________________________ test_on[success-False-1] ___________________________
+
+api = <http.server.ThreadingHTTPServer object at 0x7f0d8c0ce4d0>, on = 'success'
+failed = False, messages = 1
+
+    @pytest.mark.parametrize(
+        ("on", "failed", "messages"),
+        [
+            ("always", True, 1),
+            ("always", False, 1),
+            ("failure", True, 1),
+            ("failure", False, 0),
+            ("success", True, 0),
+            ("success", False, 1),
+        ],
+    )
+    def test_on(api, on, failed, messages):
+        h = handler(on=on)
+>       log(h, LogEvent.PROGRESS, done=1, total=1)
+
+tests/test_plugin.py:121: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_plugin.py:44: in log
+    h.handle(record)
+/home/runner/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/logging/__init__.py:974: in handle
+    rv = self.filter(record)
+         ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'LogHandler' object has no attribute 'level'") raised in repr()] LogHandler object at 0x7f0d8c0cdf90>
+record = <LogRecord: snakemake, 20, x.py, 1, "">
+
+    def filter(self, record):
+        """
+        Determine if a record is loggable by consulting all the filters.
+    
+        The default is to allow the record to be logged; any filter can veto
+        this and the record is then dropped. Returns a zero value if a record
+        is to be dropped, else non-zero.
+    
+        .. versionchanged:: 3.2
+    
+           Allow filters to be just callables.
+        """
+        rv = True
+>       for f in self.filters:
+                 ^^^^^^^^^^^^
+E       AttributeError: 'LogHandler' object has no attribute 'filters'
+
+/home/runner/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/logging/__init__.py:828: AttributeError
+__________ test_no_message_for_a_dry_run_nothing_to_do_or_a_short_run __________
+
+api = <http.server.ThreadingHTTPServer object at 0x7f0d8c179ad0>
+
+    def test_no_message_for_a_dry_run_nothing_to_do_or_a_short_run(api):
+        for h in (handler(dryrun=True), handler(min_minutes=1)):
+>           log(h, LogEvent.RUN_INFO, stats={"total": 3})
+
+tests/test_plugin.py:130: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_plugin.py:44: in log
+    h.handle(record)
+/home/runner/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/logging/__init__.py:974: in handle
+    rv = self.filter(record)
+         ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'LogHandler' object has no attribute 'level'") raised in repr()] LogHandler object at 0x7f0d8c1795d0>
+record = <LogRecord: snakemake, 20, x.py, 1, "">
+
+    def filter(self, record):
+        """
+        Determine if a record is loggable by consulting all the filters.
+    
+        The default is to allow the record to be logged; any filter can veto
+        this and the record is then dropped. Returns a zero value if a record
+        is to be dropped, else non-zero.
+    
+        .. versionchanged:: 3.2
+    
+           Allow filters to be just callables.
+        """
+        rv = True
+>       for f in self.filters:
+                 ^^^^^^^^^^^^
+E       AttributeError: 'LogHandler' object has no attribute 'filters'
+
+/home/runner/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/logging/__init__.py:828: AttributeError
+_______________________ test_a_long_run_passes_the_limit _______________________
+
+api = <http.server.ThreadingHTTPServer object at 0x7f0d8d3393d0>
+
+    def test_a_long_run_passes_the_limit(api):
+        h = handler(min_minutes=60)
+        h._start -= 3 * 3600 + 12 * 60
+>       log(h, LogEvent.PROGRESS, done=1, total=1)
+
+tests/test_plugin.py:139: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_plugin.py:44: in log
+    h.handle(record)
+/home/runner/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/logging/__init__.py:974: in handle
+    rv = self.filter(record)
+         ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'LogHandler' object has no attribute 'level'") raised in repr()] LogHandler object at 0x7f0d8d3390d0>
+record = <LogRecord: snakemake, 20, x.py, 1, "">
+
+    def filter(self, record):
+        """
+        Determine if a record is loggable by consulting all the filters.
+    
+        The default is to allow the record to be logged; any filter can veto
+        this and the record is then dropped. Returns a zero value if a record
+        is to be dropped, else non-zero.
+    
+        .. versionchanged:: 3.2
+    
+           Allow filters to be just callables.
+        """
+        rv = True
+>       for f in self.filters:
+                 ^^^^^^^^^^^^
+E       AttributeError: 'LogHandler' object has no attribute 'filters'
+
+/home/runner/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/logging/__init__.py:828: AttributeError
+______________ test_a_refused_message_is_told_and_changes_nothing ______________
+
+api = <http.server.ThreadingHTTPServer object at 0x7f0d8d341950>
+capsys = <_pytest.capture.CaptureFixture object at 0x7f0d8d342050>
+
+    def test_a_refused_message_is_told_and_changes_nothing(api, capsys):
+        h = handler(template="not_approved", to=["966501234567", "201001234567"])
+>       log(h, LogEvent.PROGRESS, done=1, total=1)
+
+tests/test_plugin.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_plugin.py:44: in log
+    h.handle(record)
+/home/runner/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/logging/__init__.py:974: in handle
+    rv = self.filter(record)
+         ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'LogHandler' object has no attribute 'level'") raised in repr()] LogHandler object at 0x7f0d8d341cd0>
+record = <LogRecord: snakemake, 20, x.py, 1, "">
+
+    def filter(self, record):
+        """
+        Determine if a record is loggable by consulting all the filters.
+    
+        The default is to allow the record to be logged; any filter can veto
+        this and the record is then dropped. Returns a zero value if a record
+        is to be dropped, else non-zero.
+    
+        .. versionchanged:: 3.2
+    
+           Allow filters to be just callables.
+        """
+        rv = True
+>       for f in self.filters:
+                 ^^^^^^^^^^^^
+E       AttributeError: 'LogHandler' object has no attribute 'filters'
+
+/home/runner/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/logging/__init__.py:828: AttributeError
+_____________________________ test_nobody_answers ______________________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f0d8c172b50>
+capsys = <_pytest.capture.CaptureFixture object at 0x7f0d8c173450>
+
+    def test_nobody_answers(monkeypatch, capsys):
+        monkeypatch.setenv("ARABYBOT_BASE_URL", "http://127.0.0.1:9")
+        h = handler()
+>       log(h, LogEvent.PROGRESS, done=1, total=1)
+
+tests/test_plugin.py:156: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_plugin.py:44: in log
+    h.handle(record)
+/home/runner/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/logging/__init__.py:974: in handle
+    rv = self.filter(record)
+         ^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'LogHandler' object has no attribute 'level'") raised in repr()] LogHandler object at 0x7f0d8c170e50>
+record = <LogRecord: snakemake, 20, x.py, 1, "">
+
+    def filter(self, record):
+        """
+        Determine if a record is loggable by consulting all the filters.
+    
+        The default is to allow the record to be logged; any filter can veto
+        this and the record is then dropped. Returns a zero value if a record
+        is to be dropped, else non-zero.
+    
+        .. versionchanged:: 3.2
+    
+           Allow filters to be just callables.
+        """
+        rv = True
+>       for f in self.filters:
+                 ^^^^^^^^^^^^
+E       AttributeError: 'LogHandler' object has no attribute 'filters'
+
+/home/runner/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/lib/python3.11/logging/__init__.py:828: AttributeError
+___________________________ test_snakemake_finishes ____________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_snakemake_finishes0')
+api = <http.server.ThreadingHTTPServer object at 0x7f0d8d385fd0>
+
+    def test_snakemake_finishes(tmp_path, api):
+        folder = tmp_path / "rna-seq"
+        folder.mkdir()
+        run = snakemake(folder, api, *ARGS)
+>       assert run.returncode == 0, run.stderr
+E       AssertionError: usage: __main__.py [-h] [--dry-run] [--profile PROFILE]
+E                            [--workflow-profile WORKFLOW_PROFILE] [--cache [RULE ...]]
+E                            [--snakefile FILE] [--cores N] [--jobs N] [--local-cores N]
+E                            [--resources NAME=INT [NAME=INT ...]]
+E                            [--set-threads RULE=THREADS [RULE=THREADS ...]]
+E                            [--max-threads MAX_THREADS]
+E                            [--set-resources RULE:RESOURCE=VALUE [RULE:RESOURCE=VALUE ...]]
+E                            [--set-scatter NAME=SCATTERITEMS [NAME=SCATTERITEMS ...]]
+E                            [--set-resource-scopes RESOURCE=[global|local]
+E                            [RESOURCE=[global|local] ...]]
+E                            [--default-resources [NAME=INT ...]]
+E                            [--preemptible-rules [PREEMPTIBLE_RULES ...]]
+E                            [--preemptible-retries PREEMPTIBLE_RETRIES]
+E                            [--configfile FILE [FILE ...]] [--config [KEY=VALUE ...]]
+E                            [--replace-workflow-config]
+E                            [--envvars VARNAME [VARNAME ...]] [--directory DIR]
+E                            [--touch] [--keep-going]
+E                            [--rerun-triggers {code,input,mtime,params,software-env} [{code,input,mtime,params,software-env} ...]]
+E                            [--force] [--executor {local,dryrun,touch}] [--forceall]
+E                            [--forcerun [TARGET ...]]
+E                            [--consider-ancient RULE=INPUTITEMS [RULE=INPUTITEMS ...]]
+E                            [--prioritize TARGET [TARGET ...]]
+E                            [--batch RULE=BATCH/BATCHES] [--until TARGET [TARGET ...]]
+E                            [--omit-from TARGET [TARGET ...]] [--rerun-incomplete]
+E                            [--shadow-prefix DIR]
+E                            [--strict-dag-evaluation {cyclic-graph,functions,periodic-wildcards} [{cyclic-graph,functions,periodic-wildcards} ...]]
+E                            [--scheduler [{ilp,greedy}]] [--wms-monitor [WMS_MONITOR]]
+E                            [--wms-monitor-arg [NAME=VALUE ...]]
+E                            [--scheduler-ilp-solver {PULP_CBC_CMD}]
+E                            [--conda-base-path CONDA_BASE_PATH] [--no-subworkflows]
+E                            [--precommand PRECOMMAND] [--groups GROUPS [GROUPS ...]]
+E                            [--group-components GROUP_COMPONENTS [GROUP_COMPONENTS ...]]
+E                            [--report [FILE]] [--report-after-run]
+E                            [--report-stylesheet CSSFILE] [--reporter PLUGIN]
+E                            [--draft-notebook TARGET] [--edit-notebook TARGET]
+E                            [--notebook-listen IP:PORT] [--lint [{text,json}]]
+E                            [--generate-unit-tests [TESTPATH]] [--containerize]
+E                            [--export-cwl FILE] [--list-rules] [--list-target-rules]
+E                            [--dag [{dot,mermaid-js}]] [--rulegraph [{dot,mermaid-js}]]
+E                            [--filegraph] [--d3dag] [--summary] [--detailed-summary]
+E                            [--archive FILE] [--cleanup-metadata FILE [FILE ...]]
+E                            [--cleanup-shadow] [--skip-script-cleanup] [--unlock]
+E                            [--list-changes {code,params,input}] [--list-input-changes]
+E                            [--list-params-changes] [--list-untracked]
+E                            [--delete-all-output | --delete-temp-output]
+E                            [--keep-incomplete] [--drop-metadata] [--version]
+E                            [--printshellcmds] [--debug-dag] [--nocolor]
+E                            [--quiet [{all,host,progress,reason,rules} ...]]
+E                            [--print-compilation] [--verbose] [--force-use-threads]
+E                            [--allow-ambiguity] [--nolock] [--ignore-incomplete]
+E                            [--max-inventory-time SECONDS] [--trust-io-cache]
+E                            [--max-checksum-file-size SIZE] [--latency-wait SECONDS]
+E                            [--wait-for-files [FILE ...]] [--wait-for-files-file FILE]
+E                            [--queue-input-wait-time SECONDS] [--notemp] [--all-temp]
+E                            [--unneeded-temp-files FILE [FILE ...]]
+E                            [--keep-storage-local-copies] [--not-retrieve-storage]
+E                            [--target-files-omit-workdir-adjustment]
+E                            [--allowed-rules ALLOWED_RULES [ALLOWED_RULES ...]]
+E                            [--max-jobs-per-timespan MAX_JOBS_PER_TIMESPAN]
+E                            [--max-jobs-per-second MAX_JOBS_PER_SECOND]
+E                            [--max-status-checks-per-second MAX_STATUS_CHECKS_PER_SECOND]
+E                            [--seconds-between-status-checks SECONDS_BETWEEN_STATUS_CHECKS]
+E                            [--retries RETRIES] [--wrapper-prefix WRAPPER_PREFIX]
+E                            [--default-storage-provider DEFAULT_STORAGE_PROVIDER]
+E                            [--default-storage-prefix DEFAULT_STORAGE_PREFIX]
+E                            [--local-storage-prefix LOCAL_STORAGE_PREFIX]
+E                            [--remote-job-local-storage-prefix REMOTE_JOB_LOCAL_STORAGE_PREFIX]
+E                            [--shared-fs-usage {input-output,persistence,software-deployment,software-deployment-cache,source-cache,sources,storage-local-copies,none} [{input-output,persistence,software-deployment,software-deployment-cache,source-cache,sources,storage-local-copies,none} ...]]
+E                            [--scheduler-greediness SCHEDULER_GREEDINESS]
+E                            [--scheduler-subsample SCHEDULER_SUBSAMPLE] [--no-hooks]
+E                            [--debug] [--runtime-profile FILE]
+E                            [--local-groupid LOCAL_GROUPID] [--attempt ATTEMPT]
+E                            [--show-failed-logs] [--logger {arabybot} [{arabybot} ...]]
+E                            [--job-deploy-sources] [--benchmark-extended]
+E                            [--container-image IMAGE] [--immediate-submit]
+E                            [--jobscript SCRIPT] [--jobname NAME] [--flux]
+E                            [--software-deployment-method {apptainer,conda,env-modules} [{apptainer,conda,env-modules} ...]]
+E                            [--container-cleanup-images] [--use-conda]
+E                            [--conda-not-block-search-path-envvars] [--list-conda-envs]
+E                            [--conda-prefix DIR] [--conda-cleanup-envs]
+E                            [--conda-cleanup-pkgs [{tarballs,cache}]]
+E                            [--conda-create-envs-only] [--conda-frontend {conda,mamba}]
+E                            [--use-apptainer] [--apptainer-prefix DIR]
+E                            [--apptainer-args ARGS] [--use-envmodules]
+E                            [--scheduler-solver-path SCHEDULER_SOLVER_PATH]
+E                            [--deploy-sources QUERY CHECKSUM]
+E                            [--target-jobs TARGET_JOBS [TARGET_JOBS ...]]
+E                            [--mode {subprocess,default,remote}]
+E                            [--report-html-path VALUE]
+E                            [--report-html-stylesheet-path VALUE]
+E                            [--logger-arabybot-to VALUE [VALUE ...]]
+E                            [--logger-arabybot-template VALUE]
+E                            [--logger-arabybot-api-key VALUE]
+E                            [--logger-arabybot-language VALUE]
+E                            [--logger-arabybot-variables VALUE [VALUE ...]]
+E                            [--logger-arabybot-on VALUE]
+E                            [--logger-arabybot-min-minutes VALUE]
+E                            [--logger-arabybot-name VALUE]
+E                            [--logger-arabybot-sender VALUE]
+E                            [targets ...]
+E         __main__.py: error: argument --logger-arabybot-to: invalid List value: '966501234567'
+E         
+E       assert 2 == 0
+E        +  where 2 = CompletedProcess(args=['/tmp/v-3.11-9.0.0/bin/python', '-m', 'snakemake', '--cores', '2', '--logger', 'arabybot', '--l...               [targets ...]\n__main__.py: error: argument --logger-arabybot-to: invalid List value: '966501234567'\n").returncode
+
+tests/test_plugin.py:222: AssertionError
+_____________________________ test_snakemake_fails _____________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_snakemake_fails0')
+api = <http.server.ThreadingHTTPServer object at 0x7f0d8d5c45d0>
+
+    def test_snakemake_fails(tmp_path, api):
+        fields = ("--logger-arabybot-variables", "result", "jobs", "failed", "error")
+        run = snakemake(tmp_path, api, *ARGS, "--keep-going", *fields, second="exit 3")
+>       assert run.returncode == 1
+E       assert 2 == 1
+E        +  where 2 = CompletedProcess(args=['/tmp/v-3.11-9.0.0/bin/python', '-m', 'snakemake', '--cores', '2', '--logger', 'arabybot', '--l...               [targets ...]\n__main__.py: error: argument --logger-arabybot-to: invalid List value: '966501234567'\n").returncode
+
+tests/test_plugin.py:237: AssertionError
+_____________________________ test_snakemake_quiet _____________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_snakemake_quiet0')
+api = <http.server.ThreadingHTTPServer object at 0x7f0d8d37a710>
+
+    def test_snakemake_quiet(tmp_path, api):
+        run = snakemake(tmp_path, api, *ARGS, "--quiet", "all")
+>       assert run.returncode == 0, run.stderr
+E       AssertionError: usage: __main__.py [-h] [--dry-run] [--profile PROFILE]
+E                            [--workflow-profile WORKFLOW_PROFILE] [--cache [RULE ...]]
+E                            [--snakefile FILE] [--cores N] [--jobs N] [--local-cores N]
+E                            [--resources NAME=INT [NAME=INT ...]]
+E                            [--set-threads RULE=THREADS [RULE=THREADS ...]]
+E                            [--max-threads MAX_THREADS]
+E                            [--set-resources RULE:RESOURCE=VALUE [RULE:RESOURCE=VALUE ...]]
+E                            [--set-scatter NAME=SCATTERITEMS [NAME=SCATTERITEMS ...]]
+E                            [--set-resource-scopes RESOURCE=[global|local]
+E                            [RESOURCE=[global|local] ...]]
+E                            [--default-resources [NAME=INT ...]]
+E                            [--preemptible-rules [PREEMPTIBLE_RULES ...]]
+E                            [--preemptible-retries PREEMPTIBLE_RETRIES]
+E                            [--configfile FILE [FILE ...]] [--config [KEY=VALUE ...]]
+E                            [--replace-workflow-config]
+E                            [--envvars VARNAME [VARNAME ...]] [--directory DIR]
+E                            [--touch] [--keep-going]
+E                            [--rerun-triggers {code,input,mtime,params,software-env} [{code,input,mtime,params,software-env} ...]]
+E                            [--force] [--executor {local,dryrun,touch}] [--forceall]
+E                            [--forcerun [TARGET ...]]
+E                            [--consider-ancient RULE=INPUTITEMS [RULE=INPUTITEMS ...]]
+E                            [--prioritize TARGET [TARGET ...]]
+E                            [--batch RULE=BATCH/BATCHES] [--until TARGET [TARGET ...]]
+E                            [--omit-from TARGET [TARGET ...]] [--rerun-incomplete]
+E                            [--shadow-prefix DIR]
+E                            [--strict-dag-evaluation {cyclic-graph,functions,periodic-wildcards} [{cyclic-graph,functions,periodic-wildcards} ...]]
+E                            [--scheduler [{ilp,greedy}]] [--wms-monitor [WMS_MONITOR]]
+E                            [--wms-monitor-arg [NAME=VALUE ...]]
+E                            [--scheduler-ilp-solver {PULP_CBC_CMD}]
+E                            [--conda-base-path CONDA_BASE_PATH] [--no-subworkflows]
+E                            [--precommand PRECOMMAND] [--groups GROUPS [GROUPS ...]]
+E                            [--group-components GROUP_COMPONENTS [GROUP_COMPONENTS ...]]
+E                            [--report [FILE]] [--report-after-run]
+E                            [--report-stylesheet CSSFILE] [--reporter PLUGIN]
+E                            [--draft-notebook TARGET] [--edit-notebook TARGET]
+E                            [--notebook-listen IP:PORT] [--lint [{text,json}]]
+E                            [--generate-unit-tests [TESTPATH]] [--containerize]
+E                            [--export-cwl FILE] [--list-rules] [--list-target-rules]
+E                            [--dag [{dot,mermaid-js}]] [--rulegraph [{dot,mermaid-js}]]
+E                            [--filegraph] [--d3dag] [--summary] [--detailed-summary]
+E                            [--archive FILE] [--cleanup-metadata FILE [FILE ...]]
+E                            [--cleanup-shadow] [--skip-script-cleanup] [--unlock]
+E                            [--list-changes {params,input,code}] [--list-input-changes]
+E                            [--list-params-changes] [--list-untracked]
+E                            [--delete-all-output | --delete-temp-output]
+E                            [--keep-incomplete] [--drop-metadata] [--version]
+E                            [--printshellcmds] [--debug-dag] [--nocolor]
+E                            [--quiet [{all,host,progress,reason,rules} ...]]
+E                            [--print-compilation] [--verbose] [--force-use-threads]
+E                            [--allow-ambiguity] [--nolock] [--ignore-incomplete]
+E                            [--max-inventory-time SECONDS] [--trust-io-cache]
+E                            [--max-checksum-file-size SIZE] [--latency-wait SECONDS]
+E                            [--wait-for-files [FILE ...]] [--wait-for-files-file FILE]
+E                            [--queue-input-wait-time SECONDS] [--notemp] [--all-temp]
+E                            [--unneeded-temp-files FILE [FILE ...]]
+E                            [--keep-storage-local-copies] [--not-retrieve-storage]
+E                            [--target-files-omit-workdir-adjustment]
+E                            [--allowed-rules ALLOWED_RULES [ALLOWED_RULES ...]]
+E                            [--max-jobs-per-timespan MAX_JOBS_PER_TIMESPAN]
+E                            [--max-jobs-per-second MAX_JOBS_PER_SECOND]
+E                            [--max-status-checks-per-second MAX_STATUS_CHECKS_PER_SECOND]
+E                            [--seconds-between-status-checks SECONDS_BETWEEN_STATUS_CHECKS]
+E                            [--retries RETRIES] [--wrapper-prefix WRAPPER_PREFIX]
+E                            [--default-storage-provider DEFAULT_STORAGE_PROVIDER]
+E                            [--default-storage-prefix DEFAULT_STORAGE_PREFIX]
+E                            [--local-storage-prefix LOCAL_STORAGE_PREFIX]
+E                            [--remote-job-local-storage-prefix REMOTE_JOB_LOCAL_STORAGE_PREFIX]
+E                            [--shared-fs-usage {input-output,persistence,software-deployment,software-deployment-cache,source-cache,sources,storage-local-copies,none} [{input-output,persistence,software-deployment,software-deployment-cache,source-cache,sources,storage-local-copies,none} ...]]
+E                            [--scheduler-greediness SCHEDULER_GREEDINESS]
+E                            [--scheduler-subsample SCHEDULER_SUBSAMPLE] [--no-hooks]
+E                            [--debug] [--runtime-profile FILE]
+E                            [--local-groupid LOCAL_GROUPID] [--attempt ATTEMPT]
+E                            [--show-failed-logs] [--logger {arabybot} [{arabybot} ...]]
+E                            [--job-deploy-sources] [--benchmark-extended]
+E                            [--container-image IMAGE] [--immediate-submit]
+E                            [--jobscript SCRIPT] [--jobname NAME] [--flux]
+E                            [--software-deployment-method {apptainer,conda,env-modules} [{apptainer,conda,env-modules} ...]]
+E                            [--container-cleanup-images] [--use-conda]
+E                            [--conda-not-block-search-path-envvars] [--list-conda-envs]
+E                            [--conda-prefix DIR] [--conda-cleanup-envs]
+E                            [--conda-cleanup-pkgs [{tarballs,cache}]]
+E                            [--conda-create-envs-only] [--conda-frontend {conda,mamba}]
+E                            [--use-apptainer] [--apptainer-prefix DIR]
+E                            [--apptainer-args ARGS] [--use-envmodules]
+E                            [--scheduler-solver-path SCHEDULER_SOLVER_PATH]
+E                            [--deploy-sources QUERY CHECKSUM]
+E                            [--target-jobs TARGET_JOBS [TARGET_JOBS ...]]
+E                            [--mode {default,remote,subprocess}]
+E                            [--report-html-path VALUE]
+E                            [--report-html-stylesheet-path VALUE]
+E                            [--logger-arabybot-to VALUE [VALUE ...]]
+E                            [--logger-arabybot-template VALUE]
+E                            [--logger-arabybot-api-key VALUE]
+E                            [--logger-arabybot-language VALUE]
+E                            [--logger-arabybot-variables VALUE [VALUE ...]]
+E                            [--logger-arabybot-on VALUE]
+E                            [--logger-arabybot-min-minutes VALUE]
+E                            [--logger-arabybot-name VALUE]
+E                            [--logger-arabybot-sender VALUE]
+E                            [targets ...]
+E         __main__.py: error: argument --logger-arabybot-to: invalid List value: '966501234567'
+E         
+E       assert 2 == 0
+E        +  where 2 = CompletedProcess(args=['/tmp/v-3.11-9.0.0/bin/python', '-m', 'snakemake', '--cores', '2', '--logger', 'arabybot', '--l...               [targets ...]\n__main__.py: error: argument --logger-arabybot-to: invalid List value: '966501234567'\n").returncode
+
+tests/test_plugin.py:246: AssertionError
+______________ test_snakemake_starts_itself_again_for_a_run_rule _______________
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_snakemake_starts_itself_a0')
+api = <http.server.ThreadingHTTPServer object at 0x7f0d8d327cd0>
+
+    def test_snakemake_starts_itself_again_for_a_run_rule(tmp_path, api):
+        """Only the outer run may send."""
+        run = snakemake(tmp_path, api, *ARGS, snakefile=RUN_RULE)
+>       assert run.returncode == 0, run.stderr
+E       AssertionError: usage: __main__.py [-h] [--dry-run] [--profile PROFILE]
+E                            [--workflow-profile WORKFLOW_PROFILE] [--cache [RULE ...]]
+E                            [--snakefile FILE] [--cores N] [--jobs N] [--local-cores N]
+E                            [--resources NAME=INT [NAME=INT ...]]
+E                            [--set-threads RULE=THREADS [RULE=THREADS ...]]
+E                            [--max-threads MAX_THREADS]
+E                            [--set-resources RULE:RESOURCE=VALUE [RULE:RESOURCE=VALUE ...]]
+E                            [--set-scatter NAME=SCATTERITEMS [NAME=SCATTERITEMS ...]]
+E                            [--set-resource-scopes RESOURCE=[global|local]
+E                            [RESOURCE=[global|local] ...]]
+E                            [--default-resources [NAME=INT ...]]
+E                            [--preemptible-rules [PREEMPTIBLE_RULES ...]]
+E                            [--preemptible-retries PREEMPTIBLE_RETRIES]
+E                            [--configfile FILE [FILE ...]] [--config [KEY=VALUE ...]]
+E                            [--replace-workflow-config]
+E                            [--envvars VARNAME [VARNAME ...]] [--directory DIR]
+E                            [--touch] [--keep-going]
+E                            [--rerun-triggers {code,input,mtime,params,software-env} [{code,input,mtime,params,software-env} ...]]
+E                            [--force] [--executor {local,dryrun,touch}] [--forceall]
+E                            [--forcerun [TARGET ...]]
+E                            [--consider-ancient RULE=INPUTITEMS [RULE=INPUTITEMS ...]]
+E                            [--prioritize TARGET [TARGET ...]]
+E                            [--batch RULE=BATCH/BATCHES] [--until TARGET [TARGET ...]]
+E                            [--omit-from TARGET [TARGET ...]] [--rerun-incomplete]
+E                            [--shadow-prefix DIR]
+E                            [--strict-dag-evaluation {cyclic-graph,functions,periodic-wildcards} [{cyclic-graph,functions,periodic-wildcards} ...]]
+E                            [--scheduler [{ilp,greedy}]] [--wms-monitor [WMS_MONITOR]]
+E                            [--wms-monitor-arg [NAME=VALUE ...]]
+E                            [--scheduler-ilp-solver {PULP_CBC_CMD}]
+E                            [--conda-base-path CONDA_BASE_PATH] [--no-subworkflows]
+E                            [--precommand PRECOMMAND] [--groups GROUPS [GROUPS ...]]
+E                            [--group-components GROUP_COMPONENTS [GROUP_COMPONENTS ...]]
+E                            [--report [FILE]] [--report-after-run]
+E                            [--report-stylesheet CSSFILE] [--reporter PLUGIN]
+E                            [--draft-notebook TARGET] [--edit-notebook TARGET]
+E                            [--notebook-listen IP:PORT] [--lint [{text,json}]]
+E                            [--generate-unit-tests [TESTPATH]] [--containerize]
+E                            [--export-cwl FILE] [--list-rules] [--list-target-rules]
+E                            [--dag [{dot,mermaid-js}]] [--rulegraph [{dot,mermaid-js}]]
+E                            [--filegraph] [--d3dag] [--summary] [--detailed-summary]
+E                            [--archive FILE] [--cleanup-metadata FILE [FILE ...]]
+E                            [--cleanup-shadow] [--skip-script-cleanup] [--unlock]
+E                            [--list-changes {input,params,code}] [--list-input-changes]
+E                            [--list-params-changes] [--list-untracked]
+E                            [--delete-all-output | --delete-temp-output]
+E                            [--keep-incomplete] [--drop-metadata] [--version]
+E                            [--printshellcmds] [--debug-dag] [--nocolor]
+E                            [--quiet [{all,host,progress,reason,rules} ...]]
+E                            [--print-compilation] [--verbose] [--force-use-threads]
+E                            [--allow-ambiguity] [--nolock] [--ignore-incomplete]
+E                            [--max-inventory-time SECONDS] [--trust-io-cache]
+E                            [--max-checksum-file-size SIZE] [--latency-wait SECONDS]
+E                            [--wait-for-files [FILE ...]] [--wait-for-files-file FILE]
+E                            [--queue-input-wait-time SECONDS] [--notemp] [--all-temp]
+E                            [--unneeded-temp-files FILE [FILE ...]]
+E                            [--keep-storage-local-copies] [--not-retrieve-storage]
+E                            [--target-files-omit-workdir-adjustment]
+E                            [--allowed-rules ALLOWED_RULES [ALLOWED_RULES ...]]
+E                            [--max-jobs-per-timespan MAX_JOBS_PER_TIMESPAN]
+E                            [--max-jobs-per-second MAX_JOBS_PER_SECOND]
+E                            [--max-status-checks-per-second MAX_STATUS_CHECKS_PER_SECOND]
+E                            [--seconds-between-status-checks SECONDS_BETWEEN_STATUS_CHECKS]
+E                            [--retries RETRIES] [--wrapper-prefix WRAPPER_PREFIX]
+E                            [--default-storage-provider DEFAULT_STORAGE_PROVIDER]
+E                            [--default-storage-prefix DEFAULT_STORAGE_PREFIX]
+E                            [--local-storage-prefix LOCAL_STORAGE_PREFIX]
+E                            [--remote-job-local-storage-prefix REMOTE_JOB_LOCAL_STORAGE_PREFIX]
+E                            [--shared-fs-usage {input-output,persistence,software-deployment,software-deployment-cache,source-cache,sources,storage-local-copies,none} [{input-output,persistence,software-deployment,software-deployment-cache,source-cache,sources,storage-local-copies,none} ...]]
+E                            [--scheduler-greediness SCHEDULER_GREEDINESS]
+E                            [--scheduler-subsample SCHEDULER_SUBSAMPLE] [--no-hooks]
+E                            [--debug] [--runtime-profile FILE]
+E                            [--local-groupid LOCAL_GROUPID] [--attempt ATTEMPT]
+E                            [--show-failed-logs] [--logger {arabybot} [{arabybot} ...]]
+E                            [--job-deploy-sources] [--benchmark-extended]
+E                            [--container-image IMAGE] [--immediate-submit]
+E                            [--jobscript SCRIPT] [--jobname NAME] [--flux]
+E                            [--software-deployment-method {apptainer,conda,env-modules} [{apptainer,conda,env-modules} ...]]
+E                            [--container-cleanup-images] [--use-conda]
+E                            [--conda-not-block-search-path-envvars] [--list-conda-envs]
+E                            [--conda-prefix DIR] [--conda-cleanup-envs]
+E                            [--conda-cleanup-pkgs [{tarballs,cache}]]
+E                            [--conda-create-envs-only] [--conda-frontend {conda,mamba}]
+E                            [--use-apptainer] [--apptainer-prefix DIR]
+E                            [--apptainer-args ARGS] [--use-envmodules]
+E                            [--scheduler-solver-path SCHEDULER_SOLVER_PATH]
+E                            [--deploy-sources QUERY CHECKSUM]
+E                            [--target-jobs TARGET_JOBS [TARGET_JOBS ...]]
+E                            [--mode {remote,subprocess,default}]
+E                            [--report-html-path VALUE]
+E                            [--report-html-stylesheet-path VALUE]
+E                            [--logger-arabybot-to VALUE [VALUE ...]]
+E                            [--logger-arabybot-template VALUE]
+E                            [--logger-arabybot-api-key VALUE]
+E                            [--logger-arabybot-language VALUE]
+E                            [--logger-arabybot-variables VALUE [VALUE ...]]
+E                            [--logger-arabybot-on VALUE]
+E                            [--logger-arabybot-min-minutes VALUE]
+E                            [--logger-arabybot-name VALUE]
+E                            [--logger-arabybot-sender VALUE]
+E                            [targets ...]
+E         __main__.py: error: argument --logger-arabybot-to: invalid List value: '966501234567'
+E         
+E       assert 2 == 0
+E        +  where 2 = CompletedProcess(args=['/tmp/v-3.11-9.0.0/bin/python', '-m', 'snakemake', '--cores', '2', '--logger', 'arabybot', '--l...               [targets ...]\n__main__.py: error: argument --logger-arabybot-to: invalid List value: '966501234567'\n").returncode
+
+tests/test_plugin.py:264: AssertionError
+________________ test_snakemake_dry_run_and_a_broken_snakefile _________________
+
+tmp_path = PosixPath('/tmp/pytest-of-runner/pytest-0/test_snakemake_dry_run_and_a_b0')
+api = <http.server.ThreadingHTTPServer object at 0x7f0d8c170310>
+
+    def test_snakemake_dry_run_and_a_broken_snakefile(tmp_path, api):
+>       assert snakemake(tmp_path, api, *ARGS, "-n").returncode == 0
+E       assert 2 == 0
+E        +  where 2 = CompletedProcess(args=['/tmp/v-3.11-9.0.0/bin/python', '-m', 'snakemake', '--cores', '2', '--logger', 'arabybot', '--l...               [targets ...]\n__main__.py: error: argument --logger-arabybot-to: invalid List value: '966501234567'\n").returncode
+E        +    where CompletedProcess(args=['/tmp/v-3.11-9.0.0/bin/python', '-m', 'snakemake', '--cores', '2', '--logger', 'arabybot', '--l...               [targets ...]\n__main__.py: error: argument --logger-arabybot-to: invalid List value: '966501234567'\n") = snakemake(PosixPath('/tmp/pytest-of-runner/pytest-0/test_snakemake_dry_run_and_a_b0'), <http.server.ThreadingHTTPServer object at 0x7f0d8c170310>, *('--logger-arabybot-to', '966501234567', '201001234567', '--logger-arabybot-template', 'workflow_done'), '-n')
+
+tests/test_plugin.py:269: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_plugin.py::test_a_finished_run - AttributeError: 'LogHandler' object has no attribute 'filters'
+FAILED tests/test_plugin.py::test_a_failed_run_with_every_field - AttributeError: 'LogHandler' object has no attribute 'filters'
+FAILED tests/test_plugin.py::test_every_number_once_and_with_its_own_reference - AttributeError: 'LogHandler' object has no attribute 'filters'
+FAILED tests/test_plugin.py::test_an_empty_field_becomes_a_dash - AttributeError: 'LogHandler' object has no attribute 'filters'
+FAILED tests/test_plugin.py::test_on[always-True-1] - AttributeError: 'LogHandler' object has no attribute 'filters'
+FAILED tests/test_plugin.py::test_on[always-False-1] - AttributeError: 'LogHandler' object has no attribute 'filters'
+FAILED tests/test_plugin.py::test_on[failure-True-1] - AttributeError: 'LogHandler' object has no attribute 'filters'
+FAILED tests/test_plugin.py::test_on[failure-False-0] - AttributeError: 'LogHandler' object has no attribute 'filters'
+FAILED tests/test_plugin.py::test_on[success-True-0] - AttributeError: 'LogHandler' object has no attribute 'filters'
+FAILED tests/test_plugin.py::test_on[success-False-1] - AttributeError: 'LogHandler' object has no attribute 'filters'
+FAILED tests/test_plugin.py::test_no_message_for_a_dry_run_nothing_to_do_or_a_short_run - AttributeError: 'LogHandler' object has no attribute 'filters'
+FAILED tests/test_plugin.py::test_a_long_run_passes_the_limit - AttributeError: 'LogHandler' object has no attribute 'filters'
+FAILED tests/test_plugin.py::test_a_refused_message_is_told_and_changes_nothing - AttributeError: 'LogHandler' object has no attribute 'filters'
+FAILED tests/test_plugin.py::test_nobody_answers - AttributeError: 'LogHandler' object has no attribute 'filters'
+FAILED tests/test_plugin.py::test_snakemake_finishes - AssertionError: usage: __main__.py [-h] [--dry-run] [--profile PROFILE]
+                     [--workflow-profile WORKFLOW_PROFILE] [--cache [RULE ...]]
+                     [--snakefile FILE] [--cores N] [--jobs N] [--local-cores N]
+                     [--resources NAME=INT [NAME=INT ...]]
+                     [--set-threads RULE=THREADS [RULE=THREADS ...]]
+                     [--max-threads MAX_THREADS]
+                     [--set-resources RULE:RESOURCE=VALUE [RULE:RESOURCE=VALUE ...]]
+                     [--set-scatter NAME=SCATTERITEMS [NAME=SCATTERITEMS ...]]
+                     [--set-resource-scopes RESOURCE=[global|local]
+                     [RESOURCE=[global|local] ...]]
+                     [--default-resources [NAME=INT ...]]
+                     [--preemptible-rules [PREEMPTIBLE_RULES ...]]
+                     [--preemptible-retries PREEMPTIBLE_RETRIES]
+                     [--configfile FILE [FILE ...]] [--config [KEY=VALUE ...]]
+                     [--replace-workflow-config]
+                     [--envvars VARNAME [VARNAME ...]] [--directory DIR]
+                     [--touch] [--keep-going]
+                     [--rerun-triggers {code,input,mtime,params,software-env} [{code,input,mtime,params,software-env} ...]]
+                     [--force] [--executor {local,dryrun,touch}] [--forceall]
+                     [--forcerun [TARGET ...]]
+                     [--consider-ancient RULE=INPUTITEMS [RULE=INPUTITEMS ...]]
+                     [--prioritize TARGET [TARGET ...]]
+                     [--batch RULE=BATCH/BATCHES] [--until TARGET [TARGET ...]]
+                     [--omit-from TARGET [TARGET ...]] [--rerun-incomplete]
+                     [--shadow-prefix DIR]
+                     [--strict-dag-evaluation {cyclic-graph,functions,periodic-wildcards} [{cyclic-graph,functions,periodic-wildcards} ...]]
+                     [--scheduler [{ilp,greedy}]] [--wms-monitor [WMS_MONITOR]]
+                     [--wms-monitor-arg [NAME=VALUE ...]]
+                     [--scheduler-ilp-solver {PULP_CBC_CMD}]
+                     [--conda-base-path CONDA_BASE_PATH] [--no-subworkflows]
+                     [--precommand PRECOMMAND] [--groups GROUPS [GROUPS ...]]
+                     [--group-components GROUP_COMPONENTS [GROUP_COMPONENTS ...]]
+                     [--report [FILE]] [--report-after-run]
+                     [--report-stylesheet CSSFILE] [--reporter PLUGIN]
+                     [--draft-notebook TARGET] [--edit-notebook TARGET]
+                     [--notebook-listen IP:PORT] [--lint [{text,json}]]
+                     [--generate-unit-tests [TESTPATH]] [--containerize]
+                     [--export-cwl FILE] [--list-rules] [--list-target-rules]
+                     [--dag [{dot,mermaid-js}]] [--rulegraph [{dot,mermaid-js}]]
+                     [--filegraph] [--d3dag] [--summary] [--detailed-summary]
+                     [--archive FILE] [--cleanup-metadata FILE [FILE ...]]
+                     [--cleanup-shadow] [--skip-script-cleanup] [--unlock]
+                     [--list-changes {code,params,input}] [--list-input-changes]
+                     [--list-params-changes] [--list-untracked]
+                     [--delete-all-output | --delete-temp-output]
+                     [--keep-incomplete] [--drop-metadata] [--version]
+                     [--printshellcmds] [--debug-dag] [--nocolor]
+                     [--quiet [{all,host,progress,reason,rules} ...]]
+                     [--print-compilation] [--verbose] [--force-use-threads]
+                     [--allow-ambiguity] [--nolock] [--ignore-incomplete]
+                     [--max-inventory-time SECONDS] [--trust-io-cache]
+                     [--max-checksum-file-size SIZE] [--latency-wait SECONDS]
+                     [--wait-for-files [FILE ...]] [--wait-for-files-file FILE]
+                     [--queue-input-wait-time SECONDS] [--notemp] [--all-temp]
+                     [--unneeded-temp-files FILE [FILE ...]]
+                     [--keep-storage-local-copies] [--not-retrieve-storage]
+                     [--target-files-omit-workdir-adjustment]
+                     [--allowed-rules ALLOWED_RULES [ALLOWED_RULES ...]]
+                     [--max-jobs-per-timespan MAX_JOBS_PER_TIMESPAN]
+                     [--max-jobs-per-second MAX_JOBS_PER_SECOND]
+                     [--max-status-checks-per-second MAX_STATUS_CHECKS_PER_SECOND]
+                     [--seconds-between-status-checks SECONDS_BETWEEN_STATUS_CHECKS]
+                     [--retries RETRIES] [--wrapper-prefix WRAPPER_PREFIX]
+                     [--default-storage-provider DEFAULT_STORAGE_PROVIDER]
+                     [--default-storage-prefix DEFAULT_STORAGE_PREFIX]
+                     [--local-storage-prefix LOCAL_STORAGE_PREFIX]
+                     [--remote-job-local-storage-prefix REMOTE_JOB_LOCAL_STORAGE_PREFIX]
+                     [--shared-fs-usage {input-output,persistence,software-deployment,software-deployment-cache,source-cache,sources,storage-local-copies,none} [{input-output,persistence,software-deployment,software-deployment-cache,source-cache,sources,storage-local-copies,none} ...]]
+                     [--scheduler-greediness SCHEDULER_GREEDINESS]
+                     [--scheduler-subsample SCHEDULER_SUBSAMPLE] [--no-hooks]
+                     [--debug] [--runtime-profile FILE]
+                     [--local-groupid LOCAL_GROUPID] [--attempt ATTEMPT]
+                     [--show-failed-logs] [--logger {arabybot} [{arabybot} ...]]
+                     [--job-deploy-sources] [--benchmark-extended]
+                     [--container-image IMAGE] [--immediate-submit]
+                     [--jobscript SCRIPT] [--jobname NAME] [--flux]
+                     [--software-deployment-method {apptainer,conda,env-modules} [{apptainer,conda,env-modules} ...]]
+                     [--container-cleanup-images] [--use-conda]
+                     [--conda-not-block-search-path-envvars] [--list-conda-envs]
+                     [--conda-prefix DIR] [--conda-cleanup-envs]
+                     [--conda-cleanup-pkgs [{tarballs,cache}]]
+                     [--conda-create-envs-only] [--conda-frontend {conda,mamba}]
+                     [--use-apptainer] [--apptainer-prefix DIR]
+                     [--apptainer-args ARGS] [--use-envmodules]
+                     [--scheduler-solver-path SCHEDULER_SOLVER_PATH]
+                     [--deploy-sources QUERY CHECKSUM]
+                     [--target-jobs TARGET_JOBS [TARGET_JOBS ...]]
+                     [--mode {subprocess,default,remote}]
+                     [--report-html-path VALUE]
+                     [--report-html-stylesheet-path VALUE]
+                     [--logger-arabybot-to VALUE [VALUE ...]]
+                     [--logger-arabybot-template VALUE]
+                     [--logger-arabybot-api-key VALUE]
+                     [--logger-arabybot-language VALUE]
+                     [--logger-arabybot-variables VALUE [VALUE ...]]
+                     [--logger-arabybot-on VALUE]
+                     [--logger-arabybot-min-minutes VALUE]
+                     [--logger-arabybot-name VALUE]
+                     [--logger-arabybot-sender VALUE]
+                     [targets ...]
+  __main__.py: error: argument --logger-arabybot-to: invalid List value: '966501234567'
+  
+assert 2 == 0
+ +  where 2 = CompletedProcess(args=['/tmp/v-3.11-9.0.0/bin/python', '-m', 'snakemake', '--cores', '2', '--logger', 'arabybot', '--l...               [targets ...]\n__main__.py: error: argument --logger-arabybot-to: invalid List value: '966501234567'\n").returncode
+FAILED tests/test_plugin.py::test_snakemake_fails - assert 2 == 1
+ +  where 2 = CompletedProcess(args=['/tmp/v-3.11-9.0.0/bin/python', '-m', 'snakemake', '--cores', '2', '--logger', 'arabybot', '--l...               [targets ...]\n__main__.py: error: argument --logger-arabybot-to: invalid List value: '966501234567'\n").returncode
+FAILED tests/test_plugin.py::test_snakemake_quiet - AssertionError: usage: __main__.py [-h] [--dry-run] [--profile PROFILE]
+                     [--workflow-profile WORKFLOW_PROFILE] [--cache [RULE ...]]
+                     [--snakefile FILE] [--cores N] [--jobs N] [--local-cores N]
+                     [--resources NAME=INT [NAME=INT ...]]
+                     [--set-threads RULE=THREADS [RULE=THREADS ...]]
+                     [--max-threads MAX_THREADS]
+                     [--set-resources RULE:RESOURCE=VALUE [RULE:RESOURCE=VALUE ...]]
+                     [--set-scatter NAME=SCATTERITEMS [NAME=SCATTERITEMS ...]]
+                     [--set-resource-scopes RESOURCE=[global|local]
+                     [RESOURCE=[global|local] ...]]
+                     [--default-resources [NAME=INT ...]]
+                     [--preemptible-rules [PREEMPTIBLE_RULES ...]]
+                     [--preemptible-retries PREEMPTIBLE_RETRIES]
+                     [--configfile FILE [FILE ...]] [--config [KEY=VALUE ...]]
+                     [--replace-workflow-config]
+                     [--envvars VARNAME [VARNAME ...]] [--directory DIR]
+                     [--touch] [--keep-going]
+                     [--rerun-triggers {code,input,mtime,params,software-env} [{code,input,mtime,params,software-env} ...]]
+                     [--force] [--executor {local,dryrun,touch}] [--forceall]
+                     [--forcerun [TARGET ...]]
+                     [--consider-ancient RULE=INPUTITEMS [RULE=INPUTITEMS ...]]
+                     [--prioritize TARGET [TARGET ...]]
+                     [--batch RULE=BATCH/BATCHES] [--until TARGET [TARGET ...]]
+                     [--omit-from TARGET [TARGET ...]] [--rerun-incomplete]
+                     [--shadow-prefix DIR]
+                     [--strict-dag-evaluation {cyclic-graph,functions,periodic-wildcards} [{cyclic-graph,functions,periodic-wildcards} ...]]
+                     [--scheduler [{ilp,greedy}]] [--wms-monitor [WMS_MONITOR]]
+                     [--wms-monitor-arg [NAME=VALUE ...]]
+                     [--scheduler-ilp-solver {PULP_CBC_CMD}]
+                     [--conda-base-path CONDA_BASE_PATH] [--no-subworkflows]
+                     [--precommand PRECOMMAND] [--groups GROUPS [GROUPS ...]]
+                     [--group-components GROUP_COMPONENTS [GROUP_COMPONENTS ...]]
+                     [--report [FILE]] [--report-after-run]
+                     [--report-stylesheet CSSFILE] [--reporter PLUGIN]
+                     [--draft-notebook TARGET] [--edit-notebook TARGET]
+                     [--notebook-listen IP:PORT] [--lint [{text,json}]]
+                     [--generate-unit-tests [TESTPATH]] [--containerize]
+                     [--export-cwl FILE] [--list-rules] [--list-target-rules]
+                     [--dag [{dot,mermaid-js}]] [--rulegraph [{dot,mermaid-js}]]
+                     [--filegraph] [--d3dag] [--summary] [--detailed-summary]
+                     [--archive FILE] [--cleanup-metadata FILE [FILE ...]]
+                     [--cleanup-shadow] [--skip-script-cleanup] [--unlock]
+                     [--list-changes {params,input,code}] [--list-input-changes]
+                     [--list-params-changes] [--list-untracked]
+                     [--delete-all-output | --delete-temp-output]
+                     [--keep-incomplete] [--drop-metadata] [--version]
+                     [--printshellcmds] [--debug-dag] [--nocolor]
+                     [--quiet [{all,host,progress,reason,rules} ...]]
+                     [--print-compilation] [--verbose] [--force-use-threads]
+                     [--allow-ambiguity] [--nolock] [--ignore-incomplete]
+                     [--max-inventory-time SECONDS] [--trust-io-cache]
+                     [--max-checksum-file-size SIZE] [--latency-wait SECONDS]
+                     [--wait-for-files [FILE ...]] [--wait-for-files-file FILE]
+                     [--queue-input-wait-time SECONDS] [--notemp] [--all-temp]
+                     [--unneeded-temp-files FILE [FILE ...]]
+                     [--keep-storage-local-copies] [--not-retrieve-storage]
+                     [--target-files-omit-workdir-adjustment]
+                     [--allowed-rules ALLOWED_RULES [ALLOWED_RULES ...]]
+                     [--max-jobs-per-timespan MAX_JOBS_PER_TIMESPAN]
+                     [--max-jobs-per-second MAX_JOBS_PER_SECOND]
+                     [--max-status-checks-per-second MAX_STATUS_CHECKS_PER_SECOND]
+                     [--seconds-between-status-checks SECONDS_BETWEEN_STATUS_CHECKS]
+                     [--retries RETRIES] [--wrapper-prefix WRAPPER_PREFIX]
+                     [--default-storage-provider DEFAULT_STORAGE_PROVIDER]
+                     [--default-storage-prefix DEFAULT_STORAGE_PREFIX]
+                     [--local-storage-prefix LOCAL_STORAGE_PREFIX]
+                     [--remote-job-local-storage-prefix REMOTE_JOB_LOCAL_STORAGE_PREFIX]
+                     [--shared-fs-usage {input-output,persistence,software-deployment,software-deployment-cache,source-cache,sources,storage-local-copies,none} [{input-output,persistence,software-deployment,software-deployment-cache,source-cache,sources,storage-local-copies,none} ...]]
+                     [--scheduler-greediness SCHEDULER_GREEDINESS]
+                     [--scheduler-subsample SCHEDULER_SUBSAMPLE] [--no-hooks]
+                     [--debug] [--runtime-profile FILE]
+                     [--local-groupid LOCAL_GROUPID] [--attempt ATTEMPT]
+                     [--show-failed-logs] [--logger {arabybot} [{arabybot} ...]]
+                     [--job-deploy-sources] [--benchmark-extended]
+                     [--container-image IMAGE] [--immediate-submit]
+                     [--jobscript SCRIPT] [--jobname NAME] [--flux]
+                     [--software-deployment-method {apptainer,conda,env-modules} [{apptainer,conda,env-modules} ...]]
+                     [--container-cleanup-images] [--use-conda]
+                     [--conda-not-block-search-path-envvars] [--list-conda-envs]
+                     [--conda-prefix DIR] [--conda-cleanup-envs]
+                     [--conda-cleanup-pkgs [{tarballs,cache}]]
+                     [--conda-create-envs-only] [--conda-frontend {conda,mamba}]
+                     [--use-apptainer] [--apptainer-prefix DIR]
+                     [--apptainer-args ARGS] [--use-envmodules]
+                     [--scheduler-solver-path SCHEDULER_SOLVER_PATH]
+                     [--deploy-sources QUERY CHECKSUM]
+                     [--target-jobs TARGET_JOBS [TARGET_JOBS ...]]
+                     [--mode {default,remote,subprocess}]
+                     [--report-html-path VALUE]
+                     [--report-html-stylesheet-path VALUE]
+                     [--logger-arabybot-to VALUE [VALUE ...]]
+                     [--logger-arabybot-template VALUE]
+                     [--logger-arabybot-api-key VALUE]
+                     [--logger-arabybot-language VALUE]
+                     [--logger-arabybot-variables VALUE [VALUE ...]]
+                     [--logger-arabybot-on VALUE]
+                     [--logger-arabybot-min-minutes VALUE]
+                     [--logger-arabybot-name VALUE]
+                     [--logger-arabybot-sender VALUE]
+                     [targets ...]
+  __main__.py: error: argument --logger-arabybot-to: invalid List value: '966501234567'
+  
+assert 2 == 0
+ +  where 2 = CompletedProcess(args=['/tmp/v-3.11-9.0.0/bin/python', '-m', 'snakemake', '--cores', '2', '--logger', 'arabybot', '--l...               [targets ...]\n__main__.py: error: argument --logger-arabybot-to: invalid List value: '966501234567'\n").returncode
+FAILED tests/test_plugin.py::test_snakemake_starts_itself_again_for_a_run_rule - AssertionError: usage: __main__.py [-h] [--dry-run] [--profile PROFILE]
+                     [--workflow-profile WORKFLOW_PROFILE] [--cache [RULE ...]]
+                     [--snakefile FILE] [--cores N] [--jobs N] [--local-cores N]
+                     [--resources NAME=INT [NAME=INT ...]]
+                     [--set-threads RULE=THREADS [RULE=THREADS ...]]
+                     [--max-threads MAX_THREADS]
+                     [--set-resources RULE:RESOURCE=VALUE [RULE:RESOURCE=VALUE ...]]
+                     [--set-scatter NAME=SCATTERITEMS [NAME=SCATTERITEMS ...]]
+                     [--set-resource-scopes RESOURCE=[global|local]
+                     [RESOURCE=[global|local] ...]]
+                     [--default-resources [NAME=INT ...]]
+                     [--preemptible-rules [PREEMPTIBLE_RULES ...]]
+                     [--preemptible-retries PREEMPTIBLE_RETRIES]
+                     [--configfile FILE [FILE ...]] [--config [KEY=VALUE ...]]
+                     [--replace-workflow-config]
+                     [--envvars VARNAME [VARNAME ...]] [--directory DIR]
+                     [--touch] [--keep-going]
+                     [--rerun-triggers {code,input,mtime,params,software-env} [{code,input,mtime,params,software-env} ...]]
+                     [--force] [--executor {local,dryrun,touch}] [--forceall]
+                     [--forcerun [TARGET ...]]
+                     [--consider-ancient RULE=INPUTITEMS [RULE=INPUTITEMS ...]]
+                     [--prioritize TARGET [TARGET ...]]
+                     [--batch RULE=BATCH/BATCHES] [--until TARGET [TARGET ...]]
+                     [--omit-from TARGET [TARGET ...]] [--rerun-incomplete]
+                     [--shadow-prefix DIR]
+                     [--strict-dag-evaluation {cyclic-graph,functions,periodic-wildcards} [{cyclic-graph,functions,periodic-wildcards} ...]]
+                     [--scheduler [{ilp,greedy}]] [--wms-monitor [WMS_MONITOR]]
+                     [--wms-monitor-arg [NAME=VALUE ...]]
+                     [--scheduler-ilp-solver {PULP_CBC_CMD}]
+                     [--conda-base-path CONDA_BASE_PATH] [--no-subworkflows]
+                     [--precommand PRECOMMAND] [--groups GROUPS [GROUPS ...]]
+                     [--group-components GROUP_COMPONENTS [GROUP_COMPONENTS ...]]
+                     [--report [FILE]] [--report-after-run]
+                     [--report-stylesheet CSSFILE] [--reporter PLUGIN]
+                     [--draft-notebook TARGET] [--edit-notebook TARGET]
+                     [--notebook-listen IP:PORT] [--lint [{text,json}]]
+                     [--generate-unit-tests [TESTPATH]] [--containerize]
+                     [--export-cwl FILE] [--list-rules] [--list-target-rules]
+                     [--dag [{dot,mermaid-js}]] [--rulegraph [{dot,mermaid-js}]]
+                     [--filegraph] [--d3dag] [--summary] [--detailed-summary]
+                     [--archive FILE] [--cleanup-metadata FILE [FILE ...]]
+                     [--cleanup-shadow] [--skip-script-cleanup] [--unlock]
+                     [--list-changes {input,params,code}] [--list-input-changes]
+                     [--list-params-changes] [--list-untracked]
+                     [--delete-all-output | --delete-temp-output]
+                     [--keep-incomplete] [--drop-metadata] [--version]
+                     [--printshellcmds] [--debug-dag] [--nocolor]
+                     [--quiet [{all,host,progress,reason,rules} ...]]
+                     [--print-compilation] [--verbose] [--force-use-threads]
+                     [--allow-ambiguity] [--nolock] [--ignore-incomplete]
+                     [--max-inventory-time SECONDS] [--trust-io-cache]
+                     [--max-checksum-file-size SIZE] [--latency-wait SECONDS]
+                     [--wait-for-files [FILE ...]] [--wait-for-files-file FILE]
+                     [--queue-input-wait-time SECONDS] [--notemp] [--all-temp]
+                     [--unneeded-temp-files FILE [FILE ...]]
+                     [--keep-storage-local-copies] [--not-retrieve-storage]
+                     [--target-files-omit-workdir-adjustment]
+                     [--allowed-rules ALLOWED_RULES [ALLOWED_RULES ...]]
+                     [--max-jobs-per-timespan MAX_JOBS_PER_TIMESPAN]
+                     [--max-jobs-per-second MAX_JOBS_PER_SECOND]
+                     [--max-status-checks-per-second MAX_STATUS_CHECKS_PER_SECOND]
+                     [--seconds-between-status-checks SECONDS_BETWEEN_STATUS_CHECKS]
+                     [--retries RETRIES] [--wrapper-prefix WRAPPER_PREFIX]
+                     [--default-storage-provider DEFAULT_STORAGE_PROVIDER]
+                     [--default-storage-prefix DEFAULT_STORAGE_PREFIX]
+                     [--local-storage-prefix LOCAL_STORAGE_PREFIX]
+                     [--remote-job-local-storage-prefix REMOTE_JOB_LOCAL_STORAGE_PREFIX]
+                     [--shared-fs-usage {input-output,persistence,software-deployment,software-deployment-cache,source-cache,sources,storage-local-copies,none} [{input-output,persistence,software-deployment,software-deployment-cache,source-cache,sources,storage-local-copies,none} ...]]
+                     [--scheduler-greediness SCHEDULER_GREEDINESS]
+                     [--scheduler-subsample SCHEDULER_SUBSAMPLE] [--no-hooks]
+                     [--debug] [--runtime-profile FILE]
+                     [--local-groupid LOCAL_GROUPID] [--attempt ATTEMPT]
+                     [--show-failed-logs] [--logger {arabybot} [{arabybot} ...]]
+                     [--job-deploy-sources] [--benchmark-extended]
+                     [--container-image IMAGE] [--immediate-submit]
+                     [--jobscript SCRIPT] [--jobname NAME] [--flux]
+                     [--software-deployment-method {apptainer,conda,env-modules} [{apptainer,conda,env-modules} ...]]
+                     [--container-cleanup-images] [--use-conda]
+                     [--conda-not-block-search-path-envvars] [--list-conda-envs]
+                     [--conda-prefix DIR] [--conda-cleanup-envs]
+                     [--conda-cleanup-pkgs [{tarballs,cache}]]
+                     [--conda-create-envs-only] [--conda-frontend {conda,mamba}]
+                     [--use-apptainer] [--apptainer-prefix DIR]
+                     [--apptainer-args ARGS] [--use-envmodules]
+                     [--scheduler-solver-path SCHEDULER_SOLVER_PATH]
+                     [--deploy-sources QUERY CHECKSUM]
+                     [--target-jobs TARGET_JOBS [TARGET_JOBS ...]]
+                     [--mode {remote,subprocess,default}]
+                     [--report-html-path VALUE]
+                     [--report-html-stylesheet-path VALUE]
+                     [--logger-arabybot-to VALUE [VALUE ...]]
+                     [--logger-arabybot-template VALUE]
+                     [--logger-arabybot-api-key VALUE]
+                     [--logger-arabybot-language VALUE]
+                     [--logger-arabybot-variables VALUE [VALUE ...]]
+                     [--logger-arabybot-on VALUE]
+                     [--logger-arabybot-min-minutes VALUE]
+                     [--logger-arabybot-name VALUE]
+                     [--logger-arabybot-sender VALUE]
+                     [targets ...]
+  __main__.py: error: argument --logger-arabybot-to: invalid List value: '966501234567'
+  
+assert 2 == 0
+ +  where 2 = CompletedProcess(args=['/tmp/v-3.11-9.0.0/bin/python', '-m', 'snakemake', '--cores', '2', '--logger', 'arabybot', '--l...               [targets ...]\n__main__.py: error: argument --logger-arabybot-to: invalid List value: '966501234567'\n").returncode
+FAILED tests/test_plugin.py::test_snakemake_dry_run_and_a_broken_snakefile - assert 2 == 0
+ +  where 2 = CompletedProcess(args=['/tmp/v-3.11-9.0.0/bin/python', '-m', 'snakemake', '--cores', '2', '--logger', 'arabybot', '--l...               [targets ...]\n__main__.py: error: argument --logger-arabybot-to: invalid List value: '966501234567'\n").returncode
+ +    where CompletedProcess(args=['/tmp/v-3.11-9.0.0/bin/python', '-m', 'snakemake', '--cores', '2', '--logger', 'arabybot', '--l...               [targets ...]\n__main__.py: error: argument --logger-arabybot-to: invalid List value: '966501234567'\n") = snakemake(PosixPath('/tmp/pytest-of-runner/pytest-0/test_snakemake_dry_run_and_a_b0'), <http.server.ThreadingHTTPServer object at 0x7f0d8c170310>, *('--logger-arabybot-to', '966501234567', '201001234567', '--logger-arabybot-template', 'workflow_done'), '-n')
+19 failed, 7 passed in 10.71s
