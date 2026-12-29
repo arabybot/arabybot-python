@@ -146,8 +146,8 @@ def send_arabybot_notification(notification, doc, context, with_pdf=False):
         button1="{{ doc.name }}"            (value of the first variable button)
     With with_pdf, the print is sent as the template's document header.
     """
-    # nosemgrep: frappe-semgrep-rules.rules.security.frappe-ssti
     # Audited: notification.message is admin-controlled Notification configuration.
+    # nosemgrep: frappe-semgrep-rules.rules.security.frappe-ssti
     parsed = notification.parse_message_block(frappe.render_template(notification.message or "", context))
     template_name = parsed.get("template_name") or parsed.get("message_template_id")
     language = parsed.get("language") or parsed.get("language_code")
@@ -217,8 +217,8 @@ def send_arabybot_invoice(docname, print_format, letterhead=None, language="en",
     if not phone:
         return {"status": "error", "message": _("No WhatsApp number found for the customer")}
 
-    # nosemgrep: frappe-semgrep-rules.rules.security.frappe-ssti
     # Audited: the variables field is System Manager-only settings.
+    # nosemgrep: frappe-semgrep-rules.rules.security.frappe-ssti
     rendered = frappe.render_template(settings.get("arabybot_invoice_variables") or "", {"doc": invoice})
     parsed = ERPGulfNotification.parse_message_block(None, rendered)
 

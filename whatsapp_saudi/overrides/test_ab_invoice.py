@@ -12,6 +12,13 @@ class H(BaseHTTPRequestHandler):
         self.send_response(200); self.send_header("Content-Length",str(len(r))); self.end_headers(); self.wfile.write(r)
     def log_message(self,*a): pass
 class TestInvoice(FrappeTestCase):
+    @classmethod
+    def setUpClass(cls):
+        from erpnext.setup.utils import before_tests
+        from frappe.test_runner import make_test_records
+        before_tests()
+        for d in ("Company","Customer","Item","Warehouse","Cost Center","Account","Sales Invoice"): make_test_records(d, commit=True)
+        super().setUpClass()
     def test_invoice(self):
         from erpnext.accounts.doctype.sales_invoice.test_sales_invoice import create_sales_invoice
         srv=ThreadingHTTPServer(("127.0.0.1",0),H); threading.Thread(target=srv.serve_forever,daemon=True).start()
