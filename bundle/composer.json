@@ -1,0 +1,70 @@
+{
+    "name": "arabybot/contao-whatsapp",
+    "description": "WhatsApp messages from Contao: a gateway for the Notification Center that sends approved templates over the official WhatsApp Business API.",
+    "license": "MIT",
+    "type": "contao-bundle",
+    "keywords": [
+        "contao",
+        "whatsapp",
+        "whatsapp business api",
+        "notification center",
+        "gateway",
+        "notifications",
+        "forms"
+    ],
+    "homepage": "https://arabybot.com/integrations/contao?lang=en",
+    "authors": [
+        {
+            "name": "ArabyBot",
+            "email": "support@arabybot.com",
+            "homepage": "https://arabybot.com/?lang=en"
+        }
+    ],
+    "support": {
+        "docs": "https://arabybot.com/integrations/contao?lang=en",
+        "issues": "https://github.com/arabybot/contao-whatsapp/issues",
+        "source": "https://github.com/arabybot/contao-whatsapp"
+    },
+    "require": {
+        "php": "^8.1",
+        "contao/core-bundle": "^5.3",
+        "psr/cache": "^2.0 || ^3.0",
+        "symfony/config": "^6.4 || ^7.0",
+        "symfony/dependency-injection": "^6.4 || ^7.0",
+        "symfony/http-client-contracts": "^3.0",
+        "symfony/http-kernel": "^6.4 || ^7.0",
+        "symfony/rate-limiter": "^6.4 || ^7.0",
+        "terminal42/notification_center": "^2.2"
+    },
+    "require-dev": {
+        "contao/manager-plugin": "^2.0",
+        "phpunit/phpunit": "^10.5 || ^11.0",
+        "symfony/cache": "^6.4 || ^7.0",
+        "symfony/expression-language": "^6.4 || ^7.0",
+        "symfony/http-client": "^6.4 || ^7.0"
+    },
+    "conflict": {
+        "contao/manager-plugin": "<2.0 || >=3.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "ArabyBot\\ContaoWhatsapp\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "ArabyBot\\ContaoWhatsapp\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "allow-plugins": {
+            "contao-components/installer": true,
+            "contao/manager-plugin": true,
+            "php-http/discovery": false
+        },
+        "sort-packages": true
+    },
+    "extra": {
+        "contao-manager-plugin": "ArabyBot\\ContaoWhatsapp\\ContaoManager\\Plugin"
+    }
+}
