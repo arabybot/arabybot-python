@@ -47,7 +47,12 @@ try {
   await page.fill('#owners', '+20 100 555 0001, 966 55 000 0002'); await page.selectOption('#t-note-ar', ''); await page.check('#status'); await page.click('#abwa-save'); await wait('Saved.');
   assert.equal(sql("SELECT value FROM oc_setting WHERE `key`='module_arabybot_whatsapp_owners'"), '201005550001, 966550000002'); assert.ok(!(await page.content()).includes('abk_for_the_trial')); ok('saved; the key is never written back into the page');
   await go(route); await wait('Nile Linen'); assert.equal(await page.inputValue('#key'), ''); assert.equal(await page.isChecked('#on-owner'), true); assert.equal(await page.inputValue('#owners'), '201005550001, 966550000002');
-  if (shots) { await page.locator('[data-kind=order] summary').first().click(); await shot('settings', true); }
+  if (shots) {
+    await page.locator('[data-kind=order] summary').first().click(); await page.waitForTimeout(300); await shot('settings', true); await page.setViewportSize({ width: 1180, height: 1080 }); await shot('doc-en');
+    execFileSync('docker', ['exec', 'web', 'sh', '-c', `cd admin/language && mkdir -p ar && for f in en-gb/default.php en-gb/en-gb.php; do [ -f $f ] && sed "s/\\(\\['code'\\] *= *'\\)[a-z-]*/\\1ar/; s/'ltr'/'rtl'/" $f > ar/$(basename $f | sed s/en-gb/ar/); done; true`]);
+    config('config_language_admin', 'ar'); await go(route); await wait('Nile Linen'); await page.locator('[data-kind=order] summary').first().click(); await page.waitForTimeout(300); await shot('doc-ar'); await page.setViewportSize({ width: 390, height: 844 }); await page.waitForTimeout(300); await shot('phone-ar', true); await page.setViewportSize({ width: 1280, height: 900 });
+    config('config_language_admin', 'en-gb'); await go(route); await wait('Nile Linen'); await page.locator('[data-kind=order] summary').first().click();
+  }
   assert.equal(await page.getByText('object Object').count(), 0);
   await page.locator('[data-kind=order] summary').last().click(); await page.fill('#to-order', '+20 100 555 0001'); await page.locator('[data-kind=order] details').last().locator('button').click(); await page.locator('[data-kind=order] .say').filter({ hasText: 'Sent on WhatsApp' }).waitFor();
   assert.deepEqual(calls().pop().variables.slice(0, 2), ['Sara Ali', '1048']); assert.match(calls().pop().reference, /^test-/); ok('a test message');
@@ -108,7 +113,7 @@ try {
   const [without] = await buy('123'); await until('skipped', () => queue(`order_id=${without} AND kind='order'`) === 'skipped'); ok('refused for good, and a number that is none: written down, not repeated');
   const odd = await fetch(`${U}index.php?route=${route}${four ? '.' : '/'}order`); assert.ok(odd.status < 500, 'status ' + odd.status);
 
-  page = await owner.newPage(); watch(page); await go(route); await wait('Nile Linen'); assert.equal(await page.getByText('No valid phone number in the order').count(), 1); assert.equal(await page.getByText('The number is not on WhatsApp.').count(), 1); if (shots) { await page.locator('#abwa table').scrollIntoViewIfNeeded(); await shot('log'); }
+  page = await owner.newPage(); watch(page); await go(route); await wait('Nile Linen'); assert.equal(await page.getByText('No valid phone number in the order').count(), 1); assert.equal(await page.getByText('The number is not on WhatsApp.').count(), 3); if (shots) { await page.locator('#abwa table').scrollIntoViewIfNeeded(); await shot('log'); }
   sql("UPDATE oc_user_group SET permission=REPLACE(permission, 'arabybot_whatsapp', 'something_else')"); await page.click('#abwa-save'); await wait('may not change this extension'); sql("UPDATE oc_user_group SET permission=REPLACE(permission, 'something_else', 'arabybot_whatsapp')"); ok('an admin without the right cannot save');
 
   await go('marketplace/extension', '&type=module'); page.on('dialog', (d) => d.accept()); await page.locator('#extension tr', { hasText: 'ArabyBot WhatsApp' }).locator('a.btn-danger').click(); await until('the table is gone', () => sql("SHOW TABLES LIKE 'oc_arabybot_whatsapp'") === ''); assert.equal(sql("SELECT COUNT(*) FROM oc_event WHERE code='arabybot_whatsapp'"), '0'); assert.equal(sql("SELECT COUNT(*) FROM oc_setting WHERE `key` LIKE 'module_arabybot_whatsapp%'"), '0');

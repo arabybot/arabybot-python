@@ -8,7 +8,8 @@ UP=$(dirname "$(find "$W/src" -path '*/upload/index.php' | head -1)"); cp "$UP/c
 openssl req -x509 -newkey rsa:2048 -nodes -days 3 -subj /CN=app.arabybot.com -addext subjectAltName=DNS:app.arabybot.com -keyout "$W/calls/k.pem" -out "$W/calls/c.pem" 2> /dev/null; chmod -R a+rwX "$W/calls"
 docker build -q -t ocwa:$PHP$FPM - > /dev/null <<D
 FROM php:$PHP-${FPM:-cli}
-RUN apt-get update -qq && apt-get install -y -qq libpng-dev libjpeg-dev libzip-dev > /dev/null && docker-php-ext-configure gd --with-jpeg > /dev/null && docker-php-ext-install mysqli gd zip > /dev/null
+RUN apt-get update -qq || { sed -i 's/deb.debian.org/archive.debian.org/; /security/d; /updates/d' /etc/apt/sources.list && apt-get update -qq -o Acquire::Check-Valid-Until=false; }
+RUN apt-get install -y -qq libpng-dev libjpeg-dev libzip-dev > /dev/null && docker-php-ext-configure gd --with-jpeg > /dev/null && docker-php-ext-install mysqli gd zip > /dev/null
 D
 docker network create oc > /dev/null 2>&1 || true
 docker rm -f db web api front > /dev/null 2>&1 || true
