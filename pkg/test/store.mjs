@@ -60,7 +60,7 @@ try {
     await page.goto(U + 'index.php?route=checkout/checkout'); await page.waitForTimeout(1200);
     if (four) {
       await page.check('#input-guest'); await page.fill('#input-firstname', 'منى'); await page.fill('#input-lastname', 'O\'Hara & Co'); await page.fill('#input-email', `g${n}@example.com`); await page.fill('#input-telephone', phone);
-      await page.fill('#input-shipping-address-1', '12 Tahrir St'); await page.fill('#input-shipping-city', 'Cairo'); await page.fill('#input-shipping-postcode', '11511'); await page.selectOption('#input-shipping-country', '63');
+      await page.fill('#input-shipping-address-1', '12 Tahrir St'); await page.fill('#input-shipping-city', 'Cairo'); await page.fill('#input-shipping-postcode', '11511'); await page.selectOption('#input-shipping-country', '63'); await page.waitForTimeout(1200);
       await page.waitForFunction(() => document.querySelectorAll('#input-shipping-zone option').length > 5); await page.locator('#input-shipping-zone').selectOption({ index: 3 });
       await page.waitForTimeout(400); await page.click('#button-register'); await page.locator('.alert-success').first().waitFor({ timeout: 15000 }); await page.waitForTimeout(700);
       await page.click('#button-shipping-methods'); await page.locator('#modal-shipping input[type=radio]').first().check(); await page.click('#button-shipping-method'); await page.waitForTimeout(1200);
@@ -69,7 +69,7 @@ try {
     } else {
       await page.check('[name=account][value=guest]'); await page.click('#button-account'); await page.waitForSelector('#input-payment-firstname'); await page.waitForTimeout(700);
       await page.fill('#input-payment-firstname', 'منى'); await page.fill('#input-payment-lastname', 'O\'Hara & Co'); await page.fill('#input-payment-email', `g${n}@example.com`); await page.fill('#input-payment-telephone', phone);
-      await page.fill('#input-payment-address-1', '12 Tahrir St'); await page.fill('#input-payment-city', 'Cairo'); await page.fill('#input-payment-postcode', '11511'); await page.selectOption('#input-payment-country', '63');
+      await page.fill('#input-payment-address-1', '12 Tahrir St'); await page.fill('#input-payment-city', 'Cairo'); await page.fill('#input-payment-postcode', '11511'); await page.selectOption('#input-payment-country', '63'); await page.waitForTimeout(1200);
       await page.waitForFunction(() => document.querySelectorAll('#input-payment-zone option').length > 5); await page.locator('#input-payment-zone').selectOption({ index: 3 }); await page.waitForTimeout(400);
       await page.click('#button-guest'); await page.locator('#button-shipping-method').waitFor(); await page.waitForTimeout(700); await page.click('#button-shipping-method'); await page.locator('#collapse-payment-method [name=agree]').waitFor(); await page.waitForTimeout(700); await page.locator('#collapse-payment-method [name=agree]').check(); await page.click('#button-payment-method');
     }
@@ -86,7 +86,7 @@ try {
   // The owner moves the order on
   const move = async (order, status, comment, tell) => {
     page = await owner.newPage(); watch(page); await go(`sale/order${four ? '.' : '/'}info`, '&order_id=' + order); if (!four) await page.locator('a[href="#tab-history"]').click();
-    const f = four ? '#form-history ' : '#tab-history '; await page.selectOption(f + '#input-order-status', String(status)); await page.setChecked(f + '#input-notify', tell); await page.fill(f + '#input-comment', comment); const rows = sql(`SELECT COUNT(*) FROM oc_order_history WHERE order_id=${order}`);
+    const f = four ? '#form-history ' : '#tab-history '; await page.selectOption(f + '#input-order-status', String(status)); await page.setChecked(f + '#input-notify', tell); await page.fill(f + 'textarea[name=comment]', comment); const rows = sql(`SELECT COUNT(*) FROM oc_order_history WHERE order_id=${order}`);
     await page.click('#button-history'); await until('a new line in the history', () => sql(`SELECT COUNT(*) FROM oc_order_history WHERE order_id=${order}`) !== rows); await page.waitForTimeout(800);
   };
   from = calls().length; await move(id, 2, '', false); assert.equal(calls().length, from); ok('"Notify Customer" not ticked: nothing goes out');
