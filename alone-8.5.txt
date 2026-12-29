@@ -1,0 +1,35 @@
+Unable to find image 'php:8.5-cli' locally
+8.5-cli: Pulling from library/php
+38b34a45391b: Pulling fs layer
+eabdef683c48: Pulling fs layer
+95e67d9a68c4: Pulling fs layer
+e158f9dc215c: Pulling fs layer
+27469aa75965: Pulling fs layer
+f456ec187c3a: Pulling fs layer
+fb421000ca87: Pulling fs layer
+fb5863aa9960: Pulling fs layer
+deec90c75dee: Pulling fs layer
+38b34a45391b: Download complete
+e158f9dc215c: Download complete
+f456ec187c3a: Download complete
+fb421000ca87: Download complete
+deec90c75dee: Download complete
+2250a9bc1abb: Download complete
+eabdef683c48: Download complete
+b94cff365e2c: Download complete
+95e67d9a68c4: Download complete
+27469aa75965: Download complete
+fb5863aa9960: Download complete
+f456ec187c3a: Pull complete
+95e67d9a68c4: Pull complete
+e158f9dc215c: Pull complete
+fb5863aa9960: Pull complete
+deec90c75dee: Pull complete
+eabdef683c48: Pull complete
+38b34a45391b: Pull complete
+fb421000ca87: Pull complete
+27469aa75965: Pull complete
+Digest: sha256:71fd4f9b2dfdc0d9398a8f5ee2318c71d94cbc5c21c4bb5f74e1d5e38732a807
+Status: Downloaded newer image for php:8.5-cli
+PHP 8.5.14 (cli) (built: Dec 19 2026 02:21:39) (NTS)
+188 passed

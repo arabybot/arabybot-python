@@ -1,0 +1,50 @@
+Dolibarr 24.0.4, PHP 8.5.14
+ok   one scheduled job
+ok   the key is not stored as it is
+ok   and is read back
+ok   messages are off until they are turned on
+ok   queued when it is validated
+ok   nothing has left before the page is written
+ok   it leaves at the end of the page
+ok   to the customer, in French
+ok   name, number, due date
+ok   the total
+ok   the PDF, by Dolibarr's share link
+ok   its name
+ok   sent
+ok   a line in the invoice's events
+ok   never twice
+ok   the button on the card
+ok   no button elsewhere
+ok   Arabic, Arabic digits, an ampersand
+ok   the PDF was made for it
+ok   no phone number
+ok   a credit note says nothing
+ok   the payment
+ok   two days before, four and twelve days after, not forty
+ok   the next job has nothing new
+ok   after a part payment, what is left
+ok   the online payment link
+ok   a quote with its last day and its PDF
+ok   an order with its PDF
+ok   a shipment with its tracking number
+ok   ArabyBot is away: it waits
+ok   then it goes
+ok   it may have arrived: not again
+ok   refused, with the reason
+ok   the plan's limit stops the others too
+ok   outside the hours it waits
+ok   by hand it goes
+ok   a customer who has not agreed
+ok   and one who has
+ok   without https it says why
+ok   the billing contact's mobile first
+ok   turned off and on: one job, the settings stayed
+ok   no PHP warnings
+42 passed
+exit 0
+http://127.0.0.1:port
+
+[Tue Dec 29 21:07:35.477459 2026] [mpm_prefork:notice] [pid 1:tid 1] AH00163: Apache/2.4.72 (Debian) configured -- resuming normal operations
+[Tue Dec 29 21:07:35.477498 2026] [core:notice] [pid 1:tid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+::1 - - [29/Dec/2026:21:07:36 +0000] "GET /index.php HTTP/1.1" 200 8236 "-" "curl/8.18.0"
