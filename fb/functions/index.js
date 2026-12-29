@@ -9,6 +9,9 @@ initializeApp()
 const KEY = defineSecret('ARABYBOT_OTP_PUBLIC_KEY')
 const SECRET = defineSecret('ARABYBOT_OTP_SECRET')
 const sent = (phone) => getFirestore().doc(`whatsappCodes/${phone}`)
+// "٤٨٢٩١٣" and "+966 50 123 4567" become 482913 and 966501234567.
+const digits = (text) =>
+  String(text).replace(/\p{Nd}/gu, (d) => String(d.codePointAt(0) & 15)).replace(/\D/g, '')
 
 async function arabybot(path, fields) {
   const body = JSON.stringify(fields)
@@ -26,8 +29,7 @@ async function arabybot(path, fields) {
 }
 
 export const sendWhatsAppCode = onCall({ secrets: [KEY, SECRET] }, async ({ data }) => {
-  const phone = String(data.phone)
-  if (!/^[1-9]\d{7,14}$/.test(phone)) throw new HttpsError('invalid-argument', 'invalid_phone')
+  const phone = digits(data.phone)
   const answer = await arabybot('send', { phone, lang: 'ar' })
   if (!answer.success) throw new HttpsError('resource-exhausted', answer.error_code)
   await sent(phone).set({ requestId: answer.request_id })
@@ -35,10 +37,9 @@ export const sendWhatsAppCode = onCall({ secrets: [KEY, SECRET] }, async ({ data
 })
 
 export const checkWhatsAppCode = onCall({ secrets: [KEY, SECRET] }, async ({ data }) => {
-  const phone = String(data.phone)
-  if (!/^[1-9]\d{7,14}$/.test(phone)) throw new HttpsError('invalid-argument', 'invalid_phone')
-  const requestId = (await sent(phone).get()).get('requestId')
-  const answer = requestId && (await arabybot('verify', { request_id: requestId, code: String(data.code) }))
+  const phone = digits(data.phone)
+  const requestId = phone && (await sent(phone).get()).get('requestId')
+  const answer = requestId && (await arabybot('verify', { request_id: requestId, code: digits(data.code) }))
   if (!answer?.success) throw new HttpsError('permission-denied', 'wrong_code')
   await sent(phone).delete()
 

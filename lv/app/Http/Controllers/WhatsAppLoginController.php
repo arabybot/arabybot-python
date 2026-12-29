@@ -31,7 +31,9 @@ class WhatsAppLoginController extends Controller
 
     public function check(Request $request)
     {
-        $code = $request->validate(['code' => ['required', 'digits_between:4,8']])['code'];
+        // Arabic keyboards type ٤٨٢٩١٣.
+        $typed = (string) $request->input('code');
+        $code = preg_replace_callback('/\p{Nd}/u', fn ($digit) => mb_ord($digit[0]) & 15, $typed);
         $login = $request->session()->get('whatsapp_login');
         abort_unless($login, 419);
 
