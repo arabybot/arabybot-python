@@ -1,0 +1,54 @@
+schema valid: true []
+{"errs":[],"warnings":[],"found":"com.arabybot.connectors.whatsapp.v1","compat":true,"unknown":["_commandStack","_eventBus","_injector","_modeling","_templatesById"]}
+General | Documentation | Template | Operation | Authentication | Message | Response mapping | Error handling | Retries | Execution listeners
+invalid entries: []
+differs in:operation | modeler default: sendTemplate | ours: getMessage
+differs in:method | modeler default: post | ours: get
+differs in:url | modeler default: https://app.arabybot.com/api/v1/messages/template | ours: ="https://app.arabybot.com/api/v1/messages/" + string(messageId)
+differs in:templateLanguage | modeler default: en | ours: undefined
+differs in:templateVariables | modeler default: =[] | ours: undefined
+differs in:body | modeler default: =context merge([{to: string(recipient), template: templateName, language: templateLanguage, reference: sendingReference}, if templateVariables = null then {} el | ours: undefined
+differs in:messageId | modeler default: undefined | ours: =whatsapp.id
+=== Camunda 8.10 07:36:46
+ Container connectors Created 
+ Container camunda-810-camunda-data-init-1 Starting 
+ Container camunda-810-camunda-data-init-1 Started 
+ Container camunda-810-camunda-data-init-1 Exited 
+ Container orchestration Starting 
+ Container orchestration Started 
+ Container orchestration Healthy 
+ Container connectors Starting 
+ Container connectors Started 
+ Container camunda-810-camunda-data-init-1 Exited 
+ Container orchestration Healthy 
+ Container connectors Healthy 
+27f53858fb2f
+mock node:24-alpine Up Less than a second
+connectors camunda/connectors-bundle:8.10.12 Up 18 seconds (healthy)
+orchestration camunda/camunda:8.10.16 Up 34 seconds (healthy)
+ok   a template goes out with its variables, language and reference
+ok   a recipient that is a number, not a text, is sent as text
+ok   the same reference is not sent twice
+ok   header, buttons and the sending number
+ok   a text message
+ok   the status of a message
+ok   no answer from WhatsApp takes its own path, with the ID, and is not repeated
+ok   BAD_PHONE takes the "not sent" path at once
+ok   OPTED_OUT takes the "not sent" path at once
+ok   a busy moment is retried until it works
+ok   a template that is not approved stops at once and does not retry
+ok   the example process ends when the message was delivered
+ok   the example process waits and reads the status when WhatsApp did not answer
+13 passed, 0 failed
+done 07:38:03
+[{"method":"POST","url":"/api/v1/messages/template","body":{"reference":"6e1bc104-1","template":"order_confirmed","variables":["Sara","1042"],"language":"en","to":"966500000001"}},{"method":"POST","url":"/api/v1/messages/template","body":{"reference":"6e1bc104-1b","template":"order_confirmed","variables":["Sara","7"],"language":"en","to":"966500000001"}},{"method":"POST","url":"/api/v1/messages/template","body":{"reference":"6e1bc104-1","template":"order_confirmed","variables":["Sara","1042"],"language":"en","to":"966500000001"}},{"method":"POST","url":"/api/v1/messages/template","body":{"reference":"6e1bc104-2","template":"order_confirmed","variables":["Sara","1042"],"buttons":["1042"],"hea
+{"items":[{"processDefinitionId":"test-template","errorType":"JOB_NO_RETRIES","errorMessage":"TEMPLATE_NOT_APPROVED: The template is in review. | Error variables: {error=TEMPLATE_NOT_APPROVED: The template is in review.}","elementId":"Send","creationTime":"2026-12-29T07:37:51.651Z","state":"ACTIVE","tenantId":"<default>","incidentKey":"2251799813685750","processDefinitionKey":"2251799813685422","processInstanceKey":"2251799813685727","rootProcessInstanceKey":"2251799813685727","elementInstanceKey":"2251799813685734","jobKey":"2251799813685747"}],"page":{"totalItems":1,"hasMoreTotalItems":false,"startCursor":"WzIyNTE3OTk4MTM2ODU3NTBd","endCursor":"WzIyNTE3OTk4MTM2ODU3NTBd"}}
+      1 WARN  1 --- [-worker-ELG-1-4] i.c.client.impl.CamundaCallCredentials   : The request's security level does not guarantee that the credentials will be confidential.
+      1 WARN  1 --- [           main] s.p.CamundaClientPropertiesPostProcessor : No 'camunda.client.auth.method' detected, will be set to 'none'
+      1 WARN  1 --- [           main] i.m.core.instrument.MeterRegistry        : This Gauge has been already registered (MeterId{name='executor.active', tags=[tag(name=camundaClientExecutor)]}), the registration will be ignored. Note that subsequent logs will be logged at debug level.
+      1 WARN  1 --- [           main] i.m.c.i.b.cache.CaffeineCacheMetrics     : The cache 'processDefinitions' is not recording statistics. No meters except 'cache.size' will be registered. Call 'Caffeine#recordStats()' prior to building the cache for metrics to be recorded.
+      1 ERROR processDefinitionKey=2251799813685422, processInstanceKey=2251799813685727, elementInstanceKey=2251799813685734, jobKey=2251799813685747 1 --- [rker-virtual-11] i.c.c.h.c.c.a.CustomResponseHandler      : Failed to process response: 409 Conflict HTTP/1.1
+      1 ERROR processDefinitionKey=2251799813685422, processInstanceKey=2251799813685695, elementInstanceKey=2251799813685702, jobKey=2251799813685715 1 --- [orker-virtual-9] i.c.c.r.o.job.SpringConnectorJobHandler  : Exception while completing job: JobForLog[key=2251799813685715, customHeaders={elementTemplateId=com.arabybot.connectors.whatsapp.v1, elementTemplateVersion=1, errorExpression==if response.whatsapp.errorCode = "UNCERTAIN" or response.body.error_code = "UNCERTAIN" then
+      1 ERROR processDefinitionKey=2251799813685422, processInstanceKey=2251799813685695, elementInstanceKey=2251799813685702, jobKey=2251799813685715 1 --- [orker-virtual-9] i.c.c.h.c.c.a.CustomResponseHandler      : Failed to process response: 503 Service Unavailable HTTP/1.1
+      1 ERROR processDefinitionKey=2251799813685422, processInstanceKey=2251799813685663, elementInstanceKey=2251799813685670, jobKey=2251799813685683 1 --- [orker-virtual-8] i.c.c.h.c.c.a.CustomResponseHandler      : Failed to process response: 409 Conflict HTTP/1.1
+      1 ERROR processDefinitionKey=2251799813685422, processInstanceKey=2251799813685631, elementInstanceKey=2251799813685638, jobKey=2251799813685651 1 --- [orker-virtual-7] i.c.c.h.c.c.a.CustomResponseHandler      : Failed to process response: 422 Unprocessable Entity HTTP/1.1
