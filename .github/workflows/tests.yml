@@ -1,0 +1,30 @@
+name: Dolibarr documents in Arabic
+on:
+  push:
+    branches: [infra-doliar2]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          set +e; mkdir -p out; sudo apt-get install -y poppler-utils > out/apt.txt 2>&1
+          docker network create n; docker run -d --name db --network n -e MARIADB_ROOT_PASSWORD=root -e MARIADB_DATABASE=doli mariadb:11.4 > /dev/null
+          for i in $(seq 1 40); do docker exec db mariadb -uroot -proot -e "select 1" > /dev/null 2>&1 && break; sleep 2; done
+          docker run -d --name doli --network n -p 8081:80 -v $PWD/arabicdocs:/var/www/html/custom/arabicdocs -e DOLI_DB_HOST=db -e DOLI_DB_USER=root -e DOLI_DB_PASSWORD=root -e DOLI_DB_NAME=doli -e DOLI_ADMIN_LOGIN=admin -e DOLI_ADMIN_PASSWORD=Trial12345 -e DOLI_URL_ROOT=http://localhost:8081 -e DOLI_COMPANY_COUNTRYCODE=EG -e DOLI_COMPANY_NAME=Nile dolibarr/dolibarr:24 > /dev/null
+          for i in $(seq 1 60); do curl -s -o /dev/null -w '%{http_code}' http://localhost:8081/index.php | grep -q 200 && break; sleep 4; done; sleep 5
+      - run: |
+          set +e
+          { docker exec doli php -v | head -1; docker cp t.php doli:/tmp/t.php; docker cp logo.png doli:/tmp/logo.png; docker exec doli php /tmp/t.php; docker cp doli:/tmp/pdf out/pdf; } > out/t.txt 2>&1
+          cd out/pdf; for f in *.pdf; do pdftotext -layout $f ${f%.pdf}.txt; pdftoppm -r 80 -png $f ${f%.pdf}; done
+          { echo; echo "== French must be the same as the stock"; diff stock-invoice-fr-sponge.txt ours-invoice-fr-arabic.txt && echo same; echo "== pages"; for f in *.pdf; do echo "$f $(pdfinfo $f | grep Pages)"; done; } >> ../t.txt 2>&1
+          cat ../t.txt > ../sum.txt
+      - name: Report
+        if: always()
+        run: |
+          cd out && echo "$GITHUB_SHA" > sha; git init -q -b infra-doliar2-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-doliar2-report
