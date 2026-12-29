@@ -1,0 +1,55 @@
+Installing dependencies from lock file (including require-dev)
+Verifying lock file contents can be installed on current platform.
+Package operations: 15 installs, 0 updates, 0 removals
+  - Downloading symfony/deprecation-contracts (v2.5.4)
+  - Downloading psr/container (1.1.2)
+  - Downloading symfony/polyfill-php73 (v1.33.0)
+  - Downloading symfony/service-contracts (v2.5.4)
+  - Downloading symfony/polyfill-php80 (v1.33.0)
+  - Downloading symfony/polyfill-mbstring (v1.33.0)
+  - Downloading symfony/polyfill-intl-normalizer (v1.33.0)
+  - Downloading symfony/polyfill-intl-grapheme (v1.33.0)
+  - Downloading symfony/polyfill-ctype (v1.33.0)
+  - Downloading symfony/string (v5.4.47)
+  - Downloading symfony/finder (v5.4.45)
+  - Downloading symfony/filesystem (v5.4.45)
+  - Downloading symfony/console (v5.4.47)
+  - Downloading veronalabs/wp-scoper (1.4.2)
+  - Downloading fakerphp/faker (v1.24.1)
+  - Installing symfony/deprecation-contracts (v2.5.4): Extracting archive
+  - Installing psr/container (1.1.2): Extracting archive
+  - Installing symfony/polyfill-php73 (v1.33.0): Extracting archive
+  - Installing symfony/service-contracts (v2.5.4): Extracting archive
+  - Installing symfony/polyfill-php80 (v1.33.0): Extracting archive
+  - Installing symfony/polyfill-mbstring (v1.33.0): Extracting archive
+  - Installing symfony/polyfill-intl-normalizer (v1.33.0): Extracting archive
+  - Installing symfony/polyfill-intl-grapheme (v1.33.0): Extracting archive
+  - Installing symfony/polyfill-ctype (v1.33.0): Extracting archive
+  - Installing symfony/string (v5.4.47): Extracting archive
+  - Installing symfony/finder (v5.4.45): Extracting archive
+  - Installing symfony/filesystem (v5.4.45): Extracting archive
+  - Installing symfony/console (v5.4.47): Extracting archive
+  - Installing veronalabs/wp-scoper (1.4.2): Extracting archive
+  - Installing fakerphp/faker (v1.24.1): Extracting archive
+Generating autoload files
+12 packages you are using are looking for funding.
+Use the `composer fund` command to find out more!
+wp-scoper: Prefixing dependencies...
+  Starting wp-scoper...
+  No packages configured.
+  Generating autoloader for host project...
+
+  +------------------------------------------------+
+  | WP Scoper - Your dependencies, your namespace! |
+  +---------------------+--------------------------+
+  | Packages            | 0                        |
+  | PHP Files Prefixed  | 0                        |
+  | Files Excluded      | 0                        |
+  | Namespaces Prefixed | 0                        |
+  | Global Classes      | 0                        |
+  | Constants           | 0                        |
+  | Call Sites Updated  | 0                        |
+  | Output Size         | 0 B                      |
+  | Target Directory    | packages                 |
+  +------------------------------------------------+
+

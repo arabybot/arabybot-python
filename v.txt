@@ -1,0 +1,4 @@
+6fcd10a Mon Dec 28 23:15:05 2026 -0800 Harden input handling on the newsletter subscribe form (#680)
+?? includes/gateways/class-wpsms-gateway-arabybot.php
+?? tests/unit/gateways/ArabybotGatewayTest.php
+No syntax errors detected in includes/gateways/class-wpsms-gateway-arabybot.php

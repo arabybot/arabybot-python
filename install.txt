@@ -1,0 +1,31 @@
+WP-CLI 3.0.1
+WP-CLI is already installed.
+Executing: wp core download --version=latest --path=/tmp/wordpress
+Creating directory '/tmp/wordpress/'.
+Downloading WordPress 7.2 (en_US)...
+md5 hash verified: 5207d4ff716330a6edff7225007a19ae
+Success: WordPress downloaded.
+WordPress installed successfully.
+wp-config.php not found. Creating wp-config.php...
+Executing: wp config create --dbname=wordpress_tests --dbuser=root --dbpass=root --dbhost=127.0.0.1 --path=/tmp/wordpress
+Success: Generated 'wp-config.php' file.
+wp-config.php created successfully.
+Skipping database creation.
+WordPress is not installed. Installing WordPress...
+Executing: wp core install --url="http://localhost" --title="WordPress" --admin_user="admin" --admin_password="admin" --admin_email="admin@example.com" --path=/tmp/wordpress
+Success: WordPress installed successfully.
+WordPress installed successfully.
+Executing: svn export --quiet --ignore-externals https://develop.svn.wordpress.org/tags/7.2/tests/phpunit/includes/ /tmp/wordpress-tests-lib/includes
+Executing: svn export --quiet --ignore-externals https://develop.svn.wordpress.org/tags/7.2/tests/phpunit/data/ /tmp/wordpress-tests-lib/data
+Test suite installed successfully.
+wp-tests-config.php file created and configured.
+Installing WooCommerce...
+Executing: wp plugin install woocommerce --activate --path=/tmp/wordpress
+Installing WooCommerce (11.4.1)
+Downloading installation package from https://downloads.wordpress.org/plugin/woocommerce.11.4.1.zip...
+Unpacking the package...
+Installing the plugin...
+Plugin installed successfully.
+Success: Installed 1 of 1 plugins.
+WooCommerce installed and activated successfully.
+WordPress unit test environment set up successfully!

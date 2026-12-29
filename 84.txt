@@ -1,0 +1,41 @@
+PHP Warning:  Constant WP_DEBUG already defined in /tmp/wordpress-tests-lib/wp-tests-config.php on line 27
+Installing...
+Running as single site... To run multisite, use -c tests/phpunit/multisite.xml
+PHP Notice:  Function WP_Block_Type_Registry::register was called <strong>incorrectly</strong>. Block type names must contain a namespace prefix. Example: my-plugin/my-custom-block-type. "/home/runner/work/arabybot-python/arabybot-python/plugin/public/blocks/subscribe" was given. Please see <a href="https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/">Debugging in WordPress</a> for more information. (This message was added in version 5.0.0.) in /tmp/wordpress/wp-includes/functions.php on line 6374
+
+Notice: Function WP_Block_Type_Registry::register was called <strong>incorrectly</strong>. Block type names must contain a namespace prefix. Example: my-plugin/my-custom-block-type. "/home/runner/work/arabybot-python/arabybot-python/plugin/public/blocks/subscribe" was given. Please see <a href="https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/">Debugging in WordPress</a> for more information. (This message was added in version 5.0.0.) in /tmp/wordpress/wp-includes/functions.php on line 6374
+PHP Notice:  Function WP_Block_Type_Registry::register was called <strong>incorrectly</strong>. Block type names must contain a namespace prefix. Example: my-plugin/my-custom-block-type. "/home/runner/work/arabybot-python/arabybot-python/plugin/public/blocks/send-sms" was given. Please see <a href="https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/">Debugging in WordPress</a> for more information. (This message was added in version 5.0.0.) in /tmp/wordpress/wp-includes/functions.php on line 6374
+
+Notice: Function WP_Block_Type_Registry::register was called <strong>incorrectly</strong>. Block type names must contain a namespace prefix. Example: my-plugin/my-custom-block-type. "/home/runner/work/arabybot-python/arabybot-python/plugin/public/blocks/send-sms" was given. Please see <a href="https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/">Debugging in WordPress</a> for more information. (This message was added in version 5.0.0.) in /tmp/wordpress/wp-includes/functions.php on line 6374
+Not running ajax tests. To execute these, use --group ajax.
+Not running ms-files tests. To execute these, use --group ms-files.
+Not running external-http tests. To execute these, use --group external-http.
+Not running html-api-html5lib-tests tests. To execute these, use --group html-api-html5lib-tests.
+Not running ms-required tests. To execute these, use --group ms-required.
+PHP Deprecated:  unit\BackwardCompatibility\GroupsBackwardCompatibilityTest::createLegacyGroup(): Implicitly marking parameter $name as nullable is deprecated, the explicit nullable type must be used instead in /home/runner/work/arabybot-python/arabybot-python/plugin/tests/unit/BackwardCompatibility/GroupsBackwardCompatibilityTest.php on line 63
+
+Deprecated: unit\BackwardCompatibility\GroupsBackwardCompatibilityTest::createLegacyGroup(): Implicitly marking parameter $name as nullable is deprecated, the explicit nullable type must be used instead in /home/runner/work/arabybot-python/arabybot-python/plugin/tests/unit/BackwardCompatibility/GroupsBackwardCompatibilityTest.php on line 63
+PHPUnit 9.6.39 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.29 with Xdebug 3.5.3
+Configuration: /home/runner/work/arabybot-python/arabybot-python/plugin/phpunit.xml.dist
+Warning:       No filter is configured, code coverage will not be processed
+
+Arabybot Gateway (unit\Gateway\ArabybotGateway)
+ ✔ Api key setting is masked [6.03 ms]
+ ✔ Login code goes alone in the authentication template [5.35 ms]
+ ✔ Other messages fill the message template [3.77 ms]
+ ✔ Arabic text keeps its letters and stays within the limit [3.76 ms]
+ ✔ Language is left out when the setting is empty [3.61 ms]
+ ✔ Missing template names are reported without calling the api [4.17 ms]
+ ✔ Provider errors are shown in english and logged [3.37 ms]
+ ✔ Provider errors are shown in arabic on an arabic site [5.29 ms]
+ ✔ One wrong number does not stop the others [11.97 ms]
+ ✔ Unexpected answers are errors [3.65 ms]
+ ✔ Credit checks the key and the connected number [2.85 ms]
+ ✔ Credit needs an api key [2.48 ms]
+
+Time: 00:00.089, Memory: 111.00 MB
+
+OK (12 tests, 32 assertions)
+exit 0

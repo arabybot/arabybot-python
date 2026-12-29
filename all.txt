@@ -1,0 +1,228 @@
+PHP Notice:  Constant WP_DEBUG already defined in /tmp/wordpress-tests-lib/wp-tests-config.php on line 27
+Installing...
+Running as single site... To run multisite, use -c tests/phpunit/multisite.xml
+PHP Notice:  Function WP_Block_Type_Registry::register was called <strong>incorrectly</strong>. Block type names must contain a namespace prefix. Example: my-plugin/my-custom-block-type. "/home/runner/work/arabybot-python/arabybot-python/plugin/public/blocks/subscribe" was given. Please see <a href="https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/">Debugging in WordPress</a> for more information. (This message was added in version 5.0.0.) in /tmp/wordpress/wp-includes/functions.php on line 6374
+
+Notice: Function WP_Block_Type_Registry::register was called <strong>incorrectly</strong>. Block type names must contain a namespace prefix. Example: my-plugin/my-custom-block-type. "/home/runner/work/arabybot-python/arabybot-python/plugin/public/blocks/subscribe" was given. Please see <a href="https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/">Debugging in WordPress</a> for more information. (This message was added in version 5.0.0.) in /tmp/wordpress/wp-includes/functions.php on line 6374
+PHP Notice:  Function WP_Block_Type_Registry::register was called <strong>incorrectly</strong>. Block type names must contain a namespace prefix. Example: my-plugin/my-custom-block-type. "/home/runner/work/arabybot-python/arabybot-python/plugin/public/blocks/send-sms" was given. Please see <a href="https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/">Debugging in WordPress</a> for more information. (This message was added in version 5.0.0.) in /tmp/wordpress/wp-includes/functions.php on line 6374
+
+Notice: Function WP_Block_Type_Registry::register was called <strong>incorrectly</strong>. Block type names must contain a namespace prefix. Example: my-plugin/my-custom-block-type. "/home/runner/work/arabybot-python/arabybot-python/plugin/public/blocks/send-sms" was given. Please see <a href="https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/">Debugging in WordPress</a> for more information. (This message was added in version 5.0.0.) in /tmp/wordpress/wp-includes/functions.php on line 6374
+Not running ajax tests. To execute these, use --group ajax.
+Not running ms-files tests. To execute these, use --group ms-files.
+Not running external-http tests. To execute these, use --group external-http.
+Not running html-api-html5lib-tests tests. To execute these, use --group html-api-html5lib-tests.
+Not running ms-required tests. To execute these, use --group ms-required.
+PHPUnit 9.6.39 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 7.4.33 with Xdebug 3.1.5
+Configuration: /home/runner/work/arabybot-python/arabybot-python/plugin/phpunit.xml.dist
+Warning:       No filter is configured, code coverage will not be processed
+
+.............................................................SS  63 / 837 (  7%)
+SSSSS.......................................................... 126 / 837 ( 15%)
+................................SSSSSSSSSSSSSSSSSSSSSSS........ 189 / 837 ( 22%)
+............................................................... 252 / 837 ( 30%)
+............................................................... 315 / 837 ( 37%)
+.....................................................[WP SMS] [INFO]: Forminator submission received for form 123, which has SMS enabled.
+.[WP SMS] [INFO]: Forminator submission received for form 123, which has SMS enabled.
+.[WP SMS] [INFO]: Forminator submission received for form 123, which has SMS enabled.
+.[WP SMS] [WARNING]: Forminator submission received for form 456, but no SMS is enabled for that form. Check that the form you set up in WP SMS is the one on the page.
+.[WP SMS] [INFO]: Forminator rejected the submission for form 123, so no SMS was sent.
+.[WP SMS] [INFO]: Forminator submission received for form 123, which has SMS enabled.
+..... 378 / 837 ( 45%)
+............................................................... 441 / 837 ( 52%)
+............................................................... 504 / 837 ( 60%)
+............................................................... 567 / 837 ( 67%)
+............................................................... 630 / 837 ( 75%)
+............................................................... 693 / 837 ( 82%)
+............................................................... 756 / 837 ( 90%)
+............................................................... 819 / 837 ( 97%)
+..................                                              837 / 837 (100%)
+
+Time: 00:38.447, Memory: 151.00 MB
+
+There were 30 skipped tests:
+
+1) unit\BackwardCompatibility\AddonHandleSaveConsistencyTest::testProHandleSaveCheckboxFormat
+WP SMS Pro not installed
+
+/home/runner/work/arabybot-python/arabybot-python/plugin/tests/unit/BackwardCompatibility/AddonHandleSaveConsistencyTest.php:41
+phpvfscomposer:///home/runner/.composer/vendor/phpunit/phpunit/phpunit:106
+
+2) unit\BackwardCompatibility\AddonHandleSaveConsistencyTest::testBookingHandleSaveCheckboxFormat
+WP SMS Booking Integrations not installed
+
+/home/runner/work/arabybot-python/arabybot-python/plugin/tests/unit/BackwardCompatibility/AddonHandleSaveConsistencyTest.php:86
+phpvfscomposer:///home/runner/.composer/vendor/phpunit/phpunit/phpunit:106
+
+3) unit\BackwardCompatibility\AddonHandleSaveConsistencyTest::testFluentHandleSaveCheckboxFormat
+WP SMS Fluent Integrations not installed
+
+/home/runner/work/arabybot-python/arabybot-python/plugin/tests/unit/BackwardCompatibility/AddonHandleSaveConsistencyTest.php:124
+phpvfscomposer:///home/runner/.composer/vendor/phpunit/phpunit/phpunit:106
+
+4) unit\BackwardCompatibility\AddonHandleSaveConsistencyTest::testMembershipHandleSaveCheckboxFormat
+WP SMS Membership Integrations not installed
+
+/home/runner/work/arabybot-python/arabybot-python/plugin/tests/unit/BackwardCompatibility/AddonHandleSaveConsistencyTest.php:157
+phpvfscomposer:///home/runner/.composer/vendor/phpunit/phpunit/phpunit:106
+
+5) unit\BackwardCompatibility\AddonHandleSaveConsistencyTest::testTwoWayHandleSaveCheckboxFormat
+WP SMS Two-Way not installed
+
+/home/runner/work/arabybot-python/arabybot-python/plugin/tests/unit/BackwardCompatibility/AddonHandleSaveConsistencyTest.php:190
+phpvfscomposer:///home/runner/.composer/vendor/phpunit/phpunit/phpunit:106
+
+6) unit\BackwardCompatibility\AddonHandleSaveConsistencyTest::testHandleSavePreservesExistingSettings
+WP SMS Booking Integrations not installed
+
+/home/runner/work/arabybot-python/arabybot-python/plugin/tests/unit/BackwardCompatibility/AddonHandleSaveConsistencyTest.php:232
+phpvfscomposer:///home/runner/.composer/vendor/phpunit/phpunit/phpunit:106
+
+7) unit\BackwardCompatibility\AddonHandleSaveConsistencyTest::testToggleOffAndOnWorksCorrectly
+WP SMS Pro not installed
+
+/home/runner/work/arabybot-python/arabybot-python/plugin/tests/unit/BackwardCompatibility/AddonHandleSaveConsistencyTest.php:258
+phpvfscomposer:///home/runner/.composer/vendor/phpunit/phpunit/phpunit:106
+
+8) unit\BackwardCompatibility\ProSettingsBackwardCompatibilityTest::testHandleSaveMergesIntoProSettingsArray
+WP SMS Pro plugin is not available.
+
+/home/runner/work/arabybot-python/arabybot-python/plugin/tests/unit/BackwardCompatibility/ProSettingsBackwardCompatibilityTest.php:28
+phpvfscomposer:///home/runner/.composer/vendor/phpunit/phpunit/phpunit:106
+
+9) unit\BackwardCompatibility\ProSettingsBackwardCompatibilityTest::testHandleSaveConvertsTrueToEnable
+WP SMS Pro plugin is not available.
+
+/home/runner/work/arabybot-python/arabybot-python/plugin/tests/unit/BackwardCompatibility/ProSettingsBackwardCompatibilityTest.php:28
+phpvfscomposer:///home/runner/.composer/vendor/phpunit/phpunit/phpunit:106
+
+10) unit\BackwardCompatibility\ProSettingsBackwardCompatibilityTest::testHandleSaveConvertsFalseToDisable
+WP SMS Pro plugin is not available.
+
+/home/runner/work/arabybot-python/arabybot-python/plugin/tests/unit/BackwardCompatibility/ProSettingsBackwardCompatibilityTest.php:28
+phpvfscomposer:///home/runner/.composer/vendor/phpunit/phpunit/phpunit:106
+
+11) unit\BackwardCompatibility\ProSettingsBackwardCompatibilityTest::testHandleSaveConvertsCheckboxType
+WP SMS Pro plugin is not available.
+
+/home/runner/work/arabybot-python/arabybot-python/plugin/tests/unit/BackwardCompatibility/ProSettingsBackwardCompatibilityTest.php:28
+phpvfscomposer:///home/runner/.composer/vendor/phpunit/phpunit/phpunit:106
+
+12) unit\BackwardCompatibility\ProSettingsBackwardCompatibilityTest::testHandleSaveLeavesTextFieldsAsIs
+WP SMS Pro plugin is not available.
+
+/home/runner/work/arabybot-python/arabybot-python/plugin/tests/unit/BackwardCompatibility/ProSettingsBackwardCompatibilityTest.php:28
+phpvfscomposer:///home/runner/.composer/vendor/phpunit/phpunit/phpunit:106
+
+13) unit\BackwardCompatibility\ProSettingsBackwardCompatibilityTest::testHandleSaveDefaultsToTextForUnknownType
+WP SMS Pro plugin is not available.
+
+/home/runner/work/arabybot-python/arabybot-python/plugin/tests/unit/BackwardCompatibility/ProSettingsBackwardCompatibilityTest.php:28
+phpvfscomposer:///home/runner/.composer/vendor/phpunit/phpunit/phpunit:106
+
+14) unit\BackwardCompatibility\ProSettingsBackwardCompatibilityTest::testRoundTripEnableDisable
+WP SMS Pro plugin is not available.
+
+/home/runner/work/arabybot-python/arabybot-python/plugin/tests/unit/BackwardCompatibility/ProSettingsBackwardCompatibilityTest.php:28
+phpvfscomposer:///home/runner/.composer/vendor/phpunit/phpunit/phpunit:106
+
+15) unit\BackwardCompatibility\ProSettingsBackwardCompatibilityTest::testCurrentValuesConvertsEmptyToFalse
+WP SMS Pro plugin is not available.
+
+/home/runner/work/arabybot-python/arabybot-python/plugin/tests/unit/BackwardCompatibility/ProSettingsBackwardCompatibilityTest.php:28
+phpvfscomposer:///home/runner/.composer/vendor/phpunit/phpunit/phpunit:106
+
+16) unit\BackwardCompatibility\ProSettingsBackwardCompatibilityTest::testCurrentValuesUsesDefaultForMissingKeys
+WP SMS Pro plugin is not available.
+
+/home/runner/work/arabybot-python/arabybot-python/plugin/tests/unit/BackwardCompatibility/ProSettingsBackwardCompatibilityTest.php:28
+phpvfscomposer:///home/runner/.composer/vendor/phpunit/phpunit/phpunit:106
+
+17) unit\BackwardCompatibility\ProSettingsBackwardCompatibilityTest::testSaveFilterTriggeredViaRestApi
+WP SMS Pro plugin is not available.
+
+/home/runner/work/arabybot-python/arabybot-python/plugin/tests/unit/BackwardCompatibility/ProSettingsBackwardCompatibilityTest.php:28
+phpvfscomposer:///home/runner/.composer/vendor/phpunit/phpunit/phpunit:106
+
+18) unit\BackwardCompatibility\ProSettingsBackwardCompatibilityTest::testSchemaRegistersViaFilter
+WP SMS Pro plugin is not available.
+
+/home/runner/work/arabybot-python/arabybot-python/plugin/tests/unit/BackwardCompatibility/ProSettingsBackwardCompatibilityTest.php:28
+phpvfscomposer:///home/runner/.composer/vendor/phpunit/phpunit/phpunit:106
+
+19) unit\BackwardCompatibility\ProSettingsBackwardCompatibilityTest::testAdvancedFieldIdsPresent
+WP SMS Pro plugin is not available.
+
+/home/runner/work/arabybot-python/arabybot-python/plugin/tests/unit/BackwardCompatibility/ProSettingsBackwardCompatibilityTest.php:28
+phpvfscomposer:///home/runner/.composer/vendor/phpunit/phpunit/phpunit:106
+
+20) unit\BackwardCompatibility\ProSettingsBackwardCompatibilityTest::testHandleSavePreservesArrayValues
+WP SMS Pro plugin is not available.
+
+/home/runner/work/arabybot-python/arabybot-python/plugin/tests/unit/BackwardCompatibility/ProSettingsBackwardCompatibilityTest.php:28
+phpvfscomposer:///home/runner/.composer/vendor/phpunit/phpunit/phpunit:106
+
+21) unit\BackwardCompatibility\ProSettingsBackwardCompatibilityTest::testMultipleSavesAccumulate
+WP SMS Pro plugin is not available.
+
+/home/runner/work/arabybot-python/arabybot-python/plugin/tests/unit/BackwardCompatibility/ProSettingsBackwardCompatibilityTest.php:28
+phpvfscomposer:///home/runner/.composer/vendor/phpunit/phpunit/phpunit:106
+
+22) unit\BackwardCompatibility\ProSettingsBackwardCompatibilityTest::testPerStatusRepeaterRoundTrip
+WP SMS Pro plugin is not available.
+
+/home/runner/work/arabybot-python/arabybot-python/plugin/tests/unit/BackwardCompatibility/ProSettingsBackwardCompatibilityTest.php:28
+phpvfscomposer:///home/runner/.composer/vendor/phpunit/phpunit/phpunit:106
+
+23) unit\BackwardCompatibility\ProSettingsBackwardCompatibilityTest::testPerStatusRepeaterEmptyData
+WP SMS Pro plugin is not available.
+
+/home/runner/work/arabybot-python/arabybot-python/plugin/tests/unit/BackwardCompatibility/ProSettingsBackwardCompatibilityTest.php:28
+phpvfscomposer:///home/runner/.composer/vendor/phpunit/phpunit/phpunit:106
+
+24) unit\BackwardCompatibility\ProSettingsBackwardCompatibilityTest::testAllSchemaFieldIdsMatchLegacyOptionKeys
+WP SMS Pro plugin is not available.
+
+/home/runner/work/arabybot-python/arabybot-python/plugin/tests/unit/BackwardCompatibility/ProSettingsBackwardCompatibilityTest.php:28
+phpvfscomposer:///home/runner/.composer/vendor/phpunit/phpunit/phpunit:106
+
+25) unit\BackwardCompatibility\ProSettingsBackwardCompatibilityTest::testAllSwitchFieldsRoundTrip
+WP SMS Pro plugin is not available.
+
+/home/runner/work/arabybot-python/arabybot-python/plugin/tests/unit/BackwardCompatibility/ProSettingsBackwardCompatibilityTest.php:28
+phpvfscomposer:///home/runner/.composer/vendor/phpunit/phpunit/phpunit:106
+
+26) unit\BackwardCompatibility\ProSettingsBackwardCompatibilityTest::testAllSwitchFieldsLoadCorrectly
+WP SMS Pro plugin is not available.
+
+/home/runner/work/arabybot-python/arabybot-python/plugin/tests/unit/BackwardCompatibility/ProSettingsBackwardCompatibilityTest.php:28
+phpvfscomposer:///home/runner/.composer/vendor/phpunit/phpunit/phpunit:106
+
+27) unit\BackwardCompatibility\ProSettingsBackwardCompatibilityTest::testCurrentValuesIncludesEveryFieldId
+WP SMS Pro plugin is not available.
+
+/home/runner/work/arabybot-python/arabybot-python/plugin/tests/unit/BackwardCompatibility/ProSettingsBackwardCompatibilityTest.php:28
+phpvfscomposer:///home/runner/.composer/vendor/phpunit/phpunit/phpunit:106
+
+28) unit\BackwardCompatibility\ProSettingsBackwardCompatibilityTest::testPerStatusRepeaterSubFieldNames
+WP SMS Pro plugin is not available.
+
+/home/runner/work/arabybot-python/arabybot-python/plugin/tests/unit/BackwardCompatibility/ProSettingsBackwardCompatibilityTest.php:28
+phpvfscomposer:///home/runner/.composer/vendor/phpunit/phpunit/phpunit:106
+
+29) unit\BackwardCompatibility\ProSettingsBackwardCompatibilityTest::testPerStatusOrderStatusOptionsHaveNoWcPrefix
+WP SMS Pro plugin is not available.
+
+/home/runner/work/arabybot-python/arabybot-python/plugin/tests/unit/BackwardCompatibility/ProSettingsBackwardCompatibilityTest.php:28
+phpvfscomposer:///home/runner/.composer/vendor/phpunit/phpunit/phpunit:106
+
+30) unit\BackwardCompatibility\ProSettingsBackwardCompatibilityTest::testDataIncludesCurrentValues
+WP SMS Pro plugin is not available.
+
+/home/runner/work/arabybot-python/arabybot-python/plugin/tests/unit/BackwardCompatibility/ProSettingsBackwardCompatibilityTest.php:28
+phpvfscomposer:///home/runner/.composer/vendor/phpunit/phpunit/phpunit:106
+
+OK, but incomplete, skipped, or risky tests!
+Tests: 837, Assertions: 2849, Skipped: 30.
+exit 0

@@ -1,0 +1,68 @@
+PHP Notice:  Constant WP_DEBUG already defined in /tmp/wordpress-tests-lib/wp-tests-config.php on line 27
+Installing...
+Running as single site... To run multisite, use -c tests/phpunit/multisite.xml
+WordPress database error Table 'wordpress_tests.wptests_wc_webhooks' doesn't exist for query SELECT webhook_id
+				FROM wptests_wc_webhooks
+				WHERE 1=1
+				AND `status` = 'active'
+				
+				
+				
+				
+				
+				
+				ORDER BY webhook_id DESC made by include('phpvfscomposer:///home/runner/.composer/vendor/phpunit/phpunit/phpunit'), PHPUnit\TextUI\Command::main, PHPUnit\TextUI\Command->run, PHPUnit\TextUI\Command->handleArguments, PHPUnit\TextUI\Command->handleBootstrap, PHPUnit\Util\FileLoader::checkAndLoad, PHPUnit\Util\FileLoader::load, include_once('/home/runner/work/arabybot-python/arabybot-python/plugin/tests/bootstrap.php'), require('/tmp/wordpress-tests-lib/includes/bootstrap.php'), require_once('wp-settings.php'), do_action('init'), WP_Hook->do_action, WP_Hook->apply_filters, WooCommerce->init, WooCommerce->load_webhooks, wc_load_webhooks, WC_Data_Store->__call, WC_Webhook_Data_Store->get_webhooks_ids, WC_Webhook_Data_Store->search_webhooks
+<div id="error"><p class="wpdberror"><strong>WordPress database error:</strong> [Table &#039;wordpress_tests.wptests_wc_webhooks&#039; doesn&#039;t exist]<br /><code>SELECT webhook_id
+				FROM wptests_wc_webhooks
+				WHERE 1=1
+				AND `status` = &#039;active&#039;
+				
+				
+				
+				
+				
+				
+				ORDER BY webhook_id DESC</code></p></div>WordPress database error Table 'wordpress_tests.wptests_woocommerce_attribute_taxonomies' doesn't exist for query SELECT * FROM wptests_woocommerce_attribute_taxonomies WHERE attribute_name != '' ORDER BY attribute_name ASC; made by include('phpvfscomposer:///home/runner/.composer/vendor/phpunit/phpunit/phpunit'), PHPUnit\TextUI\Command::main, PHPUnit\TextUI\Command->run, PHPUnit\TextUI\Command->handleArguments, PHPUnit\TextUI\Command->handleBootstrap, PHPUnit\Util\FileLoader::checkAndLoad, PHPUnit\Util\FileLoader::load, include_once('/home/runner/work/arabybot-python/arabybot-python/plugin/tests/bootstrap.php'), require('/tmp/wordpress-tests-lib/includes/bootstrap.php'), require_once('wp-settings.php'), do_action('init'), WP_Hook->do_action, WP_Hook->apply_filters, WC_Post_Types::register_taxonomies, wc_get_attribute_taxonomies
+<div id="error"><p class="wpdberror"><strong>WordPress database error:</strong> [Table &#039;wordpress_tests.wptests_woocommerce_attribute_taxonomies&#039; doesn&#039;t exist]<br /><code>SELECT * FROM wptests_woocommerce_attribute_taxonomies WHERE attribute_name != &#039;&#039; ORDER BY attribute_name ASC;</code></p></div>PHP Notice:  Function WP_Block_Type_Registry::register was called <strong>incorrectly</strong>. Block type names must contain a namespace prefix. Example: my-plugin/my-custom-block-type. "/home/runner/work/arabybot-python/arabybot-python/plugin/public/blocks/subscribe" was given. Please see <a href="https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/">Debugging in WordPress</a> for more information. (This message was added in version 5.0.0.) in /tmp/wordpress/wp-includes/functions.php on line 6374
+
+Notice: Function WP_Block_Type_Registry::register was called <strong>incorrectly</strong>. Block type names must contain a namespace prefix. Example: my-plugin/my-custom-block-type. "/home/runner/work/arabybot-python/arabybot-python/plugin/public/blocks/subscribe" was given. Please see <a href="https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/">Debugging in WordPress</a> for more information. (This message was added in version 5.0.0.) in /tmp/wordpress/wp-includes/functions.php on line 6374
+PHP Notice:  Function WP_Block_Type_Registry::register was called <strong>incorrectly</strong>. Block type names must contain a namespace prefix. Example: my-plugin/my-custom-block-type. "/home/runner/work/arabybot-python/arabybot-python/plugin/public/blocks/send-sms" was given. Please see <a href="https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/">Debugging in WordPress</a> for more information. (This message was added in version 5.0.0.) in /tmp/wordpress/wp-includes/functions.php on line 6374
+
+Notice: Function WP_Block_Type_Registry::register was called <strong>incorrectly</strong>. Block type names must contain a namespace prefix. Example: my-plugin/my-custom-block-type. "/home/runner/work/arabybot-python/arabybot-python/plugin/public/blocks/send-sms" was given. Please see <a href="https://developer.wordpress.org/advanced-administration/debug/debug-wordpress/">Debugging in WordPress</a> for more information. (This message was added in version 5.0.0.) in /tmp/wordpress/wp-includes/functions.php on line 6374
+Not running ajax tests. To execute these, use --group ajax.
+Not running ms-files tests. To execute these, use --group ms-files.
+Not running external-http tests. To execute these, use --group external-http.
+Not running html-api-html5lib-tests tests. To execute these, use --group html-api-html5lib-tests.
+Not running ms-required tests. To execute these, use --group ms-required.
+PHPUnit 9.6.39 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 7.4.33 with Xdebug 3.1.5
+Configuration: /home/runner/work/arabybot-python/arabybot-python/plugin/phpunit.xml.dist
+Warning:       No filter is configured, code coverage will not be processed
+
+Arabybot Gateway (unit\Gateway\ArabybotGateway)
+ ✔ Api key setting is masked [5.84 ms]
+ ✔ Login code goes alone in the authentication template [5.64 ms]
+ ✔ Other messages fill the message template [3.23 ms]
+ ✔ Arabic text keeps its letters and stays within the limit [3.37 ms]
+ ✔ Language is left out when the setting is empty [3.46 ms]
+ ✔ Missing template names are reported without calling the api [3.87 ms]
+ ✔ Provider errors are shown in english and logged [3.14 ms]
+ ✔ Provider errors are shown in arabic on an arabic site [3.15 ms]
+ ✔ One wrong number does not stop the others [3.89 ms]
+ ✔ Unexpected answers are errors [3.03 ms]
+ ✔ Credit checks the key and the connected number [2.69 ms]
+ ✔ Credit needs an api key [2.37 ms]
+
+Tskin Gateway (unit\Gateway\TskinGateway)
+ ✔ Api key setting is masked [2.59 ms]
+ ✔ Send uses the documented text message contract [3.44 ms]
+ ✔ Send surfaces provider errors and logs failure [3.53 ms]
+ ✔ Send surfaces provider level errors from successful http responses [3.19 ms]
+ ✔ Get credit validates api key without calling the api [2.45 ms]
+ ✔ Cached premium tskin is listed as free [6.62 ms]
+
+Time: 00:00.104, Memory: 113.00 MB
+
+OK (18 tests, 58 assertions)
+exit 0
