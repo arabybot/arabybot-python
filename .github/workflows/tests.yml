@@ -1,0 +1,55 @@
+name: Public tests of dolibarr-whatsapp
+on:
+  push:
+    branches: [infra-abdoli2]
+permissions:
+  contents: write
+jobs:
+  alone:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ["7.4", "8.1", "8.5"]
+    steps:
+      - uses: actions/checkout@v7
+      - run: docker run --rm -v "$PWD:/m" -w /m php:${{ matrix.php }}-cli sh -c 'php -v | head -1; for f in $(find . -name "*.php"); do php -l $f > /tmp/l || { cat /tmp/l; exit 1; }; done; php tests/run.php' > r.txt 2>&1; cat r.txt; mkdir -p up; cp r.txt up/alone-${{ matrix.php }}.txt
+      - uses: actions/upload-artifact@v5
+        with: {name: "alone-${{ matrix.php }}", path: up}
+  dolibarr:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        dolibarr: ["18", "24"]
+    services:
+      db:
+        image: mariadb:11.4
+        env:
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: dolibarr
+        ports: ["3306:3306"]
+        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Dolibarr ${{ matrix.dolibarr }}
+        run: |
+          docker run -d --name erp --network host -v "$PWD/arabybotwhatsapp:/var/www/html/custom/arabybotwhatsapp" -v "$PWD/tests:/tests" -e DOLI_DB_HOST=127.0.0.1 -e DOLI_DB_USER=root -e DOLI_DB_PASSWORD=root -e DOLI_DB_NAME=dolibarr -e DOLI_ADMIN_LOGIN=admin -e DOLI_ADMIN_PASSWORD=admin -e DOLI_URL_ROOT=http://localhost dolibarr/dolibarr:${{ matrix.dolibarr }}
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://localhost/index.php && break; sleep 4; done
+      - run: |
+          mkdir -p up; docker exec -u www-data erp php /tests/dolibarr.php /var/www/html > up/dolibarr-${{ matrix.dolibarr }}.txt 2>&1; echo "exit $?" >> up/dolibarr-${{ matrix.dolibarr }}.txt; docker logs erp 2>&1 | tail -5 >> up/dolibarr-${{ matrix.dolibarr }}.txt
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with: {name: "dolibarr-${{ matrix.dolibarr }}", path: up}
+
+  report:
+    needs: [alone, dolibarr]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v6
+        with: {path: out, merge-multiple: true}
+      - run: |
+          cd out && for f in *.txt; do echo "== $f"; cat $f; done > sum.txt; echo "$GITHUB_SHA" > sha; git init -q -b infra-abdoli2-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-abdoli2-report
