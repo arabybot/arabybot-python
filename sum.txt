@@ -1,0 +1,38 @@
+./composer.json is valid
+versions : * v13.49.0
+PHPUnit 12.5.52 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.29
+Configuration: /home/runner/work/arabybot-python/arabybot-python/phpunit.xml.dist
+
+Time: 00:00.583, Memory: 52.50 MB
+
+OK (17 tests, 164 assertions)
+versions : * v12.78.0
+PHPUnit 12.5.52 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.4.29
+Configuration: /home/runner/work/arabybot-python/arabybot-python/phpunit.xml.dist
+
+Time: 00:00.639, Memory: 52.50 MB
+
+OK (17 tests, 164 assertions)
+Note: Using configuration file /home/runner/work/arabybot-python/arabybot-python/phpstan.neon.dist.
+::error file=src/Http/LoginController.php,line=34,col=0::Parameter #1 $view of method Illuminate\Contracts\View\Factory::make() expects view-string, string given.%0A🪪  argument.type: https://phpstan.org/error-identifiers/argument.type
+::error file=src/Http/LoginController.php,line=55,col=0::Parameter #1 $view of method Illuminate\Contracts\View\Factory::make() expects view-string, string given.%0A🪪  argument.type: https://phpstan.org/error-identifiers/argument.type
+ ------ ----------------------------------------------------------------------- 
+  Line   Http/LoginController.php                                               
+ ------ ----------------------------------------------------------------------- 
+  34     Parameter #1 $view of method                                           
+         Illuminate\Contracts\View\Factory::make() expects view-string, string  
+         given.                                                                 
+         🪪  argument.type                                                      
+  55     Parameter #1 $view of method                                           
+         Illuminate\Contracts\View\Factory::make() expects view-string, string  
+         given.                                                                 
+         🪪  argument.type                                                      
+ ------ ----------------------------------------------------------------------- 
+
+
+ [ERROR] Found 2 errors                                                         
+
