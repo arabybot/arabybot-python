@@ -1,0 +1,92 @@
+=== server, node v24.24.0
+
+found 0 vulnerabilities
+
+> test
+> node --test test/server.test.js
+
+✔ sign in with a local number and a code, both in Arabic digits (251.472015ms)
+✔ what the visitor is told, and what stays in the log (20.022026ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 523.816243
+--- node 22
+ok 2 - what the visitor is told, and what stays in the log
+  ---
+  duration_ms: 24.330599
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 324.051145
+=== app
+
+Your application code is in ./lib/main.dart.
+
+README.md
+analysis_options.yaml
+android
+lib
+login.iml
+pubspec.lock
+pubspec.yaml
+test
+--- lib kept
+Only in test: widget_test.dart
+       ^
+test/widget_test.dart:23:34: Error: Undefined name 'Icons'.
+    await tester.tap(find.byIcon(Icons.add));
+                                 ^^^^^
+.
+::endgroup::
+::group::❌ loading /home/runner/a/test/login_test.dart (failed after test completion)
+Error: The Dart compiler exited unexpectedly.
+package:flutter_tools/src/base/common.dart 36:3  throwToolExit
+package:flutter_tools/src/compile.dart 1029:11   DefaultResidentCompiler._compile.<fn>
+dart:async/future_impl.dart 961:45               Future._propagateToListeners.handleValueCallback
+dart:async/future_impl.dart 990:13               Future._propagateToListeners
+dart:async/future_impl.dart 874:9                Future._propagateToListeners
+dart:async/future_impl.dart 732:5                Future._completeWithValue
+dart:async/future_impl.dart 816:7                Future._asyncCompleteWithValue.<fn>
+dart:async/zone.dart 474:14                      Zone.runGuarded
+dart:async/zone.dart 604:18                      Zone.bindCallbackGuarded.<fn>
+dart:async/schedule_microtask.dart 40:35         _microtaskLoop
+dart:async/schedule_microtask.dart 49:5          _startMicrotaskLoop
+dart:isolate-patch/isolate_patch.dart 127:13     _runPendingImmediateCallback
+dart:isolate-patch/isolate_patch.dart 193:5      _RawReceivePort._handleMessage
+::endgroup::
+::group::✅ Passing tests
+✅ /home/runner/a/test/login_test.dart: sign in from Arabic digits, a wrong code, then the paste button
+✅ /home/runner/a/test/login_test.dart: opened with no connection, and a token the server does not know
+✅ /home/runner/a/test/login_test.dart: asked too soon
+✅ /home/runner/a/test/login_test.dart: a new code after a minute, and another number
+✅ /home/runner/a/test/login_test.dart: digitsOnly refuses Arabic digits
+::endgroup::
+::error::5 tests passed, 2 failed.
+code.png
+fonts
+in.png
+login_test.dart
+phone.png
+sent.png
+widget_test.dart
+wrong.png
+Running Gradle task 'assembleDebug'...                            224.8s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk
+--- demo log
+> node --import ./test/fake-arabybot.js server.js
+
+WhatsApp to +201001234567: your code is 482913
+WhatsApp to +966555550001: your code is 482913
+WhatsApp to +966555550001: your code is 482913
