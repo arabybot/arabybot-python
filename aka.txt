@@ -1,0 +1,147 @@
+Unable to find image 'akaunting/akaunting:3.3.3' locally
+3.3.3: Pulling from akaunting/akaunting
+63c4ad33bcd3: Pulling fs layer
+37fb86c2a767: Pulling fs layer
+e1af7931d349: Pulling fs layer
+158904e0d3fc: Pulling fs layer
+d358ffc0447f: Pulling fs layer
+55717ea62d05: Pulling fs layer
+8d78208d397c: Pulling fs layer
+1f4340b3e423: Pulling fs layer
+9dcff67cec52: Pulling fs layer
+c2df53f4c168: Pulling fs layer
+9305e45d6aa7: Pulling fs layer
+7eee9dfd24a7: Pulling fs layer
+63d9600416fc: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+76f6862a7165: Pulling fs layer
+6edd1405aec4: Pulling fs layer
+c59ddaf7351f: Pulling fs layer
+f51748d48a28: Pulling fs layer
+5f7765a2ccd9: Pulling fs layer
+a147b36bc291: Pulling fs layer
+056a652ef66c: Pulling fs layer
+4f4fb700ef54: Already exists
+63c4ad33bcd3: Download complete
+c2df53f4c168: Download complete
+c59ddaf7351f: Download complete
+f51748d48a28: Download complete
+5f7765a2ccd9: Download complete
+8d78208d397c: Download complete
+63d9600416fc: Download complete
+76f6862a7165: Download complete
+056a652ef66c: Download complete
+d358ffc0447f: Download complete
+e1af7931d349: Download complete
+1f4340b3e423: Download complete
+a147b36bc291: Download complete
+44136fa355b3: Already exists
+9305e45d6aa7: Download complete
+7eee9dfd24a7: Download complete
+158904e0d3fc: Download complete
+37fb86c2a767: Download complete
+ce8fd94f70ba: Download complete
+9dcff67cec52: Download complete
+6edd1405aec4: Download complete
+55717ea62d05: Download complete
+e1af7931d349: Pull complete
+37fb86c2a767: Pull complete
+63c4ad33bcd3: Pull complete
+c2df53f4c168: Pull complete
+1f4340b3e423: Pull complete
+7eee9dfd24a7: Pull complete
+55717ea62d05: Pull complete
+f51748d48a28: Pull complete
+9305e45d6aa7: Pull complete
+c59ddaf7351f: Pull complete
+76f6862a7165: Pull complete
+056a652ef66c: Pull complete
+158904e0d3fc: Pull complete
+4f4fb700ef54: Pull complete
+63d9600416fc: Pull complete
+6edd1405aec4: Pull complete
+5f7765a2ccd9: Pull complete
+a147b36bc291: Pull complete
+8d78208d397c: Pull complete
+d358ffc0447f: Pull complete
+9dcff67cec52: Pull complete
+Digest: sha256:f1bb9d9b1b231ec7e0908bf204df868abb32e71fc265569efa031266d2e5d1ea
+Status: Downloaded newer image for akaunting/akaunting:3.3.3
+77ab279ed710ad174487fb3fdf196aeee12a723009229cbac618bd102e5306a9
+PHP 8.2.35 (cli) (built: Nov  5 2026 07:29:05) (NTS)
+Laravel Framework 10.50.5
+  install                               Allows to install Akaunting directly through CLI
+  company:seed                          Run one or all seeds for a specific company
+  db:seed                               Seed the database with records
+ install
+  install:refresh                       Allows to refresh Akaunting installation directly through CLI
+  laratrust:seeder                      Creates the seeder following the Laratrust specifications.
+  make:seeder                           Create a new seeder class
+  migrate:install                       Create the migration repository
+  module:install                        Install the specified module.
+  module:make-seed                      Generate new seeder for the specified module.
+  module:seed                           Run database seeder from the specified module or from all modules.
+  module:uninstall                      Uninstall the specified module.
+ sample-data
+  sample-data:seed                      Seed for sample data
+  user:seed                             Seed for specific user
+Creating sample data...
+ 0/7 [░░░░░░░░░░░░░░░░░░░░░░░░░░░░]   0% < 1 sec
+In DatabaseServiceProvider.php line 93:
+                                   
+  Class "Faker\Factory" not found  
+                                   
+
+--------------
+select version from ak_modules limit 3
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'version' in 'SELECT'
+id	locale
+1	ar-SA
+key	value
+default.locale	ar-SA
+default.account	1
+default.income_category	2
+default.expense_category	4
+default.item_category	5
+count(*)
+0
+aka-login {"dir": "rtl", "html": "rtl", "lang": "ar-SA", "title": "تسجيل الدخول", "ar": 33, "en": 2, "english": ["Akaunting"]}
+http://localhost:8082/1/wizard
+aka-home {"dir": "rtl", "html": "rtl", "lang": "ar-SA", "title": "معالج - شركة النيل", "ar": 16, "en": 32, "english": ["API", "Click", "Drop", "Once", "Please", "Text", "and", "calendar", "cannot", "carefully", "changed", "choose", "company", "country", "files", "for", "get", "here", "key", "later", "save", "select", "this", "today", "upload", "warning", "you", "your"]}
+aka-dash {"dir": "rtl", "html": "rtl", "lang": "ar-SA", "title": "معالج - شركة النيل", "ar": 16, "en": 32, "english": ["API", "Click", "Drop", "Once", "Please", "Text", "and", "calendar", "cannot", "carefully", "changed", "choose", "company", "country", "files", "for", "get", "here", "key", "later", "save", "select", "this", "today", "upload", "warning", "you", "your"]}
+aka-invoices {"dir": "rtl", "html": "rtl", "lang": "ar-SA", "title": "معالج - شركة النيل", "ar": 16, "en": 32, "english": ["API", "Click", "Drop", "Once", "Please", "Text", "and", "calendar", "cannot", "carefully", "changed", "choose", "company", "country", "files", "for", "get", "here", "key", "later", "save", "select", "this", "today", "upload", "warning", "you", "your"]}
+aka-new {"dir": "rtl", "html": "rtl", "lang": "ar-SA", "title": "معالج - شركة النيل", "ar": 16, "en": 32, "english": ["API", "Click", "Drop", "Once", "Please", "Text", "and", "calendar", "cannot", "carefully", "changed", "choose", "company", "country", "files", "for", "get", "here", "key", "later", "save", "select", "this", "today", "upload", "warning", "you", "your"]}
+aka-items {"dir": "rtl", "html": "rtl", "lang": "ar-SA", "title": "معالج - شركة النيل", "ar": 16, "en": 32, "english": ["API", "Click", "Drop", "Once", "Please", "Text", "and", "calendar", "cannot", "carefully", "changed", "choose", "company", "country", "files", "for", "get", "here", "key", "later", "save", "select", "this", "today", "upload", "warning", "you", "your"]}
+aka-reports {"dir": "rtl", "html": "rtl", "lang": "ar-SA", "title": "معالج - شركة النيل", "ar": 16, "en": 32, "english": ["API", "Click", "Drop", "Once", "Please", "Text", "and", "calendar", "cannot", "carefully", "changed", "choose", "company", "country", "files", "for", "get", "here", "key", "later", "save", "select", "this", "today", "upload", "warning", "you", "your"]}
+aka-invoices {"dir": "rtl", "html": "rtl", "lang": "ar-SA", "title": "معالج - شركة النيل", "ar": 16, "en": 32, "english": ["API", "Click", "Drop", "Once", "Please", "Text", "and", "calendar", "cannot", "carefully", "changed", "choose", "company", "country", "files", "for", "get", "here", "key", "later", "save", "select", "this", "today", "upload", "warning", "you", "your"]}
+[]
+I/O Error: Couldn't open file 'out/aka.pdf': No such file or directory.
+I/O Error: Couldn't open file 'out/aka.pdf': No such file or directory.
+172.18.0.1 - - [29/Dec/2026:19:28:05 +0000] "GET /1 HTTP/1.1" 302 1847 "http://localhost:8082/auth/login" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:05 +0000] "GET /1/wizard HTTP/1.1" 200 42376 "http://localhost:8082/auth/login" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:07 +0000] "GET /public/akaunting-js/popper.js HTTP/1.1" 200 7563 "http://localhost:8082/1/wizard" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:07 +0000] "GET /public/akaunting-js/generalAction.js HTTP/1.1" 200 4213 "http://localhost:8082/1/wizard" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:07 +0000] "GET /public/vendor/js-cookie/js.cookie.js HTTP/1.1" 200 1888 "http://localhost:8082/1/wizard" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:07 +0000] "GET /public/css/element.css?v=3.3.3 HTTP/1.1" 200 39656 "http://localhost:8082/1/wizard" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:07 +0000] "GET /vendor/livewire/livewire/dist/livewire.min.js?id=d73b2798 HTTP/1.1" 200 57382 "http://localhost:8082/1/wizard" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:07 +0000] "GET /public/img/dashboard.png HTTP/1.1" 200 259117 "http://localhost:8082/1/wizard" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:07 +0000] "GET /public/js/wizard/wizard.min.js?v=3.3.3 HTTP/1.1" 200 1164093 "http://localhost:8082/1/wizard" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:07 +0000] "GET /public/css/fonts/material-icons/Regular/MaterialIcons-Regular.woff2 HTTP/1.1" 200 118322 "http://localhost:8082/public/css/fonts/material-icons/style.css?v=3.3.3" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:07 +0000] "GET /public/css/fonts/element-icons.woff HTTP/1.1" 200 28487 "http://localhost:8082/public/css/element.css?v=3.3.3" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:09 +0000] "GET /serviceworker.js HTTP/1.1" 200 809 "http://localhost:8082/serviceworker.js" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:14 +0000] "GET /1 HTTP/1.1" 302 1848 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:14 +0000] "GET /1/wizard HTTP/1.1" 200 42376 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+127.0.0.1 - - [29/Dec/2026:19:28:14 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) PHP/8.2.35 (internal dummy connection)"
+172.18.0.1 - - [29/Dec/2026:19:28:15 +0000] "GET /1/sales/invoices HTTP/1.1" 302 1847 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:15 +0000] "GET /1/wizard HTTP/1.1" 200 42376 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:16 +0000] "GET /1/sales/invoices/create HTTP/1.1" 302 1847 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:16 +0000] "GET /1/wizard HTTP/1.1" 200 42376 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:17 +0000] "GET /1/common/items HTTP/1.1" 302 1847 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:17 +0000] "GET /1/wizard HTTP/1.1" 200 42376 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:17 +0000] "GET /1/common/reports HTTP/1.1" 302 1847 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:17 +0000] "GET /1/wizard HTTP/1.1" 200 42376 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:18 +0000] "GET /1/sales/invoices HTTP/1.1" 302 1847 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:18 +0000] "GET /1/wizard HTTP/1.1" 200 42376 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+350	/var/www/html

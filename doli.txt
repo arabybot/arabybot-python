@@ -1,0 +1,120 @@
+Unable to find image 'dolibarr/dolibarr:24' locally
+24: Pulling from dolibarr/dolibarr
+6473e96ae95c: Pulling fs layer
+e6d682186d98: Pulling fs layer
+2c0ca67ddd6c: Pulling fs layer
+69b579125953: Pulling fs layer
+ff4aa767380a: Pulling fs layer
+094f299635a3: Pulling fs layer
+e7c6aa51feea: Pulling fs layer
+4f533ded4139: Pulling fs layer
+022b25a13616: Pulling fs layer
+9060e4abc2be: Pulling fs layer
+c7557730170a: Pulling fs layer
+a8c10c2d7370: Pulling fs layer
+335b068f6eac: Pulling fs layer
+fd5fa19be5e2: Pulling fs layer
+154877c434f0: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+7a76311d898c: Pulling fs layer
+e92fdb7948a8: Pulling fs layer
+b505e33c5656: Pulling fs layer
+008634973876: Pulling fs layer
+4f4fb700ef54: Already exists
+e7c6aa51feea: Download complete
+b505e33c5656: Download complete
+a8c10c2d7370: Download complete
+7a76311d898c: Download complete
+6473e96ae95c: Download complete
+154877c434f0: Download complete
+ff4aa767380a: Download complete
+69b579125953: Download complete
+022b25a13616: Download complete
+008634973876: Download complete
+c7557730170a: Download complete
+2c0ca67ddd6c: Download complete
+fd5fa19be5e2: Download complete
+44136fa355b3: Already exists
+335b068f6eac: Download complete
+e6d682186d98: Download complete
+4f533ded4139: Download complete
+d6fa7ad4bacd: Download complete
+e92fdb7948a8: Download complete
+094f299635a3: Download complete
+9060e4abc2be: Download complete
+fd5fa19be5e2: Pull complete
+4f533ded4139: Pull complete
+a8c10c2d7370: Pull complete
+9060e4abc2be: Pull complete
+7a76311d898c: Pull complete
+ff4aa767380a: Pull complete
+2c0ca67ddd6c: Pull complete
+335b068f6eac: Pull complete
+e6d682186d98: Pull complete
+4f4fb700ef54: Pull complete
+e7c6aa51feea: Pull complete
+6473e96ae95c: Pull complete
+154877c434f0: Pull complete
+c7557730170a: Pull complete
+b505e33c5656: Pull complete
+e92fdb7948a8: Pull complete
+69b579125953: Pull complete
+022b25a13616: Pull complete
+008634973876: Pull complete
+094f299635a3: Pull complete
+Digest: sha256:e99d28ab21eac13e46ee708c351a061e651bda1c432d59f133816954281b8cd7
+Status: Downloaded newer image for dolibarr/dolibarr:24
+fc872a191b76cbbf1d860025f8d1ef576444368223b7e7510206b4aec78609a9
+PHP 8.5.14 (cli) (built: Dec 19 2026 02:24:26) (NTS)
+customer 1 
+product 1 
+product 2 
+product 3 
+invoice 1 
+line 1 
+line 2 
+line 3 
+validate 1  
+pdf 1  
+IN2612-0001 3850.00000000 4389.00000000
+PHP Fatal error:  Uncaught Error: Call to undefined function passthru() in /tmp/doli.php:32
+Stack trace:
+#0 {main}
+  thrown in /tmp/doli.php on line 32
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+Helvetica                            Type 1            WinAnsi          no  no  no       3  0
+AAAAAC+DejaVuSans                    CID TrueType      Identity-H       yes yes yes      4  0
+AAAAAD+DejaVuSans-Bold               CID TrueType      Identity-H       yes yes yes      5  0
+doli-login {"dir": "rtl", "html": "", "lang": "ar", "title": "تسجيل الدخول @ 24.0.4", "ar": 3, "en": 1, "english": ["Dolibarr"]}
+doli-home {"dir": "rtl", "html": "", "lang": "ar", "title": "منطقة الصفحة الرئيسية - Dolibarr 24.0.4", "ar": 330, "en": 128, "english": ["SuperAdmin", "account", "address", "adherent", "admin", "alt", "bank", "book", "building", "check", "class", "color", "commande", "cube", "dol", "dollar", "fas", "file", "infobox", "invoice", "money", "order", "pictofixedwidth", "span", "style", "supplier", "user"]}
+doli-invoice {"dir": "rtl", "html": "", "lang": "ar", "title": "IN2612-0001 - بطاقة", "ar": 195, "en": 130, "english": ["account", "address", "adherent", "admin", "alt", "bank", "book", "building", "check", "class", "color", "commande", "cube", "dol", "dollar", "fas", "file", "infobox", "invoice", "money", "order", "pdf", "pictofixedwidth", "span", "sponge", "style", "supplier", "user"]}
+doli-list {"dir": "rtl", "html": "", "lang": "ar", "title": "فواتير العميل", "ar": 95, "en": 129, "english": ["SuperAdmin", "account", "address", "adherent", "admin", "alt", "bank", "book", "building", "check", "class", "color", "commande", "cube", "dol", "dollar", "fas", "file", "infobox", "invoice", "money", "order", "pictofixedwidth", "span", "style", "supplier", "user"]}
+doli-products {"dir": "rtl", "html": "", "lang": "ar", "title": "المنتجات والخدمات", "ar": 96, "en": 127, "english": ["account", "address", "adherent", "admin", "alt", "bank", "book", "building", "check", "class", "color", "commande", "cube", "dol", "dollar", "fas", "file", "infobox", "invoice", "money", "order", "pictofixedwidth", "span", "style", "supplier", "user"]}
+doli-customers {"dir": "rtl", "html": "", "lang": "ar", "title": "العملاء", "ar": 95, "en": 128, "english": ["SuperAdmin", "account", "address", "adherent", "admin", "alt", "bank", "book", "building", "check", "class", "color", "commande", "cube", "dol", "dollar", "fas", "file", "infobox", "invoice", "money", "order", "pictofixedwidth", "span", "style", "supplier", "user"]}
+172.18.0.1 - - [29/Dec/2026:19:27:35 +0000] "GET /public/includes/jquery/js/jquery.min.js?layout=classic&version=24.0.4 HTTP/1.1" 200 31373 "http://localhost:8081/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:35 +0000] "GET /public/includes/jquery/plugins/multiselect/jquery.multi-select.js?layout=classic&version=24.0.4 HTTP/1.1" 200 2945 "http://localhost:8081/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:35 +0000] "GET /core/js/dst.js?lang=ar_EG HTTP/1.1" 200 2570 "http://localhost:8081/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:35 +0000] "GET /theme/dolibarr_logo.svg HTTP/1.1" 200 5006 "http://localhost:8081/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:35 +0000] "GET /public/includes/jquery/plugins/select2/dist/js/select2.full.min.js?layout=classic&version=24.0.4 HTTP/1.1" 200 22362 "http://localhost:8081/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:35 +0000] "GET /theme/eldy/style.css.php?lang=ar_EG&theme=eldy&entity=1&layout=classic&version=24.0.4&revision=0 HTTP/1.1" 200 62924 "http://localhost:8081/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:35 +0000] "GET /public/includes/jquery/js/jquery-ui.min.js?layout=classic&version=24.0.4 HTTP/1.1" 200 68330 "http://localhost:8081/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:35 +0000] "GET /core/js/lib_head.js.php?lang=ar_EG&layout=classic&version=24.0.4 HTTP/1.1" 200 17712 "http://localhost:8081/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:35 +0000] "GET /theme/common/fontawesome-5/webfonts/fa-solid-900.woff2 HTTP/1.1" 200 78541 "http://localhost:8081/theme/common/fontawesome-5/css/all.min.css?layout=classic&version=24.0.4" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:35 +0000] "POST /index.php?mainmenu=home HTTP/1.1" 200 15748 "http://localhost:8081/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:36 +0000] "GET /theme/eldy/img/filter.png HTTP/1.1" 200 392 "http://localhost:8081/index.php?mainmenu=home" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:36 +0000] "GET /public/includes/jquery/plugins/tablednd/jquery.tablednd.min.js?layout=classic&version=24.0.4 HTTP/1.1" 200 3456 "http://localhost:8081/index.php?mainmenu=home" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:36 +0000] "GET /public/theme/common/user_anonymous.png HTTP/1.1" 200 13611 "http://localhost:8081/index.php?mainmenu=home" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:36 +0000] "GET /theme/eldy/img/refresh.png HTTP/1.1" 200 472 "http://localhost:8081/index.php?mainmenu=home" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:36 +0000] "GET /includes/nnnick/chartjs/dist/chart.min.js?layout=classic&version=24.0.4 HTTP/1.1" 200 66982 "http://localhost:8081/index.php?mainmenu=home" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:36 +0000] "GET /theme/eldy/style.css.php?lang=ar_EG&theme=eldy&userid=1&entity=1&layout=classic&version=24.0.4&revision=0&dol_hide_topmenu=0&dol_hide_leftmenu=0&dol_optimize_smallscreen=0&dol_no_mouse_hover=0&dol_use_jmobile=0 HTTP/1.1" 200 62931 "http://localhost:8081/index.php?mainmenu=home" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:36 +0000] "GET /core/js/lib_foot.js.php?lang=ar_EG&layout=classic&version=24.0.4 HTTP/1.1" 200 7877 "http://localhost:8081/index.php?mainmenu=home" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:36 +0000] "GET /core/ajax/pingresult.php?hash_algo=dol_hash-sha256&hash_unique_id=8fd1d563da6a3ce1f4b3dda06b90fa285b4bf81b2e55d87de88c1807fc62e945&action=MAIN_LAST_PING_KO_DATE&token=2a0510c78ad4e007446abb25b29f43e88985f9eb0bf0dc9d2c5a1d11cb9ca372&_=1798572456068 HTTP/1.1" 200 717 "http://localhost:8081/index.php?mainmenu=home" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:37 +0000] "GET /compta/facture/card.php?facid=1 HTTP/1.1" 200 14297 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:37 +0000] "GET /theme/eldy/style.css.php?lang=ar_EG&theme=eldy&userid=1&entity=1&layout=classic&version=24.0.4&revision=0 HTTP/1.1" 200 62931 "http://localhost:8081/compta/facture/card.php?facid=1" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:38 +0000] "GET /compta/facture/list.php HTTP/1.1" 200 15472 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:38 +0000] "GET /theme/eldy/img/object_calendarday.png HTTP/1.1" 200 386 "http://localhost:8081/compta/facture/list.php" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:38 +0000] "GET /product/list.php HTTP/1.1" 200 14039 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:39 +0000] "GET /societe/list.php?type=c HTTP/1.1" 200 14970 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+127.0.0.1 - - [29/Dec/2026:19:27:40 +0000] "OPTIONS * HTTP/1.0" 200 110 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+287	/var/www/html

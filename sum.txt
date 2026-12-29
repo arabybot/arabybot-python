@@ -1,0 +1,439 @@
+=== db
+=== doli
+Unable to find image 'dolibarr/dolibarr:24' locally
+24: Pulling from dolibarr/dolibarr
+6473e96ae95c: Pulling fs layer
+e6d682186d98: Pulling fs layer
+2c0ca67ddd6c: Pulling fs layer
+69b579125953: Pulling fs layer
+ff4aa767380a: Pulling fs layer
+094f299635a3: Pulling fs layer
+e7c6aa51feea: Pulling fs layer
+4f533ded4139: Pulling fs layer
+022b25a13616: Pulling fs layer
+9060e4abc2be: Pulling fs layer
+c7557730170a: Pulling fs layer
+a8c10c2d7370: Pulling fs layer
+335b068f6eac: Pulling fs layer
+fd5fa19be5e2: Pulling fs layer
+154877c434f0: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+7a76311d898c: Pulling fs layer
+e92fdb7948a8: Pulling fs layer
+b505e33c5656: Pulling fs layer
+008634973876: Pulling fs layer
+4f4fb700ef54: Already exists
+e7c6aa51feea: Download complete
+b505e33c5656: Download complete
+a8c10c2d7370: Download complete
+7a76311d898c: Download complete
+6473e96ae95c: Download complete
+154877c434f0: Download complete
+ff4aa767380a: Download complete
+69b579125953: Download complete
+022b25a13616: Download complete
+008634973876: Download complete
+c7557730170a: Download complete
+2c0ca67ddd6c: Download complete
+fd5fa19be5e2: Download complete
+44136fa355b3: Already exists
+335b068f6eac: Download complete
+e6d682186d98: Download complete
+4f533ded4139: Download complete
+d6fa7ad4bacd: Download complete
+e92fdb7948a8: Download complete
+094f299635a3: Download complete
+9060e4abc2be: Download complete
+fd5fa19be5e2: Pull complete
+4f533ded4139: Pull complete
+a8c10c2d7370: Pull complete
+9060e4abc2be: Pull complete
+7a76311d898c: Pull complete
+ff4aa767380a: Pull complete
+2c0ca67ddd6c: Pull complete
+335b068f6eac: Pull complete
+e6d682186d98: Pull complete
+4f4fb700ef54: Pull complete
+e7c6aa51feea: Pull complete
+6473e96ae95c: Pull complete
+154877c434f0: Pull complete
+c7557730170a: Pull complete
+b505e33c5656: Pull complete
+e92fdb7948a8: Pull complete
+69b579125953: Pull complete
+022b25a13616: Pull complete
+008634973876: Pull complete
+094f299635a3: Pull complete
+Digest: sha256:e99d28ab21eac13e46ee708c351a061e651bda1c432d59f133816954281b8cd7
+Status: Downloaded newer image for dolibarr/dolibarr:24
+fc872a191b76cbbf1d860025f8d1ef576444368223b7e7510206b4aec78609a9
+PHP 8.5.14 (cli) (built: Dec 19 2026 02:24:26) (NTS)
+customer 1 
+product 1 
+product 2 
+product 3 
+invoice 1 
+line 1 
+line 2 
+line 3 
+validate 1  
+pdf 1  
+IN2612-0001 3850.00000000 4389.00000000
+PHP Fatal error:  Uncaught Error: Call to undefined function passthru() in /tmp/doli.php:32
+Stack trace:
+#0 {main}
+  thrown in /tmp/doli.php on line 32
+name                                 type              encoding         emb sub uni object ID
+------------------------------------ ----------------- ---------------- --- --- --- ---------
+Helvetica                            Type 1            WinAnsi          no  no  no       3  0
+AAAAAC+DejaVuSans                    CID TrueType      Identity-H       yes yes yes      4  0
+AAAAAD+DejaVuSans-Bold               CID TrueType      Identity-H       yes yes yes      5  0
+doli-login {"dir": "rtl", "html": "", "lang": "ar", "title": "تسجيل الدخول @ 24.0.4", "ar": 3, "en": 1, "english": ["Dolibarr"]}
+doli-home {"dir": "rtl", "html": "", "lang": "ar", "title": "منطقة الصفحة الرئيسية - Dolibarr 24.0.4", "ar": 330, "en": 128, "english": ["SuperAdmin", "account", "address", "adherent", "admin", "alt", "bank", "book", "building", "check", "class", "color", "commande", "cube", "dol", "dollar", "fas", "file", "infobox", "invoice", "money", "order", "pictofixedwidth", "span", "style", "supplier", "user"]}
+doli-invoice {"dir": "rtl", "html": "", "lang": "ar", "title": "IN2612-0001 - بطاقة", "ar": 195, "en": 130, "english": ["account", "address", "adherent", "admin", "alt", "bank", "book", "building", "check", "class", "color", "commande", "cube", "dol", "dollar", "fas", "file", "infobox", "invoice", "money", "order", "pdf", "pictofixedwidth", "span", "sponge", "style", "supplier", "user"]}
+doli-list {"dir": "rtl", "html": "", "lang": "ar", "title": "فواتير العميل", "ar": 95, "en": 129, "english": ["SuperAdmin", "account", "address", "adherent", "admin", "alt", "bank", "book", "building", "check", "class", "color", "commande", "cube", "dol", "dollar", "fas", "file", "infobox", "invoice", "money", "order", "pictofixedwidth", "span", "style", "supplier", "user"]}
+doli-products {"dir": "rtl", "html": "", "lang": "ar", "title": "المنتجات والخدمات", "ar": 96, "en": 127, "english": ["account", "address", "adherent", "admin", "alt", "bank", "book", "building", "check", "class", "color", "commande", "cube", "dol", "dollar", "fas", "file", "infobox", "invoice", "money", "order", "pictofixedwidth", "span", "style", "supplier", "user"]}
+doli-customers {"dir": "rtl", "html": "", "lang": "ar", "title": "العملاء", "ar": 95, "en": 128, "english": ["SuperAdmin", "account", "address", "adherent", "admin", "alt", "bank", "book", "building", "check", "class", "color", "commande", "cube", "dol", "dollar", "fas", "file", "infobox", "invoice", "money", "order", "pictofixedwidth", "span", "style", "supplier", "user"]}
+172.18.0.1 - - [29/Dec/2026:19:27:35 +0000] "GET /public/includes/jquery/js/jquery.min.js?layout=classic&version=24.0.4 HTTP/1.1" 200 31373 "http://localhost:8081/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:35 +0000] "GET /public/includes/jquery/plugins/multiselect/jquery.multi-select.js?layout=classic&version=24.0.4 HTTP/1.1" 200 2945 "http://localhost:8081/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:35 +0000] "GET /core/js/dst.js?lang=ar_EG HTTP/1.1" 200 2570 "http://localhost:8081/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:35 +0000] "GET /theme/dolibarr_logo.svg HTTP/1.1" 200 5006 "http://localhost:8081/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:35 +0000] "GET /public/includes/jquery/plugins/select2/dist/js/select2.full.min.js?layout=classic&version=24.0.4 HTTP/1.1" 200 22362 "http://localhost:8081/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:35 +0000] "GET /theme/eldy/style.css.php?lang=ar_EG&theme=eldy&entity=1&layout=classic&version=24.0.4&revision=0 HTTP/1.1" 200 62924 "http://localhost:8081/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:35 +0000] "GET /public/includes/jquery/js/jquery-ui.min.js?layout=classic&version=24.0.4 HTTP/1.1" 200 68330 "http://localhost:8081/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:35 +0000] "GET /core/js/lib_head.js.php?lang=ar_EG&layout=classic&version=24.0.4 HTTP/1.1" 200 17712 "http://localhost:8081/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:35 +0000] "GET /theme/common/fontawesome-5/webfonts/fa-solid-900.woff2 HTTP/1.1" 200 78541 "http://localhost:8081/theme/common/fontawesome-5/css/all.min.css?layout=classic&version=24.0.4" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:35 +0000] "POST /index.php?mainmenu=home HTTP/1.1" 200 15748 "http://localhost:8081/" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:36 +0000] "GET /theme/eldy/img/filter.png HTTP/1.1" 200 392 "http://localhost:8081/index.php?mainmenu=home" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:36 +0000] "GET /public/includes/jquery/plugins/tablednd/jquery.tablednd.min.js?layout=classic&version=24.0.4 HTTP/1.1" 200 3456 "http://localhost:8081/index.php?mainmenu=home" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:36 +0000] "GET /public/theme/common/user_anonymous.png HTTP/1.1" 200 13611 "http://localhost:8081/index.php?mainmenu=home" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:36 +0000] "GET /theme/eldy/img/refresh.png HTTP/1.1" 200 472 "http://localhost:8081/index.php?mainmenu=home" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:36 +0000] "GET /includes/nnnick/chartjs/dist/chart.min.js?layout=classic&version=24.0.4 HTTP/1.1" 200 66982 "http://localhost:8081/index.php?mainmenu=home" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:36 +0000] "GET /theme/eldy/style.css.php?lang=ar_EG&theme=eldy&userid=1&entity=1&layout=classic&version=24.0.4&revision=0&dol_hide_topmenu=0&dol_hide_leftmenu=0&dol_optimize_smallscreen=0&dol_no_mouse_hover=0&dol_use_jmobile=0 HTTP/1.1" 200 62931 "http://localhost:8081/index.php?mainmenu=home" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:36 +0000] "GET /core/js/lib_foot.js.php?lang=ar_EG&layout=classic&version=24.0.4 HTTP/1.1" 200 7877 "http://localhost:8081/index.php?mainmenu=home" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:36 +0000] "GET /core/ajax/pingresult.php?hash_algo=dol_hash-sha256&hash_unique_id=8fd1d563da6a3ce1f4b3dda06b90fa285b4bf81b2e55d87de88c1807fc62e945&action=MAIN_LAST_PING_KO_DATE&token=2a0510c78ad4e007446abb25b29f43e88985f9eb0bf0dc9d2c5a1d11cb9ca372&_=1798572456068 HTTP/1.1" 200 717 "http://localhost:8081/index.php?mainmenu=home" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:37 +0000] "GET /compta/facture/card.php?facid=1 HTTP/1.1" 200 14297 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:37 +0000] "GET /theme/eldy/style.css.php?lang=ar_EG&theme=eldy&userid=1&entity=1&layout=classic&version=24.0.4&revision=0 HTTP/1.1" 200 62931 "http://localhost:8081/compta/facture/card.php?facid=1" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:38 +0000] "GET /compta/facture/list.php HTTP/1.1" 200 15472 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:38 +0000] "GET /theme/eldy/img/object_calendarday.png HTTP/1.1" 200 386 "http://localhost:8081/compta/facture/list.php" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:38 +0000] "GET /product/list.php HTTP/1.1" 200 14039 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:27:39 +0000] "GET /societe/list.php?type=c HTTP/1.1" 200 14970 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+127.0.0.1 - - [29/Dec/2026:19:27:40 +0000] "OPTIONS * HTTP/1.0" 200 110 "-" "Apache/2.4.72 (Debian) (internal dummy connection)"
+287	/var/www/html
+=== aka
+Unable to find image 'akaunting/akaunting:3.3.3' locally
+3.3.3: Pulling from akaunting/akaunting
+63c4ad33bcd3: Pulling fs layer
+37fb86c2a767: Pulling fs layer
+e1af7931d349: Pulling fs layer
+158904e0d3fc: Pulling fs layer
+d358ffc0447f: Pulling fs layer
+55717ea62d05: Pulling fs layer
+8d78208d397c: Pulling fs layer
+1f4340b3e423: Pulling fs layer
+9dcff67cec52: Pulling fs layer
+c2df53f4c168: Pulling fs layer
+9305e45d6aa7: Pulling fs layer
+7eee9dfd24a7: Pulling fs layer
+63d9600416fc: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+76f6862a7165: Pulling fs layer
+6edd1405aec4: Pulling fs layer
+c59ddaf7351f: Pulling fs layer
+f51748d48a28: Pulling fs layer
+5f7765a2ccd9: Pulling fs layer
+a147b36bc291: Pulling fs layer
+056a652ef66c: Pulling fs layer
+4f4fb700ef54: Already exists
+63c4ad33bcd3: Download complete
+c2df53f4c168: Download complete
+c59ddaf7351f: Download complete
+f51748d48a28: Download complete
+5f7765a2ccd9: Download complete
+8d78208d397c: Download complete
+63d9600416fc: Download complete
+76f6862a7165: Download complete
+056a652ef66c: Download complete
+d358ffc0447f: Download complete
+e1af7931d349: Download complete
+1f4340b3e423: Download complete
+a147b36bc291: Download complete
+44136fa355b3: Already exists
+9305e45d6aa7: Download complete
+7eee9dfd24a7: Download complete
+158904e0d3fc: Download complete
+37fb86c2a767: Download complete
+ce8fd94f70ba: Download complete
+9dcff67cec52: Download complete
+6edd1405aec4: Download complete
+55717ea62d05: Download complete
+e1af7931d349: Pull complete
+37fb86c2a767: Pull complete
+63c4ad33bcd3: Pull complete
+c2df53f4c168: Pull complete
+1f4340b3e423: Pull complete
+7eee9dfd24a7: Pull complete
+55717ea62d05: Pull complete
+f51748d48a28: Pull complete
+9305e45d6aa7: Pull complete
+c59ddaf7351f: Pull complete
+76f6862a7165: Pull complete
+056a652ef66c: Pull complete
+158904e0d3fc: Pull complete
+4f4fb700ef54: Pull complete
+63d9600416fc: Pull complete
+6edd1405aec4: Pull complete
+5f7765a2ccd9: Pull complete
+a147b36bc291: Pull complete
+8d78208d397c: Pull complete
+d358ffc0447f: Pull complete
+9dcff67cec52: Pull complete
+Digest: sha256:f1bb9d9b1b231ec7e0908bf204df868abb32e71fc265569efa031266d2e5d1ea
+Status: Downloaded newer image for akaunting/akaunting:3.3.3
+77ab279ed710ad174487fb3fdf196aeee12a723009229cbac618bd102e5306a9
+PHP 8.2.35 (cli) (built: Nov  5 2026 07:29:05) (NTS)
+Laravel Framework 10.50.5
+  install                               Allows to install Akaunting directly through CLI
+  company:seed                          Run one or all seeds for a specific company
+  db:seed                               Seed the database with records
+ install
+  install:refresh                       Allows to refresh Akaunting installation directly through CLI
+  laratrust:seeder                      Creates the seeder following the Laratrust specifications.
+  make:seeder                           Create a new seeder class
+  migrate:install                       Create the migration repository
+  module:install                        Install the specified module.
+  module:make-seed                      Generate new seeder for the specified module.
+  module:seed                           Run database seeder from the specified module or from all modules.
+  module:uninstall                      Uninstall the specified module.
+ sample-data
+  sample-data:seed                      Seed for sample data
+  user:seed                             Seed for specific user
+Creating sample data...
+ 0/7 [░░░░░░░░░░░░░░░░░░░░░░░░░░░░]   0% < 1 sec
+In DatabaseServiceProvider.php line 93:
+                                   
+  Class "Faker\Factory" not found  
+                                   
+
+--------------
+select version from ak_modules limit 3
+--------------
+
+ERROR 1054 (42S22) at line 1: Unknown column 'version' in 'SELECT'
+id	locale
+1	ar-SA
+key	value
+default.locale	ar-SA
+default.account	1
+default.income_category	2
+default.expense_category	4
+default.item_category	5
+count(*)
+0
+aka-login {"dir": "rtl", "html": "rtl", "lang": "ar-SA", "title": "تسجيل الدخول", "ar": 33, "en": 2, "english": ["Akaunting"]}
+http://localhost:8082/1/wizard
+aka-home {"dir": "rtl", "html": "rtl", "lang": "ar-SA", "title": "معالج - شركة النيل", "ar": 16, "en": 32, "english": ["API", "Click", "Drop", "Once", "Please", "Text", "and", "calendar", "cannot", "carefully", "changed", "choose", "company", "country", "files", "for", "get", "here", "key", "later", "save", "select", "this", "today", "upload", "warning", "you", "your"]}
+aka-dash {"dir": "rtl", "html": "rtl", "lang": "ar-SA", "title": "معالج - شركة النيل", "ar": 16, "en": 32, "english": ["API", "Click", "Drop", "Once", "Please", "Text", "and", "calendar", "cannot", "carefully", "changed", "choose", "company", "country", "files", "for", "get", "here", "key", "later", "save", "select", "this", "today", "upload", "warning", "you", "your"]}
+aka-invoices {"dir": "rtl", "html": "rtl", "lang": "ar-SA", "title": "معالج - شركة النيل", "ar": 16, "en": 32, "english": ["API", "Click", "Drop", "Once", "Please", "Text", "and", "calendar", "cannot", "carefully", "changed", "choose", "company", "country", "files", "for", "get", "here", "key", "later", "save", "select", "this", "today", "upload", "warning", "you", "your"]}
+aka-new {"dir": "rtl", "html": "rtl", "lang": "ar-SA", "title": "معالج - شركة النيل", "ar": 16, "en": 32, "english": ["API", "Click", "Drop", "Once", "Please", "Text", "and", "calendar", "cannot", "carefully", "changed", "choose", "company", "country", "files", "for", "get", "here", "key", "later", "save", "select", "this", "today", "upload", "warning", "you", "your"]}
+aka-items {"dir": "rtl", "html": "rtl", "lang": "ar-SA", "title": "معالج - شركة النيل", "ar": 16, "en": 32, "english": ["API", "Click", "Drop", "Once", "Please", "Text", "and", "calendar", "cannot", "carefully", "changed", "choose", "company", "country", "files", "for", "get", "here", "key", "later", "save", "select", "this", "today", "upload", "warning", "you", "your"]}
+aka-reports {"dir": "rtl", "html": "rtl", "lang": "ar-SA", "title": "معالج - شركة النيل", "ar": 16, "en": 32, "english": ["API", "Click", "Drop", "Once", "Please", "Text", "and", "calendar", "cannot", "carefully", "changed", "choose", "company", "country", "files", "for", "get", "here", "key", "later", "save", "select", "this", "today", "upload", "warning", "you", "your"]}
+aka-invoices {"dir": "rtl", "html": "rtl", "lang": "ar-SA", "title": "معالج - شركة النيل", "ar": 16, "en": 32, "english": ["API", "Click", "Drop", "Once", "Please", "Text", "and", "calendar", "cannot", "carefully", "changed", "choose", "company", "country", "files", "for", "get", "here", "key", "later", "save", "select", "this", "today", "upload", "warning", "you", "your"]}
+[]
+I/O Error: Couldn't open file 'out/aka.pdf': No such file or directory.
+I/O Error: Couldn't open file 'out/aka.pdf': No such file or directory.
+172.18.0.1 - - [29/Dec/2026:19:28:05 +0000] "GET /1 HTTP/1.1" 302 1847 "http://localhost:8082/auth/login" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:05 +0000] "GET /1/wizard HTTP/1.1" 200 42376 "http://localhost:8082/auth/login" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:07 +0000] "GET /public/akaunting-js/popper.js HTTP/1.1" 200 7563 "http://localhost:8082/1/wizard" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:07 +0000] "GET /public/akaunting-js/generalAction.js HTTP/1.1" 200 4213 "http://localhost:8082/1/wizard" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:07 +0000] "GET /public/vendor/js-cookie/js.cookie.js HTTP/1.1" 200 1888 "http://localhost:8082/1/wizard" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:07 +0000] "GET /public/css/element.css?v=3.3.3 HTTP/1.1" 200 39656 "http://localhost:8082/1/wizard" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:07 +0000] "GET /vendor/livewire/livewire/dist/livewire.min.js?id=d73b2798 HTTP/1.1" 200 57382 "http://localhost:8082/1/wizard" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:07 +0000] "GET /public/img/dashboard.png HTTP/1.1" 200 259117 "http://localhost:8082/1/wizard" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:07 +0000] "GET /public/js/wizard/wizard.min.js?v=3.3.3 HTTP/1.1" 200 1164093 "http://localhost:8082/1/wizard" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:07 +0000] "GET /public/css/fonts/material-icons/Regular/MaterialIcons-Regular.woff2 HTTP/1.1" 200 118322 "http://localhost:8082/public/css/fonts/material-icons/style.css?v=3.3.3" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:07 +0000] "GET /public/css/fonts/element-icons.woff HTTP/1.1" 200 28487 "http://localhost:8082/public/css/element.css?v=3.3.3" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:09 +0000] "GET /serviceworker.js HTTP/1.1" 200 809 "http://localhost:8082/serviceworker.js" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:14 +0000] "GET /1 HTTP/1.1" 302 1848 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:14 +0000] "GET /1/wizard HTTP/1.1" 200 42376 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+127.0.0.1 - - [29/Dec/2026:19:28:14 +0000] "OPTIONS * HTTP/1.0" 200 126 "-" "Apache/2.4.72 (Debian) PHP/8.2.35 (internal dummy connection)"
+172.18.0.1 - - [29/Dec/2026:19:28:15 +0000] "GET /1/sales/invoices HTTP/1.1" 302 1847 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:15 +0000] "GET /1/wizard HTTP/1.1" 200 42376 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:16 +0000] "GET /1/sales/invoices/create HTTP/1.1" 302 1847 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:16 +0000] "GET /1/wizard HTTP/1.1" 200 42376 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:17 +0000] "GET /1/common/items HTTP/1.1" 302 1847 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:17 +0000] "GET /1/wizard HTTP/1.1" 200 42376 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:17 +0000] "GET /1/common/reports HTTP/1.1" 302 1847 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:17 +0000] "GET /1/wizard HTTP/1.1" 200 42376 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:18 +0000] "GET /1/sales/invoices HTTP/1.1" 302 1847 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:18 +0000] "GET /1/wizard HTTP/1.1" 200 42376 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+350	/var/www/html
+=== ospos
+Unable to find image 'jekkos/opensourcepos:master' locally
+master: Pulling from jekkos/opensourcepos
+e456639255e1: Pulling fs layer
+0a6029673b83: Pulling fs layer
+7257af1b19f5: Pulling fs layer
+95e67d9a68c4: Pulling fs layer
+6c41ec5d25cb: Pulling fs layer
+3c1efb9d82ee: Pulling fs layer
+6213b0ac87f4: Pulling fs layer
+82db5416ec0e: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+b456e1bfbbce: Pulling fs layer
+2a35109aef30: Pulling fs layer
+afe5d795af26: Pulling fs layer
+ae5692f8e25e: Pulling fs layer
+76bde212cd43: Pulling fs layer
+ccf1a00442ff: Pulling fs layer
+a933afdffce5: Pulling fs layer
+cc506e0f0fa1: Pulling fs layer
+18aa763a39c2: Pulling fs layer
+35fce62a25be: Pulling fs layer
+205e5419b75e: Pulling fs layer
+a7a0ad2fc3ca: Pulling fs layer
+44136fa355b3: Already exists
+4f4fb700ef54: Already exists
+6213b0ac87f4: Download complete
+ae5692f8e25e: Download complete
+91fa1de74b4f: Download complete
+afe5d795af26: Download complete
+76bde212cd43: Download complete
+e456639255e1: Download complete
+7257af1b19f5: Download complete
+b456e1bfbbce: Download complete
+35fce62a25be: Download complete
+6c41ec5d25cb: Download complete
+0a6029673b83: Download complete
+3c1efb9d82ee: Download complete
+205e5419b75e: Download complete
+95e67d9a68c4: Download complete
+ccf1a00442ff: Download complete
+cc506e0f0fa1: Download complete
+18aa763a39c2: Download complete
+82db5416ec0e: Download complete
+a933afdffce5: Download complete
+a7a0ad2fc3ca: Download complete
+3c1efb9d82ee: Pull complete
+95e67d9a68c4: Pull complete
+2a35109aef30: Download complete
+b456e1bfbbce: Pull complete
+82db5416ec0e: Pull complete
+afe5d795af26: Pull complete
+76bde212cd43: Pull complete
+e456639255e1: Pull complete
+35fce62a25be: Pull complete
+cc506e0f0fa1: Pull complete
+0a6029673b83: Pull complete
+205e5419b75e: Pull complete
+4f4fb700ef54: Pull complete
+6213b0ac87f4: Pull complete
+7257af1b19f5: Pull complete
+6c41ec5d25cb: Pull complete
+ae5692f8e25e: Pull complete
+ccf1a00442ff: Pull complete
+2a35109aef30: Pull complete
+18aa763a39c2: Pull complete
+a7a0ad2fc3ca: Pull complete
+a933afdffce5: Pull complete
+Digest: sha256:d314b54008e04713e4dc81b91ccf2da89e5532135656d1e4a8963b0bda876d8b
+Status: Downloaded newer image for jekkos/opensourcepos:master
+4e9f92dd36499e86a48a014494b6aacefff0c8783fc9112138bef230b01d80e8
+PHP 8.2.37 (cli) (built: Dec 19 2026 02:29:53) (NTS)
+0
+--------------
+select * from ospos_app_config where `key` in ('language','language_code','version','company','currency_symbol','timezone','number_locale')
+--------------
+
+ERROR 1146 (42S02) at line 1: Table 'ospos.ospos_app_config' doesn't exist
+--------------
+update ospos_app_config set value='ar-EG' where `key`='language_code'
+--------------
+
+ERROR 1146 (42S02) at line 1: Table 'ospos.ospos_app_config' doesn't exist
+ospos-login {"dir": "ltr", "html": "", "lang": "en", "title": "Home | OSPOS | Login", "ar": 0, "en": 29, "english": ["Database", "Error", "Initialization", "Initialize", "Initializing", "Open", "Password", "Point", "Required", "Running", "Sale", "Source", "The", "Username", "You", "been", "can", "database", "has", "initialized", "log", "migrations", "not", "now", "successfully"]}
+http://localhost:8083/login
+Traceback (most recent call last):
+  File "/home/runner/work/arabybot-python/arabybot-python/shots.py", line 29, in <module>
+    go(B+'/login','ospos-login'); p.fill('input[name=username]','admin'); p.fill('input[name=password]','pointofsale'); p.click('button[name=login-button], button[type=submit], input[type=submit]'); p.wait_for_load_state('networkidle'); print(p.url); info(p,'ospos-home')
+                                                                                                                                                                                                                                                           ~~~~^^^^^^^^^^^^^^^^
+  File "/home/runner/work/arabybot-python/arabybot-python/shots.py", line 5, in info
+    d=p.evaluate("""()=>({dir:getComputedStyle(document.body).direction,html:document.documentElement.dir,lang:document.documentElement.lang,title:document.title,t:document.body.innerText})""")
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/sync_api/_generated.py", line 17106, in evaluate
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.evaluate(expression=expression, arg=mapping.to_impl(arg))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/_sync_base.py", line 125, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/page.py", line 895, in evaluate
+    return await self._main_frame.evaluate(expression=expression, arg=arg)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/frame.py", line 380, in evaluate
+    result = await self._channel.evaluateExpression(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 410, in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 394, in finish
+    raise e from None
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 353, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.Error: Page.evaluate: Execution context was destroyed, most likely because of a navigation
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.5. Set the 'ServerName' directive globally to suppress this message
+AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 172.18.0.5. Set the 'ServerName' directive globally to suppress this message
+[Tue Dec 29 19:28:27.696905 2026] [mpm_prefork:notice] [pid 1:tid 1] AH00163: Apache/2.4.72 (Debian) configured -- resuming normal operations
+[Tue Dec 29 19:28:27.696927 2026] [core:notice] [pid 1:tid 1] AH00094: Command line: 'apache2 -D FOREGROUND'
+172.18.0.1 - - [29/Dec/2026:19:28:30 +0000] "GET /login HTTP/1.1" 200 13836 "-" "curl/8.18.0"
+172.18.0.1 - - [29/Dec/2026:19:28:31 +0000] "GET /login HTTP/1.1" 200 3845 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+172.18.0.1 - - [29/Dec/2026:19:28:32 +0000] "GET /login HTTP/1.1" 200 3846 "-" "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36"
+=== ospos-en
+ospos-login {"dir": "ltr", "html": "", "lang": "en", "title": "Home | OSPOS | Login", "ar": 0, "en": 29, "english": ["Database", "Error", "Initialization", "Initialize", "Initializing", "Open", "Password", "Point", "Required", "Running", "Sale", "Source", "The", "Username", "You", "been", "can", "database", "has", "initialized", "log", "migrations", "not", "now", "successfully"]}
+http://localhost:8083/login
+Traceback (most recent call last):
+  File "/home/runner/work/arabybot-python/arabybot-python/shots.py", line 29, in <module>
+    go(B+'/login','ospos-login'); p.fill('input[name=username]','admin'); p.fill('input[name=password]','pointofsale'); p.click('button[name=login-button], button[type=submit], input[type=submit]'); p.wait_for_load_state('networkidle'); print(p.url); info(p,'ospos-home')
+                                                                                                                                                                                                                                                           ~~~~^^^^^^^^^^^^^^^^
+  File "/home/runner/work/arabybot-python/arabybot-python/shots.py", line 5, in info
+    d=p.evaluate("""()=>({dir:getComputedStyle(document.body).direction,html:document.documentElement.dir,lang:document.documentElement.lang,title:document.title,t:document.body.innerText})""")
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/sync_api/_generated.py", line 17106, in evaluate
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.evaluate(expression=expression, arg=mapping.to_impl(arg))
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/_sync_base.py", line 125, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/page.py", line 895, in evaluate
+    return await self._main_frame.evaluate(expression=expression, arg=arg)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/frame.py", line 380, in evaluate
+    result = await self._channel.evaluateExpression(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+    )
+    ^
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 410, in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 394, in finish
+    raise e from None
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/channel_owner.py", line 353, in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/.local/lib/python3.14/site-packages/playwright/_impl/utils/zones.py", line 58, in run_async
+    return await func()
+           ^^^^^^^^^^^^
+playwright._impl._errors.Error: Page.evaluate: Execution context was destroyed, most likely because of a navigation
