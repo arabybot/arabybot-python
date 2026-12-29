@@ -1,0 +1,66 @@
+arabybot-python@1.0.0 /home/runner/work/arabybot-python/arabybot-python
+├── datocms-plugin-sdk@3.1.0
+├── esbuild@0.28.2
+├── fix-arabic-text@1.1.0
+├── penpal@4.1.1
+└── playwright@1.66.1
+
+# pass 14
+# fail 0
+
+  dist/main.js   115.7kb
+  dist/main.css    1.6kb
+
+⚡ Done in 17ms
+# pass 6
+# fail 0
+
+  dist/main.js   30.3kb
+  dist/main.css   1.4kb
+
+⚡ Done in 11ms
+
+⚡ Done in 4ms
+NotoSans-Regular.ttf: "Noto Sans" "Regular"
+ok chromium a number and a message become a link
+ok chromium a slow form does not undo what is typed
+ok chromium a wrong number is said
+ok chromium a saved link is read, a revert is shown, a locale has its own value
+ok chromium the field for a picture
+ok chromium disabled, dark, narrow, in German
+ok chromium an older host without colours
+ok chromium settings
+  log [["alert","The phone number in “Chat” is not complete. Complete it or empty the field, then save."],["scrollToField","chat",null],["alert","The phone number in “Chat” is not complete. Complete it or empty the field, then save."],["scrollToField","chat",null]]
+ok chromium saving
+ok chromium damaged text is found and repaired
+ok chromium a new damaged text is found while the record is open
+ok chromium the panel is announced
+ok firefox a number and a message become a link
+ok firefox a slow form does not undo what is typed
+ok firefox a wrong number is said
+ok firefox a saved link is read, a revert is shown, a locale has its own value
+ok firefox the field for a picture
+ok firefox disabled, dark, narrow, in German
+ok firefox an older host without colours
+ok firefox settings
+  log [["alert","The phone number in “Chat” is not complete. Complete it or empty the field, then save."],["scrollToField","chat",null],["alert","The phone number in “Chat” is not complete. Complete it or empty the field, then save."],["scrollToField","chat",null]]
+ok firefox saving
+ok firefox damaged text is found and repaired
+ok firefox a new damaged text is found while the record is open
+ok firefox the panel is announced
+ALL OK
+b/dist:
+total 132
+drwxr-xr-x 2 runner runner   4096 Dec 29 08:33 .
+drwxr-xr-x 5 runner runner   4096 Dec 29 08:33 ..
+-rw-r--r-- 1 runner runner    293 Dec 29 08:33 index.html
+-rw-r--r-- 1 runner runner   1674 Dec 29 08:33 main.css
+-rw-r--r-- 1 runner runner 118461 Dec 29 08:33 main.js
+
+h/dist:
+total 48
+drwxr-xr-x 2 runner runner  4096 Dec 29 08:33 .
+drwxr-xr-x 5 runner runner  4096 Dec 29 08:33 ..
+-rw-r--r-- 1 runner runner   299 Dec 29 08:33 index.html
+-rw-r--r-- 1 runner runner  1483 Dec 29 08:33 main.css
+-rw-r--r-- 1 runner runner 30979 Dec 29 08:33 main.js
