@@ -2,7 +2,7 @@ import { createHmac } from 'node:crypto'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 
 const env = (name: string) => Deno.env.get(name)!
-const admin = createClient(env('SUPABASE_URL'), env('SUPABASE_SERVICE_ROLE_KEY'))
+const admin = createClient(env('SUPABASE_URL'), JSON.parse(env('SUPABASE_SECRET_KEYS')).default)
 const headers = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
