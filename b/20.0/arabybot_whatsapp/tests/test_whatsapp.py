@@ -402,7 +402,10 @@ class TestWhatsApp(ArabyBotCase, AccountTestInvoicingCommon):
 
     def test_rights(self):
         move = self._invoice()
-        plain = self.env['res.users'].create({'name': 'Plain', 'login': 'arabybot_plain', 'email': 'plain@example.com', 'company_id': self.company.id, 'company_ids': [(6, 0, self.company.ids)]})
+        groups = 'group_ids' if 'group_ids' in self.env['res.users']._fields else 'groups_id'
+        plain = self.env['res.users'].create({
+            'name': 'Plain', 'login': 'arabybot_plain', 'email': 'plain@example.com', 'company_id': self.company.id,
+            'company_ids': [(6, 0, self.company.ids)], groups: [(6, 0, self.env.ref('base.group_user').ids)]})
         with self.assertRaises(AccessError):
             self.company.with_user(plain).read(['arabybot_key'])
         with self.assertRaises(AccessError):
