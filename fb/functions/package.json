@@ -1,0 +1,1 @@
+{"name":"functions","type":"module","main":"index.js","engines":{"node":"22"},"dependencies":{"firebase-admin":"*","firebase-functions":"*"}}

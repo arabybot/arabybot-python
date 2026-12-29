@@ -1,0 +1,50 @@
+name: One-time codes
+on:
+  push:
+    branches: [infra-otp]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with: {node-version: 24}
+      - run: |
+          set +e; O=$GITHUB_WORKSPACE/../out; mkdir -p $O; O=$(realpath $O); S=$O/sum.txt; : > $S; R=$GITHUB_WORKSPACE
+          (node $R/api.mjs > $O/api.log 2>&1 &) ; sleep 1
+          { echo "=== better-auth"; mkdir -p ~/ba; cp $R/ba/*.ts ~/ba; cd ~/ba; sed -i 's#https://app.arabybot.com#http://127.0.0.1:9999#' whatsapp.ts; npm init -y >/dev/null; npm pkg set type=module >/dev/null
+            npm i better-auth better-sqlite3 tsx typescript @types/node @types/better-sqlite3 2>&1 | tail -3; npm ls better-auth | tail -2
+            ARABYBOT_OTP_PUBLIC_KEY=ab_otp_test ARABYBOT_OTP_SECRET=sk_otp_test BETTER_AUTH_SECRET=0123456789abcdef0123456789abcdef BETTER_AUTH_URL=http://localhost:3000 timeout 100 npx tsx test.ts 2>&1 | tail -40
+            npx tsc --noEmit --strict --skipLibCheck --module esnext --moduleResolution bundler --target es2022 --types node auth.ts whatsapp.ts 2>&1 | tail -12; echo "types ${PIPESTATUS[0]}"; } >> $S 2>&1
+          { echo; echo "=== laravel"; cd ~; php -v | head -1; composer create-project laravel/laravel lv --no-interaction -q 2>&1 | tail -5; cd lv; composer require arabybot/laravel-whatsapp --no-interaction 2>&1 | tail -4; php artisan --version
+            php artisan vendor:publish --tag=arabybot-config 2>&1 | tail -2
+            cp $R/lv/app/Http/Controllers/*.php app/Http/Controllers/; cp -r $R/lv/resources/views/whatsapp resources/views/; cat $R/lv/routes.php >> routes/web.php; cp $R/lv/migration.php database/migrations/2030_01_01_000000_add_phone_to_users_table.php; cp $R/lv/WhatsAppLoginTest.php tests/Feature/
+            grep -n "illable" -A3 app/Models/User.php; sed -i "s/'name', 'email'/'name', 'phone', 'email'/; s/\['name', 'email', 'password'\]/['name', 'phone', 'email', 'password']/" app/Models/User.php; grep -n "illable" -A3 app/Models/User.php
+            php artisan test --filter WhatsAppLogin 2>&1 | tail -60; } >> $S 2>&1
+          { echo; echo "=== firebase"; mkdir -p ~/fb; cp -r $R/fb/. ~/fb; cd ~/fb; sed -i 's#https://app.arabybot.com#http://127.0.0.1:9999#' functions/index.js; (cd functions; npm i 2>&1 | tail -2; npm ls | tail -4); npm init -y > /dev/null; npm i firebase firebase-tools 2>&1 | tail -2; npm ls firebase firebase-tools | tail -3
+            printf 'ARABYBOT_OTP_PUBLIC_KEY=ab_otp_test\nARABYBOT_OTP_SECRET=sk_otp_test\n' > functions/.secret.local
+            java -version 2>&1 | head -1; timeout 300 npx firebase emulators:exec --project demo-otp "node test.mjs" 2>&1 | tail -70; } >> $S 2>&1
+          { echo; echo "=== supabase"; mkdir -p ~/sb; cd ~/sb; npm init -y >/dev/null; npm i supabase @supabase/supabase-js 2>&1 | tail -2; npx supabase --version; npx supabase init --force 2>&1 | tail -2; mkdir -p supabase/functions supabase/migrations; cp -r $R/sb/functions/* supabase/functions/; cp $R/sb/table.sql supabase/migrations/20300101000000_codes.sql; cp $R/sb/test.mjs .
+            sed -i 's#https://app.arabybot.com#http://host.docker.internal:9999#' supabase/functions/*/index.ts
+            SEC="v1,whsec_$(head -c 32 /dev/urandom | base64 -w0)"; printf "ARABYBOT_OTP_PUBLIC_KEY=ab_otp_test\nARABYBOT_OTP_SECRET=sk_otp_test\nARABYBOT_SEND_KEY=abk_test\nSEND_SMS_HOOK_SECRET=$SEC\n" > supabase/functions/.env; export SEND_SMS_HOOK_SECRETS="$SEC"
+            python3 - <<'P'
+          import re
+          p='supabase/config.toml'; s=open(p).read()
+          i=s.index('[auth.sms]'); j=s.index('\n[',i+5); b=s[i:j]; b=b.replace('enable_signup = false','enable_signup = true'); s=s[:i]+b+s[j:]
+          s=re.sub(r'\n# ?\[auth\.hook\.send_sms\][\s\S]*?(?=\n\n|\n\[)','',s)
+          s+='\n[auth.hook.send_sms]\nenabled = true\nuri = "http://host.docker.internal:54321/functions/v1/send-code"\nsecrets = "env(SEND_SMS_HOOK_SECRETS)"\n\n[functions.send-code]\nverify_jwt = false\n'
+          open(p,'w').write(s)
+          P
+            npx supabase start -x studio,imgproxy,logflare,vector,realtime,storage-api,postgres-meta,supavisor 2>&1 | grep -viE "key|secret|jwt" | tail -25
+            eval "$(npx supabase status -o env 2>/dev/null | grep -E '^(API_URL|ANON_KEY)=')"; export API_URL ANON_KEY; echo "api $API_URL"
+            sleep 4; timeout 120 node test.mjs 2>&1 | tail -50; docker logs $(docker ps --format '{{.Names}}' | grep edge) 2>&1 | grep -viE "key|secret" | tail -25; docker logs $(docker ps --format '{{.Names}}' | grep auth) 2>&1 | grep -iE '"error"|level":"error' | cut -c1-300 | tail -6; } >> $S 2>&1
+          true
+      - name: Report
+        if: always()
+        run: |
+          cd ../out && echo "$GITHUB_SHA" > sha; git init -q -b infra-otp-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-otp-report
