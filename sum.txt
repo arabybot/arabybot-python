@@ -1,0 +1,112 @@
+['4.3.0', '4.3.1', '4.4.0', '4.4.1', '4.5.0', '4.5.1', '4.5.2', '4.6.0', '4.6.1', '4.7.0', '4.7.1', '4.8.0', '4.9.0', '4.9.1']
+== old arabybot 1.0.0,Django 4.2.30,pretix 2025.7.3,
+          ********************************************************************************
+  
+  !!
+    with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+35 passed, 511 warnings in 94.38s (0:01:34)
+== new arabybot 1.0.0,Django 5.2.20,pretix 2026.10.2,
+          ********************************************************************************
+  
+  !!
+    with strategy, WheelFile(wheel_path, "w") as wheel_obj:
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+35 passed, 9 warnings in 107.41s (0:01:47)
+#### /home/runner/work/arabybot-python/arabybot-python/../out/test-new.txt
+#### /home/runner/work/arabybot-python/arabybot-python/../out/test-old.txt
+Downloading black (1.9MiB)
+ Downloaded black
+Installed 7 packages in 3ms
+Downloading isort (1.6MiB)
+ Downloaded isort
+Installed 2 packages in 2ms
+Installed 4 packages in 3ms
+All done! ✨ 🍰 ✨
+15 files would be left unchanged.
+!!
+Successfully built pretix_arabybot-1.0.0.tar.gz and pretix_arabybot-1.0.0-py3-none-any.whl
+Checking dist/pretix_arabybot-1.0.0-py3-none-any.whl: [32mPASSED[0m
+Checking dist/pretix_arabybot-1.0.0.tar.gz: [32mPASSED[0m
+ Archive:
+Name Length
+---- ---------
+pretix_arabybot/__init__.py 22
+pretix_arabybot/apps.py 1121
+pretix_arabybot/forms.py 6359
+pretix_arabybot/messages.py 2914
+pretix_arabybot/models.py 861
+pretix_arabybot/reminders.py 2229
+pretix_arabybot/signals.py 3124
+pretix_arabybot/tasks.py 3048
+pretix_arabybot/urls.py 227
+pretix_arabybot/views.py 1819
+pretix_arabybot/locale/ar/LC_MESSAGES/django.po 5644
+pretix_arabybot/locale/de/LC_MESSAGES/django.po 5054
+pretix_arabybot/migrations/0001_initial.py 1182
+pretix_arabybot/migrations/__init__.py 0
+pretix_arabybot/static/pretix_arabybot/icon.png 25206
+pretix_arabybot/templates/pretix_arabybot/settings.html 2346
+pretix_arabybot-1.0.0.dist-info/licenses/LICENSE 1065
+pretix_arabybot-1.0.0.dist-info/METADATA 4293
+pretix_arabybot-1.0.0.dist-info/WHEEL 91
+pretix_arabybot-1.0.0.dist-info/entry_points.txt 135
+pretix_arabybot-1.0.0.dist-info/top_level.txt 16
+pretix_arabybot-1.0.0.dist-info/RECORD 1972
+ ---------
+ 68728
+  Applying ticketoutputpdf.0010_sales_channels_migrate_data... OK
+  Applying ticketoutputpdf.0011_sales_channels_remove_old_fields... OK
+  Applying ticketoutputpdf.0012_alter_ticketlayout_layout... OK
+FAIL login about:blank Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8345/control/login
+Call log:
+  - navigating to "http://localhost:8345/control/login", waiting until "load"
+
+FAIL settings chrome-error://chromewebdata/ Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8345/control/event/hall/winter/settings/arabybot/
+Call log:
+  - navigating to "http://localhost:8345/control/event/hall/winter/settings/arabybot/", waiting until "load"
+
+FAIL save chrome-error://chromewebdata/ Page.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("button.btn-save")
+
+FAIL wrong chrome-error://chromewebdata/ Page.fill: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator("input[name=pretix_arabybot_confirmation_template]")
+
+FAIL buy chrome-error://chromewebdata/ Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8345/hall/winter/
+Call log:
+  - navigating to "http://localhost:8345/hall/winter/", waiting until "load"
+
+FAIL history chrome-error://chromewebdata/ Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8345/control/event/hall/winter/orders/
+Call log:
+  - navigating to "http://localhost:8345/control/event/hall/winter/orders/", waiting until "load"
+
+FAIL cart2 chrome-error://chromewebdata/ Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8345/hall/winter/
+Call log:
+  - navigating to "http://localhost:8345/hall/winter/", waiting until "load"
+
+FAIL ar chrome-error://chromewebdata/ Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8345/control/settings/?x
+Call log:
+  - navigating to "http://localhost:8345/control/settings/?x", waiting until "load"
+
+FAIL de chrome-error://chromewebdata/ Page.goto: net::ERR_CONNECTION_REFUSED at http://localhost:8345/control/settings/?x
+Call log:
+  - navigating to "http://localhost:8345/control/settings/?x", waiting until "load"
+
+Traceback (most recent call last):
+  File "/home/runner/work/arabybot-python/arabybot-python/shot/serve.py", line 27, in <module>
+    t = Team.objects.create(organizer=o, name='A', all_events=True, can_create_events=True) if hasattr(Team, 'can_create_events') else Team.objects.create(organizer=o, name='A', all_events=True)
+        ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/db/models/manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/tmp/v-new/lib/python3.13/site-packages/django/db/models/query.py", line 663, in create
+    obj = self.model(**kwargs)
+  File "/tmp/v-new/lib/python3.13/site-packages/django/db/models/base.py", line 569, in __init__
+    raise TypeError(
+    ...<2 lines>...
+    )
+TypeError: Team() got unexpected keyword arguments: 'can_create_events'

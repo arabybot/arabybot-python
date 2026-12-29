@@ -1,0 +1,65 @@
+bringing up nodes...
+bringing up nodes...
+
+...................................                                      [100%]
+=============================== warnings summary ===============================
+../v-old/lib/python3.11/site-packages/webauthn/helpers/verify_signature.py:3
+../v-old/lib/python3.11/site-packages/webauthn/helpers/verify_signature.py:3
+../v-old/lib/python3.11/site-packages/webauthn/helpers/verify_signature.py:3
+  /tmp/v-old/lib/python3.11/site-packages/webauthn/helpers/verify_signature.py:3: CryptographyDeprecationWarning: DSA is deprecated and support will be removed in a future release. Use a more modern signature algorithm.
+    from cryptography.hazmat.primitives.asymmetric.dsa import DSAPublicKey
+
+../v-old/lib/python3.11/site-packages/vat_moss/exchange_rates.py:5
+../v-old/lib/python3.11/site-packages/vat_moss/exchange_rates.py:5
+../v-old/lib/python3.11/site-packages/vat_moss/exchange_rates.py:5
+  /tmp/v-old/lib/python3.11/site-packages/vat_moss/exchange_rates.py:5: DeprecationWarning: 'cgi' is deprecated and slated for removal in Python 3.13
+    import cgi
+
+../v-old/lib/python3.11/site-packages/pretix/plugins/banktransfer/signals.py:76
+../v-old/lib/python3.11/site-packages/pretix/plugins/banktransfer/signals.py:76
+../v-old/lib/python3.11/site-packages/pretix/plugins/banktransfer/signals.py:76
+  /tmp/v-old/lib/python3.11/site-packages/pretix/plugins/banktransfer/signals.py:76: DeprecationWarning: This signal will soon be only available for plugins that declare to be organizer-level
+    @receiver(nav_organizer, dispatch_uid="payment_banktransfer_organav")
+
+../v-old/lib/python3.11/site-packages/pretix/plugins/stripe/signals.py:173
+../v-old/lib/python3.11/site-packages/pretix/plugins/stripe/signals.py:173
+../v-old/lib/python3.11/site-packages/pretix/plugins/stripe/signals.py:173
+  /tmp/v-old/lib/python3.11/site-packages/pretix/plugins/stripe/signals.py:173: DeprecationWarning: This signal will soon be only available for plugins that declare to be organizer-level
+    @receiver(nav_organizer, dispatch_uid="stripe_nav_organizer")
+
+../v-old/lib/python3.11/site-packages/pretix/plugins/ticketoutputpdf/signals.py:58
+../v-old/lib/python3.11/site-packages/pretix/plugins/ticketoutputpdf/signals.py:58
+../v-old/lib/python3.11/site-packages/pretix/plugins/ticketoutputpdf/signals.py:58
+  /tmp/v-old/lib/python3.11/site-packages/pretix/plugins/ticketoutputpdf/signals.py:58: DeprecationWarning: This signal will soon be only available for plugins that declare to be organizer-level
+    @receiver(register_multievent_data_exporters, dispatch_uid="dataexport_multievent_pdf")
+
+tests/test_messages.py: 82 warnings
+  /tmp/v-old/lib/python3.11/site-packages/django/db/models/options.py:210: RemovedInDjango51Warning: 'index_together' is deprecated. Use 'Meta.indexes' in 'pretixbase.LogEntry' instead.
+    warnings.warn(
+
+tests/test_messages.py: 120 warnings
+  /tmp/v-old/lib/python3.11/site-packages/django/db/models/options.py:210: RemovedInDjango51Warning: 'index_together' is deprecated. Use 'Meta.indexes' in 'pretixbase.Order' instead.
+    warnings.warn(
+
+tests/test_messages.py: 110 warnings
+  /tmp/v-old/lib/python3.11/site-packages/django/db/models/options.py:210: RemovedInDjango51Warning: 'index_together' is deprecated. Use 'Meta.indexes' in 'pretixbase.Transaction' instead.
+    warnings.warn(
+
+tests/test_messages.py::test_nothing_without_consent_and_a_number[changes3]
+tests/test_messages.py::test_the_buyer_gets_the_tickets_once
+  /tmp/v-old/lib/python3.11/site-packages/django/db/models/options.py:210: RemovedInDjango51Warning: 'index_together' is deprecated. Use 'Meta.indexes' in 'pretixbase.NewOrder' instead.
+    warnings.warn(
+
+tests/test_messages.py::test_nothing_without_consent_and_a_number[changes3]
+tests/test_messages.py::test_nothing_without_consent_and_a_number[changes3]
+tests/test_messages.py::test_the_buyer_gets_the_tickets_once
+tests/test_messages.py::test_the_buyer_gets_the_tickets_once
+  /tmp/v-old/lib/python3.11/site-packages/django/db/models/options.py:210: RemovedInDjango51Warning: 'index_together' is deprecated. Use 'Meta.indexes' in 'pretixbase.NewTransaction' instead.
+    warnings.warn(
+
+tests/test_messages.py: 178 warnings
+  /tmp/v-old/lib/python3.11/site-packages/django/db/models/options.py:210: RemovedInDjango51Warning: 'index_together' is deprecated. Use 'Meta.indexes' in 'pretixbase.ReusableMedium' instead.
+    warnings.warn(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+35 passed, 511 warnings in 94.38s (0:01:34)

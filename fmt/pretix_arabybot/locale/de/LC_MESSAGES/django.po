@@ -1,0 +1,117 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+msgid "WhatsApp messages (ArabyBot)"
+msgstr "WhatsApp-Nachrichten (ArabyBot)"
+
+msgid "Sends buyers who ask for it the link to their tickets and a reminder before the event by WhatsApp."
+msgstr "Schickt Käufern, die das möchten, den Link zu ihren Tickets und eine Erinnerung vor der Veranstaltung per WhatsApp."
+
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+msgid "Send key"
+msgstr "Sendeschlüssel"
+
+msgid "In the ArabyBot dashboard, under Developer tools. It starts with abk_."
+msgstr "Im ArabyBot-Dashboard unter „Developer tools“. Er beginnt mit abk_."
+
+msgid "Send from"
+msgstr "Absendernummer"
+
+msgid "Your WhatsApp number with the country code. Only needed if the key can use more than one."
+msgstr "Ihre WhatsApp-Nummer mit Landesvorwahl. Nur nötig, wenn der Schlüssel mehrere Nummern nutzen kann."
+
+msgid "Text next to the checkbox"
+msgstr "Text neben dem Kästchen"
+
+msgid "Buyers get WhatsApp messages only if they tick this box in the checkout."
+msgstr "Käufer bekommen nur dann WhatsApp-Nachrichten, wenn sie dieses Kästchen beim Kauf ankreuzen."
+
+msgid "Hours before the start"
+msgstr "Stunden vor Beginn"
+
+msgid "A template cannot be sent without a send key."
+msgstr "Ohne Sendeschlüssel kann keine Vorlage gesendet werden."
+
+msgid "This number has no template with this name."
+msgstr "Diese Nummer hat keine Vorlage mit diesem Namen."
+
+msgid "WhatsApp has not approved this template yet."
+msgstr "WhatsApp hat diese Vorlage noch nicht genehmigt."
+
+msgid "This template has a value in its header or in a button. Please choose one with values in the text only."
+msgstr "Diese Vorlage hat einen Wert in der Kopfzeile oder in einer Schaltfläche. Bitte wählen Sie eine, die nur im Text Werte hat."
+
+msgid "Template"
+msgstr "Vorlage"
+
+msgid "The name of an approved WhatsApp template. Leave empty to send nothing."
+msgstr "Der Name einer genehmigten WhatsApp-Vorlage. Leer lassen, um nichts zu senden."
+
+msgid "Language of the template"
+msgstr "Sprache der Vorlage"
+
+msgid "For example en or ar. Only needed if the template exists in more than one language."
+msgstr "Zum Beispiel en oder de. Nur nötig, wenn es die Vorlage in mehreren Sprachen gibt."
+
+msgid "Values"
+msgstr "Werte"
+
+msgid "What fills {{1}}, {{2}} and so on in the template, one value per line."
+msgstr "Was in der Vorlage an die Stelle von {{1}}, {{2}} und so weiter kommt, ein Wert pro Zeile."
+
+msgid "The template does not exist in this language."
+msgstr "Die Vorlage gibt es in dieser Sprache nicht."
+
+#, python-format
+msgid "The template needs %(needed)d values, here are %(given)d."
+msgstr "Die Vorlage braucht %(needed)d Werte, hier stehen %(given)d."
+
+#, python-format
+msgid "The template exists in these languages, please choose one: %s"
+msgstr "Die Vorlage gibt es in diesen Sprachen, bitte wählen Sie eine: %s"
+
+msgid "Send me my tickets and a reminder by WhatsApp, to the phone number above."
+msgstr "Schickt mir meine Tickets und eine Erinnerung per WhatsApp an die Telefonnummer oben."
+
+msgid "The confirmation was handed to WhatsApp."
+msgstr "Die Bestätigung wurde an WhatsApp übergeben."
+
+msgid "The confirmation could not be sent by WhatsApp: {error}"
+msgstr "Die Bestätigung konnte nicht per WhatsApp gesendet werden: {error}"
+
+msgid "The reminder was handed to WhatsApp."
+msgstr "Die Erinnerung wurde an WhatsApp übergeben."
+
+msgid "The reminder could not be sent by WhatsApp: {error}"
+msgstr "Die Erinnerung konnte nicht per WhatsApp gesendet werden: {error}"
+
+msgid "ArabyBot could not be asked just now, so the templates were not checked."
+msgstr "ArabyBot war gerade nicht erreichbar, deshalb wurden die Vorlagen nicht geprüft."
+
+msgid "WhatsApp messages"
+msgstr "WhatsApp-Nachrichten"
+
+msgid "Account and consent"
+msgstr "Konto und Einwilligung"
+
+msgid "When an order is paid"
+msgstr "Wenn eine Bestellung bezahlt ist"
+
+msgid "Reminder before the event"
+msgstr "Erinnerung vor der Veranstaltung"
+
+msgid "Placeholders for the values"
+msgstr "Platzhalter für die Werte"
+
+#, python-format
+msgid "Buyers who tick a box in the checkout get the link to their tickets by WhatsApp, and a reminder before the event. The messages are sent from your own WhatsApp number through <a href=\"%(url)s\" target=\"_blank\" rel=\"noopener\">ArabyBot</a>."
+msgstr "Käufer, die beim Kauf ein Kästchen ankreuzen, bekommen den Link zu ihren Tickets per WhatsApp und eine Erinnerung vor der Veranstaltung. Die Nachrichten gehen von Ihrer eigenen WhatsApp-Nummer über <a href=\"%(url)s\" target=\"_blank\" rel=\"noopener\">ArabyBot</a>."
+
+msgid "This event does not ask for a phone number, so nobody can get a message. You can switch it on under \"General\", in the section \"Customer and attendee data\"."
+msgstr "Diese Veranstaltung fragt nicht nach einer Telefonnummer, deshalb kann niemand eine Nachricht bekommen. Sie können das unter „Allgemein“ im Abschnitt zu den Kundendaten einschalten."
