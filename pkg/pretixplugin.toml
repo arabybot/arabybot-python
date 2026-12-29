@@ -1,0 +1,4 @@
+[plugin]
+package = "pretix-arabybot"
+modules = [ "pretix_arabybot" ]
+marketplace_name = "arabybot"

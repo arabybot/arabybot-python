@@ -1,0 +1,117 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+msgid "WhatsApp messages (ArabyBot)"
+msgstr "رسائل واتساب (ArabyBot)"
+
+msgid "Sends buyers who ask for it the link to their tickets and a reminder before the event by WhatsApp."
+msgstr "ترسل عبر واتساب رابط التذاكر وتذكيرًا قبل الفعالية لمن يطلب ذلك من المشترين."
+
+msgid "WhatsApp"
+msgstr "واتساب"
+
+msgid "Send key"
+msgstr "مفتاح الإرسال"
+
+msgid "In the ArabyBot dashboard, under Developer tools. It starts with abk_."
+msgstr "من لوحة ArabyBot، في «أدوات المطورين»، ويبدأ بـ abk_."
+
+msgid "Send from"
+msgstr "الإرسال من"
+
+msgid "Your WhatsApp number with the country code. Only needed if the key can use more than one."
+msgstr "رقم واتساب الخاص بك مع مفتاح الدولة. تحتاجه فقط إن كان المفتاح يرسل من أكثر من رقم."
+
+msgid "Text next to the checkbox"
+msgstr "النص بجوار مربع الاختيار"
+
+msgid "Buyers get WhatsApp messages only if they tick this box in the checkout."
+msgstr "لا تصل رسائل واتساب إلى المشتري إلا إذا اختار هذا المربع عند الشراء."
+
+msgid "Hours before the start"
+msgstr "عدد الساعات قبل البدء"
+
+msgid "A template cannot be sent without a send key."
+msgstr "لا يمكن إرسال قالب بدون مفتاح إرسال."
+
+msgid "This number has no template with this name."
+msgstr "لا يوجد لهذا الرقم قالب بهذا الاسم."
+
+msgid "WhatsApp has not approved this template yet."
+msgstr "لم يعتمد واتساب هذا القالب بعد."
+
+msgid "This template has a value in its header or in a button. Please choose one with values in the text only."
+msgstr "في رأس هذا القالب أو في أحد أزراره قيمة متغيرة. اختر قالبًا تكون القيم في نصه فقط."
+
+msgid "Template"
+msgstr "القالب"
+
+msgid "The name of an approved WhatsApp template. Leave empty to send nothing."
+msgstr "اسم قالب واتساب معتمد. اتركه فارغًا إن كنت لا تريد إرسال شيء."
+
+msgid "Language of the template"
+msgstr "لغة القالب"
+
+msgid "For example en or ar. Only needed if the template exists in more than one language."
+msgstr "مثل en أو ar. تحتاجها فقط إن كان القالب موجودًا بأكثر من لغة."
+
+msgid "Values"
+msgstr "القيم"
+
+msgid "What fills {{1}}, {{2}} and so on in the template, one value per line."
+msgstr "ما يوضع مكان {{1}} و{{2}} وما بعدهما في القالب، قيمة في كل سطر."
+
+msgid "The template does not exist in this language."
+msgstr "القالب غير موجود بهذه اللغة."
+
+#, python-format
+msgid "The template needs %(needed)d values, here are %(given)d."
+msgstr "عدد القيم التي يحتاجها القالب: %(needed)d، والمكتوب هنا: %(given)d."
+
+#, python-format
+msgid "The template exists in these languages, please choose one: %s"
+msgstr "القالب موجود بهذه اللغات، فاختر واحدة منها: %s"
+
+msgid "Send me my tickets and a reminder by WhatsApp, to the phone number above."
+msgstr "أرسلوا لي تذاكري وتذكيرًا عبر واتساب على رقم الهاتف أعلاه."
+
+msgid "The confirmation was handed to WhatsApp."
+msgstr "سُلّمت رسالة التأكيد إلى واتساب."
+
+msgid "The confirmation could not be sent by WhatsApp: {error}"
+msgstr "تعذر إرسال رسالة التأكيد عبر واتساب: {error}"
+
+msgid "The reminder was handed to WhatsApp."
+msgstr "سُلّم التذكير إلى واتساب."
+
+msgid "The reminder could not be sent by WhatsApp: {error}"
+msgstr "تعذر إرسال التذكير عبر واتساب: {error}"
+
+msgid "ArabyBot could not be asked just now, so the templates were not checked."
+msgstr "تعذر الوصول إلى ArabyBot الآن، فلم تُفحص القوالب."
+
+msgid "WhatsApp messages"
+msgstr "رسائل واتساب"
+
+msgid "Account and consent"
+msgstr "الحساب والموافقة"
+
+msgid "When an order is paid"
+msgstr "عند دفع الطلب"
+
+msgid "Reminder before the event"
+msgstr "التذكير قبل الفعالية"
+
+msgid "Placeholders for the values"
+msgstr "العناصر المتاحة للقيم"
+
+#, python-format
+msgid "Buyers who tick a box in the checkout get the link to their tickets by WhatsApp, and a reminder before the event. The messages are sent from your own WhatsApp number through <a href=\"%(url)s\" target=\"_blank\" rel=\"noopener\">ArabyBot</a>."
+msgstr "المشتري الذي يختار مربع الموافقة عند الشراء يصله رابط تذاكره عبر واتساب، ثم تذكير قبل الفعالية. تُرسل الرسائل من رقم واتساب الخاص بك من خلال <a href=\"%(url)s\" target=\"_blank\" rel=\"noopener\">ArabyBot</a>."
+
+msgid "This event does not ask for a phone number, so nobody can get a message. You can switch it on under \"General\", in the section \"Customer and attendee data\"."
+msgstr "لا تطلب هذه الفعالية رقم هاتف، فلن تصل رسالة إلى أحد. يمكنك تفعيل ذلك من «عام»، في قسم بيانات العملاء والحضور."
