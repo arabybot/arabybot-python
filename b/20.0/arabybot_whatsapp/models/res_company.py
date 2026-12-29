@@ -47,6 +47,8 @@ class ResCompany(models.Model):
         number = next((one for one in numbers if arabybot.digits(one.get('number')) == wanted), None) if wanted else next((one for one in numbers if one.get('default')), (numbers or [None])[0])
         if not number:
             raise arabybot.ArabyBotError(arabybot.ACCOUNT, 'NO_NUMBER', _('This number is not in your ArabyBot account.') if wanted else _('Your ArabyBot account has no WhatsApp number yet.'))
+        if self.arabybot_tz in (False, 'UTC') and self.env.user.tz:
+            self.arabybot_tz = self.env.user.tz
         self.write({
             'arabybot_number': '+%s%s' % (arabybot.digits(number['number']), ' (%s)' % number['name'] if number.get('name') else ''),
             'arabybot_problem': False,

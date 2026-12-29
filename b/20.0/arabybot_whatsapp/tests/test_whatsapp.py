@@ -253,6 +253,12 @@ class TestWhatsApp(ArabyBotCase, AccountTestInvoicingCommon):
         self.assertIn('March', self.sent[1]['variables'][3])
         self.assertEqual(self._of(move).lang + self._of(other).lang, 'aren')
 
+    def test_date_in_a_language_that_is_not_installed(self):
+        move = self._invoice(due=date(2031, 3, 5))
+        self.assertEqual([move._arabybot_day(move.invoice_date_due, lang) for lang in ('fr_FR', 'ar', 'en_US', 'xx_XX')], ['5 mars 2031', '5 مارس 2031', '5 March 2031', '5 March 2031'])
+        self.company.arabybot_tz = 'Africa/Cairo'
+        self.assertEqual(move._arabybot_day(datetime(2031, 3, 4, 23, 30), 'en_US'), '5 March 2031', 'the day in Cairo, not in London')
+
     def test_values(self):
         rule = self._rule_on('invoice_new')
         move = self._invoice()
@@ -376,11 +382,13 @@ class TestWhatsApp(ArabyBotCase, AccountTestInvoicingCommon):
         self.assertEqual(wizard.line_ids.mapped('text')[:2], ['Nour Trading', move.name])
         self.assertIn(move.name, wizard.preview)
         self.assertTrue(wizard.file.endswith('.pdf'))
+        self.assertFalse(wizard.before)
         wizard.line_ids[0].text = 'Mrs Nour'
         wizard.phone = '0111 222 3344'
         wizard.action_send()
         self.messages._cron()
         self.assertEqual((self.sent[0]['to'], self.sent[0]['variables'][0]), ('201112223344', 'Mrs Nour'), 'by hand it leaves at any hour')
+        self.assertTrue(self._wizard(move).before, 'it says that this invoice has been sent')
 
     def test_button_refuses(self):
         wizard = self._wizard(self._invoice())
@@ -394,7 +402,10 @@ class TestWhatsApp(ArabyBotCase, AccountTestInvoicingCommon):
 
     def test_rights(self):
         move = self._invoice()
-        plain = self.env['res.users'].create({'name': 'Plain', 'login': 'arabybot_plain', 'email': 'plain@example.com', 'company_id': self.company.id, 'company_ids': [(6, 0, self.company.ids)]})
+        groups = 'group_ids' if 'group_ids' in self.env['res.users']._fields else 'groups_id'
+        plain = self.env['res.users'].create({
+            'name': 'Plain', 'login': 'arabybot_plain', 'email': 'plain@example.com', 'company_id': self.company.id,
+            'company_ids': [(6, 0, self.company.ids)], groups: [(6, 0, self.env.ref('base.group_user').ids)]})
         with self.assertRaises(AccessError):
             self.company.with_user(plain).read(['arabybot_key'])
         with self.assertRaises(AccessError):

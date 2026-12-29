@@ -1,5 +1,8 @@
 from odoo import Command, _, api, fields, models
 from odoo.exceptions import UserError
+from odoo.tools import format_datetime
+
+from ..models.template import bubble
 
 
 class ArabyBotSend(models.TransientModel):
@@ -16,7 +19,8 @@ class ArabyBotSend(models.TransientModel):
     lang = fields.Selection(selection='_select_lang', string='Language', compute='_compute_lang', store=True, readonly=False)
     line_ids = fields.One2many('arabybot.whatsapp.send.line', 'send_id', string='Values', compute='_compute_line_ids', store=True, readonly=False)
     file = fields.Char(string='Document', compute='_compute_preview')
-    preview = fields.Text(compute='_compute_preview')
+    preview = fields.Html(compute='_compute_preview', sanitize=False)
+    before = fields.Char(compute='_compute_before')
     warning = fields.Char(compute='_compute_preview')
 
     @api.model
@@ -32,7 +36,7 @@ class ArabyBotSend(models.TransientModel):
         record = self.sudo(False).env[self.res_model].browse(self.res_id)
         if not isinstance(record, self.pool['arabybot.whatsapp.mixin']):
             raise UserError(_('This document cannot be sent on WhatsApp.'))
-        record.read(['display_name'])
+        record.check_access('read')
         return record.sudo()
 
     def _rule(self, record):
@@ -79,14 +83,25 @@ class ArabyBotSend(models.TransientModel):
                 lines = [{'place': index + 1, 'text': filled.get(index + 1, '')} for index in range(text['count'])]
             send.line_ids = [Command.clear()] + [Command.create(line) for line in lines]
 
+    @api.depends('res_model', 'res_id')
+    def _compute_before(self):
+        for send in self:
+            last = self.env['arabybot.whatsapp.message'].sudo().search(
+                [('res_model', '=', send.res_model), ('res_id', '=', send.res_id), ('state', 'in', ('sent', 'waiting'))], limit=1) if send._record() else None
+            if last:
+                last = _('Already sent on WhatsApp on %s.', format_datetime(self.env, last.sent_at, dt_format='short')) if last.state == 'sent' else _('A WhatsApp message about it is waiting to leave.')
+            send.before = last or False
+
     @api.depends('template_id', 'lang', 'line_ids.text')
     def _compute_preview(self):
         for send in self:
             text = (send.template_id.sudo().texts or {}).get(send.lang)
-            send.preview = self.env['arabybot.whatsapp.message']._preview(text, [line.text or '' for line in send.line_ids.sorted('place')]) if text else False
+            send.preview = bubble(self.env['arabybot.whatsapp.message']._preview(text, [line.text or '' for line in send.line_ids.sorted('place')])) if text else False
             send.file = send._record()._arabybot_file() if text and text['file'] else False
             send.warning = False
-            if send.template_id and not text:
+            if not send.template_id and not self.env['arabybot.whatsapp.template'].sudo().search_count([('company_id', '=', send.company_id.id)], limit=1):
+                send.warning = _('There is no template yet. An administrator connects ArabyBot in the settings of WhatsApp, and makes the templates there.')
+            elif send.template_id and not text:
                 send.warning = _('This template has no text in the language you chose.')
             elif text and text['status'] != 'APPROVED':
                 send.warning = _('Meta has not approved this template yet: the message waits until it does.')

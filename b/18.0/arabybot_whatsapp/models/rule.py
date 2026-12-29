@@ -39,7 +39,6 @@ class ArabyBotRule(models.Model):
     _name = 'arabybot.whatsapp.rule'
     _description = 'WhatsApp Message to Customers'
     _order = 'sequence, id'
-    _rec_name = 'event'
 
     company_id = fields.Many2one('res.company', required=True, readonly=True, index=True, default=lambda self: self.env.company)
     sequence = fields.Integer()
@@ -47,7 +46,7 @@ class ArabyBotRule(models.Model):
     enabled = fields.Boolean(string='On')
     template_id = fields.Many2one('arabybot.whatsapp.template', string='Template', domain="[('company_id', '=', company_id)]")
     languages = fields.Char(related='template_id.languages')
-    body = fields.Text(related='template_id.body')
+    shown = fields.Html(related='template_id.shown', string='Text', sanitize=False)
     dated = fields.Boolean(compute='_compute_ready')
     days = fields.Char(help='In days, with commas between them: 3,10')
     value_ids = fields.One2many('arabybot.whatsapp.rule.value', 'rule_id', string='What goes in each place')
@@ -87,6 +86,12 @@ class ArabyBotRule(models.Model):
             rule.ready = Markup('<p>%s</p><p>%s</p>%s') % (
                 Markup(help_text) % Markup('<code>odoo_%s</code>') % rule.event,
                 _('Copy the text in the languages of your customers. Once Meta has approved it, refresh the templates: this one is chosen by itself.'), texts)
+
+    @api.depends('event')
+    def _compute_display_name(self):
+        names = dict(self._select_event())
+        for rule in self:
+            rule.display_name = names.get(rule.event) or rule.event
 
     @api.constrains('enabled', 'template_id')
     def _check_template(self):

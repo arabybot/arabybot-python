@@ -1,6 +1,13 @@
+from markupsafe import Markup
+
 from odoo import api, fields, models
 
 from .. import api as arabybot
+
+
+def bubble(text):
+    """A message as it is read: each one starts from the side of its own language, whatever the language of the screen."""
+    return Markup('<div dir="auto" style="white-space:pre-line">%s</div>') % text
 
 
 class ArabyBotTemplate(models.Model):
@@ -13,7 +20,7 @@ class ArabyBotTemplate(models.Model):
     active = fields.Boolean(default=True)
     texts = fields.Json(readonly=True, help='What ArabyBot says about each language of the template')
     languages = fields.Char(compute='_compute_texts', store=True)
-    body = fields.Text(string='Text', compute='_compute_texts', store=True)
+    shown = fields.Html(string='Text', compute='_compute_shown', sanitize=False)
     count = fields.Integer(string='Values', compute='_compute_texts', store=True)
     file = fields.Boolean(string='With a document', compute='_compute_texts', store=True)
     waiting = fields.Boolean(string='Waits for Meta', compute='_compute_texts', store=True, help='At least one language is not approved yet')
@@ -23,10 +30,15 @@ class ArabyBotTemplate(models.Model):
         for template in self:
             texts = template.texts or {}
             template.languages = ', '.join(sorted(texts))
-            template.body = '\n\n'.join('%s\n%s' % (code, texts[code]['body']) for code in sorted(texts))
             template.count = max([one['count'] for one in texts.values()], default=0)
             template.file = any(one['file'] for one in texts.values())
             template.waiting = any(one['status'] != 'APPROVED' for one in texts.values())
+
+    @api.depends('texts')
+    def _compute_shown(self):
+        for template in self:
+            texts = template.texts or {}
+            template.shown = Markup().join(Markup('<div class="text-muted small mt-3">%s</div>%s') % (code, bubble(texts[code]['body'])) for code in sorted(texts)) or False
 
     @api.model
     def _sync(self, company):

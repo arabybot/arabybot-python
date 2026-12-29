@@ -12,6 +12,7 @@ from odoo.addons.phone_validation.tools import phone_validation
 
 from .. import api as arabybot
 from .mixin import ARABIC_DIGITS
+from .template import bubble
 
 _logger = logging.getLogger(__name__)
 
@@ -45,7 +46,8 @@ class ArabyBotMessage(models.Model):
     template_id = fields.Many2one('arabybot.whatsapp.template', readonly=True, ondelete='set null')
     lang = fields.Char(string='Language', readonly=True)
     places = fields.Json(readonly=True)
-    body = fields.Text(string='Text', readonly=True)
+    body = fields.Text(readonly=True)
+    shown = fields.Html(string='Text', compute='_compute_shown', sanitize=False)
     by_hand = fields.Boolean(readonly=True)
     occurrence = fields.Char(required=True, readonly=True, help='One document gets each message once')
     state = fields.Selection([
@@ -59,6 +61,11 @@ class ArabyBotMessage(models.Model):
 
     def init(self):
         self.env.cr.execute('CREATE UNIQUE INDEX IF NOT EXISTS arabybot_whatsapp_message_once ON arabybot_whatsapp_message (occurrence)')
+
+    @api.depends('body')
+    def _compute_shown(self):
+        for message in self:
+            message.shown = bubble(message.body) if message.body else False
 
     # ---- Numbers -------------------------------------------------------------------------------------------------
 
@@ -264,7 +271,7 @@ class ArabyBotMessage(models.Model):
         }
         text = Markup('<p>%s</p>') % lines[state]
         if state == 'sent' and self.body:
-            text += Markup('<blockquote style="white-space:pre-line">%s</blockquote>') % self.body
+            text += Markup('<blockquote>%s</blockquote>') % bubble(self.body)
         record.message_post(body=text, subtype_xmlid='mail.mt_note')
 
     # ---- Buttons -------------------------------------------------------------------------------------------------

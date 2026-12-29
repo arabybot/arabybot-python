@@ -47,7 +47,7 @@
                                     </list>
                                 </field>
                             </group>
-                            <field name="body" nolabel="1"/>
+                            <field name="shown" nolabel="1"/>
                         </page>
                         <page string="Ready text" name="ready">
                             <field name="ready" nolabel="1"/>
