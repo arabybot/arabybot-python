@@ -1,0 +1,50 @@
+schema valid: true []
+{"errs":[],"warnings":[],"found":"com.arabybot.connectors.whatsapp.v1","compat":true,"unknown":["_commandStack","_eventBus","_injector","_modeling","_templatesById"]}
+General | Documentation | Template | Operation | Authentication | Message | Response mapping | Error handling | Retries | Execution listeners
+invalid entries: []
+differs in:operation | modeler default: sendTemplate | ours: getMessage
+differs in:method | modeler default: post | ours: get
+differs in:url | modeler default: https://app.arabybot.com/api/v1/messages/template | ours: ="https://app.arabybot.com/api/v1/messages/" + string(messageId)
+differs in:templateLanguage | modeler default: en | ours: undefined
+differs in:templateVariables | modeler default: =[] | ours: undefined
+differs in:body | modeler default: =context merge([{to: string(recipient), template: templateName, language: templateLanguage, reference: sendingReference}, if templateVariables = null then {} el | ours: undefined
+differs in:messageId | modeler default: undefined | ours: =whatsapp.id
+=== Camunda 8.10.16, connectors 8.10.12 07:17:35
+docker.io/camunda/camunda:8.10.16
+docker.io/camunda/connectors-bundle:8.10.12
+pulled 07:17:56
+ab75f8d50093
+{"brokers":[{"nodeId":0,"brokerId":"0","host":"10.1.0.147","port":26501,"partitions":[{"partitionId":1,"role":"leader","health":"healthy","state":"active"}],"version":"8.10.16"}],"clusterId":"7744d630-b149-4c30-a3de-ce8584b019a7","clusterSize":1,"partitionsCount":1,"replicationFactor":1,"gatewayVers 07:18:10
+584277711c9d
+connectors 07:18:25
+FAIL a template goes out with its variables, language and reference
+     HTTP 504 {"type":"about:blank","title":"DEADLINE_EXCEEDED","status":504,"detail":"Expected to handle request, but request timed out between gateway and broker","instance":"/v2/process-instances"}
+FAIL a recipient that is a number, not a text, is sent as text
+     HTTP 504 {"type":"about:blank","title":"DEADLINE_EXCEEDED","status":504,"detail":"Expected to handle request, but request timed out between gateway and broker","instance":"/v2/process-instances"}
+FAIL the same reference is not sent twice
+     HTTP 504 {"type":"about:blank","title":"DEADLINE_EXCEEDED","status":504,"detail":"Expected to handle request, but request timed out between gateway and broker","instance":"/v2/process-instances"}
+FAIL header, buttons and the sending number
+     HTTP 504 {"type":"about:blank","title":"DEADLINE_EXCEEDED","status":504,"detail":"Expected to handle request, but request timed out between gateway and broker","instance":"/v2/process-instances"}
+FAIL a text message
+     HTTP 504 {"type":"about:blank","title":"DEADLINE_EXCEEDED","status":504,"detail":"Expected to handle request, but request timed out between gateway and broker","instance":"/v2/process-instances"}
+done 07:22:25
+[]
+     16 jobError(if error.variables.response.body.message_en != null then error.variables.response.body.error_code + ": " + error.variables.response.body.message_en else error.message)
+     16 errorCode: response.body.error_code
+     16 else if error.variables.response.body.error_code in ("BAD_PHONE", "OPTED_OUT", "META_REFUSED") then
+     16 else if error.code in ("400", "401", "402", "403", "404", "409", "422") then
+     16 else if error = null then
+     16 bpmnError("WHATSAPP_UNCERTAIN", "WhatsApp stopped answering, so the message may have arrived. Read its status before sending again.", {whatsapp: response.whatsapp})
+     16 bpmnError("WHATSAPP_NOT_SENT", error.variables.response.body.message_en, {whatsapp: {id: error.variables.response.body.id, status: "failed", duplicate: false, errorCode: error.variables.response.body.error_code}})
+      3 }}, tenantId=<default>, bpmnProcessId=test-text, type=io.camunda:http-json:1, processDefinitionKey=2251799813685374, processDefinitionVersion=1, processInstanceKey=2251799813686009], message: Error retrieving secret keys for element 'Send' in process definition key 2251799813685374 (io.camunda.client.api.command.ProblemException)
+      3 }}, tenantId=<default>, bpmnProcessId=test-template-full, type=io.camunda:http-json:1, processDefinitionKey=2251799813685371, processDefinitionVersion=1, processInstanceKey=2251799813685922], message: Error retrieving secret keys for element 'Send' in process definition key 2251799813685371 (io.camunda.client.api.command.ProblemException)
+      3 }}, tenantId=<default>, bpmnProcessId=test-template, type=io.camunda:http-json:1, processDefinitionKey=2251799813685372, processDefinitionVersion=1, processInstanceKey=2251799813685802], message: Error retrieving secret keys for element 'Send' in process definition key 2251799813685372 (io.camunda.client.api.command.ProblemException)
+      3 }}, tenantId=<default>, bpmnProcessId=test-template, type=io.camunda:http-json:1, processDefinitionKey=2251799813685372, processDefinitionVersion=1, processInstanceKey=2251799813685589], message: Error retrieving secret keys for element 'Send' in process definition key 2251799813685372 (io.camunda.client.api.command.ProblemException)
+      3 }}, tenantId=<default>, bpmnProcessId=test-template, type=io.camunda:http-json:1, processDefinitionKey=2251799813685372, processDefinitionVersion=1, processInstanceKey=2251799813685375], message: Error retrieving secret keys for element 'Send' in process definition key 2251799813685372 (io.camunda.client.api.command.ProblemException)
+      1 }}, tenantId=<default>, bpmnProcessId=test-status, type=io.camunda:http-json:1, processDefinitionKey=2251799813685373, processDefinitionVersion=1, processInstanceKey=2251799813686076], message: Error retrieving secret keys for element 'Send' in process definition key 2251799813685373 (io.camunda.client.api.command.ProblemException)
+      1 WARNING: java.lang.System::loadLibrary has been called by io.netty.util.internal.NativeLibraryUtil in an unnamed module (jar:nested:/opt/app/connector-runtime-bundle-8.10.12-with-dependencies.jar/!BOOT-INF/lib/netty-common-4.2.22.Final.jar!/)
+[2026-12-29 07:21:17.570] [http-nio-0.0.0.0-8080-exec-6] WARN  	org.springframework.web.servlet.PageNotFound - No endpoint GET /actuator/health/readiness.
+[2026-12-29 07:21:48.124] [http-nio-0.0.0.0-8080-exec-8] WARN  	org.springframework.web.servlet.PageNotFound - No mapping for GET /actuator/health/readiness
+[2026-12-29 07:21:48.125] [http-nio-0.0.0.0-8080-exec-8] WARN  	org.springframework.web.servlet.PageNotFound - No endpoint GET /actuator/health/readiness.
+[2026-12-29 07:22:18.715] [http-nio-0.0.0.0-8080-exec-10] WARN  	org.springframework.web.servlet.PageNotFound - No mapping for GET /actuator/health/readiness
+[2026-12-29 07:22:18.716] [http-nio-0.0.0.0-8080-exec-10] WARN  	org.springframework.web.servlet.PageNotFound - No endpoint GET /actuator/health/readiness.
