@@ -1,0 +1,72 @@
+ERROR	Property: Invalid value for "CSS Level 2.1" property: var(--gray-900) [14:3: color]
+WARNING	Property: Unknown Property name. [64:2: word-wrap]
+WARNING	Property: Unknown Property name. [83:2: columns]
+WARNING	Property: Unknown Property name. [90:2: background-size]
+WARNING	Property: Unknown Property name. [98:2: object-fit]
+WARNING	Property: Unknown Property name. [110:2: -webkit-print-color-adjust]
+WARNING	Property: Unknown Property name. [158:2: word-break]
+ERROR	Property: Invalid value for "CSS Level 2.1" property: var(--gray-900) [14:3: color]
+WARNING	Property: Unknown Property name. [64:2: word-wrap]
+WARNING	Property: Unknown Property name. [83:2: columns]
+WARNING	Property: Unknown Property name. [90:2: background-size]
+WARNING	Property: Unknown Property name. [98:2: object-fit]
+WARNING	Property: Unknown Property name. [110:2: -webkit-print-color-adjust]
+WARNING	Property: Unknown Property name. [158:2: word-break]
+
+test_invoice (whatsapp_saudi.overrides.test_ab_invoice.TestInvoice.test_invoice) (4.31s)
+.
+----------------------------------------------------------------------
+Ran 1 test in 53.087s
+
+OK
+Updating Dashboard for frappe
+Updating Dashboard for erpnext
+Updating Dashboard for whatsapp_saudi
+no template: {'status': 'error', 'message': 'Set Invoice Template and Invoice Template Language on the ArabyBot tab of Whatsapp Saudi'}
+test button: {'status': 'success', 'message': 'Test sent using Sales Invoice T-SINV-00005'}
+[
+ [
+  "Bearer abk_live_test",
+  {
+   "to": "966551112223",
+   "template": "invoice_pdf",
+   "language": "ar",
+   "reference": "erpnext-cf737468d17d5849d0aefa81",
+   "from": "966500000000",
+   "variables": [
+    "_Test Customer",
+    "100.0"
+   ],
+   "buttons": [
+    "T-SINV-00005"
+   ],
+   "header": {
+    "link": "http://test_site:8000/files/T-SINV-00005.pdf",
+    "filename": "T-SINV-00005.pdf"
+   }
+  }
+ ],
+ [
+  "Bearer abk_live_test",
+  {
+   "to": "966551112224",
+   "template": "invoice_pdf",
+   "language": "ar",
+   "reference": "erpnext-2d0137c4d9c052fd7213edbf",
+   "from": "966500000000",
+   "variables": [
+    "_Test Customer",
+    "100.0"
+   ],
+   "buttons": [
+    "T-SINV-00005"
+   ],
+   "header": {
+    "link": "http://test_site:8000/files/T-SINV-00005.pdf",
+    "filename": "T-SINV-00005.pdf"
+   }
+  }
+ ]
+]
+pdf b'%PDF-1.4' 27156
+through Notification.send: []

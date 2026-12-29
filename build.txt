@@ -1,0 +1,104 @@
+Linking /home/runner/fb/apps/frappe/frappe/public to ./assets/frappe            Linking /home/runner/fb/apps/frappe/node_modules to ./assets/frappe/node_modulesLinking /home/runner/fb/apps/whatsapp_saudi/whatsapp_saudi/public to ./assets/whatsapp_saudi                                                                                Linking /home/runner/fb/apps/erpnext/erpnext/public to ./assets/erpnext         Linking /home/runner/fb/apps/erpnext/node_modules to ./assets/erpnext/node_modules                                                                                ✔ Application Assets Linked                                            
+
+
+yarn run v1.22.22
+$ node esbuild --production --apps frappe --run-build-command
+Browserslist: caniuse-lite is outdated. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+File                                                        Size
+
+frappe/dist/js/
+├─ billing.bundle.QQE2RPCA.js                               4.44 Kb
+├─ bootstrap-4-web.bundle.FOZOVELL.js                       1.73 Kb
+├─ controls.bundle.NYLTHNZF.js                              891.83 Kb
+├─ data_import_tools.bundle.ZVTDUSHY.js                     134.78 Kb
+├─ desk.bundle.2C3VJFZQ.js                                  1373.24 Kb
+├─ dialog.bundle.VRTGSMEJ.js                                58.64 Kb
+├─ form.bundle.QPB5YXZK.js                                  170.66 Kb
+├─ frappe-web.bundle.SQOCB6UV.js                            839.09 Kb
+├─ libs.bundle.XBG555V5.js                                  560.73 Kb
+├─ list.bundle.2HCHT357.js                                  201.99 Kb
+├─ logtypes.bundle.EKN7LWKW.js                              0.73 Kb
+├─ onboarding_tours.bundle.RAUR6X4Z.js                      7.60 Kb
+├─ report.bundle.O5UOZHCO.js                                213.39 Kb
+├─ sentry.bundle.AX44GVWW.js                                74.42 Kb
+├─ telemetry.bundle.3ICFTNWB.js                             5.32 Kb
+├─ user_profile_controller.bundle.TPZWXYWN.js               11.97 Kb
+├─ video_player.bundle.DUYYLSFO.js                          120.67 Kb
+├─ web_form.bundle.L7PLEPPX.js                              1090.53 Kb
+├─ form_builder.bundle.LEQ7IJ7H.js                          801.87 Kb
+├─ form_builder.bundle.QQXMEUKK.css                         23.39 Kb
+├─ print_format_builder.bundle.66YH37VX.js                  686.70 Kb
+├─ print_format_builder.bundle.ZYNCHEO4.css                 5.54 Kb
+├─ workflow_builder.bundle.RIK7X7DV.js                      351.85 Kb
+├─ workflow_builder.bundle.VDFVDY5S.css                     11.02 Kb
+├─ build_events.bundle.SFKKAJPD.js                          105.71 Kb
+├─ build_events.bundle.NP3NFKQR.css                         1.29 Kb
+├─ file_uploader.bundle.XNT6WIZC.js                         204.48 Kb
+├─ file_uploader.bundle.ABV4D7C7.css                        6.58 Kb
+└─ kanban_board.bundle.UODQFNOF.js                          578.49 Kb
+
+frappe/dist/css/
+├─ desk.bundle.SMPYH3YX.css                                 600.32 Kb
+├─ email.bundle.JOKEE6WF.css                                6.29 Kb
+├─ login.bundle.ZAIJF2SW.css                                32.63 Kb
+├─ print.bundle.5OBZYPJU.css                                207.46 Kb
+├─ print_format.bundle.LDNK5IUZ.css                         186.77 Kb
+├─ report.bundle.NWAJ6G37.css                               5.92 Kb
+├─ web_form.bundle.RKK4RPLK.css                             15.27 Kb
+└─ website.bundle.S36PXCP6.css                              450.86 Kb
+
+frappe/dist/css-rtl/
+├─ desk.bundle.TFZGWZH2.css                                 600.82 Kb
+├─ email.bundle.N62TV7MP.css                                6.29 Kb
+├─ login.bundle.IUP6J5HN.css                                32.63 Kb
+├─ print.bundle.QXCAT6MF.css                                207.62 Kb
+├─ print_format.bundle.HHV6PNLC.css                         186.89 Kb
+├─ report.bundle.LDE4EKDX.css                               5.92 Kb
+├─ web_form.bundle.H7YDUOZV.css                             15.27 Kb
+└─ website.bundle.7P3GFXQ4.css                              451.01 Kb
+
+ DONE  Total Build Time: 9.902s
+
+Done in 10.43s.
+Compiling translations for frappe
+MO file created at /home/runner/fb/sites/assets/locale/hu/LC_MESSAGES/frappe.mo
+MO file created at /home/runner/fb/sites/assets/locale/eo/LC_MESSAGES/frappe.mo
+MO file created at /home/runner/fb/sites/assets/locale/vi/LC_MESSAGES/frappe.mo
+MO file created at /home/runner/fb/sites/assets/locale/sr/LC_MESSAGES/frappe.mo
+MO file created at /home/runner/fb/sites/assets/locale/zh/LC_MESSAGES/frappe.mo
+MO file created at /home/runner/fb/sites/assets/locale/bg/LC_MESSAGES/frappe.mo
+MO file created at /home/runner/fb/sites/assets/locale/uz/LC_MESSAGES/frappe.mo
+MO file created at /home/runner/fb/sites/assets/locale/km/LC_MESSAGES/frappe.mo
+MO file created at /home/runner/fb/sites/assets/locale/pl/LC_MESSAGES/frappe.mo
+MO file created at /home/runner/fb/sites/assets/locale/ar/LC_MESSAGES/frappe.mo
+MO file created at /home/runner/fb/sites/assets/locale/bs/LC_MESSAGES/frappe.mo
+MO file created at /home/runner/fb/sites/assets/locale/sk/LC_MESSAGES/frappe.mo
+MO file created at /home/runner/fb/sites/assets/locale/sr_CS/LC_MESSAGES/frappe.mo
+MO file created at /home/runner/fb/sites/assets/locale/da/LC_MESSAGES/frappe.mo
+MO file created at /home/runner/fb/sites/assets/locale/ko/LC_MESSAGES/frappe.mo
+MO file created at /home/runner/fb/sites/assets/locale/hi/LC_MESSAGES/frappe.mo
+MO file created at /home/runner/fb/sites/assets/locale/it/LC_MESSAGES/frappe.mo
+MO file created at /home/runner/fb/sites/assets/locale/cs/LC_MESSAGES/frappe.mo
+MO file created at /home/runner/fb/sites/assets/locale/es/LC_MESSAGES/frappe.mo
+MO file created at /home/runner/fb/sites/assets/locale/th/LC_MESSAGES/frappe.mo
+MO file created at /home/runner/fb/sites/assets/locale/nb/LC_MESSAGES/frappe.mo
+MO file created at /home/runner/fb/sites/assets/locale/zh_TW/LC_MESSAGES/frappe.mo
+MO file created at /home/runner/fb/sites/assets/locale/nl/LC_MESSAGES/frappe.mo
+MO file created at /home/runner/fb/sites/assets/locale/my/LC_MESSAGES/frappe.mo
+MO file created at /home/runner/fb/sites/assets/locale/ro/LC_MESSAGES/frappe.mo
+MO file created at /home/runner/fb/sites/assets/locale/sv/LC_MESSAGES/frappe.mo
+MO file created at /home/runner/fb/sites/assets/locale/uk/LC_MESSAGES/frappe.mo
+MO file created at /home/runner/fb/sites/assets/locale/pt_BR/LC_MESSAGES/frappe.mo
+MO file created at /home/runner/fb/sites/assets/locale/mn/LC_MESSAGES/frappe.mo
+MO file created at /home/runner/fb/sites/assets/locale/pt/LC_MESSAGES/frappe.mo
+MO file created at /home/runner/fb/sites/assets/locale/sl/LC_MESSAGES/frappe.mo
+MO file created at /home/runner/fb/sites/assets/locale/id/LC_MESSAGES/frappe.mo
+MO file created at /home/runner/fb/sites/assets/locale/ja/LC_MESSAGES/frappe.mo
+MO file created at /home/runner/fb/sites/assets/locale/de/LC_MESSAGES/frappe.mo
+MO file created at /home/runner/fb/sites/assets/locale/hr/LC_MESSAGES/frappe.mo
+MO file created at /home/runner/fb/sites/assets/locale/fr/LC_MESSAGES/frappe.mo
+MO file created at /home/runner/fb/sites/assets/locale/fa/LC_MESSAGES/frappe.mo
+MO file created at /home/runner/fb/sites/assets/locale/tr/LC_MESSAGES/frappe.mo
+MO file created at /home/runner/fb/sites/assets/locale/ru/LC_MESSAGES/frappe.mo
