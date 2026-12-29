@@ -1,0 +1,37 @@
+== ab
+Running 57 tests. To reproduce these results, run: elm-test --fuzz 100 --seed 71472862191943
+
+
+TEST RUN PASSED
+
+Duration: 189 ms
+Passed:   57
+Failed:   0
+
+Verifying dependencies (0/8)Verifying dependencies (1/8)Verifying dependencies (2/8)Verifying dependencies (3/8)Verifying dependencies (4/8)Verifying dependencies (5/8)Verifying dependencies (6/8)Verifying dependencies (7/8)Verifying dependencies (8/8)                            Dependencies ready!
+Compiling ...Compiling (1)Success! Compiled 1 module.
+
+    Main ───> elm.js
+
+Compiled in DEV mode. Follow the advice at https://elm-lang.org/0.19.3/optimize for better performance and smaller assets.
+100801 cases, 0 differ
+exit 0
+== ah
+Running 71 tests. To reproduce these results, run: elm-test --fuzz 100 --seed 243154768575337
+
+
+TEST RUN PASSED
+
+Duration: 206 ms
+Passed:   71
+Failed:   0
+
+Verifying dependencies (0/8)Verifying dependencies (1/8)Verifying dependencies (2/8)Verifying dependencies (3/8)Verifying dependencies (4/8)Verifying dependencies (5/8)Verifying dependencies (6/8)Verifying dependencies (7/8)Verifying dependencies (8/8)                            Dependencies ready!
+Compiling ...Compiling (1)Success! Compiled 1 module.
+
+    Main ───> elm.js
+
+Compiled in DEV mode. Follow the advice at https://elm-lang.org/0.19.3/optimize for better performance and smaller assets.
+{"names":40000,"accepted":24802,"refused":15198,"betweenParts":101}
+0 answers differ
+exit 0
