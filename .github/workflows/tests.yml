@@ -13,12 +13,15 @@ jobs:
       - run: |
           set +e; mkdir -p out
           { php -v | head -1; php tests/run.php; pip install -q phonenumbers; python3 phones.py; } > out/a.txt 2>&1
-          docker network create n; docker run -d --name db --network n -e MARIADB_ROOT_PASSWORD=root mariadb:11.4 > /dev/null
+          docker network create --subnet 11.22.33.0/24 n; openssl req -x509 -newkey rsa:2048 -nodes -days 2 -subj /CN=api.stand.test -addext subjectAltName=DNS:api.stand.test -keyout k.pem -out c.pem 2>/dev/null; docker run -d --name stand --network n --network-alias api.stand.test -v $PWD:/work python:3.13-alpine python -u /work/stand.py > /dev/null; docker run -d --name db --network n -e MARIADB_ROOT_PASSWORD=root mariadb:11.4 > /dev/null
           for i in $(seq 1 40); do docker exec db mariadb -uroot -proot -e "select 1" > /dev/null 2>&1 && break; sleep 2; done
           for v in 18 24; do docker exec db mariadb -uroot -proot -e "create database doli$v"; docker run -d --name d$v --network n -p 80$v:80 -v $PWD/arabybotwhatsapp:/var/www/html/custom/arabybotwhatsapp -e DOLI_DB_HOST=db -e DOLI_DB_USER=root -e DOLI_DB_PASSWORD=root -e DOLI_DB_NAME=doli$v -e DOLI_ADMIN_LOGIN=admin -e DOLI_ADMIN_PASSWORD=Trial12345 -e DOLI_URL_ROOT=http://localhost:80$v dolibarr/dolibarr:$v > /dev/null 2>> out/a.txt; done
           for v in 18 24; do for i in $(seq 1 60); do curl -s -o /dev/null -w '%{http_code}' http://localhost:80$v/index.php | grep -q 200 && break; sleep 4; done; done; sleep 5
-          for v in 18 24; do docker cp t.php d$v:/tmp/t.php; { echo; echo "===== $v"; timeout 300 docker exec d$v php /tmp/t.php; h=$(docker exec d$v cat /tmp/hash); curl -s -o p.pdf -w "public link %{http_code} %{content_type} %{size_download}\n" "http://localhost:80$v/document.php?hashp=$h"; head -c 5 p.pdf; echo; } > out/t$v.txt 2>&1; done
-          cat out/a.txt out/t18.txt out/t24.txt > out/sum.txt
+          for v in 18 24; do docker cp t.php d$v:/tmp/t.php; { echo; echo "===== $v"; timeout 300 docker exec -u www-data d$v php /tmp/t.php; h=$(docker exec d$v cat /tmp/hash); curl -s -o p.pdf -w "public link %{http_code} %{content_type} %{size_download}\n" "http://localhost:80$v/document.php?hashp=$h"; head -c 5 p.pdf; echo; } > out/t$v.txt 2>&1; done
+          pip install -q playwright >> out/a.txt 2>&1
+          for v in 18 24; do docker cp c.pem d$v:/usr/local/share/ca-certificates/stand.crt; docker exec d$v update-ca-certificates > /dev/null 2>&1; docker cp ui.php d$v:/tmp/ui.php; { echo; echo "== the screens, $v"; timeout 240 python3 ui.py $v; } > out/u$v.txt 2>&1; done
+          { echo; echo "== what the stand-in received"; docker logs stand; docker exec d24 sh -c 'tail -5 /var/log/apache2/error.log 2>/dev/null'; docker logs d24 2>&1 | grep -iE "PHP (Fatal|Warning)" | tail -5; } > out/s.txt 2>&1
+          grep -v ": Pull\|: Down\|: Verif\|: Wait" out/a.txt > out/sum.txt; cat out/t18.txt out/u18.txt out/t24.txt out/u24.txt out/s.txt >> out/sum.txt
       - name: Report
         if: always()
         run: |

@@ -38,6 +38,9 @@ foreach (array(
 	$is('phone '.$c[0].' '.$c[1], $c[2], ArabyBotPhone::of($c[0], $c[1]));
 }
 
+$is('over the end of a month', '2027-01-01', ArabyBotMessage::date(3, mktime(20, 0, 0, 12, 29, 2026)));
+$is('back over its start', '2026-02-26', ArabyBotMessage::date(-5, mktime(1, 0, 0, 3, 3, 2026)));
+$is('today', '2026-12-31', ArabyBotMessage::date(0, mktime(23, 59, 0, 12, 31, 2026)));
 $is('two days left, 5 and 1', 5, ArabyBotMessage::next(array(1, 5), 2));
 $is('nothing that far', null, ArabyBotMessage::next(array(1, 5), 6));
 $is('due today', 1, ArabyBotMessage::next(array(1, 5), 0));

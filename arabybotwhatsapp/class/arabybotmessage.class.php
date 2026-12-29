@@ -135,7 +135,7 @@ class ArabyBotMessage
 		global $conf;
 
 		$day = function ($days) {
-			return $this->db->idate(dol_mktime(0, 0, 0, (int) date('n'), (int) date('j') + $days, (int) date('Y')));
+			return self::date($days); // Not dol_mktime(): it refuses the 32nd of a month.
 		};
 		$plans = array(
 			array('invoice_reminder', self::days('ARABYBOTWHATSAPP_BEFORE', '2')),
@@ -162,6 +162,16 @@ class ArabyBotMessage
 				}
 			}
 		}
+	}
+
+	/**
+	 * @param	int			$days	From today, less than 0 for days ago
+	 * @param	int|null	$now	For the tests
+	 * @return	string				2027-01-01
+	 */
+	public static function date($days, $now = null)
+	{
+		return date('Y-m-d', strtotime(($days < 0 ? '-' : '+').abs($days).' days', $now ?? time()));
 	}
 
 	/**
