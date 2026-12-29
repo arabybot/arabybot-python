@@ -1,0 +1,34 @@
+name: One-time codes, Node and Flutter
+on:
+  push:
+    branches: [infra-otpnf2]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with: {node-version: 24}
+      - run: |
+          set +e; O=$GITHUB_WORKSPACE/../out; mkdir -p $O; O=$(realpath $O); S=$O/sum.txt; : > $S; R=$GITHUB_WORKSPACE
+          (node $R/api.mjs > $O/api.log 2>&1 &) ; sleep 1
+          export ARABYBOT_OTP_PUBLIC_KEY=ab_otp_test ARABYBOT_OTP_SECRET=sk_otp_test
+          { echo "=== node $(node -v)"; mkdir -p ~/n; cp $R/node/*.js $R/node/test.mjs ~/n; cd ~/n; sed -i 's#https://app.arabybot.com#http://127.0.0.1:9999#' whatsapp-otp.js; npm init -y >/dev/null; npm pkg set type=module >/dev/null; npm i express express-rate-limit 2>&1 | tail -2; npm ls | tail -3
+            printf 'ARABYBOT_OTP_PUBLIC_KEY=ab_otp_test\nARABYBOT_OTP_SECRET=sk_otp_test\n' > .env; (env -u ARABYBOT_OTP_PUBLIC_KEY -u ARABYBOT_OTP_SECRET node --env-file=.env server.js > $O/server.log 2>&1 &); sleep 2; node test.mjs 2>&1 | tail -30; echo "--- server's own log"; head -8 $O/server.log
+            mkdir -p ~/n22; cp -r ~/n/. ~/n22; cd ~/n22; rm -f app.db; echo "--- node 22"; npx -y node@22 -v; (PORT=3002 npx -y node@22 server.js > $O/server22.log 2>&1 &); sleep 5; sed 's/3000/3002/' test.mjs > t22.mjs; node t22.mjs 2>&1 | tail -3; head -4 $O/server22.log
+            mkdir -p ~/n3; cp -r ~/n/. ~/n3; cd ~/n3; rm -f app.db; sed -i 's/limit: 5/limit: 500/' server.js; (PORT=3001 node server.js > $O/server3.log 2>&1 &); sleep 2; } >> $S 2>&1
+          { echo; echo "=== flutter"; cd ~; git clone -q --depth 1 -b stable https://github.com/flutter/flutter.git; export PATH=$PATH:~/flutter/bin FLUTTER_ROOT=$HOME/flutter; flutter config --no-analytics >/dev/null 2>&1; flutter --version 2>&1 | grep -E "^(Flutter|Tools)"
+            flutter create --platforms=android,ios,web --project-name login ~/fl 2>&1 | tail -2; cd ~/fl; rm -rf test lib; cp -r $R/fl/lib $R/fl/test .; flutter pub add http flutter_secure_storage 2>&1 | grep -E "^\+ (http|flutter_secure_storage) "
+            dart format --output=show --line-length 110 lib/whatsapp_login.dart > /dev/null; flutter analyze 2>&1 | tail -12
+            timeout 300 flutter test --dart-define=SERVER=http://127.0.0.1:3001 --update-goldens 2>&1 | tr '\r' '\n' | grep -vE "^\s*$|^[0-9:]+ \+[0-9]+: (loading|\(setUpAll\))" | tail -60; cp test/*.png $O/
+            echo '--- internet permission'; grep -rln 'android.permission.INTERNET' android/app/src; echo '--- material_ui'; cp -r ~/fl ~/fl2; (cd ~/fl2; flutter pub add material_ui 2>&1 | grep -E '^\+ '; sed -i 's#package:flutter/material.dart#package:material_ui/material_ui.dart#' lib/*.dart test/*.dart; flutter analyze 2>&1 | tail -6; timeout 300 flutter test --dart-define=SERVER=http://127.0.0.1:3001 --update-goldens 2>&1 | tr '\r' '\n' | grep -E '✅|❌|tests passed|All tests|never saw' | tail -8); } >> $S 2>&1
+          true
+      - name: Report
+        if: always()
+        run: |
+          cd ../out && echo "$GITHUB_SHA" > sha; git init -q -b infra-otpnf2-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-otpnf2-report
