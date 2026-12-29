@@ -1,0 +1,34 @@
+name: whatsapp_otp_login
+description: Phone login with an OTP code on WhatsApp instead of SMS. A ready widget in English and Arabic with a paste button and a countdown, for your Laravel, Node.js or Firebase backend.
+version: 1.0.0
+homepage: https://arabybot.com/integrations/flutter?lang=en
+repository: https://github.com/arabybot/whatsapp_otp_login
+issue_tracker: https://github.com/arabybot/whatsapp_otp_login/issues
+topics:
+  - otp
+  - whatsapp
+  - authentication
+  - login
+  - phone-number
+screenshots:
+  - description: The person types a phone number.
+    path: doc/phone.png
+  - description: The code from WhatsApp, with a paste button and a countdown to a new one.
+    path: doc/code.png
+  - description: The same in Arabic, from right to left.
+    path: doc/arabic.png
+
+environment:
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  http: ^1.2.0
+  material_ui: ^1.1.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
