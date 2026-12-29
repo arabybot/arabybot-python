@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_list" model="ir.ui.view">
+        <field name="name">arabybot.whatsapp.rule.list</field>
+        <field name="model">arabybot.whatsapp.rule</field>
+        <field name="arch" type="xml">
+            <tree create="0" delete="0" duplicate="0">
+                <header>
+                    <button name="action_refresh" type="object" string="Refresh the templates" display="always"/>
+                </header>
+                <field name="enabled" widget="boolean_toggle"/>
+                <field name="event"/>
+                <field name="template_id"/>
+                <field name="languages"/>
+                <field name="days"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+    <record id="rule_form" model="ir.ui.view">
+        <field name="name">arabybot.whatsapp.rule.form</field>
+        <field name="model">arabybot.whatsapp.rule</field>
+        <field name="arch" type="xml">
+            <form create="0" delete="0" duplicate="0">
+                <sheet>
+                    <div class="oe_title"><h1><field name="event"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="company_id" invisible="1"/>
+                            <field name="dated" invisible="1"/>
+                            <field name="enabled" widget="boolean_toggle"/>
+                            <field name="template_id" options="{'no_create': True}"/>
+                            <field name="languages" invisible="not template_id"/>
+                            <field name="days" invisible="not dated" placeholder="3,10"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Values" name="values" invisible="not template_id">
+                            <group>
+                                <field name="value_ids" nolabel="1" colspan="2">
+                                    <tree editable="bottom" create="0" delete="0">
+                                        <field name="place" column_invisible="1" force_save="1"/>
+                                        <field name="name" column_invisible="1" force_save="1"/>
+                                        <field name="label"/>
+                                        <field name="value"/>
+                                        <field name="path" readonly="value != 'field'" required="value == 'field'" placeholder="partner_id.vat"/>
+                                    </tree>
+                                </field>
+                            </group>
+                            <field name="body" nolabel="1"/>
+                        </page>
+                        <page string="Ready text" name="ready">
+                            <field name="ready" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="rule_action" model="ir.actions.act_window">
+        <field name="name">What Customers Are Told</field>
+        <field name="res_model">arabybot.whatsapp.rule</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

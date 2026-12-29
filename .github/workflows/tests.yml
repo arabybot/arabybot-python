@@ -1,0 +1,43 @@
+name: Trial of the Odoo module
+on:
+  push:
+    branches: [infra-odoo]
+permissions:
+  contents: write
+jobs:
+  odoo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        v: ["17.0", "18.0", "19.0", "20.0"]
+    services:
+      db:
+        image: postgres:16
+        env: {POSTGRES_USER: odoo, POSTGRES_PASSWORD: odoo, POSTGRES_DB: postgres}
+        ports: ["5432:5432"]
+        options: --health-cmd="pg_isready -U odoo" --health-interval=5s --health-retries=20
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          set +e
+          mkdir -p up /tmp/x; chmod 777 /tmp/x
+          O="docker run --rm --network host -v $PWD/b/${{ matrix.v }}:/mnt/extra-addons -v /tmp/x:/x -e HOST=127.0.0.1 -e USER=odoo -e PASSWORD=odoo odoo:${{ matrix.v }} odoo"
+          $O -d t -i arabybot_whatsapp,sale_management,stock --test-tags /arabybot_whatsapp,/arabybot_whatsapp_sale,/arabybot_whatsapp_stock --stop-after-init --log-level=warn --log-handler odoo.tests.result:INFO --log-handler odoo.tests.stats:INFO --log-handler odoo.addons.arabybot_whatsapp:INFO > /tmp/x/log 2>&1; echo "exit $?" >> /tmp/x/log
+          grep -vE "^\s*$" /tmp/x/log | tail -c 45000 > up/${{ matrix.v }}.txt
+          if [ "${{ matrix.v }}" = 18.0 ]; then for m in arabybot_whatsapp arabybot_whatsapp_sale arabybot_whatsapp_stock; do $O -d t --modules=$m --i18n-export=/x/$m.pot --stop-after-init --log-level=error; cp /tmp/x/$m.pot up/; done; fi
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with: {name: "o-${{ matrix.v }}", path: up}
+  report:
+    needs: [odoo]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v6
+        with: {path: out, merge-multiple: true}
+      - run: |
+          cd out && for f in *.txt; do echo "== $f"; tail -c 9000 $f; done > ../s; mv ../s sum.txt; echo "$GITHUB_SHA" > sha; git init -q -b infra-odoo-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-odoo-report

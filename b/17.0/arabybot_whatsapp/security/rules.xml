@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="template_company" model="ir.rule">
+        <field name="name">WhatsApp templates of the company</field>
+        <field name="model_id" ref="model_arabybot_whatsapp_template"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_company" model="ir.rule">
+        <field name="name">WhatsApp messages to customers of the company</field>
+        <field name="model_id" ref="model_arabybot_whatsapp_rule"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="message_company" model="ir.rule">
+        <field name="name">WhatsApp messages of the company</field>
+        <field name="model_id" ref="model_arabybot_whatsapp_message"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

@@ -1,0 +1,15 @@
+{
+    'name': 'ArabyBot WhatsApp: quotations and orders',
+    'version': '19.0.1.0.0',
+    'category': 'Sales/Sales',
+    'summary': 'Quotations and confirmed orders with their PDF on WhatsApp, from your own number',
+    'author': 'ArabyBot',
+    'website': 'https://arabybot.com/integrations/odoo?lang=en',
+    'support': 'support@arabybot.com',
+    'license': 'LGPL-3',
+    'depends': ['arabybot_whatsapp', 'sale'],
+    'data': ['views/sale_order_views.xml'],
+    'post_init_hook': 'post_init_hook',
+    'auto_install': True,
+    'installable': True,
+}

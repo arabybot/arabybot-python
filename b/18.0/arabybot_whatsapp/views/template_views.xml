@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="template_list" model="ir.ui.view">
+        <field name="name">arabybot.whatsapp.template.list</field>
+        <field name="model">arabybot.whatsapp.template</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" duplicate="0">
+                <header>
+                    <button name="action_refresh" type="object" string="Refresh from ArabyBot" display="always" groups="base.group_system"/>
+                </header>
+                <field name="name"/>
+                <field name="languages"/>
+                <field name="count"/>
+                <field name="file"/>
+                <field name="waiting"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="template_form" model="ir.ui.view">
+        <field name="name">arabybot.whatsapp.template.form</field>
+        <field name="model">arabybot.whatsapp.template</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0" duplicate="0">
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <field name="languages"/>
+                        <field name="count"/>
+                        <field name="file"/>
+                        <field name="waiting"/>
+                    </group>
+                    <field name="body" nolabel="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="template_action" model="ir.actions.act_window">
+        <field name="name">WhatsApp Templates</field>
+        <field name="res_model">arabybot.whatsapp.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No template yet</p>
+            <p>Templates are written in ArabyBot and approved by Meta. The ready texts are under each message.</p>
+        </field>
+    </record>
+</odoo>
