@@ -1,0 +1,75 @@
+=== Camunda 8.8 07:22:50
+ Container connectors Created 
+ Container elasticsearch Starting 
+ Container elasticsearch Started 
+ Container elasticsearch Healthy 
+ Container orchestration Starting 
+ Container orchestration Started 
+ Container orchestration Healthy 
+ Container connectors Starting 
+ Container connectors Started 
+ Container elasticsearch Healthy 
+ Container orchestration Healthy 
+ Container connectors Healthy 
+Unable to find image 'node:24-alpine' locally
+24-alpine: Pulling from library/node
+83945018ef1d: Pulling fs layer
+da0a1c98e295: Pulling fs layer
+bb13f0333d2b: Pulling fs layer
+b2c0fd336fa5: Pulling fs layer
+83945018ef1d: Download complete
+da0a1c98e295: Download complete
+b2c0fd336fa5: Download complete
+ca2f7377a0cf: Download complete
+da0a1c98e295: Pull complete
+d9902ad27010: Download complete
+bb13f0333d2b: Download complete
+83945018ef1d: Pull complete
+b2c0fd336fa5: Pull complete
+bb13f0333d2b: Pull complete
+Digest: sha256:deb5d6677935319519001805859a80efb24b45a7e9e291f574809f3b938eba6f
+Status: Downloaded newer image for node:24-alpine
+67d52175705c
+mock node:24-alpine Up Less than a second
+connectors camunda/connectors-bundle:8.8.33 Up 8 seconds (healthy)
+orchestration camunda/camunda:8.8.51 Up 19 seconds (healthy)
+elasticsearch docker.elastic.co/elasticsearch/elasticsearch:8.17.10 Up 35 seconds (healthy)
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+[TypeError: fetch failed] {
+  [cause]: AggregateError [ECONNREFUSED]: 
+      at internalConnectMultiple (node:net:1492:18)
+      at afterConnectMultiple (node:net:2161:7) {
+    code: 'ECONNREFUSED',
+    [errors]: [
+      Error: connect ECONNREFUSED ::1:8080
+          at createConnectionError (node:net:2124:14)
+          at afterConnectMultiple (node:net:2154:16) {
+        errno: -111,
+        code: 'ECONNREFUSED',
+        syscall: 'connect',
+        address: '::1',
+        port: 8080
+      },
+      Error: connect ECONNREFUSED 127.0.0.1:8080
+          at createConnectionError (node:net:2124:14)
+          at afterConnectMultiple (node:net:2154:16) {
+        errno: -111,
+        code: 'ECONNREFUSED',
+        syscall: 'connect',
+        address: '127.0.0.1',
+        port: 8080
+      }
+    ]
+  }
+}
+
+Node.js v24.24.0
+done 07:24:03
+[]
+
+      2 WARN 1 --- [           main] i.c.client.spring.bean.SpringMethodInfo  : Parameter names of method execute could not be discovered. Please set compiler flag -parameters if you rely on parameter names (e.g. for variable names to fetch from Zeebe)
+      1 WARN 1 --- [-worker-ELG-1-4] i.c.client.impl.CamundaCallCredentials   : The request's security level does not guarantee that the credentials will be confidential.
+      1 WARN 1 --- [           main] s.p.CamundaClientPropertiesPostProcessor : No 'camunda.client.auth.method' detected, will be set to 'none'
