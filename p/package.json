@@ -1,0 +1,39 @@
+{
+  "name": "typedoc-plugin-arabic",
+  "version": "1.0.0",
+  "description": "Arabic for TypeDoc: page labels in Arabic, a right-to-left layout, and the right direction for each paragraph of a comment. Made by [ArabyBot](https://arabybot.com/developers?lang=en).",
+  "type": "module",
+  "exports": "./index.js",
+  "files": [
+    "index.js",
+    "direction.js",
+    "mirror.js",
+    "strings.js",
+    "arabic.css"
+  ],
+  "keywords": [
+    "typedoc-plugin",
+    "typedoc",
+    "arabic",
+    "rtl",
+    "right-to-left",
+    "bidi",
+    "i18n",
+    "documentation"
+  ],
+  "homepage": "https://arabybot.com/developers?lang=en",
+  "bugs": {
+    "email": "support@arabybot.com"
+  },
+  "author": "ArabyBot <support@arabybot.com> (https://arabybot.com/?lang=en)",
+  "license": "MIT",
+  "peerDependencies": {
+    "typedoc": "0.28.x"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}
