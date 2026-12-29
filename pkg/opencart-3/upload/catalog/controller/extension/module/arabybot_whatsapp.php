@@ -39,7 +39,7 @@ class ControllerExtensionModuleArabybotWhatsapp extends Controller
 		$given = $this->request->get['token'] ?? '';
 		if ($secret === '' || !is_string($given) || !hash_equals($secret, $given)) {
 			$this->response->addHeader(($this->request->server['SERVER_PROTOCOL'] ?? 'HTTP/1.1').' 403 Forbidden');
-			$this->response->setOutput('');
+			$this->response->setOutput('no'); // OpenCart sends no header with an empty page.
 			return;
 		}
 		$this->response->addHeader('Content-Type: text/plain; charset=utf-8');

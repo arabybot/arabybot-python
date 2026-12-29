@@ -39,7 +39,7 @@ The same steps with answers to common questions: [arabybot.com/integrations/open
 
 - **It never stops an order.** Whatever happens at WhatsApp or ArabyBot, the order goes through.
 - **It does not change OpenCart's files.** It listens through OpenCart's own events, so it does not clash with your theme or with other extensions.
-- **The customer does not wait** on hosting that runs PHP as FPM or LiteSpeed: the page is answered first and the message leaves afterwards. On other servers the time of sending, at most 15 seconds a message, is added to the last step.
+- **The customer does not wait** on hosting that runs PHP as FPM or LiteSpeed: the page is answered first and the message leaves afterwards. On other servers the time of sending is added to the last step, and after five seconds whatever is left waits for the next order.
 - **Never twice.** Each message has one reference, in the store and at ArabyBot. If the answer to a message was lost, it is marked "Not certain" and is not sent again by itself.
 - **It waits when it has to.** A message that cannot leave now is tried again for up to 36 hours: with the next order, when you press **Send what waits now**, or when your hosting opens the address shown under the log.
 - **Quiet when you want.** By default a new status is only told when **Notify Customer** is ticked in the order, as with OpenCart's own emails. You can also choose the statuses that count.

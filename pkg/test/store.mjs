@@ -10,7 +10,7 @@ const route = four ? 'extension/arabybot_whatsapp/module/arabybot_whatsapp' : 'e
 const sql = (q) => execFileSync('docker', ['exec', 'db', 'mariadb', '--default-character-set=utf8mb4', '-uroot', '-ppass', '-N', '-e', q, 'opencart'], { encoding: 'utf8' }).trim();
 const config = (key, value) => { sql(`DELETE FROM oc_setting WHERE store_id=0 AND \`key\`='${key}'`); sql(`INSERT INTO oc_setting SET store_id=0, code='config', \`key\`='${key}', value='${value}', serialized=0`); };
 const mode = (m) => writeFileSync(process.env.CALLS + '/mode', m), calls = () => { try { return readFileSync(process.env.CALLS + '/log.jsonl', 'utf8').trim().split('\n').filter(Boolean).map((l) => JSON.parse(l)); } catch { return []; } };
-const until = async (what, test) => { for (let i = 0; i < 60; i++) { if (await test()) return; await new Promise((r) => setTimeout(r, 250)); } throw new Error('never: ' + what + ' | calls ' + JSON.stringify(calls().slice(-3)) + ' | queue ' + sql('SELECT reference,status,attempts,reason FROM oc_arabybot_whatsapp')); };
+const until = async (what, test) => { for (let i = 0; i < 120; i++) { if (await test()) return; await new Promise((r) => setTimeout(r, 250)); } throw new Error('never: ' + what + ' | calls ' + JSON.stringify(calls().slice(-3)) + ' | queue ' + sql('SELECT reference,status,attempts,reason FROM oc_arabybot_whatsapp')); };
 const queue = (where) => sql(`SELECT status FROM oc_arabybot_whatsapp WHERE ${where} ORDER BY message_id DESC LIMIT 1`);
 const browser = await chromium.launch({ executablePath: process.env.CHROME });
 const ok = (what) => console.log(`ok ${V}: ${what}`);
@@ -96,9 +96,12 @@ try {
   sql(`UPDATE oc_order SET language_id=${arabic} WHERE order_id=${id}`); await move(id, 2, '', false); await move(id, 3, '', true); await until('the Arabic one', () => calls().length === from + 3); assert.deepEqual([calls().pop().language, calls().pop().variables[3]], ['ar', 'تم الشحن']); ok('an Arabic order gets the Arabic template and the status in Arabic');
 
   // ArabyBot is slow, down, or says no
-  mode('slow'); from = calls().length; const [slow, took] = await buy('+966 55 123 4567'); await until('all three', () => calls().length >= from + 3); assert.equal(calls().find((c) => c.reference.includes(`-order-${slow}-`)).to, '966551234567'); console.log(`   the order page took ${took} ms while ArabyBot needed 6 s for each message (PHP's own small server cannot answer first; a real one can)`);
-  mode('down'); const [down] = await buy('01001234568'); await until('the first try', () => queue(`order_id=${down} AND kind='order'`) === 'waiting' && sql(`SELECT attempts FROM oc_arabybot_whatsapp WHERE order_id=${down} AND kind='order'`) === '1');
   const cron = sql("SELECT value FROM oc_setting WHERE `key`='module_arabybot_whatsapp_cron'"), knock = (t) => fetch(`${U}index.php?route=${route}${four ? '.' : '/'}cron&token=${t}`);
+  mode('slow'); from = calls().length; const [slow, took] = await buy('+966 55 123 4567'); assert.equal(calls()[from].to, '966551234567');
+  if (process.env.FPM) { assert.ok(took < 5000, 'the customer waited ' + took + ' ms'); await until('all three', () => sql(`SELECT COUNT(*) FROM oc_arabybot_whatsapp WHERE order_id=${slow} AND status='sent'`) === '3'); mode(''); }
+  else { assert.ok(took < 12000, 'the customer waited ' + took + ' ms'); mode(''); assert.equal(await (await knock(cron)).text(), 'sent 2'); }
+  ok(`ArabyBot needs 6 s for each message: the order page opened after ${(took / 1000).toFixed(1)} s and all three messages left`);
+  mode('down'); const [down] = await buy('01001234568'); await until('the first try', () => queue(`order_id=${down} AND kind='order'`) === 'waiting' && sql(`SELECT attempts FROM oc_arabybot_whatsapp WHERE order_id=${down} AND kind='order'`) === '1');
   assert.equal((await knock('wrong')).status, 403); assert.equal((await knock('')).status, 403); mode(''); sql('UPDATE oc_arabybot_whatsapp SET next_at=NOW()'); assert.equal(await (await knock(cron)).text(), 'sent 3'); assert.equal(queue(`order_id=${down} AND kind='order'`), 'sent'); assert.equal(await (await knock(cron)).text(), 'sent 0');
   const tries = calls().filter((c) => c.reference.includes(`-order-${down}-`)); assert.equal(tries.length, 2); assert.equal(new Set(tries.map((c) => c.reference)).size, 1); ok('ArabyBot down: the order goes through, the message waits, and the scheduled address sends it once, with the same reference');
   mode('refuse'); const [no] = await buy('01001234569'); await until('refused', () => queue(`order_id=${no} AND kind='order'`) === 'failed'); mode('');

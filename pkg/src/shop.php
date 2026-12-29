@@ -197,13 +197,16 @@ class Shop
 		}
 		self::$waiting = true;
 		register_shutdown_function(function () {
+			$free = true;
 			if (function_exists('fastcgi_finish_request')) {
 				fastcgi_finish_request();
 			} elseif (function_exists('litespeed_finish_request')) {
 				litespeed_finish_request();
+			} else {
+				$free = false; // The customer still waits for the page.
 			}
 			try {
-				$this->run(10);
+				$this->run(10, $free ? 120 : 5);
 			} catch (\Throwable $e) {
 				$this->registry->get('log')->write('ArabyBot WhatsApp: '.$e->getMessage());
 			}
@@ -213,17 +216,22 @@ class Shop
 	/**
 	 * Send what waits.
 	 *
-	 * @param	int	$limit	At most this many
+	 * @param	int	$limit		At most this many
+	 * @param	int	$seconds	After this long the rest waits for the next time
 	 * @return	int	How many left
 	 */
-	public function run($limit = 50)
+	public function run($limit = 50, $seconds = 60)
 	{
+		$start = microtime(true);
 		$table = "`".DB_PREFIX."arabybot_whatsapp`";
 		// A request that died in the middle: the same reference is safe to send again.
 		$this->db->query("UPDATE ".$table." SET `status` = 'waiting' WHERE `status` = 'sending' AND `date_modified` < DATE_SUB(NOW(), INTERVAL 10 MINUTE)");
 		$this->db->query("UPDATE ".$table." SET `status` = 'failed', `reason` = CONCAT('TOO_OLD ', `reason`), `date_modified` = NOW() WHERE `status` = 'waiting' AND `date_added` < DATE_SUB(NOW(), INTERVAL ".self::HOURS." HOUR)");
 		$sent = 0;
 		foreach ($this->db->query("SELECT * FROM ".$table." WHERE `status` = 'waiting' AND `next_at` <= NOW() ORDER BY `message_id` LIMIT ".(int) $limit)->rows as $message) {
+			if (microtime(true) - $start > $seconds) {
+				break;
+			}
 			$this->db->query("UPDATE ".$table." SET `status` = 'sending', `attempts` = `attempts` + 1, `date_modified` = NOW() WHERE `message_id` = '".(int) $message['message_id']."' AND `status` = 'waiting'");
 			if ($this->db->countAffected() < 1) {
 				continue; // Another request took it.

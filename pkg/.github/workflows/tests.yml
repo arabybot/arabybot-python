@@ -23,9 +23,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { opencart: 4.1.0.4, php: "8.3" }
+          - { opencart: 4.1.0.4, php: "8.3", server: fpm }
           - { opencart: 4.0.2.3, php: "8.1" }
-          - { opencart: 3.0.5.1, php: "8.3" }
+          - { opencart: 3.0.5.1, php: "8.3", server: fpm }
           - { opencart: 3.0.3.9, php: "7.4" }
     steps:
       - uses: actions/checkout@v7
@@ -33,4 +33,4 @@ jobs:
         with: { node-version: "24", package-manager-cache: false }
       - run: npm install --ignore-scripts && npx playwright-core install --with-deps chromium-headless-shell
       - run: bash build.sh
-      - run: CHROME=$(find ~/.cache/ms-playwright -name chrome-headless-shell -type f | head -1) bash test/store.sh ${{ matrix.opencart }} ${{ matrix.php }}
+      - run: CHROME=$(find ~/.cache/ms-playwright -name chrome-headless-shell -type f | head -1) bash test/store.sh ${{ matrix.opencart }} ${{ matrix.php }} ${{ matrix.server }}
