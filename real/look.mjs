@@ -15,9 +15,15 @@ try {
   await page.goto('http://127.0.0.1:8000/connections'); await page.waitForTimeout(3000)
   if (await page.getByRole('button', { name: 'Close modal' }).count()) await page.getByRole('button', { name: 'Close modal' }).click()
   await page.waitForTimeout(800); await see('connections')
-  const add = page.getByRole('button', { name: /add connection/i }); if (await add.count()) { await add.first().click(); await page.waitForTimeout(2500) }
-  await see('add')
-  const search = page.getByPlaceholder(/search/i); console.log('search boxes', await search.count())
-  await search.last().fill('araby'); await page.waitForTimeout(2500); await see('searched')
+  const search = page.getByPlaceholder(/search/i).last()
+  const add = async (word) => { await search.fill(word); await page.waitForTimeout(1500); await page.getByRole('button', { name: 'Add', exact: true }).first().click(); await page.waitForTimeout(2500) }
+  await add('arabyhost'); await see('ah-dialog')
+  const ok = page.getByRole('dialog').getByRole('button', { name: /^(add|ok|yes)/i }); console.log('dialog buttons', await ok.count())
+  if (await ok.count()) { await ok.last().click(); await page.waitForTimeout(4000) }
+  await see('ah-settings')
+  await page.goto('http://127.0.0.1:8000/connections'); await page.waitForTimeout(3000)
+  await add('arabybot'); await see('ab-dialog')
+  if (await ok.count()) { await ok.last().click(); await page.waitForTimeout(4000) }
+  await see('ab-settings')
 } catch (e) { console.log('stopped:', e.message) }
 await browser.close()
