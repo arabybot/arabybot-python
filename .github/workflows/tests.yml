@@ -20,7 +20,7 @@ jobs:
       - uses: actions/checkout@v7
         with: { path: ours }
       - uses: actions/checkout@v7
-        with: { repository: wp-sms/wp-sms, path: plugin }
+        with: { repository: wp-sms/wp-sms, ref: development, path: plugin }
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '7.4'
