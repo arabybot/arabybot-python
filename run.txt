@@ -1,0 +1,13 @@
+
+Contao Package metadata linter
+==============================
+
+Validating package names
+ 0/4 [░░░░░░░░░░░░░░░░░░░░░░░░░░░░]   0%
+ 4/4 [▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓] 100%
+
+exit 0
+meta/arabybot/contao-whatsapp/en.yml: whatsapp 
+meta/arabyhost/contao-domain-expiry/en.yml: ssl 
+meta/arabybot/contao-whatsapp/de.yml: description gateway keywords whatsapp 
+meta/arabyhost/contao-domain-expiry/de.yml: description keywords ssl 
