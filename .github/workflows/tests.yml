@@ -1,0 +1,25 @@
+name: Open data registry check
+on:
+  push:
+    branches: [infra-odr]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.11' }
+      - run: |
+          set +e; mkdir -p out; pip install -q setuptools pykwalify==1.8.0 > out/pip.txt 2>&1; echo "pip $?" > out/sum.txt
+          printf '\nRegistryEntryAdded: "2026-12-30"\nRegistryEntryLastModified: "2026-12-30"\n' >> datasets/commoncrawl.yaml
+          bash _scripts/test.sh >> out/sum.txt 2>&1; echo "their test exit $?" >> out/sum.txt
+          python -c "import yaml;d=yaml.safe_load(open('datasets/commoncrawl.yaml'));[print(p) for p in d['DataAtWork']['Publications'][-2:]]" >> out/sum.txt 2>&1
+      - name: Report
+        if: always()
+        run: |
+          cd out && echo "$GITHUB_SHA" > sha; git init -q -b infra-odr-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-odr-report
