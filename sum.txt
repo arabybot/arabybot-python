@@ -1,0 +1,29 @@
+197 checks passed
+== 9.2.x-8.4-fpm
+ar ok
+fr ok
+PrestaShop 9.2.3, PHP 8.4.29
+ok 9.2.x-8.4-fpm: uploaded and installed in the Module Manager
+ok 9.2.x-8.4-fpm: connected, and the ready templates are chosen by themselves
+ok 9.2.x-8.4-fpm: saved; the key is never written back into the page
+ok 9.2.x-8.4-fpm: a test message
+ok 9.2.x-8.4-fpm: nobody reads the log without signing in
+ok 9.2.x-8.4-fpm: a guest orders: one message to the customer, one to each of the owner's numbers
+{"how":"","to":"33612345678","template":"prestashop_order","language":"en","variables":["Mona O'Hara","YOCFVRYEY","PrestaShop","€11.90","Cash on delivery (COD)"],"reference":"45241b9e-order-6-8"} {"how":"","to":"33655500001","template":"prestashop_new_order","language":"en","variables":["YOCFVRYEY","PrestaShop","€11.90","Cash on delivery (COD)","Mug Today is a good day"],"reference":"45241b9e-owner-6-8"}
+ok 9.2.x-8.4-fpm: a new status is told; one that PrestaShop writes no email for is not
+ok 9.2.x-8.4-fpm: the tracking number goes out once, with the carrier's name
+{"how":"","to":"33612345678","template":"prestashop_tracking","language":"en","variables":["Mona O'Hara","YOCFVRYEY","PrestaShop","Click and collect","LP123456789FR"],"reference":"45241b9e-tracking-6-f3a8d3320e"}
+ok 9.2.x-8.4-fpm: an Arabic order gets the Arabic template and the status in Arabic: تمت عملية الشحن
+ok 9.2.x-8.4-fpm: ArabyBot needs 6 s for each message: the order page opened after 0.4 s and all three messages left
+ok 9.2.x-8.4-fpm: ArabyBot down: the order goes through, the message waits, and the scheduled address sends it once, with the same reference
+ok 9.2.x-8.4-fpm: refused for good, and a customer without a number: written down, not repeated
+ok 9.2.x-8.4-fpm: uninstalled: nothing of it is left and the shop sells as before
+-- what PHP and PrestaShop wrote about this module
+      1 Starting module install: arabybotwhatsapp v1.0.0
+      1 Starting module uninstall: arabybotwhatsapp v1.0.0
+      1 doctrine.DEBUG: Executing statement: SELECT t0.id_tab AS id_tab_1, t0.id_parent AS id_parent_2, t0.position AS position_3, t0.module AS module_4, t0.class_name AS class_name_5, t0.route_name AS route_name_6, t0.active AS active_7, t0.enabled AS enabled_8, t0.icon AS icon_9, t0.wording AS wording_10, t0.wording_domain AS wording_domain_11 FROM ps_tab t0 WHERE t0.module = ? (parameters: array{"1":"a
+php 7.2: 197 checks passed
+php 7.4: 197 checks passed
+php 8.1: 197 checks passed
+php 8.5: 197 checks passed
+done
