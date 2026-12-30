@@ -15,7 +15,7 @@ docker run -d --name web --network ps $PORT -v shop:/var/www/html -v "$W/calls/c
   -e DB_SERVER=db -e DB_USER=root -e DB_PASSWD=pass -e DB_NAME=prestashop -e PS_INSTALL_AUTO=1 -e PS_DOMAIN=localhost:8080 -e PS_FOLDER_ADMIN=$ADMIN -e PS_FOLDER_INSTALL=installed \
   -e PS_LANGUAGE=en -e PS_COUNTRY=FR -e PS_ENABLE_SSL=0 -e ADMIN_MAIL=owner@example.com -e ADMIN_PASSWD=Prestashop-demo-1 prestashop/prestashop:$TAG > /dev/null
 if [ -n "$FPM" ]; then
-  printf ':80 {\n root * /var/www/html\n php_fastcgi web:9000\n file_server\n}\n' > "$W/Caddyfile"; docker pull -q caddy:2-alpine > /dev/null
+  printf ':80 {\n root * /var/www/html\n @back {\n  path /backoffice/*\n  not file\n }\n rewrite @back /backoffice/index.php\n php_fastcgi web:9000\n file_server\n}\n' > "$W/Caddyfile"; docker pull -q caddy:2-alpine > /dev/null
   docker run -d --name front --network ps -p 8080:80 -v shop:/var/www/html:ro -v "$W/Caddyfile":/etc/caddy/Caddyfile:ro caddy:2-alpine > /dev/null
 fi
 for i in $(seq 150); do docker logs web 2>&1 | grep -q "Starting web server\|installation failed" && break; sleep 3; done
