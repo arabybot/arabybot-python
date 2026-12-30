@@ -1,6 +1,6 @@
 {
     'name': 'WhatsApp Invoices',
-    'version': '18.0.1.0.1',
+    'version': '18.0.1.0.2',
     'category': 'Accounting/Accounting',
     'summary': 'Invoices with their PDF, payment reminders and receipts on WhatsApp from your own number, in Arabic, French and English. Works through the ArabyBot service.',
     'author': 'ArabyBot',

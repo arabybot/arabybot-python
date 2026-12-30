@@ -1,6 +1,6 @@
 {
     'name': 'WhatsApp Quotations',
-    'version': '18.0.1.0.1',
+    'version': '18.0.1.0.2',
     'category': 'Sales/Sales',
     'summary': 'Quotations and confirmed orders with their PDF on WhatsApp, from your own number',
     'author': 'ArabyBot',
@@ -9,6 +9,7 @@
     'license': 'LGPL-3',
     'depends': ['arabybot_whatsapp', 'sale'],
     'data': ['views/sale_order_views.xml'],
+    'images': ['static/description/banner.png'],
     'post_init_hook': 'post_init_hook',
     'auto_install': True,
     'installable': True,

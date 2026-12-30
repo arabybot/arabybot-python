@@ -1,6 +1,6 @@
 {
     'name': 'WhatsApp Deliveries',
-    'version': '20.0.1.0.1',
+    'version': '20.0.1.0.2',
     'category': 'Inventory/Inventory',
     'summary': 'Tell the customer on WhatsApp that the order has left the warehouse, with its tracking number',
     'author': 'ArabyBot',
@@ -9,6 +9,7 @@
     'license': 'LGPL-3',
     'depends': ['arabybot_whatsapp', 'stock'],
     'data': ['views/stock_picking_views.xml'],
+    'images': ['static/description/banner.png'],
     'post_init_hook': 'post_init_hook',
     'auto_install': True,
     'installable': True,
