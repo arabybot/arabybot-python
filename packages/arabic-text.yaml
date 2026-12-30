@@ -32,7 +32,7 @@ maintainers:
 versions:
 - id: "1.0.0"
   date: "2026-12-30"
-  sha256: "c8117f2e93b89689b648d3870ebbd6f35f2e78064ab374b561e616a1b761911d"
+  sha256: "315f27863c757ef965c4a2921e7748988e2f4be65532bb1deea969c3691089c9"
   url: "https://github.com/arabybot/octave-arabic-text/archive/refs/tags/v1.0.0.tar.gz"
   depends:
   - "octave (>= 6.1.0)"
