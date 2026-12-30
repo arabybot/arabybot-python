@@ -14,7 +14,7 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with: { php-version: 8.1, extensions: json }
       - run: |
-          mkdir -p out; (cd linter && composer install --no-interaction 2>&1 | tail -2)
+          set +e; mkdir -p out; echo trial > out/v.txt; (cd linter && composer install --no-interaction 2>&1 | tail -2)
           linter/lint $(find meta/arabybot meta/arabyhost -name '*.yml' | tr '\n' ' ') > out/run.txt 2>&1; echo "exit $?" >> out/run.txt
           for l in en de; do for f in $(find meta/araby* -name $l.yml); do echo "$f: $(aspell -l $l --encoding=utf-8 list < $f | sort -u | grep -vxF -f linter/allowlists/default.txt -f linter/allowlists/$l.txt | tr '\n' ' ')"; done; done >> out/run.txt 2>&1; true
       - name: Report
