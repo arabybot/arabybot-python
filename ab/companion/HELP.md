@@ -1,4 +1,6 @@
-## ArabyBot WhatsApp
+## ArabyBot Messaging
+
+**This connection talks to the ArabyBot API and needs an ArabyBot account and its API key.** It is not a general WhatsApp connection: it does not work with the WhatsApp app or with another provider's account.
 
 Press a button and your crew, your speakers or your guests get a WhatsApp message: "Doors in five minutes", "Speaker 3 to the stage", "The stream is down". The messages leave from your own business number through [ArabyBot](https://arabybot.com/?lang=en) and Meta's official WhatsApp Business API, so no phone has to stay connected.
 

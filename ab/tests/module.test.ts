@@ -22,7 +22,7 @@ function companion(): any {
 	host.context = {
 		_isInstanceContext: true,
 		id: 'x',
-		label: 'whatsapp',
+		label: 'arabybot',
 		upgradeScripts: [],
 		saveConfig() {},
 		updateStatus: (state: string, message: string) => host.status.push([state, message]),

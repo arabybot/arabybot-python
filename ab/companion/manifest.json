@@ -1,14 +1,14 @@
 {
 	"$schema": "../node_modules/@companion-module/base/assets/manifest.schema.json",
 	"type": "connection",
-	"id": "arabybot-whatsapp",
-	"name": "ArabyBot WhatsApp",
-	"shortname": "whatsapp",
-	"description": "Send WhatsApp messages to your crew or your guests from a button",
+	"id": "arabybot-messaging",
+	"name": "ArabyBot Messaging",
+	"shortname": "arabybot",
+	"description": "Sends messages through the ArabyBot API. Needs an ArabyBot account and its API key",
 	"version": "0.0.0",
 	"license": "MIT",
-	"repository": "git+https://github.com/bitfocus/companion-module-arabybot-whatsapp.git",
-	"bugs": "https://github.com/bitfocus/companion-module-arabybot-whatsapp/issues",
+	"repository": "git+https://github.com/bitfocus/companion-module-arabybot-messaging.git",
+	"bugs": "https://github.com/bitfocus/companion-module-arabybot-messaging/issues",
 	"maintainers": [
 		{
 			"name": "ArabyBot",
@@ -23,6 +23,6 @@
 	},
 	"legacyIds": [],
 	"manufacturer": "ArabyBot",
-	"products": ["WhatsApp"],
+	"products": ["Messaging API"],
 	"keywords": ["message", "notification", "alert", "sms", "chat"]
 }

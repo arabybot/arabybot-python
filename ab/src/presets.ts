@@ -70,7 +70,7 @@ export function UpdatePresets(self: ModuleInstance): void {
 			type: 'simple',
 			name: 'The last message',
 			style: {
-				text: '$(arabybot-whatsapp:last_result)\\n$(arabybot-whatsapp:last_time)',
+				text: '$(arabybot-messaging:last_result)\\n$(arabybot-messaging:last_time)',
 				size: 'auto',
 				color: 0xffffff,
 				bgcolor: 0x000000,
