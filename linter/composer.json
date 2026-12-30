@@ -1,0 +1,40 @@
+{
+    "name": "contao/package-metadata-linter",
+    "description": "A linter for the package meta data",
+    "type": "project",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Yanick Witschi",
+            "email": "yanick.witschi@terminal42.ch"
+        },
+        {
+            "name": "Andreas Schempp",
+            "email": "andreas.schempp@terminal42.ch"
+        }
+    ],
+    "require": {
+        "php": "^8.1",
+        "ext-json": "*",
+        "symfony/console": "^6.0",
+        "symfony/finder": "^6.0",
+        "symfony/yaml": "^6.0",
+        "symfony/http-client": "^6.0",
+        "symfony/process": "^6.0",
+        "justinrainbow/json-schema": "^5.2",
+        "composer/composer": "^2.3"
+    },
+    "autoload": {
+        "psr-4": {
+            "Contao\\PackageMetaDataLinter\\": "src/"
+        }
+    },
+    "scripts": {
+        "cs-fixer": "@php ../tools/ecs/vendor/bin/ecs check src/ --fix --ansi"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    }
+}
