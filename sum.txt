@@ -1,0 +1,149 @@
+v26.15.0
+=== ab install
+[94m➤[39m YN0085: │ [38;5;160m-[39m [38;5;173marabybot-whatsapp[39m[38;5;111m@[39m[38;5;111mworkspace:.[39m
+::endgroup::
+[94m➤[39m [90mYN0000[39m: └ Completed
+[94m➤[39m [90mYN0000[39m: ┌ Fetch step
+::group::Fetch step
+[94m➤[39m YN0013: │ [38;5;220m143[39m packages were added to the project ([38;5;160m+ 99.18 MiB[39m).
+::endgroup::
+[94m➤[39m [90mYN0000[39m: └ Completed in 1s 744ms
+[94m➤[39m [90mYN0000[39m: ┌ Link step
+::group::Link step
+[93m➤[39m YN0004: │ [38;5;173mesbuild[39m[38;5;111m@[39m[38;5;111mnpm:0.28.2[39m lists build scripts, but all build scripts have been disabled.
+[94m➤[39m YN0007: │ [38;5;173marabybot-messaging[39m[38;5;111m@[39m[38;5;111mworkspace:.[39m must be built because it never has been before or the last one failed
+::endgroup::
+[94m➤[39m [90mYN0000[39m: └ Completed in 0s 454ms
+[93m➤[39m YN0000: · Done with warnings in 2s 276ms
+=== ab format
+=== ab build
+exit 0
+=== ab lint
+exit 0
+=== ab test
+✔ numbers as people write them (1.625898ms)
+✔ keys (0.190145ms)
+✔ values of a template (0.30681ms)
+✔ a text goes out once (19.767065ms)
+✔ a template carries its values and the sender (0.288643ms)
+✔ it tries again with the same reference (10.815877ms)
+✔ a refusal is final and says why (0.690405ms)
+✔ closing the connection ends the waiting (21.105322ms)
+[DEBUG] Initializing
+[ERROR] Not sent: There is no send key in the settings of the connection
+[DEBUG] Initializing
+[INFO] Sent to 2010...67
+✔ without a key it says what is missing and sends nothing (23.175912ms)
+[DEBUG] Initializing
+[ERROR] Not sent to 9665...67: template_missing: No such template
+[ERROR] Not sent to 2010...67: template_missing: No such template
+✔ a button sends, turns green for its time, and other buttons do not (1190.672956ms)
+[ERROR] Not sent to 9665...67: template_missing: No such template
+[INFO] Sent to 9665...67
+[INFO] Sent to 2010...67
+[DEBUG] Initializing
+✔ a failure is red, says why, and a refused key changes the status (63.874574ms)
+✔ presets name only what exists (0.837585ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1378.351867
+exit 0
+=== ab package
+Building for: /home/runner/work/arabybot-python/w/ab
+Tools path: /home/runner/work/arabybot-python/w/ab/node_modules/@companion-module/tools
+Framework path: /home/runner/work/arabybot-python/w/ab/node_modules/@companion-module/base
+Native prebuilds: none found
+Writing compressed package output to arabybot-messaging-1.0.0.tgz
+exit 0
+Checking for: /home/runner/work/arabybot-python/w/ab
+Tools path: /home/runner/work/arabybot-python/w/ab/node_modules/@companion-module/tools
+Framework path: /home/runner/work/arabybot-python/w/ab/node_modules/@companion-module/base
+check 0
+-rw-r--r-- 1 runner runner 8277 Dec 30 18:52 arabybot-messaging-1.0.0.tgz
+
+pkg:
+total 12
+drwxr-xr-x  3 runner runner 4096 Dec 30 18:52 .
+drwxr-xr-x 11 runner runner 4096 Dec 30 18:52 ..
+drwxr-xr-x  3 runner runner 4096 Dec 30 18:52 arabybot-messaging
+=== ah install
+[94m➤[39m [90mYN0000[39m: ┌ Resolution step
+::group::Resolution step
+::endgroup::
+[94m➤[39m [90mYN0000[39m: └ Completed
+[94m➤[39m [90mYN0000[39m: ┌ Fetch step
+::group::Fetch step
+::endgroup::
+[94m➤[39m [90mYN0000[39m: └ Completed
+[94m➤[39m [90mYN0000[39m: ┌ Link step
+::group::Link step
+[93m➤[39m YN0004: │ [38;5;173mesbuild[39m[38;5;111m@[39m[38;5;111mnpm:0.28.2[39m lists build scripts, but all build scripts have been disabled.
+[94m➤[39m YN0007: │ [38;5;173marabyhost-domain-expiry[39m[38;5;111m@[39m[38;5;111mworkspace:.[39m must be built because it never has been before or the last one failed
+::endgroup::
+[94m➤[39m [90mYN0000[39m: └ Completed in 0s 523ms
+[93m➤[39m YN0000: · Done with warnings in 0s 713ms
+=== ah format
+=== ah build
+exit 0
+=== ah lint
+exit 0
+=== ah test
+✔ a domain over RDAP (302.297802ms)
+✔ endings of two parts (0.338648ms)
+✔ states (0.474722ms)
+✔ a country without RDAP (1.236634ms)
+✔ dates the way registries write them (0.378197ms)
+✔ certificates (41.504903ms)
+[DEBUG] Initializing
+[DEBUG] later.com: ok 
+[DEBUG] www.soon.com: ok 
+[DEBUG] Initializing
+[DEBUG] soon.com: ok 
+✔ days, dates and what ends first (329.398627ms)
+[DEBUG] later.com: ok 
+[DEBUG] Initializing
+[DEBUG] Initializing
+[DEBUG] soon.com: silent 
+✔ changing the list keeps what is known and does not ask again (1003.160746ms)
+[DEBUG] Initializing
+[DEBUG] soon.com: ok 
+✔ no domain, no internet (51.476401ms)
+[DEBUG] soon.com: certificate silent 
+✔ presets name only what exists (101.959353ms)
+✔ days are whole days (1.029453ms)
+✔ names (4.182668ms)
+✔ what ends first (0.379819ms)
+✔ what counts as trouble (0.436584ms)
+✔ a silent registry does not wipe out the date (0.177516ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1796.733558
+exit 0
+=== ah package
+Building for: /home/runner/work/arabybot-python/w/ah
+Tools path: /home/runner/work/arabybot-python/w/ah/node_modules/@companion-module/tools
+Framework path: /home/runner/work/arabybot-python/w/ah/node_modules/@companion-module/base
+Native prebuilds: none found
+Writing compressed package output to arabyhost-domain-expiry-1.0.0.tgz
+exit 0
+Checking for: /home/runner/work/arabybot-python/w/ah
+Tools path: /home/runner/work/arabybot-python/w/ah/node_modules/@companion-module/tools
+Framework path: /home/runner/work/arabybot-python/w/ah/node_modules/@companion-module/base
+check 0
+-rw-r--r-- 1 runner runner 10181 Dec 30 18:53 arabyhost-domain-expiry-1.0.0.tgz
+
+pkg:
+total 12
+drwxr-xr-x  3 runner runner 4096 Dec 30 18:53 .
+drwxr-xr-x 11 runner runner 4096 Dec 30 18:53 ..
+drwxr-xr-x  3 runner runner 4096 Dec 30 18:53 arabyhost-domain-expiry

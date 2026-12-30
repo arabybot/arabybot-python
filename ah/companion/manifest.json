@@ -1,0 +1,28 @@
+{
+	"$schema": "../node_modules/@companion-module/base/assets/manifest.schema.json",
+	"type": "connection",
+	"id": "arabyhost-domain-expiry",
+	"name": "ArabyHost Domain Expiry",
+	"shortname": "domains",
+	"description": "Shows how many days your domains and TLS certificates have left",
+	"version": "0.0.0",
+	"license": "MIT",
+	"repository": "git+https://github.com/bitfocus/companion-module-arabyhost-domain-expiry.git",
+	"bugs": "https://github.com/bitfocus/companion-module-arabyhost-domain-expiry/issues",
+	"maintainers": [
+		{
+			"name": "ArabyHost",
+			"email": "support@arabyhost.com"
+		}
+	],
+	"runtime": {
+		"type": "node26",
+		"api": "nodejs-ipc",
+		"apiVersion": "0.0.0",
+		"entrypoint": "../dist/main.js"
+	},
+	"legacyIds": [],
+	"manufacturer": "ArabyHost",
+	"products": ["Domain Expiry"],
+	"keywords": ["certificate", "tls", "ssl", "https", "website", "whois", "rdap", "monitoring"]
+}
