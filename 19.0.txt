@@ -1,0 +1,61 @@
+2026-12-30 05:51:08,950 1 WARNING ? odoo.tools.config: option --without-demo: since 19.0, invalid boolean value: 'all', assume True 
+2026-12-30 05:51:08,951 1 WARNING ? odoo.tools.config: missing --http-interface/http_interface, using 0.0.0.0 by default, will change to 127.0.0.1 in 20.0 
+3fa5b33a08e3a732d01402f1c14d42cdd5a9e81c34ac1f7f7895261d5a017dc5
+in
+wrong key: Invalid Operation  ArabyBot did not accept this: The send key is not right.  Close / ArabyBot did not accept this: The send key is not right.
+right key: 
+connected: +201000000000 (Nile Office) | time zone 
+rules: ['\t\n\u200b\n\tNew invoice\todoo_invoice_new\tar, en, fr\t', '\t\n\u200b\n\tReminder before the due date\todoo_invoice_reminder\tar, en, fr\t2', '\t\n\u200b\n\tReminder after the due date\todoo_invoice_overdue\tar, en, fr\t3,10', '\t\n\u200b\n\tInvoice paid\todoo_invoice_paid\tar, en, fr\t', '\t\n\u200b\n\tOrder has left the warehouse\todoo_delivery_done\tar, en, fr\t', '\t\n\u200b\n\tQuotation\todoo_proposal_new\tar, en, fr\t', '\t\n\u200b\n\tOrder confirmed\todoo_order_new\tar, en, fr\t']
+[{'id': 1, 'event': 'invoice_new', 'template_id': [1, 'odoo_invoice_new']}, {'id': 2, 'event': 'invoice_reminder', 'template_id': [2, 'odoo_invoice_reminder']}, {'id': 3, 'event': 'invoice_overdue', 'template_id': [3, 'odoo_invoice_overdue']}, {'id': 4, 'event': 'invoice_paid', 'template_id': [4, 'odoo_invoice_paid']}, {'id': 5, 'event': 'delivery_done', 'template_id': [7, 'odoo_delivery_done']}, {'id': 6, 'event': 'proposal_new', 'template_id': [5, 'odoo_proposal_new']}, {'id': 7, 'event': 'order_new', 'template_id': [6, 'odoo_order_new']}]
+on True None
+tabs ['Values', 'Ready text']
+good posted 
+button 1
+asks: Already sent on WhatsApp on 12/30/2026 07:52 AM. Template Language Phone Document INV-2026-00004.pdf Place Value {{1}} Nour Trading {{2}} INV/2026/00004 {{3}} 1,500.00 EGP {{4}} 13 January 2027 Hello Nour Trading, Your invoice INV/2026/00004 for 1,500.00 EGP is attached. It is due on 13 January 2027. Thank you.
+phone +201001234567
+after: The message is on its way. The answer appears in the notes of the document.
+notes: ['Sent on WhatsApp to \u200e+201001234567\u200e: New invoice', 'Sent on WhatsApp to \u200e+201001234567\u200e: New invoice', '']
+refused posted 
+button 1
+asks: Template Language Phone Document INV-2026-00005.pdf Place Value {{1}} Refused Shop {{2}} INV/2026/00005 {{3}} 1 500,00 EGP {{4}} 13 janvier 2027 Bonjour Refused Shop, Votre facture INV/2026/00005 d'un montant de 1 500,00 EGP est jointe à ce message. Elle est à régler au plus tard le 13 janvier 2027. Merci.
+phone +201000000009
+after: The message is on its way. The answer appears in the notes of the document.
+notes: ['Not sent on WhatsApp: New invoice. The number is not right.', 'Not sent on WhatsApp: New invoice. The number is not right.', '']
+arabic posted 
+button 1
+notes: ['Sent on WhatsApp to \u200e+201112223344\u200e: New invoice', '']
+order button 1
+order notes: ['Sent on WhatsApp to \u200e+201112223344\u200e: Order confirmed', 'Sales Order created']
+hours True zone [{'id': 1, 'arabybot_tz': 'Africa/Cairo'}]
+en_US settings overflow 0 | Save Discard Settings General Settings Sales Inventory Invoicing WhatsApp ArabyBot Send key In ArabyBot open Developer tools, make a send key and paste it here, then save. For each message you turn on, ArabyBot receives the customer's number, the values of the template and the portal link of the PDF. Connected: +201000000000 (Ni
+en_US rules overflow 0 | Refresh the templates What Customers Are Told 1-7 / 7 On Message Template Languages Days ​ New invoice odoo_invoice_new ar, en, fr ​ Reminder before the due date odoo_invoice_reminder ar, en, fr 2 ​ Reminder after the due date odoo_invoice_overdue ar, en, fr 3,10 ​ Invoice paid odoo_invoice_paid ar, en, fr ​ Order has left the w
+en_US messages overflow 0 | WhatsApp Messages 1-6 / 6 Date Message Document Customer Phone Note State Dec 30, 7:53 AM Order confirmed S00001 مكتبة الأمل 201112223344 Sent Dec 30, 7:53 AM New invoice INV/2026/00006 مكتبة الأمل 201112223344 Sent Dec 30, 7:53 AM New invoice INV/2026/00005 Refused Shop 201000000009 The number is not right. Not sent Dec 30, 7:5
+en_US templates overflow 0 | Refresh from ArabyBot WhatsApp Templates 1-7 / 7 Name Languages Values With a document Waits for Meta odoo_delivery_done ar, en, fr 3 odoo_invoice_new ar, en, fr 4 odoo_invoice_overdue ar, en, fr 4 odoo_invoice_paid ar, en, fr 3 odoo_invoice_reminder ar, en, fr 4 odoo_order_new ar, en, fr 3 odoo_proposal_new ar, en, fr 4 
+fr_FR settings overflow 0 | Enregistrer Ignorer Paramètres Paramètres généraux Ventes Inventaire Facturation WhatsApp ArabyBot Clé d'envoi Dans ArabyBot, ouvrez les outils de développement, créez une clé d'envoi, collez-la ici, puis enregistrez. Pour chaque message activé, ArabyBot reçoit le numéro du client, les valeurs du modèle et le lien du PDF dans le
+fr_FR rules overflow 0 | Actualiser les modèles Ce que reçoivent les clients 1-7 / 7 Actif Message Modèle Langues Jours ​ Nouvelle facture odoo_invoice_new ar, en, fr ​ Rappel avant l'échéance odoo_invoice_reminder ar, en, fr 2 ​ Rappel après l'échéance odoo_invoice_overdue ar, en, fr 3,10 ​ Facture payée odoo_invoice_paid ar, en, fr ​ Commande partie d
+fr_FR messages overflow 0 | Messages WhatsApp 1-6 / 6 Date Message Document Client Téléphone Note État 30 déc., 07:53 Commande confirmée S00001 مكتبة الأمل 201112223344 Envoyé 30 déc., 07:53 Nouvelle facture INV/2026/00006 مكتبة الأمل 201112223344 Envoyé 30 déc., 07:53 Nouvelle facture INV/2026/00005 Refused Shop 201000000009 The number is not right. Non e
+fr_FR templates overflow 0 | Actualiser depuis ArabyBot Modèles WhatsApp 1-7 / 7 Nom Langues Valeurs Avec un document Attend Meta odoo_delivery_done ar, en, fr 3 odoo_invoice_new ar, en, fr 4 odoo_invoice_overdue ar, en, fr 4 odoo_invoice_paid ar, en, fr 3 odoo_invoice_reminder ar, en, fr 4 odoo_order_new ar, en, fr 3 odoo_proposal_new ar, en, fr 4 
+ar_001 settings overflow 0 | حفظ إهمال الإعدادات الإعدادات العامة المبيعات المخزون الفوترة واتساب عربي بوت مفتاح الإرسال في عربي بوت افتح «أدوات المطورين»، وأنشئ مفتاح إرسال، والصقه هنا، ثم احفظ. ومع كل رسالة تشغّلها يصل إلى عربي بوت رقم العميل وقيم القالب ورابط ملف PDF في بوابة العملاء. متصل: +201000000000 (Nile Office) حدّث القوالباختر الرسائلالشرح خطوة ب
+ar_001 rules overflow 0 | حدّث القوالب ما يصل إلى العملاء 1-7 / 7 مشغَّلة الرسالة القالب اللغات الأيام ​ فاتورة جديدة odoo_invoice_new ar, en, fr ​ تذكير قبل موعد السداد odoo_invoice_reminder ar, en, fr 2 ​ تذكير بعد موعد السداد odoo_invoice_overdue ar, en, fr 3,10 ​ سداد الفاتورة odoo_invoice_paid ar, en, fr ​ خروج الطلب من المخزن odoo_delivery_done ar,
+ar_001 messages overflow 0 | رسائل واتساب 1-6 / 6 التاريخ الرسالة المستند العميل الهاتف ملاحظة الحالة ٣٠ ديسمبر، ٧:٥٣ ص تأكيد الطلب S00001 مكتبة الأمل 201112223344 أُرسلت ٣٠ ديسمبر، ٧:٥٣ ص فاتورة جديدة INV/2026/00006 مكتبة الأمل 201112223344 أُرسلت ٣٠ ديسمبر، ٧:٥٣ ص فاتورة جديدة INV/2026/00005 Refused Shop 201000000009 The number is not right. لم تُرسل ٣٠ د
+ar_001 templates overflow 0 | حدّث من عربي بوت قوالب واتساب 1-7 / 7 الاسم اللغات القيم معه مستند ينتظر ميتا odoo_delivery_done ar, en, fr 3 odoo_invoice_new ar, en, fr 4 odoo_invoice_overdue ar, en, fr 4 odoo_invoice_paid ar, en, fr 3 odoo_invoice_reminder ar, en, fr 4 odoo_order_new ar, en, fr 3 odoo_proposal_new ar, en, fr 4 
+phone settings 0
+phone rules 0
+phone messages 0
+page errors []
+--- sent
+SENT {"to": "201001234567", "template": "odoo_invoice_new", "language": "en", "reference": "odoo-07796017-1", "variables": ["Nour Trading", "INV/2026/00004", "1,500.00 EGP", "13 January 2027"], "header": {"link": "https://erp.example.com/my/invoices/1?access_token=64f2d7f6-088b-41b5-925a-0b26d010fd61&report_type=pdf&download=true", "filename": "INV-2026-00004.pdf"}}
+SENT {"to": "201001234567", "template": "odoo_invoice_new", "language": "en", "reference": "odoo-07796017-2", "variables": ["Nour Trading", "INV/2026/00004", "1,500.00 EGP", "13 January 2027"], "header": {"link": "https://erp.example.com/my/invoices/1?access_token=64f2d7f6-088b-41b5-925a-0b26d010fd61&report_type=pdf&download=true", "filename": "INV-2026-00004.pdf"}}
+SENT {"to": "201000000009", "template": "odoo_invoice_new", "language": "fr", "reference": "odoo-07796017-3", "variables": ["Refused Shop", "INV/2026/00005", "1 500,00 EGP", "13 janvier 2027"], "header": {"link": "https://erp.example.com/my/invoices/2?access_token=b3983c81-1852-4933-a661-c8b35a52dca1&report_type=pdf&download=true", "filename": "INV-2026-00005.pdf"}}
+SENT {"to": "201000000009", "template": "odoo_invoice_new", "language": "fr", "reference": "odoo-07796017-4", "variables": ["Refused Shop", "INV/2026/00005", "1 500,00 EGP", "13 janvier 2027"], "header": {"link": "https://erp.example.com/my/invoices/2?access_token=b3983c81-1852-4933-a661-c8b35a52dca1&report_type=pdf&download=true", "filename": "INV-2026-00005.pdf"}}
+SENT {"to": "201112223344", "template": "odoo_invoice_new", "language": "ar", "reference": "odoo-07796017-5", "variables": ["مكتبة الأمل", "INV/2026/00006", "1,500.00 EGP", "13 يناير 2027"], "header": {"link": "https://erp.example.com/my/invoices/3?access_token=2ff1cdae-d148-4e15-bcea-815d82472bf1&report_type=pdf&download=true", "filename": "INV-2026-00006.pdf"}}
+SENT {"to": "201112223344", "template": "odoo_order_new", "language": "ar", "reference": "odoo-07796017-6", "variables": ["مكتبة الأمل", "S00001", "1,500.00 USD"], "header": {"link": "https://erp.example.com/my/orders/1?access_token=c0074b08-f8a2-48f8-a878-3249427127be&report_type=pdf&download=true", "filename": "S00001.pdf"}}
+--- the PDF from outside
+200 application/pdf 25971
+%PDF-
+without the key in the link: 303
+--- server log
+2026-12-30 05:52:04,349 1 WARNING ? odoo.tools.config: missing --http-interface/http_interface, using 0.0.0.0 by default, will change to 127.0.0.1 in 20.0 
+2026-12-30 05:52:18,579 1 WARNING t odoo.http: ArabyBot did not accept this: The send key is not right. 
+2026-12-30 05:54:48,890 1 WARNING t odoo.addons.base.models.ir_actions_report: wkhtmltopdf: Exit with code 1 due to network error: HostNotFoundError
+ 
