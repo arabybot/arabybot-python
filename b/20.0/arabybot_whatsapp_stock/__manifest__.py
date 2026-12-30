@@ -1,6 +1,6 @@
 {
-    'name': 'ArabyBot WhatsApp: deliveries',
-    'version': '20.0.1.0.0',
+    'name': 'WhatsApp Deliveries',
+    'version': '20.0.1.0.1',
     'category': 'Inventory/Inventory',
     'summary': 'Tell the customer on WhatsApp that the order has left the warehouse, with its tracking number',
     'author': 'ArabyBot',

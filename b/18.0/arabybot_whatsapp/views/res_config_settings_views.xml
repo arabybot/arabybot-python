@@ -9,7 +9,7 @@
             <xpath expr="//form" position="inside">
                 <app data-string="WhatsApp" string="WhatsApp" name="arabybot_whatsapp" logo="/arabybot_whatsapp/static/description/icon.png">
                     <block title="ArabyBot" name="arabybot_connection">
-                        <setting string="Send key" help="In ArabyBot open Developer tools, make a send key and paste it here, then save." company_dependent="1">
+                        <setting string="Send key" help="In ArabyBot open Developer tools, make a send key and paste it here, then save. For each message you turn on, ArabyBot receives the customer's number, the values of the template and the portal link of the PDF." company_dependent="1">
                             <field name="arabybot_key" class="o_force_ltr" password="True" placeholder="abk_..."/>
                             <div class="text-success mt-2" invisible="not arabybot_number">Connected: <field name="arabybot_number" class="oe_inline o_force_ltr"/></div>
                             <div class="text-danger mt-2" invisible="not arabybot_problem"><field name="arabybot_problem" class="oe_inline"/></div>

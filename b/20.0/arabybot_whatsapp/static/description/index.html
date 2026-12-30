@@ -1,6 +1,7 @@
 <section class="container py-4">
   <h1 style="font-size:34px;font-weight:700">Invoices, payment reminders and orders on WhatsApp</h1>
   <p style="font-size:18px">From your company's own official number, in Arabic, French or English, by each customer's language. It needs only Odoo Community.</p>
+  <div class="alert alert-info" style="font-size:16px"><strong>Before you install:</strong> this module works through an outside service, ArabyBot. You need an ArabyBot account whose plan has Developer tools (a paid subscription), and WhatsApp's own charges for template messages apply. The module itself is free and open source (LGPL-3).</div>
   <img src="send-en.png" alt="The WhatsApp button on an invoice shows the message before it leaves" class="img-fluid border" />
 </section>
 
@@ -36,12 +37,6 @@
 </section>
 
 <section class="container py-4">
-  <h2 style="font-size:26px;font-weight:700">بالعربية</h2>
-  <p dir="rtl" style="font-size:18px;text-align:right">الفاتورة على واتساب ومعها ملف PDF فور اعتمادها، وتذكير قبل موعد السداد وبعده، وعروض الأسعار وتأكيد الطلبات وخروجها من المخزن، من رقم شركتك الرسمي وبلغة عميلك.</p>
-  <img src="send-ar.png" alt="زر واتساب في فاتورة أودو يعرض الرسالة قبل إرسالها" class="img-fluid border" />
-</section>
-
-<section class="container py-4">
   <h2 style="font-size:26px;font-weight:700">Start</h2>
   <ol style="font-size:16px;line-height:1.7">
     <li>In ArabyBot, connect your WhatsApp number and make a send key under Developer tools.</li>
@@ -50,7 +45,11 @@
     <li>Press WhatsApp on an invoice of your own number, then turn on the messages you want.</li>
   </ol>
   <img src="settings-en.png" alt="The settings: the key, the number, the hours and the consent" class="img-fluid border" />
-  <p class="mt-3"><strong>What it costs:</strong> the module is free. It needs an ArabyBot plan with Developer tools, and Meta charges for template messages by the customer's country. For the PDF, Odoo must open from the internet over https.</p>
-  <p><strong>What leaves your server:</strong> the customer's number, the values in the template and the customer portal link of the PDF.</p>
+  <p class="mt-3">For the PDF, Odoo must open from the internet over https.</p>
+</section>
+
+<section class="container py-4">
+  <h2 style="font-size:26px;font-weight:700">What leaves your server</h2>
+  <p style="font-size:16px">Nothing is sent before you save a key and turn a message on. For each message, ArabyBot then receives the customer's phone number, the values that fill the template and, for a document, the customer portal link of its PDF, and passes them to WhatsApp (Meta). The module collects no statistics. ArabyBot's privacy policy is on arabybot.com, page "privacy".</p>
   <p>Questions: support@arabybot.com</p>
 </section>
