@@ -1,6 +1,6 @@
 {
-    'name': 'ArabyBot WhatsApp: quotations and orders',
-    'version': '18.0.1.0.0',
+    'name': 'WhatsApp Quotations',
+    'version': '18.0.1.0.1',
     'category': 'Sales/Sales',
     'summary': 'Quotations and confirmed orders with their PDF on WhatsApp, from your own number',
     'author': 'ArabyBot',

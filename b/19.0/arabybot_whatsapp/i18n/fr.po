@@ -277,8 +277,8 @@ msgstr ""
 
 #. module: arabybot_whatsapp
 #: model_terms:ir.ui.view,arch_db:arabybot_whatsapp.settings_form
-msgid "In ArabyBot open Developer tools, make a send key and paste it here, then save."
-msgstr "Dans ArabyBot, ouvrez les outils de développement, créez une clé d'envoi, collez-la ici, puis enregistrez."
+msgid "In ArabyBot open Developer tools, make a send key and paste it here, then save. For each message you turn on, ArabyBot receives the customer's number, the values of the template and the portal link of the PDF."
+msgstr "Dans ArabyBot, ouvrez les outils de développement, créez une clé d'envoi, collez-la ici, puis enregistrez. Pour chaque message activé, ArabyBot reçoit le numéro du client, les valeurs du modèle et le lien du PDF dans le portail."
 
 #. module: arabybot_whatsapp
 #. odoo-python
