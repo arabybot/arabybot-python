@@ -28,7 +28,7 @@ try {
   await page.locator('#page-header-desc-configuration-add_module').click(); await page.waitForTimeout(1200);
   step = 'upload'; await page.locator('input.dz-hidden-input').first().setInputFiles(fileURLToPath(new URL('../dist/arabybotwhatsapp.zip', import.meta.url)));
   await until('the module is installed', () => sql("SELECT COUNT(*) FROM ps_module WHERE name='arabybotwhatsapp' AND active=1") === '1'); const configure = page.locator('.module-import-success-configure, a.btn:has-text("Configure")').first();
-  assert.equal(sql("SELECT COUNT(*) FROM ps_hook_module hm JOIN ps_module m USING(id_module) JOIN ps_hook h USING(id_hook) WHERE m.name='arabybotwhatsapp' AND h.name IN ('actionOrderHistoryAddAfter','actionObjectOrderCarrierUpdateAfter')"), '2'); ok('uploaded and installed in the Module Manager');
+  await until('its two hooks', () => sql("SELECT COUNT(*) FROM ps_hook_module hm JOIN ps_module m USING(id_module) JOIN ps_hook h USING(id_hook) WHERE m.name='arabybotwhatsapp' AND h.name IN ('actionOrderHistoryAddAfter','actionObjectOrderCarrierUpdateAfter')") === '2'); ok('uploaded and installed in the Module Manager');
 
   // and connects it
   step = 'settings'; await configure.waitFor({ timeout: 60000 }); await configure.click(); await page.waitForSelector('#abwa #key', { timeout: 60000 }); const settings = page.url();
