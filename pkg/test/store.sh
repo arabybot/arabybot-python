@@ -20,7 +20,7 @@ if [ -n "$FPM" ]; then
 fi
 for i in $(seq 150); do docker logs web 2>&1 | grep -q "Starting web server\|installation failed" && break; sleep 3; done
 docker logs web 2>&1 | grep -iE "installation failed|error" | head -5 || true
-[ $ADMIN = backoffice ] || docker exec web mv admin backoffice
+[ $ADMIN = backoffice ] || docker exec web sh -c 'ls; for d in admin*/; do [ ! -f "$d/index.php" ] || { mv "$d" backoffice; echo "the admin folder was $d"; break; }; done'
 docker exec web update-ca-certificates > /dev/null 2>&1 || true
 Q() { docker exec db mariadb -uroot -ppass prestashop -e "$1"; }
 Q "UPDATE ps_configuration SET value='3' WHERE name='PS_MAIL_METHOD'; UPDATE ps_configuration SET value='0' WHERE name IN ('PS_REWRITING_SETTINGS','PS_CANONICAL_REDIRECT')"
