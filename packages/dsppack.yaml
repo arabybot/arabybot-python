@@ -1,0 +1,63 @@
+---
+layout: "package"
+permalink: "dsppack/"
+description: >-
+  GUI tool for designing and analysing IIR/FIR digital filters: magnitude,
+  phase and pole-zero responses, stability analysis, audio demo, and code
+  export.
+icon: "https://raw.githubusercontent.com/Mihutxxl/dsppack/main/doc/icon.png"
+links:
+- icon: "far fa-copyright"
+  label: "GPL-3.0-or-later"
+  url: "https://github.com/Mihutxxl/dsppack/blob/main/COPYING"
+- icon: "fas fa-code-branch"
+  label: "repository"
+  url: "https://github.com/Mihutxxl/dsppack"
+- icon: "fas fa-bug"
+  label: "report a problem"
+  url: "https://github.com/Mihutxxl/dsppack/issues"
+maintainers:
+- name: "Mihut Vlad"
+  contact: "vlad.mihut@student.upt.ro"
+versions:
+- id: "1.2.0"
+  date: "2026-08-02"
+  sha256: "393d812fdde9caaa7e2effbf1da6618ac67f22d25f468db3c2b42defc864298f"
+  url: "https://github.com/Mihutxxl/dsppack/releases/download/1.2.0/dsppack-1.2.0.tar.gz"
+  depends:
+  - "octave (>= 6.0.0)"
+  - "signal (>= 1.4.0)"
+  - "pkg"
+- id: "1.1.1"
+  date: "2026-07-05"
+  sha256: "2c9fc18f67b0b1db7c4b07e4dc31a713fcae514dd4e0e30c090e798cafb83dfa"
+  url: "https://github.com/Mihutxxl/dsppack/releases/download/1.1.1/dsppack-1.1.1.tar.gz"
+  depends:
+  - "octave (>= 6.0.0)"
+  - "signal (>= 1.4.0)"
+  - "pkg"
+- id: "1.1.0"
+  date: "2026-07-03"
+  sha256: "f302293bff8022a0925b350adc89cdbae7a56a8f5c0ac442e04b8b638658fb55"
+  url: "https://github.com/Mihutxxl/dsppack/releases/download/1.1.0/dsppack-1.1.0.tar.gz"
+  depends:
+  - "octave (>= 6.0.0)"
+  - "signal (>= 1.4.0)"
+  - "pkg"
+- id: "1.0.1"
+  date: "2026-07-02"
+  sha256: "825e048d214eed1d3c6b556588378f8c25f604e268b255a0fbecd6a887d80258"
+  url: "https://github.com/Mihutxxl/dsppack/archive/refs/tags/1.0.1.tar.gz"
+  depends:
+  - "octave (>= 6.0.0)"
+  - "signal (>= 1.4.0)"
+  - "pkg"
+- id: "1.0.0"
+  date: "2026-06-02"
+  sha256: "197bca703c87e6478c3a68f4e8e4d6131cb965d08b6b5d3c87df0122553dd972"
+  url: "https://github.com/Mihutxxl/dsppack/releases/download/1.0.0/dsppack-1.0.0.tar.gz"
+  depends:
+  - "octave (>= 6.0.0)"
+  - "signal (>= 1.4.0)"
+  - "pkg"
+---

@@ -1,0 +1,34 @@
+---
+layout: "package"
+permalink: "rtree/"
+description: >-
+  An Octave native extension implementing the R-tree spatial index of
+  Guttman-Green. The code is an embedded version of librtree.
+icon: "https://gitlab.com/jjg/librtree-octave/-/raw/master/src/pkg/src/rtree.png"
+links:
+- icon: "far fa-copyright"
+  label: "MIT"
+  url: "https://gitlab.com/jjg/librtree-octave/-/blob/master/COPYING"
+- icon: "fas fa-code-branch"
+  label: "repository"
+  url: "https://gitlab.com/jjg/librtree-octave"
+- icon: "fas fa-book"
+  label: "package documentation"
+  url: "https://jjg.gitlab.io/librtree-octave/"
+- icon: "fas fa-bug"
+  label: "report a problem"
+  url: "https://gitlab.com/jjg/librtree-octave/-/issues"
+maintainers:
+- name: "J.J. Green"
+  contact: "j.j.green@gmx.co.uk"
+versions:
+- id: "0.8.3"
+  date: "2026-10-12"
+  sha256: "afb0965b5f1ae557125490c2869cc42570d01662dc8fb5af5ca5c2a85b053021"
+  url: "https://gitlab.com/jjg/librtree-octave/-/package_files/367885255/download"
+  depends:
+  - "octave (>= 6.0.0)"
+  - "pkg"
+  ubuntu2604:
+  - "libjansson-dev"
+---

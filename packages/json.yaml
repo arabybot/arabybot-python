@@ -1,0 +1,95 @@
+---
+layout: "package"
+permalink: "json/"
+description: >-
+  JSON support by Matlab compatible (jsondecode / jsonencode) functions.
+  Included in Octave core since version 7.1.0.
+  No need to install this package in recent Octave versions.
+icon: "https://raw.githubusercontent.com/gnu-octave/pkg-json/main/doc/JSON.png"
+links:
+- icon: "far fa-copyright"
+  label: "GPL-3.0-or-later"
+  url: "https://github.com/gnu-octave/pkg-json/blob/main/COPYING"
+- icon: "fas fa-rss"
+  label: "news"
+  url: "https://github.com/gnu-octave/pkg-json/releases/"
+- icon: "fas fa-code-branch"
+  label: "repository"
+  url: "https://github.com/gnu-octave/pkg-json/"
+- icon: "fas fa-book"
+  label: "package documentation"
+  url: "https://github.com/gnu-octave/pkg-json/blob/main/README.md"
+- icon: "fas fa-bug"
+  label: "report a problem"
+  url: "https://github.com/gnu-octave/pkg-json/issues"
+maintainers:
+- name: "Kai T. Ohlhus"
+  contact: "k.ohlhus@gmail.com"
+- name: "Abdallah Elshamy"
+  contact: "abdallah.k.elshamy@gmail.com"
+versions:
+- id: "1.6.0"
+  date: "2025-03-23"
+  sha256: "f27e407998f980f7150cbb007da000034bb7c2e381205bae5afe3d2943785482"
+  url: "https://github.com/gnu-octave/pkg-json/archive/v1.6.0.tar.gz"
+  depends:
+  - "octave (>= 5.1.0)"
+  - "octave (< 7.0.0)"
+  - "pkg"
+- id: "1.5.0"
+  date: "2021-08-18"
+  sha256: "4128d2e025165c49a8f7faa1c75a02a5616e3f9204ed7d7a497c09f9b292e55c"
+  url: "https://github.com/gnu-octave/pkg-json/archive/v1.5.0.tar.gz"
+  depends:
+  - "octave (>= 5.1.0)"
+  - "octave (< 7.0.0)"
+  - "pkg"
+- id: "1.4.0"
+  date: "2021-08-17"
+  sha256: "e7e41ffeb1fab19cadb9856470e70aebc7f3e00b44d8f65e96e115dce5b4dd20"
+  url: "https://github.com/gnu-octave/pkg-json/archive/v1.4.0.tar.gz"
+  depends:
+  - "octave (>= 5.1.0)"
+  - "octave (< 7.0.0)"
+  - "pkg"
+- id: "1.3.0"
+  date: "2021-05-31"
+  sha256: "e2ebd167c4c31903675bc292bbc633b06e472d899260428e3e6164db6204ac19"
+  url: "https://github.com/gnu-octave/pkg-json/archive/v1.3.0.tar.gz"
+  depends:
+  - "octave (>= 5.1.0)"
+  - "octave (< 7.0.0)"
+  - "pkg"
+- id: "1.2.0"
+  date: "2021-05-27"
+  sha256: "38e301cc9b1f58ccd29af84ea01bf97bf7d9ab906d4b54f35b66945a3d77118b"
+  url: "https://github.com/gnu-octave/pkg-json/archive/v1.2.0.tar.gz"
+  depends:
+  - "octave (>= 5.1.0)"
+  - "octave (< 7.0.0)"
+  - "pkg"
+- id: "1.1.0"
+  date: "2021-03-22"
+  sha256: "db6b2711446a79d7c355754cede4fcd0bfd5977d5119491887f835e42f8967a7"
+  url: "https://github.com/gnu-octave/pkg-json/archive/v1.1.0.tar.gz"
+  depends:
+  - "octave (>= 5.1.0)"
+  - "octave (< 7.0.0)"
+  - "pkg"
+- id: "1.0.0"
+  date: "2021-01-25"
+  sha256: "576e5da5071d60e9a8399e09cb36f79d937dfabc6eb01cb580e6c486039feb65"
+  url: "https://github.com/gnu-octave/pkg-json/archive/v1.0.0.tar.gz"
+  depends:
+  - "octave (>= 5.1.0)"
+  - "octave (< 7.0.0)"
+  - "pkg"
+- id: "dev"
+  date:
+  sha256:
+  url: "https://github.com/gnu-octave/pkg-json/archive/main.tar.gz"
+  depends:
+  - "octave (>= 5.1.0)"
+  - "octave (< 7.0.0)"
+  - "pkg"
+---

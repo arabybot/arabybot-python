@@ -1,0 +1,219 @@
+---
+layout: default
+---
+
+{%- assign packages = site.pages | where: "layout", "package" -%}
+{%- for pkg in packages -%}
+  {%- assign pkg_name = pkg.permalink | remove: "/" -%}
+  {%- assign pkgs = pkgs | append: pkg_name | append: ", " -%}
+{%- endfor -%}
+{%- assign packages = pkgs | split: ", " -%}
+
+{%- assign pkg_name = page.permalink | remove: "/" -%}
+
+<!--
+  This is used by Octave's pkg-command to get the latest package version
+  <td class="package_table">Package Version:</td>
+  <td>{{ page.versions.first.id }}</td>
+  {{ pkg_name }}-{{ page.versions.first.id }}.tar.gz
+-->
+
+<a href="{{ '/' | relative_url }}" role="button" class="btn btn-primary mb-4">
+  <i class="fas fa-arrow-left"></i> Back to Index
+</a>
+
+<a href="https://github.com/gnu-octave/packages/blob/main/packages/{{ pkg_name }}.yaml"
+   role="button" class="btn btn-warning mb-4 float-end">
+  <i class="fas fa-edit"></i> Edit
+</a>
+
+<div class="card rounded">
+  <div class="card-header card-header-mod">
+    <div class="row d-flex flex-wrap align-items-center">
+      <div class="col-sm-3 col-md-2 mb-2 mb-sm-0">
+        <img src="{{ page.icon | default: site.pkg_icon | relative_url }}"
+             class="d-block m-auto" alt="{{ pkg_name }}">
+      </div>
+      <div class="col-sm-9 col-md-10">
+        <h3 class="d-inline-block mr-2">{{ pkg_name }}</h3>
+        <b>
+          {{ page.versions.first.id }}
+          {%- if page.versions.first.date -%}
+            &nbsp;({{ page.versions.first.date }})
+          {%- endif -%}
+        </b>
+
+        <p class="indent">
+          {{ page.description | newline_to_br | strip_newlines | replace: '<br />', ' ' | strip_html | strip | escape }}
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="card-body">
+    {%- assign first_version = true -%}
+    {%- for v in page.versions -%}
+    {%- assign pkg_installable = false -%}
+    {%- for dep in v.depends -%}
+      {%- assign dep_name = dep | split: " " | first -%}
+      {%- if dep_name == "pkg" -%}
+        {%- assign pkg_installable = true -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if first_version == true -%}
+    <div class="mb-4">
+    {%- else -%}
+    <div class="my-5">
+      <h4>{{ v.id }}{%- if v.date -%}&nbsp;({{ v.date }}){%- endif -%}</h4>
+    {%- endif -%}
+      <div class="input-group input-group-mod">
+        <a href="{{ v.url }}" role="button"
+          class="btn btn-primary">
+          <i class="fas fa-download"></i>
+        </a>
+        {%- if pkg_installable == true -%}
+          {%- capture url_value -%}pkg install &quot;{{ v.url }}&quot;{%- endcapture -%}
+        <button type="button" class="btn btn-outline-primary"
+                onclick="doCopy('{{ url_value }}')">
+          <i class="far fa-clipboard"></i>
+        </button>
+        {%- else -%}
+          {%- assign url_value = v.url -%}
+        {%- endif -%}
+        <input type="text" class="form-control border-primary" disabled
+               value="{{ url_value }}">
+      </div>
+
+      <ul>
+        <li>
+          <b>SHA256:</b>&nbsp;&nbsp;&nbsp;&nbsp;{{ v.sha256 | default: '-' }}
+        </li>
+        <li>
+          <b>Dependencies:</b>
+          {%- for dep in v.depends -%}
+            &nbsp;&nbsp;&nbsp;&nbsp;
+            <span style="white-space: nowrap;">
+            {%- assign dep_name = dep | split: " " | first -%}
+            {%- assign dep_ver  = dep | split: " " | shift | join: " " -%}
+            {%- unless packages contains dep_name -%}
+              {{ dep_name }}
+            {%- else -%}
+              <a href="{{ dep_name | relative_url }}">{{ dep_name }}</a>
+            {%- endunless -%}
+            &nbsp;{{ dep_ver | replace: ">=", "&geq;"
+                             | replace: "<=", "&leq;"
+                             | replace: ">", "&gt;"
+                             | replace: "<", "&lt;" }}
+            </span>
+          {%- endfor -%}
+        </li>
+        {%- if v.ubuntu2604 -%}
+        <li>
+          <b>Ubuntu 26.04:</b>
+          {%- for dep in v.ubuntu2604 -%}
+            &nbsp;&nbsp;&nbsp;&nbsp;
+            <span style="white-space: nowrap;">
+              <a href="https://packages.ubuntu.com/resolute/{{ dep }}">{{ dep }}</a>
+            </span>
+          {%- endfor -%}
+        </li>
+        {%- endif -%}
+        {%- if v.ubuntu2604w -%}
+        <li>
+          <b>Ubuntu 26.04 (Weak Dependency(ies)):</b>
+          {%- for dep in v.ubuntu2604w -%}
+            &nbsp;&nbsp;&nbsp;&nbsp;
+            <span style="white-space: nowrap;">
+              <a href="https://packages.ubuntu.com/resolute/{{ dep }}">{{ dep }}</a>
+            </span>
+          {%- endfor -%}
+        </li>
+        {%- endif -%}
+        {% for fedora_version in (1..100) %}
+          {% assign fedora_key = 'fedora' | append: fedora_version | string %}
+          {% if v[fedora_key] %} 
+        <li>
+          <b>Fedora {{ fedora_version }}:</b>
+          {%- for dep in v[fedora_key] -%}
+            &nbsp;&nbsp;&nbsp;&nbsp;
+            <span style="white-space: nowrap;">
+              <a href="https://repology.org/project/{{ dep }}/versions">{{ dep }}</a>
+            </span>
+          {%- endfor -%}
+        </li>
+          {% endif %}
+        {% endfor %}
+        {% for fedora_version in (1..100) %}
+          {% assign fedora_key_w = 'fedora' | append: fedora_version | string | append: 'w' | string %}
+          {% if v[fedora_key_w] %} 
+        <li>
+          <b>Fedora {{ fedora_version }} (Weak Dependency(ies)):</b>
+          {%- for dep in v[fedora_key_w] -%}
+            &nbsp;&nbsp;&nbsp;&nbsp;
+            <span style="white-space: nowrap;">
+              <a href="https://repology.org/project/{{ dep }}/versions">{{ dep }}</a>
+            </span>
+          {%- endfor -%}
+        </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+      {%- if first_version == true and pkg_installable == false -%}
+      <div class="alert alert-warning alert-warning-mod ml-3" role="alert">
+        <b>Please note:</b>
+        this package cannot be installed via the Octave <b>pkg</b> tool.
+        Follow the custom installation instructions given
+        in the package documentation below.
+      </div>
+      {%- endif -%}
+    </div>
+
+    {%- if first_version == true and page.versions.size > 1 -%}
+    {%- assign first_version = false -%}
+    <details class="p-2 mb-2">
+      <summary><i class="fas fa-history"></i> Version History</summary>
+    {%- endif -%}
+    {%- endfor -%}
+    {%- if page.versions.size > 1 -%}
+    </details>
+    {%- endif -%}
+
+    <div class="row">
+      <div class="col-sm">
+        <ul>
+          {%- for l in page.links -%}
+          <li>
+            <a href="{{ l.url }}"><span class="fixed-width">
+              <i class="{{ l.icon }}"></i>
+              </span>{{ l.label | escape | default: l.url }}
+            </a>
+          </li>
+          {%- endfor -%}
+        </ul>
+      </div>
+      <div class="col-sm pt-3">
+        <p>
+          <i class="fas fa-tools"></i>
+          <b>Maintainer{%- if page.maintainers.size > 1 -%}s{%- endif -%}:</b>
+        </p>
+        <ul>
+          {%- for m in page.maintainers -%}
+            <li>
+              {{ m.name | escape }} &nbsp;
+              &lt;{{ m.contact | escape | default: '<a href="https://octave.discourse.group/">https://octave.discourse.group/</a>' }}&gt;</li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+function doCopy(txt) {
+  var input = document.createElement ('input');
+  document.body.appendChild (input);
+  input.value = txt;
+  input.select();
+  document.execCommand ('copy', false);
+  input.remove ();
+}
+</script>

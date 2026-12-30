@@ -1,0 +1,69 @@
+---
+layout: "package"
+permalink: "devtools/"
+description: >-
+  Developer Tooling and Model Context Protocol Servers for GNU Octave.
+icon: "https://raw.githubusercontent.com/pr0m1th3as/octave-devtools/main/doc/devtools.png"
+links:
+- icon: "far fa-copyright"
+  label: "GPL-3.0-or-later"
+  url: "https://github.com/pr0m1th3as/octave-devtools/blob/main/COPYING"
+- icon: "fas fa-rss"
+  label: "news"
+  url: "https://github.com/pr0m1th3as/octave-devtools/releases"
+- icon: "fas fa-code-branch"
+  label: "repository"
+  url: "https://github.com/pr0m1th3as/octave-devtools/"
+- icon: "fas fa-book"
+  label: "package documentation"
+  url: "https://pr0m1th3as.github.io/octave-devtools/"
+- icon: "fas fa-bug"
+  label: "report a problem"
+  url: "https://github.com/pr0m1th3as/octave-devtools/issues"
+maintainers:
+- name: "Andreas Bertsatos"
+  contact: "abertsatos@biol.uoa.gr"
+versions:
+- id: "0.3.2"
+  date: "2026-10-16"
+  sha256: "6663414b4b3973398642c088a7fec3ebcc51494f17168bdcf2ca3d4506540b2a"
+  url: "https://github.com/pr0m1th3as/octave-devtools/releases/download/release-0.3.2/devtools-0.3.2.tar.gz"
+  depends:
+  - "octave (>= 11.1.0)"
+  - "pkg"
+- id: "0.3.1"
+  date: "2026-09-28"
+  sha256: "cb1e9b0bfe55261ea9d304e83b9061380ede5fac2d64f21287e3ad8628403a93"
+  url: "https://github.com/pr0m1th3as/octave-devtools/releases/download/release-0.3.1/devtools-0.3.1.tar.gz"
+  depends:
+  - "octave (>= 11.1.0)"
+  - "pkg"
+- id: "0.3.0"
+  date: "2026-09-24"
+  sha256: "e4c5367e3ff14190949d81391d77cbcae77ca17ce7a67f852e6b65a34bc21d57"
+  url: "https://github.com/pr0m1th3as/octave-devtools/releases/download/release-0.3.0/devtools-0.3.0.tar.gz"
+  depends:
+  - "octave (>= 11.1.0)"
+  - "pkg"
+- id: "0.2.1"
+  date: "2026-09-18"
+  sha256: "ac35888ee86dbc72be54f28012e987b660eea349ff1ae6258bf3a8537c4cb291"
+  url: "https://github.com/pr0m1th3as/octave-devtools/releases/download/release-0.2.1/devtools-0.2.1.tar.gz"
+  depends:
+  - "octave (>= 11.1.0)"
+  - "pkg"
+- id: "0.2.0"
+  date: "2026-09-14"
+  sha256: "771222b43d8579e6b39d4d0f2340c0f5c13b83175cb0fab18b605cffba8e1664"
+  url: "https://github.com/pr0m1th3as/octave-devtools/releases/download/release-0.2.0/devtools-0.2.0.tar.gz"
+  depends:
+  - "octave (>= 11.1.0)"
+  - "pkg"
+- id: "0.1.0"
+  date: "2026-08-29"
+  sha256: "f0e828960afeacb5a2aa7ff4c2621648c90e56ff2c3a627af90f1da94cebe8f0"
+  url: "https://github.com/pr0m1th3as/octave-devtools/releases/download/release-0.1.0/devtools-0.1.0.tar.gz"
+  depends:
+  - "octave (>= 11.1.0)"
+  - "pkg"
+---

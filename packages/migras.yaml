@@ -1,0 +1,54 @@
+---
+layout: "package"
+permalink: "migras/"
+description: >-
+  Imputation-Initialized Generalized RAS: estimate the missing cells of a
+  signed table and balance it to row and column totals with generalized RAS.
+  Totals and subtotals may have standard errors; with earlier tables the cells
+  get standard errors and intervals. Complete tables can be balanced directly.
+icon: "https://raw.githubusercontent.com/econcz/migras/main/doc/migras.png"
+links:
+- icon: "far fa-copyright"
+  label: "MIT"
+  url: "https://github.com/econcz/migras/blob/main/LICENSE"
+- icon: "fas fa-rss"
+  label: "news"
+  url: "https://github.com/econcz/migras/blob/main/CHANGELOG.md"
+- icon: "fas fa-code-branch"
+  label: "repository"
+  url: "https://github.com/econcz/migras/"
+- icon: "fas fa-book"
+  label: "package documentation"
+  url: "https://github.com/econcz/migras/blob/main/README.md"
+- icon: "fas fa-bug"
+  label: "report a problem"
+  url: "https://github.com/econcz/migras/issues"
+maintainers:
+- name: "Ilya Bolotov"
+  contact:
+versions:
+- id: "2.3.0"
+  date: "2026-12-29"
+  sha256: "51f98035e842f8a2f2f3fc17c0a0da7c8ee48bdbab1a7f9b602a8801e2cd1768"
+  url: "https://github.com/econcz/migras/releases/download/v2.3.0/migras-2.3.0.tar.gz"
+  depends:
+  - "octave (>= 11.0.0)"
+  - "pkg"
+  - "mtmpinvi (>= 1.1.3)"
+- id: "2.0.2"
+  date: "2026-12-27"
+  sha256: "9ec86accdbc1f885a46d8da8c7655cd78c3de09efd430949154eed0257881161"
+  url: "https://github.com/econcz/migras/releases/download/v2.0.2/migras-2.0.2.tar.gz"
+  depends:
+  - "octave (>= 11.0.0)"
+  - "pkg"
+  - "mtmpinvi (>= 1.1.3)"
+- id: "1.0.2"
+  date: "2026-12-15"
+  sha256: "d9ee873273269ef3e46bd70529c674ded8da4e896ff4de0b05d661d26019893f"
+  url: "https://github.com/econcz/migras/releases/download/v1.0.2/migras-1.0.2.tar.gz"
+  depends:
+  - "octave (>= 11.0.0)"
+  - "pkg"
+  - "mtmpinvi (>= 1.1.3)"
+---

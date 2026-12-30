@@ -1,0 +1,47 @@
+---
+layout: "package"
+permalink: "bioinfo/"
+description: >-
+  Bioinformatics tools.
+icon:
+links:
+- icon: "far fa-copyright"
+  label: "GPL-3.0-or-later"
+  url: "https://github.com/schloegl/octmat-bioinfo/blob/master/COPYING"
+- icon: "fas fa-rss"
+  label: "news"
+  url: "https://github.com/schloegl/octmat-bioinfo/blob/master/NEWS"
+- icon: "fas fa-code-branch"
+  label: "repository"
+  url: "https://github.com/schloegl/octmat-bioinfo"
+- icon: "fas fa-bug"
+  label: "report a problem"
+  url: "https://github.com/schloegl/octmat-bioinfo/issues"
+maintainers:
+- name: "Bill Denney"
+  contact: "bill@denney.ws"
+- name: "Alois Schloegl"
+  contact: "alois.schloegl@gmail.com"
+versions:
+- id: "0.2.3"
+  date: "2021-08-19"
+  sha256: "838fbf9b0ca1073370693532ca10a9ec8dc69ee6ec30da4fbeecbe9d1a0a62cd"
+  url: "https://github.com/schloegl/octmat-bioinfo/archive/refs/tags/bioinfo-0.2.3.tar.gz"
+  depends:
+  - "octave (>= 3.0.0)"
+  - "pkg"
+- id: "0.2.2"
+  date: "2021-07-28"
+  sha256: "54c69dd677929fae9a4ed2f5fc47fb460204d92bf5a63b7cfae34c3f6095b768"
+  url: "https://github.com/schloegl/octmat-bioinfo/archive/refs/tags/bioinfo-0.2.2.tar.gz"
+  depends:
+  - "octave (>= 3.0.0)"
+  - "pkg"
+- id: "dev"
+  date:
+  sha256:
+  url: "https://github.com/schloegl/octmat-bioinfo/archive/refs/heads/master.tar.gz"
+  depends:
+  - "octave (>= 3.0.0)"
+  - "pkg"
+---

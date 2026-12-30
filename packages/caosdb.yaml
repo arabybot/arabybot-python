@@ -1,0 +1,67 @@
+---
+layout: "package"
+permalink: "caosdb/"
+description: >-
+  This package contains utility functions to interact with CaosDB, the open
+  scientific data management toolkit.
+
+  It makes use of libcaosdb,  which must be installed on the
+  system.  libcaosdb can be obtained at https://gitlab.com/caosdb/caosdb-cpplib
+# TODO: Check icon URL
+icon: "https://gitlab.com/caosdb/caosdb-octavelib/-/raw/main/doc/img/caosdb_icon.png"
+links:
+- icon: "far fa-copyright"
+  label: "AGPL-3.0-or-later"
+  url: "https://gitlab.com/caosdb/caosdb-octavelib/-/blob/main/LICENSE.md"
+- icon: "fas fa-rss"
+  label: "news"
+  url: "https://gitlab.com/caosdb/caosdb-octavelib/-/blob/main/CHANGELOG.md"
+- icon: "fas fa-code-branch"
+  label: "repository"
+  url: "https://gitlab.com/caosdb/caosdb-octavelib"
+- icon: "fas fa-book"
+  label: "package documentation"
+  url: "https://docs.indiscale.com/caosdb-octavelib"
+- icon: "fas fa-bug"
+  label: "report a problem"
+  url: "https://gitlab.com/caosdb/caosdb-octavelib/-/issues"
+maintainers:
+- name: "Daniel Hornung"
+  contact: "d.hornung@indiscale.com"
+versions:
+- id: "0.2.1"
+  date: "2023-02-17"
+  sha256: "c81bd7295f3a1e394bf2f81a4d568f62ae5151b86b21a124bb17084ed1494ef8"
+  url: "https://gitlab.indiscale.com/caosdb/src/caosdb-octavelib/-/archive/v0.2.1/caosdb-octavelib-v0.2.1.tar.bz2"
+  depends:
+  - "octave (>= 4.4.0)"
+  - "pkg"
+- id: "0.2.0"
+  date: "2022-09-26"
+  sha256: "6f7cd3f56078da18ec45d1bc31615acecd0bd43892a5fbf1286465b0ebdd5523"
+  url: "https://gitlab.indiscale.com/caosdb/src/caosdb-octavelib/-/archive/v0.2.0/caosdb-octavelib-v0.2.0.tar.bz2"
+  depends:
+  - "octave (>= 4.4.0)"
+  - "pkg"
+- id: "0.1.2"
+  date: "2022-02-21"
+  sha256: "976d152a05e45ee03238e4ee80c2468b7ec212ffeb5b8f1f9b65a4044d4da119"
+  url: "https://gitlab.indiscale.com/caosdb/src/caosdb-octavelib/-/archive/v0.1.2/caosdb-octavelib-v0.1.2.tar.bz2"
+  depends:
+  - "octave (>= 4.4.0)"
+  - "pkg"
+- id: "0.1.1"
+  date: "2022-02-04"
+  sha256: "229593f74387da9ae9c28b769adce9c0d520e4dd99157d814f56b93f3c144e74"
+  url: "https://gitlab.indiscale.com/caosdb/src/caosdb-octavelib/-/archive/v0.1.1/caosdb-octavelib-v0.1.1.tar.bz2"
+  depends:
+  - "octave (>= 4.4.0)"
+  - "pkg"
+- id: "dev"
+  date:
+  sha256:
+  url: "https://gitlab.indiscale.com/caosdb/src/caosdb-octavelib/-/archive/dev/caosdb-octavelib-dev.tar.bz2"
+  depends:
+  - "octave (>= 4.4.0)"
+  - "pkg"
+---

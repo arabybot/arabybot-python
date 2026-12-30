@@ -1,0 +1,116 @@
+---
+layout: "package"
+permalink: "fxp/"
+description: >-
+  Lightweight fixed-point numeric type for GNU Octave.
+  Intended for fixed-point modeling, algorithm validation, and education.
+  Supports signed and unsigned formats, quantization, overflow handling,
+  and basic arithmetic operations.
+
+icon: >-
+  https://raw.githubusercontent.com/ahmedshahein/pkg-fxp/main/doc/fxp_icon.png
+
+links:
+- icon: "far fa-copyright"
+  label: "GPL-3.0-or-later"
+  url: "https://github.com/ahmedshahein/pkg-fxp/blob/main/COPYING"
+- icon: "fas fa-rss"
+  label: "news"
+  url: "https://github.com/ahmedshahein/pkg-fxp/releases/"
+- icon: "fas fa-code-branch"
+  label: "repository"
+  url: "https://github.com/ahmedshahein/pkg-fxp/"
+- icon: "fas fa-book"
+  label: "package documentation"
+  url: "https://github.com/ahmedshahein/pkg-fxp/blob/main/README.md"
+- icon: "fas fa-bug"
+  label: "report a problem"
+  url: "https://github.com/ahmedshahein/pkg-fxp/issues"
+
+maintainers:
+- name: "Ahmed H. Shahein"
+  contact: "ahmed.shahein@vlsi-design.org"
+
+versions:
+- id: "4.0.0"
+  date: "2026-11-30"
+  sha256: "04db95b744ecf6a23d99d8cd0d655482add44ec5abc5ae9dd2aa8954b6e492df"
+  url: >-
+    https://github.com/ahmedshahein/pkg-fxp/archive/refs/tags/4.0.0.tar.gz
+  depends:
+  - "octave (>= 5.2.0)"
+  - "pkg"
+- id: "3.2.0"
+  date: "2026-11-25"
+  sha256: "363b906c14d81c7990bdd92ff8f1d7de4e22c2aa349e77662c5f4ce5890043e9"
+  url: >-
+    https://github.com/ahmedshahein/pkg-fxp/archive/refs/tags/3.2.0.tar.gz
+  depends:
+  - "octave (>= 5.2.0)"
+  - "pkg"
+- id: "3.1.1"
+  date: "2026-09-18"
+  sha256: "1519697f5c27a3d625e9f2008e4520933fd8084579a92d8b4bb946b1435b1a93"
+  url: >-
+    https://github.com/ahmedshahein/pkg-fxp/archive/refs/tags/3.1.1.tar.gz
+  depends:
+  - "octave (>= 5.2.0)"
+  - "pkg"
+- id: "3.1.0"
+  date: "2026-09-18"
+  sha256: "eecdad8265d6fd9bc470ed2303b6bb3d67e7ace643b8086160b283b915fc0f27"
+  url: >-
+    https://github.com/ahmedshahein/pkg-fxp/archive/refs/tags/3.1.0.tar.gz
+  depends:
+  - "octave (>= 5.2.0)"
+  - "pkg"
+- id: "3.0.1"
+  date: "2026-04-12"
+  sha256: "56c2bc4a25e4d455dd893a3d3b35b0a8c1cdeaf8fc348784706085751ad9d952"
+  url: >-
+    https://github.com/ahmedshahein/pkg-fxp/archive/refs/tags/3.0.1.tar.gz
+  depends:
+  - "octave (>= 5.2.0)"
+  - "pkg"
+- id: "3.0.0"
+  date: "2026-04-06"
+  sha256: "2b8280f3fb7d8f96a4f121085be65ed01a84d76bf3ede6639d5b83f6366c7a62"
+  url: >-
+    https://github.com/ahmedshahein/pkg-fxp/archive/refs/tags/3.0.0.tar.gz
+  depends:
+  - "octave (>= 5.2.0)"
+  - "pkg"
+- id: "2.0.0"
+  date: "2026-03-26"
+  sha256: "491c4001390d71da2412d11c43b13f0988712242df83bb1b9efdc80e6d3fce6a"
+  url: >-
+    https://github.com/ahmedshahein/pkg-fxp/archive/refs/tags/2.0.0.tar.gz
+  depends:
+  - "octave (>= 5.2.0)"
+  - "pkg"
+- id: "1.0.1"
+  date: "2026-01-27"
+  sha256: "b02f2a39624b00a626ca119631de7455a028f5e48127c4f4138ba08a72cca982"
+  url: >-
+    https://github.com/ahmedshahein/pkg-fxp/archive/refs/tags/1.0.1.tar.gz
+  depends:
+  - "octave (>= 5.2.0)"
+  - "pkg"
+- id: "1.0.0"
+  date: "2026-01-26"
+  sha256: "24cde000249b987bf325b16f73f5c54dc69eb8dd07a19528565efb8d912ceac0"
+  url: >-
+    https://github.com/ahmedshahein/pkg-fxp/archive/refs/tags/1.0.0.tar.gz
+  depends:
+  - "octave (>= 5.2.0)"
+  - "pkg"
+
+- id: "dev"
+  date: "2026-01-26"
+  sha256:
+  url: >-
+    https://github.com/ahmedshahein/pkg-fxp/archive/refs/heads/main.zip
+  depends:
+  - "octave (>= 5.2.0)"
+  - "pkg"
+---

@@ -1,0 +1,106 @@
+---
+layout: "package"
+permalink: "molsim/"
+description: >-
+  molsim is a GNU Octave package for molecular dynamics simulations.  It allows
+  you to perform molecular simulations of simple atomistic systems, confined
+  fluids, molecular mixtures, polymers and more.
+icon: "https://raw.githubusercontent.com/jesperschmidthansen/molsim/main/resources/logo_1.png"
+links:
+- icon: "far fa-copyright"
+  label: "GPL-3.0-or-later"
+  url: "https://github.com/jesperschmidthansen/molsim/blob/main/COPYING"
+- icon: "fas fa-rss"
+  label: "news"
+  url: "https://github.com/jesperschmidthansen/molsim/blob/main/NEWS"
+- icon: "fas fa-book"
+  label: "package documentation"
+  url: "https://github.com/jesperschmidthansen/molsim/tree/main/doc"
+- icon: "fas fa-code-branch"
+  label: "repository"
+  url: "https://github.com/jesperschmidthansen/molsim/"
+- icon: "fas fa-bug"
+  label: "report problem or bugs"
+  url: "https://github.com/jesperschmidthansen/molsim/issues/"
+maintainers:
+- name: "Jesper Schmidt Hansen"
+  contact: "jesperschmidthansen@gmail.com"
+versions:
+- id: "2.0.0"
+  date: "2026-03-22"
+  sha256: "4f93b8ac97513b4aac257cabfd6633574696b021192ade2ddfc177aece1c5d54"
+  url: "https://github.com/jesperschmidthansen/molsim/archive/refs/tags/v2.0.0.tar.gz"
+  depends:
+  - "octave (>= 10.0.0)"
+  - "pkg"
+- id: "1.0.1"
+  date: "2024-06-09"
+  sha256: "492a5a00b4a5c0c1eb7ce8aeeca873e9ece036c8a9487075573c619b9994cb68"
+  url: "https://github.com/jesperschmidthansen/molsim/archive/refs/tags/v1.0.1.tar.gz"
+  depends:
+  - "octave (>= 6.0.0)"
+  - "pkg"
+- id: "1.0.0"
+  date: "2024-01-18"
+  sha256: "520dff5ceda9bb1703beb57b39021a0768af91ad2bacd97227b4492e6c4a4ba5"
+  url: "https://github.com/jesperschmidthansen/molsim/archive/refs/tags/v1.0.0.tar.gz"
+  depends:
+  - "octave (>= 6.0.0)"
+  - "pkg"
+- id: "0.11.1"
+  date: "2023-05-07"
+  sha256: "78c6cca4d5a97590f32837067763b1e8635e19320e5ccf7aad8ce74589fbe263"
+  url: "https://github.com/jesperschmidthansen/molsim/archive/refs/tags/v0.11.1.tar.gz"
+  depends:
+  - "octave (>= 6.0.0)"
+  - "pkg"
+- id: "0.11.0"
+  date: "2023-01-15"
+  sha256: "bb9c6852fd19c301dfe654eba4c1986b2c5d52b2686815670d19db7d385ad94f"
+  url: "https://github.com/jesperschmidthansen/molsim/archive/refs/tags/v0.11.0.tar.gz"
+  depends:
+  - "octave (>= 6.0.0)"
+  - "pkg"
+- id: "0.9.5"
+  date: "2022-09-22"
+  sha256: "bda3cc79ba615000bde7c6d3eaa451fface999103f0607cb5984056d901e6cb2"
+  url: "https://github.com/jesperschmidthansen/molsim/archive/refs/tags/v0.9.5.tar.gz"
+  depends:
+  - "octave (>= 6.0.0)"
+  - "pkg"
+- id: "0.9.4"
+  date: "2022-08-07"
+  sha256: "98f9d2a7490f578316ef611fedfd834d9c7cb81c7f97e72a6197190580deb84a"
+  url: "https://github.com/jesperschmidthansen/molsim/archive/refs/tags/v0.9.4.tar.gz"
+  depends:
+  - "octave (>= 6.0.0)"
+  - "pkg"
+- id: "0.9.3"
+  date: "2022-05-22"
+  sha256: "b33be9ecdb14bc9c058ce802faeef6b0fa994dde6d27a8fab57834424a09160e"
+  url: "https://github.com/jesperschmidthansen/molsim/archive/refs/tags/v0.9.3.tar.gz"
+  depends:
+  - "octave (>= 6.0.0)"
+  - "pkg"
+- id: "0.9.2"
+  date: "2022-04-17"
+  sha256: "bacb2725b552ffb758d8478b008b00074f7d2b67840b42c7cea35368e1e0894a"
+  url: "https://github.com/jesperschmidthansen/molsim/archive/refs/tags/v0.9.2.tar.gz"
+  depends:
+  - "octave (>= 6.0.0)"
+  - "pkg"
+- id: "0.9.1"
+  date: "2022-02-19"
+  sha256: "38ef3ddbb96bb8e8aedcfdc59e02ea0595039aa14002e56eef2544b4b7fa17bc"
+  url: "https://github.com/jesperschmidthansen/molsim/archive/refs/tags/v0.9.1.tar.gz"
+  depends:
+  - "octave (>= 6.0.0)"
+  - "pkg"
+- id: "0.9.0"
+  date: "2022-01-27"
+  sha256: "3cca1861fb67eb4e7411594c2e5f14b678a2f66d9c65dc1f0ff24d1986baabdf"
+  url: "https://github.com/jesperschmidthansen/molsim/archive/refs/tags/v0.9.0.tar.gz"
+  depends:
+  - "octave (>= 6.0.0)"
+  - "pkg"
+---

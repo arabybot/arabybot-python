@@ -1,0 +1,28 @@
+name: Octave index check
+on:
+  push:
+    branches: [infra-octidx]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ruby/setup-ruby@v1
+        with: { ruby-version: '3.3', bundler-cache: true }
+      - run: |
+          set +e; mkdir -p out; echo trial > out/v.txt
+          (docker pull -q ghcr.io/gnu-octave/octave:latest > /dev/null) &
+          bundle exec jekyll build -d test > out/jek.txt 2>&1; tail -3 out/jek.txt > out/run.txt; wait
+          pip install -q yamllint pyyaml 2>/dev/null; yamllint -c ./assets/ci/yamllint.yaml packages >> out/run.txt 2>&1; echo "yamllint exit $?" >> out/run.txt
+          python ./assets/ci/validate_yaml.py 2>&1 | tail -5 >> out/run.txt
+          for p in arabic-text weblog; do docker run --volume="$(pwd):/workdir:rw" ghcr.io/gnu-octave/octave:latest octave-cli --eval "cd /workdir/assets/ci; octave_ci('$p', '/workdir/test/packages.json')" > out/$p.txt 2>&1; echo "$p exit $?" >> out/run.txt; grep -E "PASS|FAIL|Summary|rror|arning|done" out/$p.txt | tail -14 >> out/run.txt; done
+          grep -oE '<a [^>]*araby[^>]*>' test/arabic-text/index.html test/weblog/index.html >> out/run.txt; true
+      - name: Report
+        if: always()
+        run: |
+          cat out/v.txt out/run.txt > out/sum.txt; cd out && echo "$GITHUB_SHA" > sha; git init -q -b infra-octidx-report && git add -A
+          git -c user.name=ArabyBot -c user.email=support@arabybot.com commit -q -m report
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY.git" infra-octidx-report

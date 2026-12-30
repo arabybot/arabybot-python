@@ -1,0 +1,37 @@
+---
+layout: "package"
+permalink: "octproj/"
+description: >-
+  This package allows to call functions of PROJ library for
+  cartographic projections and CRS transformations.
+icon: "https://bitbucket.org/jgpallero/octproj/raw/2308e7a409431323da692dcff4532d02a973cac4/doc/octproj.png"
+links:
+- icon: "far fa-copyright"
+  label: "GPL-3.0-or-later"
+  url: "https://bitbucket.org/jgpallero/octproj/src/master/COPYING"
+- icon: "fas fa-rss"
+  label: "news"
+  url: "https://bitbucket.org/jgpallero/octproj/src/master/NEWS"
+- icon: "fas fa-code-branch"
+  label: "repository"
+  url: "https://bitbucket.org/jgpallero/octproj/src/master/"
+- icon: "fas fa-th-list"
+  label: "function reference"
+  url: "https://jgpallero.bitbucket.io/octproj/octproj/"
+- icon: "fas fa-bug"
+  label: "report a problem"
+  url: "https://savannah.octave.org/?Action=get&Format=HTMLCSS&Title=[octave%20forge]%20(octproj)"
+maintainers:
+- name: "José Luis García Pallero"
+  contact: "jgpallero@gmail.com"
+versions:
+- id: "3.1.0"
+  date: "2025-06-30"
+  sha256: "17586a1125e6c1a1e9e2a5d9add6859ed2f7a7b86e68e93c94327860f4baafe7"
+  url: "https://bitbucket.org/jgpallero/octproj/downloads/octproj-3.1.0.tar.gz"
+  depends:
+  - "octave (>= 3.0.0)"
+  - "pkg"
+  ubuntu2604:
+  - "libproj-dev"
+---

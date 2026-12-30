@@ -1,0 +1,65 @@
+---
+layout: "package"
+permalink: "stk/"
+description: >-
+  The STK is a (not so) Small Toolbox for Kriging.  Its primary focus is on
+  the interpolation/regression technique known as kriging, which is very
+  closely related to Splines and Radial Basis Functions, and can be interpreted
+  as a non-parametric Bayesian method using a Gaussian Process (GP) prior.
+  The STK also provides tools for the sequential and non-sequential design of
+  experiments.  Even though it is, currently, mostly geared towards the Design
+  and Analysis of Computer Experiments (DACE), the STK can be useful for other
+  applications areas (such as Geostatistics, Machine Learning, Non-parametric
+  Regression, etc.).
+icon: "https://raw.githubusercontent.com/stk-kriging/stk/master/admin/htmldoc/stk_logo.png"
+links:
+- icon: "far fa-copyright"
+  label: "GPL-3.0-or-later"
+  url: "https://github.com/stk-kriging/stk/blob/master/COPYING"
+- icon: "fas fa-rss"
+  label: "news"
+  url: "https://github.com/stk-kriging/stk/blob/master/NEWS.md"
+- icon: "fas fa-code-branch"
+  label: "repository"
+  url: "https://github.com/stk-kriging/stk"
+- icon: "fas fa-th-list"
+  label: "function reference"
+  url: "https://stk-kriging.github.io/release/latest/doc/html/"
+- icon: "fas fa-bug"
+  label: "report a problem"
+  url: "https://github.com/stk-kriging/stk/issues"
+maintainers:
+- name: "Julien Bect"
+  contact: "julien.bect@centralesupelec.fr"
+- name: "Emmanuel Vazquez"
+  contact: "emmanuel.vazquez@centralesupelec.fr"
+versions:
+- id: "2.8.1"
+  date: "2023-07-01"
+  sha256: "c138ccf4b51c0bc0448f74cdc40cfcefb2ea26fba8c5652c7bd3c86685869c85"
+  url: "https://github.com/stk-kriging/stk/releases/download/2.8.1/stk-2.8.1-octpkg.tar.gz"
+  depends:
+  - "octave (>= 4.0.1)"
+  - "pkg"
+- id: "2.8.0"
+  date: "2023-01-06"
+  sha256: "760c69c362fb7bda3fce29ac2cfa2a5bb7448a1aeb36c92ceb65edb97b78cd32"
+  url: "https://github.com/stk-kriging/stk/releases/download/2.8.0/stk-2.8.0-octpkg.tar.gz"
+  depends:
+  - "octave (>= 4.0.1)"
+  - "pkg"
+- id: "2.7.0"
+  date: "2022-02-23"
+  sha256: "bc87fe5c32ef2cd38cc29b450a08aa7e5fa8dcf210f8a2e9b0984e02b77b80c3"
+  url: "https://github.com/stk-kriging/stk/releases/download/2.7.0/stk-2.7.0-octpkg.tar.gz"
+  depends:
+  - "octave (>= 4.0.0)"
+  - "pkg"
+- id: "2.6.1"
+  date: "2019-10-12"
+  sha256: "2a859a798f475bb770805fded2c2ff891c9ab3bdb80ffe22a99cf269956b16e7"
+  url: "https://github.com/stk-kriging/stk/releases/download/2.6.1/stk-2.6.1-octpkg.tar.gz"
+  depends:
+  - "octave (>= 3.8.0)"
+  - "pkg"
+---

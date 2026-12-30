@@ -1,0 +1,63 @@
+---
+layout: "package"
+permalink: "bim/"
+description: >-
+  Solving Diffusion Advection Reaction (DAR) Partial Differential Equations.
+icon: "https://octave.sourceforge.io/pkg_icon/bim.png"
+links:
+- icon: "far fa-copyright"
+  label: "GPL-2.0-or-later"
+  url: "https://github.com/carlodefalco/bim/blob/master/COPYING"
+- icon: "fas fa-rss"
+  label: "news"
+  url: "https://github.com/carlodefalco/bim/blob/master/NEWS"
+- icon: "fas fa-code-branch"
+  label: "repository"
+  url: "https://github.com/carlodefalco/bim"
+- icon: "fas fa-th-list"
+  label: "function reference"
+  url: "https://carlodefalco.github.io/bim/"
+- icon: "fas fa-bug"
+  label: "report a problem"
+  url: "https://github.com/carlodefalco/bim/issues"
+maintainers:
+- name: "Carlo de Falco"
+  contact: "carlo.defalco@polimi.it"
+versions:
+- id: "1.1.8"
+  date: "2025-06-28"
+  sha256: "c195c081fbc5b7cc7d3146ed740d8e985a48f3cdca04e06bee385feed4dd55d6"
+  url: "https://github.com/carlodefalco/bim/archive/refs/tags/v1.1.8.tar.gz"
+  depends:
+  - "octave (>= 3.8.0)"
+  - "fpl"
+  - "msh"
+  - "pkg"
+- id: "1.1.7"
+  date: "2025-05-29"
+  sha256: "f4d5bc7c2633320c91f96cc42c7843097bc2f550008a914ebfb487016b9b9f22"
+  url: "https://github.com/carlodefalco/bim/archive/refs/tags/v1.1.7.tar.gz"
+  depends:
+  - "octave (>= 3.8.0)"
+  - "fpl"
+  - "msh"
+  - "pkg"
+- id: "1.1.6"
+  date: "2022-07-22"
+  sha256: "a6feb8b30acf960a29065b9ba4095fa03f4a265392805f7075b81d1c74dcafd7"
+  url: "https://github.com/carlodefalco/bim/archive/refs/tags/v1.1.6.tar.gz"
+  depends:
+  - "octave (>= 3.8.0)"
+  - "fpl"
+  - "msh"
+  - "pkg"
+- id: "1.1.5"
+  date: "2014-10-17"
+  sha256: "e899c65e6c7fb0babdb0e2fb7990bae1f6ccf9b3dc1e19b4f58501242be2e078"
+  url: "https://downloads.sourceforge.net/project/octave/Octave%20Forge%20Packages/Individual%20Package%20Releases/bim-1.1.5.tar.gz"
+  depends:
+  - "octave (>= 3.8.0)"
+  - "fpl"
+  - "msh"
+  - "pkg"
+---
