@@ -1,0 +1,133 @@
+::group::Resolve locally build package index
+
+    done.
+
+::endgroup::
+::group::Resolve package dependencies
+
+    done.
+
+::endgroup::
+::group::Install dependency:  doctest@0.8.2
+sha256 checksum ok: 'a2526d8f83f8b2fbabfab35611cff240a88f7fef701387d6924cb53571a3283a'
+For information about changes from previous versions of the doctest package, run 'news doctest'.
+Please report any issues with the doctest package at "https://gnu-octave.github.io/packages/doctest/"
+
+    done.
+
+::endgroup::
+::group::Run: pkg install   arabic-text@1.0.0
+sha256 checksum ok: '315f27863c757ef965c4a2921e7748988e2f4be65532bb1deea969c3691089c9'
+For information about changes from previous versions of the arabic-text package, run 'news arabic-text'.
+Please report any issues with the arabic-text package at "https://arabybot.com/open-source"
+
+    done.
+
+::endgroup::
+::group::Check: pkg version arabic-text@1.0.0
+
+    done.
+
+::endgroup::
+::group::Run: pkg load      arabic-text@1.0.0
+
+    done.
+
+::endgroup::
+::group::Run: doctest       arabic-text@1.0.0
+Doctest v0.8.2: this is Free Software without warranty, see source.
+
+/usr/share/octave/packages/arabic-text-1.0.0/
+  arabic_contains.m .................................... NO TESTS
+  arabic_digits.m ...................................... NO TESTS
+  arabic_label.m ....................................... NO TESTS
+  arabic_letters.m ..................................... NO TESTS
+  arabic_normalize.m ................................... PASS    1/1   
+  arabic_strip_marks.m ................................. NO TESTS
+  doc/
+  packinfo/
+  private/
+    arab_codes.m ....................................... NO TESTS
+    arab_each.m ........................................ NO TESTS
+    arab_fold.m ........................................ NO TESTS
+    arab_marks.m ....................................... NO TESTS
+    arab_string.m ...................................... NO TESTS
+
+Summary:
+
+   PASS    1/1   
+
+11/11 targets passed, 10 without tests.
+
+
+    done.
+
+::endgroup::
+::group::Run: pkg unload    arabic-text@1.0.0
+
+    done.
+
+::endgroup::
+::group::Run: pkg test      arabic-text@1.0.0
+Testing functions in package 'arabic-text':
+
+Integrated test scripts:
+                                                                                  [ CPU    |  CLOCK ]
+  /usr/share/octave/packages/arabic-text-1.0.0/arabic_contains.m . pass    5/5    [ 0.009s |  0.009s]
+  /usr/share/octave/packages/arabic-text-1.0.0/arabic_digits.m ... pass    7/7    [ 0.006s |  0.006s]
+  /usr/share/octave/packages/arabic-text-1.0.0/arabic_label.m .... pass   16/16   [ 0.033s |  0.033s]
+  /usr/share/octave/packages/arabic-text-1.0.0/arabic_letters.m .. pass    4/4    [ 0.007s |  0.007s]
+  /usr/share/octave/packages/arabic-text-1.0.0/arabic_normalize.m  pass    8/8    [ 0.008s |  0.008s]
+  ../share/octave/packages/arabic-text-1.0.0/arabic_strip_marks.m  pass    6/6    [ 0.004s |  0.004s]
+
+Fixed test scripts:
+
+                                                        total time (CPU | CLOCK)  [   0.1s |    0.1s]
+Summary:
+
+  PASS                               46
+  FAIL                                0
+
+See the file /tmp/fntests.log for additional details.
+
+0 (of 6) .m files have no tests.
+
+Please help improve Octave by contributing tests for these files
+(see the list in the file /tmp/fntests.log).
+
+
+    done.
+
+::endgroup::
+::group::Run: pkg uninstall arabic-text@1.0.0
+
+    done.
+
+::endgroup::
+::group::Show: fntests.log
+# >>>>>  new test file
+# ?????  no tests in file
+# !!!!!  test had an unexpected result
+# -----  test was skipped
+# *****  code for the test
+
+# Search for the unexpected results in the file
+# then page back to find the filename which caused it.
+# The result may be an unexpected failure (in which
+# case an error will be reported) or an unexpected
+# success (in which case no error will be reported).
+>>>>> processing /usr/share/octave/packages/arabic-text-1.0.0/arabic_contains.m
+>>>>> processing /usr/share/octave/packages/arabic-text-1.0.0/arabic_digits.m
+>>>>> processing /usr/share/octave/packages/arabic-text-1.0.0/arabic_label.m
+>>>>> processing /usr/share/octave/packages/arabic-text-1.0.0/arabic_letters.m
+>>>>> processing /usr/share/octave/packages/arabic-text-1.0.0/arabic_normalize.m
+>>>>> processing /usr/share/octave/packages/arabic-text-1.0.0/arabic_strip_marks.m
+
+Files with no tests:
+
+
+
+
+    done.
+
+::endgroup::

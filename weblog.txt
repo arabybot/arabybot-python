@@ -1,0 +1,135 @@
+::group::Resolve locally build package index
+
+    done.
+
+::endgroup::
+::group::Resolve package dependencies
+
+    done.
+
+::endgroup::
+::group::Install dependency:  doctest@0.8.2
+sha256 checksum ok: 'a2526d8f83f8b2fbabfab35611cff240a88f7fef701387d6924cb53571a3283a'
+For information about changes from previous versions of the doctest package, run 'news doctest'.
+Please report any issues with the doctest package at "https://gnu-octave.github.io/packages/doctest/"
+
+    done.
+
+::endgroup::
+::group::Run: pkg install   weblog@1.0.0
+sha256 checksum ok: 'dbc2d1a129d43031b674d8969af669d5ef9d7bd4dbf63dcc776b28045d5272db'
+For information about changes from previous versions of the weblog package, run 'news weblog'.
+Please report any issues with the weblog package at "https://arabyhost.com/en/open-source/"
+
+    done.
+
+::endgroup::
+::group::Check: pkg version weblog@1.0.0
+
+    done.
+
+::endgroup::
+::group::Run: pkg load      weblog@1.0.0
+
+    done.
+
+::endgroup::
+::group::Run: doctest       weblog@1.0.0
+Doctest v0.8.2: this is Free Software without warranty, see source.
+
+/usr/share/octave/packages/weblog-1.0.0/
+  doc/
+  packinfo/
+  private/
+    weblog_seconds.m ................................... NO TESTS
+  weblog_is_bot.m ...................................... NO TESTS
+  weblog_mask.m ........................................ NO TESTS
+  weblog_peak.m ........................................ NO TESTS
+  weblog_plot.m ........................................ NO TESTS
+  weblog_rate.m ........................................ NO TESTS
+  weblog_read.m ........................................ NO TESTS
+  weblog_top.m ......................................... NO TESTS
+  weblog_workers.m ..................................... NO TESTS
+
+Summary:
+
+   PASS    0/0   
+
+9/9 targets passed, 9 without tests.
+
+
+    done.
+
+::endgroup::
+::group::Run: pkg unload    weblog@1.0.0
+
+    done.
+
+::endgroup::
+::group::Run: pkg test      weblog@1.0.0
+Testing functions in package 'weblog':
+
+Integrated test scripts:
+                                                                                  [ CPU    |  CLOCK ]
+  /usr/share/octave/packages/weblog-1.0.0/weblog_is_bot.m ........ pass    3/3    [ 0.006s |  0.006s]
+  /usr/share/octave/packages/weblog-1.0.0/weblog_mask.m .......... pass    3/3    [ 0.003s |  0.003s]
+  /usr/share/octave/packages/weblog-1.0.0/weblog_peak.m .......... pass    5/5    [ 0.007s |  0.007s]
+  /usr/share/octave/packages/weblog-1.0.0/weblog_plot.m .......... pass    2/2    [ 0.101s |  0.125s]
+  /usr/share/octave/packages/weblog-1.0.0/weblog_rate.m .......... pass    3/3    [ 0.004s |  0.004s]
+  /usr/share/octave/packages/weblog-1.0.0/weblog_read.m .......... pass    6/6    [ 0.015s |  0.015s]
+  /usr/share/octave/packages/weblog-1.0.0/weblog_top.m ........... pass    5/5    [ 0.006s |  0.006s]
+  /usr/share/octave/packages/weblog-1.0.0/weblog_workers.m ....... pass    5/5    [ 0.006s |  0.006s]
+
+Fixed test scripts:
+
+                                                        total time (CPU | CLOCK)  [   0.2s |    0.2s]
+Summary:
+
+  PASS                               32
+  FAIL                                0
+
+See the file /tmp/fntests.log for additional details.
+
+0 (of 8) .m files have no tests.
+
+Please help improve Octave by contributing tests for these files
+(see the list in the file /tmp/fntests.log).
+
+
+    done.
+
+::endgroup::
+::group::Run: pkg uninstall weblog@1.0.0
+
+    done.
+
+::endgroup::
+::group::Show: fntests.log
+# >>>>>  new test file
+# ?????  no tests in file
+# !!!!!  test had an unexpected result
+# -----  test was skipped
+# *****  code for the test
+
+# Search for the unexpected results in the file
+# then page back to find the filename which caused it.
+# The result may be an unexpected failure (in which
+# case an error will be reported) or an unexpected
+# success (in which case no error will be reported).
+>>>>> processing /usr/share/octave/packages/weblog-1.0.0/weblog_is_bot.m
+>>>>> processing /usr/share/octave/packages/weblog-1.0.0/weblog_mask.m
+>>>>> processing /usr/share/octave/packages/weblog-1.0.0/weblog_peak.m
+>>>>> processing /usr/share/octave/packages/weblog-1.0.0/weblog_plot.m
+>>>>> processing /usr/share/octave/packages/weblog-1.0.0/weblog_rate.m
+>>>>> processing /usr/share/octave/packages/weblog-1.0.0/weblog_read.m
+>>>>> processing /usr/share/octave/packages/weblog-1.0.0/weblog_top.m
+>>>>> processing /usr/share/octave/packages/weblog-1.0.0/weblog_workers.m
+
+Files with no tests:
+
+
+
+
+    done.
+
+::endgroup::

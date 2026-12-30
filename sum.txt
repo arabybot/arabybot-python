@@ -1,0 +1,52 @@
+trial
+       Jekyll Feed: Generating feed for posts
+                    done in 4.976 seconds.
+ Auto-regeneration: disabled. Use --watch to enable.
+yamllint exit 0
+✅ ./packages/weblog.yaml
+✅ ./packages/websockets.yaml
+✅ ./packages/windows.yaml
+✅ ./packages/workshop-units.yaml
+✅ ./packages/zeromq.yaml
+arabic-text exit 0
+    done.
+  arabic_normalize.m ................................... PASS    1/1   
+Summary:
+   PASS    1/1   
+    done.
+    done.
+Summary:
+  PASS                               46
+  FAIL                                0
+    done.
+    done.
+# case an error will be reported) or an unexpected
+# success (in which case no error will be reported).
+    done.
+weblog exit 0
+    done.
+    done.
+Summary:
+   PASS    0/0   
+    done.
+    done.
+Summary:
+  PASS                               32
+  FAIL                                0
+    done.
+    done.
+# case an error will be reported) or an unexpected
+# success (in which case no error will be reported).
+    done.
+test/arabic-text/index.html:<a href="https://github.com/arabybot/octave-arabic-text/blob/main/COPYING">
+test/arabic-text/index.html:<a href="https://github.com/arabybot/octave-arabic-text/releases/">
+test/arabic-text/index.html:<a href="https://github.com/arabybot/octave-arabic-text/">
+test/arabic-text/index.html:<a href="https://github.com/arabybot/octave-arabic-text/blob/main/README.md">
+test/arabic-text/index.html:<a href="https://arabybot.com/open-source?lang=en">
+test/arabic-text/index.html:<a href="https://github.com/arabybot/octave-arabic-text/issues">
+test/weblog/index.html:<a href="https://github.com/arabyhost/octave-weblog/blob/main/COPYING">
+test/weblog/index.html:<a href="https://github.com/arabyhost/octave-weblog/releases/">
+test/weblog/index.html:<a href="https://github.com/arabyhost/octave-weblog/">
+test/weblog/index.html:<a href="https://github.com/arabyhost/octave-weblog/blob/main/README.md">
+test/weblog/index.html:<a href="https://arabyhost.com/en/open-source/">
+test/weblog/index.html:<a href="https://github.com/arabyhost/octave-weblog/issues">
