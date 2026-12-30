@@ -1,0 +1,7 @@
+pip 0
+Validating filenames...
+all valid!
+Validating yamls against schema...
+their test exit 0
+{'Title': 'Who uses Arabic domain names? A count in the Common Crawl web graphs, 2017 to 2026', 'URL': 'https://arabyhost.com/en/guides/arabic-script-domains/', 'AuthorName': 'ArabyHost', 'AuthorURL': 'https://arabyhost.com/'}
+{'Title': 'How many Arabic websites declare their language? 40,000 names from the Common Crawl web graph', 'URL': 'https://arabybot.com/reports/arabic-page-language?lang=en', 'AuthorName': 'ArabyBot', 'AuthorURL': 'https://arabybot.com/'}
